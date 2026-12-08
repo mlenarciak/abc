@@ -4,7 +4,7 @@ A self-contained collection of **Lean 4 kernel-verified** and written equivalenc
 
 The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
-**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The two-prime Shimura transfer determines exactly which odd factors it removes. For integer abc, the equivalent signed four-mark inequality in row 15 still needs a uniform proof over all primitive pairs. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer equivalence](lean/TraceTwo.lean)
+**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The two-prime Shimura transfer determines exactly which odd factors it removes. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
 
 ---
 
@@ -64,6 +64,7 @@ Every theorem below depends solely on the three standard Lean axioms `[propext, 
 | 18 | **Square slice with rational 2-torsion** | Same $4x^3-y^3=z^2$ with an integral root of $r^3 - 3xr + z = 0$ | [`lean/Transfer.lean`](lean/Transfer.lean) `RationalSlice.Transfer.classicalABC_iff` | [`04-square-cube-and-cubic-slices.md`](proofs/04-square-cube-and-cubic-slices.md) |
 | 19 | **Fourth powers with primes $\equiv 1 \pmod{36}$** | Primitive $U+V=W$ with $V=\square$, $W=\square^4$, every prime $p\mid W$ satisfying $p\equiv 1\pmod{36}$ | [`lean/Restricted.lean`](lean/Restricted.lean) `Restricted.classicalABC_iff` | [`04-square-cube-and-cubic-slices.md`](proofs/04-square-cube-and-cubic-slices.md) |
 | 20 | **Single split-factor budget** | Primitive $a+b=c$, $Q(c,a)=c^2+ca+a^2$: $c^3 \le K[\operatorname{rad}(abc)\operatorname{rad}(Q(c,a))]^{1+\varepsilon}$ | [`lean/Budget.lean`](lean/Budget.lean) `SourceBudget.classicalABC_iff` | [`04-square-cube-and-cubic-slices.md`](proofs/04-square-cube-and-cubic-slices.md) |
+| 21 | **Finite exceptional pairs for the moving quartic kernel** | For each $\varepsilon>0$, only finitely many coprime odd $0<s<r$ with $3\nmid rs$ satisfy $\operatorname{rad}(rs(r-s)(r+s))\sqrt{\operatorname{sf}(r^4+s^4)}<r^{4-\varepsilon}$. | [WeightedEndpoint](lean/WeightedEndpoint.lean) `WeightedABC.integerABC_iff_finite` | [Proof, example and open premise](proofs/15-integer-abc-and-finite-exceptions.md) |
 
 *(Additional Lean algebraic certificates supporting the written cyclic four-isogeny criterion are included in [`lean/SeedDenominator.lean`](lean/SeedDenominator.lean) and [`lean/IsogenyDenominator.lean`](lean/IsogenyDenominator.lean).)*
 
@@ -124,7 +125,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [59-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [67-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 

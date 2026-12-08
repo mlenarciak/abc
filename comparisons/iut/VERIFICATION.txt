@@ -1,0 +1,6 @@
+IUT revision cc0b3f63d7028561f4f2bcf53d364d73acc45549
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+Iut.classicalABC_of_variant (h312 : Cor312VariantHolds) : ClassicalABC
+'Iut.classicalABC_of_variant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.ProofWork.conditionalIntegerABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ConditionalABC

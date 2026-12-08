@@ -70,4 +70,12 @@ globs = [
   "RamifiedTwist",
   "ShimuraDegree",
   "PrimeSupport",
+  "WeightedCountingGap",
+  "WeightedDefs",
+  "WeightedEndpoint",
+  "WeightedExample",
+  "WeightedFinite",
+  "WeightedForward",
+  "WeightedReverse",
+  "WeightedReverseHeight",
 ]
