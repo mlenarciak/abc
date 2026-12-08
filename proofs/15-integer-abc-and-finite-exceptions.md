@@ -25,6 +25,20 @@ To pass from the uniform inequality to finiteness at $\varepsilon$, apply it at 
 
 At $(r,s)=(7,1)$, $J=42$, $D=2402$ and $W^2=4{,}237{,}128$. The exact inequality $4{,}237{,}128^8<7^{63}$ puts this pair in the exceptional set for $\varepsilon=1/16$. Even a strong count of pairs below a fixed weight cutoff leaves the moving threshold $r^{4-\varepsilon}$ to control. A separate Lean example uses abstract heights and weights both equal to $n^2$. The weights have at most $\sqrt T$ positive indices below $T$, yet the height squared divided by the weight is unbounded. [Verified exception](../lean/WeightedExample.lean) · [Counting example](../lean/WeightedCountingGap.lean)
 
+## Repeated factors outside a fixed set of primes
+
+Put $A=rs(r-s)(r+s)$ and write $F=r^4+s^4=Dh^2$, with $D$ squarefree. The integer $L=(A/J)h$ counts excess prime multiplicity in the four linear factors and square factors in the quartic. Write $[n]_S$ for the part of $n$ supported on a fixed finite set $S$ of primes and $[n]_{\bar S}=n/[n]_S$.
+
+**Corollary of the $p$-adic Subspace Theorem.** For every $\eta>0$, all admissible pairs satisfy
+
+$$
+W[L]_{\bar S}\gg_{S,\eta} r^{4-\eta}[JDh]_S .
+$$
+
+Indeed, $\Phi=AF$ splits into eight pairwise nonproportional linear forms over $\overline{\mathbf Q}$. Take $X,Y,X-Y,X+Y$ and the four forms $X-\zeta Y$ for $\zeta^4=-1$. Use these forms at infinity and at each prime in $S$. The product of their absolute values over these places is $[\Phi]_{\bar S}$. Schlickewei's theorem for eight forms in dimension two gives $[\Phi]_{\bar S}\gg_{S,\eta} r^{6-\eta}$. The finite union of exceptional rational lines contributes at most one primitive positive pair per line, which can be absorbed in the constant. Now $\Phi=L(JDh)$ and $JDh=W\sqrt F\le\sqrt2\,Wr^2$. Multiplying the lower bound by $[JDh]_S/(JDh)$ proves the claim. [Evertse, Theorem 11.1.3](https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf#page=3)
+
+In particular, on a subfamily where $[L]_{\bar S}=r^{o(1)}$ for some fixed $S$, the exceptional set is finite for every $\varepsilon>0$. On an unbounded sequence with $W<r^{4-\varepsilon}$, the repeated factors outside every fixed $S$ would have to contribute $\gg_{S,\eta}r^{\varepsilon-\eta}$ for every $0<\eta<\varepsilon$. The dependence on $S$ leaves open sequences whose repeated prime divisors vary with the pair.
+
 ## A separate conditional deduction through IUT
 
 The LANA Project proves that its Corollary 3.12 variant implies positive integer abc. The premise asserts the variant for the concrete data attached to **every** initial theta datum. The signed corollary below has exactly the same premise. The proof of that premise is open in the cited formalization. [LANA statement and proof, lines 13–36](https://github.com/lana-agents/iut/blob/cc0b3f63d7028561f4f2bcf53d364d73acc45549/Iut/MainTheorem.lean#L13-L36) · [Signed corollary](../comparisons/iut/ConditionalABC.lean)
