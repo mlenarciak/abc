@@ -1,52 +1,62 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   45
+Modules:   55
 ========================================================================
-[01/45] OK  HeightLowerBoundED (28.5s)
-[02/45] OK  CyclotomicAddition (30.3s)
-[03/45] OK  BalancedPadicLattice (48.8s)
-[04/45] OK  Iut.Abc.Classical (30.3s)
-[05/45] OK  MordellQCurve (30.4s)
-[06/45] OK  PythagoreanABCTransfer (46.6s)
-[07/45] OK  CyclotomicOrder (125.9s)
-[08/45] OK  FreshFactor (127.3s)
-[09/45] OK  FreyTransfer (127.4s)
-[10/45] OK  OddSumTransfer (75.4s)
-[11/45] OK  PowerPairs (50.0s)
-[12/45] OK  Cubic (87.1s)
-[13/45] OK  PythagoreanABC (34.7s)
-[14/45] OK  PythagoreanABCEndpoint (39.4s)
-[15/45] OK  RationalSlice (42.1s)
-[16/45] OK  RebalancedGlobalCount (44.3s)
-[17/45] OK  BalancedPower (45.4s)
-[18/45] OK  QuarticForm (37.1s)
-[19/45] OK  Budget (58.7s)
-[20/45] OK  CuspConsecutiveABC (48.6s)
-[21/45] OK  Restricted (70.7s)
-[22/45] OK  TraceTwo (35.6s)
-[23/45] OK  SeedDenominator (64.4s)
-[24/45] OK  SplitSextic (48.5s)
-[25/45] OK  CarrierABC (71.7s)
-[26/45] OK  SquareSlice (57.9s)
-[27/45] OK  GroupDouble (20.8s)
-[28/45] OK  TransferPairs (28.0s)
-[29/45] OK  IsogenyDenominator (45.6s)
-[30/45] OK  SplitABC (61.9s)
-[31/45] OK  Triangle (76.7s)
-[32/45] OK  Transfer (83.9s)
-[33/45] OK  TriangleStep (79.0s)
-[34/45] OK  WeightedOctic (57.9s)
-[35/45] OK  TriangleForward (85.5s)
-[36/45] OK  FareyStar (48.8s)
-[37/45] OK  InteriorABC (33.4s)
-[38/45] OK  Reverse (31.8s)
-[39/45] OK  NewtonOctic (30.4s)
-[40/45] OK  Pythagorean (37.9s)
-[41/45] OK  Equivalence (20.1s)
-[42/45] OK  PullbackRadical (24.0s)
-[43/45] OK  DeepTransfer (61.2s)
-[44/45] OK  TriangleKernel (34.9s)
-[45/45] OK  Forward (26.3s)
+[01/55] OK  DescentAlgebra (13.7s)
+[02/55] OK  CyclotomicAddition (14.7s)
+[03/55] OK  BenchmarkDescent (15.3s)
+[04/55] OK  BennettSkinnerFrey (17.3s)
+[05/55] OK  BalancedPadicLattice (24.8s)
+[06/55] OK  Exponents (12.9s)
+[07/55] OK  HeightLowerBoundED (12.6s)
+[08/55] OK  Iut.Abc.Classical (10.7s)
+[09/55] OK  LocalObstruction (12.4s)
+[10/55] OK  IsogenySieve (20.3s)
+[11/55] OK  FreshFactor (37.2s)
+[12/55] OK  CyclotomicOrder (52.3s)
+[13/55] OK  FreyTransfer (38.4s)
+[14/55] OK  MordellQCurve (16.7s)
+[15/55] OK  Cubic (28.4s)
+[16/55] OK  PellIndex (15.9s)
+[17/55] OK  OddSumTransfer (23.6s)
+[18/55] OK  PrescribedFactor (15.0s)
+[19/55] OK  PowerPairs (16.6s)
+[20/55] OK  PythagoreanABCEndpoint (13.4s)
+[21/55] OK  PythagoreanABCTransfer (17.6s)
+[22/55] OK  QuarticBenchmark (18.9s)
+[23/55] OK  RationalSlice (19.0s)
+[24/55] OK  QuarticForm (16.9s)
+[25/55] OK  BalancedPower (20.5s)
+[26/55] OK  Budget (24.5s)
+[27/55] OK  PythagoreanABC (16.4s)
+[28/55] OK  Scalar (18.6s)
+[29/55] OK  RebalancedGlobalCount (23.1s)
+[30/55] OK  Restricted (30.3s)
+[31/55] OK  CuspConsecutiveABC (18.7s)
+[32/55] OK  SeedDenominator (30.4s)
+[33/55] OK  CarrierABC (39.7s)
+[34/55] OK  SplitSextic (24.8s)
+[35/55] OK  TraceTwo (19.4s)
+[36/55] OK  TransferPairs (23.7s)
+[37/55] OK  SquareSlice (36.3s)
+[38/55] OK  IsogenyDenominator (26.6s)
+[39/55] OK  GroupDouble (16.3s)
+[40/55] OK  Triangle (30.0s)
+[41/55] OK  SplitABC (26.5s)
+[42/55] OK  TriangleStep (27.9s)
+[43/55] OK  TriangleForward (32.2s)
+[44/55] OK  WeightedOctic (23.6s)
+[45/55] OK  Transfer (33.3s)
+[46/55] OK  Reverse (23.5s)
+[47/55] OK  FareyStar (25.4s)
+[48/55] OK  NewtonOctic (22.2s)
+[49/55] OK  InteriorABC (23.3s)
+[50/55] OK  Equivalence (19.5s)
+[51/55] OK  Pythagorean (28.2s)
+[52/55] OK  PullbackRadical (21.1s)
+[53/55] OK  DeepTransfer (47.7s)
+[54/55] OK  TriangleKernel (26.0s)
+[55/55] OK  Forward (18.8s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
@@ -275,5 +285,96 @@ Axiom and compiler output per module (deterministic order):
 [BalancedPadicLattice]
   'BalancedPadicLattice.balanced_level_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[BennettSkinnerFrey]
+  'BennettSkinnerFrey.bs_c4' depends on axioms: [propext]
+  'BennettSkinnerFrey.bs_discriminant' depends on axioms: [propext, Quot.sound]
+  'BennettSkinnerFrey.bs_discriminant_half' depends on axioms: [propext, Quot.sound]
+  'BennettSkinnerFrey.bs_dual_discriminant' depends on axioms: [propext, Quot.sound]
+  'BennettSkinnerFrey.bs_j_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.bs_no_extra_two_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.odd_mazur_excluded_all_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.rational_threshold_nine_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.frey_two_clears_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.surface_threshold_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BennettSkinnerFrey.surface_two_gives_full_abc_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BenchmarkDescent]
+  'BenchmarkDescent.twist_coefficients' depends on axioms: [propext, Quot.sound]
+  'BenchmarkDescent.rationalModel_c4' depends on axioms: [propext, Quot.sound]
+  'BenchmarkDescent.rationalModel_discriminant' depends on axioms: [propext, Quot.sound]
+  'BenchmarkDescent.rationalModel_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkDescent.exceptional_prime_bounds_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[QuarticBenchmark]
+  'QuarticBenchmark.controls_repeat' depends on axioms: [propext, Quot.sound]
+  'QuarticBenchmark.test_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.periods' depends on axioms: [propext]
+  'QuarticBenchmark.character_and_points' depends on axioms: [propext]
+  'QuarticBenchmark.coordinate_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.three_certificates' depends on axioms: [propext, Quot.sound]
+  'QuarticBenchmark.height_under_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.surface_degree_conventions' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.surface_degree_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.standard_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.exceptional_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.exceptional_prime_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.explicit_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.elliptic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.cofactor_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuarticBenchmark.correspondence_divisibility' depends on axioms: [propext]
+  'QuarticBenchmark.rational_tame_descent' depends on axioms: [propext, Quot.sound]
+  'QuarticBenchmark.mordell_point' depends on axioms: [propext]
+
+[PellIndex]
+  'PellIndex.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellIndex.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellIndex.supported_index_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellIndex.prime_order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellIndex.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellIndex.support_examples' depends on axioms: [propext]
+
+[IsogenySieve]
+  'IsogenySieve.all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[DescentAlgebra]
+  'QCurveDescent.gaussian_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDescent.dihedral_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDescent.symmetric_gaussian_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDescent.twisting_adjoint' depends on axioms: [propext]
+
+[Exponents]
+  'QCurveDegree.stable_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDegree.strict_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDegree.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDegree.standard_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QCurveDegree.discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Scalar]
+  'ScalarBudget.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.line_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.scalar_optimum' depends on axioms: [propext, Quot.sound]
+  'ScalarBudget.scalar_selection' depends on axioms: [propext, Quot.sound]
+  'ScalarBudget.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.project_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.project_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.first_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.balance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.balance_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.missing_one_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ScalarBudget.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[LocalObstruction]
+  'CongruenceReview.twoDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CongruenceReview.threeDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[PrescribedFactor]
+  'PrescribedFactor.exact_at_13' depends on axioms: [propext, Quot.sound]
+  'PrescribedFactor.exact_class' depends on axioms: [propext, Quot.sound]
+  'PrescribedFactor.small_points' depends on axioms: [propext]
+  'PrescribedFactor.isolates_every_degree' depends on axioms: [propext]
+
 ========================================================================
-ALL 45 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 429.2s.
+ALL 55 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 239.3s.
