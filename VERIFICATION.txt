@@ -1,77 +1,79 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   70
+Modules:   72
 ========================================================================
-[01/70] OK  BenchmarkDescent (23.9s)
-[02/70] OK  BenchmarkSquareHit (24.1s)
-[03/70] OK  CyclotomicAddition (25.3s)
-[04/70] OK  BennettSkinnerFrey (31.1s)
-[05/70] OK  CyclotomicOrder (33.4s)
-[06/70] OK  BalancedPadicLattice (40.1s)
-[07/70] OK  Exponents (20.1s)
-[08/70] OK  DescentAlgebra (21.3s)
-[09/70] OK  HeightLowerBoundED (20.2s)
-[10/70] OK  FreshFactor (29.1s)
-[11/70] OK  FreyTransfer (27.3s)
-[12/70] OK  Iut.Abc.Classical (16.2s)
-[13/70] OK  LocalObstruction (16.8s)
-[14/70] OK  IsogenySieve (26.1s)
-[15/70] OK  OddPrimeSupport (20.0s)
-[16/70] OK  MordellQCurve (20.9s)
-[17/70] OK  OldPacket (18.0s)
-[18/70] OK  PellIndex (20.5s)
-[19/70] OK  OddSumTransfer (29.7s)
-[20/70] OK  PrescribedFactor (17.8s)
-[21/70] OK  PowerPairs (18.6s)
-[22/70] OK  Cubic (35.1s)
-[23/70] OK  PrimeSupport (21.8s)
-[24/70] OK  PrimitiveMonodromy (15.4s)
-[25/70] OK  PythagoreanABCEndpoint (16.2s)
-[26/70] OK  PythagoreanABCTransfer (17.2s)
-[27/70] OK  BalancedPower (17.5s)
-[28/70] OK  QuarticBenchmark (18.8s)
-[29/70] OK  QuarticForm (18.7s)
-[30/70] OK  Budget (27.2s)
-[31/70] OK  RamifiedTwist (16.8s)
-[32/70] OK  PythagoreanABC (19.5s)
-[33/70] OK  RationalSlice (25.1s)
-[34/70] OK  Scalar (23.0s)
-[35/70] OK  RebalancedGlobalCount (29.2s)
-[36/70] OK  CarrierABC (43.2s)
-[37/70] OK  CuspConsecutiveABC (25.8s)
-[38/70] OK  Restricted (40.7s)
-[39/70] OK  SeedDenominator (28.0s)
-[40/70] OK  TraceTwo (16.6s)
-[41/70] OK  SplitSextic (23.9s)
-[42/70] OK  ShimuraDegree (30.8s)
-[43/70] OK  TransferPairs (18.4s)
-[44/70] OK  SquareSlice (30.1s)
-[45/70] OK  GroupDouble (12.6s)
-[46/70] OK  IsogenyDenominator (20.9s)
-[47/70] OK  SplitABC (21.7s)
-[48/70] OK  Triangle (25.0s)
-[49/70] OK  TriangleStep (24.3s)
-[50/70] OK  WeightedCountingGap (18.7s)
-[51/70] OK  TriangleForward (28.0s)
-[52/70] OK  Transfer (27.7s)
-[53/70] OK  FareyStar (21.7s)
-[54/70] OK  InteriorABC (20.4s)
-[55/70] OK  WeightedOctic (19.2s)
-[56/70] OK  Reverse (21.2s)
-[57/70] OK  Pythagorean (25.5s)
-[58/70] OK  Equivalence (15.6s)
-[59/70] OK  NewtonOctic (17.3s)
-[60/70] OK  DeepTransfer (43.7s)
-[61/70] OK  TriangleKernel (24.6s)
-[62/70] OK  PullbackRadical (15.3s)
-[63/70] OK  WeightedDefs (13.4s)
-[64/70] OK  Forward (21.6s)
-[65/70] OK  WeightedFinite (18.0s)
-[66/70] OK  WeightedExample (18.4s)
-[67/70] OK  WeightedReverseHeight (19.3s)
-[68/70] OK  WeightedReverse (22.9s)
-[69/70] OK  WeightedForward (36.7s)
-[70/70] OK  WeightedEndpoint (10.9s)
+[01/72] OK  BenchmarkDescent (9.5s)
+[02/72] OK  BenchmarkSquareHit (9.6s)
+[03/72] OK  CyclotomicAddition (9.8s)
+[04/72] OK  BennettSkinnerFrey (11.5s)
+[05/72] OK  BenchmarkRedeiPeriod (12.1s)
+[06/72] OK  BalancedPadicLattice (16.9s)
+[07/72] OK  DescentAlgebra (9.4s)
+[08/72] OK  Exponents (9.4s)
+[09/72] OK  CyclotomicOrder (13.2s)
+[10/72] OK  FreshFactor (13.3s)
+[11/72] OK  HeightLowerBoundED (9.1s)
+[12/72] OK  Iut.Abc.Classical (7.7s)
+[13/72] OK  FreyTransfer (14.9s)
+[14/72] OK  LocalObstruction (9.3s)
+[15/72] OK  IsogenySieve (14.3s)
+[16/72] OK  MordellQCurve (9.4s)
+[17/72] OK  OddPrimeSupport (9.1s)
+[18/72] OK  OldPacket (9.0s)
+[19/72] OK  OddSumTransfer (14.6s)
+[20/72] OK  PellIndex (9.5s)
+[21/72] OK  PrescribedFactor (9.8s)
+[22/72] OK  PowerPairs (11.0s)
+[23/72] OK  Cubic (19.4s)
+[24/72] OK  PrimitiveMonodromy (8.5s)
+[25/72] OK  PythagoreanABCEndpoint (10.0s)
+[26/72] OK  PrimeSupport (12.7s)
+[27/72] OK  PythagoreanABCTransfer (9.4s)
+[28/72] OK  BalancedPower (11.3s)
+[29/72] OK  QuarticBenchmark (10.7s)
+[30/72] OK  Budget (14.7s)
+[31/72] OK  QuarticForm (9.1s)
+[32/72] OK  RamifiedTwist (9.3s)
+[33/72] OK  PythagoreanABC (9.5s)
+[34/72] OK  RationalSlice (12.0s)
+[35/72] OK  Scalar (10.7s)
+[36/72] OK  RebalancedGlobalCount (13.5s)
+[37/72] OK  CuspConsecutiveABC (13.0s)
+[38/72] OK  CarrierABC (21.8s)
+[39/72] OK  Restricted (18.3s)
+[40/72] OK  SelmerDepth (6.7s)
+[41/72] OK  SeedDenominator (17.5s)
+[42/72] OK  TraceTwo (11.0s)
+[43/72] OK  SplitSextic (15.3s)
+[44/72] OK  ShimuraDegree (19.3s)
+[45/72] OK  TransferPairs (13.5s)
+[46/72] OK  SquareSlice (21.3s)
+[47/72] OK  GroupDouble (9.9s)
+[48/72] OK  IsogenyDenominator (16.0s)
+[49/72] OK  SplitABC (15.8s)
+[50/72] OK  Triangle (18.7s)
+[51/72] OK  TriangleForward (19.7s)
+[52/72] OK  TriangleStep (16.8s)
+[53/72] OK  Transfer (18.9s)
+[54/72] OK  WeightedCountingGap (13.5s)
+[55/72] OK  FareyStar (16.5s)
+[56/72] OK  InteriorABC (14.8s)
+[57/72] OK  Pythagorean (18.4s)
+[58/72] OK  WeightedOctic (13.9s)
+[59/72] OK  Reverse (15.6s)
+[60/72] OK  Equivalence (11.9s)
+[61/72] OK  NewtonOctic (13.3s)
+[62/72] OK  DeepTransfer (30.9s)
+[63/72] OK  TriangleKernel (19.0s)
+[64/72] OK  PullbackRadical (12.7s)
+[65/72] OK  WeightedDefs (10.6s)
+[66/72] OK  WeightedFinite (14.3s)
+[67/72] OK  WeightedExample (14.7s)
+[68/72] OK  Forward (17.6s)
+[69/72] OK  WeightedReverseHeight (15.7s)
+[70/72] OK  WeightedReverse (18.2s)
+[71/72] OK  WeightedForward (33.0s)
+[72/72] OK  WeightedEndpoint (10.2s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
@@ -369,6 +371,11 @@ Axiom and compiler output per module (deterministic order):
   'BenchmarkDescent.exceptional_prime_bounds_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
   replaying BenchmarkDescent
 
+[BenchmarkRedeiPeriod]
+  'BenchmarkRedeiPeriod.periodic' depends on axioms: [propext]
+  'BenchmarkRedeiPeriod.joint_count' depends on axioms: [propext, Quot.sound]
+  replaying BenchmarkRedeiPeriod
+
 [BenchmarkSquareHit]
   'BenchmarkSquareHit.square_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
   'BenchmarkSquareHit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -477,6 +484,11 @@ Axiom and compiler output per module (deterministic order):
   'ShimuraFactor.degreeFactors' depends on axioms: [propext, Quot.sound]
   replaying ShimuraDegree
 
+[SelmerDepth]
+  'SelmerDepth.card_killed_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SelmerDepth.card_killed_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SelmerDepth
+
 [PrimeSupport]
   'PrimeSupport.odd_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PrimeSupport.all_bins' does not depend on any axioms
@@ -540,4 +552,4 @@ Axiom and compiler output per module (deterministic order):
   replaying WeightedReverseHeight
 
 ========================================================================
-ALL 70 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 320.9s.
+ALL 72 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 204.9s.

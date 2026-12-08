@@ -89,6 +89,40 @@ a23 = -1, norm = 280, geometric component order = 1, projector denominator = 280
 Twist matrix: 212 nonzero entries, rank 44, signed Hecke relations at 2,3,7.
 Primitive line factors 1 and 5; saturation index 2; fourth power equals five times the square.
 
+[benchmark_selmer_local]
+b=1 d=71065 Y=1 moving primes=[5, 61, 233] signed twists=70 signs=both curves=both
+b=3 d=80420113 Y=25 moving primes=[80420113] signed twists=24 signs=both curves=both
+PASS signed twist rows=94 moving local checks=468 of which overlap=192 new inert local checks=188
+PASS full nonzero residue enumerations=608 two-squareclass enumerations at p=80420113=48 exact rational x tests=395136
+All valuations and lifts are covered by the unique-minimum / nonsquare-discriminant certificates.
+
+[benchmark_redei]
+b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl
+1 | 3 | 2 | 2 | 1 | 2 | [12, 2, 2]
+3 | 1 | 0 | 0 | 1 | 2 | [1144]
+5 | 5 | 5 | 5 | 0 | 1 | -
+7 | 3 | 3 | 3 | 0 | 1 | -
+9 | 4 | 4 | 4 | 0 | 1 | -
+11 | 4 | 3 | 3 | 1 | 2 | -
+b | signed split rows q=1 mod 4 | signed split rows q=3 mod 4
+1 | 6 | 12
+3 | 12 | 12
+|m| | s | h | t | dim Sel2(+m)-1 | dim Sel2(-m)-1 | bound
+1 | 0 | 0 | 0 | 1 | 0 | 5
+2 | 0 | 0 | 0 | 2 | 3 | 5
+3 | 0 | 0 | 0 | 0 | 1 | 5
+5 | 0 | 0 | 0 | 2 | 1 | 5
+7 | 1 | 1 | 0 | 0 | 1 | 6
+13 | 0 | 0 | 1 | 2 | 1 | 6
+21 | 1 | 1 | 0 | 1 | 4 | 6
+29 | 0 | 0 | 1 | 2 | 1 | 6
+53 | 1 | 0 | 0 | 1 | 0 | 7
+161 | 2 | 2 | 0 | 2 | 1 | 7
+371 | 2 | 1 | 0 | 2 | 1 | 8
+377 | 0 | 0 | 2 | 3 | 2 | 7
+Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
+PASS
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -127,4 +161,4 @@ p=61: first square hit 176, period 183.
 p=101: first square hit 712, period 2525.
 p=157: first square hit None, period 2041.
 
-All twelve arithmetic checks passed.
+All fourteen arithmetic checks passed.

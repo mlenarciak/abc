@@ -92,6 +92,7 @@ The final column assumes the indicated upper bound for **these additive families
 | The cubic test gives a containing prime set of density $3641/24576$ on the full progression and $3641/32768$ on the Mordell cube subfamily. A prime’s occurrence to odd valuation somewhere in the progression has an exact test. | [Prime-order and valuation proofs](proofs/16-benchmark-prime-orders.md) · [Lean witness at 157](lean/OddPrimeSupport.lean) |
 | The integral supersingular projector at 29 has denominator between $1/8$ and $4$ times the stripped degree. At level 575 the twist changes this denominator from 56 to 280 while both full congruence exponents are 280. Its integral matrix has Smith invariants $(1,5)$ on the saturated plane. | [Proof and coefficient histograms](proofs/17-primitive-supersingular-vector.md) · [Exact Hecke matrices and eigenvectors](scripts/brandt_575.gp) |
 | At an exceptional index, its unique exceptional prime occurs for the first time and already occurs squared. One ordinary discrete logarithm and a Fermat-quotient congruence determine whether that first occurrence lifts. | [Proof and exact window](proofs/18-first-square-hit.md) · [Lean gap lemma](lean/BenchmarkSquareHit.lean) |
+| On every quadratic twist of the benchmark curve, the field $\mathbf Q(\sqrt{2d})$ and the split auxiliary twist primes bound the Mordell–Weil rank plus the dimension of $\Sha[2]$. Inert auxiliary primes add zero to the bound. | [2-descent and the Rédei matrix](proofs/19-benchmark-two-descent.md) · [Certified class groups and 24 twist descents](scripts/benchmark_redei.gp) |
 
 The earlier supporting results include the squarefree height inequality on $E_D$, the balanced $p$-adic lattice estimate, the counting argument using a minimizing subset, and the original Mordell model identities. [Supporting proofs and their Lean components](proofs/08-round135-improvements-and-qcurve.md)
 
@@ -127,7 +128,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [70-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [72-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 
