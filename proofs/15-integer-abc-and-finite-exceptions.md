@@ -39,6 +39,8 @@ Indeed, $\Phi=AF$ splits into eight pairwise nonproportional linear forms over $
 
 In particular, on a subfamily where $[L]_{\bar S}=r^{o(1)}$ for some fixed $S$, the exceptional set is finite for every $\varepsilon>0$. On an unbounded sequence with $W<r^{4-\varepsilon}$, the repeated factors outside every fixed $S$ would have to contribute $\gg_{S,\eta}r^{\varepsilon-\eta}$ for every $0<\eta<\varepsilon$. The dependence on $S$ leaves open sequences whose repeated prime divisors vary with the pair.
 
+A quantitative version gives at most $C_\eta^{1+|S|}$ pairs with $[AF]_{\bar S}<r^{6-\eta}$, independently of the sizes of the primes. With all primes unrestricted, the number of exceptions at loss $1/16$ through height $H$ is $O_\eta(H^{31/24+\eta})$. A separate pair of quadratic-residue tests rules out entire families of squarefree kernels at every height. [Proofs of both counting bounds](20-counting-moving-primes.md) · [Moving-prime and relative slope obstructions](21-moving-kernel-descent.md)
+
 ## A separate conditional deduction through IUT
 
 The LANA Project proves that its Corollary 3.12 variant implies positive integer abc. The premise asserts the variant for the concrete data attached to **every** initial theta datum. The signed corollary below has exactly the same premise. The proof of that premise is open in the cited formalization. [LANA statement and proof, lines 13–36](https://github.com/lana-agents/iut/blob/cc0b3f63d7028561f4f2bcf53d364d73acc45549/Iut/MainTheorem.lean#L13-L36) · [Signed corollary](../comparisons/iut/ConditionalABC.lean)

@@ -123,6 +123,15 @@ b | signed split rows q=1 mod 4 | signed split rows q=3 mod 4
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
 PASS
 
+[moving_primes]
+r <= 511: 13336 admissible rows, 47 weight exceptions at 1/16, 4980 with nullity > 1, maximum nullity 4
+r <= 1023: 53023 admissible rows, 82 weight exceptions at 1/16, 20424 with nullity > 1, maximum nullity 4
+weight witness [r,s,J,D,h] = [32195, 18349, 318999325223670, 1149506, 1016489]
+two-prime candidates through 1000 [eligible, Gaussian fails, minus-two fails, both fail, union] = [169, 36, 35, 16, 55]
+joint favorable sign assignments for zero core, k=1..5: [5, 25, 125, 625, 3125] out of 8^k; all symmetric zero-row-sum core matrices tested through k=3
+core [17,89], q <= 50000: eligible=304, pass=124, eligible counts by ell=[70, 76, 68, 90]
+relative square: 6 represented controls, 52 determinant-prime incidences, 858 split-place signs; candidate rejected at 41
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -161,4 +170,4 @@ p=61: first square hit 176, period 183.
 p=101: first square hit 712, period 2525.
 p=157: first square hit None, period 2041.
 
-All fourteen arithmetic checks passed.
+All fifteen arithmetic checks passed.

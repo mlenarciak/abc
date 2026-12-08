@@ -53,6 +53,7 @@ globs = [
   "SeedDenominator",
   "IsogenyDenominator",
   "MordellQCurve",
+  "MovingPrimeBounds",
   "RebalancedGlobalCount",
   "HeightLowerBoundED",
   "BalancedPadicLattice",

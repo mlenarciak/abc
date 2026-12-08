@@ -8,6 +8,10 @@ The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e41
 
 ---
 
+## Moving primes in integer abc
+
+At exponent loss $1/16$, the number of exceptional pairs through height $H$ is $O_\eta(H^{31/24+\eta})$, allowing every prime factor to vary. Two quadratic-residue tests rule out entire quartic kernels at every height. For a fixed set of $k$ pairwise quadratic-residue primes, exactly $(5/8)^k$ of the eligible last primes pass both tests. An additional test relates two pairs of the same kernel at primes dividing the determinant of their slopes. [Counting proof and verified exception](proofs/20-counting-moving-primes.md) · [Kernel obstructions, eligibility and auxiliary primes](proofs/21-moving-kernel-descent.md)
+
 ## Base Statements
 
 Defined in [`lean/Iut/Abc/Classical.lean`](lean/Iut/Abc/Classical.lean):
@@ -128,7 +132,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [72-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [73-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 
