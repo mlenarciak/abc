@@ -11,18 +11,11 @@ is the globally minimal rational elliptic curve
 with dual 2-isogenous curve
   `Ê_{BS,0} : y^2 = x^3 - 4 Y D x^2 + 4 D x`.
 
-This module certifies:
-1. `bs_c4`, `bs_discriminant`, `bs_j_invariant`, `bs_dual_discriminant`: exact `c₄`, `Δ`, `j`
-   showing good reduction at `3` and every `p ∣ Y`, Type III at every `p ∣ d`, and Steinberg
-   reduction at `13` and `29` (`N_{BS,0} = 96512 d^2`, `N'_{BS} = 96512 d`).
-2. `bs_no_extra_two_torsion`: for squarefree `D > 1` and `z = u^2`, neither quadratic
-   discriminant `4 D` nor `16 z D` is a square in `ℕ`, proving `E(ℚ)[2] ≅ ℤ/2ℤ` on both
-   curves and excluding rational 4-isogenies.
-3. `odd_mazur_excluded_all_j`: the three primes `q ∈ {7, 17, 257}` (`29^512 ≡ 1 mod q`)
-   uniformly exclude all 11 odd primes on Mazur's list for every `j : ℕ` on `b = 227 + 256 j`.
-4. `rational_threshold_nine_quarters`, `surface_threshold_seven_halves`,
-   `frey_two_clears_benchmark`: exact benchmark exponent transfers (`θ₀ < 9/4` directly on
-   `X₀(96512 d^2)` over `ℚ`, clearing Frey's `θ₀ = 2`; `θ < 7/2` on `J_H(96512 d)`).
+The invariant identities, two square obstructions and finite Frobenius tests below
+are proved in Lean. On the benchmark, primes dividing both D and Y have type III.
+The local reduction arguments, the isogeny classification and the analytic height
+estimates are given in the written notes. The exponent comparisons at the end
+take their degree and height bounds as hypotheses.
 -/
 
 namespace BennettSkinnerFrey
@@ -31,7 +24,7 @@ section AlgebraicInvariants
 
 variable {R : Type*} [CommRing R]
 
-/-- Globally minimal `(2, 2, ∞)` Bennett–Skinner rational Frey curve. -/
+/-- Weierstrass equation underlying the rational benchmark family. -/
 def bsCurve (z D Y : R) : WeierstrassCurve R where
   a₁ := 0
   a₂ := 2 * Y * D
@@ -202,8 +195,7 @@ theorem frey_two_clears_benchmark {X L deltaLog ε C : ℝ}
     X ≤ ((3 / 2 : ℝ) + ε) * L + C := by
   linarith only [hlower, hupper]
 
-/-- On the quartic-twist surface `A_{BS}` of `J_H(96512 d)` (`L = log d`, `X = log x`),
-an upper bound `μ ≪ (N')^θ` with `θ < 7/2` bounds `L` on benchmark exceptions `2 L - C₀ ≤ X`. -/
+/-- Conditional linear combination of the displayed lower, upper and exception budgets. -/
 theorem surface_threshold_seven_halves {X L muLog θ ε C C₀ : ℝ}
     (hlower : X + (3 / 2 : ℝ) * L ≤ muLog + ε * L + C)
     (hupper : muLog ≤ θ * L)
@@ -211,8 +203,7 @@ theorem surface_threshold_seven_halves {X L muLog θ ε C C₀ : ℝ}
     ((7 / 2 : ℝ) - θ - ε) * L ≤ C + C₀ := by
   linarith only [hlower, hupper, hex]
 
-/-- On `A_{BS}`, modular exponent `θ = 2` yields full `abc` strength `L ≥ 2 X` up to `ε`
-(`D ≫_ε x^{2 - ε}`). -/
+/-- Conditional cofactor-exponent arithmetic for the single benchmark sequence. -/
 theorem surface_two_gives_full_abc_exponent {X L muLog ε C : ℝ}
     (hlower : X + (3 / 2 : ℝ) * L ≤ muLog + ε * L + C)
     (hupper : muLog ≤ 2 * L) :

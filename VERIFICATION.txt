@@ -1,117 +1,71 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   55
+Modules:   59
 ========================================================================
-[01/55] OK  DescentAlgebra (13.7s)
-[02/55] OK  CyclotomicAddition (14.7s)
-[03/55] OK  BenchmarkDescent (15.3s)
-[04/55] OK  BennettSkinnerFrey (17.3s)
-[05/55] OK  BalancedPadicLattice (24.8s)
-[06/55] OK  Exponents (12.9s)
-[07/55] OK  HeightLowerBoundED (12.6s)
-[08/55] OK  Iut.Abc.Classical (10.7s)
-[09/55] OK  LocalObstruction (12.4s)
-[10/55] OK  IsogenySieve (20.3s)
-[11/55] OK  FreshFactor (37.2s)
-[12/55] OK  CyclotomicOrder (52.3s)
-[13/55] OK  FreyTransfer (38.4s)
-[14/55] OK  MordellQCurve (16.7s)
-[15/55] OK  Cubic (28.4s)
-[16/55] OK  PellIndex (15.9s)
-[17/55] OK  OddSumTransfer (23.6s)
-[18/55] OK  PrescribedFactor (15.0s)
-[19/55] OK  PowerPairs (16.6s)
-[20/55] OK  PythagoreanABCEndpoint (13.4s)
-[21/55] OK  PythagoreanABCTransfer (17.6s)
-[22/55] OK  QuarticBenchmark (18.9s)
-[23/55] OK  RationalSlice (19.0s)
-[24/55] OK  QuarticForm (16.9s)
-[25/55] OK  BalancedPower (20.5s)
-[26/55] OK  Budget (24.5s)
-[27/55] OK  PythagoreanABC (16.4s)
-[28/55] OK  Scalar (18.6s)
-[29/55] OK  RebalancedGlobalCount (23.1s)
-[30/55] OK  Restricted (30.3s)
-[31/55] OK  CuspConsecutiveABC (18.7s)
-[32/55] OK  SeedDenominator (30.4s)
-[33/55] OK  CarrierABC (39.7s)
-[34/55] OK  SplitSextic (24.8s)
-[35/55] OK  TraceTwo (19.4s)
-[36/55] OK  TransferPairs (23.7s)
-[37/55] OK  SquareSlice (36.3s)
-[38/55] OK  IsogenyDenominator (26.6s)
-[39/55] OK  GroupDouble (16.3s)
-[40/55] OK  Triangle (30.0s)
-[41/55] OK  SplitABC (26.5s)
-[42/55] OK  TriangleStep (27.9s)
-[43/55] OK  TriangleForward (32.2s)
-[44/55] OK  WeightedOctic (23.6s)
-[45/55] OK  Transfer (33.3s)
-[46/55] OK  Reverse (23.5s)
-[47/55] OK  FareyStar (25.4s)
-[48/55] OK  NewtonOctic (22.2s)
-[49/55] OK  InteriorABC (23.3s)
-[50/55] OK  Equivalence (19.5s)
-[51/55] OK  Pythagorean (28.2s)
-[52/55] OK  PullbackRadical (21.1s)
-[53/55] OK  DeepTransfer (47.7s)
-[54/55] OK  TriangleKernel (26.0s)
-[55/55] OK  Forward (18.8s)
+[01/59] OK  BenchmarkDescent (13.1s)
+[02/59] OK  DescentAlgebra (13.4s)
+[03/59] OK  CyclotomicAddition (13.5s)
+[04/59] OK  BennettSkinnerFrey (15.3s)
+[05/59] OK  CyclotomicOrder (18.7s)
+[06/59] OK  BalancedPadicLattice (23.8s)
+[07/59] OK  Exponents (11.7s)
+[08/59] OK  HeightLowerBoundED (12.6s)
+[09/59] OK  FreshFactor (17.9s)
+[10/59] OK  FreyTransfer (19.9s)
+[11/59] OK  Iut.Abc.Classical (10.3s)
+[12/59] OK  LocalObstruction (10.7s)
+[13/59] OK  IsogenySieve (17.5s)
+[14/59] OK  MordellQCurve (11.6s)
+[15/59] OK  OldPacket (11.4s)
+[16/59] OK  PellIndex (12.9s)
+[17/59] OK  PowerPairs (14.6s)
+[18/59] OK  PrescribedFactor (13.0s)
+[19/59] OK  OddSumTransfer (18.9s)
+[20/59] OK  PythagoreanABCEndpoint (12.1s)
+[21/59] OK  Cubic (24.8s)
+[22/59] OK  PrimeSupport (16.6s)
+[23/59] OK  PythagoreanABCTransfer (12.7s)
+[24/59] OK  BalancedPower (14.5s)
+[25/59] OK  QuarticBenchmark (14.5s)
+[26/59] OK  QuarticForm (11.9s)
+[27/59] OK  RamifiedTwist (12.0s)
+[28/59] OK  PythagoreanABC (12.9s)
+[29/59] OK  Budget (19.7s)
+[30/59] OK  RationalSlice (14.8s)
+[31/59] OK  RebalancedGlobalCount (17.9s)
+[32/59] OK  Scalar (12.8s)
+[33/59] OK  CuspConsecutiveABC (15.0s)
+[34/59] OK  CarrierABC (28.6s)
+[35/59] OK  Restricted (24.0s)
+[36/59] OK  SeedDenominator (22.1s)
+[37/59] OK  TraceTwo (14.1s)
+[38/59] OK  SplitSextic (20.4s)
+[39/59] OK  ShimuraDegree (24.0s)
+[40/59] OK  TransferPairs (16.8s)
+[41/59] OK  SquareSlice (27.2s)
+[42/59] OK  GroupDouble (13.0s)
+[43/59] OK  IsogenyDenominator (20.0s)
+[44/59] OK  SplitABC (20.9s)
+[45/59] OK  Triangle (23.7s)
+[46/59] OK  TriangleForward (26.1s)
+[47/59] OK  TriangleStep (21.9s)
+[48/59] OK  WeightedOctic (18.5s)
+[49/59] OK  Transfer (24.5s)
+[50/59] OK  FareyStar (22.6s)
+[51/59] OK  InteriorABC (20.8s)
+[52/59] OK  NewtonOctic (19.5s)
+[53/59] OK  Pythagorean (25.7s)
+[54/59] OK  Reverse (20.6s)
+[55/59] OK  Equivalence (17.4s)
+[56/59] OK  PullbackRadical (19.9s)
+[57/59] OK  DeepTransfer (41.6s)
+[58/59] OK  TriangleKernel (26.2s)
+[59/59] OK  Forward (16.3s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
-[PowerPairs]
-  'ABCFanout.PowerPairs.radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.PowerPairs.classicalABC_of_powered' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[BalancedPower]
-  'ABCFanout.BalancedPower.balanced_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.BalancedPower.radical_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.BalancedPower.balanced_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.BalancedPower.classicalABC_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[Cubic]
-  'Cubic.identity' depends on axioms: [propext, Quot.sound]
-  'Cubic.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[Budget]
-  'SourceBudget.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[CyclotomicOrder]
-  'ABCFanout.CyclotomicOrder.prime_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[FreyTransfer]
-  'ABCFanout.FreyTransfer.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.FreyTransfer.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.FreyTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[CarrierABC]
-  'ABCFanout.CarrierABC.restrictedAt_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.CarrierABC.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.CarrierABC.restricted_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[PythagoreanABCTransfer]
-  'Iut.ProofWork.Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[PythagoreanABC]
-  'Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[CuspConsecutiveABC]
-  'Iut.ProofWork.CuspConsecutiveABC.radical_fourth_power_input' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Iut.ProofWork.CuspConsecutiveABC.cuspABC_iff_consecutiveABC' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[CyclotomicAddition]
-  'CyclotomicAddition.addition' depends on axioms: [propext]
-  'CyclotomicAddition.difference' depends on axioms: [propext]
-  'CyclotomicAddition.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[TriangleStep]
-  'ABCFanout.TriangleStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[DeepTransfer]
-  'ABCFanout.DeepTransfer.Triple.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.DeepTransfer.variable_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.DeepTransfer.classicalABC_iff_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Iut.Abc.Classical]
+  replaying Iut.Abc.Classical
 
 [Triangle]
   'Triangle.identities' depends on axioms: [propext]
@@ -119,17 +73,117 @@ Axiom and compiler output per module (deterministic order):
   'Triangle.gcd_dvd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Triangle.radical_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
   'Triangle.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Triangle
 
 [Reverse]
   'Triangle.to_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Reverse
 
 [TriangleForward]
   'TriangleForward.identity' depends on axioms: [propext, Quot.sound]
   'TriangleForward.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TriangleForward.of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TriangleForward
 
 [Equivalence]
   'Triangle.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Equivalence
+
+[Pythagorean]
+  'Pythagorean.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Pythagorean.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Pythagorean
+
+[FreshFactor]
+  'FreshFactor.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FreshFactor.kernel_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FreshFactor.kernel_and_square_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying FreshFactor
+
+[TriangleKernel]
+  'TriangleKernel.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TriangleKernel.radical_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TriangleKernel.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TriangleKernel.cap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TriangleKernel.triangle_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TriangleKernel.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TriangleKernel
+
+[PythagoreanABCTransfer]
+  'Iut.ProofWork.Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PythagoreanABCTransfer
+
+[PythagoreanABC]
+  'Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PythagoreanABC
+
+[PythagoreanABCEndpoint]
+  'Iut.ProofWork.Pythagorean.linear_bound_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Iut.ProofWork.Pythagorean.no_linear_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PythagoreanABCEndpoint
+
+[CuspConsecutiveABC]
+  'Iut.ProofWork.CuspConsecutiveABC.radical_fourth_power_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Iut.ProofWork.CuspConsecutiveABC.cuspABC_iff_consecutiveABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying CuspConsecutiveABC
+
+[TransferPairs]
+  'ABCFanout.TransferPairs.common_aux_dvd_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.TransferPairs.classicalABC_of_sparseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TransferPairs
+
+[TriangleStep]
+  'ABCFanout.TriangleStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TriangleStep
+
+[DeepTransfer]
+  'ABCFanout.DeepTransfer.Triple.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.DeepTransfer.variable_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.DeepTransfer.classicalABC_iff_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying DeepTransfer
+
+[PowerPairs]
+  'ABCFanout.PowerPairs.radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.PowerPairs.classicalABC_of_powered' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PowerPairs
+
+[BalancedPower]
+  'ABCFanout.BalancedPower.balanced_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.BalancedPower.radical_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.BalancedPower.balanced_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.BalancedPower.classicalABC_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying BalancedPower
+
+[CyclotomicOrder]
+  'ABCFanout.CyclotomicOrder.prime_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying CyclotomicOrder
+
+[FreyTransfer]
+  'ABCFanout.FreyTransfer.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.FreyTransfer.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.FreyTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying FreyTransfer
+
+[CarrierABC]
+  'ABCFanout.CarrierABC.restrictedAt_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.CarrierABC.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.CarrierABC.restricted_iff_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying CarrierABC
+
+[OddSumTransfer]
+  'ABCFanout.OddSumTransfer.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.OddSumTransfer.classicalABC_iff_positiveSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying OddSumTransfer
+
+[QuarticForm]
+  'ABCFanout.QuarticForm.classicalABC_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.QuarticForm.fourPoint_no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.QuarticForm.classicalABC_iff_fourPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.QuarticForm.integerABC_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.QuarticForm.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.QuarticForm.classicalABC_iff_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying QuarticForm
 
 [SplitSextic]
   'ABCFanout.SplitSextic.boundary_gcd' depends on axioms: [propext, Quot.sound]
@@ -140,51 +194,25 @@ Axiom and compiler output per module (deterministic order):
   'ABCFanout.SplitSextic.normalize' depends on axioms: [propext]
   'ABCFanout.SplitSextic.boundary' depends on axioms: [propext, Quot.sound]
   'ABCFanout.SplitSextic.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SplitSextic
 
 [SplitABC]
   'ABCFanout.SplitSextic.integerABC_iff_sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ABCFanout.SplitSextic.integerABC_iff_logSextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SplitABC
+
+[InteriorABC]
+  'ABCFanout.SplitSextic.integerABC_iff_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.SplitSextic.interior_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ABCFanout.SplitSextic.integerABC_iff_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying InteriorABC
 
 [FareyStar]
   'ABCFanout.FareyStar.actual_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ABCFanout.FareyStar.integerABC_iff_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ABCFanout.FareyStar.star_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ABCFanout.FareyStar.star_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[FreshFactor]
-  'FreshFactor.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'FreshFactor.kernel_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'FreshFactor.kernel_and_square_part' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[WeightedOctic]
-  'WeightedOctic.quotient_identity' depends on axioms: [propext, Quot.sound]
-  'WeightedOctic.exact_double' depends on axioms: [propext, Quot.sound]
-  'WeightedOctic.weighted_identity' depends on axioms: [propext, Quot.sound]
-  'WeightedOctic.quotient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'WeightedOctic.scaled_gcd' depends on axioms: [propext, Quot.sound]
-  'WeightedOctic.raw_height' depends on axioms: [propext, Quot.sound]
-
-[NewtonOctic]
-  'NewtonOctic.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'NewtonOctic.not_dvd_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'NewtonOctic.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[PullbackRadical]
-  'PullbackRadical.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PullbackRadical.squarePart_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PullbackRadical.classicalABC_of_firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[Forward]
-  'PullbackRadical.firstStep_of_classicalABC' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'PullbackRadical.classicalABC_iff_firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[QuarticForm]
-  'ABCFanout.QuarticForm.classicalABC_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.QuarticForm.fourPoint_no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.QuarticForm.classicalABC_iff_fourPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.QuarticForm.integerABC_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.QuarticForm.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.QuarticForm.classicalABC_iff_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying FareyStar
 
 [TraceTwo]
   'ABCFanout.TraceTwo.pell_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -197,38 +225,47 @@ Axiom and compiler output per module (deterministic order):
   'ABCFanout.TraceTwo.quartic_factors' depends on axioms: [propext, Quot.sound]
   'ABCFanout.TraceTwo.common_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ABCFanout.TraceTwo.integerABC_iff_fourMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TraceTwo
 
 [GroupDouble]
   'ABCFanout.TraceTwo.double_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying GroupDouble
 
-[InteriorABC]
-  'ABCFanout.SplitSextic.integerABC_iff_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.SplitSextic.interior_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.SplitSextic.integerABC_iff_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WeightedOctic]
+  'WeightedOctic.quotient_identity' depends on axioms: [propext, Quot.sound]
+  'WeightedOctic.exact_double' depends on axioms: [propext, Quot.sound]
+  'WeightedOctic.weighted_identity' depends on axioms: [propext, Quot.sound]
+  'WeightedOctic.quotient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'WeightedOctic.scaled_gcd' depends on axioms: [propext, Quot.sound]
+  'WeightedOctic.raw_height' depends on axioms: [propext, Quot.sound]
+  replaying WeightedOctic
 
-[SeedDenominator]
-  'SeedDenominator.no_odd_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'SeedDenominator.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+[NewtonOctic]
+  'NewtonOctic.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'NewtonOctic.not_dvd_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'NewtonOctic.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying NewtonOctic
 
-[IsogenyDenominator]
-  'IsogenyDenominator.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'IsogenyDenominator.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'IsogenyDenominator.loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'IsogenyDenominator.radical_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'IsogenyDenominator.four_isogeny_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PullbackRadical]
+  'PullbackRadical.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PullbackRadical.squarePart_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PullbackRadical.classicalABC_of_firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PullbackRadical
 
-[OddSumTransfer]
-  'ABCFanout.OddSumTransfer.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.OddSumTransfer.classicalABC_iff_positiveSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Forward]
+  'PullbackRadical.firstStep_of_classicalABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PullbackRadical.classicalABC_iff_firstStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Forward
 
-[Pythagorean]
-  'Pythagorean.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Pythagorean.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Cubic]
+  'Cubic.identity' depends on axioms: [propext, Quot.sound]
+  'Cubic.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Cubic
 
-[PythagoreanABCEndpoint]
-  'Iut.ProofWork.Pythagorean.linear_bound_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Iut.ProofWork.Pythagorean.no_linear_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SquareSlice]
+  'SquareSlice.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SquareSlice.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SquareSlice
 
 [RationalSlice]
   'RationalSlice.integral_root' depends on axioms: [propext, Quot.sound]
@@ -238,52 +275,66 @@ Axiom and compiler output per module (deterministic order):
   'RationalSlice.radical_support' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RationalSlice.intermediate_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RationalSlice.output_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[Restricted]
-  'Restricted.support' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Restricted.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Restricted.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'Restricted.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[SquareSlice]
-  'SquareSlice.second' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'SquareSlice.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying RationalSlice
 
 [Transfer]
   'RationalSlice.Transfer.of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RationalSlice.Transfer.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RationalSlice.Transfer.output' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RationalSlice.Transfer.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Transfer
 
-[TransferPairs]
-  'ABCFanout.TransferPairs.common_aux_dvd_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'ABCFanout.TransferPairs.classicalABC_of_sparseTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CyclotomicAddition]
+  'CyclotomicAddition.addition' depends on axioms: [propext]
+  'CyclotomicAddition.difference' depends on axioms: [propext]
+  'CyclotomicAddition.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying CyclotomicAddition
 
-[TriangleKernel]
-  'TriangleKernel.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'TriangleKernel.radical_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'TriangleKernel.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'TriangleKernel.cap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'TriangleKernel.triangle_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-  'TriangleKernel.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Restricted]
+  'Restricted.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Restricted.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Restricted.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'Restricted.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Restricted
+
+[Budget]
+  'SourceBudget.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Budget
+
+[SeedDenominator]
+  'SeedDenominator.no_odd_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SeedDenominator.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SeedDenominator
+
+[IsogenyDenominator]
+  'IsogenyDenominator.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IsogenyDenominator.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IsogenyDenominator.loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IsogenyDenominator.radical_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'IsogenyDenominator.four_isogeny_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying IsogenyDenominator
 
 [MordellQCurve]
   'MordellQCurve.discriminant_eq' depends on axioms: [propext, Quot.sound]
   'MordellQCurve.j_invariant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
   'MordellQCurve.q_curve_isomorphism' depends on axioms: [propext, Quot.sound]
+  replaying MordellQCurve
 
 [RebalancedGlobalCount]
   'RebalancedGlobalCount.product_bound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RebalancedGlobalCount.rebalanced_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
   'RebalancedGlobalCount.four_triple_primitive_additions' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying RebalancedGlobalCount
 
 [HeightLowerBoundED]
   'HeightLowerBoundED.squarefree_dvd_of_isSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
   'HeightLowerBoundED.height_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'HeightLowerBoundED.two_isogeny_to_congruent_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying HeightLowerBoundED
 
 [BalancedPadicLattice]
   'BalancedPadicLattice.balanced_level_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying BalancedPadicLattice
 
 [BennettSkinnerFrey]
   'BennettSkinnerFrey.bs_c4' depends on axioms: [propext]
@@ -297,6 +348,7 @@ Axiom and compiler output per module (deterministic order):
   'BennettSkinnerFrey.frey_two_clears_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
   'BennettSkinnerFrey.surface_threshold_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
   'BennettSkinnerFrey.surface_two_gives_full_abc_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying BennettSkinnerFrey
 
 [BenchmarkDescent]
   'BenchmarkDescent.twist_coefficients' depends on axioms: [propext, Quot.sound]
@@ -304,6 +356,7 @@ Axiom and compiler output per module (deterministic order):
   'BenchmarkDescent.rationalModel_discriminant' depends on axioms: [propext, Quot.sound]
   'BenchmarkDescent.rationalModel_j' depends on axioms: [propext, Classical.choice, Quot.sound]
   'BenchmarkDescent.exceptional_prime_bounds_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying BenchmarkDescent
 
 [QuarticBenchmark]
   'QuarticBenchmark.controls_repeat' depends on axioms: [propext, Quot.sound]
@@ -325,6 +378,7 @@ Axiom and compiler output per module (deterministic order):
   'QuarticBenchmark.correspondence_divisibility' depends on axioms: [propext]
   'QuarticBenchmark.rational_tame_descent' depends on axioms: [propext, Quot.sound]
   'QuarticBenchmark.mordell_point' depends on axioms: [propext]
+  replaying QuarticBenchmark
 
 [PellIndex]
   'PellIndex.congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -333,15 +387,18 @@ Axiom and compiler output per module (deterministic order):
   'PellIndex.prime_order_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellIndex.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellIndex.support_examples' depends on axioms: [propext]
+  replaying PellIndex
 
 [IsogenySieve]
   'IsogenySieve.all_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying IsogenySieve
 
 [DescentAlgebra]
   'QCurveDescent.gaussian_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
   'QCurveDescent.dihedral_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
   'QCurveDescent.symmetric_gaussian_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
   'QCurveDescent.twisting_adjoint' depends on axioms: [propext]
+  replaying DescentAlgebra
 
 [Exponents]
   'QCurveDegree.stable_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -349,6 +406,7 @@ Axiom and compiler output per module (deterministic order):
   'QCurveDegree.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
   'QCurveDegree.standard_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
   'QCurveDegree.discrepancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Exponents
 
 [Scalar]
   'ScalarBudget.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -365,16 +423,51 @@ Axiom and compiler output per module (deterministic order):
   'ScalarBudget.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ScalarBudget.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
   'ScalarBudget.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying Scalar
 
 [LocalObstruction]
   'CongruenceReview.twoDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
   'CongruenceReview.threeDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying LocalObstruction
 
 [PrescribedFactor]
   'PrescribedFactor.exact_at_13' depends on axioms: [propext, Quot.sound]
   'PrescribedFactor.exact_class' depends on axioms: [propext, Quot.sound]
   'PrescribedFactor.small_points' depends on axioms: [propext]
   'PrescribedFactor.isolates_every_degree' depends on axioms: [propext]
+  replaying PrescribedFactor
+
+[OldPacket]
+  'OldPacket.descending_clearer' depends on axioms: [propext]
+  'OldPacket.descending_on_image' depends on axioms: [propext]
+  'OldPacket.meets_of_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OldPacket.twist_clearers_iff' depends on axioms: [propext]
+  'OldPacket.old_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying OldPacket
+
+[RamifiedTwist]
+  'RamifiedTwist.numericExceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RamifiedTwist.normalized_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RamifiedTwist.mordell_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RamifiedTwist.rational_frey_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RamifiedTwist.frey_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RamifiedTwist.exponent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying RamifiedTwist
+
+[ShimuraDegree]
+  'ShimuraFactor.oddPrimeValuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShimuraFactor.atThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShimuraFactor.atSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShimuraFactor.degreeFactors' depends on axioms: [propext, Quot.sound]
+  replaying ShimuraDegree
+
+[PrimeSupport]
+  'PrimeSupport.odd_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeSupport.all_bins' does not depend on any axioms
+  'PrimeSupport.bin_sizes' does not depend on any axioms
+  'PrimeSupport.fixed_numerator' depends on axioms: [propext]
+  'PrimeSupport.reduced_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PrimeSupport
 
 ========================================================================
-ALL 55 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 239.3s.
+ALL 59 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 199.7s.

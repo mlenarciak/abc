@@ -1,56 +1,52 @@
-# Quartic-Twist Modular-Degree Reduction, Exact Polarization Identity, and the $(2,2,\infty)$ Bennett–Skinner Frey Curve
+# A modular-degree criterion for the Mordell benchmark
 
-This note summarizes the latest verified theorems and obstructions on the Mordell benchmark
-$$x = 29^b, \qquad b = 227 + 256j \quad (j \ge 0), \qquad 169x^2 + 1 = DY^2 \quad (D = 2d \text{ squarefree}),$$
-where an exceptional prime $p^2 \mid 169x^2 + 1$ with $p^4 \ge x^3$ forces $D^2 \le 170^2 x$ (certified in [`lean/BenchmarkDescent.lean`](../lean/BenchmarkDescent.lean)). **Current status:** all reductions below are conditional on an open pointwise modular-degree upper bound; full integer `abc` and benchmark finiteness remain open.
+Let $j\ge0$, $b=227+256j$, $x=29^b$ and $z=(13x)^2$. Write $z+1=DY^2$ with $D$ positive squarefree and $Y>0$, and put $d=D/2$. Here $D\equiv2\pmod8$, and every prime dividing $d$ is $1\pmod4$ and prime to $2\cdot3\cdot13\cdot29$. Call an index exceptional if some prime $p$ satisfies $p^2\mid z+1$ and $p^4\ge x^3$. Such an index satisfies $D^2\le170^2x$. Indeed $p\mid Y$, whence $Dp^2\le169x^2+1\le170x^2$. Square and use $p^4\ge x^3$. Thus any uniform $D\gg x^{1/2+\eta}$ with fixed $\eta>0$ proves finiteness of the exceptional indices. [Lean proof](../lean/BenchmarkDescent.lean)
 
----
+**A sufficient conditional bound.** For the quadratic twist $B^{(d)}$ defined below, let $\delta_{1,N}$ be the modular degree of its optimal elliptic quotient of $J_0(N)$, with $N=96512d^2$. If some fixed $\theta<11/4$ satisfies $\delta_{1,N}\ll_\varepsilon N^{\theta+\varepsilon}$ on this progression for every $\varepsilon>0$, the exceptional indices are finite. The same criterion holds for the optimal quotient degree $\delta_{377,256d^2}$ of the corresponding Shimura Jacobian. Both upper bounds are open. At exponent two the rational curve comparison would give $D\gg_\varepsilon x^{2-\varepsilon}$ on this progression. [Lean exponent transfer](../lean/RamifiedTwist.lean) · [Endpoint calculation](13-prime-support.md)
 
-## 1. Exact Polarization Identity and Quartic-Twist Reduction on the Cube-Section Curve $E_0$
+## Local data and the two elliptic curves
 
-For $b = 3m + t$ ($t \in \{0,1,2\}$, $W = 29^m$, $c = 13\cdot 29^t$, $u = 13x = cW^3$), twisting the Mordell $\mathbb{Q}$-curve $E_1 / \mathbb{Q}(\sqrt D)$ ([`lean/MordellQCurve.lean`](../lean/MordellQCurve.lean)) by $\sqrt D$ gives the rational elliptic curve
-$$E_0/\mathbb{Q} : y^2 = x^3 - 3c^2 W^2 D x + 2c^2 Y D^2, \qquad N_0 = 2^8 3^{f_3} 13^2 29^{f_{29}} d^2.$$
-Every odd prime $p \mid d$ satisfies $p \equiv 1 \pmod 4$ and Kodaira type $\mathrm{III}$ on $E_0$. Twisting $f_{E_0}$ by a primitive quartic character $\chi$ of conductor $d$ drops the level to $N' = N_0/d$ with nebentypus $\chi^2$ and coefficient field $\mathbb{Q}(i)$.
+Take $B:y^2=X^3+2YDX^2+zDX$. Direct substitution gives
+$$
+\Delta_B=64z^2D^3,\qquad c_4=16D(z+4),\qquad j(B)=64(z+4)^3/z^2.
+$$
+At 13 and 29, $c_4$ is a unit and the fibers are multiplicative of types $I_4,I_{4b}$. At $p\mid d$, $v_p(\Delta)=3$ and $v_p(c_4)=1$, giving type III. This includes $p\mid\gcd(D,Y)$. For instance, at $b=5603$, $z+1\equiv375\pmod{625}$, so $5$ divides both. At 2 the singular point is the origin, $v_2(a_6)\ge2$ and $v_2(b_8)=2$. Tate's algorithm gives type III, and Ogg's formula gives conductor exponent $9+1-2=8$. Everywhere else the discriminant is a unit. The displayed equation is minimal at the multiplicative primes by $c_4$, and elsewhere by $v_p(\Delta)<12$. This proves $N=2^8\cdot13\cdot29\,d^2$. [Lean invariant identities](../lean/BennettSkinnerFrey.lean) · [Tate algorithm, Cremona, Chapter III, §3.2](https://johncremona.github.io/book/fulltext/chapter3.pdf) · [Eight factored examples](../scripts/ramified_twist.gp)
 
-- **No rational prime isogenies (`lean/IsogenySieve.lean`):** Eight auxiliary primes $\{7, 17, 37, 61, 67, 97, 193, 257\}$ exclude all $12$ primes on Mazur's list uniformly for every $j \ge 0$. Together with coprime imaginary trace witnesses (`lean/QuarticBenchmark.lean`) and commutant/descent algebra (`lean/DescentAlgebra.lean`), the optimal abelian surface $A$ of $J_{\ker\chi^2}(N')$ is $\mathbb{Q}$-isomorphic to the rotation twist $B = (E_0^2)^\chi$, with $\operatorname{End}_{\mathbb{Q}}(A) = \mathbb{Z}[i]$ and exact relative height $h_{\mathbb{Q}}(A) = 2h_{\mathbb{Q}}(E_0)$.
-- **Exact modular-exponent identity:** Letting $n$ be the Agashe–Ribet–Stein modular exponent (polarization type $(n,n)$, Magma degree $n^2$, full polarization degree $n^4$), $\delta_0$ the optimal elliptic modular degree of $E_0$, $c_E$ its Manin constant, and $m = a^2 + b^2$ the Néron differential index in the saturated rational Fourier plane:
-  $$c_E^2\,\varphi(d)\,n = m\,\delta_0, \qquad m \mid c_E^2 d\varphi(d)^2,$$
-  with $v_q(m) = 0$ for all $q \notin \{2,3,13,29\}$ (and $v_{29}(m) = 0$ on the cube class $t = 0$). Independently confirmed via integral Farey cohomology at four $d=5$ controls $N' \in \{80, 90, 110, 140\}$ in [`scripts/voice_surface_controls.py`](../scripts/voice_surface_controls.py) (including singleton-class additive $\mathrm{IV}^*$ at $2^2\parallel 140$ giving $n = 36 = 144/4$ and $m/c_E^2 = 1$).
-- **Conditional threshold (`lean/Exponents.lean`, `lean/QuarticBenchmark.lean`):** On $E_0$, $h_{\mathrm{st}}(E_1) = \frac16\log x - \frac12\log\log x + O(1)$, giving thresholds $\theta_0 < 19/12$ on $X_0(N_0)$ over $\mathbb{Q}$ and $\theta < 13/6$ on $n \ll_\varepsilon (N')^{\theta+\varepsilon}$ (with $n/m \gg (N')^{13/6}/(\log N')^2$ on benchmark exceptions).
+The positive odd fundamental discriminant $d$ gives an unramified character away from $d$. At $p\mid d$ twisting raises $v_p(\Delta)$ from 3 to 9, giving a minimal type III* equation and the same conductor exponent 2. At other primes the minimal discriminant valuation is preserved by unramified twisting, as can be checked after unramified base change of Néron models. Thus $B^{(d)}$ has the same $N$ and its minimal discriminant is $d^6\Delta_B$. Write $P(f)$ for the unaveraged squared Petersson norm, $\Omega$ for the Euclidean covolume of the minimal Néron period lattice and $\beta(E)=\delta_E/c_E^2$ for the degree to the **specified** curve divided by its squared Manin constant. The twisted Fourier coefficients have the same absolute values at all indices: both primitive Euler factors at $p\mid d$ equal one. Rankin–Selberg unfolding at equal level gives equal $P$. The complex twist rescales the minimal differential by $1/\sqrt d$ in absolute value, hence $\Omega(B^{(d)})=\Omega(B)/d$. Integrating the area form gives
+$$
+\beta(E)=4\pi^2P(f_E)/\Omega(E),\qquad \beta(B^{(d)})=d\,\beta(B).
+$$
+The second equality refers to these two equations. The corresponding optimal degrees require the isogeny and Manin factors. [Esparza-Lozano–Pastén, Lemma 2.3 and (2.4)](https://www.ams.org/proc/2021-149-06/S0002-9939-2021-15376-8/S0002-9939-2021-15376-8.pdf#page=3) · [Full-level congruence exponents](10-projectors-and-twists.md)
 
----
+## Size and threshold
 
-## 2. Sharper Conditional Reduction: The $(2,2,\infty)$ Bennett–Skinner Frey Curve $E_{\mathrm{BS},0}$
+At $j(B)\to+\infty$, the modular identities $j=q^{-1}+O(1)$ and $\Delta_{\rm an}=q(1+O(q))$ give $\Omega\sim2\pi\log j/\sqrt{|c_4|}$ for the indicated minimal differential. Thus
+$$
+\Omega(B)\sim\frac{\pi}{\sqrt2}\frac{\log(13x)}{13x\sqrt d}.
+$$
+For the primitive unitary symmetric square $L=L(1,\operatorname{Sym}^2 B)$, the Rankin–Selberg residue gives $P(f_B)\asymp d^2 L\,\varphi(d)/d$. At $p\mid d$ the two order-four inertia characters are distinct and Frobenius fixes them individually since $p\equiv1\pmod4$. The cross-product is the one-dimensional invariant with normalized Frobenius eigenvalue one. The local coefficient-square series is 1. Its correction relative to $\zeta(s)L(s,\operatorname{Sym}^2 B)/\zeta(2s)$ is $(1-p^{-s})/(1+p^{-s})$. The level-volume multiplier $1+1/p$ leaves $1-1/p$. The factors at the three fixed bad primes are bounded above and away from zero. The curve is non-CM by multiplicative reduction. Watkins gives $L\gg1/\log(2N)$, and the degree-three edge bound gives $L\ll_\varepsilon N^\varepsilon$ (fixed archimedean parameters and symmetric-square conductor polynomial in $N$). [Watkins, Lemma 3.4 and §§3–4](https://arxiv.org/pdf/math/0408126#page=8) · [Li, Theorem 2](https://arxiv.org/pdf/0904.0850#page=7)
 
-Instead of absorbing $x^2$ into a cube, twisting the $(2,2,\infty)$ Bennett–Skinner $\mathbb{Q}$-curve $y^2 = x(x^2 + 2Y\sqrt D\,x + z)$ ($z = 169\cdot 29^{2b}$, $z+1 = DY^2$) directly by $\sqrt D$ produces the globally minimal rational curve
-$$E_{\mathrm{BS},0}/\mathbb{Q} : \qquad y^2 = x^3 + 2YDx^2 + zDx,$$
-for every $b \ge 1$. It has good reduction at 3 and at each $p\mid Y$ with $p\nmid D$. A prime common to $D$ and $Y$ has type III. For example $b=5603=227+256\cdot21$ gives $z+1\equiv375\pmod{625}$, so 5 divides both.
+Consequently the two-sided estimates, with arbitrarily small losses in the exponent of $d$, are
+$$
+\beta(B)=d^{5/2+o(1)}\frac{x}{\log(2x)},\qquad
+\beta(B^{(d)})=d^{7/2+o(1)}\frac{x}{\log(2x)} .
+$$
+Each isogeny class on the progression has two members linked by a 2-isogeny, as shown below. Néron differential multipliers of the isogeny and its dual are integers with product 2. Their period areas differ by a factor in $[1/2,2]$, so the two-sided estimates apply to the **normalized** optimal degree too. The actual optimal degree is at least this normalized value by Manin integrality. [Esparza-Lozano–Pastén, Lemma 2.3](https://www.ams.org/proc/2021-149-06/S0002-9939-2021-15376-8/S0002-9939-2021-15376-8.pdf#page=3)
 
-Certified in [`lean/BennettSkinnerFrey.lean`](../lean/BennettSkinnerFrey.lean) and verified in PARI/GP via [`scripts/voice_bs_check.gp`](../scripts/voice_bs_check.gp):
+For $k=5/2$ or $7/2$, the assumed upper bound yields $x/\log(2x)\ll_\varepsilon d^{2\theta-k+\varepsilon}$. At an exceptional index $x\ge(2d/170)^2$, and $x/\log(2x)$ is eventually increasing. Thus the respective degree lower exponents on exceptional indices are $9/4$ and $11/4$ in $N$. The fields on the progression are distinct, so $d$ tends to infinity. Alternatively the assumed bound itself bounds $x$ for bounded $d$. At $\theta=2$ on the twist, absorbing $\log(2x)\ll_\alpha x^\alpha$ gives $D\gg_\varepsilon x^{2-\varepsilon}$. Conversely, if $D\gg x^s$ with $s>1/2$, the two-sided formula gives $\beta(B^{(d)})\ll_\varepsilon N^{7/4+1/(2s)+\varepsilon}$, a strict saving below $11/4$. Thus for the **normalized** degree a strict power saving is equivalent to the target cofactor growth. Passing to the actual degree in this converse would require control of the Manin constant. All moving primes have additive reduction, so a semistable-only upper bound would require a further argument. [Concrete exceptional-prime inequality in Lean](../lean/RamifiedTwist.lean) · [Distinct fields](12-supported-pell-units.md)
 
-1. **Exact invariants (`bs_c4`, `bs_discriminant`, `bs_j_invariant`, `bs_dual_discriminant`):**
-   $$\Delta_{\min}(E_{\mathrm{BS},0}) = +2^9\cdot 13^4\cdot 29^{4b}\cdot d^3 > 0, \qquad c_4 = 16D(z+4), \qquad j = \frac{64(z+4)^3}{z^2}.$$
-   Exact $b$-independent conductors before and after the same quartic twist $\chi$ (Kodaira type $\mathrm{III}$ at $2$ and every $p\mid d$, good at $3$ and at $p\mid Y$ with $p\nmid D$, Steinberg $\mathrm{I}_4, \mathrm{I}_{4b}$ at $13, 29$):
-   $$N_{\mathrm{BS},0} = 2^8\cdot 13\cdot 29\cdot d^2 = \mathbf{96{,}512\,d^2}, \qquad N'_{\mathrm{BS}} = \mathbf{96{,}512\,d}.$$
-2. **Exact rational isogeny class of size $2$ (`bs_no_extra_two_torsion`, `odd_mazur_excluded_all_j`):**
-   $(0,0)$ generates a $2$-isogeny to $\widehat E_{\mathrm{BS},0}: y^2 = x^3 - 4YDx^2 + 4Dx$ ($\Delta_{\min} = +2^{15}\cdot 13^2\cdot 29^{2b}\cdot d^3$, $\operatorname{area}(\widehat E_{\mathrm{BS},0}) = \frac12\operatorname{area}(E_{\mathrm{BS},0})$). Since $D > 1$ is squarefree, neither $4D$ nor $16zD$ is a square, ruling out full $2$-torsion and rational $4$-isogenies on both curves. Just **three** primes $\{7, 17, 257\}$ ($29^{512} \equiv 1 \pmod q$, independent of $j$) exclude all $11$ odd primes on Mazur's list uniformly for every $j \ge 0$.
-3. **Threefold height gain and relaxed conditional thresholds (`rational_threshold_nine_quarters`, `frey_two_clears_benchmark`, `surface_threshold_seven_halves`, `surface_two_gives_full_abc_exponent`):**
-   $$\operatorname{area}(E_{\mathrm{BS},0}) = \left(\frac{\pi}{\sqrt 2} + o(1)\right)\frac{\log(13x)}{13x\sqrt d}, \qquad 2h_{\mathbb{Q}}(E_{\mathrm{BS},0}) = \log x + \frac12\log d - \log\log x + O(1).$$
-   - **Directly on $X_0(96512 d^2)$ over $\mathbb{Q}$ (no abelian surface needed):**
-     $$\delta_0(E_{\mathrm{opt}}) \gg \frac{N_{\mathrm{BS},0}^{9/4}}{(\log N_{\mathrm{BS},0})^2 \log\log N_{\mathrm{BS},0}}$$
-     on benchmark exceptions. Thus **$\theta_0 < 9/4$** settles the benchmark directly over $\mathbb{Q}$ — in particular, **Frey's classical rational conjecture $\delta_0 \ll_\varepsilon N^{2+\varepsilon}$ clears the benchmark with $N^{1/4}$ room to spare** and yields $D \gg_\varepsilon x^{2/3-\varepsilon}$.
-   - **On the quartic-twist surface $A_{\mathrm{BS}}$ of $J_{\ker\chi^2}(96512 d)$:** With bounded imaginary Fourier gcd ($b\mid 2$ for $j\equiv 0,1\pmod 3$ via $q=61$, $b\mid 4$ for $j\equiv 2\pmod 3$ via $(67,577)$),
-     $$\mu(A_{\mathrm{BS}}) \gg \frac{(N'_{\mathrm{BS}})^{7/2}}{(\log N'_{\mathrm{BS}})^{O(1)}}$$
-     on benchmark exceptions, relaxing the surface threshold from $13/6$ to **$\theta < 7/2$** (with $\theta = 2$ yielding full `abc` strength $D \gg_\varepsilon x^{2-\varepsilon}$).
+## Exactly what the two multiplicative primes remove
 
----
+For $B$ and separately for $B^{(d)}$, put $a=\delta_{1,N}$ and $h=\delta_{377,256d^2}$. These are the polarization scalars of their respective optimal elliptic quotients. On the full progression,
+$$
+v_\ell(a)=v_\ell(h)+v_\ell(b)\quad(\ell\text{ odd prime}),\qquad b/8\le a/h\le16b .
+$$
+The point $(0,0)$ gives a 2-isogeny from $B$ to $\widehat B:y^2=X^3-4YDX^2+4DX$. Their quadratic factors have discriminants $4D,16zD$, respectively. Both are nonsquares, so the dual curve also has just one rational order-two point. A cyclic rational 4-isogeny would require a second order-two subgroup on the quotient. For each odd prime on Mazur's list, one of $7,17,257$ is good with irreducible Frobenius characteristic polynomial modulo that prime. The finite check is independent of the twist sign. The proxy $Y=1,D=z+1$ differs by the local unit twist $Y$ at each test prime. Periodicity of $29^{512}$ propagates the check to every $j$. Rational twists preserve stable lines. Cancelling full prime torsion from a noncyclic isogeny leaves a cyclic isogeny, so these two vertices exhaust the rational isogeny class. [Square and Frobenius certificates](../lean/BennettSkinnerFrey.lean) · [Mazur, Theorem 1](https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf)
 
-## 3. Exact Pell Index One, Gauss-Genus Sharpening, and Verified Obstructions
+Write $A_1,A_{377}$ for the two optimal targets, possibly different vertices, and $c_p$ for the **geometric** component order. Pastén's Proposition 6.13 applies with arbitrary $M$ coprime to 377 and gives
+$$
+a/h = \frac{c_{29}(A_1)c_{13}(A_{377})}{i_{29}^2 j_{13}^2}.
+$$
+The dual discriminant is $4096zD^3$ and its $c_4$ is a unit at 13 and 29. Thus $c_{29}(A_1)\in\{2b,4b\}$ and $c_{13}(A_{377})\in\{2,4\}$, also after the unramified local twist. The cokernel order $j_{13}$ divides $c_{13}(A_{377})$. The proof of Lemma 6.14 shows its cyclic image counterpart $i_{29}$ divides $r+1-a_r$ at every good $r$. At 3 and 7 one has $z=1$ and $DY^2=2$ in the residue field. For $B$ and its twist, the possible point counts at 3 are 2 and 6, and the count at 7 is always 8. Therefore $i_{29}\mid2$. All factors in the formula other than $b$ are powers of two. Also $c_{13}/j_{13}^2\ge1/c_{13}\ge1/4$, which proves the displayed bounds. Since $b=\log x/\log29$, the transfer removes one logarithm. [Pastén, Proposition 6.13 and proof of Lemma 6.14, pp. 30–31](https://arxiv.org/pdf/1705.09251#page=30) · [Lean point counts, component bounds and odd valuations](../lean/ShimuraDegree.lean)
 
-- **Pell index one (`lean/PellIndex.lean`) and Gauss-genus lower bound (`scripts/voice_bs_check.gp`):** For every $U = 13^a 29^b$ ($a,b \ge 0$) with $U^2 + 1 = DY^2$, $U + Y\sqrt D$ is the fundamental unit of $\mathbb{Z}[\sqrt D]$ (index $1$, regulator $R_D = \operatorname{arsinh} U$; extending the $a=1$ case, with sharpness counterexamples $7 = \operatorname{Re}((1+\sqrt 2)^3)$ and $41 = \operatorname{Re}((1+\sqrt 2)^5)$). Because $\operatorname{Norm}(U+Y\sqrt D) = -1$ gives $h_K = h_K^+$ and $\operatorname{disc}(K) = 4D = (+8)\prod_{p\mid d}(+p)$ has $\omega(d)+1$ positive prime discriminants, Gauss genus theory gives $2^{\omega(d)} \mid h_K$, sharpening the unconditional lower bound to
-  $$D \gg 4^{\omega(d)}\left(\frac{\log(2U)}{\log\log(3U)}\right)^2.$$
-- **Verified structural obstructions on the remaining upper bound:**
-  1. *Scalar / higher-rank `TwistedLattice` conservation (`lean/Scalar.lean`):* No rank-1 or small-rank lift ($\dim V \ll N^{1-\varepsilon}$) avoids exact index/Gram-volume cancellation on a single eigenline.
-  2. *No Jacquet–Langlands transfer along $d$:* Since $p\equiv 1\pmod 4 \implies \mu_4\subset\mathbb{Q}_p^\times$, both $f_0$ and $f_\chi$ are reducible principal series at every $p\mid d$.
-  3. *Adjoint-twist invariance and pure-newspace global Selmer obstruction (`scripts/voice_check.gp`, `lean/LocalObstruction.lean`, `lean/PrescribedFactor.lean`):* $\operatorname{Ad}^0(\rho_{f_\chi}) \cong \operatorname{Ad}^0(\rho_{E_0})$ leaves the Bloch–Kato adjoint Selmer group and inverse-period height factor untouched. At squarefree dropped level $N' = 905 = 5\cdot 181$ ($N_0 = 4525$, zero oldforms), the pair $E_1 = [1,0,1,-21,-37]$ ($\deg 352 = 2^5\cdot 11$) and $E_2 = [1,0,0,7,2]$ ($\deg 224 = 2^5\cdot 7$) share identical local Kodaira, Tamagawa, conductor, split-multiplicative $a_{181}=+1$, and $|\Delta|=22625$ invariants at every finite prime, full $\mathrm{GL}_2(\mathbb{F}_\ell)$ residual images, and Sturm-certified pure-newspace congruences $f_1 \equiv f^{(3)} \pmod{(11, y^2+1)}$ and $f_2 \equiv f^{(3)} \pmod{(7, y^2+1)}$, exhibiting a purely global Bloch–Kato adjoint Selmer prime $\ell=11$ invisible to local data and $L(1,\operatorname{Sym}^2)$ bounds.
-  4. *$29$-adic, $S$-unit, and spectral walls:* Direct and $\mathbb{Z}[i]$-lifted $29$-adic linear forms in logarithms remain locked at $h(K_4)R(K_4)\ll\sqrt D\log D$; on $t=0$, $E_{0,\mathbb{Z}_{29}}$ depends solely on $b$ independently of how $1+169\cdot 29^{6k}$ factors into $DY^2$; and Petersson/Kuznetsov trace formulas weight by $1/P(g) = (N')^{-1+o(1)}$, independent of $\operatorname{vol}(E_0)$.
+The earlier Mordell curve, its restriction of scalars and its quartic twist have different degrees and levels. Their conductors, characters and thresholds are given in the [Mordell and quartic comparison](14-mordell-quartic.md).

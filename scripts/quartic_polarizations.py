@@ -1,9 +1,9 @@
-"""Independent Farey cohomology & cup-product controls for N'=80, 90, 110, 140.
+"""Verify the four elliptic and Farey cup-product controls at levels 80 through 140.
 
-Verifies the exact identity c_E^2 * phi(d) * n = m * delta_0 on singleton-class
-targets with p=2 bad (N'=110 multiplicative I_11; N'=140 additive IV*) and
-tests non-singleton 2-isogeny targets (N'=80 additive at 2^4; N'=90 additive at 3^2).
+Requires Python 3, NumPy and PARI/GP. Set GP to the executable if it is
+outside PATH. ellmoddegree reports the normalized degree delta / c_E^2.
 """
+import ast
 import math
 import os
 import shutil
@@ -11,7 +11,7 @@ import subprocess
 import numpy as np
 
 
-def analyze_surface(N, hecke_poly_coeffs, target_label):
+def analyze_surface(N, hecke_poly_coeffs):
     units = [a for a in range(N) if math.gcd(a, N) == 1 and a % 5 in (1, 4)]
     labels, lookup = [], {}
     for c in range(N):
@@ -107,27 +107,64 @@ def analyze_surface(N, hecke_poly_coeffs, target_label):
     def gp(a):
         return '[' + ';'.join(','.join(map(str, row)) for row in a) + ']'
 
-    script = 'default(parisizemax, 1000000000);\n'
+    script = ''
     for name, a in [('C', np.vstack((closed, I[tree]))), ('U', constraints), ('M', cup2)]:
         script += name + '=' + gp(a) + ';\n'
     script += '''
 Z = matkerint(C); A = Z~ * M * Z / 2;
 V = matkerint(U); B = V~ * M * V / 2;
-print("H1_rank=", matsize(Z)[2], " det=", matdet(A), " | packet_rank=", matsize(V)[2], " SNF=", matsnf(B));
+print([matsize(Z)[2], matdet(A), matsize(V)[2], matsnf(B), denominator(A), denominator(B), A == -A~, B == -B~]);
 '''
-    exe = os.environ.get('GP') or shutil.which('gp')
-    out = subprocess.run([exe, '-q', '-f'], input=script, text=True, capture_output=True, check=True)
-    print(f"=== {target_label} ===")
-    print(f"cosets={len(labels)} edges={E} faces={len(tri)} cusps={len(pot)}")
-    print(out.stdout.strip(), flush=True)
+    return gp_vector(script)
+
+
+def gp_vector(script):
+    executable = os.environ.get("GP") or shutil.which("gp")
+    if not executable:
+        raise RuntimeError("Install PARI/GP or set GP to its executable")
+    run = subprocess.run(
+        [executable, "-fq", "-s", "256M"], input=script + "\n",
+        capture_output=True, text=True, check=True,
+    )
+    if run.stderr.strip():
+        raise RuntimeError(f"PARI reported: {run.stderr.strip()}")
+    # Missing, partial, or extra output cannot satisfy the expected vector.
+    return ast.literal_eval(run.stdout.strip())
+
+
+def verify(level, model, degree, size, rank, expected_traces):
+    primes = [p for p, _ in expected_traces]
+    elliptic = gp_vector(
+        f"E=ellinit({model}); P={primes}; "
+        "print([ellglobalred(E)[1],ellmoddegree(E),#ellisomat(E,,1)[1],"
+        "vector(#P,i,ellap(E,P[i]))])"
+    )
+    expected = [5*level, degree, size, [a for _, a in expected_traces]]
+    if elliptic != expected:
+        raise ValueError(f"Level {level}: elliptic data {elliptic}, expected {expected}")
+    polynomials = []
+    for p, a in zip(primes, elliptic[3]):
+        # A quartic character modulo 5 takes values ±i on 2 and 3.
+        if p % 5 in (2, 3):
+            polynomials.append((p, a*a, 0, 1))
+        elif p % 5 in (1, 4):
+            sign = 1 if p % 5 == 1 else -1
+            polynomials.append((p, -sign*a, 1, 0))
+        else:
+            raise ValueError("Hecke test requires a prime away from 5")
+    surface = analyze_surface(level, polynomials)
+    expected = [rank, 1, 4, [degree//4]*4, 1, 1, 1, 1]
+    if surface != expected:
+        raise ValueError(f"Level {level}: surface data {surface}, expected {expected}")
+    print(f"Level {level}: elliptic {elliptic}; Hecke (p,c0,c1,c2) {polynomials}; "
+          f"H1 rank {rank}, determinant 1, packet rank 4, Smith {surface[3]}", flush=True)
 
 
 if __name__ == "__main__":
-    analyze_surface(80, [(3, 4, 0, 1), (11, -4, 1, 0)],
-                    "N0=400->N'=80 | E=[0,-1,0,-3,2] (deg=16, deg/4=4, 2^4||80, isog_size=2)")
-    analyze_surface(90, [(7, 4, 0, 1), (11, 2, 1, 0)],
-                    "N0=450->N'=90 | E=[1,-1,0,-27,81] (deg=64, deg/4=16, 3^2||90, isog_size=4)")
-    analyze_surface(110, [(3, 9, 0, 1), (7, 1, 0, 1)],
-                    "N0=550->N'=110 | E=[1,-1,1,-15,87] (deg=176, deg/4=44, 2||110, singleton)")
-    analyze_surface(140, [(3, 9, 0, 1)],
-                    "N0=700->N'=140 | E=[0,0,0,-40,100] (deg=144, deg/4=36, 2^2||140 IV*, singleton)")
+    if not __debug__:
+        raise RuntimeError("Run without -O so Farey incidence assertions are checked")
+    verify(80, [0,-1,0,-3,2], 16, 2, 26, [(3,2),(11,4)])
+    verify(90, [1,-1,0,-27,81], 64, 4, 42, [(7,-2),(11,-2)])
+    verify(110, [1,-1,1,-15,87], 176, 1, 58, [(3,-3),(7,-1)])
+    verify(140, [0,0,0,-40,100], 144, 1, 74, [(3,-3)])
+    print("PASS: all four elliptic and integral Farey packet controls")

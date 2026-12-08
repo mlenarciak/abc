@@ -2,9 +2,9 @@
 
 A self-contained collection of **Lean 4 kernel-verified** and written equivalence proofs relating the classical integer `abc` conjecture (`Iut.ClassicalABC` / `Iut.ClassicalABCInt`) to specialized Diophantine, geometric, binary-form, and elliptic-curve formulations — including the **120-degree triangle `(u, v)` formulation** and its three-square and moving-squarefree-kernel refinements.
 
-Every Lean module in `lean/` imports only Mathlib (commit `81a5d257c8e410db227a6665ed08f64fea08e997`, Lean `4.32.0`), contains **zero `sorry`s** and **zero custom axioms**, and has been compiled with `-DwarningAsError=true` and independently kernel-replayed with `leanchecker` (see [`VERIFICATION.txt`](VERIFICATION.txt)).
+The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
-> **Note:** These theorems prove equivalences (`↔`) and sufficient criteria (`→`) between propositions without assuming or proving the `abc` conjecture itself.
+**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The two-prime Shimura transfer determines exactly which odd factors it removes. For integer abc, the equivalent signed four-mark inequality in row 15 still needs a uniform proof over all primitive pairs. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer equivalence](lean/TraceTwo.lean)
 
 ---
 
@@ -69,27 +69,28 @@ Every theorem below depends solely on the three standard Lean axioms `[propext, 
 
 ---
 
-## Standalone Supporting Theorems (Round 135 Refinements, Modular-Degree Benchmark & Bennett–Skinner Frey Curve)
+## Modular degrees, congruences and the Mordell benchmark
 
-Fourteen additional kernel-verified Lean 4 modules (see [`proofs/08-round135-improvements-and-qcurve.md`](proofs/08-round135-improvements-and-qcurve.md) and [`proofs/09-quartic-twist-and-bennett-skinner-frey.md`](proofs/09-quartic-twist-and-bennett-skinner-frey.md)):
+Here $x=29^{227+256j}$ and $169x^2+1=DY^2$ with $D=2d$ squarefree. An exceptional prime has $p^2\mid169x^2+1$ and $p^4\ge x^3$, which forces $D^2\le170^2x$. The thresholds refer to uniform upper bounds with a **strict** saving in the indicated exponent.
 
-| Module | Certified Theorems | Role |
-|---|---|---|
-| [`lean/RebalancedGlobalCount.lean`](lean/RebalancedGlobalCount.lean) | `product_bound_half`, `rebalanced_dichotomy`, `four_triple_primitive_additions` | Upgrades the all-height weighted-radical count from $T^{3/5}(1+\log T)^B$ to $T^{3/5}\exp(-c_1 \log T / \log\log\log T)$ and proves critical convergence at $u = 3/5$. |
-| [`lean/HeightLowerBoundED.lean`](lean/HeightLowerBoundED.lean) | `squarefree_dvd_of_isSquare_mul`, `height_lower_bound`, `two_isogeny_to_congruent_number` | Elementary $D \le 2\max(m,n)^4$ height lower bound on $E_D: Y^2 = X^3 + D^2 X$ + exact 2-isogeny to $E'_d: Y^2 = X^3 - d^2 X$, eliminating the Uniform-Mordell log exponent $b$ on prime-power rows for all $k \ge 1$. |
-| [`lean/BalancedPadicLattice.lean`](lean/BalancedPadicLattice.lean) | `balanced_level_lower_bound` | Elementary balanced 2D $p$-adic lattice theorem ($\lambda_1(\Lambda_{e^*}) \ge p^{-1} p^{e^*/2}$ infinitely often), improving the fixed-kernel $D=626$ counterfamily from $r^4/\sqrt{\log r}$ to $r^4/\log r$. |
-| [`lean/MordellQCurve.lean`](lean/MordellQCurve.lean) | `discriminant_eq`, `j_invariant_eq`, `q_curve_isomorphism` | Unramified-at-$p$ Mordell $\mathbb{Q}$-curve $E_1 / \mathbb{Q}(\sqrt{D})$ for $c^2 W^6 + 1 = DY^2$ with constant discriminant $-1728 c^4$ and integral $j$-invariant $-1728(cW^3)^2$. |
-| [`lean/BennettSkinnerFrey.lean`](lean/BennettSkinnerFrey.lean) | `bs_c4`, `bs_discriminant`, `bs_j_invariant`, `bs_no_extra_two_torsion`, `odd_mazur_excluded_all_j`, `rational_threshold_nine_quarters`, `frey_two_clears_benchmark`, `surface_threshold_seven_halves` | Globally minimal $(2,2,\infty)$ Bennett–Skinner Frey curve $E_{\mathrm{BS},0}: y^2 = x^3 + 2YDx^2 + zDx$ ($N_{\mathrm{BS},0} = 96512\,d^2$, good at $3$ and all $p\mid Y$, exact 2-isogeny class of size 2 via 3 primes $\{7,17,257\}$), relaxing the conditional benchmark thresholds to $\theta_0 < 9/4$ directly over $\mathbb{Q}$ (clearing Frey's $\theta_0 = 2$) and $\theta < 7/2$ on $J_{\ker\chi^2}(96512\,d)$. |
-| [`lean/BenchmarkDescent.lean`](lean/BenchmarkDescent.lean) | `twist_coefficients`, `rationalModel_discriminant`, `exceptional_prime_bounds_kernel` | Rational twist $E_0 / \mathbb{Q}$ of $E_1$ and the benchmark kernel bound $p^2 \mid 169x^2+1,\, p^4 \ge x^3 \implies D^2 \le 170^2 x$. |
-| [`lean/QuarticBenchmark.lean`](lean/QuarticBenchmark.lean) | `controls_repeat`, `three_certificates`, `strict_threshold`, `correspondence_divisibility` | Saturation certificates, exact $13/6$ surface modular-exponent threshold, and translation divisibility on the progression $b = 227 + 256j$. |
-| [`lean/IsogenySieve.lean`](lean/IsogenySieve.lean) | `all_indices` | Eight-prime Mazur isogeny exclusion ruling out all rational prime isogenies of $E_0$ for every $j \ge 0$. |
-| [`lean/PellIndex.lean`](lean/PellIndex.lean) | `congruence`, `strict_lower`, `supported_index_mod_four`, `finite_obstruction` | Elementary proof that $U + Y\sqrt D$ is the fundamental unit of $\mathbb{Z}[\sqrt D]$ (index 1) for every $U = 13^a 29^b$. |
-| [`lean/DescentAlgebra.lean`](lean/DescentAlgebra.lean) | `gaussian_commutant`, `dihedral_commutant`, `symmetric_gaussian_scalar`, `twisting_adjoint` | Commutant and adjoint-twist invariance certificates ($V_\ell(\operatorname{Res} E_1)$ has commutant $\mathbb{Q}$; $\operatorname{End}_{\mathbb{Q}}(B) = \mathbb{Z}[i]$; $\operatorname{Ad}^0(\rho\otimes\chi) = \operatorname{Ad}^0(\rho)$). |
-| [`lean/Exponents.lean`](lean/Exponents.lean) | `stable_height_bound`, `strict_threshold`, `discrepancy_bound` | Exact $19/12$ rational modular-degree threshold for the cube-section curve $E_0$. |
-| [`lean/Scalar.lean`](lean/Scalar.lean) | `cancel`, `scalar_optimum`, `balance_det`, `transfer` | Exact cancellation / zero-saving obstruction for rank-one and balanced scalar `TwistedLattice` lifts. |
-| [`lean/LocalObstruction.lean`](lean/LocalObstruction.lean) & [`lean/PrescribedFactor.lean`](lean/PrescribedFactor.lean) | `twoDivision`, `threeDivision`, `exact_at_13`, `isolates_every_degree` | Irreducibility and Hensel-lifting certificates prescribing arbitrary Ribet–Takahashi stripping divisors on semistable families. |
+| Rational elliptic target | Conductor | Sufficient exponent for its optimal modular degree | Consequence of exponent $2+o(1)$ |
+|---|---|---:|---|
+| Rational Mordell twist $E_0$ | $L_t d^2$ | $19/12$ | Insufficient in this comparison |
+| Quadratic twist $E_0^{(d)}$ | $L_t d^2$ | $25/12$ | $D\ge x^{2/3-o(1)}$ |
+| Rational Frey curve $B$ | $96512d^2$ | $9/4$ | $D\ge x^{2/3-o(1)}$ |
+| Quadratic twist $B^{(d)}$ | $96512d^2$ | $11/4$ | $D\ge x^{2-o(1)}$ |
 
-Reproducible PARI/GP and Python verification scripts for the modular-degree controls (`N' = 80, 90, 110, 140`), the squarefree `N' = 905` pure-newspace global adjoint-Selmer obstruction pair, the Gauss-genus bound $2^{\omega(d)} \mid h(4D)$, and $E_{\mathrm{BS},0}$ are included in [`scripts/voice_check.gp`](scripts/voice_check.gp), [`scripts/voice_surface_controls.py`](scripts/voice_surface_controls.py), and [`scripts/voice_bs_check.gp`](scripts/voice_bs_check.gp).
+The final column assumes the indicated upper bound for **these additive families**. The strong cofactor conclusion is specific to this progression. The separate quartic surface has level $L_t d$ and threshold $13/6$ on its polarization scalar. The restriction of scalars of $E_1$ has rational endomorphism algebra $\mathbf Q$. [Rational threshold proofs](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Mordell and surface comparison](proofs/14-mordell-quartic.md)
+
+| Result | Evidence |
+|---|---|
+| At the two multiplicative primes 13 and 29, $v_\ell(\delta_{1,N})-v_\ell(\delta_{377,256d^2})=v_\ell(b)$ for every odd prime $\ell$, with $b/8\le\delta_{1,N}/\delta_{377,256d^2}\le16b$. | [Written proof using Pastén’s component formula](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Lean point counts and valuation transfer](lean/ShimuraDegree.lean) |
+| The same-level twist preserves the full congruence exponent. Coprime oldform embeddings preserve divisibility of the original projection denominator. | [Proofs and ten independently computed exponents](proofs/10-projectors-and-twists.md) · [Lean clearing lemma](lean/OldPacket.lean) |
+| The prime 797 occurs in a prime-conductor example with trivial component group. A separate positive-density semistable family has degree $N^{7/6+o(1)}$ and unbounded 2-adic divisibility. | [Proofs and exact degree data](proofs/11-semistable-degree.md) |
+| For every $U=13^a29^b$, the unit $U+Y\sqrt D$ determined by $U^2+1=DY^2$ is fundamental. | [Written proof](proofs/12-supported-pell-units.md) · [Lean recurrence and finite obstruction](lean/PellIndex.lean) |
+| Every prime of $d$ lies in a fixed Frobenius set of density $10923/65536$. This improves the logarithmic endpoint in the necessary degree bound at exceptional indices. | [Group calculation and endpoint](proofs/13-prime-support.md) · [Lean count](lean/PrimeSupport.lean) · [Independent enumeration](scripts/prime_support.py) |
+
+The earlier supporting results include the squarefree height inequality on $E_D$, the balanced $p$-adic lattice estimate, the counting argument using a minimizing subset, and the original Mordell model identities. [Supporting proofs and their Lean components](proofs/08-round135-improvements-and-qcurve.md)
 
 ---
 
@@ -108,22 +109,30 @@ In addition to the Lean-verified theorems above, `proofs/` collects self-contain
 
 ---
 
-## Reproducing the Lean Verification
+## Reproducing the verification
 
-Requires Lean `4.32.0` (`lean` and `leanchecker` on `PATH`) and a built checkout of `mathlib4` at commit [`81a5d257c8e410db227a6665ed08f64fea08e997`](https://github.com/leanprover-community/mathlib4/tree/81a5d257c8e410db227a6665ed08f64fea08e997):
+Use Python 3.11 or later, Lean `4.32.0` (`lean` and `leanchecker` on `PATH`) and a built checkout of `mathlib4` at commit [`81a5d257c8e410db227a6665ed08f64fea08e997`](https://github.com/leanprover-community/mathlib4/tree/81a5d257c8e410db227a6665ed08f64fea08e997).
 
 ```sh
 MATHLIB_DIR=/path/to/built/mathlib4 python3 scripts/verify_all.py
 ```
 
-Or via Lake (`lean-toolchain` and `lakefile.toml` are pinned to the same revisions):
+For a Lake build, use the pinned toolchain and Mathlib dependency.
 
 ```sh
 lake exe cache get
 lake build
 ```
 
-Full compilation, `leanchecker`, and `#print axioms` output for all 55 modules is recorded in [`VERIFICATION.txt`](VERIFICATION.txt).
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [59-module verification](VERIFICATION.txt)
+
+The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
+
+```sh
+python3 scripts/verify_arithmetic.py
+```
+
+[Arithmetic output](ARITHMETIC.txt)
 
 ## License
 

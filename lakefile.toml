@@ -66,4 +66,8 @@ globs = [
   "Scalar",
   "LocalObstruction",
   "PrescribedFactor",
+  "OldPacket",
+  "RamifiedTwist",
+  "ShimuraDegree",
+  "PrimeSupport",
 ]

@@ -1,0 +1,38 @@
+"""Replay the numerical checks accompanying the modular-degree notes.
+
+Run with Python 3.11+, NumPy and PARI/GP 2.15+. Set GP for a non-default executable.
+"""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def main():
+    directory = Path(__file__).resolve().parent
+    gp = os.environ.get("GP") or shutil.which("gp")
+    if not gp:
+        sys.exit("Install PARI/GP or set GP to the path of its executable.")
+    env = dict(os.environ, GP=gp)
+    version = subprocess.run([gp, "--version-short"], capture_output=True, text=True, check=True)
+    print(f"PARI/GP {(version.stdout or version.stderr).strip()}", flush=True)
+    sentinel = "REPLAY COMPLETE"
+    for name in ("ramified_twist", "twist_congruences", "oldforms", "pell_units",
+                 "mordell_conductors", "squarefree_degree", "semistable_primes", "frey_hall"):
+        # GP may continue after an error and return status 0. Check stderr and the final sentinel.
+        script = (directory / f"{name}.gp").read_text()
+        result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
+                                text=True, capture_output=True, env=env)
+        if result.returncode or result.stderr.strip() or not result.stdout.endswith(sentinel + "\n"):
+            sys.exit(f"{name} failed\n{result.stdout}{result.stderr}")
+        report = result.stdout.removesuffix(sentinel + "\n").rstrip()
+        print(f"\n[{name}]\n{report}", flush=True)
+    for name in ("quartic_polarizations", "prime_support"):
+        print(f"\n[{name}]", flush=True)
+        subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
+    print("\nAll ten arithmetic checks passed.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

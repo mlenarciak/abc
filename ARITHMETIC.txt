@@ -1,0 +1,101 @@
+PARI/GP 2.15.4
+
+[ramified_twist]
+[575, 56, 280]
+[400, 16, 80]
+[450, 64, 320]
+[550, 176, 880]
+[700, 144, 720]
+[1, 1, 3, 1.3505309961193216917]
+[2, 1, 3, 1.2236068992491497111]
+[3, 25, 1, 1.1641642319003067363]
+[4, 1, 2, 1.1296884330145157147]
+[5, 1, 5, 1.1071798162123659252]
+[7, 1, 3, 1.0795622871563362041]
+[9, 1, 4, 1.0632614188200257715]
+[11, 1, 4, 1.0525042509211187472]
+period proxy, b=51, ratio=1.01193045
+period proxy, b=227, ratio=1.00271134
+8 factored Frey inputs; common prime 5 in D and Y at b=5603; 5 direct same-level degree comparisons
+
+[twist_congruences]
+N=400 twist=0 dim=43 Sturm=120 Hecke=[3, 7, 11] eta=160
+N=400 twist=1 dim=43 Sturm=120 Hecke=[3, 7, 11] eta=160
+N=450 twist=0 dim=67 Sturm=180 Hecke=[7, 11] eta=320
+N=450 twist=1 dim=67 Sturm=180 Hecke=[7, 11] eta=320
+N=550 twist=0 dim=79 Sturm=180 Hecke=[3] eta=880
+N=550 twist=1 dim=79 Sturm=180 Hecke=[3] eta=880
+N=575 twist=0 dim=55 Sturm=120 Hecke=[2, 3] eta=280
+N=575 twist=1 dim=55 Sturm=120 Hecke=[2, 3] eta=280
+N=700 twist=0 dim=103 Sturm=240 Hecke=[3, 11] eta=720
+N=700 twist=1 dim=103 Sturm=240 Hecke=[3, 11] eta=720
+
+[oldforms]
+[37, 1, 2, 1, 2, 1/2]
+[37, 2, 2, 2, 8, 1/4]
+[37, 3, 2, 2, 11, 2/11]
+[37, 4, 2, 3, 17, 3/17]
+[37, 5, 2, 2, 17, 2/17]
+[37, 6, 2, 4, 35, 4/35]
+[37, 9, 2, 3, 35, 3/35]
+[37, 10, 2, 4, 53, 4/53]
+[37, 15, 2, 4, 73, 4/73]
+old-block ranks=23, level-37 universal Sturm bound=6, congruence depth v2=1
+
+[pell_units]
+fundamental units=45, with square part Y>1=4, largest [Y,a,b,D]=[41, 2, 4, 8499427602962]
+
+[mordell_conductors]
+[0, 170, 1, [8, 2, 2, 0], [14, 4, 4, 0]]
+[1, 142130, 1, [8, 3, 2, 2], [14, 6, 4, 4]]
+[2, 119530490, 1, [8, 3, 2, 2], [14, 6, 4, 4]]
+[3, 160840226, 25, [8, 2, 2, 0], [14, 4, 4, 0]]
+[4, 84541643790410, 1, [8, 3, 2, 2], [14, 6, 4, 4]]
+[5, 71099522427733970, 1, [8, 3, 2, 2], [14, 6, 4, 4]]
+[0, 37, 5]
+[0, 61, 7]
+[1, 61, 5]
+[1, 67, 13]
+[2, 67, 3]
+[2, 577, 34]
+
+[squarefree_degree]
+b=-1 N=179 degree/Manin^2=9 via primitive symmetric square 9.000000000000
+b=0 N=37 degree/Manin^2=2 via primitive symmetric square 2.000000000000
+b=1 N=611 degree/Manin^2=58 via primitive symmetric square 58.000000000000
+b=330 N=47116043 components=4 forced divisor=8 scaled period area=14.044491091790
+b=221220780 N=21141489721428917243 components=8 forced divisor=128 scaled period area=14.044556133045
+
+[semistable_primes]
+[-8, 25883, [11, 13, 181], 5736, [2, 3, 239; 3, 1, 1]]
+[239, 2, -2, [1, 1, 1]]
+[3, 2, -2, [3, 3, 3]]
+[-15, 93923, [93923], 35865, [3, 5, 797; 2, 1, 1]]
+[797, 3, -3, [1]]
+
+[frey_hall]
+[1680, 24576, [[2, 14, 4], [3, 2, 2], [5, 4, 4], [7, 8, 8]]]
+[3360, 107520, [[2, 6, 2], [3, 14, 2], [5, 8, 8], [7, 2, 2]]]
+[9840, 294912, [[2, 14, 4], [3, 16, 16], [5, 2, 2], [41, 2, 2]]]
+[29376, 5280, [[2, 6, 1], [3, 3, 1], [17, 1, 1]]]
+[29376, 25920, [[2, 6, 1], [3, 3, 1], [17, 1, 1]]]
+
+[quartic_polarizations]
+Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
+Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
+Level 110: elliptic [550, 176, 1, [-3, -1]]; Hecke (p,c0,c1,c2) [(3, 9, 0, 1), (7, 1, 0, 1)]; H1 rank 58, determinant 1, packet rank 4, Smith [44, 44, 44, 44]
+Level 140: elliptic [700, 144, 1, [-3]]; Hecke (p,c0,c1,c2) [(3, 9, 0, 1)]; H1 rank 74, determinant 1, packet rank 4, Smith [36, 36, 36, 36]
+PASS: all four elliptic and integral Farey packet controls
+
+[prime_support]
+Fixed elements by capped valuation [(2, 16384), (3, 4096), (4, 1024), (5, 256), (6, 64), (7, 16), (8, 4), (9, 1), (10, 1)]
+Density 21846/131072 = 10923/65536
+Polynomial has a root at 47 of 300 tested primes
+b=227, odd prime divisors below 2000: [5, 613]
+b=483, odd prime divisors below 2000: [5]
+b=739, odd prime divisors below 2000: [5, 61]
+b=995, odd prime divisors below 2000: [5]
+b=2019, odd prime divisors below 2000: [5, 941]
+b=5603, odd prime divisors below 2000: [5, 137, 197]
+
+All ten arithmetic checks passed.
