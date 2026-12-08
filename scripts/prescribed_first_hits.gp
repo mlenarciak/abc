@@ -130,6 +130,45 @@ pf_coupled_example() = {
 };
 
 pf_coupled_example();
+
+\\ Exact local reductions and depths on both census hits and several 11-adic digits.
+pf_primitive_branch() = {
+  my(samples=[[13,1,3],[145,67,2],[541,1,1],[5821,1,2],[55915,1,3],[3676451,1782329,11]]);
+  my(indices=[1,5,7,11,13,121],checks=0);
+  foreach(samples,row,
+    my(a=row[1],b=row[2],e=row[3],F=a^4+b^4,D=core(F),h=sqrtint(F/D));
+    my(E=ellinit([0,0,0,D^2,0]),P=[D*(a/b)^2,D^2*a*h/b^3]);
+    my(F11=ellinit([0,0,0,Mod(D^2,11),0]),P11=Mod(1,11)*P);
+    pf_check(ellisoncurve(E,P) && ellgroup(F11)==[12] && ellorder(F11,P11)==12 &&
+             ellorder(F11,elladd(F11,P11,[0,0]))==12,"order twelve modulo 11");
+    pf_check(valuation(ellmul(E,P,3)[1]/D-1,11)==e && valuation(pf_H(a/b),11)==e,
+             "octic depth at the third multiple");
+    my(S=ellmul(E,P,12));
+    pf_check(valuation(S[1],11)==-2*e && valuation(S[2],11)==-3*e,"affine formal depths");
+    my(Ep=ellinit([0,0,0,D^2+O(11^180),0]),Sp=[S[1]+O(11^180),S[2]+O(11^180)]);
+    foreach(indices,m,
+      my(U=ellmul(Ep,Sp,m),z=-U[1]/U[2],k=e+valuation(m,11));
+      pf_check(padicprec(z,11)>k && valuation(z,11)==k,"scalar cost in the formal logarithm");
+      checks++;
+    );
+    if(a==3676451,
+      my(t=a/b,cof=[abs(b^8*(t^8-6*t^4-3))/8,abs(a^8*((1/t)^8-6*(1/t)^4-3))/8,
+                      b^8*pf_H(t)/((t-1)*8*11^e),abs(b^8*pf_H(-t)/(-t-1))/8]);
+      my(counts=vector(4));
+      for(j=1,4,
+        my(fac=factor(cof[j]));
+        pf_check(pf_certified_radical(cof[j],fac)==cof[j],"stripped octic cofactor is squarefree");
+        counts[j]=matsize(fac)[1];
+      );
+      pf_check(counts==[9,2,6,4] && valuation((a-b)/2,3)==2 && valuation(cof[3],3)==1,
+               "squarefree cofactor counts and overlap at three");
+    );
+  );
+  pf_check(2^668<44^123 && 44^6*16^26<5^150,"primitive-window cutoffs");
+  print("primitive-window checks: ",#samples," order-twelve reductions, ",checks,
+        " formal depths; depth-11 stripped octics have 9, 2, 6, 4 distinct prime factors");
+};
+pf_primitive_branch();
 \\ Five inputs on the same 11-adic branch for which 17 divides the input square factor.
 pf_recurrent_17() = {
   my(rows=[

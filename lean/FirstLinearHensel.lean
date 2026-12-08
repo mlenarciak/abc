@@ -153,6 +153,34 @@ theorem branchOctic_quartic_gcd {a b : ℕ} (hc : a.Coprime b) (ha : Odd a) (hb 
 #print axioms branchOctic_division
 #print axioms branchOctic_quartic_gcd
 
+/-- The scalar-height comparison for the saturated branch. The local argument
+gives zero cost away from 11 and cost at most the scalar for a scalar
+divisible by 11. The depth is the logarithm of the 11-power. -/
+theorem imprimitive_depth_bound {m : ℕ} {depth l q δ cost : ℝ} (hm : 5 ≤ m)
+    (hq : 1 ≤ q) (hheight : (m : ℝ)^2 * q ≤ l + δ)
+    (hdepth : depth ≤ 9 * q + δ + cost)
+    (hcost : cost = 0 ∨ (11 ≤ m ∧ cost ≤ (m : ℝ))) :
+    25 * depth ≤ 9 * l + 34 * δ := by
+  have hm5 : (5 : ℝ) ≤ m := by exact_mod_cast hm
+  have hnonneg : 0 ≤ (m : ℝ)^2 - 25 := by nlinarith [sq_nonneg ((m : ℝ) - 5)]
+  have hpay : 25 * cost ≤ 9 * (((m : ℝ)^2 - 25) * q) := by
+    rcases hcost with hc | ⟨hm11, hc⟩
+    · rw [hc]
+      nlinarith [mul_nonneg hnonneg (by linarith : 0 ≤ q)]
+    · have h11 : (11 : ℝ) ≤ m := by exact_mod_cast hm11
+      nlinarith [sq_nonneg ((m : ℝ) - 11),
+        mul_nonneg hnonneg (show 0 ≤ q - 1 by linarith)]
+  nlinarith
+
+set_option exponentiation.threshold 1024 in
+/-- Integer comparisons in the exclusion of nontrivial scalar multiples for
+the window with reciprocal saturation constant 256. -/
+theorem saturation_window_constants :
+    (2 : ℕ)^668 < 44^123 ∧ 44^6 * 16^26 < 5^150 := by norm_num
+
+#print axioms imprimitive_depth_bound
+#print axioms saturation_window_constants
+
 #print axioms saturated_determinant_gap
 #print axioms exact_depth_seed
 

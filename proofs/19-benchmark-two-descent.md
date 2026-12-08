@@ -16,6 +16,12 @@ $$
 
 In particular one can add arbitrarily many inert twist primes without increasing the right side. The element $13x+Y\sqrt{2d}$ has norm $-1$, so the narrow and ordinary class groups agree in this family. [Benchmark curve and discriminant](09-quartic-twist-and-bennett-skinner-frey.md)
 
+## Choosing auxiliary primes with prescribed quadratic symbols
+
+Let $\chi_1,\ldots,\chi_k$ be quadratic Dirichlet characters whose conductors divide $M$. Write $s$ for the dimension of their span over $\mathbf F_2$, and assume a prescribed sign vector is compatible with their relations. That vector specifies a coset of the common kernel in $(\mathbf Z/M\mathbf Z)^\times$ of index $2^s$. The already verified Dirichlet GRH and Lamzouri–Li–Soundararajan's Theorem 1.4 give a prime $q$ in that coset with $q\ll 4^s(\log(2M))^2$. If the number of independent signs is fixed this is a squared-logarithm bound. When the task is to enlarge the span of the sign vectors already obtained, the inverse image of that span is a proper subgroup. Theorem 1.1 gives a prime outside it with $q\ll(\log(2M))^2$, uniformly in $s$. Repetition supplies a basis of the character-image space using at most $s$ such primes. These are auxiliary-prime selection statements. The local Selmer bound (1) holds unconditionally from its descent argument. [Lamzouri–Li–Soundararajan, Theorems 1.1 and 1.4](https://arxiv.org/pdf/1309.3595#page=2) · [Independent check of Dirichlet GRH](https://math.mit.edu/~drew/shortgrh/)
+
+Uniformly prescribing *every* pattern at a prime $q\le C(\log M)^2$ is impossible for a fixed absolute $C$. Take $M$ to be the product of the first $s$ odd primes and use the individual Legendre symbols. The Chinese remainder theorem realizes $2^s$ distinct patterns, whereas $\log M=O(s\log(2s))$ and each prime realizes at most one. For $s=16$, $M=961380175077106319535$ and there are only 357 primes up to $49^2$, already an upper bound for $(\log M)^2$. When the independent characters come from the prime divisors of $M$ and a bounded number of fixed characters, $4^s=M^{o(1)}$. Thus the index loss still fits a subpower budget. It matters whenever the argument requires a polylogarithmic bound for one specified pattern.
+
 ## Local conditions on both isogenous curves
 
 Put $A=4Yd^2m$, $B=2d^3(13x)^2m^2$. The curves associated to the point $(0,0)$ are

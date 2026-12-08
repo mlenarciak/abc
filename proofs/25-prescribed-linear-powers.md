@@ -95,6 +95,31 @@ $$H_0^2\ 11^{-e}\prod_{p\in S}p^{-2v_p(h_1)}.$$
 
 If the part of $h_1$ supported on $S$ exceeded $H_0^\delta$ on the displayed sequence, the product would be $\ll H_0^{-2\delta}$. The $p$-adic Subspace Theorem puts all sufficiently large such points in finitely many rational lines. A positive primitive pair is unique on its line. This proves the fixed-set assertion for every $\delta>0$. The remaining square divisors can change their prime support with the height. [Schlickewei's theorem, Evertse's formulation, Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf#page=1)
 
+## Every point in the searched endpoint window is primitive
+
+Let $(a,b)$ be an admissible seed on the specified $11$-adic branch, $2b<a<3b$, and put $a^4+b^4=Dh^2$, $e=v_{11}(B_h(a,b))$. Suppose $11^e\ge ca^2$, with $c>0$. If the corresponding point $P$ on $E_D:y^2=x^3+D^2x$ is a nontrivial integer multiple modulo rational torsion, then
+
+$$ a<16^{17/123}c^{-25/41}. \tag{3} $$
+
+At $c=1/256$ **every such point is primitive in $E_D(\mathbf Q)/E_D(\mathbf Q)_{\rm tors}$**, at every rank and depth. In particular this covers both square-part hits and every row of the complete census above. Here primitive means that $P=mQ+T$ with $Q$ rational and $T$ rational torsion forces $|m|=1$.
+
+A kernel $D$ of Mordell–Weil rank one therefore supplies **at most one** such row. More generally, two distinct rows for the same $D$ give linearly independent points modulo torsion. Indeed dependent primitive vectors in a free abelian group agree up to sign. Negation preserves the abscissa, while translation by the rational point of order two replaces $x/D$ by its reciprocal. Only one of the corresponding positive slopes can lie in $(2,3)$, and its coprime numerator and denominator determine the row.
+
+The reduced doubled abscissa of the seed has denominator $(abh)^2>1$, so $P$ has infinite order. Also $D>2$. Indeed $E_2$ is isogenous to the congruent-number curve $y^2=x^3-x$, which has rank zero by Fermat's right-triangle theorem. Since $3\nmid D$, reduction at 3 embeds rational torsion into a group of order four. Its reduction kernel is torsion-free by the formal logarithm on $3\mathbf Z_3$. The only rational point of order two is $T_0=(0,0)$. A rational half would have $x=D$ and $y^2=2D^3$, impossible for squarefree even $D>2$. Thus the rational torsion consists of $O,T_0$. [Doubled abscissa](20-counting-moving-primes.md) · [Two-isogeny](08-round135-improvements-and-qcurve.md) · [Congruent number one, §6.5](https://wstein.org/edu/2007/spring/ent/ent-html/node92.html) · [Formal logarithm, IV.6.4](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=150)
+
+The curve has good reduction at 11 since $(a/b)^4+1\equiv6\bmod11$. There are twelve points over $\mathbf F_{11}$, by cancellation of the quadratic-character sum at $x$ and $-x$. The unique involution makes this group cyclic. Modulo 11 one has $x(P)/D=4$ and $x(3P)/D=1$ by the tripling formula. Thus $3P$ reduces to an order-four point, and $P$ reduces to a generator since an order-four point would itself have abscissa $D$. Adding $T_0$ to a generator preserves order twelve. Consequently $P=mQ+T$ implies $\gcd(m,12)=1$ and $Q$ also has order twelve on reduction. Take $m>0$ by changing the sign of $Q$. A nontrivial multiple has $m\ge5$.
+
+The abscissa squareclass homomorphism sends $P$ to $[D]$, $T_0$ to $[D^2]=1$ and $O$ to 1. Since $m$ is odd, $x(Q)/D$ is a rational square. Writing its positive square root in lowest terms recovers a primitive quartic seed for $Q$ by the curve equation and squarefreeness of $D$. Both coordinates are odd and prime to 3, since $D$ is even and $D\equiv2\bmod3$. They are unequal because equality would give torsion. Their maximum is at least 5. The same square chart applies to $3Q$. Write $x(3Q)/D=(r/s)^2$ with $r,s>0$ coprime. [Abscissa homomorphism, Lemma 25.4](https://math.mit.edu/classes/18.782/2023sp/LectureNotes25.pdf#page=5)
+
+Both $3P$ and $3Q$ reduce to points of order four. Each such reduction lifts at 11 to an order-four point of abscissa exactly $D$, by Hensel's lemma on its unit ordinate. For $R=P,Q$ put $e_R=v_{11}(x(3R)/D-1)$. The function $x/D-1$ is a local parameter at that lift with unit differential relative to the invariant differential. Translation to the origin and multiplication by four preserve this depth. Thus $e_R$ is the valuation of the formal logarithm of $12R$. Since $12P=m(12Q)$, $e_P=e_Q+v_{11}(m)$. At $P$ the factors $N-G$, $G$, $t-1$ are units at $t=a/b\equiv2\bmod11$; hence $e_P=e$. At $Q$, the two coordinates $r,s$ above are units, and exactly one of $(r+s)/2,(r-s)/2$ is divisible by $11^{e_Q}$. Its absolute value is strictly less than $H_3=\max(r,s)$. [Local parameter and lifting law](24-first-linear-primes.md) · [Formal group at good reduction, VII.2.2](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=204)
+
+Set $\Delta=(\log16)/6$. For a seed of height $H$ and point $R$, the uniform duplication estimate gives $|\log H-\widehat h(R)|\le\Delta$. In particular $\widehat h(Q)\ge\log5-\Delta>1$ and
+
+$$e\log11<9\widehat h(Q)+\Delta+v_{11}(m)\log11,\qquad
+m^2\widehat h(Q)=\widehat h(P)\le\log a+\Delta.$$
+
+If $11\nmid m$ the last local cost is zero. Otherwise $m\ge11$ and $v_{11}(m)\log11\le\log m\le m\le(9/25)(m^2-25)\widehat h(Q)$. These inequalities give $25e\log11<9\log a+34\Delta$. Combining with $ca^2\le11^e$ gives (3). For $c=1/256$ this forces $a<44$ since $2^{668}<44^{123}$. On the other hand $\log a\ge25(\log5-\Delta)-\Delta>\log44$ since $44^6\,16^{26}<5^{150}$. This proves primitivity in the whole stated window. [Uniform height comparison](23-first-primes-on-odd-multiples.md) · [Lean scalar inequality and integer cutoffs](../lean/FirstLinearHensel.lean) · [Reduction and local-depth checks](../scripts/prescribed_first_hits.gp)
+
 ## A height gap for moving primes that occur on several rows
 
 Take distinct primitive inputs $(a_i,b_i)$ in $2<a_i/b_i<3$, ordered by $a_1\le\cdots\le a_k$. Assume $11^{e_i}\ge c a_i^2$ for the common constant $c>0$, with $e_i=v_{11}(a_i-\beta b_i)$ as above. Write $a_i^4+b_i^4=D_i h_i^2$. Both the kernels and the prime factors of $h_i$ can vary freely.
