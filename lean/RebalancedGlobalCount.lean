@@ -6,9 +6,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Rebalanced all-height counting dichotomy and four-triple addition embeddings
 
 Upgrades Round 135's symmetric `T^(3/5)` cutoff (`CountBudget.lean`) to an asymmetric
-rebalanced dichotomy `A ≤ T^c * E ∨ N ≤ T^c * E^(-(1 - θ)/θ)` and proves that all four
-3-of-4 subsets of the marks `r, s, (r-s)/2, (r+s)/2` embed injectively into ordered
-primitive positive additions `u + v = w` with `rad(u v w) ≤ 2 A`.
+rebalanced dichotomy `A ≤ T^c * E ∨ N ≤ T^c * E^(-(1 - θ)/θ)` and proves that each of the four
+3-of-4 subsets of the marks `r, s, (r-s)/2, (r+s)/2` embeds injectively into an ordered
+primitive positive addition `u + v = w` with `rad(u v w) ≤ 2 * (product of its three mark radicals)`
+(so the minimizing subset realizing `A` has `rad(u v w) ≤ 2 A`).
 -/
 
 namespace RebalancedGlobalCount
