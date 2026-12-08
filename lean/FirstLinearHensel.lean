@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.Polynomial.Identities
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-! An integer seed in the 11-adic branch of the third linear mark, at every prescribed depth. -/
 
@@ -183,6 +184,73 @@ theorem saturation_window_constants :
 
 #print axioms saturated_determinant_gap
 #print axioms exact_depth_seed
+
+/-- The two possibilities for a rational half of the difference give a uniform
+lower bound via the canonical-height parallelogram. Here `depth` is the minimum
+11-adic depth times `log 11`, and `δ` is the abscissa-height error. -/
+theorem even_index_parallelogram_bound {depth δ q₁ q₂ qMinus qPlus : ℝ}
+    (hd : 0 ≤ depth) (hδ : 0 ≤ δ)
+    (hpar : qMinus + qPlus = 2 * q₁ + 2 * q₂)
+    (hhalves : (4 * depth - 4 * δ ≤ qMinus ∧ 0 ≤ qPlus) ∨
+      (2 * depth - 4 * δ ≤ qMinus ∧ (depth - Real.log 10) / 2 - 4 * δ ≤ qPlus)) :
+    5 / 2 * depth - 8 * δ - Real.log 10 / 2 ≤ 2 * q₁ + 2 * q₂ := by
+  have h10 : 0 ≤ Real.log 10 := Real.log_nonneg (by norm_num)
+  rcases hhalves with ⟨hm, hp⟩ | ⟨hm, hp⟩ <;> linarith
+
+/-- In the endpoint window the logarithmic height of the second seed is at
+least three halves that of the first, with the explicit constant from the
+quartic division polynomial and the uniform duplication estimate. -/
+theorem even_index_log_height_gap {a₁ a₂ c depth q₁ q₂ : ℝ}
+    (hdepth : 2 * Real.log a₁ + Real.log c ≤ depth)
+    (h₁ : q₁ ≤ Real.log a₁ + Real.log 16 / 6)
+    (h₂ : q₂ ≤ Real.log a₂ + Real.log 16 / 6)
+    (hpar : 5 / 2 * depth - 8 * (Real.log 16 / 6) - Real.log 10 / 2 ≤
+      2 * q₁ + 2 * q₂) :
+    3 / 2 * Real.log a₁ + 5 / 4 * Real.log c - Real.log 16 - Real.log 10 / 4 ≤
+      Real.log a₂ := by
+  linarith
+
+#print axioms even_index_parallelogram_bound
+#print axioms even_index_log_height_gap
+
+/-- The extra squareclass 2 in Q(i, √2)/Q(i) cannot occur when v₂(D) is odd. -/
+theorem quartic_halving_valuation_obstruction {a b s D : ℚ} (hD : Odd (padicValRat 2 D))
+    (him : D = 4 * (a * b)) (hre : s ^ 2 = 2 * (a ^ 2 - b ^ 2)) : False := by
+  obtain ⟨k, hk⟩ := hD
+  have hn : D ≠ 0 := by
+    intro hz
+    simp [hz] at hk
+    omega
+  have hab : a * b ≠ 0 := by
+    intro hz
+    exact hn (by simp [him, hz])
+  obtain ⟨ha, hb⟩ := mul_ne_zero_iff.mp hab
+  have h2 : padicValRat 2 2 = 1 := padicValRat.self (by decide)
+  have h4 : padicValRat 2 4 = 2 := by
+    rw [show (4 : ℚ) = 2 ^ 2 by norm_num, padicValRat.pow, h2]
+    norm_num
+  rw [him, padicValRat.mul (by norm_num) hab, padicValRat.mul ha hb, h4] at hk
+  have huv : padicValRat 2 a ≠ padicValRat 2 b := by omega
+  have hsub : a ^ 2 - b ^ 2 ≠ 0 := by
+    intro hz
+    have hh := congrArg (padicValRat 2) (sub_eq_zero.mp hz)
+    simp only [padicValRat.pow, Nat.cast_ofNat] at hh
+    omega
+  have hmin := padicValRat.add_eq_min (p := 2) (q := a ^ 2) (r := -(b ^ 2))
+    (by simpa only [← sub_eq_add_neg] using hsub) (pow_ne_zero _ ha)
+    (neg_ne_zero.mpr (pow_ne_zero _ hb)) (by simp [huv])
+  rw [← sub_eq_add_neg] at hmin
+  simp only [padicValRat.neg, padicValRat.pow, Nat.cast_ofNat] at hmin
+  have h := congrArg (padicValRat 2) hre
+  rw [padicValRat.pow, padicValRat.mul (by norm_num) hsub, h2, hmin] at h
+  norm_num only [Nat.cast_ofNat] at h
+  rcases le_total (padicValRat 2 a) (padicValRat 2 b) with hle | hle
+  · rw [min_eq_left (by omega)] at h
+    omega
+  · rw [min_eq_right (by omega)] at h
+    omega
+
+#print axioms quartic_halving_valuation_obstruction
 
 end
 end FirstLinearHensel

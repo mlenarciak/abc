@@ -120,6 +120,20 @@ b | signed split rows q=1 mod 4 | signed split rows q=3 mod 4
 161 | 2 | 2 | 0 | 2 | 1 | 7
 371 | 2 | 1 | 0 | 2 | 1 | 8
 377 | 0 | 0 | 2 | 3 | 2 | 7
+p0=29 Q=[401] c=709369 split exponents=[1] Hilbert product=-1 Sel2 dimension=1
+b=1 m=401 signs at [13,29]=[-1, 1] column=[0, 1, 1] line bits=[1, 1] block ranks=[4, 4] root signs=[1, 1] Sel2 dimensions=[1, 3] MW rank=0
+p0=29 Q=[1009] c=1784921 split exponents=[1] Hilbert product=1 Sel2 dimension=3
+b=1 m=1009 signs at [13,29]=[-1, 1] column=[0, 1, 1] line bits=[1, 1] block ranks=[4, 4] root signs=[1, 1] Sel2 dimensions=[3, 3] MW rank=0
+p0=29 Q=[574007139672662455673943835320320401] c=1015418630080939884087206644681646789369 split exponents=[1] Hilbert product=1 Sel2 dimension=3
+b=1 m=574007139672662455673943835320320401 signs at [13,29]=[-1, 1] column=[0, 1, 1] line bits=[1, 1] block ranks=[4, 4] root signs=[1, 1] Sel2 dimensions=[3, 3] MW rank=0
+p0=13 Q=[17] c=776948185 split exponents=[] Hilbert product=-1 Sel2 dimension=1
+p0=29 Q=[149] c=3180169 split exponents=[] Hilbert product=-1 Sel2 dimension=1
+p0=29 Q=[5] c=11660916385 split exponents=[1] Hilbert product=-1 Sel2 dimension=1
+p0=13 Q=[37, 109] c=2665 split exponents=[0, 0] Hilbert product=-1 Sel2 dimension=1
+p0=29 Q=[37, 641] c=156548454385 split exponents=[0, 0] Hilbert product=-1 Sel2 dimension=1
+b=1 Y=1 |D4 discriminant|/d^4=4194304
+b=3 Y=25 |D4 discriminant|/d^4=4194304
+Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
 Adaptive split-prime twists; at zero nullity use one inert prime.
 b=1 r4=1 primes=[47] m=-47 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
@@ -181,6 +195,8 @@ four new split primes of valuation one at (145,67): [17592957279402119, 40825824
 seed [3676451,1782329]: h1=73, v11((r3+s3)/2)=11, A0(3)/J3=3^2*11^10
 r3=24749160366678015024418103204445261243194470892532164961089, s3=10114184651296478950586801558352601366124751080586214364629; W3 below the 1/51 cutoff and at or above the 1/50 cutoff
 primitive-window checks: 6 order-twelve reductions, 36 formal depths; depth-11 stripped octics have 9, 2, 6, 4 distinct prime factors
+E_626: U+V locally doubles at 120193, fails at 5 and 5009; kernels at 17 and 41 [[0, 7], [0, 3]]
+E_626: three off-window pairs, determinant 34 and both division-polynomial lifts verified
 five square-factor hits at 17: root labels [8, 8, 2, 8, 9], matched pairs 3
 two-place seeds [27941,13877], [160987,60523]: exact depth 2 at 11, square parts 17^2 and 41^2
 balanced depths 1..32: 60 fully factored quartics, up to 72 digits; 254 prime-factor checks; nontrivial square parts [[2, 145, 67, 17], [11, 3676451, 1782329, 73]]

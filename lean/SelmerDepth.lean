@@ -1,8 +1,10 @@
 import Mathlib.Data.Matrix.Block
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.Tactic.LinearCombination
 
-/-! Bounded-depth torsion and the kernel of a bordered symmetric matrix. -/
+/-! Bounded-depth torsion, bordered symmetric matrices and alternating pairings. -/
 
 namespace SelmerDepth
 
@@ -86,8 +88,46 @@ theorem bordered_mulVec_eq_zero {K I J : Type*} [Field K] [Fintype I] [Fintype J
   have hx := hC.injective (a₁ := ⟨x, hxR⟩) (a₂ := ⟨0, by simp⟩) (by simpa using hxC)
   exact funext fun i => Sum.casesOn i (congrFun (congrArg Subtype.val hx)) (congrFun hy)
 
+/-- On a space with two basis vectors the radical of an alternating bilinear
+form is determined by the single pairing between them. -/
+theorem alternating_ker_fin_two {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    (b : Module.Basis (Fin 2) K V) (B : LinearMap.BilinForm K V) (hB : B.IsAlt)
+    [Decidable (B (b 0) (b 1) = 0)] :
+    LinearMap.ker B = if B (b 0) (b 1) = 0 then ⊤ else ⊥ := by
+  have swap := (hB.neg_eq (b 0) (b 1)).symm
+  split_ifs with h
+  · have hzero : B = 0 := by
+      apply LinearMap.BilinForm.ext_basis b
+      intro i j
+      fin_cases i <;> fin_cases j <;> simp [hB.self_eq_zero, swap, h]
+    simp [hzero]
+  · apply eq_bot_iff.mpr
+    intro x hx
+    have decomp : b.repr x 0 • b 0 + b.repr x 1 • b 1 = x := by
+      simpa only [Fin.sum_univ_two] using b.sum_repr x
+    have eval (i : Fin 2) : b.repr x 0 * B (b 0) (b i) + b.repr x 1 * B (b 1) (b i) = 0 := by
+      have hx' := congrArg (fun f : V →ₗ[K] K => f (b i)) (LinearMap.mem_ker.mp hx)
+      rw [← decomp] at hx'
+      simpa using hx'
+    have h₀ : b.repr x 0 = 0 := by simpa [hB.self_eq_zero, h] using eval 1
+    have h₁ : b.repr x 1 = 0 := by simpa [hB.self_eq_zero, swap, h] using eval 0
+    simpa [h₀, h₁] using decomp.symm
+
+/-- On the quartic covering for the class of `-1`, the product of the two
+conjugate tangent forms is `2 * d` times a square. -/
+theorem tangent_norm_identity {R : Type*} [CommRing R] (z d Y m A B u v t : R)
+    (hz : 1 + z ^ 2 = 2 * d * Y ^ 2)
+    (hA : A = 4 * Y * d ^ 2 * m) (hB : B = 2 * d ^ 3 * z ^ 2 * m ^ 2)
+    (ht : t ^ 2 = -u ^ 4 + A * u ^ 2 * v ^ 2 - B * v ^ 4) :
+    (u ^ 2 + z * t - A * v ^ 2) * (u ^ 2 - z * t - A * v ^ 2) =
+      2 * d * (Y * u ^ 2 - d * m * (2 + z ^ 2) * v ^ 2) ^ 2 := by
+  subst A B
+  linear_combination (u ^ 4 - 8 * d ^ 3 * m ^ 2 * v ^ 4) * hz - z ^ 2 * ht
+
 end SelmerDepth
 
 #print axioms SelmerDepth.card_killed_mul_le
 #print axioms SelmerDepth.card_killed_pow_le
 #print axioms SelmerDepth.bordered_mulVec_eq_zero
+#print axioms SelmerDepth.alternating_ker_fin_two
+#print axioms SelmerDepth.tangent_norm_identity

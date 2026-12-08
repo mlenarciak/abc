@@ -1,4 +1,4 @@
-\\ Run with gp -fq benchmark_redei.gp. All ranks are over F_2.
+\\ Run with gp -fq benchmark_redei.gp. Matrix ranks are over F_2.
 
 symbolbit(a,p) = {
   my(k=kronecker(a,p));
@@ -197,6 +197,104 @@ check_adaptive_twists(b) = {
   );
 };
 
+\\ On the -1 covering use the tangent divided by u^2. At (u,v,t)=(1,0,i)
+\\ its value is 1+z*i. Pick a root i mod p at which the tangent is a unit.
+tangent_unit(z,p) = {
+  my(i=sqrt(Mod(-1,p)),value=1+z*i);
+  if(value==0,value=1-z*i);
+  if(!value,error("neither tangent value is a unit"));
+  return(lift(value));
+};
+
+check_tangent_pairing(d,Y,z,P,R,Q,p0,dim) = {
+  my(m=prod(j=1,#Q,Q[j]), A=4*Y*d^2*m, B=2*d^3*z^2*m^2);
+  my(S=select(q->kronecker(2*d,q)==1,Q),n=#P,r=#S);
+  if(!issquarefree(m) || gcd(m,754*d)!=1 || 2*d*Y^2!=1+z^2 ||
+     kronecker(Y*m,p0)!=1 || kronecker(Y*m,377/p0)!=-1 ||
+     Set(apply(q->q%4,Q))!=[1],error("positive tangent input"));
+  my(s='x,s0=A/2+d*m/Y);
+  if((s-A)^2-z^2*(-s^2+A*s-B)!=(1+z^2)*(s-s0)^2,error("tangent identity"));
+  my(C=matrix(n,r,i,j,symbolbit(S[j],P[i])));
+  my(D=matrix(r,r,i,j,if(i==j,split_line(A,B,S[i]),symbolbit(S[j],S[i]))));
+  my(block=Mod(1,2)*matconcat([R,C;mattranspose(C),D]),places=concat(P,S));
+  my(rhs=vector(n+r,i,symbolbit(p0,places[i]))~, ex=lift(matsolve(block,rhs)));
+  my(c=p0*prod(i=1,n+r,places[i]^ex[i]),kernel=matker(Mod(1,2)*R));
+  my(y=vecextract(ex,vector(r,j,n+j))~,evals=mattranspose(C)*kernel);
+  my(t0=vector(n,i,symbolbit(p0,P[i]))*kernel);
+  if(matsize(kernel)[2]!=r || matrank(evals)!=r || y*evals!=t0,
+     error("wrong split-prime exponent functional"));
+  if(c%8!=1,error("normalized positive class not a dyadic square"));
+  my(bad=Set(concat(concat([13,29],P),Q)),local=1,compressed=kronecker(2,p0));
+  for(i=1,#bad,my(p=bad[i]);local*=hilbert(tangent_unit(z,p),c,p));
+  for(j=1,r,if(y[j],compressed*=kronecker(2*tangent_unit(z,S[j]),S[j])));
+  if(local!=compressed || dim!=if(local==-1,1,3),error("tangent and ordinary descent differ"));
+  print("p0=",p0," Q=",Q," c=",c," split exponents=",y,
+        " Hilbert product=",local," Sel2 dimension=",dim);
+};
+
+check_positive_twists(d,Y,z) = {
+  my(P=Vec(factor(d)[,1]),n=#P,R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(modulus=16*377*d, twists=[401,1009,401+17*modulus^4]);
+  if(d!=71065 || Y!=1 || n-matrank(Mod(1,2)*R)!=1,error("wrong b=1 control"));
+  if(twists[3]!=574007139672662455673943835320320401 ||
+     twists[3]%modulus^4!=twists[1],error("fixed residue class mismatch"));
+  for(i=1,#twists,
+    my(m=twists[i],A=4*Y*d^2*m,B=2*d^3*z*m^2,Bdual=A^2-4*B);
+    if(!isprime(m) || m%16!=1 || gcd(m,754*d)!=1 || kronecker(2*d,m)!=1,
+       error("positive discriminant must be a single split auxiliary prime"));
+    my(curves=[ellinit([0,A,0,B,0]),ellinit([0,-2*A,0,Bdual,0])]);
+    my(signs=vector(2,j,kronecker(A,[13,29][j])));
+    my(column=vector(n,j,symbolbit(m,P[j])),lines=[split_line(A,B,m),split_line(-2*A,Bdual,m)]);
+    if(signs!=[-1,1] || column!=[0,1,1] || lines!=[1,1],error("positive twist signature"));
+    if(kronecker(-1,m)!=1 || kronecker(2,m)!=1 ||
+       apply(t->valuation(t,2),[A,B,-2*A,Bdual])!=[2,1,3,3],error("dyadic signature"));
+    for(j=1,2,
+      my(p=[13,29][j]);
+      if(valuation(B,p)!=2 || ellrootno(curves[1],p)!=-signs[j],
+         error("multiplicative reduction mismatch"))
+    );
+    my(blocks=check_twist_blocks(d,P,R,[m],A,B));
+    my(roots=apply(ellrootno,curves),dims=vector(2,j,#ell2cover(curves[j])));
+    if(roots!=[1,1] || dims!=if(i==1,[1,3],[3,3]),error("ordinary descent mismatch"));
+    check_tangent_pairing(d,Y,sqrtint(z),P,R,[m],29,dims[1]);
+    my(rankdata=ellrank(curves[1]));
+    if(rankdata[1]!=0 || rankdata[2]!=0,error("Mordell-Weil rank"));
+    print("b=1 m=",m," signs at [13,29]=",signs," column=",column," line bits=",lines,
+          " block ranks=",blocks," root signs=",roots," Sel2 dimensions=",dims," MW rank=0")
+  );
+};
+
+check_positive_pair(b,Q,p0) = {
+  my(z=13*29^b,d=core(z^2+1)/2,Y=sqrtint((z^2+1)/(2*d)));
+  my(P=Vec(factor(d)[,1]),n=#P,R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(m=prod(i=1,#Q,Q[i]),A=4*Y*d^2*m,B=2*d^3*z^2*m^2);
+  if(!vecmin(apply(isprime,Q)),error("composite control prime"));
+  check_tangent_pairing(d,Y,z,P,R,Q,p0,#ell2cover(ellinit([0,A,0,B,0])));
+};
+
+check_gaussian_field(b) = {
+  my(z=13*29^b,d=core(z^2+1)/2,Y=sqrtint((z^2+1)/(2*d)));
+  my(g='x^4-2*'x^2+1+z^2,group=polgalois(g),field=nfsplitting(g));
+  my(discriminant=abs(nfdisc(field)));
+  if(group[4]!="D(4)" || group[1]!=8 || poldegree(field)!=8 ||
+     discriminant!=2^22*d^4 || discriminant>2^28*d^4,error("dihedral field control"));
+  print("b=",b," Y=",Y," |D4 discriminant|/d^4=",discriminant/d^4);
+};
+
+\\ The optimal model of X_0(32) and its isogenous curve have different period areas.
+check_twist_period_product() = {
+  my(mPlus=17,mMinus=-3);
+  foreach([[4,4],[-1,2]],row,
+    my(E=ellinit([row[1],0]),periods=ellperiods(E));
+    my(area=abs(imag(periods[1]*conj(periods[2]))));
+    my(plusValue=lfun(elltwist(E,mPlus),1),minusValue=lfun(elltwist(E,mMinus),1));
+    my(normalized=sqrt(abs(mPlus*mMinus))*abs(plusValue*minusValue)/(2*area));
+    if(ellglobalred(E)[1]!=32 || gcd(32,mPlus*mMinus)!=1 ||
+       abs(normalized-row[2])>1e-20,error("opposite-sign period normalization"));
+  );
+  print("Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)");
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -211,6 +309,15 @@ run() = {
   for(i=1,#samples,my(row=samples[i]);check_split(row[1],row[2],row[3],row[4]));
   my(row=samples[1]);
   check_selmer(row[2],row[3],row[4],row[5]);
+  check_positive_twists(row[2],row[3],row[4]);
+  check_positive_pair(2,[17],13);
+  check_positive_pair(2,[149],29);
+  check_positive_pair(3,[5],29);  \\ Here the selected split prime divides Y=25.
+  check_positive_pair(17,[37,109],13);
+  check_positive_pair(17,[37,641],29);
+  check_gaussian_field(1);
+  check_gaussian_field(3);
+  check_twist_period_product();
   check_progression();
   print("Adaptive split-prime twists; at zero nullity use one inert prime.");
   check_adaptive_twists(1);

@@ -169,6 +169,71 @@ pf_primitive_branch() = {
         " formal depths; depth-11 stripped octics have 9, 2, 6, 4 distinct prime factors");
 };
 pf_primitive_branch();
+
+\\ Find all candidate half-abscissae by the doubling formula. Check each ordinate.
+pf_is_local_double(D,P,q) = {
+  if(#P==1 || denominator(P[1])%q==0,return(1));
+  my(E=ellinit([D^2,0],q),target=Mod(1,q)*P);
+  my(equation=('x^2-D^2)^2-4*target[1]*'x*('x^2+D^2));
+  foreach(polrootsmod(equation,q),xx,
+    foreach(ellordinate(E,xx),yy,if(ellmul(E,[xx,yy],2)==target,return(1)))
+  );
+  return(0);
+};
+
+pf_reduction_classes(D,E,U,V,T) = {
+  my(P=elladd(E,U,V),qs=[5,5009,120193]);
+  pf_check(issquare(P[1]/2) && vecmin(apply(isprime,qs)) &&
+           qs[2]%(8*D)==1 && qs[3]%(8*D)==1,"local Kummer controls");
+  pf_check(apply(q->pf_is_local_double(D,P,q),qs)==[0,0,1],"opposite halving in the same residue class");
+  my(classes=vector(8,j,elladd(E,elladd(E,ellmul(E,U,bittest(j-1,0)),
+                                         ellmul(E,V,bittest(j-1,1))),ellmul(E,T,bittest(j-1,2)))));
+  my(indices=vector(8,j,j-1));
+  my(kernels=apply(q->select(j->pf_is_local_double(D,classes[j+1],q),indices),[17,41]));
+  my(r=ellrank(E));
+  pf_check(kernels==[[0,7],[0,3]] && r[1]==2 && r[2]==2 && elltors(E)[1]==2,
+           "injective joint reduction on the three-dimensional group modulo two");
+  print("E_626: U+V locally doubles at 120193, fails at 5 and 5009; kernels at 17 and 41 ",kernels);
+};
+
+\\ Three off-window pairs on E_626 test the two torsion possibilities for
+\\ a rational half of the difference and the two orders for a half of the sum.
+pf_rank_two_halves() = {
+  my(D=626,E=ellinit([D^2,0]),T=[0,0],U=[626/25,391876/125],
+     V=[17214078528/43256929,4209917778246960/284500822033]);
+  pf_check(ellisoncurve(E,U) && ellisoncurve(E,V) && core(D)==D && isprime(313)
+           && issquare(U[1]/D) && issquare(V[1]/313),"independent abscissa squareclasses");
+  pf_reduction_classes(D,E,U,V,T);
+  my(P=elladd(E,elladd(E,U,ellmul(E,V,4)),T),t);
+  pf_check(issquare(P[1]/D,&t) && 2<t && t<3 && Mod(t,11)==2
+           && #digits(numerator(t))==63 && valuation(pf_H(t),11)==1
+           && Mod(P[2],11)==8,"first depth-one row on E_626");
+  my(halves=[[-4,1],[13,5],[17,4]],digitsR=[61,481,680]);
+  for(i=1,#halves,
+    my(Q=elladd(E,ellmul(E,U,halves[i][1]),ellmul(E,V,halves[i][2])));
+    my(R=ellsub(E,P,ellmul(E,Q,2)));
+    if(i>1,R=elladd(E,R,T));
+    pf_check(issquare(R[1]/D,&t) && 2<t && t<3 && Mod(t,11)==2 && Mod(R[2],11)==8
+             && #digits(numerator(t))==digitsR[i] && valuation(pf_H(t),11)==1,
+             "second depth-one row with coherent reduction");
+    if(i==1,
+      my(diff=ellsub(E,P,R),triple=elladd(E,ellmul(E,P,2),R));
+      pf_check(R==elladd(E,elladd(E,ellmul(E,U,9),ellmul(E,V,2)),T)
+               && abs(matdet([1,4;9,2]))==34 && valuation(Q[1]/D,11)==2
+               && valuation(diff[1]/D,11)==-2 && valuation(triple[1]/D-1,11)==1,
+               "index multiple of 34 and rational two-torsion lift of the half");
+    ,
+      my(W=ellsub(E,P,Q),v=valuation(ellmul(E,W,3)[1]/D,11));
+      my(Z=if(v>0,elladd(E,W,T),W),z=Z[1]/D);
+      pf_check(ellmul(E,W,2)==elladd(E,elladd(E,P,R),T) && valuation(Q[1]/D-1,11)==1
+               && v==if(i==2,-2,2) && valuation(3*z^4+6*z^2-1,11)==1,
+               "orders three and six for the half of the sum");
+    );
+  );
+  print("E_626: three off-window pairs, determinant 34 and both division-polynomial lifts verified");
+};
+pf_rank_two_halves();
+
 \\ Five inputs on the same 11-adic branch for which 17 divides the input square factor.
 pf_recurrent_17() = {
   my(rows=[
