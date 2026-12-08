@@ -52,4 +52,8 @@ globs = [
   "Budget",
   "SeedDenominator",
   "IsogenyDenominator",
+  "MordellQCurve",
+  "RebalancedGlobalCount",
+  "HeightLowerBoundED",
+  "BalancedPadicLattice",
 ]

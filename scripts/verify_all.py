@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile and kernel-replay all 41 Lean 4 modules with warnings-as-errors and leanchecker.
+"""Compile and kernel-replay all 45 Lean 4 modules with warnings-as-errors and leanchecker.
 
 Usage:
   MATHLIB_DIR=/path/to/built/mathlib4 python3 scripts/verify_all.py
@@ -60,6 +60,10 @@ MODULES = [
     "Transfer",
     "TransferPairs",
     "TriangleKernel",
+    "MordellQCurve",
+    "RebalancedGlobalCount",
+    "HeightLowerBoundED",
+    "BalancedPadicLattice",
 ]
 
 

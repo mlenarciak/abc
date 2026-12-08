@@ -1,48 +1,52 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   41
+Modules:   45
 ========================================================================
-[01/41] OK  Iut.Abc.Classical (21.9s)
-[02/41] OK  CyclotomicAddition (25.4s)
-[03/41] OK  PythagoreanABCTransfer (26.4s)
-[04/41] OK  FreshFactor (32.8s)
-[05/41] OK  CyclotomicOrder (33.1s)
-[06/41] OK  FreyTransfer (41.9s)
-[07/41] OK  PowerPairs (29.1s)
-[08/41] OK  PythagoreanABCEndpoint (24.3s)
-[09/41] OK  PythagoreanABC (25.1s)
-[10/41] OK  OddSumTransfer (39.4s)
-[11/41] OK  RationalSlice (25.8s)
-[12/41] OK  Cubic (47.8s)
-[13/41] OK  QuarticForm (27.7s)
-[14/41] OK  CuspConsecutiveABC (28.0s)
-[15/41] OK  BalancedPower (31.1s)
-[16/41] OK  Restricted (46.0s)
-[17/41] OK  Budget (42.4s)
-[18/41] OK  SeedDenominator (45.7s)
-[19/41] OK  SplitSextic (42.3s)
-[20/41] OK  TraceTwo (27.0s)
-[21/41] OK  SquareSlice (52.1s)
-[22/41] OK  TransferPairs (33.8s)
-[23/41] OK  CarrierABC (59.6s)
-[24/41] OK  IsogenyDenominator (43.2s)
-[25/41] OK  GroupDouble (27.3s)
-[26/41] OK  SplitABC (43.7s)
-[27/41] OK  Transfer (49.9s)
-[28/41] OK  Triangle (51.1s)
-[29/41] OK  WeightedOctic (32.7s)
-[30/41] OK  TriangleForward (55.7s)
-[31/41] OK  TriangleStep (45.5s)
-[32/41] OK  FareyStar (41.2s)
-[33/41] OK  InteriorABC (34.4s)
-[34/41] OK  NewtonOctic (31.1s)
-[35/41] OK  Reverse (35.7s)
-[36/41] OK  Pythagorean (43.4s)
-[37/41] OK  Equivalence (29.5s)
-[38/41] OK  PullbackRadical (34.9s)
-[39/41] OK  DeepTransfer (75.0s)
-[40/41] OK  TriangleKernel (42.7s)
-[41/41] OK  Forward (30.3s)
+[01/45] OK  HeightLowerBoundED (28.5s)
+[02/45] OK  CyclotomicAddition (30.3s)
+[03/45] OK  BalancedPadicLattice (48.8s)
+[04/45] OK  Iut.Abc.Classical (30.3s)
+[05/45] OK  MordellQCurve (30.4s)
+[06/45] OK  PythagoreanABCTransfer (46.6s)
+[07/45] OK  CyclotomicOrder (125.9s)
+[08/45] OK  FreshFactor (127.3s)
+[09/45] OK  FreyTransfer (127.4s)
+[10/45] OK  OddSumTransfer (75.4s)
+[11/45] OK  PowerPairs (50.0s)
+[12/45] OK  Cubic (87.1s)
+[13/45] OK  PythagoreanABC (34.7s)
+[14/45] OK  PythagoreanABCEndpoint (39.4s)
+[15/45] OK  RationalSlice (42.1s)
+[16/45] OK  RebalancedGlobalCount (44.3s)
+[17/45] OK  BalancedPower (45.4s)
+[18/45] OK  QuarticForm (37.1s)
+[19/45] OK  Budget (58.7s)
+[20/45] OK  CuspConsecutiveABC (48.6s)
+[21/45] OK  Restricted (70.7s)
+[22/45] OK  TraceTwo (35.6s)
+[23/45] OK  SeedDenominator (64.4s)
+[24/45] OK  SplitSextic (48.5s)
+[25/45] OK  CarrierABC (71.7s)
+[26/45] OK  SquareSlice (57.9s)
+[27/45] OK  GroupDouble (20.8s)
+[28/45] OK  TransferPairs (28.0s)
+[29/45] OK  IsogenyDenominator (45.6s)
+[30/45] OK  SplitABC (61.9s)
+[31/45] OK  Triangle (76.7s)
+[32/45] OK  Transfer (83.9s)
+[33/45] OK  TriangleStep (79.0s)
+[34/45] OK  WeightedOctic (57.9s)
+[35/45] OK  TriangleForward (85.5s)
+[36/45] OK  FareyStar (48.8s)
+[37/45] OK  InteriorABC (33.4s)
+[38/45] OK  Reverse (31.8s)
+[39/45] OK  NewtonOctic (30.4s)
+[40/45] OK  Pythagorean (37.9s)
+[41/45] OK  Equivalence (20.1s)
+[42/45] OK  PullbackRadical (24.0s)
+[43/45] OK  DeepTransfer (61.2s)
+[44/45] OK  TriangleKernel (34.9s)
+[45/45] OK  Forward (26.3s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
@@ -253,5 +257,23 @@ Axiom and compiler output per module (deterministic order):
   'TriangleKernel.triangle_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
   'TriangleKernel.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[MordellQCurve]
+  'MordellQCurve.discriminant_eq' depends on axioms: [propext, Quot.sound]
+  'MordellQCurve.j_invariant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MordellQCurve.q_curve_isomorphism' depends on axioms: [propext, Quot.sound]
+
+[RebalancedGlobalCount]
+  'RebalancedGlobalCount.product_bound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RebalancedGlobalCount.rebalanced_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'RebalancedGlobalCount.four_triple_primitive_additions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[HeightLowerBoundED]
+  'HeightLowerBoundED.squarefree_dvd_of_isSquare_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeightLowerBoundED.height_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'HeightLowerBoundED.two_isogeny_to_congruent_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[BalancedPadicLattice]
+  'BalancedPadicLattice.balanced_level_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ========================================================================
-ALL 41 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 294.1s.
+ALL 45 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 429.2s.

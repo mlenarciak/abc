@@ -69,6 +69,19 @@ Every theorem below depends solely on the three standard Lean axioms `[propext, 
 
 ---
 
+## Standalone Supporting Theorems (Round 135 Refinements & Q-Curve Bridge)
+
+Four additional kernel-verified Lean 4 modules (see [`proofs/08-round135-improvements-and-qcurve.md`](proofs/08-round135-improvements-and-qcurve.md)):
+
+| Module | Certified Theorems | Role |
+|---|---|---|
+| [`lean/RebalancedGlobalCount.lean`](lean/RebalancedGlobalCount.lean) | `product_bound_half`, `rebalanced_dichotomy`, `four_triple_primitive_additions` | Upgrades the all-height weighted-radical count from $T^{3/5}(1+\log T)^B$ to $T^{3/5}\exp(-c_1 \log T / \log\log\log T)$ and proves critical convergence at $u = 3/5$. |
+| [`lean/HeightLowerBoundED.lean`](lean/HeightLowerBoundED.lean) | `squarefree_dvd_of_isSquare_mul`, `height_lower_bound`, `two_isogeny_to_congruent_number` | Elementary $D \le 2\max(m,n)^4$ height lower bound on $E_D: Y^2 = X^3 + D^2 X$ + exact 2-isogeny to $E'_d: Y^2 = X^3 - d^2 X$, eliminating the Uniform-Mordell log exponent $b$ on prime-power rows for all $k \ge 1$. |
+| [`lean/BalancedPadicLattice.lean`](lean/BalancedPadicLattice.lean) | `balanced_level_lower_bound` | Elementary balanced 2D $p$-adic lattice theorem ($\lambda_1(\Lambda_{e^*}) \ge p^{-1} p^{e^*/2}$ infinitely often), improving the fixed-kernel $D=626$ counterfamily from $r^4/\sqrt{\log r}$ to $r^4/\log r$. |
+| [`lean/MordellQCurve.lean`](lean/MordellQCurve.lean) | `discriminant_eq`, `j_invariant_eq`, `q_curve_isomorphism` | Unramified-at-$p$ Mordell $\mathbb{Q}$-curve $E_1 / \mathbb{Q}(\sqrt{D})$ for $c^2 W^6 + 1 = DY^2$ with constant discriminant $-1728 c^4$ and integral $j$-invariant $-1728(cW^3)^2$. |
+
+---
+
 ## Additional Written Equivalences (`proofs/`)
 
 In addition to the Lean-verified theorems above, `proofs/` collects self-contained written equivalence proofs for:
@@ -99,7 +112,7 @@ lake exe cache get
 lake build
 ```
 
-Full compilation, `leanchecker`, and `#print axioms` output for all 41 modules is recorded in [`VERIFICATION.txt`](VERIFICATION.txt).
+Full compilation, `leanchecker`, and `#print axioms` output for all 45 modules is recorded in [`VERIFICATION.txt`](VERIFICATION.txt).
 
 ## License
 
