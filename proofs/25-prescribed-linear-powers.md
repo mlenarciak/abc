@@ -1,0 +1,101 @@
+# Prescribed depth at the first linear hit of index three
+
+For every integer $e\ge1$ there is an admissible seed $(r,1)$, $r\le6\cdot11^{e+1}$, such that $11\nmid 2D A_0(1)$ and $v_{11}(r_3+s_3)=v_{11}(A_0(3))=e$. Here $D=\operatorname{sf}(r^4+1)$ and $A_0(n)=r_ns_n(r_n-s_n)(r_n+s_n)/4$. Thus $11^{e-1}\gg r_3^{1/9}$ in the excess already present at the first odd index. The subscript 3 is fixed while the seed varies.
+
+For $t=a/b$ in lowest terms, direct tripling on $y^2=x^3+x$ with $x=t^2$ gives the square of the signed quotient $N(t)/G(t)$, where
+
+$$N=t(t^8-6t^4-3),\qquad G=3t^8+6t^4-1.$$
+
+Consequently the primitive third pair is the pair of absolute homogeneous values $N_h=a(a^8-6a^4b^4-3b^8)$, $G_h=b(3a^8+6a^4b^4-b^8)$, divided by their common divisor and ordered. For coprime odd $a,b$ their gcd is exactly $8$. The two homogeneous values each have valuation three at 2. At any odd common prime both coordinates would be units. Putting $u=(a/b)^4$ gives $f=u^2-6u-3=g=3u^2+6u-1=0$. But $g-3f=8(3u+1)$ precludes the prime 3, and $3u=-1$ gives $9f=-8$. The two homogeneous forms have no common nonzero real zero either. On normalizing $\max(|a|,|b|)=1$, continuity and compactness give $r_3\asymp\max(|a|,|b|)^9$ with absolute constants.
+
+Set $H=N+G=(t-1)B(t)$ where
+
+$$ B=t^8+4t^7+4t^6+4t^5-2t^4+4t^3+4t^2+4t+1. $$
+
+At $t=2\bmod11$, $N=6$, $G=5$ modulo 11, and $t^4+1=6\bmod11$. Neither $t$ nor $t\pm1$ vanishes. The integer values $H(2)=1177$ and $H'(2)=5085\equiv3\bmod11$ give a simple root. Lift this root for $H(t)-11^e$ modulo $11^{e+1}$ and impose $r\equiv1\pmod6$. The least positive simultaneous solution satisfies $1<r\le6\cdot11^{e+1}$. In fact $r\ge13$, so $N(r),G(r)>0$. The sum $r_3+s_3=(N(r)+G(r))/8$ survives any exchange of coordinates, and the difference and the two coordinates are 11-adic units. This proves the claimed exact depth and the $1/9$ bound. Examples of the prescribed congruence at $e=1,2,3$ give $r=541,5821,55915$. The smaller seed $r=13$ already has depth three, with a different nonzero leading digit. [Lean proof for every depth](../lean/FirstLinearHensel.lean) · [Tripling and valuation checks](../scripts/first_linear_primes.gp)
+
+## Sharp height exponent on the same local branch
+
+An elementary determinant argument strengthens $1/9$ to $2/9$ along infinitely many depths when both coordinates may vary. Let $\beta\in\mathbf Z_{11}$ be the root of $B$ congruent to 2. It is irrational since $B$ is monic with constant term one and $B(1)=24$, $B(-1)=-8$. In this residue disk, $v_{11}(H(t))=v_{11}(t-\beta)$ by the unit derivative. Define $\Lambda_e=\{(a,b):a-\beta b\in11^e\mathbf Z_{11}\}$, of index $11^e$ in $\mathbf Z^2$. Infinitely many $e$ have shortest Euclidean vector length $\lambda_e\ge\tfrac12 11^{e/2}$. Otherwise the shortest vectors at successive large levels would have determinant bounded by $(\sqrt{11}/4)11^e<11^e$. Their determinant is a multiple of $11^e$, so all these vectors would lie on a single rational line. On a fixed primitive line $(u,v)$ every multiple that belongs to $\Lambda_e$ has coefficient divisible by $11^{e-v_{11}(u-\beta v)}$ for large $e$, contradicting the assumed short lengths.
+
+At such a level a shortest lattice vector has length $O(11^{e/2})$ by Minkowski, and a shortest reduced transverse basis vector has perpendicular component $11^e/\lambda_e$ and parallel component at most $\lambda_e/2$. Both basis vectors therefore have lengths $O(11^{e/2})$. Choose a translate $(r,1)+66\Lambda_e$ with the integer seed above. All its points satisfy the same conditions modulo $6$ and give a unit denominator with $v_{11}(a-\beta b)=e$. Its covering radius is $O(11^{e/2})$. Hence the translate contains a point with $2b<a<3b$ and $0<b<a\ll11^{e/2}$ by choosing the center of a disk of that covering radius lying in this cone at distance $O(11^{e/2})$ from the origin. Divide both coordinates by their gcd, prime to 66. This preserves the local depth, the cone and admissibility. Both tripling forms are positive in this cone, so the first linear hit again occurs on their sum. Thus $11^{e-1}\gg r_3^{2/9}$ on this sequence.
+
+Conversely, for all primitive seeds on this disk the $11$-adic Roth theorem gives $11^e\ll_\eta\max(a,b)^{2+\eta}$ for every $\eta>0$. Together with the height comparison this proves sharpness of the lower exponent on this fixed branch. [Ridout's theorem on approximation of a $p$-adic algebraic irrational, Theorem 1.3](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/58DEBA6DAE9C68C5DFC7C0E6F80F4CC8/S0004972718000515a.pdf/on-mahlers-classification-of-p-adic-numbers.pdf#page=3)
+
+## Which primes can be prescribed?
+
+
+Write $f=t^8-6t^4-3$. The four marked polynomials on the third slope are
+
+$$N=t f(t),\quad G=-t^8 f(1/t),\quad N+G=(t-1)B(t),\quad N-G=(t+1)B(-t).$$
+
+For $q>3$, every nonzero root of these octics yields a fresh good prime for an admissible seed and no other residue can yield such a prime. Indeed the four original marks are $0,\infty,\pm1$, none a root of these homogeneous octics modulo $q$. At $t^4=-1$ one has $N=4t$ and $G=-4$, so the quartic shares no such root. Inversion and negation preserve this exclusion. The octic absolute discriminants are $2^{32}3^7$ for $f$ and $2^{30}3^7$ for $B$. Each root is simple and the odd gcd argument prevents cancellation in the primitive third pair. Thus any desired positive depth occurs after lifting at that prime and imposing $r\equiv1\pmod6$. Taking a sufficiently large positive integer representative ensures $N(r),G(r)>0$ for the sum/difference coordinates. Reordering the primitive pair preserves the divisibility of either signed half-mark, and interchanges only the names of the numerator and denominator marks.
+
+The joint splitting field of $f,B$ has degree 32. The exact action on their two sets of eight roots gives the following table.
+
+| Fixed $f$-roots | Fixed $B$-roots | Number of automorphisms |
+|---:|---:|---:|
+| 0 | 0 | 21 |
+| 0 | 8 | 1 |
+| 2 | 2 | 8 |
+| 8 | 0 | 1 |
+| 8 | 8 | 1 |
+
+Chebotarev gives natural density $11/32$ among all primes for at least one of the four marks, and $5/16$ for the sum mark. The checker verifies that $B$ is irreducible modulo 5 and that its factor degrees over a root field and its compositum with $\mathbf Q(i)$ are $1,1,2,2,2$ and eight ones, respectively. It constructs both degree-16 splitting fields and the joint field. Each of the 32 distinct images of its primitive element is an exact root of its defining polynomial and permutes both lists of roots. [Exact PARI/GP certificate](../scripts/first_linear_primes.gp) · [H. Lenstra, Fact 2.1 and Theorem 3.1](https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf#page=3)
+
+## Prescribing an entire list on the same sum
+
+Take any finite nonempty set $S$ of the eligible sum-mark primes, all greater than 3. For each prescribe an integer $e_q\ge1$. Write $k=|S|$, $R=\prod_{q\in S}q$ and $m=\prod_{q\in S}q^{e_q}$. There is an admissible seed $(r,1)$ for which all these primes first appear at index three, each with valuation exactly $e_q$ on the sum. One can take
+
+$$r\le 6m\left\lceil2(5/2)^k\right\rceil.$$
+
+Lift one simple root in each field to a root of $H$ modulo $q^{e_q}$. The Chinese remainder theorem with $r\equiv1\bmod6$ gives a representative $0<r_0\le6m$. In $r=r_0+6mj$, there is precisely one forbidden residue of $j\bmod q$ for each $q$. Taylor expansion at $r_0$, divided by $q^{e_q}$, has nonzero linear coefficient modulo $q$, and the forbidden value gives an unwanted extra factor of $q$. In any interval of $T$ consecutive $j$, inclusion–exclusion counts $T\prod_{q\in S}(1-1/q)$ allowed choices with absolute error at most $2^k$. Each factor in the product is at least $4/5$. The stated ceiling therefore suffices starting at $j=0$. Since $B(1)=24$, the resulting positive $r\equiv1\bmod6$ is at least 7, where both signed triple coordinates are positive.
+
+In particular, take **exactly two** at every prime, so that $m=R^2$. The product $R$ divides $A_0(3)/\operatorname{rad}(A_0(3))$. Uniformly over these moving lists,
+
+$$R\gg_\eta r_3^{\,1/18-\eta}\qquad(\eta>0).$$
+
+Indeed $(5/2)^k\ll_\delta R^\delta$ for every $\delta>0$ because the primes are distinct. The degree-nine height comparison gives $r_3\ll_\delta R^{18+9\delta}$. Thus even a power of the height in freely chosen first repeats can be realized on one linear factor. The kernel varies in this construction. The replay verifies 544 prescribed valuations, including 32 simultaneous exact squares on a pair of height 1,328 decimal digits. [Moving-list replay](../scripts/prescribed_first_hits.gp)
+
+## What the squarefree kernel must contribute
+
+For a primitive input $(a,b)$ of height $H_0=\max(a,b)$ write $a^4+b^4=D h_1^2$. The third pair has the same $D$ and height $r_3\asymp H_0^9$. Put $W_3=\operatorname{rad}(r_3s_3(r_3-s_3)(r_3+s_3))\sqrt D$. If $11^e$ divides the sum at the new pair, then its linear product divided by its radical is at least $11^{e-1}$. Also $\sqrt D\le\sqrt2 H_0^2/h_1$. Consequently
+
+$$\frac{W_3}{r_3^4}\ \le\ \frac{\sqrt2\, H_0^2}{11^{e-1} h_1}.$$
+
+On the infinitely many pairs above with $11^e\gg H_0^2$, this yields $W_3\ll r_3^4/h_1$. If $h_1\ge H_0^\delta$ for any fixed $\delta>0$ along an unbounded subsequence of those pairs, the third pairs violate the integer abc finiteness criterion, for instance at loss $\delta/18$. Proving $h_1=H_0^{o(1)}$ on this branch is therefore necessary for integer abc. The inequality alone leaves that estimate open. [Integer abc and the exact exceptional-set quantifiers](15-integer-abc-and-finite-exceptions.md)
+
+The near-optimal candidates admit a short enumeration by height. For any fixed $c>0$, there are $O_c(\log(2X))$ such positive primitive pairs with $2<a/b<3$, $H_0\le X$ and $11^e\ge cH_0^2$. At each exact depth $e$, the determinant of two distinct pairs is a nonzero multiple of $11^e$. Their slopes are separated by at least $11^e/(bb')\ge c$ in an interval of length one. There are $O_c(1)$ candidates at that depth. The nonzero homogeneous octic $b^8B(a/b)$ has absolute value $O(X^8)$ and valuation $e$, so only $O(\log(2X))$ depths occur. This count includes all possibilities for the prime factors of $h_1$.
+
+One candidate actually crosses a finite-exception threshold. At $(a,b)=(3676451,1782329)$ we have $47\cdot11^{11}<a^2<48\cdot11^{11}$ and
+
+$$ a^4+b^4=2\cdot73^2\cdot337537\cdot53588100794963017. $$
+
+Here $h_1=73$. The third pair has 59-digit height and $A_0(3)/\operatorname{rad}(A_0(3))=3^2\,11^{10}$. Writing $J_3=\operatorname{rad}(A_0(3))$, the integer comparisons $(J_3^2D)^{51}<r_3^{406}$ and $(J_3^2D)^{50}\ge r_3^{398}$ locate its loss between $1/51$ and $1/50$. An individual exceptional pair is compatible with the finiteness conjecture. [Exact coordinates, factorization and exponent comparisons](../scripts/prescribed_first_hits.gp)
+
+Every **fixed finite set** of primes accounts for only $H_0^{o(1)}$ of $h_1$ on this branch. To see it, the prime 2 never divides $h_1$, and 11 is a unit of $a^4+b^4$ in the chosen residue disk. Each other divisor $p$ of $h_1$ is odd, $b$ is a $p$-adic unit, and the factorization of $t^4+1$ at its simple roots gives a root $\zeta_p$ with $v_p(a-\zeta_p b)=v_p(a^4+b^4)\ge2v_p(h_1)$. At 11 take the forms $X-\beta Y,Y$. At each selected $p$ take $X-\zeta_pY,Y$, and at infinity take $X,Y$. For a fixed finite set $S$, the subsets and root choices form a finite list. Each product of absolute values is at most
+
+$$H_0^2\ 11^{-e}\prod_{p\in S}p^{-2v_p(h_1)}.$$
+
+If the part of $h_1$ supported on $S$ exceeded $H_0^\delta$ on the displayed sequence, the product would be $\ll H_0^{-2\delta}$. The $p$-adic Subspace Theorem puts all sufficiently large such points in finitely many rational lines. A positive primitive pair is unique on its line. This proves the fixed-set assertion for every $\delta>0$. The remaining square divisors can change their prime support with the height. [Schlickewei's theorem, Evertse's formulation, Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf#page=1)
+
+## A bound allowing every prime of the quartic square part to move
+
+For all admissible pairs of heights $X\le a\le2X$ and any $Y\ge1$,
+
+$$
+\#\{(a,b):h_1\ge Y\}\ll_\eta
+ X^\eta\bigl(X^2/Y+X^{4/3}\bigr).
+$$
+
+To prove this, fix $h_1=h$ in a dyadic range $B\le h<2B$. The numerator $a$ is prime to $h$, and $b/a$ lies in one of at most $4^{\omega(h)}$ residue classes modulo $h^2$. This follows by simple-root lifting of $t^4+1$ at each odd prime of $h$. Two distinct primitive slopes in the same class have nonzero determinant divisible by $h^2$, hence spacing at least $h^2/(4X^2)$ in the interval $(0,1)$. Summing over $h$ gives $O_\eta(X^\eta(B+X^2/B))$, since $h\ll X^2$ and $4^{\omega(h)}\ll_\eta X^\eta$ after rescaling $\eta$. For $B>X^{4/3}$, use $D\ll X^4/B^2$. Each squarefree $D$ gives $O_\eta(X^\eta)$ pairs uniformly in $D$. Summing the two bounds over their dyadic ranges proves the claim. [Uniform count for each squarefree kernel](20-counting-moving-primes.md)
+
+This gives a metric form of the remaining height estimate. Fix $\delta,C>0$. In the $11$-adic integers, let $E_{\delta,C}$ be the set of slopes $\xi$ for which infinitely many admissible pairs, with $11\nmid b$, satisfy
+
+$$ |a/b-\xi|_{11}\le C a^{-2},\qquad h_1\ge a^\delta.$$
+
+For $0<\delta<2$, its Hausdorff dimension for the metric $|\,\cdot\,|_{11}$ is at most
+$$\min\!\left(\max(1-\delta/2,\,2/3),\ 2-\delta\right).$$
+Indeed the shell bound above gives $O_\eta(X^{\eta+\max(2-\delta,\,4/3)})$ balls of radius at most $CX^{-2}$. Counting just the kernels $D\ll X^{4-2\delta}$ gives the other bound, $O_\eta(X^{4-2\delta+\eta})$ balls. The sum of the $s$th powers of the diameters converges over dyadic shells whenever $s$ exceeds the displayed minimum, upon choosing $\eta$ small. For $\delta\ge2$ the set is empty since $a>b$ and $D\ge2$ imply $h_1<a^2$. In particular for Haar-almost every $\xi$, every such sequence of approximants satisfies $h_1=a^{o(1)}$, even with all prime factors moving. Use the countable union over positive rational $\delta$ and positive integral $C$.
+
+For the specified algebraic $\beta$, an individual conclusion is that $D\to\infty$ on every unbounded sequence of these approximants. Otherwise infinitely many would lie on a fixed genus-one curve $D v^2=u^4+1$. Apply fixed-place elliptic approximation to the preimages of $\beta$ under $u$ after a finite extension. Away from equality this gives $-\log|a/b-\beta|_{11}=o_D(\log a)$ along that curve, contradicting $|a/b-\beta|_{11}\ll a^{-2}$. In particular $h_1=o(a^2)$. The stronger $h_1=a^{o(1)}$ for this specific $\beta$, with all primes moving, remains open. [Fixed-place elliptic approximation](22-primes-of-the-quartic-square-factor.md)

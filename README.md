@@ -12,6 +12,12 @@ The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e41
 
 At exponent loss $1/16$, the number of exceptional pairs through height $H$ is $O_\eta(H^{31/24+\eta})$, allowing every prime factor to vary. Two quadratic-residue tests rule out entire quartic kernels at every height. For a fixed set of $k$ pairwise quadratic-residue primes, exactly $(5/8)^k$ of the eligible last primes pass both tests. An additional test relates two pairs of the same kernel at primes dividing the determinant of their slopes. [Counting proof and verified exception](proofs/20-counting-moving-primes.md) · [Kernel obstructions, eligibility and auxiliary primes](proofs/21-moving-kernel-descent.md)
 
+For the represented kernel $D=3026$, both 41 and 113 occur individually in the square part of the quartic, and their product is impossible at every height. There is also pointwise finiteness on a fixed squareclass of the four linear factors when their moving prime powers satisfy the stated multiplicity condition. [Square-factor exclusions and finiteness theorem](proofs/22-primes-of-the-quartic-square-factor.md)
+
+Every odd elliptic multiple of index $n\ge3$ has a prime in its quartic square factor that occurs there for the first time. No such prime divides a linear factor anywhere on the same odd orbit. For the linear factors, all multiplicity gained after a prime's first appearance contributes a factor dividing $n$. Every prime $q\equiv3\bmod8$ reaches a linear factor by odd index $(q+1)/4$. [First primes in the quartic](proofs/23-first-primes-on-odd-multiples.md) · [First primes in the linear factors](proofs/24-first-linear-primes.md)
+
+Allow the starting pair to vary. Exactly $5/16$ of primes can first hit the same sum mark at index three, in the sense of natural density. Any finite list from that set can occur together with prescribed valuations. A separate $11$-adic construction gives infinitely many pairs on which controlling the quartic square part of the starting pair is necessary for integer abc. [Construction, exact prime densities and remaining height estimate](proofs/25-prescribed-linear-powers.md)
+
 ## Base Statements
 
 Defined in [`lean/Iut/Abc/Classical.lean`](lean/Iut/Abc/Classical.lean):
@@ -132,7 +138,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [73-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [76-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 

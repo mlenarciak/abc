@@ -245,9 +245,37 @@ mp_relative() = {
         " determinant-prime incidences, ",signs," split-place signs; candidate rejected at 41");
 };
 
+\\ Product ordering with both prime factors moving, and the two smallest
+\\ constants obtained by enumerating every symmetric binary matrix.
+mp_product_ordered() = {
+  my(bound=10^7, eligible=0, passing=0);
+  forprime(p=17,sqrtint(bound),if(p%8==1,
+    forprime(q=p+1,bound\p,if(q%8==1 && p*q%3==1,
+      my(sys=mp_system([p,q]));
+      if(vecsum(sys[4])%2,next);
+      eligible++;
+      passing+=mp_in_image(sys[1],sys[2][,1]) && mp_in_image(sys[1],sys[2][,2]);
+    ));
+  ));
+  mp_check([eligible,passing]==[13341,8447],"product-ordered semiprimes");
+  my(b=vector(2,n,
+    my(bits=n*(n+1)/2, total=0);
+    for(mask=0,2^bits-1,
+      my(S=matrix(n,n),j=0);
+      for(u=1,n,for(v=u,n,S[u,v]=bittest(mask,j); S[v,u]=S[u,v]; j++));
+      total+=4^(matrank(Mod(S,2))-n)
+    );
+    total/2^bits
+  ));
+  mp_check(b==[5/8,77/128],"averaged symmetric matrix constants");
+  print("d = pq <= ",bound,": eligible=",eligible,", pass=",passing,
+        "; limiting matrix fractions for two and three primes: ",b);
+};
+
 mp_pairs(1023);
 mp_witness();
 mp_candidates();
 mp_blocks();
 mp_fixed_core();
 mp_relative();
+mp_product_ordered();

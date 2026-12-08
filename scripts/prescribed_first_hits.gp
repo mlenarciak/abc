@@ -1,0 +1,110 @@
+\\ Prescribed valuations on a list of moving primes at the third sum mark.
+pf_check(test,message) = if(!test,error(message));
+pf_N(t) = t*(t^8-6*t^4-3);
+pf_G(t) = 3*t^8+6*t^4-1;
+pf_H(t) = pf_N(t)+pf_G(t);
+
+\\ Lift a simple H-root to H(u)=0 mod q^e. The extra digit is left open.
+pf_lift(root,q,e,derivative) = {
+  my(u=root,m=q);
+  for(j=2,e,
+    my(delta=lift(-Mod(pf_H(u)/m,q)/subst(derivative,'x,u)));
+    u+=m*delta; m*=q;
+  );
+  pf_check(pf_H(u)%m==0,"lift did not reach prescribed modulus");
+  Mod(u,m)
+};
+
+pf_joint(primes,exponents,roots,derivative) = {
+  my(k=#primes,A=prod(i=1,k,primes[i]^exponents[i]),R=vecprod(primes));
+  my(residue=Mod(1,6), bound=ceil(2*(5/2)^k));
+  for(i=1,k,residue=chinese(residue,pf_lift(roots[i],primes[i],exponents[i],derivative)));
+  my(r0=lift(residue), r=r0, skips=0);
+  while(1,
+    my(ok=1);
+    for(i=1,k,if(valuation(pf_H(r),primes[i])!=exponents[i],ok=0;break));
+    if(ok,break);
+    skips++; pf_check(skips<bound,"inclusion-exclusion bound"); r+=6*A;
+  );
+  pf_check(r>1 && r%6==1 && r<=6*A*bound,"height of selected seed");
+  my(N=pf_N(r),G=pf_G(r),U=max(N,G)/8,V=min(N,G)/8);
+  pf_check(U>V && gcd(N,G)==8 && gcd(U*V,6)==1,"reduced actual third slope");
+  for(i=1,k,
+    my(q=primes[i]);
+    pf_check(valuation(U+V,q)==exponents[i] && gcd(r*(r^2-1)*(r^4+1)*U*V*(U-V),q)==1,
+             "a prescribed first valuation is wrong");
+  );
+  pf_check(U<=r^9 && (U+V)%(A/R)==0,"height and controlled product of excesses");
+  [skips,#Str(r),#Str(U)]
+};
+
+pf_run() = {
+  my(H=pf_H('x), B=H/('x-1), derivative=deriv(H), primes=List(), roots=List());
+  my(F='x^4+1,E=ellinit([0,0,0,F^2,0]),P=[F*'x^2,F^2*'x]);
+  pf_check(ellmul(E,P,3)[1]/F==(pf_N('x)/pf_G('x))^2,"symbolic degree-nine tripling map");
+  forprime(q=5,1200,
+    my(v=polrootsmod(B,q));
+    if(#v,listput(primes,q);listput(roots,lift(v[1])));
+  );
+  my(nonzero=0,maxskip=0,total=0,big=[]);
+  for(j=1,16,
+    my(k=2*j,p=vector(k,i,primes[i]),u=vector(k,i,roots[i]));
+    for(mode=1,2,
+      my(e=vector(k,i,if(mode==1,2,1+(i+j)%5)));
+      my(z=pf_joint(p,e,u,derivative));
+      nonzero+=(z[1]>0);maxskip=max(maxskip,z[1]);total+=k;
+      if(k==32 && mode==1,big=z);
+    );
+  );
+  pf_check(nonzero>0,"all first CRT lifts happened to pass");
+  print("32 lists, 2..32 distinct moving primes, ",total," prescribed first valuations. ",
+        nonzero," lists needed a new CRT lift; maximum skipped = ",maxskip);
+  print("32 simultaneous exact squares: seed digits = ",big[2],", third-pair height digits = ",big[3]);
+};
+
+pf_run();
+
+\\ Check a supplied increasing prime factorization and return its radical.
+pf_certified_radical(n,f) = {
+  my(previous=1, rad=1);
+  for(j=1,matsize(f)[1],
+    my(p=f[j,1],e=f[j,2]);
+    pf_check(p>previous && isprime(p) && e>0,"invalid prime factor certificate");
+    previous=p; rad*=p;
+  );
+  pf_check(factorback(f)==n,"certified factorization has wrong product");
+  rad
+};
+
+pf_coupled_example() = {
+  my(a=3676451,b=1782329,e=11,m=11^e,F=a^4+b^4,h=73);
+  pf_check(2*b<a && a<3*b && gcd(a,b)==1 && gcd(a*b,6)==1,"seed conditions");
+  pf_check(Mod(a,11)/b==2 && valuation(b^9*pf_H(a/b),11)==e && 47*m<a^2 && a^2<48*m,
+           "root depth and seed height");
+  my(kernel_factors=[2,1;73,2;337537,1;53588100794963017,1]);
+  pf_certified_radical(F,kernel_factors);
+  my(D=2*337537*53588100794963017);
+  pf_check(F==D*h^2,"complete seed square part");
+  my(N=b^9*pf_N(a/b),G=b^9*pf_G(a/b),r=max(N,G)/8,s=min(N,G)/8);
+  my(E=ellinit([0,0,0,D^2,0]),P=[D*(a/b)^2,D^2*a*h/b^3],Q=ellmul(E,P,3));
+  pf_check(ellisoncurve(E,P) && Q[1]/D==(N/G)^2 && gcd(N,G)==8 && gcd(r*s,6)==1
+           && issquare((r^4+s^4)/D),"actual third row and squarefree kernel");
+  my(marks=[r,s,(r-s)/2,(r+s)/2]);
+  my(factors=[
+    [5519,1;1782329,1;2516009069037387354173530036031918940806850684839,1],
+    [23,1;37,1;47,1;53,1;59,1;71,1;977,1;2351,1;54673,1;4965666817,1;756541779193,1;2414274457362671,1],
+    [2,1;5,1;191,1;1429,1;337751,1;14028121,1;223407419,1;2532810374415686019066358865593,1],
+    [3,3;11,11;61,1;21839,1;105229,1;3419869,1;72474862391,1;65126968119955223,1]
+  ]);
+  my(J=1);
+  for(i=1,4,
+    for(j=i+1,4,pf_check(gcd(marks[i],marks[j])==1,"normalized marks overlap"));
+    J*=pf_certified_radical(marks[i],factors[i]);
+  );
+  pf_check(vecprod(marks)==J*3^2*11^10,"exact repeat factors");
+  pf_check((J^2*D)^51<r^406 && (J^2*D)^50>=r^398,"third-row weight thresholds");
+  print("seed [3676451,1782329]: h1=73, v11((r3+s3)/2)=11, A0(3)/J3=3^2*11^10");
+  print("r3=",r,", s3=",s,"; W3 below the 1/51 cutoff and at or above the 1/50 cutoff");
+};
+
+pf_coupled_example();

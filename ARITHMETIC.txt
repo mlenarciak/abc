@@ -131,6 +131,45 @@ two-prime candidates through 1000 [eligible, Gaussian fails, minus-two fails, bo
 joint favorable sign assignments for zero core, k=1..5: [5, 25, 125, 625, 3125] out of 8^k; all symmetric zero-row-sum core matrices tested through k=3
 core [17,89], q <= 50000: eligible=304, pass=124, eligible counts by ell=[70, 76, 68, 90]
 relative square: 6 represented controls, 52 determinant-prime incidences, 858 split-place signs; candidate rejected at 41
+d = pq <= 10000000: eligible=13341, pass=8447; limiting matrix fractions for two and three primes: [5/8, 77/128]
+
+[moving_square_primes]
+r <= 1023 [rows, new prime incidences, one label, four labels, multi-prime rows, excluded overlap incidences] = [53023, 944, 473, 471, 6, 40]
+large witness q=1016489, actual label=756898, all surviving labels=[756898]
+d=1201: first excluded q=89 for all four kernel branches; (r,s)=(83,17) has d=3001 and h=89
+d=1201, q <= 50000, counts for [0,1,4] surviving labels = [483, 632, 141]
+d=1513, q=41,113: required orientation sums [Gaussian, minus-two] are [0, 1; 1, 1]; each prime occurs on a verified row, zero common branches
+normalized linear core at (7,1): M=21, P=[147, 1764], x(2P)=625/16
+
+[odd_quartic_multiples]
+seed [7, 1], odd n <= 85, digits of final h_n=10609, nonprimitive Moebius factors [n,p]=[[85, 17]]
+seed [7, 5], odd n <= 85, digits of final h_n=11402, nonprimitive Moebius factors [n,p]=[]
+seed [29, 11], odd n <= 85, digits of final h_n=19716, nonprimitive Moebius factors [n,p]=[[17, 17]]
+seed [101, 49], odd n <= 85, digits of final h_n=27691, nonprimitive Moebius factors [n,p]=[[17, 17]]
+seed [5, 1], odd n <= 85, digits of final h_n=8526, nonprimitive Moebius factors [n,p]=[[85, 17]]
+cross gcds checked for all odd m,n through 85; 8 small-index primitive parts fully factored
+good-prime reductions through q=401 [O,(0,0),(+D*i,0),(-D*i,0),ordinary] = [356, 468, 103, 57, 15614]
+linear side [all-prime quotient tests, nonunit quotients, q<=401 incidences, squared first appearances] = [215, 109, 1444, 10]
+linear first power [seed,n,q,v_q(L_n),r_n,s_n] = [[7, 1], 3, 11, 2, 5031593, 2163601]
+linear first power [seed,n,q,v_q(L_n),r_n,s_n] = [[5, 1], 5, 19, 3, 593593573474823, 535323500233075]
+seed [7, 5], q=17, v_q(h_(q^k)), k=0..12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+seed [101, 49], q=17, v_q(h_(q^k)), k=0..12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+seed [29, 11], q=17, v_q(h_(q^k)), k=0..12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+[first_linear_primes]
+q <= 10000, q=3 mod 8 [O,(0,0),positive half] = [387, 404, 764]
+q=7 mod 8 [nonsquare, square with odd hit, square without odd hit] = [768, 508, 264]
+q=7: seed [5,1] doubles to x=-D; seeds [13,1],[29,1] reach x=D with slopes -1,+1
+q=11: exact depth 1..18 on each of the plus and minus half-marks at first index 3
+seed [5,1], M=8215178072271247, q=[83, 131]: old first indices [21, 33], both new first indices 3, valuations [5, 4]
+B factor degrees over root field / adjoining i: [[1, 1, 2, 2, 2], [1, 1, 1, 1, 1, 1, 1, 1]]
+32 automorphisms, [fixed f-roots,fixed B-roots] and multiplicities: [[0, 0], 21; [0, 8], 1; [2, 2], 8; [8, 0], 1; [8, 8], 1]
+
+[prescribed_first_hits]
+32 lists, 2..32 distinct moving primes, 544 prescribed first valuations. 4 lists needed a new CRT lift; maximum skipped = 3
+32 simultaneous exact squares: seed digits = 148, third-pair height digits = 1328
+seed [3676451,1782329]: h1=73, v11((r3+s3)/2)=11, A0(3)/J3=3^2*11^10
+r3=24749160366678015024418103204445261243194470892532164961089, s3=10114184651296478950586801558352601366124751080586214364629; W3 below the 1/51 cutoff and at or above the 1/50 cutoff
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
@@ -170,4 +209,4 @@ p=61: first square hit 176, period 183.
 p=101: first square hit 712, period 2525.
 p=157: first square hit None, period 2041.
 
-All fifteen arithmetic checks passed.
+All nineteen arithmetic checks passed.
