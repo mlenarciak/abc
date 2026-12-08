@@ -134,6 +134,7 @@ p0=29 Q=[37, 641] c=156548454385 split exponents=[0, 0] Hilbert product=-1 Sel2 
 b=1 Y=1 |D4 discriminant|/d^4=4194304
 b=3 Y=25 |D4 discriminant|/d^4=4194304
 Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)
+b=1 actual witnesses -47,+401: Tamagawa products 256,512; full period product times sqrt(Q)/(4V) = 1 (error < 1e-20)
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
 Adaptive split-prime twists; at zero nullity use one inert prime.
 b=1 r4=1 primes=[47] m=-47 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]

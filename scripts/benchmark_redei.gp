@@ -295,6 +295,22 @@ check_twist_period_product() = {
   print("Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)");
 };
 
+check_witness_periods() = {
+  my(z=377,d=71065,E=ellminimalmodel(ellinit([0,4*d^2,0,2*d^3*z^2,0])));
+  my(periods=E.omega,area=abs(imag(periods[1]*conj(periods[2]))),periodProduct=1);
+  my(N=ellglobalred(E)[1],mPlus=401,mMinus=-47);
+  if(N!=96512*d^2 || E.disc<=0,error("base benchmark period model"));
+  foreach([[mMinus,256],[mPlus,512]],row,
+    my(m=row[1],T=ellminimalmodel(elltwist(E,m)),reduction=ellglobalred(T));
+    if(reduction[1]!=N*m^2 || reduction[3]!=row[2] || T.disc<=0,
+       error("benchmark witness conductor or Tamagawa product"));
+    periodProduct*=2*abs(T.omega[1]);
+  );
+  if(abs(sqrt(abs(mMinus*mPlus))*periodProduct/(4*area)-1)>1e-20,
+     error("benchmark witness period product"));
+  print("b=1 actual witnesses -47,+401: Tamagawa products 256,512; full period product times sqrt(Q)/(4V) = 1 (error < 1e-20)");
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -318,6 +334,7 @@ run() = {
   check_gaussian_field(1);
   check_gaussian_field(3);
   check_twist_period_product();
+  check_witness_periods();
   check_progression();
   print("Adaptive split-prime twists; at zero nullity use one inert prime.");
   check_adaptive_twists(1);

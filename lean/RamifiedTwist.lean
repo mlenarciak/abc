@@ -46,6 +46,45 @@ theorem numericExceptional {x p D Y : ℕ} (hx : 0 < x) (hDpos : 0 < D)
   norm_num only [Nat.cast_ofNat] at hh
   nlinarith only [hh,budget]
 
+/-- The logarithmic factor in the upper period estimate decreases once
+`log (2 * y) ≥ 1`. -/
+theorem log_two_mul_div_antitone {x y : ℝ} (hy : 0 < y) (hyx : y ≤ x)
+    (hlog : 1 ≤ Real.log (2 * y)) :
+    Real.log (2 * x) / x ≤ Real.log (2 * y) / y := by
+  have hx := lt_of_lt_of_le hy hyx
+  have hratio : 1 ≤ x / y := (one_le_div hy).mpr hyx
+  have h := Real.log_le_sub_one_of_pos (div_pos hx hy)
+  have hmul := mul_nonneg (sub_nonneg.mpr hratio) (sub_nonneg.mpr hlog)
+  have hscale : 2 * x = (2 * y) * (x / y) := by field_simp
+  have hlogx : Real.log (2 * x) ≤ (x / y) * Real.log (2 * y) := by
+    rw [hscale, Real.log_mul (by positivity) (div_pos hx hy).ne']
+    nlinarith only [h, hmul]
+  apply (div_le_div_iff₀ hx hy).mpr
+  calc
+    _ ≤ ((x / y) * Real.log (2 * y)) * y := mul_le_mul_of_nonneg_right hlogx hy.le
+    _ = _ := by field_simp
+
+/-- Clear the period denominator in the normalized central-value equation
+using the exceptional lower bound on `x`. -/
+theorem central_value_period_transfer {x d C V Q L : ℝ} (J : ℕ)
+    (hd : 0 < d) (hC : 0 ≤ C) (hex : (d / 85) ^ 2 ≤ x)
+    (hlog : 1 ≤ Real.log (2 * (d / 85) ^ 2))
+    (hperiod : V ≤ C * Real.log (2 * x) / (d ^ (3 / 2 : ℝ) * x))
+    (hnorm : 2 * V * J = Real.sqrt Q * L) :
+    Real.sqrt Q * L * d ^ 2 * d ^ (3 / 2 : ℝ) ≤
+      2 * 85 ^ 2 * C * J * Real.log (2 * (d / 85) ^ 2) := by
+  have hy : 0 < (d / 85) ^ 2 := by positivity
+  have hx := lt_of_lt_of_le hy hex
+  have hp := Real.rpow_pos_of_pos hd (3 / 2 : ℝ)
+  have hb : V * d ^ (3 / 2 : ℝ) ≤ C * (Real.log (2 * x) / x) := by
+    rw [← mul_div_assoc, le_div_iff₀ hx, mul_assoc]
+    exact (le_div_iff₀ (mul_pos hp hx)).mp hperiod
+  have h := hb.trans (mul_le_mul_of_nonneg_left (log_two_mul_div_antitone hy hex hlog) hC)
+  rw [← mul_div_assoc] at h
+  have hclear := (le_div_iff₀ hy).mp h
+  rw [← hnorm]
+  nlinarith only [mul_le_mul_of_nonneg_right hclear (Nat.cast_nonneg J : (0 : ℝ) ≤ J)]
+
 end RamifiedTwist
 
 #print axioms RamifiedTwist.numericExceptional
@@ -54,3 +93,5 @@ end RamifiedTwist
 #print axioms RamifiedTwist.rational_frey_budget
 #print axioms RamifiedTwist.frey_thresholds
 #print axioms RamifiedTwist.exponent_two
+#print axioms RamifiedTwist.log_two_mul_div_antitone
+#print axioms RamifiedTwist.central_value_period_transfer
