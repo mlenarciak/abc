@@ -19,7 +19,7 @@ def main():
     print(f"PARI/GP {(version.stdout or version.stderr).strip()}", flush=True)
     sentinel = "REPLAY COMPLETE"
     for name in ("ramified_twist", "twist_congruences", "oldforms", "pell_units",
-                 "mordell_conductors", "squarefree_degree", "semistable_primes", "frey_hall"):
+                 "mordell_conductors", "squarefree_degree", "semistable_primes", "frey_hall", "brandt_575"):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -28,10 +28,10 @@ def main():
             sys.exit(f"{name} failed\n{result.stdout}{result.stderr}")
         report = result.stdout.removesuffix(sentinel + "\n").rstrip()
         print(f"\n[{name}]\n{report}", flush=True)
-    for name in ("quartic_polarizations", "prime_support"):
+    for name in ("quartic_polarizations", "prime_support", "benchmark_orders"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll ten arithmetic checks passed.", flush=True)
+    print("\nAll twelve arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":

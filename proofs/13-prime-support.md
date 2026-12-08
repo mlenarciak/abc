@@ -4,7 +4,7 @@ Let $b=227+256j$ with $j≥0$, $x=29^b$, and $1+169x^2=2dY^2$ with $d$ odd and s
 $$
 \frac{\varphi(d)}d\gg (\log\log(3d))^{-10923/65536}.
 $$
-Among unramified primes, this is the exact density of primes for which $C^2 X^{512}+1$ has a root. The benchmark uses only $X=29^j$. The density of the primes actually occurring in its squarefree kernels is undetermined.
+Among unramified primes, this is the exact density of primes for which $C^2 X^{512}+1$ has a root. The benchmark uses only $X=29^j$. The density of the primes actually occurring in its squarefree kernels is undetermined. Imposing the progression’s cubic residuacity condition lowers the containing density to $3641/24576$. [Refined test and endpoint](16-benchmark-prime-orders.md)
 
 ## Field and fixed-point calculation
 

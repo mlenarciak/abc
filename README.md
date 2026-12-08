@@ -4,7 +4,7 @@ A self-contained collection of **Lean 4 kernel-verified** and written equivalenc
 
 The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
-**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The two-prime Shimura transfer determines exactly which odd factors it removes. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
+**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The same benchmark would follow from a uniform bound below exponent $7/8$ on the largest coefficient of a specified primitive supersingular vector. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
 
 ---
 
@@ -89,7 +89,9 @@ The final column assumes the indicated upper bound for **these additive families
 | The same-level twist preserves the full congruence exponent. Coprime oldform embeddings preserve divisibility of the original projection denominator. | [Proofs and ten independently computed exponents](proofs/10-projectors-and-twists.md) · [Lean clearing lemma](lean/OldPacket.lean) |
 | The prime 797 occurs in a prime-conductor example with trivial component group. A separate positive-density semistable family has degree $N^{7/6+o(1)}$ and unbounded 2-adic divisibility. | [Proofs and exact degree data](proofs/11-semistable-degree.md) |
 | For every $U=13^a29^b$, the unit $U+Y\sqrt D$ determined by $U^2+1=DY^2$ is fundamental. | [Written proof](proofs/12-supported-pell-units.md) · [Lean recurrence and finite obstruction](lean/PellIndex.lean) |
-| Every prime of $d$ lies in a fixed Frobenius set of density $10923/65536$. This improves the logarithmic endpoint in the necessary degree bound at exceptional indices. | [Group calculation and endpoint](proofs/13-prime-support.md) · [Lean count](lean/PrimeSupport.lean) · [Independent enumeration](scripts/prime_support.py) |
+| The cubic test gives a containing prime set of density $3641/24576$ on the full progression and $3641/32768$ on the Mordell cube subfamily. A prime’s occurrence to odd valuation somewhere in the progression has an exact test. | [Prime-order and valuation proofs](proofs/16-benchmark-prime-orders.md) · [Lean witness at 157](lean/OddPrimeSupport.lean) |
+| The integral supersingular projector at 29 has denominator between $1/8$ and $4$ times the stripped degree. At level 575 the twist changes this denominator from 56 to 280 while both full congruence exponents are 280. Its integral matrix has Smith invariants $(1,5)$ on the saturated plane. | [Proof and coefficient histograms](proofs/17-primitive-supersingular-vector.md) · [Exact Hecke matrices and eigenvectors](scripts/brandt_575.gp) |
+| At an exceptional index, its unique exceptional prime occurs for the first time and already occurs squared. One ordinary discrete logarithm and a Fermat-quotient congruence determine whether that first occurrence lifts. | [Proof and exact window](proofs/18-first-square-hit.md) · [Lean gap lemma](lean/BenchmarkSquareHit.lean) |
 
 The earlier supporting results include the squarefree height inequality on $E_D$, the balanced $p$-adic lattice estimate, the counting argument using a minimizing subset, and the original Mordell model identities. [Supporting proofs and their Lean components](proofs/08-round135-improvements-and-qcurve.md)
 
@@ -125,7 +127,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [67-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [70-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 
