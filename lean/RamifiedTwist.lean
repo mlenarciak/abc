@@ -85,6 +85,13 @@ theorem central_value_period_transfer {x d C V Q L : ℝ} (J : ℕ)
   rw [← hnorm]
   nlinarith only [mul_le_mul_of_nonneg_right hclear (Nat.cast_nonneg J : (0 : ℝ) ≤ J)]
 
+/-- The factors of eight in the full real period product and the geometric
+mean conductor cancel for an odd-negative and even-positive twist pair. -/
+theorem mixed_period_conductor_product {P s V K N : ℝ}
+    (period : P * s = 8 * V) (conductor : 8 * K = N * s ^ 2) :
+    P * K = V * N * s := by
+  linear_combination (P / 8) * conductor + (N * s / 8) * period
+
 end RamifiedTwist
 
 #print axioms RamifiedTwist.numericExceptional
@@ -95,3 +102,4 @@ end RamifiedTwist
 #print axioms RamifiedTwist.exponent_two
 #print axioms RamifiedTwist.log_two_mul_div_antitone
 #print axioms RamifiedTwist.central_value_period_transfer
+#print axioms RamifiedTwist.mixed_period_conductor_product

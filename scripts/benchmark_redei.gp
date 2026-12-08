@@ -297,6 +297,23 @@ check_twist_period_product() = {
   print("Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)");
 };
 
+check_even_modular_symbols() = {
+  my(E=ellinit([4,0]),space=msfromell(E),ds=[40,-40,-3]);
+  my(values=vector(#ds,i,
+    my(D=ds[i],m=abs(D),symbol=space[2][if(D>0,1,2)]);
+    sum(a=1,m,kronecker(D,a)*mseval(space[1],symbol,[oo,a/m]))
+  ));
+  if(values!=[4,4,1],error("ramified modular-symbol values"));
+  foreach([40,-40],D,
+    my(T=elltwist(E,D));
+    if(elllocalred(T,2)[1]!=6 || elllocalred(T,5)[1]!=2,error("twist Euler factors"))
+  );
+  my(area=abs(imag(E.omega[1]*conj(E.omega[2]))));
+  my(pair=sqrt(120)*abs(lfun(elltwist(E,40),1)*lfun(elltwist(E,-3),1))/(2*area));
+  if(abs(pair-values[1]*values[3])>1e-20,error("even modular symbols and central values"));
+  print("X_0(32) exact quadratic modular symbols at 40,-40,-3 = ",values,", period-normalized product at 40,-3 = 4");
+};
+
 check_witness_periods() = {
   my(z=377,d=71065,E=ellminimalmodel(ellinit([0,4*d^2,0,2*d^3*z^2,0])));
   my(periods=E.omega,area=abs(imag(periods[1]*conj(periods[2]))),periodProduct=1);
@@ -311,6 +328,37 @@ check_witness_periods() = {
   if(abs(sqrt(abs(mMinus*mPlus))*periodProduct/(4*area)-1)>1e-20,
      error("benchmark witness period product"));
   print("b=1 actual witnesses -47,+401: Tamagawa products 256,512; full period product times sqrt(Q)/(4V) = 1 (error < 1e-20)");
+};
+
+check_even_witnesses(b,oddparts,negative) = {
+  localprec(100);
+  my(z=13*29^b,d=core(z^2+1)/2,Y=sqrtint((z^2+1)/(2*d)),P=Vec(factor(d)[,1]),n=#P);
+  my(R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])),r=n-matrank(Mod(1,2)*R));
+  my(A=4*Y*d^2,B=2*d^3*z^2,E=ellminimalmodel(ellinit([0,A,0,B,0])));
+  my(N=ellglobalred(E)[1],base=elllocalred(E,2),area=abs(imag(E.omega[1]*conj(E.omega[2]))));
+  if(N!=96512*d^2 || base[1]!=8 || base[2]!=3 || valuation(E.disc,2)!=9,error("base at 2"));
+  if(gcd(8*oddparts[1],8*oddparts[2])!=8,error("gcd of even discriminants"));
+  for(i=1,#oddparts,
+    my(m=oddparts[i],f=8*m,k=2*m,Q=Vec(factor(m)[,1]));
+    if(!isfundamental(f) || gcd(m,754*d)!=1 || gcd(f,prod(j=1,#negative,negative[j]))!=1 ||
+       gcd(f,2*N)!=8 || kronecker(2*Y*m,13)!=-1 || kronecker(2*Y*m,29)!=-1,
+       error("even twist discriminant, coprimality or signs"));
+    my(S=select(q->kronecker(2*d,q)==1,Q),aa=A*k,bb=B*k^2);
+    if(#Q!=max(1,r) || #S!=r,error("even twist auxiliary primes"));
+    my(blocks=check_twist_blocks(d,P,R,S,aa,bb),T=ellminimalmodel(ellinit([0,aa,0,bb,0])));
+    my(dual=ellinit([0,-aa/2,0,(aa^2-4*bb)/16,0]),red=elllocalred(T,2),glob=ellglobalred(T));
+    if(T[1..5]!=ellminimalmodel(elltwist(E,f))[1..5] || red[1]!=8 || red[2]!=-3 || red[4]!=2 ||
+       valuation(T.disc,2)!=15 || T.disc!=k^6*E.disc || glob[1]!=N*m^2,error("even twist reduction"));
+    my(dims=[#ell2cover(T),#ell2cover(dual)],tam=glob[3]);
+    if(dims!=[1,1] || ellrootno(T)!=1 || tam!=2^(3+n+#Q+#S),error("even twist descent or Tamagawa product"));
+    my(Tminus=ellminimalmodel(elltwist(E,negative[i])),s=sqrt(abs(negative[i]*f)));
+    my(Qminus=Vec(factor(abs(negative[i]))[,1]),sminus=#select(q->kronecker(2*d,q)==1,Qminus));
+    if(ellglobalred(Tminus)[3]!=2^(3+n+#Qminus+sminus),error("negative twist Tamagawa product"));
+    my(ratio=sqrt(f)*abs(T.omega[1]/E.omega[1]),pair=s*4*abs(T.omega[1]*Tminus.omega[1])/area);
+    if(abs(ratio-2)>1e-40 || abs(pair-8)>1e-40,error("mixed full real period product"));
+    print("b=",b," even discriminant=",f," negative=",negative[i]," block ranks=",blocks,
+          " Sel2 dimensions=",dims," Tamagawa=",tam," scaled real period factors=", [round(ratio),round(pair)])
+  );
 };
 
 mixed_tail_generator(d,p,diagonal) = {
@@ -384,6 +432,14 @@ check_mixed_tail_states() = {
   print("b=1 m0=401: among 8192 aggregate sign states, 512 give Sel2 dimension 1 and 512 give dimension 3 under the three constraints");
 };
 
+check_common_inert_multiplier() = {
+  my(d=71065,z=377,E=ellinit([0,4*d^2,0,2*d^3*z^2,0]),u=19*31);
+  my(seeds=[-47,401,8*103]);
+  my(dims=apply(D->#ell2cover(elltwist(E,D*u)),seeds));
+  if(dims!=[1,3,1],error("common inert multiplier on the three seed types"));
+  print("Common 19*31 on seeds -47,401,824: ordinary Sel2 dimensions ",dims);
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -407,13 +463,18 @@ run() = {
   check_gaussian_field(1);
   check_gaussian_field(3);
   check_twist_period_product();
+  check_even_modular_symbols();
   check_witness_periods();
+  check_even_witnesses(1,[103,107],[-47,-331]);
+  check_even_witnesses(2,[23,53],[-11,-19]);
+  check_even_witnesses(17,[31*97,59*109],[-851,-9211]);
   my(sets1=[[173],[37,41],[17,37,109]],sets2=[[53],[37,89],[37,113,149]]);
   check_inert_multipliers(1,-47,sets1);
   check_inert_multipliers(1,401,concat(sets1,[[3,131],[3,211],[19,31],[59,71],[11,19],[31,307]]));
   check_inert_multipliers(2,-11,sets2);
   check_inert_multipliers(2,17,sets2);
   check_mixed_tail_states();
+  check_common_inert_multiplier();
   check_progression();
   print("Adaptive split-prime twists; at zero nullity use one inert prime.");
   check_adaptive_twists(1);

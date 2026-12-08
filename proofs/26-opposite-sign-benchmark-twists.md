@@ -72,7 +72,7 @@ For the height application, $N=96512d^2$. When $r=0$, the product $|m_-m_+|$ is 
 
 ## An explicit lower bound with the period retained
 
-The two witnesses can each be multiplied by many products of new inert primes. A separate count gives the exact fixed-kernel proportions and a uniform lower bound on the number of twists with ordinary 2-Selmer dimension one. [Counting inert multipliers](27-inert-twist-multipliers.md)
+The two witnesses can each be multiplied by many products of new inert primes. A separate count gives the exact fixed-kernel proportions and a uniform lower bound on the number of twists with ordinary 2-Selmer dimension one. Allowing ramification at 2 in the positive character gives a second construction in which every auxiliary prime is selected by rational characters. [Counting inert multipliers](27-inert-twist-multipliers.md) · [Even positive discriminants](28-even-benchmark-twists.md)
 
 Let $E_0$ be the $X_0(N)$-optimal curve in the rational isogeny class of the base curve $B^{(d)}$, and $V_0$ the Euclidean area of its Néron period lattice. Put $Q=|m_-m_+|$ and $L_\pm=L(E_{m_\pm},1)$. Taking the November 2026 Chi–Liu–Nie preprint, Theorem 1.1, as an external input, we obtain the following without an assumption about the odd part of $\Sha$:
 $$ J=\frac{\sqrt Q\,|L_+L_-|}{2V_0}\ \in\ \mathbf Z_{>0}. $$
