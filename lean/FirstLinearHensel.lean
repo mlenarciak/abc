@@ -120,6 +120,39 @@ theorem saturated_determinant_gap {a₁ b₁ a₂ b₂ m e K : ℕ}
       _ = a₁ * (K * a₂) := by ring
   exact Nat.lt_of_mul_lt_mul_left hmul
 
+/-- The homogeneous octic on the index-three branch, with its signed middle term. -/
+def branchOctic (a b : ℤ) : ℤ :=
+  a^8 + 4*a^7*b + 4*a^6*b^2 + 4*a^5*b^3 - 2*a^4*b^4 +
+  4*a^3*b^5 + 4*a^2*b^6 + 4*a*b^7 + b^8
+
+theorem branchOctic_division (a b : ℤ) :
+    branchOctic a b =
+      (a^4 + 4*a^3*b + 4*a^2*b^2 + 4*a*b^3 - 3*b^4) * (a^4+b^4) + 4*b^8 := by
+  unfold branchOctic
+  ring
+
+/-- At primitive odd positive slopes, the octic and quartic values have gcd exactly two. -/
+theorem branchOctic_quartic_gcd {a b : ℕ} (hc : a.Coprime b) (ha : Odd a) (hb : Odd b) :
+    Int.gcd (branchOctic a b) ((a : ℤ)^4 + (b : ℤ)^4) = 2 := by
+  have cop : b.Coprime (a^4+b^4) :=
+    (Nat.coprime_add_iff_left (dvd_pow_self b (by decide : 4 ≠ 0))).2 (hc.symm.pow_right 4)
+  have cop8 : Int.gcd ((b : ℤ)^8) ((a : ℤ)^4 + (b : ℤ)^4) = 1 := by
+    exact_mod_cast cop.pow_left 8
+  rw [branchOctic_division, Int.gcd_mul_right_add_left, Int.gcd_mul_left_left_of_gcd_eq_one cop8]
+  have fourth {x : ℕ} (hx : Odd x) : x^4 % 4 = 1 := by
+    obtain ⟨k, rfl⟩ := hx
+    rw [show (2*k+1)^4 = 4*(4*k^4+8*k^3+6*k^2+2*k)+1 by ring]
+    omega
+  have hmod : (a^4+b^4) % 4 = 2 := by
+    rw [Nat.add_mod, fourth ha, fourth hb]
+  have hgcd : Nat.gcd 4 (a^4+b^4) = 2 := by
+    rw [Nat.gcd_rec, hmod]
+    decide
+  exact_mod_cast hgcd
+
+#print axioms branchOctic_division
+#print axioms branchOctic_quartic_gcd
+
 #print axioms saturated_determinant_gap
 #print axioms exact_depth_seed
 

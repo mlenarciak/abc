@@ -155,6 +155,8 @@ linear first power [seed,n,q,v_q(L_n),r_n,s_n] = [[5, 1], 5, 19, 3, 593593573474
 seed [7, 5], q=17, v_q(h_(q^k)), k=0..12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 seed [101, 49], q=17, v_q(h_(q^k)), k=0..12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 seed [29, 11], q=17, v_q(h_(q^k)), k=0..12: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+global weight: archimedean and dyadic factors multiply to r^3/(r+1) on 32 seeds
+reduced doubled abscissas for 261 primitive seeds; general point on E_510 doubles to x=64
 
 [first_linear_primes]
 q <= 10000, q=3 mod 8 [O,(0,0),positive half] = [387, 404, 764]
@@ -168,10 +170,12 @@ B factor degrees over root field / adjoining i: [[1, 1, 2, 2, 2], [1, 1, 1, 1, 1
 [prescribed_first_hits]
 32 lists, 2..32 distinct moving primes, 544 prescribed first valuations. 4 lists needed a new CRT lift; maximum skipped = 3
 32 simultaneous exact squares: seed digits = 148, third-pair height digits = 1328
+four new split primes of valuation one at (145,67): [17592957279402119, 4082582456101, 2136188473, 13221146623469053]
 seed [3676451,1782329]: h1=73, v11((r3+s3)/2)=11, A0(3)/J3=3^2*11^10
 r3=24749160366678015024418103204445261243194470892532164961089, s3=10114184651296478950586801558352601366124751080586214364629; W3 below the 1/51 cutoff and at or above the 1/50 cutoff
 five square-factor hits at 17: root labels [8, 8, 2, 8, 9], matched pairs 3
 two-place seeds [27941,13877], [160987,60523]: exact depth 2 at 11, square parts 17^2 and 41^2
+balanced depths 1..32: 60 fully factored quartics, up to 72 digits; 254 prime-factor checks; nontrivial square parts [[2, 145, 67, 17], [11, 3676451, 1782329, 73]]
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]

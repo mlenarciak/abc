@@ -22,7 +22,19 @@ $$
 $$
 Indeed a previously seen prime contributes one factor $q$ exactly when $n=a_qq^k,\ k\ge1$, by Möbius inversion of $v_q(b)$. Then $q$ is the largest prime divisor $P^+(n)$.
 
-## A congruence class of primes hits every odd orbit
+## Exact normalization of the global weight
+
+The preceding identities give an exact expression for the **global weight** at every seed and odd index. Put $A=A_0(n)=r_ns_n(r_n-s_n)(r_n+s_n)/4$, $w=v_2(A)$, $J=\operatorname{rad}(A)$, $W_n=J\sqrt D$, and $C_n=\prod_{q\mid\gcd(n,L_n)}q^{v_q(n)}$. Since $w\ge1$ and $J=2\operatorname{rad}(L_n)$,
+
+$$
+\frac{r_n^4}{W_n}
+ =\frac{r_n^4}{A}\,2^{w-1}\,
+   \frac{C_n}{\sqrt D}\prod_{a\mid n}U_a .
+$$
+
+Both the archimedean factor $r_n^4/A$ and the dyadic factor $2^{w-1}$ matter when the seed varies. For example take $n=1$, $s=1$, $r=2^{2k}+1$, $k\ge1$. These seeds are admissible and the product of those two factors is exactly $r^3/(r+1)$. Omitting them loses a term tending to $2$ after division of its logarithm by $\log r$. The fixed-curve approximation estimates in the preceding note have constants depending on the curve. [Height and normalization checks](../scripts/odd_quartic_multiples.gp)
+
+## Occurrences of primes congruent to three modulo eight
 
 Take $q\equiv3\bmod8$. It is good because every odd prime dividing $D$ is $1\bmod8$. The character sum for $y^2=x^3+D^2x$ cancels in pairs $x,-x$, giving $\#E_D(\mathbf F_q)=q+1$. Its only rational involution is $T$. Put $j=(q+1)/4$, which is odd. The point $j\bar P$ has order dividing four. If the order is four, its double is $T$, so the duplication formula forces its abscissa to be $D$ or $-D$. The rational $x(jP)/D$ is a square and $-1$ is a nonsquare modulo $q$, so the abscissa is $D$. The squareclass identity follows from the two-isogeny descent homomorphism, which sends $P$ to $[D]$ and thus sends every odd multiple to $[D]$. Hence $j\bar P\in C(\mathbf F_q)$ and
 $$

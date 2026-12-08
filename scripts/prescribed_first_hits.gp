@@ -42,6 +42,8 @@ pf_run() = {
   my(H=pf_H('x), B=H/('x-1), derivative=deriv(H), primes=List(), roots=List());
   my(F='x^4+1,E=ellinit([0,0,0,F^2,0]),P=[F*'x^2,F^2*'x]);
   pf_check(ellmul(E,P,3)[1]/F==(pf_N('x)/pf_G('x))^2,"symbolic degree-nine tripling map");
+  pf_check(B==('x^4+4*'x^3+4*'x^2+4*'x-3)*F+4 && polresultant(B,F)==256,
+           "octic remainder and quartic resultant");
   forprime(q=5,1200,
     my(v=polrootsmod(B,q));
     if(#v,listput(primes,q);listput(roots,lift(v[1])));
@@ -63,6 +65,26 @@ pf_run() = {
 };
 
 pf_run();
+
+\\ Four new odd-valuation primes on the same input quartic.
+pf_four_marks() = {
+  my(t='x,F=t^4+1,f=t^8-6*t^4-3,B=pf_H(t)/(t-1));
+  my(polys=[f,t^8*subst(f,t,1/t),B,subst(B,t,-t)]);
+  pf_check(f==(t^4-3)^2-12 && B==(F+2*t*(t^2+1))^2-12*t^4,"quadratic norm identities");
+  pf_check(pf_N(t)==t*polys[1] && pf_G(t)==-polys[2] &&
+           pf_H(t)==(t-1)*B && pf_N(t)-pf_G(t)==(t+1)*polys[4],"tripling octics");
+  my(a=145,b=67,qs=[17592957279402119,4082582456101,2136188473,13221146623469053]);
+  my(values=vector(4,j,b^8*subst(polys[j],t,a/b)));
+  my(initial=a*b*(a-b)*(a+b)*(a^4+b^4));
+  for(j=1,4,
+    my(q=qs[j]);
+    pf_check(poldegree(polys[j])==8 && polresultant(polys[j],deriv(polys[j]))!=0,"separable octic");
+    pf_check(isprime(q) && initial%q!=0 && kronecker(3,q)==1,"new split prime");
+    for(k=1,4,pf_check(valuation(values[k],q)==(j==k),"separate odd first valuations"));
+  );
+  print("four new split primes of valuation one at (145,67): ",qs);
+};
+pf_four_marks();
 
 \\ Check a supplied increasing prime factorization and return its radical.
 pf_certified_radical(n,f) = {
@@ -161,3 +183,38 @@ pf_two_places() = {
 };
 
 pf_two_places();
+
+\\ Enumerate the complete balanced box with its exact 11-adic depth. The inverse
+\\ of the two-column basis gives finite coefficient bounds before any factoring.
+pf_depth32_census() = {
+  my(m=11,u=2,hits=List(),rows=0,certificates=0,maxdigits=0);
+  for(e=1,32,
+    my(nextu=u+m*lift(-Mod(pf_H(u)/m,11)/3),nextm=11*m);
+    pf_check(pf_H(nextu)%nextm==0,"next 11-adic digit");
+    my(basis=[m,u;0,1]); basis=basis*qflll(basis);
+    pf_check(abs(matdet(basis))==m,"changed lattice index");
+    my(cap=sqrtint(256*m),s=basis[,1],t=basis[,2]);
+    my(imax=cap*(2*abs(t[2])+abs(t[1]))\(2*m),jmax=cap*(2*abs(s[2])+abs(s[1]))\(2*m));
+    for(i=-imax,imax,for(j=-jmax,jmax,
+      my(point=i*s+j*t,a=point[1],b=point[2]);
+      if(!(0<2*b && 2*b<a && a<3*b && a<=cap && m<=256*a^2),next);
+      if(gcd(a,b)!=1 || gcd(a*b,66)!=1 || (a-nextu*b)%nextm==0,next);
+      pf_check((a-u*b)%m==0,"wrong residue in exact-depth lattice");
+      my(F=a^4+b^4,f=factor(F),h=1);
+      pf_check(factorback(f)==F,"reconstruction of quartic");
+      for(k=1,matsize(f)[1],
+        pf_check(isprime(f[k,1]),"uncertified quartic prime");
+        certificates++; h*=f[k,1]^(f[k,2]\2);
+      );
+      rows++; maxdigits=max(maxdigits,#Str(F));
+      if(h>1,listput(hits,[e,a,b,h]));
+    ));
+    m=nextm;u=nextu;
+  );
+  pf_check(rows==60 && maxdigits==72 && certificates==254
+           && Vec(hits)==[[2,145,67,17],[11,3676451,1782329,73]],"depth-32 census");
+  print("balanced depths 1..32: ",rows," fully factored quartics, up to ",maxdigits,
+        " digits; ",certificates," prime-factor checks; nontrivial square parts ",Vec(hits));
+};
+
+pf_depth32_census();

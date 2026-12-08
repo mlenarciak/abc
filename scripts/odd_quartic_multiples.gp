@@ -215,3 +215,29 @@ om_run() = {
 };
 
 om_run();
+
+om_weight_normalization() = {
+  for(k=1,32,
+    my(r=2^(2*k)+1,A=r*(r^2-1)/4,w=valuation(A,2));
+    om_check(gcd(r,6)==1 && w==2*k-1 && (r^4/A)*2^(w-1)==r^3/(r+1),
+             "global weight at a varying seed");
+  );
+  print("global weight: archimedean and dyadic factors multiply to r^3/(r+1) on 32 seeds");
+};
+om_weight_normalization();
+
+om_double_heights() = {
+  my(rows=0);
+  forstep(r=3,71,2,forstep(s=1,r-2,2,
+    if(gcd(r,s)>1 || gcd(r*s,6)>1,next);
+    my(data=om_seed(r,s),h=data[4],x=ellmul(data[1],data[2],2)[1]);
+    om_check(numerator(x)==((r^4-s^4)/2)^2 && denominator(x)==(r*s*h)^2,"reduced seed double");
+    om_check(numerator(x)>(r+s)^2*data[3]*h^2,"seed double height");
+    rows++;
+  ));
+  my(E=ellinit([0,0,0,510^2,0]),P=[850,28900]);
+  om_check(ellisoncurve(E,P) && ellmul(E,P,2)==[64,4112] && ellorder(E,P)==0 &&
+           ellmul(E,P,4)[1]==4096128001/4227136 && 16*64<5*510,"general-point height counterexample");
+  print("reduced doubled abscissas for ",rows," primitive seeds; general point on E_510 doubles to x=64");
+};
+om_double_heights();

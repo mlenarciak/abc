@@ -12,6 +12,8 @@ Set $H=N+G=(t-1)B(t)$ where
 
 $$ B=t^8+4t^7+4t^6+4t^5-2t^4+4t^3+4t^2+4t+1. $$
 
+The exact remainder of $B$ modulo $t^4+1$ is $4$. Indeed $B=(t^4+4t^3+4t^2+4t-3)(t^4+1)+4$, giving resultant $256$. For the homogeneous octic $B_h(a,b)=b^8B(a/b)$ and any coprime odd $a,b$, the remainder is $4b^8$. Since $\gcd(b,a^4+b^4)=1$ and $a^4+b^4\equiv2\bmod16$, one gets $\gcd(B_h(a,b),a^4+b^4)=2$. In particular the index-three depth condition at 11 and a quartic-square condition at a different eligible prime can be imposed simultaneously by the Chinese remainder theorem. The height of the resulting solution is a further constraint. [Lean gcd theorem](../lean/FirstLinearHensel.lean) · [Symbolic identity and resultant check](../scripts/prescribed_first_hits.gp)
+
 At $t=2\bmod11$, $N=6$, $G=5$ modulo 11, and $t^4+1=6\bmod11$. Neither $t$ nor $t\pm1$ vanishes. The integer values $H(2)=1177$ and $H'(2)=5085\equiv3\bmod11$ give a simple root. Lift this root for $H(t)-11^e$ modulo $11^{e+1}$ and impose $r\equiv1\pmod6$. The least positive simultaneous solution satisfies $1<r\le6\cdot11^{e+1}$. In fact $r\ge13$, so $N(r),G(r)>0$. The sum $r_3+s_3=(N(r)+G(r))/8$ survives any exchange of coordinates, and the difference and the two coordinates are 11-adic units. This proves the claimed exact depth and the $1/9$ bound. Examples of the prescribed congruence at $e=1,2,3$ give $r=541,5821,55915$. The smaller seed $r=13$ already has depth three, with a different nonzero leading digit. [Lean proof for every depth](../lean/FirstLinearHensel.lean) · [Tripling and valuation checks](../scripts/first_linear_primes.gp)
 
 ## Sharp height exponent on the same local branch
@@ -43,6 +45,18 @@ The joint splitting field of $f,B$ has degree 32. The exact action on their two 
 
 Chebotarev gives natural density $11/32$ among all primes for at least one of the four marks, and $5/16$ for the sum mark. The checker verifies that $B$ is irreducible modulo 5 and that its factor degrees over a root field and its compositum with $\mathbf Q(i)$ are $1,1,2,2,2$ and eight ones, respectively. It constructs both degree-16 splitting fields and the joint field. Each of the 32 distinct images of its primitive element is an exact root of its defining polynomial and permutes both lists of roots. [Exact PARI/GP certificate](../scripts/first_linear_primes.gp) · [H. Lenstra, Fact 2.1 and Theorem 3.1](https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf#page=3)
 
+## Four distinct large primes on every unbounded sequence of seeds
+
+Fix a cutoff $T\ge3$. For all but finitely many admissible primitive seeds $(a,b)$, **each** of the four marks at index three has a prime $q>T$ that occurs there to odd valuation and was absent at index one. The four primes are distinct and split in $\mathbf Q(\sqrt3)$.
+
+To see this, take the four homogeneous octics attached to $f(t)$, $t^8f(1/t)$, $B(t)$ and $B(-t)$ above. For any one of them, write $P_h(a,b)=c m^2$ with $c$ a signed squarefree integer. If every prime of odd valuation is at most $T$, only finitely many $c$ occur. For each such $c$, the rational slope $t=a/b$ gives a point $(t,m/b^4)$ on $c y^2=P(t)$. Each octic is separable of degree eight, so its double cover of the projective line has eight simple branch points and genus three. Faltings's theorem gives only finitely many slopes for each $c$. The finite union over all four octics proves the simultaneous assertion about their values. [Faltings's theorem, Poonen, slide 11](https://math.mit.edu/~poonen/slides/rational.pdf#page=11)
+
+For $q>3$ the original marks are units at any root of these octics, and the four new marks have disjoint support at $q$ by the tripling identities above. The linear prefactor and normalization by 8 preserve the valuation. For splitting, $f(t)=(t^4-3)^2-12$. With $u=ab$ and $F=a^4+b^4$, the other identity is
+
+$$B_h(a,b)=\bigl(F+2u(a^2+b^2)\bigr)^2-12u^4.$$
+
+Every relevant $q$ is prime to $ab$, so the corresponding identity makes $3$ a nonzero square modulo $q$. For example, on $(a,b)=(145,67)$ one can take $17592957279402119$, $4082582456101$, $2136188473$ and $13221146623469053$ on the four octics in the displayed order. This argument gives no rate in terms of seed height and allows odd valuations larger than one. [Exact octic identities and prime certificates](../scripts/prescribed_first_hits.gp)
+
 ## Prescribing an entire list on the same sum
 
 Take any finite nonempty set $S$ of the eligible sum-mark primes, all greater than 3. For each prescribe an integer $e_q\ge1$. Write $k=|S|$, $R=\prod_{q\in S}q$ and $m=\prod_{q\in S}q^{e_q}$. There is an admissible seed $(r,1)$ for which all these primes first appear at index three, each with valuation exactly $e_q$ on the sum. One can take
@@ -72,6 +86,8 @@ One candidate actually crosses a finite-exception threshold. At $(a,b)=(3676451,
 $$ a^4+b^4=2\cdot73^2\cdot337537\cdot53588100794963017. $$
 
 Here $h_1=73$. The third pair has 59-digit height and $A_0(3)/\operatorname{rad}(A_0(3))=3^2\,11^{10}$. Writing $J_3=\operatorname{rad}(A_0(3))$, the integer comparisons $(J_3^2D)^{51}<r_3^{406}$ and $(J_3^2D)^{50}\ge r_3^{398}$ locate its loss between $1/51$ and $1/50$. An individual exceptional pair is compatible with the finiteness conjecture. [Exact coordinates, factorization and exponent comparisons](../scripts/prescribed_first_hits.gp)
+
+In the balanced window $11^e/256\le a^2\le256\cdot11^e$, $2b<a<3b$, $\gcd(ab,66)=1$, lattice enumeration through exact depth $1\le e\le32$ gives 60 primitive pairs. The quartics have up to 72 digits. Complete prime factorization gives $h_1>1$ on precisely two rows, $(a,b)=(145,67)$ with $h_1=17$ and the row above with $h_1=73$. The replay reconstructs each quartic and checks the primality of all 254 prime-factor entries. [Enumeration and independent certificates](../scripts/prescribed_first_hits.gp)
 
 Every **fixed finite set** of primes accounts for only $H_0^{o(1)}$ of $h_1$ on this branch. To see it, the prime 2 never divides $h_1$, and 11 is a unit of $a^4+b^4$ in the chosen residue disk. Each other divisor $p$ of $h_1$ is odd, $b$ is a $p$-adic unit, and the factorization of $t^4+1$ at its simple roots gives a root $\zeta_p$ with $v_p(a-\zeta_p b)=v_p(a^4+b^4)\ge2v_p(h_1)$. At 11 take the forms $X-\beta Y,Y$. At each selected $p$ take $X-\zeta_pY,Y$, and at infinity take $X,Y$. For a fixed finite set $S$, the subsets and root choices form a finite list. Each product of absolute values is at most
 
@@ -138,6 +154,8 @@ For these fixed local data the exponent pair tends to $(2\theta,1-\theta)$, wher
 For a finite control, at $p=17$ and $k=\ell=1$, the pair $(27941,13877)$ has exact local depths 2 and 4, with $a^2<78\cdot11^2\,17^4$ and full square part $h=17^2$. The pair $(160987,60523)$ gives the same depths at 11 and 41 with $h=41^2$. [Exact quartic factors and local checks](../scripts/prescribed_first_hits.gp)
 
 ## What holds for almost every target
+
+For each fixed $D$, the set of targets $\xi\in\mathbf Z_{11}$ satisfying $|a/b-\xi|_{11}\le C a^{-2}$ for infinitely many primitive slopes of that kernel has Hausdorff dimension zero for each fixed $C>0$. If $\rho_D$ is the rank of $E_D(\mathbf Q)$, its Mordell–Weil lattice contains $O_D((\log(2H))^{\rho_D/2})$ points of canonical height at most $\log H+O(1)$. In the shell $2^j\le a<2^{j+1}$ these give $O_D((1+j)^{\rho_D/2})$ balls of radius at most $C 2^{-2j}$. Their diameters to any fixed positive power have finite sum over $j$. The countable union of these fixed-kernel limsup sets also has dimension zero. [Height and lattice count](20-counting-moving-primes.md)
 
 For all admissible pairs of heights $X\le a\le2X$ and any $Y\ge1$,
 

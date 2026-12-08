@@ -69,6 +69,13 @@ $$
 x(2P)=\frac{(r^4-s^4)^2}{4r^2s^2h^2}.
 $$
 
+In lowest terms the numerator is exactly $((r^4-s^4)/2)^2$ and the denominator is $(rsh)^2$. Indeed $h$ is odd, $\gcd(r^4-s^4,rs)=1$, and an odd common prime of $r^4-s^4$ and $h$ would divide both $2r^4$ and $2s^4$. Thus the multiplicative abscissa height of the double of the point supplied by the seed satisfies
+
+$$H_x(2P)\ \ge\ \left(\frac{r-s}{2}(r+s)(r^2+s^2)\right)^2
+ \ >\ (r+s)^2(r^4+s^4)=(r+s)^2Dh^2,$$
+
+since $r-s\ge2$ and $(r^2+s^2)^2>r^4+s^4$. [Exact duplication checks](../scripts/odd_quartic_multiples.gp)
+
 A prime divisor of $r>1$ divides the denominator and is coprime to the numerator. Thus $2P$ is nonintegral. Nagell–Lutz on the integral equation shows $P$ has infinite order. The usual 2-isogeny descent homomorphism sends $P$ to its abscissa squareclass $[D]$, which is also the class of every odd multiple $nP$. Write $x(nP)=D(a/b)^2$ with $a,b$ positive and coprime. The curve equation gives $a^4+b^4=Dz^2$ with rational $z$, necessarily integral by squarefreeness of $D$. Since $D$ is even and $D\equiv2\bmod3$, both $a,b$ are odd and prime to three. Ordering them gives an admissible pair apart from the single possible equal slope. Each pair has at most four preimages, from the two reciprocal slopes and the two ordinates. Since $\log\max(a,b)=n^2\widehat h(P)+O(1)$, there are $\gg_D\sqrt{\log H}$ such pairs through height $H$. [Nagell–Lutz, Theorem 5.9](https://www.mat.uc.cl/~roberto.villaflor/pdf2/teach/AulasIMPA/Notes_IMFEC.pdf#page=37) · [Abscissa homomorphism, Lemma 25.4](https://math.mit.edu/classes/18.782/2023sp/LectureNotes25.pdf#page=5)
 
 In fact every represented $D$ has infinitely many pairs satisfying $W\ll_D r^4/\sqrt{\log r}$. The cubic $x^3+D^2x$ has only one real root, so $E_D(\mathbf R)$ is a circle. Translation by $2P$ is an irrational rotation. For each convergent denominator $q$ of its rotation angle, the first $q$ iterates of $P$ are an $O(1/q)$-net: replacing the angle by its convergent moves those iterates by at most $1/q$. Near a real point of abscissa $D$, the slope $\sqrt{x/D}$ varies smoothly with nonzero derivative. By targeting a small interval offset from this point by a fixed multiple of the mesh, we obtain unequal slopes with $|a/b-1|\ll_D 1/q$ and $\log\max(a,b)\ll_D q^2$. Now $rs(r-s)(r+s)\ll_D r^4/q$. This gives the stated logarithmic loss. A fixed positive exponent loss would require controlling the linear radical on the much smaller set with $W<r^{4-\varepsilon}$. [Earlier fixed-kernel construction at $D=626$](08-round135-improvements-and-qcurve.md)
