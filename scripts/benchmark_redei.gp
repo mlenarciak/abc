@@ -230,6 +230,7 @@ check_tangent_pairing(d,Y,z,P,R,Q,p0,dim) = {
   if(local!=compressed || dim!=if(local==-1,1,3),error("tangent and ordinary descent differ"));
   print("p0=",p0," Q=",Q," c=",c," split exponents=",y,
         " Hilbert product=",local," Sel2 dimension=",dim);
+  return(c);
 };
 
 check_positive_twists(d,Y,z) = {
@@ -256,7 +257,8 @@ check_positive_twists(d,Y,z) = {
     my(blocks=check_twist_blocks(d,P,R,[m],A,B));
     my(roots=apply(ellrootno,curves),dims=vector(2,j,#ell2cover(curves[j])));
     if(roots!=[1,1] || dims!=if(i==1,[1,3],[3,3]),error("ordinary descent mismatch"));
-    check_tangent_pairing(d,Y,sqrtint(z),P,R,[m],29,dims[1]);
+    my(c=check_tangent_pairing(d,Y,sqrtint(z),P,R,[m],29,dims[1]));
+    if(m==401 && c!=29*61*401,error("base pairing representative"));
     my(rankdata=ellrank(curves[1]));
     if(rankdata[1]!=0 || rankdata[2]!=0,error("Mordell-Weil rank"));
     print("b=1 m=",m," signs at [13,29]=",signs," column=",column," line bits=",lines,
@@ -311,6 +313,77 @@ check_witness_periods() = {
   print("b=1 actual witnesses -47,+401: Tamagawa products 256,512; full period product times sqrt(Q)/(4V) = 1 (error < 1e-20)");
 };
 
+mixed_tail_generator(d,p,diagonal) = {
+  my(P=Vec(factor(d)[,1]),n=#P,places=concat(P,[p]));
+  my(R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(C=matrix(n,1,i,j,symbolbit(p,P[i])));
+  my(block=Mod(1,2)*matconcat([R,C;mattranspose(C),Mat(diagonal)]));
+  my(ex=lift(matsolve(block,vector(n+1,i,symbolbit(29,places[i]))~)));
+  return(29*prod(i=1,n+1,places[i]^ex[i]));
+};
+
+check_inert_multipliers(b,m0,sets) = {
+  my(z=13*29^b,d=core(z^2+1)/2,Y=sqrtint((z^2+1)/(2*d)));
+  my(A=4*Y*d^2*m0,B=2*d^3*z^2*m0^2,E=ellinit([0,A,0,B,0]),N=ellglobalred(E)[1]);
+  my(p=abs(m0),split=kronecker(2*d,p)==1,diags=[]);
+  if(#ell2cover(E)!=1,error("base twist"));
+  if(split,diags=[split_line(A,B,p),split_line(-2*A,A^2-4*B,p)]);
+  foreach(sets,Q,
+    my(u=prod(i=1,#Q,Q[i]),aa=A*u,bb=B*u^2,T=ellinit([0,aa,0,bb,0]));
+    if(#Set(Q)!=#Q || gcd(u,754*d*m0)!=1 || u%4!=1 ||
+       kronecker(u,13)!=1 || kronecker(u,29)!=1,error("inert multiplier support or signs"));
+    my(flip=1,changed=[],c=1,u3=prod(i=1,#Q,if(Q[i]%4==3,Q[i],1)));
+    if(split,
+      changed=[split_line(aa,bb,p),split_line(-2*aa,aa^2-4*bb,p)];
+      if(lift(Mod(1,2)*(changed-diags))!=vector(2,i,symbolbit(u,p)),error("split row change"))
+    );
+    if(m0>0 && u3!=1,
+      if(b!=1 || m0!=401,error("unexpected mixed-tail seed"));
+      c=mixed_tail_generator(d,p,changed[1]);
+      if(c!=29*p*if(kronecker(u,p)==1,61,5) || c%8!=1,error("updated affine generator"))
+    );
+    for(i=1,#Q,
+      my(q=Q[i]);
+      if(!isprime(q) || kronecker(2*d,q)!=-1,error("added prime must be inert"));
+      if(q%4==3 && m0>0,
+        \\ At (0,1,t), t^2=-bb. Choose the root with tangent of valuation one.
+        my(rt=sqrt(Mod(-bb/q^2,q)),value=z*rt-aa/q);
+        if(!value,value=-z*rt-aa/q);
+        if(!value,error("missing unit factor in inert tangent"));
+        flip*=hilbert(q*lift(value),c,q)
+      )
+    );
+    if(m0>0 && u3!=1,
+      if(flip!=kronecker(c,u3),error("mixed-tail pairing multiplier"));
+      if((Q==[11,19] || Q==[31,307]) && flip!=-kronecker(29*61*p,u3),
+         error("old and updated characters must differ on these controls"));
+      print("updated c=",c," (c/u3)=",flip," old character=",kronecker(29*61*p,u3))
+    );
+    my(dim=#ell2cover(T));
+    if(dim!=if(flip==1,1,3) || ellglobalred(T)[1]!=N*u^2 || ellrootno(T)!=1,
+       error("inert multiplier descent or conductor"));
+    print("b=",b," m0=",m0," inert primes=",Q," split bits=",changed,
+          " pairing sign multiplier=",flip," Sel2 dimension=",dim)
+  );
+};
+
+check_mixed_tail_states() = {
+  my(d=71065,p=401,z=377,A=4*d^2*p,B=2*d^3*z^2*p^2,base=split_line(A,B,p));
+  my(places=[13,29,5,61,233,401],mask=vector(2),counts=[0,0]);
+  for(j=0,1,
+    my(c=mixed_tail_generator(d,p,(base+j)%2));
+    mask[j+1]=sum(i=1,6,(c%places[i]==0)*2^(i-1))
+  );
+  for(state=0,8191,
+    my(one=bitand(state,63),three=bitand(state>>6,63),total=bitxor(one,three));
+    if(bittest(state,12) || bitand(total,3),next);
+    my(change=bittest(total,5),bit=hammingweight(bitand(three,mask[change+1]))%2);
+    counts[bit+1]++
+  );
+  if(counts!=[512,512],error("mixed-tail sign state count"));
+  print("b=1 m0=401: among 8192 aggregate sign states, 512 give Sel2 dimension 1 and 512 give dimension 3 under the three constraints");
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -335,6 +408,12 @@ run() = {
   check_gaussian_field(3);
   check_twist_period_product();
   check_witness_periods();
+  my(sets1=[[173],[37,41],[17,37,109]],sets2=[[53],[37,89],[37,113,149]]);
+  check_inert_multipliers(1,-47,sets1);
+  check_inert_multipliers(1,401,concat(sets1,[[3,131],[3,211],[19,31],[59,71],[11,19],[31,307]]));
+  check_inert_multipliers(2,-11,sets2);
+  check_inert_multipliers(2,17,sets2);
+  check_mixed_tail_states();
   check_progression();
   print("Adaptive split-prime twists; at zero nullity use one inert prime.");
   check_adaptive_twists(1);

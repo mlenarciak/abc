@@ -58,6 +58,48 @@ theorem card_killed_pow_le (p k : ℕ) :
 
 open Matrix
 
+section Bordered
+
+variable {K I J : Type*} [Field K] [Fintype I] [Fintype J]
+variable {R : Matrix I I K} {C : Matrix I J K} {x x' : I → K} {y y' : J → K}
+
+/-- The top row determines the border coordinates if the column evaluations
+map the kernel of the symmetric leading block onto the border space. -/
+theorem bordered_top_determines_y (hR : Rᵀ = R)
+    (onto : Function.Surjective (fun u : {u : I → K // R *ᵥ u = 0} => Cᵀ *ᵥ u.val))
+    (top : R *ᵥ x + C *ᵥ y = R *ᵥ x' + C *ᵥ y') : y = y' := by
+  classical
+  funext j
+  obtain ⟨u, hu⟩ := onto (Pi.single j 1)
+  change Cᵀ *ᵥ u.val = Pi.single j 1 at hu
+  have uR : u.val ᵥ* R = 0 := by
+    rw [← mulVec_transpose, hR]
+    exact u.property
+  have eval (a : I → K) (b : J → K) : dotProduct u.val (R *ᵥ a + C *ᵥ b) = b j := by
+    rw [dotProduct_add, dotProduct_mulVec, uR, zero_dotProduct, zero_add,
+      ← dotProduct_transpose_mulVec, hu, dotProduct_single_one]
+  simpa only [eval] using congrArg (dotProduct u.val) top
+
+/-- Two bordered systems with the same targets have the same solution if
+their lower-right blocks agree on the border coordinates of the first solution. -/
+theorem bordered_affine_solutions_eq (hR : Rᵀ = R)
+    (hC : Function.Bijective (fun u : {u : I → K // R *ᵥ u = 0} => Cᵀ *ᵥ u.val))
+    (D D' : Matrix J J K) (top : R *ᵥ x + C *ᵥ y = R *ᵥ x' + C *ᵥ y')
+    (bottom : Cᵀ *ᵥ x + D *ᵥ y = Cᵀ *ᵥ x' + D' *ᵥ y')
+    (agree : D *ᵥ y = D' *ᵥ y) : x = x' ∧ y = y' := by
+  obtain rfl := bordered_top_determines_y hR hC.surjective top
+  rw [agree] at bottom
+  have hxR : R *ᵥ (x - x') = 0 := by
+    rw [mulVec_sub, sub_eq_zero]
+    exact add_right_cancel top
+  have hxC : Cᵀ *ᵥ (x - x') = 0 := by
+    rw [mulVec_sub, sub_eq_zero]
+    exact add_right_cancel bottom
+  have h := hC.injective (a₁ := ⟨x - x', hxR⟩) (a₂ := ⟨0, by simp⟩) (by simpa using hxC)
+  exact ⟨sub_eq_zero.mp (congrArg Subtype.val h), rfl⟩
+
+end Bordered
+
 /-- If the evaluations given by the columns of `C` identify the kernel of a
 symmetric matrix `R` with the full coordinate space of the border, then the
 bordered matrix has trivial kernel for every lower-right block `D`. -/
@@ -66,27 +108,14 @@ theorem bordered_mulVec_eq_zero {K I J : Type*} [Field K] [Fintype I] [Fintype J
     (hC : Function.Bijective (fun u : {u : I → K // R *ᵥ u = 0} => Cᵀ *ᵥ u.val))
     (D : Matrix J J K) (v : I ⊕ J → K) (hv : (fromBlocks R C Cᵀ D) *ᵥ v = 0) :
     v = 0 := by
-  classical
   let x := v ∘ Sum.inl
   let y := v ∘ Sum.inr
   rw [fromBlocks_mulVec] at hv
   have top : R *ᵥ x + C *ᵥ y = 0 := funext fun i => congrFun hv (.inl i)
   have bottom : Cᵀ *ᵥ x + D *ᵥ y = 0 := funext fun j => congrFun hv (.inr j)
-  have hy : y = 0 := by
-    funext j
-    obtain ⟨u, hu⟩ := hC.surjective (Pi.single j 1)
-    change Cᵀ *ᵥ u.val = Pi.single j 1 at hu
-    have uR : u.val ᵥ* R = 0 := by
-      rw [← mulVec_transpose, hR]
-      exact u.property
-    have h := congrArg (dotProduct u.val) top
-    rw [dotProduct_add, dotProduct_mulVec, uR, zero_dotProduct, zero_add,
-      ← dotProduct_transpose_mulVec, hu, dotProduct_single_one, dotProduct_zero] at h
-    exact h
-  have hxR : R *ᵥ x = 0 := by simpa [hy] using top
-  have hxC : Cᵀ *ᵥ x = 0 := by simpa [hy] using bottom
-  have hx := hC.injective (a₁ := ⟨x, hxR⟩) (a₂ := ⟨0, by simp⟩) (by simpa using hxC)
-  exact funext fun i => Sum.casesOn i (congrFun (congrArg Subtype.val hx)) (congrFun hy)
+  obtain ⟨hx, hy⟩ := bordered_affine_solutions_eq (x' := 0) (y' := 0) hR hC D D
+    (by simpa using top) (by simpa using bottom) rfl
+  exact funext fun i => Sum.casesOn i (congrFun hx) (congrFun hy)
 
 /-- On a space with two basis vectors the radical of an alternating bilinear
 form is determined by the single pairing between them. -/
@@ -128,6 +157,8 @@ end SelmerDepth
 
 #print axioms SelmerDepth.card_killed_mul_le
 #print axioms SelmerDepth.card_killed_pow_le
+#print axioms SelmerDepth.bordered_top_determines_y
+#print axioms SelmerDepth.bordered_affine_solutions_eq
 #print axioms SelmerDepth.bordered_mulVec_eq_zero
 #print axioms SelmerDepth.alternating_ker_fin_two
 #print axioms SelmerDepth.tangent_norm_identity

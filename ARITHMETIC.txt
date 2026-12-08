@@ -135,6 +135,31 @@ b=1 Y=1 |D4 discriminant|/d^4=4194304
 b=3 Y=25 |D4 discriminant|/d^4=4194304
 Conductor 32 twists 17,-3: normalized product 4 on X_0(32), 2 on its isogenous curve (errors < 1e-20)
 b=1 actual witnesses -47,+401: Tamagawa products 256,512; full period product times sqrt(Q)/(4V) = 1 (error < 1e-20)
+b=1 m0=-47 inert primes=[173] split bits=[0, 1] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=-47 inert primes=[37, 41] split bits=[1, 0] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=-47 inert primes=[17, 37, 109] split bits=[1, 0] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=401 inert primes=[173] split bits=[1, 1] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=401 inert primes=[37, 41] split bits=[0, 0] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=401 inert primes=[17, 37, 109] split bits=[1, 1] pairing sign multiplier=1 Sel2 dimension=1
+updated c=709369 (c/u3)=1 old character=1
+b=1 m0=401 inert primes=[3, 131] split bits=[1, 1] pairing sign multiplier=1 Sel2 dimension=1
+updated c=709369 (c/u3)=-1 old character=-1
+b=1 m0=401 inert primes=[3, 211] split bits=[1, 1] pairing sign multiplier=-1 Sel2 dimension=3
+updated c=709369 (c/u3)=-1 old character=-1
+b=1 m0=401 inert primes=[19, 31] split bits=[1, 1] pairing sign multiplier=-1 Sel2 dimension=3
+updated c=709369 (c/u3)=1 old character=1
+b=1 m0=401 inert primes=[59, 71] split bits=[1, 1] pairing sign multiplier=1 Sel2 dimension=1
+updated c=58145 (c/u3)=-1 old character=1
+b=1 m0=401 inert primes=[11, 19] split bits=[0, 0] pairing sign multiplier=-1 Sel2 dimension=3
+updated c=58145 (c/u3)=1 old character=-1
+b=1 m0=401 inert primes=[31, 307] split bits=[0, 0] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=-11 inert primes=[53] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=-11 inert primes=[37, 89] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=-11 inert primes=[37, 113, 149] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=17 inert primes=[53] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=17 inert primes=[37, 89] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=2 m0=17 inert primes=[37, 113, 149] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
+b=1 m0=401: among 8192 aggregate sign states, 512 give Sel2 dimension 1 and 512 give dimension 3 under the three constraints
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
 Adaptive split-prime twists; at zero nullity use one inert prime.
 b=1 r4=1 primes=[47] m=-47 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
