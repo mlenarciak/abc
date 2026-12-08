@@ -121,6 +121,13 @@ b | signed split rows q=1 mod 4 | signed split rows q=3 mod 4
 371 | 2 | 1 | 0 | 2 | 1 | 8
 377 | 0 | 0 | 2 | 3 | 2 | 7
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
+Adaptive split-prime twists; at zero nullity use one inert prime.
+b=1 r4=1 primes=[47] m=-47 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
+b=1 r4=1 primes=[331] m=-331 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
+b=2 r4=0 primes=[11] m=-11 block ranks=[3, 3] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
+b=2 r4=0 primes=[19] m=-19 block ranks=[3, 3] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
+b=17 r4=2 primes=[37, 23] m=-851 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
+b=17 r4=2 primes=[61, 151] m=-9211 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
 PASS
 
 [moving_primes]

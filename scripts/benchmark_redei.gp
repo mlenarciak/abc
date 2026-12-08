@@ -115,6 +115,88 @@ check_selmer(d,Y,z,r4) = {
   );
 };
 
+\\ Pick one independent evaluation on the current Redei kernel at a time.
+\\ At its last prime fix the two multiplicative signs and make -|m| = 1 mod 4.
+choose_twist_primes(d,Y,P,kernel,excluded) = {
+  my(n=#P, r=matsize(kernel)[2], evaluations=matrix(0,r), chosen=List(), product=1);
+  for(step=1,max(1,r),
+    my(last=(step==max(1,r)), found=0);
+    forprime(q=3,100000,
+      if(gcd(q,754*d*excluded*product)!=1,next);
+      if(kronecker(2*d,q)!=if(r,1,-1),next);
+      if(!last && q%4!=1,next);
+      if(last && ((product*q)%4!=3 || kronecker(Y*product*q,13)!=-1 ||
+                  kronecker(Y*product*q,29)!=-1),next);
+      if(r,
+        my(row=vector(n,i,symbolbit(P[i],q))*kernel);
+        my(augmented=matconcat([evaluations;matrix(1,r,i,j,row[j])]));
+        if(matrank(augmented)!=step,next);
+        evaluations=augmented
+      );
+      listput(chosen,q); product*=q; found=1; break
+    );
+    if(!found,error("finite search found no prime"))
+  );
+  return(Vec(chosen));
+};
+
+\\ Check the two actual split-prime diagonals from their residual quadratics.
+check_twist_blocks(d,P,R,S,A,B) = {
+  my(n=#P,r=#S,C=matrix(n,r,i,j,symbolbit(S[j],P[i])));
+  if(matrank(mattranspose(C)*matker(Mod(1,2)*R))!=r,error("kernel pairing rank"));
+  for(i=1,r,for(j=1,n,if(C[j,i]!=symbolbit(P[j],S[i]),error("reciprocity"))));
+  my(ranks=vector(2));
+  for(model=1,2,
+    my(aa=if(model==1,A,-2*A),bb=if(model==1,B,A^2-4*B));
+    my(D=matrix(r,r,i,j,if(i==j,split_line(aa,bb,S[i]),symbolbit(S[j],S[i]))));
+    my(block=matconcat([R,C;mattranspose(C),D]));
+    ranks[model]=matrank(Mod(1,2)*block);
+    if(ranks[model]!=n+r,error("singular local block"))
+  );
+  return(ranks);
+};
+
+check_twist_dyadic(A,B,d) = {
+  my(aa=-2*A,bb=A^2-4*B);
+  if(valuation(aa,2)!=3 || valuation(bb,2)!=3 || !issquare(bb/(2*d)),
+     error("wrong dyadic coefficients"));
+  for(v=-4,6,forstep(u=1,63,2,
+    my(x=2^v*u,f=x*(x^2+aa*x+bb));
+    if(f && valuation(f,2)%2==0 && lift(Mod(f/2^valuation(f,2),8))==1,
+      if(v%2==0 && u%8!=1,error("unexpected odd-unit squareclass"));
+      if(v%2 && lift(Mod(u/d,8))!=1,error("unexpected ramified squareclass"))
+    )
+  ));
+};
+
+check_adaptive_twists(b) = {
+  my(z=(13*29^b)^2,d=core(z+1)/2,Y=sqrtint((z+1)/(2*d)));
+  my(P=Vec(factor(d)[,1]),n=#P,R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(kernel=matker(Mod(1,2)*R),r=matsize(kernel)[2],excluded=1);
+  if(b==17 && r!=2,error("rank-two control changed"));
+  for(pair=1,2,
+    my(Q=choose_twist_primes(d,Y,P,kernel,excluded),m=prod(i=1,#Q,Q[i]));
+    my(S=if(r,Q,[]),ranks,dims=vector(2));
+    if(!issquarefree(m) || gcd(m,excluded)!=1 || (-m)%4!=1,error("twist discriminant"));
+    excluded*=m;
+    for(i=1,2,
+      my(twist=if(i==1,-m,m),A=4*Y*d^2*twist,B=2*d^3*z*m^2);
+      for(j=1,2,
+        my(p=[13,29][j]);
+        if(kronecker(A,p)!=-1 || valuation(B,p)!=if(j==1,2,2*b),
+           error("fixed nonsplit multiplicative prime"))
+      );
+      ranks=check_twist_blocks(d,P,R,S,A,B);
+      check_twist_dyadic(A,B,d);
+      my(E=ellinit([0,A,0,B,0])); dims[i]=#ell2cover(E)-1;
+      if(dims[i]<0 || dims[i]>if(i==1,0,1),error("ordinary 2-Selmer bound"));
+      if(i==1 && ellrootno(E)!=1,error("negative twist root sign"))
+    );
+    print("b=",b," r4=",r," primes=",Q," m=",-m," block ranks=",ranks,
+          " Sel2(-|m|),Sel2(+|m|) minus torsion=",dims)
+  );
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -130,6 +212,10 @@ run() = {
   my(row=samples[1]);
   check_selmer(row[2],row[3],row[4],row[5]);
   check_progression();
+  print("Adaptive split-prime twists; at zero nullity use one inert prime.");
+  check_adaptive_twists(1);
+  check_adaptive_twists(2);
+  check_adaptive_twists(17);
   print("PASS")
 };
 

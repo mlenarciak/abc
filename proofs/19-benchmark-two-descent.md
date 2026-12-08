@@ -59,6 +59,46 @@ At $q\in S$ the corresponding equation is $[(c/q^e)/q]+e[z_1/q]=0$, with $e=v_q(
 
 The finite support sizes on the $B$ and $B'$ models are at most $n+s+3$ and $n+s+1+t$, respectively. The first includes $2,13,29$. On the second only 2 is automatic, because $B'=8d^3m^2$. Together the groups have at most one free sign. Subtracting the matrix ranks, the sum of the two isogeny Selmer dimensions is at most $2r_4(K)+2s-h+5+t$. In the isogeny-to-2-Selmer exact sequence the initial kernel has dimension one, since the unique rational point of order two on $E_m$ maps to zero. The ordinary 2-Selmer sequence contributes one more rational torsion dimension besides the Mordell–Weil rank. Subtracting these two dimensions proves (1). [Klagsbrun–Lemke Oliver, Theorem 3](https://link.springer.com/article/10.1186/s40687-014-0015-4) · [Stoll, the Selmer exact sequence](https://arxiv.org/abs/math/0611694)
 
+## Two small negative twists with trivial 2-primary Sha
+
+Take the positive choice of $Y$. Put $r=r_4(K)$ and $k=\max(1,r)$. There are two coprime **negative odd fundamental discriminants** $m_1,m_2$, each prime to $754d$, with
+
+$$
+ |m_i|\le\bigl(C\log^2(2d)\bigr)^k,\qquad
+ E_{m_i}(\mathbf Q)\text{ of rank zero},\qquad
+ \Sha(E_{m_i})[2^\infty]=0 ,
+$$
+
+where $C$ is absolute. Each twist has exactly $k$ prime factors. In particular $|m_i|\le d^{2+o(1)}$ as $d\to\infty$, and the bound is polylogarithmic in $d$ at bounded $r$. The construction uses Dirichlet GRH through the verified prime-selection theorem above. Burungale–Tian's rank-zero 2-converse then gives $L(E_{m_i},1)\ne0$, and Gross–Zagier–Kolyvagin gives finiteness of the full Tate–Shafarevich group. Its order is therefore odd. The converse used here is Theorem A of the December 5, 2026 preprint. The deduction gives qualitative nonvanishing. A uniform lower bound for these central values and a uniform upper bound for the odd orders remain open. [Burungale–Tian, Theorem A and its introduction](https://arxiv.org/pdf/2611.11566v2#page=2)
+
+**Choosing the primes.** If $r>0$, construct $r$ distinct split primes $q_j$ such that the column matrix $C_{ij}=[p_i/q_j]$ has $C^{\mathsf T}:\ker R\to\mathbf F_2^r$ bijective. At each step choose a nonzero $u$ in the part of $\ker R$ annihilated by all preceding columns and set $P_u=\prod p_i^{u_i}$. Require $(2d/q_j)=+1$ and $(P_u/q_j)=-1$. This strictly increases the evaluation rank. Take $q_j\equiv1\pmod4$ until the last step. On the last prime also require that $m=-\prod q_j\equiv1\pmod4$ and that $(Ym/13)=(Ym/29)=-1$. These conditions use at most five independent quadratic characters, represented by $2d,P_u,-1,13,29$. Independence follows from the valuation at 2, the nonempty support of $P_u$ in $d$, the disjoint primes 13 and 29, and the sign. Thus the coset index is at most 32 at every step. For $r=0$ take a single inert $q$ with the same three final sign conditions, omitting $P_u$. In particular $m$ is squarefree and $m\equiv1\pmod4$ in both cases.
+
+The characters have modulus dividing $8\cdot13\cdot29d$. With this modulus the witness $u$ also precludes repetition within the list. To obtain the second list enlarge the modulus by $|m_1|$, excluding its primes. Since $r\le\omega(d)\le(1+o(1))\log d/\log\log d$ by the factorial bound, $\log(2d|m_1|)\ll\log(2d)$. The same absolute-constant bound $q_j\ll\log^2(2d)$ works in both lists. The factorial bound also gives the stated exponent two on $|m_i|$.
+
+**The two local matrices.** Choose an odd squarefree representative by multiplying its class, when necessary, by the rational torsion class $[2d]$. That class occurs on both curves. At $p=13,29$ one has $v_p(B)=2a>0$, $A$ a unit and $(A/p)=-1$. For $v_p(X)<0$ the term $X^3$ forces even valuation. For $0<v_p(X)<2a$ the leading term $AX^2$ has nonsquare unit. At $v_p(X)=2a$ the valuation is already even. For $v_p(X)>2a$ the leading term $BX$ again requires even valuation. Thus neither prime occurs in a representative on the $B$ side. The dual constant $B'$ is a unit at both primes. At an inert twist prime the earlier local test excludes it. All remaining odd variables are among the $p_i$ and split $q_j$.
+
+For either curve the corresponding coefficient block is
+
+$$
+\begin{pmatrix} R&C \\ C^{\mathsf T}&J\end{pmatrix}.
+$$
+
+Quadratic reciprocity gives the transpose since $p_i\equiv1\pmod4$ for every $i$. For a positive representative these rows are homogeneous. Pairing $Rx+Cy=0$ with $\ker R$ forces $y=0$. Then $x\in\ker R$ and the remaining rows give $C^{\mathsf T}x=0$, so $x=0$. This proof works for every lower-right block $J$. At $r=0$ the block is just the invertible $R$. [Lean matrix theorem over any field](../lean/SelmerDepth.lean)
+
+On $E_m$ one has $A<0$ and $B>0$, so there is no real point with $X<0$. Hence the odd normalized representative is positive and the block gives 1. On the dual side, first allow either sign. Every $p_i\equiv1\pmod4$, so the $p_i$ rows retain the homogeneous equation $Rx+Cy=0$. This already forces $y=0$. The remaining odd representative is $c=\pm\prod p_i^{x_i}$ with $|c|\equiv1\pmod4$.
+
+The dual coefficients $A'=-2A$ and $B'=8d^3m^2$ both have valuation three at 2. If $v_2(X)\le0$, the equation divided by $X^3$ has right-hand factor $1+A'/X+B'/X^2\equiv1\pmod8$, so $X$ is a square in $\mathbf Q_2$. If $v_2(X)=1$ the cubic has valuation three. For $v_2(X)\ge2$ its valuation is $v_2(X)+3$, which can be even only for odd $v_2(X)$. The torsion class $[B']$ also has odd valuation. Thus every local image of even valuation is a square. The odd normalized $c$ is $1\pmod8$, forcing the positive sign, and the full homogeneous block gives $c=1$.
+
+Both isogeny Selmer groups now consist exactly of $1,[2d]$. The isogeny exact sequence above yields $\dim\operatorname{Sel}_2(E_m)\le1$, with equality from rational two-torsion. Consequently the rank is zero and $\Sha(E_m)[2]=0$, which rules out elements of every positive 2-power order. The ordinary Selmer corank at 2 is zero as required for the analytic corollary.
+
+PARI's ordinary 2-cover descent confirms dimension one for all six negative twists below. For comparison it gives dimension two for all six positive twists with the same absolute parameters. At $b=17$ it independently checks both matrices of size nine for each of the two unrelated choices. These $b$ are controls in the defining family. The construction also applies on the benchmark progression. [Prime search, two local blocks and direct 2-cover descent](../scripts/benchmark_redei.gp)
+
+| $b$ | $r_4(K)$ | $m_1$ | $m_2$ |
+|---:|---:|---:|---:|
+| 1 | 1 | $-47$ | $-331$ |
+| 2 | 0 | $-11$ | $-19$ |
+| 17 | 2 | $-37\cdot23$ | $-61\cdot151$ |
+
 ## What finite depth controls
 
 Put $H=2r_4(K)+2s-h+3+t$. For every $k\ge1$,

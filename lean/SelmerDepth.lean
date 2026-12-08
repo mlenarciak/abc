@@ -1,7 +1,8 @@
+import Mathlib.Data.Matrix.Block
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.QuotientGroup.Basic
 
-/-! Bounded-depth torsion in a finite abelian group. -/
+/-! Bounded-depth torsion and the kernel of a bordered symmetric matrix. -/
 
 namespace SelmerDepth
 
@@ -53,7 +54,40 @@ theorem card_killed_pow_le (p k : ℕ) :
     rw [pow_succ, pow_succ]
     exact (card_killed_mul_le A (p^k) p).trans (Nat.mul_le_mul_right _ ih)
 
+open Matrix
+
+/-- If the evaluations given by the columns of `C` identify the kernel of a
+symmetric matrix `R` with the full coordinate space of the border, then the
+bordered matrix has trivial kernel for every lower-right block `D`. -/
+theorem bordered_mulVec_eq_zero {K I J : Type*} [Field K] [Fintype I] [Fintype J]
+    (R : Matrix I I K) (C : Matrix I J K) (hR : Rᵀ = R)
+    (hC : Function.Bijective (fun u : {u : I → K // R *ᵥ u = 0} => Cᵀ *ᵥ u.val))
+    (D : Matrix J J K) (v : I ⊕ J → K) (hv : (fromBlocks R C Cᵀ D) *ᵥ v = 0) :
+    v = 0 := by
+  classical
+  let x := v ∘ Sum.inl
+  let y := v ∘ Sum.inr
+  rw [fromBlocks_mulVec] at hv
+  have top : R *ᵥ x + C *ᵥ y = 0 := funext fun i => congrFun hv (.inl i)
+  have bottom : Cᵀ *ᵥ x + D *ᵥ y = 0 := funext fun j => congrFun hv (.inr j)
+  have hy : y = 0 := by
+    funext j
+    obtain ⟨u, hu⟩ := hC.surjective (Pi.single j 1)
+    change Cᵀ *ᵥ u.val = Pi.single j 1 at hu
+    have uR : u.val ᵥ* R = 0 := by
+      rw [← mulVec_transpose, hR]
+      exact u.property
+    have h := congrArg (dotProduct u.val) top
+    rw [dotProduct_add, dotProduct_mulVec, uR, zero_dotProduct, zero_add,
+      ← dotProduct_transpose_mulVec, hu, dotProduct_single_one, dotProduct_zero] at h
+    exact h
+  have hxR : R *ᵥ x = 0 := by simpa [hy] using top
+  have hxC : Cᵀ *ᵥ x = 0 := by simpa [hy] using bottom
+  have hx := hC.injective (a₁ := ⟨x, hxR⟩) (a₂ := ⟨0, by simp⟩) (by simpa using hxC)
+  exact funext fun i => Sum.casesOn i (congrFun (congrArg Subtype.val hx)) (congrFun hy)
+
 end SelmerDepth
 
 #print axioms SelmerDepth.card_killed_mul_le
 #print axioms SelmerDepth.card_killed_pow_le
+#print axioms SelmerDepth.bordered_mulVec_eq_zero
