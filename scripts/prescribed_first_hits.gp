@@ -108,3 +108,56 @@ pf_coupled_example() = {
 };
 
 pf_coupled_example();
+\\ Five inputs on the same 11-adic branch for which 17 divides the input square factor.
+pf_recurrent_17() = {
+  my(rows=[
+    [2,145,67],
+    [43,116209836043927726751921,40437106419778668302123],
+    [72,61483190872319468331670322657489592659,24117513998644437550955416241177285315],
+    [120,1731069138774083472429618110560033072860318220476192064844565499,778222259958694117684183431044820378816857747328156790766124653],
+    [159,82266590307937867129009310268895154973272517708307549281767933448699321597392194843,40370687702878111956137234271429458919136152676746477385482056434290957753240731195]
+  ],labels=vector(5),matches=0);
+  for(i=1,#rows,
+    my(e=rows[i][1],a=rows[i][2],b=rows[i][3],t=a/b);
+    pf_check(2*b<a && a<3*b && gcd(a,b)==1 && gcd(a*b,66)==1 && a^2<=256*11^e
+             && Mod(t,11)==2 && valuation(pf_H(t),11)==e,"saturated 11-adic row");
+    pf_check(valuation(a^4+b^4,17)\2==1,"input square factor at 17");
+    labels[i]=lift(Mod(t,17));
+    for(j=1,i-1,
+      my(prev=rows[j],det=abs(a*prev[3]-b*prev[2]),g=if(labels[i]==labels[j],17,1));
+      matches+=(g==17);
+      pf_check(det%(2*11^min(e,prev[1])*g^2)==0 && 6*det<a*prev[2]
+               && 12*g^2*prev[2]<256*a,"paired height gap");
+      if(i==2 && j==1,
+        my(cofactor=det/(11^2*17^2));
+        pf_check(cofactor==54982372503510274488 && gcd(cofactor,11*17)==1
+                 && Mod(t,17^2)==110 && Mod(prev[2]/prev[3],17^2)==110,
+                 "matched roots and exact determinant");
+      );
+    );
+  );
+  pf_check(labels==[8,8,2,8,9] && matches==3,"four possible root labels");
+  print("five square-factor hits at 17: root labels ",labels,", matched pairs ",matches);
+};
+
+pf_recurrent_17();
+
+pf_two_places() = {
+  my(samples=[
+    [27941,13877,17,2,78,[2,41,89,5209,203641]],
+    [160987,60523,41,3,76,[2,121223817461041]]
+  ]);
+  foreach(samples,row,
+    my(a=row[1],b=row[2],p=row[3],root=row[4],cof=row[6]);
+    pf_check(gcd(a,b)==1 && gcd(a*b,66*p)==1 && 2*b<a && a<3*b
+             && Mod(a/b,11)==2 && Mod(a/b,p)==root,"two-place seed");
+    pf_check(valuation(pf_H(a/b),11)==2 && valuation(a^4+b^4,p)==4
+             && a^2<row[5]*11^2*p^4,"two-place exact depths and height");
+    pf_check(isprime(p) && #Set(cof)==#cof && !setsearch(Set(cof),p)
+             && vecmin(apply(isprime,cof)) && a^4+b^4==p^4*vecprod(cof),
+             "certified complete quartic square part");
+  );
+  print("two-place seeds [27941,13877], [160987,60523]: exact depth 2 at 11, square parts 17^2 and 41^2");
+};
+
+pf_two_places();

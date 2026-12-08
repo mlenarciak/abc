@@ -16,7 +16,7 @@ For the represented kernel $D=3026$, both 41 and 113 occur individually in the s
 
 Every odd elliptic multiple of index $n\ge3$ has a prime in its quartic square factor that occurs there for the first time. No such prime divides a linear factor anywhere on the same odd orbit. For the linear factors, all multiplicity gained after a prime's first appearance contributes a factor dividing $n$. Every prime $q\equiv3\bmod8$ reaches a linear factor by odd index $(q+1)/4$. [First primes in the quartic](proofs/23-first-primes-on-odd-multiples.md) · [First primes in the linear factors](proofs/24-first-linear-primes.md)
 
-Allow the starting pair to vary. Exactly $5/16$ of primes can first hit the same sum mark at index three, in the sense of natural density. Any finite list from that set can occur together with prescribed valuations. A separate $11$-adic construction gives infinitely many pairs on which controlling the quartic square part of the starting pair is necessary for integer abc. [Construction, exact prime densities and remaining height estimate](proofs/25-prescribed-linear-powers.md)
+As the starting pair varies, the primes that can first hit the sum at index three have natural density $5/16$. Any finite list from that set can occur together with prescribed valuations. On a specific $11$-adic approximation problem, integer abc requires the starting quartic square part to be $H^{o(1)}$ at depth $11^e\gg H^2$. At depth $H^{2-\delta+o(1)}$ for any fixed $0<\delta<2$, a genuinely new prime can contribute $H^{\delta/2+o(1)}$ on every row of an infinite sequence. [Construction, prime densities and open endpoint](proofs/25-prescribed-linear-powers.md)
 
 ## Base Statements
 

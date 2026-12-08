@@ -85,6 +85,42 @@ theorem exact_depth_seed (e : ℕ) (he : 0 < e) :
           otherFactors.eval 2 by ring] at hz
     norm_num [otherFactors, numerator, denominator] at hb
 
+/-- Two congruences on cross-products force a height gap between distinct slopes.
+The reciprocal saturation constant is `K`: `a₁² ≤ K * 11^e`.  In applications
+`e` is the minimum of the two depths and `m²` is the common quartic modulus. -/
+theorem saturated_determinant_gap {a₁ b₁ a₂ b₂ m e K : ℕ}
+    (hb₁ : b₁ < a₁) (hb₂ : b₂ < a₂) (hne : a₁ * b₂ ≠ a₂ * b₁)
+    (hc : Nat.Coprime m 11) (hs : a₁ ^ 2 ≤ K * 11 ^ e)
+    (hm : a₁ * b₂ ≡ a₂ * b₁ [MOD m ^ 2]) (hp : a₁ * b₂ ≡ a₂ * b₁ [MOD 11 ^ e]) :
+    a₁ * b₂ ≡ a₂ * b₁ [MOD m ^ 2 * 11 ^ e] ∧ a₁ * m ^ 2 < K * a₂ := by
+  have hboth := (Nat.modEq_and_modEq_iff_modEq_mul ((hc.pow_left 2).pow_right e)).mp ⟨hm, hp⟩
+  refine ⟨hboth, ?_⟩
+  have h₁ := Nat.mul_lt_mul_of_pos_left hb₂ (show 0 < a₁ by omega)
+  have h₂ := Nat.mul_lt_mul_of_pos_right hb₁ (show 0 < a₂ by omega)
+  have hsize : m ^ 2 * 11 ^ e < a₁ * a₂ := by
+    rcases lt_or_gt_of_ne hne with h | h
+    · have hdiv := (Nat.modEq_iff_dvd' h.le).mp hboth
+      have := Nat.le_of_dvd (Nat.sub_pos_of_lt h) hdiv
+      rw [mul_comm a₂ b₁] at *
+      omega
+    · have hdiv := (Nat.modEq_iff_dvd' h.le).mp hboth.symm
+      have := Nat.le_of_dvd (Nat.sub_pos_of_lt h) hdiv
+      omega
+  have hK : 0 < K := by
+    by_contra! hz
+    have : K = 0 := by omega
+    simp [this] at hs
+    omega
+  have hmul : a₁ * (a₁ * m ^ 2) < a₁ * (K * a₂) := by
+    calc
+      a₁ * (a₁ * m ^ 2) = m ^ 2 * a₁ ^ 2 := by ring
+      _ ≤ m ^ 2 * (K * 11 ^ e) := Nat.mul_le_mul_left _ hs
+      _ = K * (m ^ 2 * 11 ^ e) := by ring
+      _ < K * (a₁ * a₂) := Nat.mul_lt_mul_of_pos_left hsize hK
+      _ = a₁ * (K * a₂) := by ring
+  exact Nat.lt_of_mul_lt_mul_left hmul
+
+#print axioms saturated_determinant_gap
 #print axioms exact_depth_seed
 
 end

@@ -79,7 +79,65 @@ $$H_0^2\ 11^{-e}\prod_{p\in S}p^{-2v_p(h_1)}.$$
 
 If the part of $h_1$ supported on $S$ exceeded $H_0^\delta$ on the displayed sequence, the product would be $\ll H_0^{-2\delta}$. The $p$-adic Subspace Theorem puts all sufficiently large such points in finitely many rational lines. A positive primitive pair is unique on its line. This proves the fixed-set assertion for every $\delta>0$. The remaining square divisors can change their prime support with the height. [Schlickewei's theorem, Evertse's formulation, Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf#page=1)
 
-## A bound allowing every prime of the quartic square part to move
+## A height gap for moving primes that occur on several rows
+
+Take distinct primitive inputs $(a_i,b_i)$ in $2<a_i/b_i<3$, ordered by $a_1\le\cdots\le a_k$. Assume $11^{e_i}\ge c a_i^2$ for the common constant $c>0$, with $e_i=v_{11}(a_i-\beta b_i)$ as above. Write $a_i^4+b_i^4=D_i h_i^2$. Both the kernels and the prime factors of $h_i$ can vary freely.
+
+For $i<j$, let $g_{ij}$ be the product of $p^{\min(v_p(h_i),v_p(h_j))}$ over primes common to $h_i,h_j$ at which $a_i/b_i$ and $a_j/b_j$ have the same residue modulo $p$. Then
+
+$$ 12c\,g_{ij}^{\,2}<\frac{a_j}{a_i}. \tag{2} $$
+
+Indeed every such $p$ is odd, different from 11, and has four simple quartic roots. Equality of the two residues modulo $p$ forces equality modulo $p^{2\min(v_p(h_i),v_p(h_j))}$ by unique lifting. Both inputs approximate the same $\beta$ at 11, and all four coordinates are odd. Thus $2\cdot11^{\min(e_i,e_j)}g_{ij}^2$ divides the nonzero determinant $a_i b_j-a_j b_i$. The two reciprocal slopes are in $(1/3,1/2)$, so the determinant has absolute value strictly below $a_i a_j/6$. Since $11^{\min(e_i,e_j)}\ge c a_i^2$, (2) follows. Lean checks the coprime-modulus combination and the underlying height gap for $0<b_i<a_i$. The factor 12 comes from parity and the narrower real interval. [Lean companion](../lean/FirstLinearHensel.lean)
+
+One can discard the assumption that the residues match in advance. For each prime power set $T_{p,v}=\#\{i:p^v\mid h_i\}$. Define $C(4t+r)=4\binom t2+rt$ for $0\le r<4$. Then
+
+$$
+2\sum_{p,v\ge1} C(T_{p,v})\log p
+ \ \le\ \sum_{i<j}\log\frac{a_j}{12c\,a_i}.
+$$
+
+For a fixed $p,v$ distribute the $T_{p,v}$ hits into the four residue classes of quartic roots. The number of pairs with equal residues is smallest when their occupancies differ by at most one, giving $C(T_{p,v})$. Sum this inequality over prime powers and apply (2) to each pair. The bound is uniform in the identities, sizes and number of the primes.
+
+In particular, on five rows any positive common divisor $m\mid\gcd(h_1,\dots,h_5)$ satisfies
+
+$$
+ (12c)^{10}m^2<\prod_{i<j}\frac{a_j}{a_i}
+ =\left(\frac{a_5}{a_1}\right)^4\left(\frac{a_4}{a_2}\right)^2
+ \le\left(\frac{a_5}{a_1}\right)^6 .
+$$
+
+When $m$ is a prime power, two of the five rows have the same root for that prime and (2) gives $a_5/a_1>12c\,m^2$. The composite bound also covers the case where different primes match on different pairs. Primes occurring on at most four rows each have $C(T_{p,v})=0$ at every layer. Controlling square powers confined to such rows remains part of the abc question.
+
+For example $(145,67)$ at depth two and $(116209836043927726751921,40437106419778668302123)$ at depth 43 have slopes equal to $110\bmod17^2$. Each square factor has exact 17-adic valuation one. The absolute determinant equals $11^2\,17^2\cdot54982372503510274488$, with final factor prime to 11 and 17. [Five-row arithmetic check](../scripts/prescribed_first_hits.gp)
+
+## Prescribing a fresh quartic square prime below the endpoint
+
+The constant-factor condition $11^e\ge c a^2$ is consequential. **For every fixed $0<\delta<2$**, there are infinitely many primitive admissible inputs in the same real cone and the same $11$-adic branch with
+
+$$
+ 11^{e_j}\ge a_j^{\,2-\delta},\qquad
+ 11^{e_j}=a_j^{\,2-\delta+o(1)},\qquad
+ p_j^{v_{p_j}(h_j)}=a_j^{\,\delta/2+o(1)} .
+$$
+
+The $p_j$ can be chosen from any infinite subset of primes $1\bmod8$. The **entire square parts** $h_j$ can be chosen pairwise coprime. Thus a fixed positive exponent loss in the depth assumption admits genuinely new square factors of power size.
+
+To prove this, fix one such $p$ and a fourth root $\zeta$ of $-1$ in $\mathbf Z_p$. For fixed positive integers $k,\ell$, set $Q=11^k p^{2\ell}$. The simultaneous lattice
+
+$$
+ a-\beta b\in11^{nk}\mathbf Z_{11},\qquad
+ a-\zeta b\in p^{2n\ell}\mathbf Z_p
+$$
+
+has index $Q^n$ by the Chinese remainder theorem. At infinitely many $n$ its shortest vector has length $\gg_Q Q^{n/2}$. Indeed if all successive shortest lengths eventually lay below $c_Q Q^{n/2}$ with $c_Q^2\sqrt Q<1$, their successive determinants would have to vanish. On any primitive rational line both local differences have finite valuation, because both $\beta$ and $\zeta$ are irrational. A nonzero multiple on that line would therefore require a coefficient $\gg_{\mathrm{line}} Q^n$, a contradiction.
+
+At those levels a reduced basis has lengths $O_Q(Q^{n/2})$, as in the one-place argument above. Choose a coset of $66p$ times the lattice in which $(a,b)\equiv(1,1)\bmod6$, the two denominators are units, and the valuations are **exactly** $nk$ and $2n\ell$. For example take $b=1$ initially, choose one nonzero next digit relative to each local root by the Chinese remainder theorem, then translate. One may also require $a\equiv b\equiv1$ at any fixed finite list of other odd primes by multiplying the translating lattice modulus by their product. A point in this coset and $2b<a<3b$ has positive height $a=O(Q^{n/2})$ with a constant depending on the fixed local data. Divide the coordinates by their common divisor. The resulting primitive pair retains both exact depths, still belongs to the original lattice, and hence has $a\asymp Q^{n/2}$ along those levels. Simplicity of the fourth root gives $v_p(a^4+b^4)=2n\ell$ and $v_p(h)=n\ell$.
+
+For these fixed local data the exponent pair tends to $(2\theta,1-\theta)$, where $\theta=k\log(11)/\log Q$. Now choose $p_j$ successively outside every previously obtained $h_i$, and choose $k_j,\ell_j$ with $\theta_j>1-\delta/2$ tending to $1-\delta/2$. Impose $a\equiv b\equiv1$ at the odd primes dividing the earlier $h_i$. This keeps the new quartic a unit there. At each stage arbitrarily large good lattice levels are available, so take $n_j$ large enough to absorb the local constants and satisfy the stated lower depth bound. This proves the assertions including pairwise coprimality. On this construction $11^{e_j}/a_j^2=a_j^{-\delta+o(1)}$. It gives no violation at the constant-factor endpoint.
+
+For a finite control, at $p=17$ and $k=\ell=1$, the pair $(27941,13877)$ has exact local depths 2 and 4, with $a^2<78\cdot11^2\,17^4$ and full square part $h=17^2$. The pair $(160987,60523)$ gives the same depths at 11 and 41 with $h=41^2$. [Exact quartic factors and local checks](../scripts/prescribed_first_hits.gp)
+
+## What holds for almost every target
 
 For all admissible pairs of heights $X\le a\le2X$ and any $Y\ge1$,
 
