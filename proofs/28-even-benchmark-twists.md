@@ -42,10 +42,15 @@ For a small independent control the $X_0(32)$-optimal model $y^2=x^3+4x$ gives e
 
 ## What this gives for the benchmark
 
-Suppose the rank-zero BSD formula holds and $|\Sha(E_m)|\ll_\epsilon N(E_m)^{1/2+\epsilon}$ on these two twists. The exact period and conductor products, torsion computation, and $C_+C_-=N^{o(1)}$ give
+Under the rank-zero BSD formula alone the displayed models satisfy the exact identity
+$$\frac{\sqrt Q\,|L_+L_-|}{2V}
+=\frac{C_+C_-}{4}\,|\operatorname{Sha}(E_{2t})|\,|\operatorname{Sha}(E_{D_-})|.$$
+Indeed both rational torsion orders are two and the product of the full real periods is $8V/\sqrt Q$. The two group orders are odd. Consequently the 2-adic valuation of the left side under BSD is $4+2\omega(d)+2(s_++s_-)+i_++i_-$, where $s_\pm,i_\pm$ count the new odd split and inert primes in the respective twists. At $b=1$ the pair $(824,-47)$ gives $C_+C_-/4=16384$. This identifies which factor still has to be bounded in absolute value. [Selmer and Tamagawa checks](../scripts/benchmark_redei.gp)
+
+Suppose in addition that $|\operatorname{Sha}(E_m)|\ll_\epsilon N(E_m)^{1/2+\epsilon}$ on these two twists. The exact period and conductor products and $C_+C_-=N^{o(1)}$ give
 $$ |L_+L_-|\ll_\epsilon V\sqrt Q\,N^{1+\epsilon}
  \ll_\epsilon \sqrt Q\,N^{-3/4+\epsilon} $$
-in the second inequality on a sufficiently large benchmark exception, where $V\ll N^{-7/4}\log(2N)$. The worst-case size estimate is $Q\le8(C\log^2(2d))^{2k}\le N^{2+o(1)}$. If $r=o(\log d/\log\log d)$ then $Q=N^{o(1)}$. This includes every bounded 4-rank subfamily. A further lower bound $|L_+L_-|\gg N^{-3/4+\eta}$ for fixed $\eta>0$ would therefore exclude sufficiently large exceptions on such a subfamily under the two hypotheses. The quantitative lower bound and the bound on odd-order $\Sha$ remain open. [Period and height comparison](26-opposite-sign-benchmark-twists.md#a-weaker-conditional-target-at-4-rank-zero) · [Goldfeld–Szpiro, equations (1.1) and (3.1)](https://www.numdam.org/item/CM_1995__97_1-2_71_0.pdf#page=2)
+in the second inequality on a sufficiently large benchmark exception, where $V\ll N^{-7/4}\log(2N)$. The worst-case size estimate is $Q\le8(C\log^2(2d))^{2k}\le N^{2+o(1)}$. If $r=o(\log d/\log\log d)$ then $Q=N^{o(1)}$. This includes every bounded 4-rank subfamily. A further lower bound $|L_+L_-|\gg N^{-3/4+\eta}$ for fixed $\eta>0$ would therefore exclude sufficiently large exceptions on such a subfamily under the two hypotheses. The quantitative lower bound and the bound on the odd-order Tate–Shafarevich groups remain open. [Period and height comparison](26-opposite-sign-benchmark-twists.md#a-weaker-conditional-target-at-4-rank-zero) · [Goldfeld–Szpiro, equations (1.1) and (3.1)](https://www.numdam.org/item/CM_1995__97_1-2_71_0.pdf#page=2)
 
 More generally, if $r\le(\rho+o(1))\log d/\log\log d$, the explicit witness bound gives $Q\le N^{2\rho+o(1)}$. Under the same two hypotheses the exceptional upper bound is then $N^{-3/4+\rho+o(1)}$. Thus a product lower bound $|L_+L_-|\gg_\epsilon N^{-\epsilon}$ for every $\epsilon>0$ would already exclude large exceptions on every such subfamily with $\rho<3/4$. The growth of $r$ along exceptional indices is itself open.
 
