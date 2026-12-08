@@ -1,0 +1,55 @@
+name = "abc-equivalences"
+version = "0.1.0"
+keywords = ["math", "number-theory", "abc-conjecture", "lean4"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[lean_lib]]
+name = "AbcEquivalences"
+srcDir = "lean"
+globs = [
+  "Iut.Abc.Classical",
+  "Triangle",
+  "Reverse",
+  "TriangleForward",
+  "Equivalence",
+  "Pythagorean",
+  "FreshFactor",
+  "TriangleKernel",
+  "PythagoreanABCTransfer",
+  "PythagoreanABC",
+  "PythagoreanABCEndpoint",
+  "CuspConsecutiveABC",
+  "TransferPairs",
+  "TriangleStep",
+  "DeepTransfer",
+  "PowerPairs",
+  "BalancedPower",
+  "CyclotomicOrder",
+  "FreyTransfer",
+  "CarrierABC",
+  "OddSumTransfer",
+  "QuarticForm",
+  "SplitSextic",
+  "SplitABC",
+  "InteriorABC",
+  "FareyStar",
+  "TraceTwo",
+  "GroupDouble",
+  "WeightedOctic",
+  "NewtonOctic",
+  "PullbackRadical",
+  "Forward",
+  "Cubic",
+  "SquareSlice",
+  "RationalSlice",
+  "Transfer",
+  "CyclotomicAddition",
+  "Restricted",
+  "Budget",
+  "SeedDenominator",
+  "IsogenyDenominator",
+]
