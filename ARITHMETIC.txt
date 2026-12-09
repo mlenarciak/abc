@@ -334,5 +334,6 @@ B(1, chi omega^i) modulo 29^3, i = 1, 3, ..., 27
 The 29-adic valuation of the relative class number of K(zeta_29) is 1.
 The simple 29-adic zero satisfies s = 204 modulo 841.
 The primitive first wild Bernoulli value is 7*(zeta_29 - 1) modulo its square.
+The arithmetic generator acts by 5917 modulo 29^3.
 
 All twenty-six arithmetic checks passed.

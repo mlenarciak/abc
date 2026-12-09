@@ -66,20 +66,25 @@ def check_small_conductors():
         assert mirror_components(q) == expected
 
 
-def check_first_wild_layer(q, tame_values):
-    """Compute each B_1 modulo (zeta_29 - 1)^2 using signed interval counts."""
-    m = 8 * P**2
+def signed_interval_prefix(q, m):
+    """Entry k sums (v/q) over 1 <= v < k*q/m."""
     squares_per_interval = np.zeros(m, dtype=np.int64)
     last_root = (q - 1) // 2
     for start in range(1, last_root + 1, 500_000):
         roots = np.arange(start, min(start + 500_000, last_root + 1), dtype=np.int64)
         squares = (roots * roots) % q
         squares_per_interval += np.bincount(m * squares // q, minlength=m)
-    # prefix[k] sums (v/q) over 1 <= v < k*q/m.
     prefix = [0]
     for k, count in enumerate(np.cumsum(squares_per_interval), 1):
         prefix.append(2 * int(count) - (k * q - 1) // m)
     assert prefix[-1] == 0
+    return prefix
+
+
+def check_first_wild_layer(q, tame_values):
+    """Compute each B_1 modulo (zeta_29 - 1)^2 using signed interval counts."""
+    m = 8 * P**2
+    prefix = signed_interval_prefix(q, m)
     legendre_m = 1 if pow(m, (q - 1) // 2, q) == 1 else -1
 
     def wild_exponent(j):
@@ -98,6 +103,42 @@ def check_first_wild_layer(q, tame_values):
         assert constant % P == tame % P
     assert linear % P == 7
     print("The primitive first wild Bernoulli value is 7*(zeta_29 - 1) modulo its square.")
+
+
+def check_class_action(q):
+    """Specialize the level-two Stickelberger element at every possible scalar."""
+    size = P**3
+    m = 8 * size
+    prefix = signed_interval_prefix(q, m)
+    legendre_m = 1 if pow(m, (q - 1) // 2, q) == 1 else -1
+    lifts = [pow(j, P**2, size) for j in range(P)]
+    inverse_lifts = [pow(j, 27, size) for j in lifts]
+    exponents = {}
+    for residue in lifts[1:]:
+        for exponent in range(P**2):
+            exponents[residue] = exponent
+            residue = residue * (1 + P) % size
+    assert len(exponents) == (P - 1) * P**2
+
+    constant = linear = quadratic = 0
+    for j in range(1, m, 2):
+        if j % P == 0:
+            continue
+        residue = q * j % size
+        weight = legendre_m * CHI8[q % 8] * CHI8[j % 8] * inverse_lifts[residue % P]
+        term = weight * prefix[m - j]
+        exponent = exponents[residue]
+        constant += term
+        linear -= exponent * term
+        quadratic += (exponent * (exponent + 1) // 2) * term
+    assert (constant % size, linear % (P**2), quadratic % P) == (19546, 631, 4)
+    roots = []
+    for y in range(0, size, P):
+        if (constant + linear * y + quadratic * y**2) % size == 0:
+            roots.append(1 + y)
+    assert roots == [5917]
+    assert pow(30, 204, size) == 5917
+    print("The arithmetic generator acts by 5917 modulo 29^3.")
 
 
 def check_field():
@@ -151,3 +192,4 @@ if __name__ == "__main__":
     print("The 29-adic valuation of the relative class number of K(zeta_29) is 1.")
     print("The simple 29-adic zero satisfies s = 204 modulo 841.")
     check_first_wild_layer(80_420_113, values)
+    check_class_action(80_420_113)
