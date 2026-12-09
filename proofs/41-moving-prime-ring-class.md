@@ -35,7 +35,7 @@ There is a consequence for the quadratic field itself. Write \(U^2+1=DY^2\) with
 \[
 (D-1)Y^2=169x^2-(Y^2-1),\qquad 29\nmid Y ,
 \]
-so \(v_{29}(D-1)=v_{29}(Y^2-1)\). In particular **\(4v_{29}(D-1)\le b+1\)** on every exceptional row. This also applies when the square divisor \(Y\) reaches the threshold through several of its prime factors.
+so \(v_{29}(D-1)=v_{29}(Y^2-1)\). In particular **\(4v_{29}(D-1)\le b+1\)** on every exceptional row. This also applies when the square divisor \(Y\) reaches the threshold through several of its prime factors. The Lean theorem proves the bound for any integer cofactor \(D\) in such a factorization. [Kernel theorem](../lean/MovingQuarterBound.lean)
 
 ## The class group at the exceptional prime
 

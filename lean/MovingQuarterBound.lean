@@ -1,4 +1,6 @@
 import MovingPrimeQuarter
+import Mathlib.Algebra.Prime.Lemmas
+import Mathlib.RingTheory.Int.Basic
 
 namespace MovingPrimeQuarter
 
@@ -164,9 +166,55 @@ theorem moving_prime_quarter_cutoff (j v : ℕ) (p σ : ℤ) (hs : σ = 1 ∨ σ
     · rw [show -p - 1 = -(p - -1) by ring, Int.dvd_neg]
       exact hdepth
 
+/-- All factors of 29 in Y² − 1 lie in one of the two neighboring integers. -/
+theorem signed_divisor_of_square_sub_one (Y : ℤ) (e : ℕ)
+    (h : (29 : ℤ) ^ e ∣ Y ^ 2 - 1) :
+    (29 : ℤ) ^ e ∣ Y - 1 ∨ (29 : ℤ) ^ e ∣ Y + 1 := by
+  have hp : Prime (29 : ℤ) := Int.prime_iff_natAbs_prime.mpr (by decide)
+  rw [show Y ^ 2 - 1 = (Y - 1) * (Y + 1) by ring] at h
+  by_cases hm : (29 : ℤ) ∣ Y - 1
+  · have hn : ¬ (29 : ℤ) ∣ Y + 1 := by omega
+    exact Or.inl (hp.pow_dvd_of_dvd_mul_right e hn h)
+  · exact Or.inr (hp.pow_dvd_of_dvd_mul_left e hm h)
+
+/-- A large square factor bounds the 29-adic depth of D − 1 on the benchmark progression. -/
+theorem squarefree_kernel_quarter_cutoff (j v : ℕ) (D Y : ℤ)
+    (hrow : D * Y ^ 2 = 169 * ((29 : ℤ) ^ (227 + 256 * j)) ^ 2 + 1)
+    (hlarge : ((29 : ℤ) ^ (227 + 256 * j)) ^ 3 ≤ Y ^ 4)
+    (hdepth : (29 : ℤ) ^ v ∣ D - 1) : 4 * v ≤ (227 + 256 * j) + 1 := by
+  let b := 227 + 256 * j
+  let e := 58 + 64 * j
+  let x := (29 : ℤ) ^ b
+  let t := (29 : ℤ) ^ e
+  by_contra!
+  have hev : e ≤ v := by dsimp [e]; omega
+  have hD : t ∣ D - 1 := (pow_dvd_pow (29 : ℤ) hev).trans hdepth
+  have hx : t ∣ x ^ 2 := by
+    change (29 : ℤ) ^ e ∣ (29 ^ b) ^ 2
+    rw [← pow_mul]
+    apply pow_dvd_pow
+    dsimp [e,b]
+    omega
+  have hY : t ∣ Y ^ 2 - 1 := by
+    have hdiff : Y ^ 2 - 1 = 169 * x ^ 2 - (D - 1) * Y ^ 2 := by
+      change D * Y ^ 2 = 169 * x ^ 2 + 1 at hrow
+      linear_combination hrow
+    rw [hdiff]
+    exact dvd_sub (dvd_mul_of_dvd_right hx _) (dvd_mul_of_dvd_left hD _)
+  have hsquare : Y ^ 2 ∣ 169 * x ^ 2 + 1 := ⟨D, by rw [← hrow]; ring⟩
+  have hcut : 4 * e ≤ b + 1 := by
+    rcases signed_divisor_of_square_sub_one Y e hY with hm | hp
+    · exact moving_prime_quarter_cutoff j e Y 1 (Or.inl rfl) hsquare hlarge hm
+    · exact moving_prime_quarter_cutoff j e Y (-1) (Or.inr rfl) hsquare hlarge (by simpa using hp)
+  dsimp [b,e] at hcut
+  omega
+
 end MovingPrimeQuarter
 
 #print axioms MovingPrimeQuarter.excludes_quarter_divisor
 #print axioms MovingPrimeQuarter.signed_quarter_cutoff
 
 #print axioms MovingPrimeQuarter.moving_prime_quarter_cutoff
+
+#print axioms MovingPrimeQuarter.signed_divisor_of_square_sub_one
+#print axioms MovingPrimeQuarter.squarefree_kernel_quarter_cutoff
