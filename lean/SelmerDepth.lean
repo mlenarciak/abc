@@ -170,6 +170,32 @@ theorem tangent_norm_identity {R : Type*} [CommRing R] (z d Y m A B u v t : R)
   subst A B
   linear_combination (u ^ 4 - 8 * d ^ 3 * m ^ 2 * v ^ 4) * hz - z ^ 2 * ht
 
+/-- Multiplication by 1 + i on the Gaussian basis over the field of three elements. -/
+def gaussianRotation : Matrix (Fin 2) (Fin 2) (ZMod 3) := !![1, -1; 1, 1]
+
+/-- Complex conjugation on the same basis. -/
+def gaussianConjugation : Matrix (Fin 2) (Fin 2) (ZMod 3) := !![1, 0; 0, -1]
+
+/-- The order-eight rotation and the reflection satisfy the semidihedral relations.
+Both generators have determinant minus one, so the determinant twist negates each. -/
+theorem gaussian_generator_relations :
+    gaussianRotation ^ 4 = -1 ∧ gaussianConjugation ^ 2 = 1 ∧
+    gaussianConjugation * gaussianRotation * gaussianConjugation = gaussianRotation ^ 3 ∧
+    gaussianRotation.det = -1 ∧ gaussianConjugation.det = -1 := by
+  decide
+
+/-- Each reflection fixes exactly three vectors, including zero, in both representations. -/
+theorem gaussian_reflection_fixed_counts :
+    (Finset.univ.filter (fun v : Fin 2 → ZMod 3 => gaussianConjugation *ᵥ v = v)).card = 3 ∧
+    (Finset.univ.filter (fun v : Fin 2 → ZMod 3 => (-gaussianConjugation) *ᵥ v = v)).card = 3 := by
+  decide
+
+/-- The rotation distinguishes the natural representation from its determinant twist by trace. -/
+theorem gaussian_rotation_traces :
+    gaussianRotation.trace = 2 ∧ (-gaussianRotation).trace = 1 ∧
+    gaussianRotation.trace ≠ (-gaussianRotation).trace := by
+  decide
+
 end SelmerDepth
 
 #print axioms SelmerDepth.card_killed_mul_le
@@ -181,3 +207,6 @@ end SelmerDepth
 #print axioms SelmerDepth.bordered_mulVec_eq_zero
 #print axioms SelmerDepth.alternating_ker_fin_two
 #print axioms SelmerDepth.tangent_norm_identity
+#print axioms SelmerDepth.gaussian_generator_relations
+#print axioms SelmerDepth.gaussian_reflection_fixed_counts
+#print axioms SelmerDepth.gaussian_rotation_traces

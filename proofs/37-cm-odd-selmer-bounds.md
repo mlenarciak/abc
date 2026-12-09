@@ -46,6 +46,17 @@ $$
 $$
 Taking $\delta$ arbitrarily close to $1/(2p)$ gives the asserted exponent $4(1/2-1/(2p))$. The Selmer exact sequence gives the inequality for $\Sha[p]$. [Ellenberg–Venkatesh, §2.3, Lemma 3 on p. 6](https://math.stanford.edu/~akshay/research/sch.pdf#page=6)
 
+## Every fixed odd prime in the Gaussian family
+
+Lozano-Robledo's Theorem 1.2(4) gives the full Cartan normalizer for $j=1728$ at every odd $p$, including $p\mid d$. For $p\equiv1\bmod4$, the union of the two punctured Gaussian axes is a spanning orbit of size $n=2(p-1)$. For $p\equiv3\bmod4$, the nonsplit Cartan is transitive on all $n=p^2-1$ nonzero points. Each orbit is stable under negation. Its point field is quadratic over its opposite-pair field, which is fixed as $d$ varies. Away from $2p$, each prime $q\mid d$ has relative discriminant norm contribution $q^{n/2}$. The fixed completions above $2p$ contribute bounded factors. Thus $\Delta\asymp_p d^{n/2}$. [Lozano-Robledo, Theorem 1.2(4)](https://arxiv.org/pdf/1809.02584#page=3)
+
+The split Cartan contains $\operatorname{diag}(1,-1)$, with both axes in the orbit. In the inert case complex conjugation has both eigenvalues on the nonzero-point orbit. The fixed-field Chebotarev argument above therefore applies to either sign at every $p$. The CM image has order prime to $p$, so the spanning-orbit injection and the $S$-unit estimate apply with $n$ in place of eight. At every rank they give
+$$
+ \#\operatorname{Sel}_p(C_d)\ll_{p,\epsilon}
+ d^{\,n(p-1)/(4p)+\epsilon}.
+$$
+The implied constant depends on $p$. At $p=3$, the determinant twist links two different Selmer groups in a single octic class group. [Joint estimate for $d$ and the squarefree part of $3d$](39-paired-three-selmer-groups.md)
+
 ## Comparison at analytic rank zero
 
 For odd $d$ with $L(C_d,1)\ne0$, Burungale–Flach prove the full BSD order formula for this rational CM curve, including its 2-part. Tunnell's Theorem 3 and his local factors in §3 then give
@@ -66,7 +77,7 @@ $$
  \#\operatorname{Sel}_p(H^{(m)})\ll_{p,\epsilon}
  (2dM)^\epsilon d^{3n/8}M^{n/4}.
 $$
-At 3 the fixed-curve exponent is $4/3$ and the uniform bound has powers $d^3M^2$. At 5 the corresponding quantities are $24/5$ and $d^9M^6$.
+At 3 the fixed-curve exponent is $4/3$ and this first uniform bound has powers $d^3M^2$. At 5 the corresponding quantities are $24/5$ and $d^9M^6$. Taking the relative class group below improves the uniform powers to $d^2M^2$ and $d^6M^6$ respectively.
 
 Indeed Note 31 gives the full residual image $\mathrm{GL}_2(\mathbf F_p)$ for the benchmark witnesses. The base and all its quadratic twists have the same image, since twisting preserves the quotient by $\{\pm I\}$ and a matrix squaring to $-I$ still does so after twisting. All nonzero points form one orbit. Their point field $T$ has degree $n$ and the field $F$ of an opposite pair has degree $n/2$. Scaling $x$ by $m$ leaves $F$ fixed for this $H$. The same descent injects into $T^\times/T^{\times p}$ because the central $-I$ kills $H^1(\mathrm{GL}_2(\mathbf F_p),V)$, as shown in Note 31. The unit contribution from primes over $2\cdot13\cdot29\cdot pdM$ is $\ll_{p,\epsilon}(2dM)^\epsilon$. [Note 31, residual image and one-point descent](31-odd-selmer-torsion-field.md)
 
@@ -77,6 +88,12 @@ $$
  \Delta=\mathrm N_{F/\mathbf Q}\mathfrak D_{T/F}\asymp_p d^{n/4}M^{n/2}.
 $$
 The class-number bound $h_T\ll_{p,\epsilon}|D_T|^{1/2+\epsilon}$ proves the uniform estimate. For fixed $H$, complex conjugation has eigenvalues $1,-1$ on $H[p]$. Either twist sign therefore fixes a nonzero point. The split-prime argument above with $X=\Delta^\delta$, $\delta<1/(2p)$, gives the fixed-curve estimate. [Note 9, equations and reduction data](09-quartic-twist-and-bennett-skinner-frey.md) · [Non-CM field-discriminant check](../scripts/cm_odd_torsion.gp)
+
+The involution of $T/F$ sends $P$ to $-P$. By naturality of the Weil pairing it sends each Kummer image to its inverse. Taking the minus part of the $S$-unit argument therefore bounds the class-group contribution by $\#\mathrm{Cl}(T/F)[p]$, where the relative group is the kernel of the ideal norm. Indeed passage to the $S$-class quotient can only reduce the dimension of the minus part modulo $p$, since $2$ is a unit on the $p$-primary groups. Lemma 2.4 of Lemke Oliver–Wang–Wood bounds this contribution by $\Delta^{1/2+\epsilon}|D_F|^{1/2+\epsilon}$ for a relative quadratic extension. Substitution of the discriminants gives the uniform estimate
+$$
+ \#\operatorname{Sel}_p(H^{(m)})\ll_{p,\epsilon}(2dM)^{n/4+\epsilon},\qquad M\ge1 .
+$$
+The estimate includes twists with no fresh prime. [Lemke Oliver–Wang–Wood, §2, Lemma 2.4](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6AABE169B5BA8192FE036455DE4F806F/S2050508625000009a.pdf#page=8)
 
 One can quantify a range in which the split-prime saving is uniform. Set $L_0=\mathbf Q(H[p])$ and $g=|\mathrm{GL}_2(\mathbf F_p)|$. The same inertia calculation on the regular representation gives $|D_{L_0}|\ll_p d^{3g/4}$. Thorner–Zaman's Theorem 1.1 therefore gives $\gg_p X/\log X$ primes in the conjugacy class of complex conjugation for $X\ge(2d)^{A_p}$ with some sufficiently large effective $A_p$. To check the exceptional-zero term, a real zero in Stark's interval $(1-1/(4\log|D_{L_0}|),1)$ must descend to a quadratic subfield of the Galois field $L_0$. Every quadratic character of $\mathrm{GL}_2(\mathbf F_p)$ kills the order-$p$ elementary matrices, hence factors through the determinant. The unique quadratic subfield is consequently the fixed quadratic subfield of $\mathbf Q(\mu_p)$ by the Weil pairing. Its zeta function has an effective zero-free neighborhood of 1 for fixed $p$. Outside Stark's interval even the adverse exceptional term leaves a fixed positive proportion of $\operatorname{Li}(X)$ once $A_p$ is sufficiently large, by $(1-\beta)\log X\gg_p1$. The two relative errors in Thorner–Zaman's formula can then be made smaller than $1/2$. [Thorner–Zaman, Theorem 1.1](https://arxiv.org/pdf/1803.02823#page=2) · [Stark's Lemma 10, statement and range in Wong, Remark 1.7](https://www.math.nsysu.edu.tw/~pjwong/stuff/StarkGBS.pdf#page=4)
 

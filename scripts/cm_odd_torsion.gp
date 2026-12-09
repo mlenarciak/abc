@@ -52,4 +52,46 @@ check_benchmark() = {
   print("non-CM sibling passed for b=1 and m=1,17");
 };
 check_benchmark();
+
+ternary_count(n, k) = {
+  my(count = 0);
+  for(z = -sqrtint(n\k), sqrtint(n\k),
+    my(remainder = n-k*z^2);
+    for(y = -sqrtint(remainder\2), sqrtint(remainder\2),
+      my(square = remainder-2*y^2);
+      if(issquare(square), count += if(square, 2, 1))
+    )
+  );
+  count
+};
+
+check_paired_curves() = {
+  my(f = 3*y^4-6*y^2-1, d = 41);
+  my(quartic = polredbest(subst(f,y,x)));
+  my(octic = polredbest(polresultant(f,x^2-d*(y^3-y),y)));
+  my(partner = polredbest(polresultant(f,x^2-3*d*(y^3-y),y)));
+  my(represented = bnfinit(polredbest(polresultant(f,x^2-313*(y^3-y),y)),1));
+  my(base = bnfinit(quartic), points = bnfinit(octic));
+  my(curve = ellinit([0,0,0,-d^2,0]), generators = [[-9,120],[841,24360]]);
+  my(squareclasses = [[-1,-d],[d,2],[generators[1][1],generators[1][1]-d],
+                                      [generators[2][1],generators[2][1]-d]]);
+  my(columns = matrix(4,4,i,j,
+    my(pair = squareclasses[j]);
+    if(i==1, pair[1]<0, if(i==2, valuation(pair[1],d),
+       if(i==3, valuation(pair[2],d), valuation(pair[2],2))))));
+  check(bnfcertify(base)==1 && bnfcertify(points)==1, "certified point and base fields");
+  check(base.no==1 && points.cyc==[6], "class groups at 41");
+  check(nfisisom(octic,partner)!=0, "point fields for 41 and 123");
+  check(ellisoncurve(curve,generators)==[1,1], "the two rational points at 41");
+  check(matrank(Mod(1,2)*columns)==4, "independence of two points and two torsion generators");
+  check([ternary_count(41,32),ternary_count(41,8)]==[16,32], "Tunnell counts at 41");
+  check([ternary_count(123,32),ternary_count(123,8)]==[8,24], "Tunnell counts at 123");
+  check(elltors(ellinit([0,0,0,-123^2,0]))[1]==4, "rational torsion at 123");
+  check(5^4+1==2*313 && [ternary_count(939,32),ternary_count(939,8)]==[32,96],
+        "represented kernel 313 and Tunnell counts at its partner 939");
+  check(bnfcertify(represented)==1 && represented.cyc==[12,4,2], "certified class group at 313");
+  print("d=41 and 123: octic class group C6, quartic class number 1, Tunnell counts [16,32], [8,24]");
+  print("d=313: represented kernel, octic class group [12,4,2], Tunnell counts [32,96] at 939");
+};
+check_paired_curves();
 print("PASS");

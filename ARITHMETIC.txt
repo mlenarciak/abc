@@ -205,6 +205,8 @@ PASS
 p=3 passed for d=[1, 17, 41, 2, 3, 6]
 p=5 passed for d=[1, 17, 41, 2, 5, 10]
 non-CM sibling passed for b=1 and m=1,17
+d=41 and 123: octic class group C6, quartic class number 1, Tunnell counts [16,32], [8,24]
+d=313: represented kernel, octic class group [12,4,2], Tunnell counts [32,96] at 939
 PASS
 
 [inert_euler_factors]
