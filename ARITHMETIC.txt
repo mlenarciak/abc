@@ -180,6 +180,13 @@ b=17 r4=2 primes=[37, 23] m=-851 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus 
 b=17 r4=2 primes=[61, 151] m=-9211 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
 PASS
 
+[benchmark_base_change]
+u=1, relative conductor norm 3711980606427280796652160000, 7 inert traces, coefficients 1..4096 verified.
+u=257, relative conductor norm 16193405524625042834310747892716160000, 7 inert traces, coefficients 1..4096 verified.
+u=610601, relative conductor norm 515983416053321326780992492568159179529657836160000, 7 inert traces, coefficients 1..4096 verified.
+u=1264097, relative conductor norm 9478231265544341958049400991009409258068897976960000, 7 inert traces, coefficients 1..4096 verified.
+PASS
+
 [inert_euler_factors]
 PASS inert Euler factors, 2048 quotient coefficients, 40 primitive conductors, and modular symbols 16, 320/17
 
@@ -284,4 +291,15 @@ b=1 primes (373, 1637, 2053), residual rank 1, (E,E') dimensions [[3, 5], [3, 5]
 b=1 primes (373, 2609, 3389), residual rank 3, (E,E') dimensions [[1, 1], [1, 1]]
 PASS
 
-All twenty-one arithmetic checks passed.
+[split_prime_rectangles]
+k=0: full 1/1, quadratic rectangle 1/1, cost 1
+k=1: full 3/4, quadratic rectangle 3/4, cost 1
+k=2: full 10/16, quadratic rectangle 7/9, cost 4
+k=3: full 36/64, quadratic rectangle 23/36, cost 4
+k=4: full 136/256, quadratic rectangle 64/100, cost 16
+k=5: full 528/1024, quadratic rectangle 228/400, cost 16
+k=6: full 2080/4096, quadratic rectangle 736/1296, cost 64
+k=7: full 8256/16384, quadratic rectangle 2768/5184, cost 64
+All checks passed.
+
+All twenty-three arithmetic checks passed.

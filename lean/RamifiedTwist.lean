@@ -106,6 +106,13 @@ theorem mixed_twist_saving (s deltaPlus deltaMinus γ : ℝ) :
     -3 / 4 + s / 2 + (deltaPlus + deltaMinus) / 4 < -γ ↔ 2 * s + deltaPlus + deltaMinus + 4 * γ < 3 := by
   constructor <;> intro h <;> linarith only [h]
 
+/-- For a common multiplier, the product of the rational conductors is the
+square of the field discriminant times the predicted relative conductor norm. -/
+theorem mixed_base_change_conductor {N Q m t u : ℝ} (discriminant : Q = 8 * m * t) :
+    (N * m^2 * u^2) * (N * t^2 * u^2) = Q^2 * (N * u^2 / 8)^2 := by
+  rw [discriminant]
+  ring
+
 end RamifiedTwist
 
 #print axioms RamifiedTwist.numericExceptional
@@ -119,3 +126,4 @@ end RamifiedTwist
 #print axioms RamifiedTwist.mixed_period_conductor_product
 #print axioms RamifiedTwist.mixed_twist_log_budget
 #print axioms RamifiedTwist.mixed_twist_saving
+#print axioms RamifiedTwist.mixed_base_change_conductor
