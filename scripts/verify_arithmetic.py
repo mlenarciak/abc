@@ -22,7 +22,7 @@ def main():
                  "mordell_conductors", "squarefree_degree", "semistable_primes", "frey_hall", "brandt_575",
                  "benchmark_selmer_local", "benchmark_redei", "benchmark_base_change", "tamagawa_shifts",
                  "cm_odd_torsion", "inert_euler_factors", "moving_primes", "moving_square_primes",
-                 "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits"):
+                 "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits", "moving_ring"):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -35,7 +35,7 @@ def main():
                  "split_prime_rectangles", "first_mirror_depth"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll twenty-six arithmetic checks passed.", flush=True)
+    print("\nAll twenty-seven arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":

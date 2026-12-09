@@ -272,6 +272,12 @@ five square-factor hits at 17: root labels [8, 8, 2, 8, 9], matched pairs 3
 two-place seeds [27941,13877], [160987,60523]: exact depth 2 at 11, square parts 17^2 and 41^2
 balanced depths 1..32: 60 fully factored quartics, up to 72 digits; 254 prime-factor checks; nontrivial square parts [[2, 145, 67, 17], [11, 3676451, 1782329, 73]]
 
+[moving_ring]
+Seventh-order polynomial identity and both constants checked.
+Four progression square hits checked, including opposite splitting signs at 509.
+Ordinary class numbers at conductors 1, 5, 25, 125: [2,8,8,8] for D=74 and [2,12,12,12] for D=458.
+At b=3 the ideal generator has norm 5^88 and its local ratio to the power 28 is 407 or 436 modulo 841.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -336,4 +342,4 @@ The simple 29-adic zero satisfies s = 204 modulo 841.
 The primitive first wild Bernoulli value is 7*(zeta_29 - 1) modulo its square.
 The arithmetic generator acts by 5917 modulo 29^3.
 
-All twenty-six arithmetic checks passed.
+All twenty-seven arithmetic checks passed.
