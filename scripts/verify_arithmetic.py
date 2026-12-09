@@ -32,10 +32,10 @@ def main():
         report = result.stdout.removesuffix(sentinel + "\n").rstrip()
         print(f"\n[{name}]\n{report}", flush=True)
     for name in ("quartic_polarizations", "prime_support", "benchmark_orders", "split_prime_laplacian",
-                 "split_prime_rectangles"):
+                 "split_prime_rectangles", "first_mirror_depth"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll twenty-five arithmetic checks passed.", flush=True)
+    print("\nAll twenty-six arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":

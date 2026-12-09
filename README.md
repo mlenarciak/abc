@@ -107,6 +107,7 @@ The final column assumes the indicated upper bound for **these additive families
 | The same-level twist preserves the full congruence exponent. Coprime oldform embeddings preserve divisibility of the original projection denominator. | [Proofs and ten independently computed exponents](proofs/10-projectors-and-twists.md) · [Lean clearing lemma](lean/OldPacket.lean) |
 | The prime 797 occurs in a prime-conductor example with trivial component group. A separate positive-density semistable family has degree $N^{7/6+o(1)}$ and unbounded 2-adic divisibility. | [Proofs and exact degree data](proofs/11-semistable-degree.md) |
 | For every $U=13^a29^b$, the unit $U+Y\sqrt D$ determined by $U^2+1=DY^2$ is fundamental. | [Written proof](proofs/12-supported-pell-units.md) · [Lean recurrence and finite obstruction](lean/PellIndex.lean) |
+| A first mirror value of 29-adic valuation one forces a simple zero at distance $29^{2-b-v_{29}(h_K)}$ from one for $b\ge3$. At $b=3$ its residue is $204\bmod841$. The relative minus 29-class group in cyclotomic layer $n$ is cyclic of order $29^{n+1}$ for every $n\ge0$. | [Zero criterion, class groups and finite character sums](proofs/40-first-mirror-depth.md) |
 | The cubic test gives a containing prime set of density $3641/24576$ on the full progression and $3641/32768$ on the Mordell cube subfamily. A prime’s occurrence to odd valuation somewhere in the progression has an exact test. | [Prime-order and valuation proofs](proofs/16-benchmark-prime-orders.md) · [Lean witness at 157](lean/OddPrimeSupport.lean) |
 | The integral supersingular projector at 29 has denominator between $1/8$ and $4$ times the stripped degree. At level 575 the twist changes this denominator from 56 to 280 while both full congruence exponents are 280. Its integral matrix has Smith invariants $(1,5)$ on the saturated plane. | [Proof and coefficient histograms](proofs/17-primitive-supersingular-vector.md) · [Exact Hecke matrices and eigenvectors](scripts/brandt_575.gp) |
 | At an exceptional index, its unique exceptional prime occurs for the first time and already occurs squared. One ordinary discrete logarithm and a Fermat-quotient congruence determine whether that first occurrence lifts. | [Proof and exact window](proofs/18-first-square-hit.md) · [Lean gap lemma](lean/BenchmarkSquareHit.lean) |
@@ -154,7 +155,7 @@ lake exe cache get
 lake build
 ```
 
-The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [76-module verification](VERIFICATION.txt)
+The verifier checks that the Lake manifest includes every source, compiles each one, and invokes `leanchecker --verbose` on each resulting module. [77-module verification](VERIFICATION.txt)
 
 The arithmetic checks use PARI/GP 2.15, Python 3.11+ and NumPy. Set `GP` if the executable is outside the search path.
 

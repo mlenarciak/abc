@@ -66,6 +66,7 @@ globs = [
   "BenchmarkSquareHit",
   "QuarticBenchmark",
   "PellIndex",
+  "FirstMirrorDigit",
   "IsogenySieve",
   "DescentAlgebra",
   "Exponents",
