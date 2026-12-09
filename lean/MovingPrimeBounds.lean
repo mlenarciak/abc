@@ -137,6 +137,33 @@ theorem gaussian_no_simultaneous_square :
   have hn : ∀ a : ZMod 17, a^(2*8 : ℕ) ≠ -1 := by decide
   exact hn x h
 
+/-- Polynomial square factor of the third pair before the common divisor eight is removed. -/
+theorem tripling_quartic_square (a b : ℤ) :
+    (a * (a^8 - 6*a^4*b^4 - 3*b^8))^4 +
+        (b * (3*a^8 + 6*a^4*b^4 - b^8))^4 =
+      (a^4 + b^4) * (a^16 + 28*a^12*b^4 + 6*a^8*b^8 + 28*a^4*b^12 + b^16)^2 := by
+  ring
+
+/-- A represented prime kernel at which the proposed single-prime bit is one. -/
+theorem represented_kernel_313 :
+    Allowed 5 1 ∧ Nat.Prime 313 ∧ (5 : ℕ)^4 + 1 = 2*313 ∧
+      ((313 - 1) / 8 : ℕ) % 2 = 1 ∧
+      (241795 : ℕ)^4 + 146953^4 = 2*313*2491034209^2 := by
+  refine ⟨?_, by norm_num, by decide, by decide, by decide⟩
+  norm_num [Allowed, Nat.Coprime, Nat.gcd, Nat.odd_iff]
+
+/-- In a shell of exponent b, a kernel count with exponent t gives the second term.
+The worst crossover occurs at 4t/(1+2t). -/
+theorem kernel_sieve_crossover (t b : ℝ) (ht : 0 ≤ t) :
+    min b ((4 - 2*b)*t) ≤ 4*t/(1 + 2*t) := by
+  have hd : 0 < 1 + 2*t := by linarith
+  by_cases hb : b ≤ 4*t/(1 + 2*t)
+  · exact (min_le_left _ _).trans hb
+  · apply (min_le_right _ _).trans
+    rw [le_div_iff₀ hd]
+    have h := (div_lt_iff₀ hd).mp (lt_of_not_ge hb)
+    nlinarith [mul_nonneg ht (le_of_lt (sub_pos.mpr h))]
+
 end MovingPrimeBounds
 
 #print axioms MovingPrimeBounds.radical_triple
@@ -151,3 +178,6 @@ end MovingPrimeBounds
 #print axioms MovingPrimeBounds.gaussian_roots
 #print axioms MovingPrimeBounds.gaussian_euler_obstruction
 #print axioms MovingPrimeBounds.gaussian_no_simultaneous_square
+#print axioms MovingPrimeBounds.tripling_quartic_square
+#print axioms MovingPrimeBounds.represented_kernel_313
+#print axioms MovingPrimeBounds.kernel_sieve_crossover

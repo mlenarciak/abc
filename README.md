@@ -22,6 +22,10 @@ On a specific $11$-adic branch, integer abc requires the square part $h$ in $a^4
 
 On the same branch, two distinct endpoint points on a fixed kernel with heights $a_1\le a_2\le a_1^{3/2-\eta}$ generate a saturated rank-two lattice for every fixed $0<\eta<1/2$ and all sufficiently large $a_1$. For any represented $D$, at most $\operatorname{rank}(E_D)+1$ primes of size $O(\log^2(2D))$ distinguish all rational classes modulo 2. They may all be taken $1\bmod8$ with the single allowed exception 5. [Saturation theorem](proofs/25-prescribed-linear-powers.md#two-primitive-rows-on-the-same-squarefree-kernel) · [Small-prime detection](proofs/25-prescribed-linear-powers.md#detecting-rational-classes-modulo-2-at-small-primes)
 
+For the integer quartic, the two descent equations, Tunnell's criterion and the condition at 3 leave 878 of 24,913 candidate kernels through one million. A family of actual solutions attains the $X^2/Y$ term of the upper count when $Y\asymp X^{16/9}$. Smith's rank moments save a logarithmic factor in the $X^{4/3}$ term. [Kernel sieve and lower bound](proofs/35-quartic-kernel-sieve.md) · [Large-square-factor upper bound](proofs/38-large-quartic-square-factors.md)
+
+For fixed benchmark seeds, at least a constant times $U/\sqrt{\log U}$ common inert shifts through $U$ have exact valuation increment $2\omega(u)$ for the normalized product of central values, using Burungale–Tian v2. On the separate CM quartic curves the all-rank bounds for the subgroups killed by 3 and 5 have exponents $4/3+\epsilon$ and $8/5+\epsilon$ in $d$. [Exact twist valuations and their scope](proofs/36-common-twist-tamagawa-valuations.md) · [Odd torsion bounds and explicit fields](proofs/37-cm-odd-selmer-bounds.md)
+
 ## Base Statements
 
 Defined in [`lean/Iut/Abc/Classical.lean`](lean/Iut/Abc/Classical.lean):

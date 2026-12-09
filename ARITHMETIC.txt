@@ -187,6 +187,26 @@ u=610601, relative conductor norm 5159834160533213267809924925681591795296578361
 u=1264097, relative conductor norm 9478231265544341958049400991009409258068897976960000, 7 inert traces, coefficients 1..4096 verified.
 PASS
 
+[tamagawa_shifts]
+Boolean layer parity and support checked at weights 2, 4 and 8
+b=1, discriminants [-47, 401], finite quaternion discriminant 29
+b=1, discriminants [-47, 824], finite quaternion discriminant 2
+b=2, discriminants [-11, 17], finite quaternion discriminant 13
+b=2, discriminants [-11, 149], finite quaternion discriminant 29
+u=2609, new Tamagawa factors [4], Selmer dimension one for [-47, 206, 401]
+u=49409, new Tamagawa factors [4], Selmer dimension one for [-47, 206, 401]
+u=128908081, new Tamagawa factors [4, 4], Selmer dimension one for [-47, 206, 401]
+u=6462481, new Tamagawa factors [2, 2], Selmer dimension one for [-47, 206]
+u=53850490489, new Tamagawa factors [2, 2], Selmer dimension one for [-47, 206, 401]
+u=140495929685801, new Tamagawa factors [4, 2, 2], Selmer dimension one for [-47, 206, 401]
+PASS
+
+[cm_odd_torsion]
+p=3 passed for d=[1, 17, 41, 2, 3, 6]
+p=5 passed for d=[1, 17, 41, 2, 5, 10]
+non-CM sibling passed for b=1 and m=1,17
+PASS
+
 [inert_euler_factors]
 PASS inert Euler factors, 2048 quotient coefficients, 40 primitive conductors, and modular symbols 16, 320/17
 
@@ -199,6 +219,9 @@ joint favorable sign assignments for zero core, k=1..5: [5, 25, 125, 625, 3125] 
 core [17,89], q <= 50000: eligible=304, pass=124, eligible counts by ell=[70, 76, 68, 90]
 relative square: 6 represented controls, 52 determinant-prime incidences, 858 split-place signs; candidate rejected at 41
 d = pq <= 10000000: eligible=13341, pass=8447; limiting matrix fractions for two and three primes: [5/8, 77/128]
+1 < d <= 50000: [all, descent, theta, both, mod3, mod3+descent, mod3+theta, all tests] = [1479, 693, 206, 175, 735, 336, 103, 89]
+1 < d <= 1000000: kernel filter counts = [24913, 11489, 2178, 1752, 12431, 5711, 1093, 878]
+sum 4^r4, all and after both descent equations = [32614, 12398]
 
 [moving_square_primes]
 r <= 1023 [rows, new prime incidences, one label, four labels, multi-prime rows, excluded overlap incidences] = [53023, 944, 473, 471, 6, 40]
@@ -302,4 +325,4 @@ k=6: full 2080/4096, quadratic rectangle 736/1296, cost 64
 k=7: full 8256/16384, quadratic rectangle 2768/5184, cost 64
 All checks passed.
 
-All twenty-three arithmetic checks passed.
+All twenty-five arithmetic checks passed.

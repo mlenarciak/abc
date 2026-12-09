@@ -272,6 +272,56 @@ mp_product_ordered() = {
         "; limiting matrix fractions for two and three primes: ",b);
 };
 
+\\ For odd d, Tunnell's difference 2 R_32(d) - R_8(d) is the
+\\ alternating sum of the binary representation counts at d - 8 z^2.
+mp_binary_norm_counts(bound) = {
+  my(counts=vector(bound+1));
+  for(x=0,sqrtint(bound),
+    for(y=0,sqrtint((bound-x^2)\2),
+      counts[1+x^2+2*y^2]+=(1+(x>0))*(1+(y>0))
+    )
+  );
+  counts
+};
+
+mp_tunnell_difference(d,counts) = {
+  my(total=counts[1+d]);
+  for(z=1,sqrtint(d\8),total+=2*(-1)^z*counts[1+d-8*z^2]);
+  total
+};
+
+mp_kernel_filters(bound) = {
+  my(norms=mp_binary_norm_counts(bound), tally=vector(8), weighted=[0,0]);
+  my(seed=mp_system([313]));
+  mp_check(5^4+1==2*313 && (313-1)\8%2==1 && seed[2]==matrix(1,2) &&
+           mp_tunnell_difference(313,norms)==0,"quartic witness 313");
+  mp_check(241795^4+146953^4==2*313*2491034209^2 && gcd(241795,146953)==1,
+           "third pair on the same squarefree kernel");
+  mp_check(mp_tunnell_difference(17,norms)!=0,"noncongruent control 17");
+  forstep(d=17,bound,8,
+    my(f=factor(d), ps=Vec(f[,1]));
+    if(vecmax(f[,2])==1 && !#select(p->p%8!=1,ps),
+      my(sys=mp_system(ps), descend=mp_in_image(sys[1],sys[2][,1]) &&
+          mp_in_image(sys[1],sys[2][,2]));
+      my(theta=(mp_tunnell_difference(d,norms)==0), mod3=(d%3==1));
+      my(weight=4^(#ps-matrank(Mod(sys[1],2))-1));
+      tally+=[1,descend,theta,descend*theta,mod3,mod3*descend,mod3*theta,mod3*descend*theta];
+      weighted+=[weight,weight*descend]
+    );
+    if(d==49993,
+      mp_check(tally==[1479,693,206,175,735,336,103,89] &&
+               weighted==[1782,717],"published 50,000 kernel census");
+      print("1 < d <= 50000: [all, descent, theta, both, mod3, mod3+descent, mod3+theta, all tests] = ",tally)
+    )
+  );
+  if(bound==10^6,
+    mp_check(tally==[24913,11489,2178,1752,12431,5711,1093,878] &&
+             weighted==[32614,12398],"million-kernel cutoff")
+  );
+  print("1 < d <= ",bound,": kernel filter counts = ",tally);
+  print("sum 4^r4, all and after both descent equations = ",weighted)
+};
+
 mp_pairs(1023);
 mp_witness();
 mp_candidates();
@@ -279,3 +329,4 @@ mp_blocks();
 mp_fixed_core();
 mp_relative();
 mp_product_ordered();
+mp_kernel_filters(10^6);
