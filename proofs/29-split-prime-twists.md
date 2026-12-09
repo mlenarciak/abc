@@ -136,3 +136,13 @@ These are sizes of upper estimates. Neither implies a lower bound for the actual
 
 
 For $Q=N^{s+o(1)}$ and separate multipliers $u_\pm=d^{\delta_\pm+o(1)}$, the exceptional exponent is $-3/4+s/2+(\delta_++\delta_-)/4$ under the same BSD and group-order inputs. A lower exponent $-\gamma$ beats this upper exponent precisely when $2s+\delta_++\delta_-+4\gamma<3$. Thus a common multiplier $d^{\delta+o(1)}$ and a lower bound $N^{-o(1)}$ have room for a power saving when $s+\delta<3/2$. [Lean logarithmic transfer and strict threshold](../lean/RamifiedTwist.lean) · [Conditional upper bound](28-even-benchmark-twists.md#what-this-gives-for-the-benchmark)
+
+## A lower bound on half of the candidate pairs would suffice
+
+Let both primes range in the same interval $(X,2X]$ inside $\mathcal C$. Give each distinct ordered pair equal weight, and put $h=2^{\operatorname{rank}R}$. Write $G(T)$ for the fraction of all these pairs with
+$$|L(E_{m_-q\ell},1)L(E_{m_+q\ell},1)|\ge T.$$
+This definition uses every candidate pair before testing $B_R=0$. If $F$ is the actual fraction passing that test, inclusion–exclusion gives a fraction at least $G(T)+F-1$ that both pass and attain $T$.
+
+With the small seeds and $X=d^{\delta/2}$ for fixed $\delta>0$, the uniform two-prime estimate gives $F=(1+1/h)/2+o(1/h)$. Indeed the relative error for two primes is $O(Jh\log(2X)\log^2(2M(2X)^2)/\sqrt X)$ and $Jh^2=d^{o(1)}$. Thus showing $G(T)\ge1/2-o(1/h)$ would already give at least $(1/2-o(1))/h$ of all candidate pairs with both witnesses minimal and their central-value product at least $T$. At $b=1$ the limiting passing fraction is $5/8$, so every limiting lower bound on $G(T)$ strictly greater than $3/8$ suffices there. [Uniform counting error](32-many-split-prime-twists.md#prime-ranges-and-the-quadratic-large-sieve)
+
+For $Q=N^{s+o(1)}$ an admissible target is $T=N^{-\gamma}$ with $0\le\gamma<3/4-(s+\delta)/2$ on the subfamily in question. Such a joint lower-tail estimate, obtained without the pairing indicator in the analytic average, would contradict the conditional exceptional upper bound. Proving it and bounding the odd primary groups remain open.
