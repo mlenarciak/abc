@@ -92,6 +92,20 @@ theorem mixed_period_conductor_product {P s V K N : ℝ}
     P * K = V * N * s := by
   linear_combination (P / 8) * conductor + (N * s / 8) * period
 
+/-- In the logarithmic exceptional bound, the seed costs half its conductor
+exponent and each independent multiplier costs a quarter of its d-exponent. -/
+theorem mixed_twist_log_budget {logN logSeed logPlus logMinus logValue error s deltaPlus deltaMinus : ℝ}
+    (exceptional : logValue ≤ -(3 / 4) * logN + (logSeed + logPlus + logMinus) / 2 + error)
+    (seed : logSeed ≤ s * logN) (plus : logPlus ≤ (deltaPlus / 2) * logN)
+    (minus : logMinus ≤ (deltaMinus / 2) * logN) :
+    logValue ≤ (-3 / 4 + s / 2 + (deltaPlus + deltaMinus) / 4) * logN + error := by
+  linarith only [exceptional, seed, plus, minus]
+
+/-- Strict exponent saving against a central-product lower exponent of `-γ`. -/
+theorem mixed_twist_saving (s deltaPlus deltaMinus γ : ℝ) :
+    -3 / 4 + s / 2 + (deltaPlus + deltaMinus) / 4 < -γ ↔ 2 * s + deltaPlus + deltaMinus + 4 * γ < 3 := by
+  constructor <;> intro h <;> linarith only [h]
+
 end RamifiedTwist
 
 #print axioms RamifiedTwist.numericExceptional
@@ -103,3 +117,5 @@ end RamifiedTwist
 #print axioms RamifiedTwist.log_two_mul_div_antitone
 #print axioms RamifiedTwist.central_value_period_transfer
 #print axioms RamifiedTwist.mixed_period_conductor_product
+#print axioms RamifiedTwist.mixed_twist_log_budget
+#print axioms RamifiedTwist.mixed_twist_saving

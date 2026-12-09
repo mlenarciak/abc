@@ -168,6 +168,8 @@ b=2 m0=17 inert primes=[37, 89] split bits=[] pairing sign multiplier=1 Sel2 dim
 b=2 m0=17 inert primes=[37, 113, 149] split bits=[] pairing sign multiplier=1 Sel2 dimension=1
 b=1 m0=401: among 8192 aggregate sign states, 512 give Sel2 dimension 1 and 512 give dimension 3 under the three constraints
 Common 19*31 on seeds -47,401,824: ordinary Sel2 dimensions [1, 3, 1]
+Common split primes on -47,+824: [53, 673, 181, 257, 2089, 2609]; Sel2 dimensions [3, 3; 3, 1; 1, 3; 1, 1; 3, 3; 1, 1]; 64 eligible sign states give counts [16, 16; 16, 16]
+Common split prime pairs at b=1: 373 with [1637, 14797, 3389, 8713] gives Sel2 dimensions [1, 1, 1, 1; 1, 1, 1, 1; 3, 3, 3, 3; 3, 3, 3, 3]; 10/16 pairs of image vectors pass
 Actual b=227+256j: 60/915 classes force the identity submatrix at 5 and 61.
 Adaptive split-prime twists; at zero nullity use one inert prime.
 b=1 r4=1 primes=[47] m=-47 block ranks=[4, 4] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
@@ -177,6 +179,9 @@ b=2 r4=0 primes=[19] m=-19 block ranks=[3, 3] Sel2(-|m|),Sel2(+|m|) minus torsio
 b=17 r4=2 primes=[37, 23] m=-851 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
 b=17 r4=2 primes=[61, 151] m=-9211 block ranks=[9, 9] Sel2(-|m|),Sel2(+|m|) minus torsion=[0, 1]
 PASS
+
+[inert_euler_factors]
+PASS inert Euler factors, 2048 quotient coefficients, 40 primitive conductors, and modular symbols 16, 320/17
 
 [moving_primes]
 r <= 511: 13336 admissible rows, 47 weight exceptions at 1/16, 4980 with nullity > 1, maximum nullity 4
@@ -273,4 +278,10 @@ p=61: first square hit 176, period 183.
 p=101: first square hit 712, period 2525.
 p=157: first square hit None, period 2041.
 
-All nineteen arithmetic checks passed.
+[split_prime_laplacian]
+Symmetric counts through dimension 5 and all fixed vertex/edge counts through k=4 passed.
+b=1 primes (373, 1637, 2053), residual rank 1, (E,E') dimensions [[3, 5], [3, 5]]
+b=1 primes (373, 2609, 3389), residual rank 3, (E,E') dimensions [[1, 1], [1, 1]]
+PASS
+
+All twenty-one arithmetic checks passed.

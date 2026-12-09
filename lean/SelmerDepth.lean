@@ -2,6 +2,7 @@ import Mathlib.Data.Matrix.Block
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Tactic.LinearCombination
 
 /-! Bounded-depth torsion, bordered symmetric matrices and alternating pairings. -/
@@ -100,6 +101,22 @@ theorem bordered_affine_solutions_eq (hR : Rᵀ = R)
 
 end Bordered
 
+/-- Adding one row and column to an invertible matrix gives an invertible
+matrix precisely when the new diagonal differs from the Schur correction. -/
+theorem one_column_schur_criterion {K I : Type*} [Field K] [Fintype I] [DecidableEq I]
+    (A : Matrix I I K) [Invertible A] (c : Matrix I (Fin 1) K) (r : Matrix (Fin 1) I K)
+    (δ : K) :
+    IsUnit (fromBlocks A c r (fun _ _ : Fin 1 => δ)) ↔ δ ≠ (r * ⅟A * c) 0 0 := by
+  rw [Matrix.isUnit_fromBlocks_iff_of_invertible₁₁, Matrix.isUnit_iff_isUnit_det,
+    Matrix.det_fin_one, isUnit_iff_ne_zero, Matrix.sub_apply, sub_ne_zero]
+
+/-- In the two-prime Schur complement over F₂ the mutual Legendre bit `e`
+cancels from the determinant. -/
+theorem two_prime_schur_det (e b : ZMod 2) :
+    (!![1 + e, e + b; e + b, 1 + e]).det = 1 + b := by
+  rw [Matrix.det_fin_two]
+  fin_cases e <;> fin_cases b <;> decide
+
 /-- If the evaluations given by the columns of `C` identify the kernel of a
 symmetric matrix `R` with the full coordinate space of the border, then the
 bordered matrix has trivial kernel for every lower-right block `D`. -/
@@ -159,6 +176,8 @@ end SelmerDepth
 #print axioms SelmerDepth.card_killed_pow_le
 #print axioms SelmerDepth.bordered_top_determines_y
 #print axioms SelmerDepth.bordered_affine_solutions_eq
+#print axioms SelmerDepth.one_column_schur_criterion
+#print axioms SelmerDepth.two_prime_schur_det
 #print axioms SelmerDepth.bordered_mulVec_eq_zero
 #print axioms SelmerDepth.alternating_ker_fin_two
 #print axioms SelmerDepth.tangent_norm_identity

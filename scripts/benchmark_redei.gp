@@ -140,6 +140,11 @@ choose_twist_primes(d,Y,P,kernel,excluded) = {
   return(Vec(chosen));
 };
 
+unsigned_split_block(R,C,S,A,B) = {
+  my(r=#S,J=matrix(r,r,i,j,if(i==j,split_line(A,B,S[i]),symbolbit(S[j],S[i]))));
+  return(Mod(1,2)*matconcat([R,C;mattranspose(C),J]));
+};
+
 \\ Check the two actual split-prime diagonals from their residual quadratics.
 check_twist_blocks(d,P,R,S,A,B) = {
   my(n=#P,r=#S,C=matrix(n,r,i,j,symbolbit(S[j],P[i])));
@@ -148,9 +153,7 @@ check_twist_blocks(d,P,R,S,A,B) = {
   my(ranks=vector(2));
   for(model=1,2,
     my(aa=if(model==1,A,-2*A),bb=if(model==1,B,A^2-4*B));
-    my(D=matrix(r,r,i,j,if(i==j,split_line(aa,bb,S[i]),symbolbit(S[j],S[i]))));
-    my(block=matconcat([R,C;mattranspose(C),D]));
-    ranks[model]=matrank(Mod(1,2)*block);
+    ranks[model]=matrank(unsigned_split_block(R,C,S,aa,bb));
     if(ranks[model]!=n+r,error("singular local block"))
   );
   return(ranks);
@@ -215,8 +218,7 @@ check_tangent_pairing(d,Y,z,P,R,Q,p0,dim) = {
   my(s='x,s0=A/2+d*m/Y);
   if((s-A)^2-z^2*(-s^2+A*s-B)!=(1+z^2)*(s-s0)^2,error("tangent identity"));
   my(C=matrix(n,r,i,j,symbolbit(S[j],P[i])));
-  my(D=matrix(r,r,i,j,if(i==j,split_line(A,B,S[i]),symbolbit(S[j],S[i]))));
-  my(block=Mod(1,2)*matconcat([R,C;mattranspose(C),D]),places=concat(P,S));
+  my(block=unsigned_split_block(R,C,S,A,B),places=concat(P,S));
   my(rhs=vector(n+r,i,symbolbit(p0,places[i]))~, ex=lift(matsolve(block,rhs)));
   my(c=p0*prod(i=1,n+r,places[i]^ex[i]),kernel=matker(Mod(1,2)*R));
   my(y=vecextract(ex,vector(r,j,n+j))~,evals=mattranspose(C)*kernel);
@@ -440,6 +442,90 @@ check_common_inert_multiplier() = {
   print("Common 19*31 on seeds -47,401,824: ordinary Sel2 dimensions ",dims);
 };
 
+\\ One old split prime at b=1. The entry h changes both the old diagonal
+\\ and the border vector of the new matrix.
+split_extension_bit(H,a,h,delta) = {
+  my(g=concat(a,[h])~,M=H+matdiagonal(concat(vector(#a),[h])));
+  return(bitxor(delta,lift(g~*matsolve(M,g))));
+};
+
+check_split_extensions() = {
+  my(d=71065,z=377,P=[5,61,233],n=#P,old=[47,103],seeds=[-47,206],H=vector(2));
+  my(R=matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(primes=[53,673,181,257,2089,2609],expected=[[3,3],[3,1],[1,3],[1,1],[3,3],[1,1]]);
+  my(dims=matrix(#primes,2));
+  for(k=1,2,
+    my(m=seeds[k],s=old[k],A=4*d^2*m,B=2*d^3*z^2*m^2);
+    my(aa=[A,-2*A],bb=[B,A^2-4*B],C=matrix(n,1,i,j,symbolbit(s,P[i])));
+    H[k]=unsigned_split_block(R,C,[s],aa[k],bb[k]);
+    for(i=1,#primes,
+      my(q=primes[i],S=[s,q],a=vector(n,j,symbolbit(q,P[j])),h=symbolbit(q,s));
+      if(!isprime(q) || q%4!=1 || kronecker(2*d,q)!=1 || kronecker(q,13)!=1 ||
+         kronecker(q,29)!=1,error("ineligible split prime"));
+      if(i>=5 && (a!=vector(n) || h || q%8!=1),error("different rational signatures"));
+      my(delta=split_line(aa[k]*q,bb[k]*q^2,q),bit=split_extension_bit(H[k],a,h,delta));
+      my(theta=sqrt(Mod(2*d,q)),lambda=d*m*(-2*d+theta));
+      if(symbolbit(lift(lambda),q)!=delta,error("cyclic quartic diagonal"));
+      my(Cnew=matrix(n,2,j,l,symbolbit(S[l],P[j])));
+      my(blocks=vector(2,l,unsigned_split_block(R,Cnew,S,aa[l]*q,bb[l]*q^2)));
+      my(e=concat(vector(n),vector(2,j,symbolbit(-1,S[j])))~);
+      if(blocks[k]!=mattranspose(blocks[3-k]+e*mattranspose(Mat(e))) ||
+         matrank(blocks[k])!=n+1+bit,error("effective transpose or Schur bit"));
+      my(actual=vector(2,l,#ell2cover(ellinit([0,aa[l]*q,0,bb[l]*q^2,0]))));
+      if(actual!=vector(2,l,expected[i][k]) || actual[1]!=3-2*bit,error("split-prime descent"));
+      dims[i,k]=actual[1]
+    )
+  );
+  my(counts=matrix(2,2));
+  for(state=0,63,
+    my(a=vector(n,i,bittest(state,i-1)),hm=bittest(state,3),hp=bittest(state,4),nu=bittest(state,5));
+    my(neg=split_extension_bit(H[1],a,hm,nu));
+    my(pos=split_extension_bit(H[2],a,hp,(nu+vecsum(a)+hm+hp)%2));
+    counts[1+neg,1+pos]++
+  );
+  if(counts!=matrix(2,2,i,j,16),error("mixed split-prime character count"));
+  print("Common split primes on -47,+824: ",primes,"; Sel2 dimensions ",dims,
+        "; 64 eligible sign states give counts ",counts);
+};
+
+check_split_prime_pairs() = {
+  my(d=71065,z=377,P=[5,61,233],n=#P,R=Mod(1,2)*matrix(n,n,i,j,symbolbit(if(i==j,2*d/P[i],P[j]),P[i])));
+  my(U=matker(R),q=373,seconds=[1637,14797,3389,8713],results=matrix(4,4));
+  for(i=1,#seconds,
+    my(l=seconds[i],pair=[q,l],cols=matrix(n,2,j,k,symbolbit(pair[k],P[j])));
+    my(v=matinverseimage(R,cols[,2]),B=lift(cols[,1]~*v),e=symbolbit(l,q));
+    if([B,e]!=[[0,1],[0,0],[1,1],[1,0]][i] || U~*cols!=0 || !cols[,1] || !cols[,2],
+       error("pairing on the Redei image"));
+    foreach(pair,p,
+      if(!isprime(p) || p%4!=1 || kronecker(2*d,p)!=1 || kronecker(p,13)!=1 ||
+         kronecker(p,29)!=1 || kronecker(-47*206,p)!=1,error("outside split-prime coset"))
+    );
+    for(k=1,2,
+      my(s=[47,103][k],m=[-47,206][k],a=4*d^2*m,b=2*d^3*z^2*m^2);
+      my(aa=[a,-2*a],bb=[b,a^2-4*b],S=[s,q,l],C=matrix(n,3,j,t,symbolbit(S[t],P[j])));
+      my(old=unsigned_split_block(R,vecextract(C,"..",1),[s],aa[k],bb[k]));
+      for(t=1,2,
+        my(p=pair[t],delta=split_line(aa[k]*p,bb[k]*p^2,p));
+        if(!split_extension_bit(old,Vec(cols[,t]),symbolbit(p,s),delta),error("single prime fails"))
+      );
+      my(T=unsigned_split_block(R,C,S,aa[k]*q*l,bb[k]*(q*l)^2));
+      my(M=T[1..4,1..4],G=T[1..4,5..6],schur=T[5..6,5..6]-G~*matsolve(M,G));
+      if(schur!=Mod(1,2)*[1+e,e+B;e+B,1+e] || lift(matdet(schur))!=1-B,
+         error("two-prime Schur complement"));
+      for(t=1,2,
+        my(dim=#ell2cover(ellinit([0,aa[t]*q*l,0,bb[t]*(q*l)^2,0])));
+        if(dim!=if(B,3,1),error("ordinary two-prime control"));
+        results[i,2*(k-1)+t]=dim
+      )
+    )
+  );
+  my(basis=matimage(R),vectors=vector(4,j,basis*[bittest(j-1,0),bittest(j-1,1)]~));
+  my(passing=sum(i=1,4,sum(j=1,4,lift(vectors[i]~*matinverseimage(R,vectors[j]))==0)));
+  if(matrank(R)!=2 || passing!=10,error("bilinear count on the Redei image"));
+  print("Common split prime pairs at b=1: 373 with ",seconds," gives Sel2 dimensions ",results,
+        "; 10/16 pairs of image vectors pass");
+};
+
 run() = {
   my(samples=List());
   print("b | omega(d) | rank odd | rank full | r4 | accepted divisors | certified Cl");
@@ -475,6 +561,8 @@ run() = {
   check_inert_multipliers(2,17,sets2);
   check_mixed_tail_states();
   check_common_inert_multiplier();
+  check_split_extensions();
+  check_split_prime_pairs();
   check_progression();
   print("Adaptive split-prime twists; at zero nullity use one inert prime.");
   check_adaptive_twists(1);
