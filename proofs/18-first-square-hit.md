@@ -36,3 +36,11 @@ $$
 The lower inequality follows from divisibility. The upper one is the exceptional size condition. For example $p=5$ first hits at $j=1$ with period 5, and $p=61$ first hits at $j=176$ with period 183. Neither first hit is exceptional. [Direct enumeration modulo prime squares](../scripts/benchmark_orders.py)
 
 For ordinary primes in the sense $v_p(29^{p-1}-1)=1$, write $m=\operatorname{ord}_p(a)$. Then $m_p=pm$ by lifting, and $29^{256m}\equiv\pm1\pmod p$ gives $29^{256m}\ge p-1$. Consequently there are $O(m_p/p)$ eligible indices even if one keeps the whole interval from zero to the upper cutoff. The location of the particular first hit inside its period is the unresolved part. [Prime-power lifting argument](16-benchmark-prime-orders.md)
+
+## The next digit of a square hit
+
+Use the integer Fermat quotients $Q_t=(t^{p-1}-1)/p$. At a square hit $U=13\cdot29^b$, put $m=(U^2+1)/p^2$ and $L=(Q_{13}+bQ_{29})/p$. The square-hit criterion above makes $L$ integral. A second-order binomial expansion gives
+$$
+ m\equiv 2L-b(b+1)Q_{29}^2\pmod p .
+$$
+Indeed, raise $1-mp^2=-U^2$ to $p-1$ and compare the coefficients through $p^2$ with $(1+pQ_{13})^2(1+pQ_{29})^{2b}$. At the square hits $(p,j)=(5,1),(61,176),(233,4314),(509,26261)$, the resulting digits are $2,20,106,392$, respectively. These rows lie below the exceptional size threshold. [Lean congruence](../lean/PrimeSquareRelations.lean) · [Integer replay](../scripts/gaussian_prime_square.py)
