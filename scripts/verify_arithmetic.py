@@ -23,7 +23,7 @@ def main():
                  "benchmark_selmer_local", "benchmark_redei", "benchmark_base_change", "tamagawa_shifts",
                  "cm_odd_torsion", "inert_euler_factors", "moving_primes", "moving_square_primes",
                  "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits", "moving_ring",
-                 "two_twist_local"):
+                 "two_twist_local", "benchmark_sparse_digits"):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -33,10 +33,11 @@ def main():
         report = result.stdout.removesuffix(sentinel + "\n").rstrip()
         print(f"\n[{name}]\n{report}", flush=True)
     for name in ("quartic_polarizations", "prime_support", "benchmark_orders", "split_prime_laplacian",
-                 "split_prime_rectangles", "first_mirror_depth", "gaussian_prime_square"):
+                 "split_prime_rectangles", "first_mirror_depth", "gaussian_prime_square",
+                 "benchmark_support_sieve", "benchmark_row_gaps", "benchmark_pell_periods"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll twenty-nine arithmetic checks passed.", flush=True)
+    print("\nAll thirty-three arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":
