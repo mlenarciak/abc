@@ -310,6 +310,10 @@ One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 
 Square completion: 1600 integer square gaps; 29 trace zeros among 841 residue pairs, all with unit approximant. Adjacent benchmark indices j=8 through 87 must have distinct first-digit squareclasses.
 The alternative half-word (2,4,2,2) has prime denominator 2801 and square first digit times trace; it misses the size cutoff.
 Squarefree d <= 10000, j=0..255: 1556992 irrational-target pairs, minimum 13-digit block 3627509211666 at [d,j]=[5453, 38]. The rational class 754 is excluded by the square gap.
+Cubic and shifted-norm polynomial identities; 900 consecutive-cube checks. All 13 and 29 trace zeros are smooth modulo their respective primes.
+Rational zero-trace parameter and inverse verified identically; all parameter denominators are units at 13 and 29.
+For every trace the rational chart and its inverse agree; binary quartic and quintic equal P^3 and P^4. Resultant (T^2+4)^6.
+The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
@@ -439,4 +443,11 @@ Empty-middle control and first benchmark threshold passed.
 Radicands through 600: 166656 distinct state pairs, 37262 common forward words, 7260 nonempty in both directions.
 Sharp coefficient family and Gaussian quintic control passed.
 
-All forty-two arithmetic checks passed.
+[benchmark_trace_fibers]
+b=227, all 67,635,219 positive even values through 135,270,438 in each projection.
+A survivors after 20 and 32 primes: 2632, 0.
+R survivors after 20 and 31 primes: 2057, 0.
+All 105 index classes, A: 3447 candidate pairs after 35 moduli, zero after modulus 68993.
+All 105 index classes, R: 2043 candidate pairs after 35 moduli, zero after modulus 22111.
+
+All forty-three arithmetic checks passed.

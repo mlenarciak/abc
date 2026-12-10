@@ -157,3 +157,61 @@ digitrem(a,f)=8*a^4*f^6*(5*f-8)+a^2*f^2*(95*f^2-56*f-192)+64*(f-1);
   need(sqrtint(direct\d)%window==least,"direct control of minimum digit block");
   print("Squarefree d <= ",limit,", j=0..",last,": ",count," irrational-target pairs, minimum 13-digit block ",least," at [d,j]=",where,". The rational class 754 is excluded by the square gap.");
 }
+
+\\ Cubic approximation, shifted norm and local trace parameter, Note 63.
+{
+  my(a=x,r=z,f=1+a*r,S=gram([a,a*f^3,a*f,a*f^2]),p=S[1,1],T=(a*f^4+r)*p+2*S[1,2]);
+  my(C=a*f*(3*a^2*f^4+5*f+4));
+  my(E=9*a^6*f^8*(f-1)*(5*f-2)+a^4*f^4*(145*f^3-57*f^2-51*f+44)+27*a^2*(5*f^4+f^3+f^2+f+1)+27*(f-1));
+  need(a*(27*T-f*C^3)==E,"cube remainder for the matrix trace");
+  my(Q=a^8*y^12*(y-1)+a^6*y^8*(5*y^2-y-4)+a^4*y^4*(10*y^3+y^2-5*y-6)+a^2*(10*y^4-y^3-2*y^2-3*y-4)+5*y-4);
+  need(r*T-r^2+1==f^4*subst(Q,y,f) && subst(Q,y,0)==-4*(a^2+1),"shifted norm and its leading residue");
+  my(ctrl=subst(subst(T,x,6),z,12),pc=subst(subst(p,x,6),z,12),fc=73);
+  my(tc=(6*fc^4+12)/2,mc=tc^2+fc^4);
+  need(isprime(pc) && valuation(12*ctrl-12^2+1,fc)==4 && kronecker(mc,fc)==1,"shifted valuation and splitting on a prime-denominator row");
+  my(dx=deriv(T,x),dz=deriv(T,z));
+  foreach([13,29],q,
+    my(n=0,bad=0);
+    for(i=0,q-1,for(j=0,q-1,
+      if(subst(subst(T,x,i),z,j)%q==0,
+        n++; if(subst(subst(dx,x,i),z,j)%q==0 && subst(subst(dz,x,i),z,j)%q==0,bad++))));
+    need(n==q && bad==0,"all trace zeros are smooth"));
+  my(tests=0);
+  forstep(i=2,60,2,forstep(j=2,60,2,
+    my(F=1+i*j,V=subst(subst(T,x,i),z,j),c=i*F*(3*i^2*F^4+5*F+4));
+    need((F*c)^3<27*F^2*V && 27*F^2*V<(F*c+1)^3,"consecutive integer cubes");
+    tests++));
+  print("Cubic and shifted-norm polynomial identities; ",tests," consecutive-cube checks. All 13 and 29 trace zeros are smooth modulo their respective primes.");
+}
+
+{
+  my(s=x,L=1+6*s^2+s^4,M=1+10*s^2+5*s^4,N=9+84*s^2+126*s^4+36*s^6+s^8);
+  my(a=s*M^3/L^4,r=-s*N*L^4/M^5,f=1+a*r,S=gram([a,a*f^3,a*f,a*f^2]),p=S[1,1]);
+  need(f==(1-s^2)*L^2/M^2 && p==M^4/L^5 && a^2*f^4+f+1==2*L/M,"local parameter and inverse");
+  need((a*f^4+r)*p+2*S[1,2]==0 && 2*a==s*p*(a^2*f^4+f+1),"rational zero trace");
+  foreach([13,29],q,for(i=0,q-1,need(subst(L*M,x,i)%q,"parameter denominators")));
+  print("Rational zero-trace parameter and inverse verified identically; all parameter denominators are units at 13 and 29.");
+}
+
+tracequartic(k,a,t)=k^4+6*k^2*a^2+4*t*k*a^3+(t^2+1)*a^4;
+tracequintic(k,a,t)=k^5+10*k^3*a^2+10*t*k^2*a^3+5*(t^2+1)*k*a^4+(t^3+2*t)*a^5;
+{
+  my(a=x,r=y,f=1+a*r,S=gram([a,a*f^3,a*f,a*f^2]),p=S[1,1],d=S[1,2],t=(a*f^4+r)*p+2*d,k=p-a*d);
+  need(tracequartic(k,a,t)==p^3 && tracequintic(k,a,t)==p^4 && k^2+t*k*a-a^2==f*p^2,"binary forms on the positive trace chart");
+  my(u=1+a^2*f^3,xx=u^2+a^2*f^2,yy=a*(f*u+1));
+  need(k^2+a^2==p*xx && 2*k*a+t*a^2==p*yy,"exact Gaussian content of the quartic");
+}
+{
+  my(b=tracequartic(x,1,y),c=tracequintic(x,1,y),z=x^2+x*y-1,a=c^3/b^4,f=z*b^2/c^2,r=(f-1)/a);
+  my(S=gram([a,a*f^3,a*f,a*f^2]),p=S[1,1],d=S[1,2]);
+  need((a*f^4+r)*p+2*d==y && p==c^4/b^5 && (p-a*d)/a==x,"rational inverse at arbitrary trace");
+  need(polresultant(b,c,x)==(y^2+4)^6,"quartic-quintic resultant");
+  print("For every trace the rational chart and its inverse agree; binary quartic and quintic equal P^3 and P^4. Resultant (T^2+4)^6.");
+}
+{
+  my(s=4+x,f=1+s,a=2);
+  my(v=a^10*f^16+a^8*f^12*(5*f+4)+a^6*f^8*(10*f^2+11*f+6)+a^4*f^4*(10*f^3+9*f^2+7*f+4)+a^2*(5*f^4+f^3+f^2+f+1)+f-1);
+  my(hi=2^10*(25*s+16)^25-25^25*s^9*v,lo=25^25*s^34*(1+s)^16-(25*s^2+16*s-25)^25);
+  need(poldegree(hi)==23 && poldegree(lo)==48 && vecmin(Vec(hi))>0 && vecmin(Vec(lo))>0,"signed 25th-root error certificates");
+  print("The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.");
+}
