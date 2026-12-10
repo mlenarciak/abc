@@ -69,6 +69,8 @@ globs = [
   "GaussianPade",
   "GaussianPellTower",
   "PrimeSquareRelations",
+  "BenchmarkPellSevenSieve",
+  "BenchmarkTorusBinomial",
   "QuarticBenchmark",
   "PellIndex",
   "FirstMirrorDigit",

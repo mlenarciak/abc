@@ -281,6 +281,13 @@ At b=3 the ideal generator has norm 5^88 and its local ratio to the power 28 is 
 [two_twist_local]
 Tamagawa, split inertia, both certified class groups, and both Tunnell counts passed.
 
+[benchmark_sparse_digits]
+108 rational Eisenstein examples checked with polisirreducible.
+20 coefficient-two factorizations and both valuation controls passed.
+All 296 proper multiples below the three test rows had more than three digits (indices 2 to 200).
+From each row through 30 times the row: 8974 divisor multiples tested, 130 sparse hits, all divisible by the full row.
+Nontrivial two-digit controls: 1253 dependent and 12541 independent.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -352,4 +359,20 @@ Adapted-basis control: 13,326 monomials, weight surplus 11,691.12.
 Auxiliary return box b=2, R=390: all 780 points accounted for.
 Auxiliary return box b=3, R=3690: all 7380 points accounted for.
 
-All twenty-nine arithmetic checks passed.
+[benchmark_support_sieve]
+6320 affine maps and 495 literal root searches verified
+Odd prime divisors through 800 at the three exponents: {227: [5, 613], 483: [5], 45283: [5, 61, 269]}
+
+[benchmark_row_gaps]
+Signed gcd comparisons: 19520 (including gcd(F_3,F_28) = 250)
+Square-product comparisons: 638
+Four independent squareclasses: ---- ++-- --+- +--+
+PASS
+
+[benchmark_pell_periods]
+Trace ceilings have 310 and 183 digits. The minimum benchmark trace has 334.
+Residue pairs excluded by prime: {2: 129, 3: 45, 5: 33, 7: 9, 13: 21, 17: 6, 37: 7, 61: 4, 67: 2, 97: 1, 673: 1}
+Odd periods through 150000: {1: 387, 3: 122, 5: 487, 7: 276}
+Period-seven rows meeting the size inequality: 71
+
+All thirty-three arithmetic checks passed.
