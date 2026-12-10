@@ -29,3 +29,80 @@ need(ok,msg)=if(!ok,error(msg));
   );
   print("Conic half-word (a,1,1,b): principal part z+2sqrt(2)-1; 32 integral tests.");
 }
+
+\\ Two marked digits at arbitrary positions, Note 61.
+wordmat(word)={my(m=matid(2)); for(j=1,#word,m=m*cm(word[j])); m};
+two_positions(A,B,R,a,b,symbolic)={
+  my(i=A[1,1],k=A[2,1],sg=matdet(A),g=B[1,1],e=matdet(B),RR=R*R~);
+  my(h=RR[1,1],s=b*g+B[1,2],n=i*(a*g+B[2,1])+A[1,2]*g);
+  my(c=h*s+RR[1,2]*g,d=e*i*h,S=c^2+g^2,W=A*cm(a)*B*cm(b)*R);
+  my(F=W*W~,p=F[1,1],dd=F[1,2],cc=F[2,2],L=g^2*h*p);
+  my(V=[s,g]*R,c0=V*V~,d0=W[1,]*V~,t,u,v0,J);
+  need(h*c0==S && g*h*d0==n*S+d*c && L==n^2*S+2*d*n*c+d^2,"two-digit frame");
+  need(i^3*cc*dd==p*(k^3*p+3*k^2*sg*d0+3*k*c0)+sg*c0*d0-2*k*i^2,"prefix");
+  if(symbolic,t=(cc*dd-3*p)/2,
+    if(p%2==0,return(0)); t=lift(Mod(cc*dd,p)/2); if(t==0,t=p)
+  );
+  u=sg*(2*i^3*t+2*k*i^2);
+  v0=(c0*d0-u)/p; J=g*S-h*n*v0;
+  if(!symbolic,need(type(v0)=="t_INT" && (t*p+dd)^2%p^2==p^2-1,"integral row"));
+  need(L*J==g^2*h^2*n*u+g*d*S*(n*c+d),"first integer");
+  need(L*(n*J-g*d*c)==g^2*h^2*n^2*u+g*d^2*(n*(g^2-c^2)-d*c),"second integer");
+  need(L*(n*(n*J-g*d*c)+g*d^2)==g^2*h^2*n^3*u+g*d^2*(2*n^2*g^2+d*n*c+d^2),"third integer");
+  return(1);
+};
+{
+  my(blocks=[[],[1],[1,2],[3,2,1]],symbolic=0,integral=0);
+  foreach(blocks,aa,foreach(blocks,bb,foreach(blocks,rr,
+    my(A=wordmat(aa),B=wordmat(bb),R=wordmat(rr));
+    symbolic+=two_positions(A,B,R,x,z,1);
+    for(a=1,6,for(b=1,7,integral+=two_positions(A,B,R,a,b,0)))
+  )));
+  need(symbolic==64 && integral>1000,"two-digit controls");
+  forstep(a=2,120,2,
+    my(S=gram([a,a]),t=a/2,p=S[1,1],U=t*p+S[1,2]);
+    need(p==a^4+3*a^2+1 && 2*U==a*(a^4+5*a^2+5),"fifth-power control");
+    need(U^2+1==(t^2+1)*p^2,"fifth power of period-one unit")
+  );
+  foreach([2,13,29],q,for(j=0,q-1,need((j^4+5*j^2+5)%q,"trace prime root")));
+  print(symbolic," symbolic frames, ",integral," integral frames, 60 fifth powers and all three trace primes.");
+}
+
+{
+  my(S=gram([2,2*x^3,2*x,2*x^2]),p=S[1,1],d=S[1,2],c=S[2,2],t=x^4+(x-1)/4);
+  need(2*t*d+c==p*x^4 && p*c-d^2==1,"three large digits");
+  my(f=169,m=subst(t^2+x^4,x,f),u=subst(t*p+d,x,f),P=subst(p,x,f));
+  need(P==138957026132185269823611206233 && isprime(P),"prime control");
+  need(m==665416678520292890 && issquarefree(m) && u^2+1==m*P^2,"cofactor control");
+  need(P^4>32*u^3 && u%13==4 && u%29==27,"trace and size");
+  my(unit=quadunit(quaddisc(m)));
+  need(norm(unit)==-1 && trace(unit)==2*u,"maximal-order fundamental unit");
+  print("Period nine with three growing digits: prime denominator, squarefree cofactor and fundamental unit at r=42.");
+}
+
+{
+  my(f=1+x*z,S=gram([x,x*f^3,x*f,x*f^2]),p=S[1,1],d=S[1,2],c=S[2,2]);
+  my(u2=(x*f^4+z)*p+2*d);
+  need((x*f^4+z)*d+c==p*f^4,"general period-nine identity");
+  my(m4=(x*f^4+z)^2+4*f^4,p2=subst(p,z,2),m2=subst(m4,z,2));
+  need(poldegree(p,x)==20 && poldegree(m4,x)==10 &&
+       poldegree(p2,x)==20 && poldegree(m2,x)==10 &&
+       polresultant(p2,m2,x)%3==1,"coprime cofactor specialization");
+  need(subst(p,x,0)==1 && subst(u2,x,0)==z,"all local moduli");
+  need(vector(3,j,subst(subst(u2,x,2),z,j-1)%3)==[2,0,2],"removed class at 3");
+  foreach([2,3,7,13,29,101,2^7*13^2*29^3],m,
+    my(a=2*m,r=26*29^227%m); if(r%2,r+=m); if(r==0,r=2*m);
+    need(r>0 && r%2==0 && subst(subst(p,x,a),z,r)%m==1%m,"local parameters");
+    need(subst(subst(u2,x,a),z,r)%m==26*29^227%m,"exact local target");
+  );
+  print("A=2 modulo 3 is impossible; the full two-parameter family specializes to P=1, 2U=R at A=0.");
+}
+
+{
+  my(n=1898799368959,per=2274766782289,qs=[101,109,137],a=2262*n,r=754,f=1+a*r);
+  my(t=(a*f^4+r)/2,m=t^2+f^4,S=gram([a,a*f^3,a*f,a*f^2]),p=S[1,1],u=t*p+S[1,2]);
+  need(per==prod(i=1,#qs,qs[i]^2) && vector(3,i,valuation(m,qs[i]))==[1,1,1],"moving cofactor primes");
+  need(vector(3,i,p%qs[i])==[80,101,125],"cofactor primes outside denominator");
+  need(2*u%1131==26*29^227%1131 && p%1131==1 && m*p^2==u^2+1,"joint near miss");
+  print("One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 and the exact trace residue modulo 1131.");
+}

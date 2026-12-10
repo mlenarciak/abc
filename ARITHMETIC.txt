@@ -303,6 +303,10 @@ Frey degree checks passed: three progression rows, eleven isogeny witnesses and 
 [benchmark_digit_curves]
 Polynomial half-word (z,1): remainder 4z+2, 60 exact specializations.
 Conic half-word (a,1,1,b): principal part z+2sqrt(2)-1; 32 integral tests.
+64 symbolic frames, 1782 integral frames, 60 fifth powers and all three trace primes.
+Period nine with three growing digits: prime denominator, squarefree cofactor and fundamental unit at r=42.
+A=2 modulo 3 is impossible; the full two-parameter family specializes to P=1, 2U=R at A=0.
+One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 and the exact trace residue modulo 1131.
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
