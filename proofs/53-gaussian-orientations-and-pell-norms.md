@@ -83,3 +83,25 @@ For example $\sqrt{1898}=[43;\overline{1,1,3,3,1,1,86}]$ has prime fundamental d
 The Lean certificates prove the determinant, integral inverse, both coordinate formulas, norm formula and cubic coefficient. They also prove the repeated-word multiplier identities, nonvanishing, denominator bound, two-dimensional alternating-form identity and exact quotient of the sum of squares. The unit-group and factorization arguments and the application to continued-fraction blocks are written proofs. The standard-library replay checks the orientation classification, the two smallest norms, angular bounds, periods and block decompositions. [Gaussian certificate](../lean/GaussianPellOrientations.lean) · [Continued-fraction certificates](../lean/FirstPellRemainder.lean) · [Python replay](../scripts/benchmark_pell_orientations.py)
 
 [The real-coordinate norm conic](55-real-coordinate-norm-conic.md)
+
+## A stronger bound from the prime square
+
+For $W=B^h V\operatorname{rev}(B)^h$ with the same heights as above,
+$$
+ \max(H_B,H_V)\ge (p/16)^{1/5}\ge16^{-1/5}x^{3/20}.
+$$
+For $h\ge3$ the central word itself satisfies $H_V>4^{-6/5}p^{2/5}$. In particular the middle cannot be empty, including when $B$ is asymmetric.
+
+Write $M=2tv-u+z$ for the positive multiplier above. Then $M<40xH_B/p$, $|E|\le2H_BH_V$, and $M\equiv UE\pmod p$. Indeed $E\equiv-MD\equiv-MU$ and $U^2\equiv-1$. Choose $p=r^2+s^2$, $r\equiv Us\bmod p$. The two integers $(rM+sE)/p$ and $(sM-rE)/p$ have sum of squares $n=(M^2+E^2)/p\ge1$ and give Gaussian coordinates $(M,E)$ in Note 45. Also $H_B^{2h}H_V\le p\le4^hH_B^{2h}H_V$, by keeping the product of the upper left entries for the lower bound and bounding each two-by-two matrix multiplication for the upper bound. [Quintic coordinate inequality, with common divisor 1](45-gaussian-pell-forms.md)
+
+If $h\ge3$ and $2|E|\le\sqrt p$, then $H_B\le p^{1/6}$ and $n\le1600x^2p^{-8/3}+1/4\le1601$. Since $16\cdot169\cdot1601^5<29^{56}\le x^{1/4}$, the quintic applies: $16U^2 n^5\le p^3$. It gives $|E|>(p^4/(1521x^2))^{1/5}>x^{1/5}/5$. On the other hand $M^2=pn-E^2\ge3p/4$, so $H_B>p^{3/2}/(80x)$ and
+$$
+ |E|\le2p/H_B^5<2\cdot80^5 x^5/p^{13/2}\le2\cdot80^5x^{1/8}.
+$$
+These contradict $10\cdot80^5<29^{17}\le x^{3/40}$. Thus $2|E|>\sqrt p$. Combining this with $|E|\le2H_BH_V$ and $H_B^{2h}H_V\le p$ gives
+$$
+ H_V>4^{-2h/(2h-1)}p^{(h-1)/(2h-1)}\ge4^{-6/5}p^{2/5}.
+$$
+For $h\le2$ the upper matrix bound gives $p\le16\max(H_B,H_V)^5$ directly. For $h\ge3$ use $\max(H_B,H_V)>p^{1/4}/2\ge(p/16)^{1/5}$, since $p\ge16$.
+
+A control for the hypotheses has $m=197405$, $t=444$, $W=(3,3,3,4,6,6,4,3,3,3)$, $p=803389$, $U=356948002$, $M=885$, $E=142$ and $n=1$. Here $2|E|<\sqrt p$ despite the prime square and $13^3p^4>U^3$. The sparse trace condition fails and $16U^2>p^3$, outside the quintic range. [Exact control](../scripts/benchmark_shared_words.py)

@@ -295,9 +295,14 @@ Simultaneous even-valuation control for all 42 eligible primes through 1000 othe
 Matched valuations on two classes modulo 114375. The 5-part through 1000 gives outside-prime density at least 1/150.
 Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.
 Four least square hits realize the predicted fifth-power classes, including 101 and 941 at j = 2 mod 5.
+Six classes modulo 15 force an exterior prime above 101. Three least square hits verified.
 
 [benchmark_frey_degree]
 Frey degree checks passed: three progression rows, eleven isogeny witnesses and two controls.
+
+[benchmark_digit_curves]
+Polynomial half-word (z,1): remainder 4z+2, 60 exact specializations.
+Conic half-word (a,1,1,b): principal part z+2sqrt(2)-1; 32 integral tests.
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
@@ -414,4 +419,17 @@ Gaussian unit shifts: both polynomial bounds and the square-divisor control pass
 [benchmark_first_pell_remainder]
 First Pell remainder checks passed for 28 maximal-order examples, three supported square divisors, and the proper-power counterexample.
 
-All thirty-nine arithmetic checks passed.
+[benchmark_middle_continuant]
+det -1, incompatible: 1944
+det -1, ordinary: 3202
+det -1, size-qualified at relative cutoff: 38
+det +1, incompatible: 1944
+det +1, ordinary: 4508
+det +1, size-qualified at relative cutoff: 28
+Empty-middle control and first benchmark threshold passed.
+
+[benchmark_shared_words]
+Radicands through 600: 166656 distinct state pairs, 37262 common forward words, 7260 nonempty in both directions.
+Sharp coefficient family and Gaussian quintic control passed.
+
+All forty-two arithmetic checks passed.

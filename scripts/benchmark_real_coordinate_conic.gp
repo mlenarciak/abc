@@ -132,3 +132,32 @@ check_conics();
 check_finite_escape();
 check_outside_prime();
 check_fifth_power_hits();
+
+check_odd_index_classes()={
+  my(samples=[[30781,169271415,236859795],[51241,147378960,328198605],
+              [84121,813026955,884532315]],p,j,h,t);
+  forprime(q=5,101,
+    if(q%8==5 && q!=13 && q!=29,
+      t=znorder(Mod(29,q)^512);
+      my(hits=select(k->1+169*Mod(29,q)^(454+512*k)==0,vector(t,i,i-1)));
+      if((q==5 && (t!=1 || hits!=[0])) ||
+         ((q==37 || q==53) && #hits) ||
+         (q==61 && (t!=3 || hits!=[2])) ||
+         (q==101 && (t!=25 || hits!=[12])),error("ordinary residue classes"))
+    )
+  );
+  for(j=0,74,
+    if(setsearch([0,3,4],j%5) && j%3!=2,
+      if(valuation(lift(1+169*Mod(29,25)^(454+512*j)),5)!=1,error("five valuation"))
+    )
+  );
+  foreach(samples,row,
+    [p,j,h]=row;
+    if(!isprime(p) || p%60!=1 || znorder(Mod(29,p)^((p-1)/15))!=15 ||
+       (13*Mod(29,p)^227)^((p-1)/15)!=1 || j%15!=0,error("prime-side class"));
+    if(j<0 || j>=h || znorder(Mod(29,p^2)^512)!=h ||
+       1+169*Mod(29,p^2)^(454+512*j)!=0,error("first square hit"));
+  );
+  print("Six classes modulo 15 force an exterior prime above 101. Three least square hits verified.");
+};
+check_odd_index_classes();
