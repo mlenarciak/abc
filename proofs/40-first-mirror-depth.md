@@ -77,6 +77,22 @@ Under norm the cyclic groups $A_n$ form a surjective inverse system with limit $
 
 The abstract norm and extension identities permit arbitrarily close scalars. On the groups $\mathbf Z/29^{n+1}\mathbf Z$, take norm to be reduction, ideal extension to be multiplication by 29, and the action to be multiplication by $r_m=30^{1+29^m}$ for any fixed $m\ge1$. This action has the full order $29^n$ at level $n$. On level $n+1$, $r_m^{29^n}\equiv1\bmod29^{n+1}$, so the trace $\sum_{i=0}^{28}r_m^{i29^n}$ equals $29\bmod29^{n+2}$. Yet $v_{29}(r_m-30)=m+1$. An estimate uniform in a varying field must therefore use more arithmetic than the orders of the groups and these two maps.
 
+## What the Bernoulli norm bounds
+
+Let $\chi$ be a nontrivial primitive even quadratic character of conductor $f$ prime to 29, and $\psi=\chi\omega^{-1}$ of conductor $M=29f$. Then $B=B_{1,\psi}$ is an algebraic integer in $\mathbf Q(\zeta_{28})$. To see this, write a residue modulo $M$ as the least residue of $29u+fv$, with $0\le u<f,\ 0\le v<29$. In the sum for $B$, the contributions of $u/f$ and $v/29$ vanish by orthogonality of the other character. The remaining terms are integer floors times products of character values. The primitive odd-character formula gives $|B_{1,\psi}|=\sqrt M\,|L(1,\bar\psi)|/\pi$. Splitting the series at $M$ and using partial summation on the tail gives $|L(1,\bar\psi)|\ll 1+\log M$. This estimate holds at all twelve embeddings. [Sharifi, Lemma 4.1.18 and Theorem 4.2.14](https://math.ucla.edu/~sharifi/notes/iwasawa-ch04.html)
+
+The prime 29 splits completely in $\mathbf Q(\zeta_{28})$. At each chosen place above it, $29^{v_{29}(B)}$ divides the absolute norm of $B$, so
+$$
+ v_{29}(B)\le 6\log_{29}(29f)+O(\log\log(29f)).
+$$
+This bounds the constant term in the Bernoulli calculation. For a distinguished factor $P(T)$ with roots $T_j$, the ultrametric inequality gives a distinct contribution to the value at $T=29$:
+$$
+ v_{29}(P(29))
+ =\sum_j\min(1,v_{29}(T_j))
+ +\sum_{v_{29}(T_j)=1}\big(v_{29}(29-T_j)-1\big).
+$$
+Here $P$ is monic and $P(0)P(29)\ne0$. The first sum is at most $v_{29}(P(0))$. The second can be arbitrarily large with that constant-term valuation fixed. For $P_k(T)=T-29-29^k$, $k\ge2$, the valuations at $0$ and $29$ are respectively $1$ and $k$. This algebraic example identifies the additional zero-distance estimate required for actual character series.
+
 ## Reproducing the finite sums
 
 For $\psi=\chi\omega^i$ its conductor is $29f$, and $B_{1,\psi}=(29f)^{-1}\sum_{a=1}^{29f}a\psi(a)$. Write $a=r+kf$ with $1\le r\le f$ and $0\le k<29$. Character orthogonality kills the term proportional to $r$. Set $H_i(s)=\sum_{k=0}^{28} k\omega(s+kf)^i$, with $\omega(0)=0$. Since $\chi(r)=\chi_8(r)(r/q)$, grouping $r=t+jq$ gives

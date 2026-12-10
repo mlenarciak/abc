@@ -278,6 +278,9 @@ Four progression square hits checked, including opposite splitting signs at 509.
 Ordinary class numbers at conductors 1, 5, 25, 125: [2,8,8,8] for D=74 and [2,12,12,12] for D=458.
 At b=3 the ideal generator has norm 5^88 and its local ratio to the power 28 is 407 or 436 modulo 841.
 
+[two_twist_local]
+Tamagawa, split inertia, both certified class groups, and both Tunnell counts passed.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -342,4 +345,11 @@ The simple 29-adic zero satisfies s = 204 modulo 841.
 The primitive first wild Bernoulli value is 7*(zeta_29 - 1) modulo its square.
 The arithmetic generator acts by 5917 modulo 29^3.
 
-All twenty-seven arithmetic checks passed.
+[gaussian_prime_square]
+U=422201, p=3917: first multiplier (97, -47), 12 other points on its circle.
+Third base-p digit agrees on four fixed-coefficient square hits.
+Adapted-basis control: 13,326 monomials, weight surplus 11,691.12.
+Auxiliary return box b=2, R=390: all 780 points accounted for.
+Auxiliary return box b=3, R=3690: all 7380 points accounted for.
+
+All twenty-nine arithmetic checks passed.
