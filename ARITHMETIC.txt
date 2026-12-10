@@ -314,6 +314,7 @@ Cubic and shifted-norm polynomial identities; 900 consecutive-cube checks. All 1
 Rational zero-trace parameter and inverse verified identically; all parameter denominators are units at 13 and 29.
 For every trace the rational chart and its inverse agree; binary quartic and quintic equal P^3 and P^4. Resultant (T^2+4)^6.
 The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.
+The opposite-sign trace bounds have 360 and 400 nonzero coefficients with minima 120 and 16. The diagonal remainder has degree 37 and leading coefficient 120.
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
@@ -450,4 +451,11 @@ R survivors after 20 and 31 primes: 2057, 0.
 All 105 index classes, A: 3447 candidate pairs after 35 moduli, zero after modulus 68993.
 All 105 index classes, R: 2043 candidate pairs after 35 moduli, zero after modulus 22111.
 
-All forty-three arithmetic checks passed.
+[benchmark_trace_483]
+At b=483 the two signed projections exclude all nonzero magnitudes through 135,270,438.
+All 128 even A classes modulo 256 are excluded for nonzero A and R.
+The only integral point is (0, 26*29^483).
+128 auxiliary polynomials and 29835 exact 2-adic samples.
+The finite-field witness primes are [3, 5, 7].
+
+All forty-four arithmetic checks passed.

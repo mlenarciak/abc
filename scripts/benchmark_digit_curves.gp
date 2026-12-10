@@ -215,3 +215,19 @@ tracequintic(k,a,t)=k^5+10*k^3*a^2+10*t*k^2*a^3+5*(t^2+1)*k*a^4+(t^3+2*t)*a^5;
   need(poldegree(hi)==23 && poldegree(lo)==48 && vecmin(Vec(hi))>0 && vecmin(Vec(lo))>0,"signed 25th-root error certificates");
   print("The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.");
 }
+
+\\ Signed height window used to determine the integral points at trace 483.
+{
+  my(u=2+x,v=2+y,f=1-u*v,S=gram([u,u*f^3,u*f,u*f^2]));
+  my(t=(u*f^4-v)*S[1,1]+2*S[1,2],top=u^25*v^16);
+  my(gaps=[t-top+16*u^24*v^15,top-t],stats=List());
+  foreach(gaps,g,
+    my(coeffs=List());
+    for(i=0,poldegree(g,x),my(c=polcoef(g,i,x));if(c,
+      for(j=0,poldegree(c,y),my(z=polcoef(c,j,y));if(z,listput(coeffs,z)))));
+    listput(stats,[#coeffs,vecmin(Vec(coeffs))]));
+  need(Vec(stats)==[[360,120],[400,16]],"signed trace coefficient certificates");
+  my(diag=subst(subst(t,x,z-2),y,z-2)-z^41+16*z^39);
+  need(poldegree(diag,z)==37 && polcoef(diag,37,z)==120,"sharp diagonal coefficient");
+  print("The opposite-sign trace bounds have 360 and 400 nonzero coefficients with minima 120 and 16. The diagonal remainder has degree 37 and leading coefficient 120.");
+}

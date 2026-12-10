@@ -38,10 +38,10 @@ def main():
                  "benchmark_support_sieve", "benchmark_row_gaps", "benchmark_pell_periods",
                  "benchmark_sparse_positions", "benchmark_pell_orientations", "gaussian_unit_shifts",
                  "benchmark_first_pell_remainder", "benchmark_middle_continuant", "benchmark_shared_words",
-                 "benchmark_trace_fibers"):
+                 "benchmark_trace_fibers", "benchmark_trace_483"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll forty-three arithmetic checks passed.", flush=True)
+    print("\nAll forty-four arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":

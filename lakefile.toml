@@ -79,6 +79,7 @@ globs = [
   "PellTwoPositions",
   "PellTraceSquareClass",
   "PellTraceCube",
+  "PellTraceInterpolation",
   "SharedPellWords",
   "SUnitSquareCurves",
   "QuarticBenchmark",
