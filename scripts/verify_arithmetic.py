@@ -24,7 +24,8 @@ def main():
                  "cm_odd_torsion", "inert_euler_factors", "moving_primes", "moving_square_primes",
                  "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits", "moving_ring",
                  "two_twist_local", "benchmark_sparse_digits", "benchmark_real_coordinate_conic",
-                 "benchmark_frey_degree", "benchmark_digit_curves"):
+                 "benchmark_frey_degree", "benchmark_digit_curves", "benchmark_thirteen_words",
+                 "benchmark_trace_exterior", "benchmark_prime_483"):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -41,7 +42,7 @@ def main():
                  "benchmark_trace_fibers", "benchmark_trace_483"):
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll forty-four arithmetic checks passed.", flush=True)
+    print("\nAll forty-seven arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":

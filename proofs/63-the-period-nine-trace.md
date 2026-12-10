@@ -137,7 +137,7 @@ $$
 
 A violation of (3) makes this product smaller than $T^{-\eta}$. The height $H=TR$ is at most $T^{17/16}$. Dividing both entries by $c=\gcd(X,Y)$ divides the product by $(c/c_S)^2\ge1$ and reduces the height. The primitive vectors therefore lie on finitely many rational lines. None can contain an unbounded sequence of these rows, since $Y>0$ and $X/Y>T/R\to\infty$. This proves (3). [Schlickewei's $p$-adic Subspace Theorem, Evertse, Theorem 1.1, p. 1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf#page=1)
 
-It follows from $F>AR$ that $F_{S^c}\ge A R^{1/4}R_S^{1/4}T^{-\eta/4}$. Also $T\le100A^9(1+AR)^{16}\le100\cdot2^{16}A^{25}R^{16}$. Taking $\eta$ sufficiently small and absorbing the constant gives $F_{S^c}\ge T^{1/64-\varepsilon}$ eventually, also for the original $S$. This bound counts prime powers with their full multiplicities. A power bound for the cubefree part or for the largest individual prime remains open.
+It follows from $F>AR$ that $F_{S^c}\ge A R^{1/4}R_S^{1/4}T^{-\eta/4}$. Also $T\le100A^9(1+AR)^{16}\le100\cdot2^{16}A^{25}R^{16}$. Taking $\eta$ sufficiently small and absorbing the constant gives $F_{S^c}\ge T^{1/64-\varepsilon}$ eventually, also for the original $S$. Note 66 improves the exponent to $1/25$ and proves $F_{S^c}\ge F^{79/81-\varepsilon}$. These bounds count prime powers with their full multiplicities. A power bound for the cubefree part or for the largest individual prime remains open. [Higher-dimensional exterior estimates](66-the-prime-factors-of-the-period-nine-digit.md)
 
 ## Comparing two indices with varying primes
 

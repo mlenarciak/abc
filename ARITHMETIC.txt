@@ -316,6 +316,23 @@ For every trace the rational chart and its inverse agree; binary quartic and qui
 The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.
 The opposite-sign trace bounds have 360 and 400 nonzero coefficients with minima 120 and 16. The diagonal remainder has degree 37 and leading coefficient 120.
 
+[benchmark_thirteen_words]
+Period thirteen: symbolic sign and Pell identities; 768 words and 192 exact continued fractions.
+At a=2 and v=32 the denominator is prime, the cofactor is squarefree, and the unit is fundamental in the maximal order.
+
+[benchmark_trace_exterior]
+Digit-matrix trace has bidegree (25,16) and coefficient 1 at A^25 R^16.
+12 symbolic forms: F-orders 0,0,1,1,2,2,3,3,4,4,5,5.
+Change of basis and leading-jet pairs invertible on fixed fibres t=0 and t=3/2.
+Maximum trace degree after denominator clearing: 10.
+Exact strip exponents (1/32,1/50), (2/81,2/81), and 2/h for h=6,16,25.
+
+[benchmark_prime_483]
+Trial division through 10^9 gives 2, 5 and 6358997; the 1407-digit quotient is composite.
+All odd primes of the row apart from 5 first appear at exponent 483.
+The residual cofactor is coprime to every other row with progression index 0 through 400001.
+At 6358997 the first benchmark square occurs at progression index 410544957613 with exact valuation two.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -452,10 +469,13 @@ All 105 index classes, A: 3447 candidate pairs after 35 moduli, zero after modul
 All 105 index classes, R: 2043 candidate pairs after 35 moduli, zero after modulus 22111.
 
 [benchmark_trace_483]
-At b=483 the two signed projections exclude all nonzero magnitudes through 135,270,438.
+The unrestricted residual factor has 1,407 digits and is composite. An exceptional prime has at least 530 digits and leaves at most a 347-digit cofactor.
+The prime 6,358,997 first divides at b=483 among all nonnegative exponents. Its first benchmark square occurs at progression index 410,544,957,613, with valuation two.
+At b=227 and 483 the signed projections exclude all nonzero magnitudes through 135,270,438.
+The only integral point at b=227 is (0, 26*29^227).
 All 128 even A classes modulo 256 are excluded for nonzero A and R.
 The only integral point is (0, 26*29^483).
 128 auxiliary polynomials and 29835 exact 2-adic samples.
 The finite-field witness primes are [3, 5, 7].
 
-All forty-four arithmetic checks passed.
+All forty-seven arithmetic checks passed.
