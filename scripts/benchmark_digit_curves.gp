@@ -106,3 +106,54 @@ two_positions(A,B,R,a,b,symbolic)={
   need(2*u%1131==26*29^227%1131 && p%1131==1 && m*p^2==u^2+1,"joint near miss");
   print("One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 and the exact trace residue modulo 1131.");
 }
+
+\\ Square approximation to the sparse trace, Note 62.
+digitapprox(a,f)=8*a^4*f^8+4*a^2*f^4*(5*f+4)+15*f^2+4*f+8;
+digitrem(a,f)=8*a^4*f^6*(5*f-8)+a^2*f^2*(95*f^2-56*f-192)+64*(f-1);
+{
+  my(f=1+x*z,S=gram([x,x*f^3,x*f,x*f^2]),T=(x*f^4+z)*S[1,1]+2*S[1,2],B=digitapprox(x,f));
+  need(64*x*T-(x*B)^2==digitrem(x,f),"exact square remainder");
+  my(low=subst(subst(T,x,x*y),z,z*y));
+  need(polcoef(low,0,y)==0 && polcoef(low,1,y)==z+9*x && polcoef(low,2,y)==0,"cubic congruence at the origin");
+  need(polcoef(low,3,y)==30*x^3+26*x^2*z && polcoef(low,4,y)==0,"fifth-order congruence");
+  my(roots=0);
+  for(a=0,28,for(r=0,28,if(subst(subst(T,x,a),z,r)%29==0,
+    roots++; need(digitapprox(a,1+a*r)%29!=0,"primitive approximant at 29"))));
+  need(roots==29,"exact mod-29 zero count");
+  my(tests=0);
+  for(a=2,41,for(r=2,41,
+    my(F=1+a*r,tval=subst(subst(T,x,a),z,r),v=digitapprox(a,F),E=digitrem(a,F));
+    need(E>0 && E<40*a^4*F^7,"square remainder size");
+    need(sqrtint(64*a*tval)==a*v,"consecutive integer squares");
+    need(a^9*F^16<=tval && tval<=100*a^9*F^16,"two-sided trace height");
+    tests++));
+  my(adj=select(j->8*(128+1)<=113+128*j && 266*128>3*(113+128*j)+41,vector(101,i,i-1)));
+  need(adj==vector(80,i,i+7) && 754*10^16<29^13 && 214^48*754^3<29^83,"explicit recurrence window");
+  need(214^25*10^48<=214^48 && 10^75<=214^48,"common 29-power constants");
+  print("Square completion: ",tests," integer square gaps; 29 trace zeros among 841 residue pairs, all with unit approximant. Adjacent benchmark indices j=8 through 87 must have distinct first-digit squareclasses.");
+}
+
+{
+  my(S=gram([2,4,2,2]),p=S[1,1],t=324187398,u=t*p+S[1,2],m=105097469313211937);
+  my(unit=quadunit(quaddisc(m)));
+  need(p==2801 && isprime(p) && u==952916^2 && u^2+1==m*p^2,"alternative half-word");
+  need(issquarefree(m) && norm(unit)==-1 && trace(unit)==2*u && 13^3*p^4<u^3,"scope of square gap");
+  print("The alternative half-word (2,4,2,2) has prime denominator 2801 and square first digit times trace; it misses the size cutoff.");
+}
+
+\\ Integer square roots give the 13 base-29 digits following each k=113+128j.
+{
+  my(last=255,limit=10000,window=29^13,step=29^128);
+  my(top=64*754*29^(2*(113+128*last+13)),count=0,least=window,where=[]);
+  for(d=1,limit,if(d!=754 && issquarefree(d),
+    my(block=digits(sqrtint(top\d),step));
+    need(#block==last+1,"aligned base-29 blocks");
+    for(i=1,#block,
+      my(w=block[i]%window);
+      if(w<least,least=w; where=[d,i-1]);
+      count++)));
+  need(least>0 && #where==2,"finite squareclass sieve");
+  my(d=where[1],j=where[2],direct=64*754*29^(2*(113+128*j+13)));
+  need(sqrtint(direct\d)%window==least,"direct control of minimum digit block");
+  print("Squarefree d <= ",limit,", j=0..",last,": ",count," irrational-target pairs, minimum 13-digit block ",least," at [d,j]=",where,". The rational class 754 is excluded by the square gap.");
+}

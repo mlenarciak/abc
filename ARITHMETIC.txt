@@ -307,6 +307,9 @@ Conic half-word (a,1,1,b): principal part z+2sqrt(2)-1; 32 integral tests.
 Period nine with three growing digits: prime denominator, squarefree cofactor and fundamental unit at r=42.
 A=2 modulo 3 is impossible; the full two-parameter family specializes to P=1, 2U=R at A=0.
 One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 and the exact trace residue modulo 1131.
+Square completion: 1600 integer square gaps; 29 trace zeros among 841 residue pairs, all with unit approximant. Adjacent benchmark indices j=8 through 87 must have distinct first-digit squareclasses.
+The alternative half-word (2,4,2,2) has prime denominator 2801 and square first digit times trace; it misses the size cutoff.
+Squarefree d <= 10000, j=0..255: 1556992 irrational-target pairs, minimum 13-digit block 3627509211666 at [d,j]=[5453, 38]. The rational class 754 is excluded by the square gap.
 
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
