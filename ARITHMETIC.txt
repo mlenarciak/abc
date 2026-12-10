@@ -317,7 +317,7 @@ The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients
 The opposite-sign trace bounds have 360 and 400 nonzero coefficients with minima 120 and 16. The diagonal remainder has degree 37 and leading coefficient 120.
 
 [benchmark_thirteen_words]
-Period thirteen: symbolic sign and Pell identities; 768 words and 192 exact continued fractions.
+Period thirteen: 768 tested words, 768 reconstructed continued fractions and 192 centers meeting the relative cutoff.
 At a=2 and v=32 the denominator is prime, the cofactor is squarefree, and the unit is fundamental in the maximal order.
 
 [benchmark_trace_exterior]

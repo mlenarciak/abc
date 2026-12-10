@@ -29,25 +29,32 @@ checkwords()={
   need(digit(t)*s*digit(last)*digit(t)^-1==[u,m*p;p,u],"continued fraction fixed point");
   need(u^2+1==m*p^2,"negative Pell identity");
   need(subst(p,a,0)==1 && subst(2*u,a,0)==-v,"local trace and denominator");
-  my(pairs=0,integral=0);
+  my(pairs=0,integral=0,periods=0);
   for(aa=2,25,for(vv=1,32,
     my(ff=aa*vv-1,w=halfword(aa,ff),hh=wordmat(w),g=hh*hh~);
     my(pp=g[1,1],dd=g[1,2],cc=g[2,2],enddigit=aa*ff^4-vv);
     need(vecmin(w)>0 && pp>=233 && dd>=0 && dd<pp,"positive six-digit Gram data");
     need(0<enddigit && enddigit<pp && (enddigit*dd+cc)%pp==0,"center representative");
     need((enddigit%2==0)==(aa%2==0 && vv%2==0),"parity of the center");
+    need(hh[1,1]%2==1 && hh[1,2]%2==aa%2 && pp%2==(1+aa)%2,"parity of the word");
     pairs++;
+    if(aa%2==0,
+      for(step=0,1,
+        my(offset=vv%2+2*step,tt=(enddigit+offset*pp)/2,mm=tt^2+ff^4+offset*dd,uu=tt*pp+dd);
+        need(uu^2+1==mm*pp^2 && sqrtint(mm)==tt,"classified integer part");
+        need(sqrtperiod(mm)==concat(concat(w,Vecrev(w)),[2*tt]),"period at each classified integer part");
+        need((uu^3<=13^3*pp^4)==(offset==0),"size cutoff for every classified center tested");
+        periods++
+      )
+    );
     if(enddigit%2,next);
     my(tt=enddigit/2,mm=tt^2+ff^4,uu=tt*pp+dd);
     need(tt==sqrtint(mm) && vecmax(w)<enddigit,"integer part and unique largest digit");
-    need(sqrtperiod(mm)==concat(concat(w,Vecrev(w)),[enddigit]),"regular minimal period");
     need(uu^2+1==mm*pp^2 && aa^5*uu^3<2*pp^4,"prescribed-center Pell equation and relative size");
-    my(tt1=tt+pp,uu1=tt1*pp+dd);
-    need((uu1^2+1)%pp^2==0 && uu1^3>13^3*pp^4,"larger valid integer part fails size");
     integral++
   ));
-  need(pairs==768 && integral==192,"row counts");
-  print("Period thirteen: symbolic sign and Pell identities; ",pairs," words and ",integral," exact continued fractions.");
+  need(pairs==768 && integral==192 && periods==768,"row counts");
+  print("Period thirteen: ",pairs," tested words, ",periods," reconstructed continued fractions and ",integral," centers meeting the relative cutoff.");
   a=2;v=32;f=a*v-1;h=wordmat(halfword(a,f));s=h*h~;
   p=s[1,1];t=(a*f^4-v)/2;m=t^2+f^4;u=t*p+s[1,2];
   need(p==1000748257485973328476121 && isprime(p),"prime denominator");

@@ -40,6 +40,14 @@ The mod-4 parity check and the mod-7 exclusion at $R=0$ pass at both indices. Th
 
 For positive even $a,v$, set $t=s/2$, $m=t^2+f^4$, and $U=tP+D$. The identities above give $U^2+1=mP^2$. The inequalities $f^4<2t+1$ and $af^3-1<2t$ give $t=\lfloor\sqrt m\rfloor$ and make $2t$ the unique largest period digit. The matrix of the half-word, its reverse and $2t$, conjugated by $C(t)$, is $\left(\begin{smallmatrix}U&mP\\ P&U\end{smallmatrix}\right)$. Its positive fixed point is $\sqrt m$. This proves that the displayed positive continued fraction is the ordinary one, and that its period is minimal. Moreover $2(t+1)\le af^4$ and $U<(t+1)P$. Together with $a^8f^{12}\le16P$, these give $a^5U^3<2P^4$, which clears the relative size test. [Lean period matrix and size_control](../lean/PellThirteenWords.lean)
 
+There is a complete classification of integer parts for these six digits even without the size cutoff. Modulo two the first row of $H$ is $(1,a)$, by the four-digit product, so $P\equiv1+a\bmod2$. Odd $a$ gives even $P$ and odd $s$, which is incompatible with $P\mid 2t-s$. For even $a$, all possible doubled integer parts are exactly
+
+$$
+       2t=s+hP,\qquad h\ge0,\quad h\equiv v\bmod2.
+$$
+
+Necessity follows from $0<s<P$ and the parity of $s$. Conversely set $m=t^2+f^4+hD$. The same Gram equation gives $(tP+D)^2+1=mP^2$. Since $f=av-1\ge v$ and $a\ge2$, we have $f^4\le s$. With $0\le D<P$ this gives $0<m-t^2\le2t$. The largest half-digit $af^3-1$ is at most $s$, with equality only at $(a,v)=(2,1)$, where $h$ must be odd. Thus $2t$ is strictly larger than all the other digits. As above, the period matrix fixes $\sqrt m$ and the period is minimal. Exactly $h=0$ meets the size cutoff, which requires both parameters even.
+
 At $(a,v)=(2,32)$, $P=1000748257485973328476121$ is prime,
 $m=248155291925986=2\cdot38273\cdot3241910641$ is squarefree, and
-$U=15764732759397005138506267902945$. The unit $U+P\sqrt m$ is the fundamental unit of the maximal order. It has $U\equiv27\bmod29$, so it misses the prescribed trace. The arithmetic replay reconstructs 192 continued fractions directly from their radicands and checks a second valid integer part $t+P$ for each. All 192 of those larger integer parts fail the size cutoff. [PARI/GP controls](../scripts/benchmark_thirteen_words.gp)
+$U=15764732759397005138506267902945$. The unit $U+P\sqrt m$ is the fundamental unit of the maximal order. It has $U\equiv27\bmod29$, so it misses the prescribed trace. The arithmetic replay tests 768 half-words, reconstructs the first two permitted continued fractions for each of the 384 pairs with even $a$, and verifies that precisely 192 of the centers meet the cutoff. [PARI/GP controls](../scripts/benchmark_thirteen_words.gp)
