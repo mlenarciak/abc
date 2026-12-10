@@ -1,0 +1,115 @@
+\\ Local and global checks for Note 55.
+
+check_local_towers() = {
+  my(data = [[5,1,0], [61,3,2], [109,27,18], [149,37,5], [197,49,21],
+             [269,67,42], [389,97,65], [509,127,99], [557,139,127],
+             [653,163,105], [677,169,23], [797,199,103]]);
+  my(q, t, a, root, step, modulus, candidates, support = 5*3*61*109);
+  my(survival = 1/6 * (1 - 61/186 - 109/2970));
+  if(1-survival != 123481/138105, error("three-prime density"));
+  foreach(data, row,
+    [q,t,a] = row;
+    if(!isprime(q) || q%8 != 5, error("witness prime"));
+    if(znorder(Mod(29,q)^512) != t, error("initial period"));
+    if(lift(1 + 169*Mod(29,q)^(454+512*a)) != 0, error("initial hit"));
+    if(znorder(Mod(29,q^3)^512) != t*q^2, error("order lifting"));
+    root = a; step = t; modulus = q;
+    for(k = 1, 3,
+      modulus *= q;
+      candidates = select(j -> lift(1+169*Mod(29,modulus)^(454+512*j))==0,
+                          vector(q,i,root+(i-1)*step));
+      if(#candidates != 1, error("wrong number of lifts"));
+      root = candidates[1]; step *= q;
+    );
+    if(q > 109,
+      if(gcd(q*t,support) != 1, error("period overlap"));
+      support *= q*t;
+      survival *= 1-q/(t*(q+1));
+    );
+  );
+  if((18%3)==2, error("first two composite periods overlap"));
+  if(1-survival != 8951634090686986388731966176243573677/9894724671242132632094676219478623600,
+    error("twelve-prime density"));
+  print("Twelve valuation towers checked through the fourth power. Union density ", 1-survival, ".");
+};
+
+check_conics() = {
+  my(U, F, fac, obstruct, M, point, counts = [0,0]);
+  forstep(b = 1, 13, 2,
+    U = 13*29^b;
+    F = U^2+1;
+    fac = factor(F);
+    obstruct = select(i -> fac[i,1]%8==5 && fac[i,2]%2, [1..matsize(fac)[1]]);
+    M = matdiagonal([1,-F,-377]);
+    point = qfsolve(M);
+    if(#obstruct,
+      if(type(point)!="t_INT" || !setsearch(Set(vector(#obstruct,i,fac[obstruct[i],1])),point),
+        error("unexpected obstruction from qfsolve"));
+      counts[1]++,
+      if(type(point)!="t_COL" || point~*M*point!=0 || !point[3],
+        error("invalid rational point"));
+      counts[2]++;
+    );
+  );
+  if(vecmin(counts)<1, error("missing soluble or insoluble control"));
+  print("Seven odd-exponent controls, including ", counts[1], " with a local obstruction and ", counts[2], " with a rational point.");
+};
+
+check_finite_escape() = {
+  my(seed = 1+169*29^6, eligible = select(q -> q%8==5 && q!=29, primes([2,1000])));
+  my(modulus=1, power, endpoint, b, xval);
+  if(seed != 2*5^4*80420113 || !isprime(80420113), error("control factorization"));
+  foreach(eligible, q,
+    power = q^(1+valuation(seed,q));
+    modulus = lcm(modulus, znorder(Mod(29,power)));
+  );
+  endpoint = chinese(Mod(3,modulus), Mod(227,256));
+  b = lift(endpoint);
+  if(valuation(modulus,2)>2 || b%256!=227, error("no benchmark progression"));
+  foreach(eligible, q,
+    power=q^(1+valuation(seed,q));
+    xval=lift(1+169*Mod(29,power)^(2*b));
+    if(xval==0 || valuation(xval,q)%2, error("an obstruction survived"));
+  );
+  print("Simultaneous even-valuation control for all ", #eligible, " eligible primes through 1000 other than 29.");
+};
+
+outside_density(limit, start, step) = {
+  my(t, count = 0, lower = 1/6);
+  forprime(q=7,limit,
+    if(q%8==5 && q!=13 && q!=29,
+      t=znorder(Mod(29,q)^(512*step));
+      if(t%5==0 && (-1/(169*Mod(29,q)^(454+512*start)))^t==1,
+        lower -= 1/t;
+        count++;
+      );
+    );
+  );
+  [count,lower]
+};
+
+check_outside_prime() = {
+  my(testq=[5,61,101], rows=[85646,71921], wanted=[[3,1,0],[4,1,0]]);
+  my(q, v, modulus, z, maxfive = 0, full, fixed);
+  forprime(q=7,1000,
+    if(q%8==5 && q!=29, maxfive=max(maxfive,valuation(znorder(Mod(29,q)^512),5)));
+  );
+  if(maxfive != 2, error("5-part of the order periods"));
+  for(i=1,#rows, for(h=1,#testq,
+    q=testq[h]; v=wanted[i][h]; modulus=q^(v+1);
+    z=lift(1+169*Mod(29,modulus)^(454+512*rows[i]));
+    if(z==0 || valuation(z,q)!=v || Mod(29,modulus)^(512*114375)!=1,
+      error("fixed progression valuation"));
+  ));
+  full=outside_density(100000,0,1);
+  fixed=outside_density(100000,2299,2329);
+  if(full[1]!=208 || full[2]<=129/2000, error("outside prime above 100000"));
+  if(fixed[1]!=195 || fixed[2]<=6928/100000, error("outside prime on fixed square progression"));
+  print("Matched valuations on two classes modulo 114375. The 5-part through 1000 gives outside-prime density at least 1/150.");
+  print("Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.");
+};
+
+check_local_towers();
+check_conics();
+check_finite_escape();
+check_outside_prime();

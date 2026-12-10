@@ -288,6 +288,16 @@ All 296 proper multiples below the three test rows had more than three digits (i
 From each row through 30 times the row: 8974 divisor multiples tested, 130 sparse hits, all divisible by the full row.
 Nontrivial two-digit controls: 1253 dependent and 12541 independent.
 
+[benchmark_real_coordinate_conic]
+Twelve valuation towers checked through the fourth power. Union density 8951634090686986388731966176243573677/9894724671242132632094676219478623600.
+Seven odd-exponent controls, including 6 with a local obstruction and 1 with a rational point.
+Simultaneous even-valuation control for all 42 eligible primes through 1000 other than 29.
+Matched valuations on two classes modulo 114375. The 5-part through 1000 gives outside-prime density at least 1/150.
+Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.
+
+[benchmark_frey_degree]
+Frey degree checks passed: three progression rows, eleven isogeny witnesses and two controls.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -375,4 +385,30 @@ Residue pairs excluded by prime: {2: 129, 3: 45, 5: 33, 7: 9, 13: 21, 17: 6, 37:
 Odd periods through 150000: {1: 387, 3: 122, 5: 487, 7: 276}
 Period-seven rows meeting the size inequality: 71
 
-All thirty-three arithmetic checks passed.
+[benchmark_sparse_positions]
+54 folds, 4374 signed three-term syndromes, 12 full-row identities
+b=3, p=5: (4386, 881, 221) counts at gcd 1, p, p²
+b=8, p=5: (10650, 2142, 536) counts at gcd 1, p, p²
+b=24, p=17: (36131, 2141, 144) counts at gcd 1, p, p²
+b=1, d=142130: order 348, folded order identity holds
+b=3, d=5: order 2, folded order identity holds
+b=3, d=25: order 10, folded order identity holds
+b=24, d=17: order 16, folded order identity holds
+b=24, d=289: order 272, folded order identity holds
+b=8, k=1: prescribed residue, 18 digits, last at 129
+b=24, k=1: prescribed residue, 50 digits, last at 385
+b=227, k=2: prescribed residue, 445 digits, last at 92617
+b=483, k=2: prescribed residue, 892 digits, last at 197065
+b=739, k=2: prescribed residue, 1361 digits, last at 301513
+b=3001, k=2: prescribed residue, 5348 digits, last at 1224409
+
+[benchmark_pell_orientations]
+Period-nine control and 1496 Gaussian orientation checks passed.
+
+[gaussian_unit_shifts]
+Gaussian unit shifts: both polynomial bounds and the square-divisor control passed.
+
+[benchmark_first_pell_remainder]
+First Pell remainder checks passed for 28 maximal-order examples, three supported square divisors, and the proper-power counterexample.
+
+All thirty-nine arithmetic checks passed.
