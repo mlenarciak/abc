@@ -294,6 +294,7 @@ Seven odd-exponent controls, including 6 with a local obstruction and 1 with a r
 Simultaneous even-valuation control for all 42 eligible primes through 1000 other than 29.
 Matched valuations on two classes modulo 114375. The 5-part through 1000 gives outside-prime density at least 1/150.
 Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.
+Four least square hits realize the predicted fifth-power classes, including 101 and 941 at j = 2 mod 5.
 
 [benchmark_frey_degree]
 Frey degree checks passed: three progression rows, eleven isogeny witnesses and two controls.
@@ -404,6 +405,8 @@ b=3001, k=2: prescribed residue, 5348 digits, last at 1224409
 
 [benchmark_pell_orientations]
 Period-nine control and 1496 Gaussian orientation checks passed.
+Repeated-block bound passed for 44 decompositions at m through 2000.
+Mirrored-block norm checked for 2269 decompositions, including 265 empty cores.
 
 [gaussian_unit_shifts]
 Gaussian unit shifts: both polynomial bounds and the square-divisor control passed.

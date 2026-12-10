@@ -109,7 +109,26 @@ check_outside_prime() = {
   print("Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.");
 };
 
+check_fifth_power_hits() = {
+  my(data=[[101,712,2525,1],[821,165950,168305,3],
+           [941,125732,221135,1],[1021,246118,260355,0]]);
+  my(p,j,h,c,b,U,z);
+  if(vector(5,i,lift(1+169*Mod(29,25)^(454+512*(i-1)))) != [15,0,10,20,5],
+    error("base classes modulo 25"));
+  foreach(data,row,
+    [p,j,h,c]=row; b=227+256*j; U=13*Mod(29,p^2)^b;
+    if(!isprime(p) || p%20!=1 || j<0 || j>=h || U^2!=-1 ||
+        znorder(Mod(29,p^2)^512)!=h, error("least square hit"));
+    z=Mod(29,p)^((p-1)/5);
+    if(z==1 || z^c!=Mod(13,p)^((p-1)/5) || (2+c+j)%5 ||
+        (13*Mod(29,p)^3)^((p-1)/5)==1, error("fifth-power signature"));
+    if(valuation(lift(1+169*Mod(29,25)^(2*b)),5)!=1, error("valuation at 5"));
+  );
+  print("Four least square hits realize the predicted fifth-power classes, including 101 and 941 at j = 2 mod 5.");
+};
+
 check_local_towers();
 check_conics();
 check_finite_escape();
 check_outside_prime();
+check_fifth_power_hits();

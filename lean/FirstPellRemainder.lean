@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Real inequalities for the first remainder of a negative Pell radicand. -/
@@ -104,3 +105,63 @@ theorem optimized_log (m d e γ K : ℝ) (hK : 0 < K) (hm : K < m) (he : 1 < e)
   nlinarith only [h₁, h₃]
 
 end FirstPellRemainder
+
+namespace PellInnerWord
+
+/-- The commutation relation for the symmetric block and the Pell
+integrality relation give the multiplier times the off-diagonal entry. -/
+theorem multiplier_product (t u v w p D C d : ℤ)
+    (hcomm : (u - w) * D = v * (p - C)) (hrow : 2 * t * D + C = p * d) :
+    (2 * t * v - u + w) * D = p * v * (d - 1) := by
+  linear_combination v * hrow - hcomm
+
+/-- The determinant supplies an explicit integer quotient of the multiplier by p. -/
+theorem multiplier_quotient (M p D C v d : ℤ)
+    (hdet : p * C - D ^ 2 = 1) (hprod : M * D = p * v * (d - 1)) :
+    M = p * (M * C - v * (d - 1) * D) := by
+  linear_combination -M * hdet - D * hprod
+
+theorem multiplier_ne_zero (M p D v d : ℤ) (hp : 0 < p) (hv : 0 < v) (hd : 1 < d)
+    (hprod : M * D = p * v * (d - 1)) : M ≠ 0 := by
+  intro h
+  rw [h, zero_mul] at hprod
+  exact (ne_of_gt (mul_pos (mul_pos hp hv) (sub_pos.mpr hd))) hprod.symm
+
+/-- For at least two copies, u² ≤ p and the multiplier bound force p ≤ (2t+1)². -/
+theorem denominator_bound (p t u : ℕ) (hblock : u ^ 2 ≤ p) (hmul : p ≤ (2*t+1)*u) :
+    p ≤ (2*t+1)^2 := by
+  have hu : u ≤ 2*t+1 := by
+    by_contra! h
+    have hu_pos : 0 < u := by omega
+    nlinarith only [hblock, hmul, mul_lt_mul_of_pos_right h hu_pos]
+  calc
+    p ≤ (2*t+1)*u := hmul
+    _ ≤ (2*t+1)*(2*t+1) := Nat.mul_le_mul_left _ hu
+    _ = (2*t+1)^2 := (sq _).symm
+
+end PellInnerWord
+
+namespace PellMirroredWord
+
+/-- Every alternating form in two variables scales by the determinant. -/
+theorem alternating_form (a b c d E : ℤ) :
+    (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℤ) * !![0, E; -E, 0] *
+      (!![a, b; c, d] : Matrix (Fin 2) (Fin 2) ℤ).transpose =
+      !![0, (a*d-b*c)*E; -((a*d-b*c)*E), 0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- The off-diagonal commutator entry records the error in the integral relation. -/
+theorem residual_relation (t u v w z p D C d : ℤ) (hrow : 2*t*D+C = p*d) :
+    (2*t*v-u+z)*D + ((u-z)*D+v*C-w*p) = p*(v*d-w) := by
+  linear_combination v * hrow
+
+/-- The norm of the multiplier and the residual has an explicit quotient by p. -/
+theorem norm_quotient (M E p D C k : ℤ) (hdet : p*C-D^2=1)
+    (hrow : M*D+E=p*k) :
+    M^2+E^2 = p*(C*M^2-2*k*M*D+p*k^2) := by
+  have hE : E = p*k-M*D := by linarith only [hrow]
+  rw [hE]
+  linear_combination -M^2 * hdet
+
+end PellMirroredWord
