@@ -90,6 +90,8 @@ globs = [
   "SUnitSquareCurves",
   "QuarticBenchmark",
   "PellIndex",
+  "PellLucasSymbols",
+  "PellLucasRank",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

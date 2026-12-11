@@ -355,6 +355,19 @@ b=227, exponent bits 506412, gcd(R,Tr((2+sqrt(3))^T)-2)=1
 b=483, exponent bits 926680, gcd(R,Tr((2+sqrt(3))^T)-2)=1
 b=739, exponent bits 1347721, gcd(R,Tr((2+sqrt(3))^T)-2)=1
 
+[pell_quartic]
+U = 317057, g = 25, T = 1268228, isomorphic = 1
+U = 317057, g = 25, T = -1268228, isomorphic = 1
+U = 317057, g = 5, T = 1268228, isomorphic = 0
+U = 43, g = 5, T = 172, isomorphic = 0
+U = 43, g = 5, T = 9414901772, isomorphic = 0
+Discriminant ratio at U = 43, n = 5 is (461 * 23741)^2
+U = 3467168497, g = 3229937, T = 13868673988, isomorphic = 0
+U = 8827, g = 677, T = 52, isomorphic = 1
+U = 8827, g = 677, T = 35308, isomorphic = 0
+U = 1, g = 1, T = 956, isomorphic = 1
+All field comparisons passed
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -715,4 +728,14 @@ b=739, level 3, squared norm of content 5, first and independent squared lengths
 b=739, level 4, squared norm of content 25, first and independent squared lengths 4957, 46738.
 All twelve return-lattice bases passed direct exponentiation, Gaussian division and exact index.
 
-All 77 arithmetic checks passed.
+[pell_quartic]
+Coprime odd Jacobi pairs checked 9576
+Supported, retained square p = 5 n = 5 q = 1721 S_n mod q² = 193 * q
+Split p = 5 n = 5 q = 461 S_n mod q² = 228 * q
+Nonsplit at p² index p = 5 n = 25 q = 149 S_n mod q² = 2 * q
+Progression, both symbols positive p = 233 n = 233 q = 66173 S_n mod q² = 5233 * q
+Progression, nonsplit p = 233 n = 12349 q = 24697 S_n mod q² = 408 * q
+Planted, both symbols positive p = 3229937 n = 145347165 q = 290694329 S_n mod q² = 94410918 * q
+Positive and negative field criteria, including nonfundamental controls, passed
+
+All 79 arithmetic checks passed.
