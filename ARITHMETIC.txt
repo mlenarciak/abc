@@ -333,6 +333,9 @@ All odd primes of the row apart from 5 first appear at exponent 483.
 The residual cofactor is coprime to every other row with progression index 0 through 400001.
 At 6358997 the first benchmark square occurs at progression index 410544957613 with exact valuation two.
 
+[benchmark_nonalternating_control]
+Lengths [9, 15], decimal digits of U,p,Q [366, 287, 151], gap valuations at 17,43 [2, 4], residue mod 75400 60697
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -478,4 +481,59 @@ The only integral point is (0, 26*29^483).
 128 auxiliary polynomials and 29835 exact 2-adic samples.
 The finite-field witness primes are [3, 5, 7].
 
-All forty-seven arithmetic checks passed.
+[benchmark_appell_words]
+882 signed integer words (k=1..18), 486 rational parameters (k=1..12), 10 symbolic resultants and derivatives, 459 finite-field counts and 126 prime-square fiber counts and 60 shifted leading terms passed.
+
+[benchmark_appell_fibers]
+b=227, k=5: cutoff 291,900, final candidates 0/1, exact points 0.
+b=227: checked lengths k=5 through 21; the increasing height lower bound excludes every k >= 22.
+b=483, k=5: cutoff 400,416,144,150, final candidates 7/20, exact points 0.
+b=483: checked lengths k=5 through 31; the increasing height lower bound excludes every k >= 32.
+b=739, k=6: cutoff 5,381,545,119,806, final candidates 415/362, exact points 0.
+b=739, k=7: cutoff 3,770,040,040, final candidates 0/0, exact points 0.
+b=739: checked lengths k=6 through 38; the increasing height lower bound excludes every k >= 39.
+
+[benchmark_exterior_units]
+3750 fixed-prime-power 5-adic disk residues permuted exactly.
+157180 interval character discrepancies checked.
+28 complete primitive-character disk counts checked through modulus 625.
+The two even-modulus prime sets, first ordinary and square hits, and exterior witnesses passed.
+Seven small-cofactor negative-Pell controls and three actual benchmark square hits match the fourth-modulus formula.
+Five regular-prime controls exhaust every positive {13,29}-unit through the first independent relation.
+The orders at the square prime and its cofactor prime intersect in the exact modulus p*5489.
+Four 681-digit primes in the 483 size window give fifth-power cofactor models
+matching modulus 1,131,000 and relative height within 10^-325, all strictly above the true cofactor.
+The first square at 101 preserves a non-fifth-power unit. The four exceptional classes at 483 matched.
+2048 rows j=0+1n, primes 1000<q<=20000: 131 nonzero columns, binary rank 129, 277 odd entries.
+2048 rows j=2299+2329n, primes 1000<q<=20000: 125 nonzero columns, binary rank 125, 261 odd entries.
+Four simultaneous valuation periods, both high-step lifting cases, 483 and the 5-divisible-step control passed.
+
+[benchmark_trace_reciprocity]
+Local distributions of (quartic exponent, Legendre sign)
+13 [((0, 1), 1), ((1, -1), 2), ((1, 1), 3), ((2, 1), 2), ((3, -1), 2), ((3, 1), 3)]
+  s with R = 0 [0, 6, 7]
+29 [((0, -1), 6), ((0, 1), 3), ((1, -1), 2), ((1, 1), 3), ((2, -1), 6), ((2, 1), 4), ((3, -1), 2), ((3, 1), 3)]
+  s with R = 0 [0]
+Law I, Law II, both 157 362 73
+Survivors by A mod 4 [(0, 37), (2, 36)]
+13|A 7 [(0, 0, 0), (0, 0, 4), (0, 0, 25), (2, 0, 9), (2, 0, 12), (2, 0, 17), (2, 0, 20)]
+29|A 3 [(0, 0, 0), (2, 5, 0), (2, 8, 0)]
+13|F 12 [(0, 1, 1), (0, 1, 21), (0, 1, 27), (0, 12, 2), (0, 12, 8), (0, 12, 28), (2, 1, 2), (2, 1, 8), (2, 1, 28), (2, 12, 1), (2, 12, 21), (2, 12, 27)]
+29|F 12 [(0, 1, 1), (0, 2, 28), (0, 6, 1), (0, 7, 28), (0, 11, 1), (0, 12, 28), (2, 1, 28), (2, 2, 1), (2, 6, 28), (2, 7, 1), (2, 11, 28), (2, 12, 1)]
+377|F 4 [(0, 1, 1), (0, 12, 28), (2, 1, 28), (2, 12, 1)]
+Signed and unsigned exact Jacobi tests 244
+
+[benchmark_trace_axis]
+93 terms, bidegree (16, 10), order 135, leading coefficient 5 modulo 29. Linear part -62613266945202820606427242471743805801753067529744876821*(9A+R).
+3375e <= 16b+1048. At b=739: e <= 3.
+
+[benchmark_trace_739_disks]
+394 terms, total degree 37, 370 rational-chart samples mod 29^739, height bound 219 bits below the modulus.
+394 terms, total degree 31, 370 rational-chart samples mod 29^739, height bound 630 bits below the modulus.
+All signed integral trace rows at b=739 satisfy 29^2 ∤ F.
+
+[benchmark_trace_annulus]
+Exact negative and positive controls have an integral first coordinate and reduced second denominators 5^5 and 3^5.
+Exact fifth-order expansions, 55 general word controls, 1,624 annulus classes, four lifts modulo 29^751, and two rational exact trace witnesses passed.
+
+All 55 arithmetic checks passed.

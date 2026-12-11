@@ -44,7 +44,38 @@ theorem gap {p x k : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p) (hx : 0 < x) (hk : 1 < 
   exact ⟨h,lt_of_lt_of_le (by nlinarith only [hsq,hbig] : p^4 < k^3)
     (Nat.pow_le_pow_left hprod 3)⟩
 
+private theorem binomial_first_order (n : ℕ) (a p : ℤ) :
+    ∃ z : ℤ, (1+a*p^2)^n = 1+(n : ℤ)*a*p^2+z*p^4 := by
+  induction n with
+  | zero => exact ⟨0, by simp⟩
+  | succ n ih =>
+    obtain ⟨z, hz⟩ := ih
+    refine ⟨z+(n : ℤ)*a^2+z*a*p^2, ?_⟩
+    rw [pow_succ, hz, Nat.cast_succ]
+    ring
+
+/-- The first two nonconstant terms of the Fermat power at a square hit.
+The fourth-modulus congruence uses only the displayed integer identities. -/
+theorem square_hit_mod_fourth (h : ℕ) (p s u : ℤ)
+    (hp : p = 4*(h : ℤ)+1) (hhit : u^2+1 = 2*s*p^2) :
+    Int.ModEq (p^4) (u^(4*h)) (1+s*p^2-s*p^3) := by
+  have hneg : u^2 = -(1+(-2*s)*p^2) := by linear_combination hhit
+  have hfour : u^4 = (1+(-2*s)*p^2)^2 := by
+    calc
+      u^4 = (u^2)^2 := by ring
+      _ = (1+(-2*s)*p^2)^2 := by rw [hneg]; ring
+  have heven : u^(4*h) = (1+(-2*s)*p^2)^(2*h) := by
+    rw [pow_mul, hfour, ← pow_mul]
+  obtain ⟨z, hz⟩ := binomial_first_order (2*h) (-2*s) p
+  apply Int.modEq_iff_dvd.mpr
+  refine ⟨-z, ?_⟩
+  rw [heven, hz, hp]
+  push_cast
+  ring
+
 end BenchmarkSquareHit
 
 #print axioms BenchmarkSquareHit.square_neighbor
 #print axioms BenchmarkSquareHit.gap
+
+#print axioms BenchmarkSquareHit.square_hit_mod_fourth

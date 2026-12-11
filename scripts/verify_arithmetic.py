@@ -1,6 +1,6 @@
 """Replay the numerical checks accompanying the arithmetic notes.
 
-Run with Python 3.11+, NumPy and PARI/GP 2.15+. Set GP for a non-default executable.
+Requires Python 3.11+, NumPy, a C17 compiler and PARI/GP 2.15+.
 """
 import os
 from pathlib import Path
@@ -18,14 +18,15 @@ def main():
     version = subprocess.run([gp, "--version-short"], capture_output=True, text=True, check=True)
     print(f"PARI/GP {(version.stdout or version.stderr).strip()}", flush=True)
     sentinel = "REPLAY COMPLETE"
-    for name in ("ramified_twist", "twist_congruences", "oldforms", "pell_units",
+    gp_checks = ("ramified_twist", "twist_congruences", "oldforms", "pell_units",
                  "mordell_conductors", "squarefree_degree", "semistable_primes", "frey_hall", "brandt_575",
                  "benchmark_selmer_local", "benchmark_redei", "benchmark_base_change", "tamagawa_shifts",
                  "cm_odd_torsion", "inert_euler_factors", "moving_primes", "moving_square_primes",
                  "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits", "moving_ring",
                  "two_twist_local", "benchmark_sparse_digits", "benchmark_real_coordinate_conic",
                  "benchmark_frey_degree", "benchmark_digit_curves", "benchmark_thirteen_words",
-                 "benchmark_trace_exterior", "benchmark_prime_483"):
+                 "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control")
+    for name in gp_checks:
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -34,15 +35,18 @@ def main():
             sys.exit(f"{name} failed\n{result.stdout}{result.stderr}")
         report = result.stdout.removesuffix(sentinel + "\n").rstrip()
         print(f"\n[{name}]\n{report}", flush=True)
-    for name in ("quartic_polarizations", "prime_support", "benchmark_orders", "split_prime_laplacian",
+    python_checks = ("quartic_polarizations", "prime_support", "benchmark_orders", "split_prime_laplacian",
                  "split_prime_rectangles", "first_mirror_depth", "gaussian_prime_square",
                  "benchmark_support_sieve", "benchmark_row_gaps", "benchmark_pell_periods",
                  "benchmark_sparse_positions", "benchmark_pell_orientations", "gaussian_unit_shifts",
                  "benchmark_first_pell_remainder", "benchmark_middle_continuant", "benchmark_shared_words",
-                 "benchmark_trace_fibers", "benchmark_trace_483"):
+                 "benchmark_trace_fibers", "benchmark_trace_483", "benchmark_appell_words",
+                 "benchmark_appell_fibers", "benchmark_exterior_units", "benchmark_trace_reciprocity",
+                 "benchmark_trace_axis", "benchmark_trace_739_disks", "benchmark_trace_annulus")
+    for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
-    print("\nAll forty-seven arithmetic checks passed.", flush=True)
+    print(f"\nAll {len(gp_checks) + len(python_checks)} arithmetic checks passed.", flush=True)
 
 
 if __name__ == "__main__":
