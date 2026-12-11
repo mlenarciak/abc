@@ -819,4 +819,15 @@ F_1009 local elimination at n=3: z^19, tau^15, 97 integral shifts.
 F_1009 local elimination at n=4: z^33, tau^19, 261 integral shifts.
 F_1009 local elimination at n=5: z^51, tau^23, 551 integral shifts.
 
-All 88 arithmetic checks passed.
+[endpoint_squareclasses]
+two-row and matrix weight checks passed
+formal square-root series through degree 32
+same-kernel off-branch control 2550978805513307255 5353861889688746491
+Levels 1 through 256, selected rows 205.
+Rank 825/825 including [2, 3, 11, 13, 29], using 865 primes through 12391.
+
+[two_norms]
+Norm pairs 3931, primitive sums 1965, outer charts 1429.
+Small repeated factors [(3, 25)], progression exponents [227, 483, 739, 995].
+
+All 90 arithmetic checks passed.

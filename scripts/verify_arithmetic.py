@@ -53,7 +53,8 @@ def main():
                  "benchmark_483_seventh_power", "benchmark_483_quartic_kernel", "benchmark_739_root_characters",
                  "benchmark_739_surviving_orientations", "benchmark_cofactor_directions", "benchmark_normalized_returns",
                  "pell_quartic", "split_character_matrix", "quadratic_norm_gap", "endpoint_quartic_gcd",
-                 "endpoint_sparse_multiples", "supported_trace_roots", "pell_boundary")
+                 "endpoint_sparse_multiples", "supported_trace_roots", "pell_boundary",
+                 "endpoint_squareclasses", "two_norms")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
