@@ -1,4 +1,5 @@
 import PellLucasSymbols
+import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
@@ -65,32 +66,86 @@ theorem S_index_mod {n g : ℕ} (hg : g ∣ u ^ 2 + 1) (hn : 0 < n) :
   rw [← S_cast, Int.cast_natCast] at h
   simpa using h
 
-/-- At a prime whose square divides the radicand, the prime-index
-coefficient contains exactly one copy of that prime. -/
-theorem valuation_one {p : ℕ} (hp : p.Prime) (hd : p ^ 2 ∣ u ^ 2 + 1) :
-    p ∣ S u p ∧ ¬ p ^ 2 ∣ S u p := by
-  have hmod := S_index_mod u hd hp.pos
-  have hpp := dvd_pow_self p (by decide : 2 ≠ 0)
-  have hc : u.Coprime p := by
-    apply Nat.Coprime.of_dvd_right (hpp.trans hd)
-    apply Nat.Coprime.of_dvd_left (dvd_pow_self u (by decide : 2 ≠ 0))
-    simp [Nat.coprime_self_add_right]
-  refine ⟨(hmod.dvd_iff hpp).mpr (dvd_mul_right _ _), ?_⟩
-  intro h
-  have h' := (hmod.dvd_iff (dvd_refl _)).mp h
-  rw [pow_two p] at h'
-  exact hp.coprime_iff_not_dvd.mp (hc.symm.pow_right _)
-    (Nat.dvd_of_mul_dvd_mul_left hp.pos h')
+private theorem rise {R : Type*} [CommRing R] (x : R) (n : ℕ)
+    (hx : x = (u : R)) (hn : (x ^ 2 + 1) ^ 2 = 0) (hu : IsUnit x) :
+    x ^ 2 * (X u n : R) = x ^ n * (x ^ 2 + (n.choose 2 : R) * (x ^ 2 + 1)) ∧
+    x ^ 3 * (Y u n : R) = x ^ n * (n * x ^ 2 + (n.choose 3 : R) * (x ^ 2 + 1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [X_succ, Y_succ, Nat.choose_succ_succ n 1, Nat.choose_succ_succ n 2, show n.choose 1 = n by simp]
+    push_cast
+    rw [← hx, pow_succ x n]
+    constructor
+    · apply hu.mul_right_inj.mp
+      linear_combination x ^ 2 * ih.1 + (x ^ 2 + 1) * ih.2 +
+        (n.choose 3 : R) * x ^ n * hn
+    · linear_combination x * ih.1 + x * ih.2
 
-theorem prime_index_nonsquare {p : ℕ} (hp : p.Prime) (hd : p ^ 2 ∣ u ^ 2 + 1) :
+private theorem index_mod_four {p : ℕ} (hp : p.Prime) (ho : Odd p) (hd : p ∣ u ^ 2 + 1) :
+    p % 4 = 1 := by
+  apply one_mod_four u hp ho
+  exact ((S_index_mod u hd hp.pos).dvd_iff (dvd_refl _)).mpr (dvd_mul_right _ _)
+
+/-- For every odd p | u²+1, the coefficient S_p is p mod p². -/
+theorem prime_index_congruence {p : ℕ} (hp : p.Prime) (ho : Odd p) (hd : p ∣ u ^ 2 + 1) :
+    S u p ≡ p [MOD p ^ 2] := by
+  let R := ZMod (p ^ 2)
+  let x := (u : R)
+  have he : x ^ 2 + 1 = ((u ^ 2 + 1 : ℕ) : R) := by simp [x]
+  have hn : (x ^ 2 + 1) ^ 2 = 0 := by
+    rw [he, ← Nat.cast_pow]
+    exact (ZMod.natCast_eq_zero_iff _ _).mpr (pow_dvd_pow_of_dvd hd 2)
+  have hu : IsUnit x := by
+    apply IsUnit.of_mul_eq_one (-x * (1 + (x ^ 2 + 1)))
+    linear_combination -hn
+  have hp4 := index_mod_four u hp ho hd
+  have hc : p ∣ p.choose 3 := hp.dvd_choose_self (by decide) (by have := hp.two_le; omega)
+  have hzero : (p.choose 3 : R) * (x ^ 2 + 1) = 0 := by
+    rw [he, ← Nat.cast_mul]
+    exact (ZMod.natCast_eq_zero_iff _ _).mpr (by rw [pow_two]; exact mul_dvd_mul hc hd)
+  have ht := (rise u x p rfl hn hu).2
+  rw [hzero, add_zero, ← S_cast, Int.cast_natCast] at ht
+  have hferm : x ^ (p - 1) * p = (p : R) := by
+    letI : Fact p.Prime := ⟨hp⟩
+    have hu0 : (u : ZMod p) ≠ 0 := by
+      intro h
+      have hpu := (ZMod.natCast_eq_zero_iff _ _).mp h
+      exact hp.not_dvd_one ((Nat.dvd_add_iff_right (dvd_pow hpu (by decide : 2 ≠ 0))).mpr hd)
+    have hcon : u ^ (p - 1) ≡ 1 [MOD p] := (ZMod.natCast_eq_natCast_iff _ _ _).mp
+      (by rw [Nat.cast_pow, Nat.cast_one, ZMod.pow_card_sub_one_eq_one hu0])
+    have h := hcon.mul_right' p
+    rw [one_mul, ← pow_two] at h
+    simpa [x] using (ZMod.natCast_eq_natCast_iff _ _ _).mpr h
+  apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+  apply (hu.pow 3).mul_right_inj.mp
+  rw [ht]
+  calc
+    _ = x ^ 3 * (x ^ (p - 1) * p) := by
+      nth_rw 1 [← pow_sub_one_mul hp.ne_zero x]
+      ring
+    _ = _ := by rw [hferm]
+
+/-- For an odd prime dividing the radicand the prime-index
+coefficient contains exactly one copy of that prime. -/
+theorem valuation_one {p : ℕ} (hp : p.Prime) (ho : Odd p) (hd : p ∣ u ^ 2 + 1) :
+    p ∣ S u p ∧ ¬ p ^ 2 ∣ S u p := by
+  have he := prime_index_congruence u hp ho hd
+  refine ⟨(he.dvd_iff (dvd_pow_self p (by decide : 2 ≠ 0))).mpr (dvd_refl _), ?_⟩
+  intro h
+  have hh := Nat.le_of_dvd hp.pos ((he.dvd_iff (dvd_refl _)).mp h)
+  have := hp.two_le
+  nlinarith
+
+theorem prime_index_nonsquare {p : ℕ} (hp : p.Prime) (ho : Odd p) (hd : p ∣ u ^ 2 + 1) :
     ¬ IsSquare (S u p) := by
-  obtain ⟨h, h'⟩ := valuation_one u hp hd
+  obtain ⟨h, h'⟩ := valuation_one u hp ho hd
   rintro ⟨z, he⟩
   rw [he] at h h'
   have hz : p ∣ z := (hp.dvd_mul.mp h).elim id id
   exact h' (by rw [pow_two]; exact mul_dvd_mul hz hz)
 
-private theorem eval_coeff {F : Type*} [Field F] {w : F}
+theorem eval_coeff {F : Type*} [Field F] {w : F}
     (hw : w ^ 2 = (u : F) ^ 2 + 1) (k : ℕ) :
     ((u : F) + w) ^ k = (X u k : F) + (Y u k : F) * w := by
   induction k with
@@ -100,7 +155,7 @@ private theorem eval_coeff {F : Type*} [Field F] {w : F}
     push_cast
     linear_combination (Y u k : F) * hw
 
-private theorem rank_iff {q : ℕ} (qo : Odd q) {F : Type*} [Field F] [CharP F q]
+theorem rank_iff {q : ℕ} (qo : Odd q) {F : Type*} [Field F] [CharP F q]
     {w : F} (hw : w ^ 2 = (u : F) ^ 2 + 1) (hw0 : w ≠ 0)
     (hb : (u : F) - w ≠ 0) (k : ℕ) :
     orderOf (((u : F) + w) / (u - w)) ∣ k ↔ q ∣ S u k := by
@@ -165,7 +220,7 @@ theorem rank_at_prime {q : ℕ} (hq : q.Prime) (qo : Odd q) (hd : ¬q ∣ u ^ 2 
   have ⟨ha, hb⟩ := mul_ne_zero_iff.mp hne
   exact ⟨_, frobenius_rank u hw ha hb, rank_iff u qo hw hw0 hb⟩
 
-private theorem full_power {d p h a : ℕ} (hp : p.Prime) (hd : d ∣ h * p)
+theorem full_power {d p h a : ℕ} (hp : p.Prime) (hd : d ∣ h * p)
     (hnd : ¬d ∣ h) (ha : p ^ a ∣ h * p) : p ^ a ∣ d := by
   obtain ⟨k, hk⟩ := hd
   have hc : p.Coprime k := by
@@ -191,7 +246,7 @@ theorem rank_last_step {q p h a : ℕ} (hp : p.Prime) (hq : q.Prime)
   have hpow := full_power hp ((hr _).mpr hd) (mt (hr _).mp hq1) ha
   exact ⟨one_mod_four u hq hn hd, hside.imp (dvd_trans hpow) (dvd_trans hpow)⟩
 
-private theorem lower_bound {q P : ℕ} (hq : q.Prime) (h4 : q % 4 = 1) (ho : Odd P)
+theorem lower_bound {q P : ℕ} (hq : q.Prime) (h4 : q % 4 = 1) (ho : Odd P)
     (hside : P ∣ q - 1 ∨ P ∣ q + 1) :
     (4 * P + 1 ≤ q ∨ q = 2 * P - 1) := by
   have hq2 := hq.two_le
@@ -226,14 +281,14 @@ theorem last_step_away {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hne : q ≠ p)
 the complete index p-part. The stronger lower bound below needs
 a product argument over the primes of the quotient. -/
 theorem exterior_last_step {p a h : ℕ} (hp : p.Prime) (ho : Odd p) (hh : Odd h)
-    (hd : p ^ 2 ∣ u ^ 2 + 1) (ha : p ^ a ∣ h * p) :
+    (hd : p ∣ u ^ 2 + 1) (ha : p ^ a ∣ h * p) :
     ∃ q : ℕ, q.Prime ∧ q ∣ S u (h * p) ∧ Odd ((S u (h * p)).factorization q) ∧
       ¬q ∣ (u ^ 2 + 1) * S u h ^ 2 ∧ q % 4 = 1 ∧
       (p ^ a ∣ q - 1 ∨ p ^ a ∣ q + 1) ∧ (4 * p ^ a + 1 ≤ q ∨ q = 2 * p ^ a - 1) := by
-  have hm : p ^ 2 ∣ tracePart u h ^ 2 + 1 := by
+  have hm : p ∣ tracePart u h ^ 2 + 1 := by
     rw [norm_odd u hh]
     exact dvd_mul_of_dvd_left hd _
-  obtain ⟨q, hq, hqH, hqe, hv⟩ := exterior_prime _ ho (prime_index_nonsquare _ hp hm)
+  obtain ⟨q, hq, hqH, hqe, hv⟩ := exterior_prime _ ho (prime_index_nonsquare _ hp ho hm)
   rw [norm_odd u hh] at hqe
   have hqY : ¬q ∣ S u h :=
     fun hy => hqe (dvd_mul_of_dvd_right (dvd_pow hy (by decide : 2 ≠ 0)) _)
@@ -248,21 +303,14 @@ theorem exterior_last_step {p a h : ℕ} (hp : p.Prime) (ho : Odd p) (hh : Odd h
     Nat.factorization_eq_zero_of_not_dvd hqY, zero_add]
   exact hv
 
-private theorem quotient_one {p : ℕ} (hp : p.Prime) (hd : p ^ 2 ∣ u ^ 2 + 1)
+theorem quotient_one {p : ℕ} (hp : p.Prime) (ho : Odd p) (hd : p ∣ u ^ 2 + 1)
     {w : ℕ} (hw : S u p = p * w) : (w : ZMod p) = 1 := by
-  letI : Fact p.Prime := ⟨hp⟩
-  have he := S_index_mod u hd hp.pos
-  rw [hw, pow_two p] at he
-  have hc := (ZMod.natCast_eq_natCast_iff _ _ _).mpr (Nat.ModEq.mul_left_cancel' hp.ne_zero he)
-  rw [Nat.cast_pow] at hc
-  have hu : (u : ZMod p) ≠ 0 := by
-    intro hz
-    have hu := (ZMod.natCast_eq_zero_iff _ _).mp hz
-    have hpp := (dvd_pow_self p (by decide : 2 ≠ 0)).trans hd
-    exact hp.not_dvd_one ((Nat.dvd_add_iff_right (dvd_pow hu (by decide : 2 ≠ 0))).mpr hpp)
-  exact hc.trans (ZMod.pow_card_sub_one_eq_one hu)
+  have he := prime_index_congruence u hp ho hd
+  rw [hw, pow_two] at he
+  have he' : p * w ≡ p * 1 [MOD p * p] := by simpa using he
+  simpa using (ZMod.natCast_eq_natCast_iff _ _ _).mpr (Nat.ModEq.mul_left_cancel' hp.ne_zero he')
 
-private theorem side_sign {p q P : ℕ} (hq : q.Prime) (hP : p ∣ P)
+theorem side_sign {p q P : ℕ} (hq : q.Prime) (hP : p ∣ P)
     (hs : P ∣ q - 1 ∨ P ∣ q + 1) :
     (q : ZMod p) = 1 ∨ (q : ZMod p) = -1 := by
   rcases hs with hs | hs
@@ -299,11 +347,11 @@ theorem second_negative {p w q : ℕ} (hp : p.Prime) (ho : Odd p) (hw : w ≠ 0)
       have hev := Nat.not_odd_iff_even.mp hnot
       rw [hh, hev.neg_one_pow]
 
-/-- For every odd multiple n of a prime p whose square divides u²+1,
+/-- For every odd multiple n of a prime p dividing u²+1,
 there is an odd-valuation divisor of S u n outside the radicand and
 the preceding p-layer, of size at least 4 times the p-part of n plus 1. -/
 theorem large_exterior_prime {p n : ℕ} (hp : p.Prime) (hn : Odd n)
-    (hd : p ^ 2 ∣ u ^ 2 + 1) (hpn : p ∣ n) :
+    (hd : p ∣ u ^ 2 + 1) (hpn : p ∣ n) :
     ∃ q : ℕ, q.Prime ∧ q ∣ S u n ∧ Odd ((S u n).factorization q) ∧
       ¬q ∣ (u ^ 2 + 1) * S u (n / p) ^ 2 ∧ q % 4 = 1 ∧
       (p ^ n.factorization p ∣ q - 1 ∨ p ^ n.factorization p ∣ q + 1) ∧
@@ -315,7 +363,7 @@ theorem large_exterior_prime {p n : ℕ} (hp : p.Prime) (hn : Odd n)
   have he : h * p = n := Nat.div_mul_cancel hpn
   have ho : Odd p := hn.of_dvd_nat hpn
   have hh : Odd h := (Nat.odd_mul.mp (he.symm ▸ hn : Odd (h * p))).1
-  have hm : p ^ 2 ∣ v ^ 2 + 1 := by
+  have hm : p ∣ v ^ 2 + 1 := by
     unfold v
     rw [norm_odd u hh]
     exact dvd_mul_of_dvd_left hd _
@@ -324,7 +372,7 @@ theorem large_exterior_prime {p n : ℕ} (hp : p.Prime) (hn : Odd n)
       (hp.pow_dvd_iff_le_factorization hn.pos.ne').mp (by rwa [pow_one])
     exact dvd_pow_self p (Nat.ne_of_gt hpos)
   have ha : p ^ a ∣ h * p := he.symm ▸ Nat.ordProj_dvd n p
-  obtain ⟨hw, hw2⟩ := valuation_one v hp hm
+  obtain ⟨hw, hw2⟩ := valuation_one v hp ho hm
   obtain ⟨w, hw⟩ := hw
   have hw0 : w ≠ 0 := by
     intro hz
@@ -376,8 +424,7 @@ theorem large_exterior_prime {p n : ℕ} (hp : p.Prime) (hn : Odd n)
     exact Or.inl ⟨h, eq_neg_of_add_eq_zero_left he0⟩
   have hns : ¬ IsSquare w := by
     intro hs
-    apply not_square_mul v ho hp.prime.not_isSquare (fun _ _ h => h.trans
-      ((dvd_pow_self p (by decide : 2 ≠ 0)).trans hm)) ho
+    apply not_square_mul v ho hp.prime.not_isSquare (fun _ _ h => h.trans hm) ho
     obtain ⟨z, hz⟩ := hs
     refine ⟨p * z, ?_⟩
     rw [hw, hz]
@@ -390,12 +437,13 @@ theorem large_exterior_prime {p n : ℕ} (hp : p.Prime) (hn : Odd n)
     exact ⟨r, Nat.prime_of_mem_primeFactors hr, hrd, hrf.symm ▸ hvr, hre, hr4, hrs, hl⟩
   rcases hlarge q hqm hqv with ⟨hqq', hqs⟩ | hl
   · obtain ⟨r, hr, hrq, _, hrv⟩ :=
-      second_negative hp ho hw0 (quotient_one v hp hm hw) hall hqm hqv hqs
+      second_negative hp ho hw0 (quotient_one v hp ho hm hw) hall hqm hqv hqs
     exact ⟨r, hr, hrv, (hlarge r hr hrv).resolve_left (fun h => hrq (h.1.trans hqq'.symm))⟩
   · exact ⟨q, hqm, hqv, hl⟩
 
 end PellLucasSymbols
 
+#print axioms PellLucasSymbols.prime_index_congruence
 #print axioms PellLucasSymbols.rank_at_prime
 #print axioms PellLucasSymbols.exterior_last_step
 #print axioms PellLucasSymbols.large_exterior_prime

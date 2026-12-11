@@ -1,113 +1,117 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   106
+Modules:   110
 ========================================================================
-[01/106] OK  BenchmarkDescent (18.7s)
-[02/106] OK  BenchmarkTorusBinomial (19.5s)
-[03/106] OK  BenchmarkSquareHit (20.5s)
-[04/106] OK  BenchmarkRedeiPeriod (22.4s)
-[05/106] OK  BalancedPadicLattice (28.4s)
-[06/106] OK  BenchmarkPellSevenSieve (30.1s)
-[07/106] OK  CyclotomicAddition (13.7s)
-[08/106] OK  BennettSkinnerFrey (16.9s)
-[09/106] OK  DescentAlgebra (13.4s)
-[10/106] OK  Exponents (13.3s)
-[11/106] OK  FirstMirrorDigit (13.3s)
-[12/106] OK  FirstLinearHensel (18.9s)
-[13/106] OK  FirstPellRemainder (13.5s)
-[14/106] OK  FreshFactor (20.2s)
-[15/106] OK  CyclotomicOrder (35.6s)
-[16/106] OK  GaussianEqualNorm (16.0s)
-[17/106] OK  FreyTransfer (22.1s)
-[18/106] OK  GaussianPellOrientations (13.5s)
-[19/106] OK  GaussianNinthCertificate (28.3s)
-[20/106] OK  HeightLowerBoundED (16.7s)
-[21/106] OK  Iut.Abc.Classical (14.3s)
-[22/106] OK  IsogenySieve (25.8s)
-[23/106] OK  LocalObstruction (14.2s)
-[24/106] OK  GaussianPade (46.1s)
-[25/106] OK  MordellQCurve (16.2s)
-[26/106] OK  MovingPrimeQuarter (14.0s)
-[27/106] OK  OddPrimeSupport (14.2s)
-[28/106] OK  Cubic (26.8s)
-[29/106] OK  OddQuarticMultiples (16.4s)
-[30/106] OK  OddSumTransfer (20.9s)
-[31/106] OK  OldPacket (13.4s)
-[32/106] OK  MovingQuarterBound (20.4s)
-[33/106] OK  PellAppellWords (18.9s)
-[34/106] OK  PellIndex (14.3s)
-[35/106] OK  Budget (22.8s)
-[36/106] OK  PellDigitCurves (20.5s)
-[37/106] OK  PellLucasSymbols (16.2s)
-[38/106] OK  PellTowerCenters (14.4s)
-[39/106] OK  PellMiddleContinuant (22.5s)
-[40/106] OK  PellLucasRank (16.4s)
-[41/106] OK  BenchmarkFourSeventeenths (43.4s)
-[42/106] OK  PowerPairs (16.8s)
-[43/106] OK  PellTwoPositions (25.5s)
-[44/106] OK  PrescribedFactor (13.4s)
-[45/106] OK  PrimeExteriorUnits (12.8s)
-[46/106] OK  PellTraceSquareClass (44.7s)
-[47/106] OK  BalancedPower (14.8s)
-[48/106] OK  PrimeSquareRelations (16.8s)
-[49/106] OK  PrimitiveMonodromy (13.1s)
-[50/106] OK  PrimeSupport (18.3s)
-[51/106] OK  PythagoreanABCEndpoint (16.1s)
-[52/106] OK  GaussianPellTower (158.7s)
-[53/106] OK  CarrierABC (35.7s)
-[54/106] OK  PythagoreanABCTransfer (19.5s)
-[55/106] OK  QuarticBenchmark (21.7s)
-[56/106] OK  PellTraceInterpolation (48.0s)
-[57/106] OK  QuarticForm (18.4s)
-[58/106] OK  PellTraceCube (52.1s)
-[59/106] OK  PythagoreanABC (17.8s)
-[60/106] OK  RamifiedTwist (18.4s)
-[61/106] OK  RationalSlice (17.7s)
-[62/106] OK  PellThirteenWords (77.9s)
-[63/106] OK  RebalancedGlobalCount (22.4s)
-[64/106] OK  PellTraceExterior (26.2s)
-[65/106] OK  CuspConsecutiveABC (23.2s)
-[66/106] OK  ReducedRegulatorThreshold (21.6s)
-[67/106] OK  Scalar (26.8s)
-[68/106] OK  SUnitSquareCurves (33.2s)
-[69/106] OK  SelmerDepth (26.0s)
-[70/106] OK  Restricted (41.8s)
-[71/106] OK  SharedPellWords (27.9s)
-[72/106] OK  SeedDenominator (39.8s)
-[73/106] OK  TraceAxisCertificate (19.8s)
-[74/106] OK  SplitSextic (29.8s)
-[75/106] OK  TraceTwo (20.0s)
-[76/106] OK  ShimuraDegree (36.7s)
-[77/106] OK  SquareSlice (39.4s)
-[78/106] OK  IsogenyDenominator (29.7s)
-[79/106] OK  GroupDouble (15.9s)
-[80/106] OK  TransferPairs (21.7s)
-[81/106] OK  SplitABC (27.4s)
-[82/106] OK  Triangle (31.4s)
-[83/106] OK  WeightedCountingGap (27.0s)
-[84/106] OK  Transfer (33.6s)
-[85/106] OK  TriangleStep (31.5s)
-[86/106] OK  TriangleForward (35.5s)
-[87/106] OK  FareyStar (29.5s)
-[88/106] OK  InteriorABC (24.5s)
-[89/106] OK  WeightedOctic (20.3s)
-[90/106] OK  Reverse (22.6s)
-[91/106] OK  Pythagorean (26.3s)
-[92/106] OK  Equivalence (15.3s)
-[93/106] OK  NewtonOctic (17.7s)
-[94/106] OK  DeepTransfer (44.2s)
-[95/106] OK  TriangleKernel (24.1s)
-[96/106] OK  PullbackRadical (17.1s)
-[97/106] OK  WeightedDefs (19.5s)
-[98/106] OK  Forward (31.2s)
-[99/106] OK  WeightedFinite (30.5s)
-[100/106] OK  WeightedExample (30.8s)
-[101/106] OK  MovingPrimeBounds (32.5s)
-[102/106] OK  WeightedReverse (36.4s)
-[103/106] OK  WeightedReverseHeight (26.3s)
-[104/106] OK  MovingSquarePrimes (16.3s)
-[105/106] OK  WeightedForward (56.9s)
-[106/106] OK  WeightedEndpoint (14.2s)
+[01/110] OK  BenchmarkDescent (13.6s)
+[02/110] OK  BenchmarkTorusBinomial (13.8s)
+[03/110] OK  BenchmarkSquareHit (15.5s)
+[04/110] OK  BenchmarkRedeiPeriod (17.2s)
+[05/110] OK  BalancedPadicLattice (24.0s)
+[06/110] OK  BenchmarkPellSevenSieve (24.3s)
+[07/110] OK  CyclotomicAddition (13.7s)
+[08/110] OK  BennettSkinnerFrey (16.8s)
+[09/110] OK  DescentAlgebra (14.4s)
+[10/110] OK  CyclotomicOrder (20.9s)
+[11/110] OK  Exponents (13.0s)
+[12/110] OK  FirstMirrorDigit (12.2s)
+[13/110] OK  FirstPellRemainder (13.6s)
+[14/110] OK  FirstLinearHensel (20.0s)
+[15/110] OK  FreshFactor (17.2s)
+[16/110] OK  GaussianEqualNorm (13.0s)
+[17/110] OK  GaussianPellOrientations (11.3s)
+[18/110] OK  FreyTransfer (22.8s)
+[19/110] OK  HeightLowerBoundED (21.0s)
+[20/110] OK  GaussianNinthCertificate (31.8s)
+[21/110] OK  Iut.Abc.Classical (21.0s)
+[22/110] OK  IsogenySieve (27.8s)
+[23/110] OK  LocalObstruction (15.1s)
+[24/110] OK  MordellQCurve (17.6s)
+[25/110] OK  GaussianPade (51.4s)
+[26/110] OK  MovingPrimeQuarter (13.4s)
+[27/110] OK  OddPrimeSupport (13.6s)
+[28/110] OK  OddQuarticMultiples (16.3s)
+[29/110] OK  Cubic (26.3s)
+[30/110] OK  OldPacket (13.0s)
+[31/110] OK  OddSumTransfer (20.2s)
+[32/110] OK  MovingQuarterBound (19.6s)
+[33/110] OK  PellAppellWords (15.8s)
+[34/110] OK  Budget (21.4s)
+[35/110] OK  PellIndex (15.2s)
+[36/110] OK  PellDigitCurves (18.4s)
+[37/110] OK  PellLucasSymbols (18.9s)
+[38/110] OK  PellTowerCenters (16.7s)
+[39/110] OK  PellMiddleContinuant (23.2s)
+[40/110] OK  PellLucasRank (20.1s)
+[41/110] OK  BenchmarkFourSeventeenths (47.2s)
+[42/110] OK  PowerPairs (15.1s)
+[43/110] OK  PellTwoPositions (22.0s)
+[44/110] OK  PrescribedFactor (12.4s)
+[45/110] OK  PrimeExteriorUnits (11.6s)
+[46/110] OK  PellTraceSquareClass (44.8s)
+[47/110] OK  BalancedPower (14.5s)
+[48/110] OK  PrimeSquareRelations (17.0s)
+[49/110] OK  PrimitiveMonodromy (12.4s)
+[50/110] OK  PrimeSupport (17.6s)
+[51/110] OK  ProjectiveCharacterEnergy (16.4s)
+[52/110] OK  CarrierABC (29.5s)
+[53/110] OK  GaussianPellTower (164.9s)
+[54/110] OK  PythagoreanABCEndpoint (11.4s)
+[55/110] OK  PellTraceInterpolation (35.0s)
+[56/110] OK  PythagoreanABCTransfer (13.5s)
+[57/110] OK  PellTraceCube (40.4s)
+[58/110] OK  QuarticBenchmark (13.7s)
+[59/110] OK  QuarticForm (12.2s)
+[60/110] OK  RamifiedTwist (10.6s)
+[61/110] OK  PythagoreanABC (11.2s)
+[62/110] OK  PellThirteenWords (60.1s)
+[63/110] OK  RationalSlice (11.9s)
+[64/110] OK  PellTraceExterior (16.4s)
+[65/110] OK  ReducedRegulatorThreshold (12.0s)
+[66/110] OK  RebalancedGlobalCount (15.0s)
+[67/110] OK  CuspConsecutiveABC (13.4s)
+[68/110] OK  Scalar (11.9s)
+[69/110] OK  SUnitSquareCurves (16.2s)
+[70/110] OK  Restricted (20.1s)
+[71/110] OK  SelmerDepth (12.6s)
+[72/110] OK  SharedPellWords (17.6s)
+[73/110] OK  SeedDenominator (21.5s)
+[74/110] OK  SplitCharacterSubgroup (12.7s)
+[75/110] OK  SplitSextic (18.9s)
+[76/110] OK  TraceAxisCertificate (11.7s)
+[77/110] OK  ShimuraDegree (24.7s)
+[78/110] OK  PellLucasPrime (14.6s)
+[79/110] OK  SquareSlice (25.9s)
+[80/110] OK  IsogenyDenominator (18.0s)
+[81/110] OK  TraceTwo (12.7s)
+[82/110] OK  SplitABC (17.6s)
+[83/110] OK  PellLucasSupported (11.8s)
+[84/110] OK  TransferPairs (15.9s)
+[85/110] OK  GroupDouble (11.9s)
+[86/110] OK  Triangle (21.9s)
+[87/110] OK  Transfer (22.8s)
+[88/110] OK  InteriorABC (16.5s)
+[89/110] OK  FareyStar (18.9s)
+[90/110] OK  TriangleForward (22.0s)
+[91/110] OK  TriangleStep (17.3s)
+[92/110] OK  WeightedCountingGap (13.9s)
+[93/110] OK  Reverse (15.5s)
+[94/110] OK  WeightedOctic (13.0s)
+[95/110] OK  Equivalence (13.1s)
+[96/110] OK  Pythagorean (18.6s)
+[97/110] OK  NewtonOctic (13.8s)
+[98/110] OK  PullbackRadical (18.0s)
+[99/110] OK  DeepTransfer (36.9s)
+[100/110] OK  TriangleKernel (24.4s)
+[101/110] OK  Forward (16.3s)
+[102/110] OK  WeightedDefs (12.1s)
+[103/110] OK  WeightedFinite (17.2s)
+[104/110] OK  WeightedExample (17.4s)
+[105/110] OK  WeightedReverseHeight (19.2s)
+[106/110] OK  MovingPrimeBounds (19.3s)
+[107/110] OK  WeightedReverse (21.8s)
+[108/110] OK  MovingSquarePrimes (12.6s)
+[109/110] OK  WeightedForward (39.2s)
+[110/110] OK  WeightedEndpoint (10.7s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
@@ -676,10 +680,41 @@ Axiom and compiler output per module (deterministic order):
   replaying PellLucasSymbols
 
 [PellLucasRank]
+  'PellLucasSymbols.prime_index_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellLucasSymbols.rank_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellLucasSymbols.exterior_last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellLucasSymbols.large_exterior_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
   replaying PellLucasRank
+
+[ProjectiveCharacterEnergy]
+  'ProjectiveCharacter.projective_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ProjectiveCharacterEnergy
+
+[SplitCharacterSubgroup]
+  'ProjectiveCharacter.split_subgroup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SplitCharacterSubgroup
+
+[PellLucasPrime]
+  'PellLucasSymbols.split_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.layer_cofactor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.layer_exterior_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_cofactor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_exterior_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_power_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasPrime
+
+[PellLucasSupported]
+  'PellLucasSymbols.layerProduct_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.supported_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.supported_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasSupported
 
 [FirstMirrorDigit]
   'FirstMirrorDigit.polynomial_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -867,4 +902,4 @@ Axiom and compiler output per module (deterministic order):
   replaying WeightedReverseHeight
 
 ========================================================================
-ALL 106 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 514.5s.
+ALL 110 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 423.0s.

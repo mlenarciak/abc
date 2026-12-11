@@ -368,6 +368,21 @@ U = 8827, g = 677, T = 35308, isomorphic = 0
 U = 1, g = 1, T = 956, isomorphic = 1
 All field comparisons passed
 
+[pell_supported]
+Sole witness at U=22, index 25, q=149474313158902788663957221341501
+Sole witness at U=28, index 25, q=18516502030924937923878463818511501
+Sole witness at U=37, index 25, q=4866874306092041425561143527389263001
+Sole witness at U=93, index 25, q=491518575582946646877571867317418236742135001
+Sole witness at U=103, index 25, q=3789475276063247552194447702938432369534579001
+Sole witness at U=108, index 25, q=9778926489733992346593889711069048731754703501
+Multiple witnesses, matched and opposite singleton signs [107, 15, 12]
+U=2, h=5, d=5, lower bound 25, exact ratio 692290189501
+U=3, h=3, d=5, lower bound 25, exact ratio 599676761
+U=8, h=1, d=65, lower bound 4225, exact ratio 2275246019702731585138227718447642121745922699625469613843375186449856077761
+U=8, h=13, d=5, lower bound 25, exact ratio 100686839957267622796318063122857928021981386071351985127672781
+U=8, h=5, d=13, lower bound 169, exact ratio 171574241739139701767455525107280153966210896585888667057037567788994501
+U=2, h=1, d=125, lower bound 244140625, exact ratio 4197010762662585870122528925098478873640815186220492590579494904540039297061
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -738,4 +753,11 @@ Progression, nonsplit p = 233 n = 12349 q = 24697 S_n mod q² = 408 * q
 Planted, both symbols positive p = 3229937 n = 145347165 q = 290694329 S_n mod q² = 94410918 * q
 Positive and negative field criteria, including nonfundamental controls, passed
 
-All 79 arithmetic checks passed.
+[split_character_matrix]
+orders 1140
+matched 121
+opposite 144
+Gram entries 504360
+Both diagonal signs and the q=7 rounding control passed
+
+All 81 arithmetic checks passed.

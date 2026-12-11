@@ -27,7 +27,7 @@ def main():
                  "benchmark_frey_degree", "benchmark_digit_curves", "benchmark_thirteen_words",
                  "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control",
                  "benchmark_kernel_class_group", "benchmark_483_planted_shifts", "benchmark_composite_orders",
-                 "benchmark_pell_torus_orders", "pell_quartic")
+                 "benchmark_pell_torus_orders", "pell_quartic", "pell_supported")
     for name in gp_checks:
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
@@ -51,7 +51,7 @@ def main():
                  "benchmark_483_chebyshev", "benchmark_483_integer_shifts", "benchmark_483_unrestricted_intervals",
                  "benchmark_483_seventh_power", "benchmark_483_quartic_kernel", "benchmark_739_root_characters",
                  "benchmark_739_surviving_orientations", "benchmark_cofactor_directions", "benchmark_normalized_returns",
-                 "pell_quartic")
+                 "pell_quartic", "split_character_matrix")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
