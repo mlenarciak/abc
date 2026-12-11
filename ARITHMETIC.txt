@@ -785,4 +785,20 @@ opposite 144
 Gram entries 504360
 Both diagonal signs and the q=7 rounding control passed
 
-All 83 arithmetic checks passed.
+[quadratic_norm_gap]
+fundamental periods 26
+index-seven cutoff 46
+nontrivial overlaps 111
+power inequalities 37944
+primitive norms 4216
+proper convergents 46
+proper overlaps 2
+supported traces 20
+Nonfundamental overlap counterexample verified
+
+[endpoint_quartic_gcd]
+Endpoint rows, pairs, largest quartic gcd: 60 1770 13586
+Four-row cross-ratio control: [(198370068098042017, 88724790295020347), (140941076075941483, 49492141448132191), (1044016524553690915, 385677638983813493), (1889662981009339813, 682630487672606639)]
+Quartic ideal dimension checks: 66
+
+All 85 arithmetic checks passed.
