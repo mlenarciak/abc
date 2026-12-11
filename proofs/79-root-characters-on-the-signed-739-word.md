@@ -123,7 +123,7 @@ Let \(U=13\cdot29^{739}\), \(N=U^2+1=mP^2\), \(F=1+AR\), \(2t=AF^4+R\), \(m=t^2+
  \prod_{\ell\mid D}(F/\ell)_4=(-1)^{(F-1)/8}.
 \]
 
-In particular, suppose \(F\equiv9\pmod{16}\) and \(F\) is a fourth power at both 5 and 61. Some prime \(\ell>10^6\) with odd valuation in \(N/610\) has \(F\) square and nonfourth modulo \(\ell\). The lower bound follows by the directly replayed trial division on the fixed integer \(N\). This prescribes how \(F\) behaves at a prime of the unknown squarefree kernel.
+In particular, suppose \(F\equiv9\pmod{16}\) and \(F\) is a fourth power at both 5 and 61. Some prime \(\ell>10^6\) with odd valuation in \(N/610\) has \(F\) square and nonfourth modulo \(\ell\). The bound follows by trial division on the fixed integer \(N\). Extended division through \(10^{10}\) strengthens this same witness to \(\ell>10^{10}\). [Extended division at 739](82-orders-on-both-sides-of-a-cofactor-prime.md)
 
 For the proof, \((Q,F)=1\) follows from \(2Q=1+F+A^2F^4\), and \((Q,m)=1\) follows from the norm identity and \((F,m)=1\). At \(\ell\mid D\), both square roots of \(F\) have the same quadratic symbol, since \(\ell\equiv1\pmod4\). Thus \((F/\ell)_4=(Q/\ell)\) and the displayed product is \((Q/(m/2))\). The odd center \(t\) and \(F\equiv1\pmod8\) give \(m/2\equiv1\pmod4\). Quadratic reciprocity and the norm identity give
 

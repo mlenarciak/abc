@@ -350,6 +350,11 @@ b=483, exponent bits 7338717, exact gcd 158974925, (29/(K/G))=-1
 b=739, exponent bits 10395572, exact gcd 305, (29/(K/G))=1
 Every qualifying prime on these rows has order of 29^4 above 1100000 with a prime factor above 10000.
 
+[benchmark_pell_torus_orders]
+b=227, exponent bits 506412, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+b=483, exponent bits 926680, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+b=739, exponent bits 1347721, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -710,4 +715,4 @@ b=739, level 3, squared norm of content 5, first and independent squared lengths
 b=739, level 4, squared norm of content 25, first and independent squared lengths 4957, 46738.
 All twelve return-lattice bases passed direct exponentiation, Gaussian division and exact index.
 
-All 76 arithmetic checks passed.
+All 77 arithmetic checks passed.

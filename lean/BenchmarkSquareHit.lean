@@ -250,6 +250,15 @@ theorem order_factor_dvd_return_gap {G : Type*} [CommGroup G] (a g : G)
     simpa only [← pow_mul, Nat.mul_comm] using second
   exact (coprime.pow_left e).dvd_of_dvd_mul_left (factor.trans (orderOf_dvd_of_pow_eq_one hit))
 
+/-- In the residue field at a prime of the imaginary coordinate, the norm stays nonzero. -/
+theorem gaussian_coordinate_witness_misses_norm {F : Type*} [Field F] (A B X Y : F)
+    (imaginaryPart : B * (X ^ 2 - Y ^ 2) - 2 * A * X * Y = 1)
+    (vanishes : B = 0) : A ^ 2 + B ^ 2 ≠ 0 := by
+  subst B
+  intro normZero
+  have hA : A = 0 := by simpa using normZero
+  simp [hA] at imaginaryPart
+
 /-- The two order-four subgroups can be different on an actual divisor of the 739 row. -/
 theorem mixed_fourth_root_at_739 :
     (11 : ZMod 305) * 169 = 29 ∧ (11 : ZMod 305) ^ 2 = 121 ∧
@@ -282,4 +291,5 @@ end BenchmarkSquareHit
 #print axioms BenchmarkSquareHit.incompatible_sign_exponents
 #print axioms BenchmarkSquareHit.prime_power_outside_order_test
 #print axioms BenchmarkSquareHit.order_factor_dvd_return_gap
+#print axioms BenchmarkSquareHit.gaussian_coordinate_witness_misses_norm
 #print axioms BenchmarkSquareHit.mixed_fourth_root_at_739
