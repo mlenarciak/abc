@@ -336,6 +336,11 @@ At 6358997 the first benchmark square occurs at progression index 410544957613 w
 [benchmark_nonalternating_control]
 Lengths [9, 15], decimal digits of U,p,Q [366, 287, 151], gap valuations at 17,43 [2, 4], residue mod 75400 60697
 
+[benchmark_kernel_class_group]
+Control d=269, h=22: the lifted leading coefficient equals 1009^2.
+483: r=3^1474, exponent bits=803254, leading coefficient = 6 mod 37.
+The projected prime-ideal class above 11 has order divisible by a prime > 1021.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -536,4 +541,28 @@ All signed integral trace rows at b=739 satisfy 29^2 ∤ F.
 Exact negative and positive controls have an integral first coordinate and reduced second denominators 5^5 and 3^5.
 Exact fifth-order expansions, 55 general word controls, 1,624 annulus classes, four lifts modulo 29^751, and two rational exact trace witnesses passed.
 
-All 55 arithmetic checks passed.
+[benchmark_kernel_483]
+Both CRT wraps, inclusive endpoints, a semiprime kernel and a nondividing survivor passed.
+Every integer from 1 through 100000000000000000 was covered. Stage counts: (103826177184, 362309208, 21770971, 0, 0).
+The unrestricted endpoint has 695 digits and the fifth-power residual endpoint has 661.
+Distinct ideal classes in the imaginary quadratic field: at least 92809133.
+
+[benchmark_lift_lattices]
+7,100 signed shell identities passed on the original base and coefficient.
+The 483 norm vectors, boundary at 5^5, odd-factor cutoff and all neighboring digits passed.
+
+[benchmark_weighted_lifts]
+7,100 weighted shells, five oriented 483 divisors and nine exact p^8 lattice minima passed.
+p=5, v_p(lambda/i-2)=7, leading digit=1, least squared length at p^13=37635625
+p=29, v_p(lambda/i-2)=8, leading digit=11, least squared length at p^14=351298036366104241
+p=37, v_p(lambda/i-2)=8, leading digit=20, least squared length at p^14=3719977253831368253
+p=101, v_p(lambda/i-2)=8, leading digit=76, least squared length at p^14=319227077113990345312450
+p=137, v_p(lambda/i-2)=8, leading digit=136, least squared length at p^14=9781447300042621098247553
+p=801037, v_p(lambda/i-2)=8, leading digit=755913, least squared length at p^14=6493869716750812906236665911574988922048135683824969251706880160624265
+
+[benchmark_739_exterior]
+450 Gaussian controls. 31 of 121 supports survive the height.
+Exterior mass >= 21687025977707186036145351122612416606533109. Fourth-power excess > 10^65.
+First-power excess exceeds 1000000. Exact final brackets: 193 positive A values at both signs and 1 signed R values.
+
+All 60 arithmetic checks passed.

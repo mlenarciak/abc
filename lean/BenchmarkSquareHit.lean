@@ -73,9 +73,85 @@ theorem square_hit_mod_fourth (h : ℕ) (p s u : ℤ)
   push_cast
   ring
 
+/-- Clearing the denominator of the neighboring unit gives an exact multiple
+of the square of the half-cofactor. -/
+theorem neighbor_fourth_identity (u K : ℤ) (hu : u^2 + 1 = 2*K) :
+    (u+1)^4 - (1-4*K*u)*(u-1)^4 = 16*u*K^2*(K-2*u+2) := by
+  have h₁ : (u+1)^4 - (u-1)^4 = 16*u*K := by linear_combination 8*u*hu
+  have h₂ : (u-1)^2 = 2*(K-u) := by linear_combination hu
+  have h₃ : (u-1)^4 + 4 = 4*K*(K-2*u+2) := by
+    rw [show (u-1)^4 = ((u-1)^2)^2 by ring, h₂]
+    linear_combination 4*hu
+  linear_combination h₁ + 4*K*u*h₃
+
+/-- An exponent pair in the kernel of evaluation at a square root of -1
+has norm divisible by the modulus. -/
+theorem exponent_norm_dvd {m u r t : ℤ} (hu : m ∣ u^2+1) (hr : m ∣ r+u*t) :
+    m ∣ r^2+t^2 := by
+  obtain ⟨a, ha⟩ := hu
+  obtain ⟨b, hb⟩ := hr
+  refine ⟨a*t^2 + b*(r-u*t), ?_⟩
+  linear_combination t^2*ha + (r-u*t)*hb
+
+/-- The kernel of r+ut is stable under a quarter turn exactly when its slope
+is a square root of -1. -/
+theorem kernel_rotation_iff (m u : ℤ) :
+    (∀ r t : ℤ, m ∣ r+u*t → m ∣ -t+u*r) ↔ m ∣ u^2+1 := by
+  constructor
+  · intro h
+    have hr := h (-u) 1 (by simp)
+    obtain ⟨k, hk⟩ := hr
+    exact ⟨-k, by linear_combination -hk⟩
+  · intro hu r t hr
+    obtain ⟨a, ha⟩ := hu
+    obtain ⟨b, hb⟩ := hr
+    refine ⟨u*b-t*a, ?_⟩
+    linear_combination u*hb - t*ha
+
+/-- Exact defect of the truncated logarithmic slope after clearing 3u. -/
+theorem logarithmic_slope_defect (u K : ℤ) (hu : u^2+1 = 2*K) :
+    (2*K^2+3*K-3)^2+(3*u)^2 = K^2*(4*K^2+12*K-3) := by
+  linear_combination 9*hu
+
+/-- Multiplication by u+(K-1)i clears the first two levels of the
+logarithmic lift. After division by K² the slope modulo K is 2u. -/
+theorem lift_after_gaussian_square (u K x y : ℤ) (hu : u^2+1 = 2*K) :
+    3*u*(u*x-(K-1)*y) + (2*K^2+3*K-3)*((K-1)*x+u*y) =
+      K^2*((1+2*K)*x + 2*u*y) := by
+  linear_combination 3*x*hu
+
+/-- At the next level the residual linear constraint forces a weighted norm
+to be divisible by the modulus. -/
+theorem residual_norm_dvd {m u x y : ℤ} (hu : m ∣ u^2+1) (hx : m ∣ x+2*u*y) :
+    m ∣ x^2+4*y^2 := by
+  have hx' : m ∣ x+u*(2*y) := by
+    rwa [show x+u*(2*y)=x+2*u*y by ring]
+  simpa only [show x^2+4*y^2=x^2+(2*y)^2 by ring] using exponent_norm_dvd hu hx'
+
+/-- Scaled sixth-order Taylor coefficients for the local weighted slope.
+The first identity isolates its denominator. The second isolates the first
+term left after subtracting twice that denominator from the numerator. -/
+theorem weighted_logarithm_jets (z : ℤ) :
+    let C := 5040 + 2520*z^2 + 210*z^4 + 7*z^6
+    let F := 5040 - 840*z^2 + 210*z^4 - 61*z^6
+    (z^8 ∣ C*F - 5040^2 - 8467200*z^2 - 80640*z^6) ∧
+    (z^8 ∣ 5040*(C-F) - 2*(C*F-5040^2) - 181440*z^6) := by
+  dsimp only
+  constructor
+  · exact ⟨-427*z^4-11340*z^2-115500, by ring⟩
+  · exact ⟨854*z^4+22680*z^2+231000, by ring⟩
+
 end BenchmarkSquareHit
 
 #print axioms BenchmarkSquareHit.square_neighbor
 #print axioms BenchmarkSquareHit.gap
 
 #print axioms BenchmarkSquareHit.square_hit_mod_fourth
+
+#print axioms BenchmarkSquareHit.neighbor_fourth_identity
+#print axioms BenchmarkSquareHit.exponent_norm_dvd
+#print axioms BenchmarkSquareHit.kernel_rotation_iff
+#print axioms BenchmarkSquareHit.logarithmic_slope_defect
+#print axioms BenchmarkSquareHit.lift_after_gaussian_square
+#print axioms BenchmarkSquareHit.residual_norm_dvd
+#print axioms BenchmarkSquareHit.weighted_logarithm_jets

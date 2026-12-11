@@ -1,6 +1,6 @@
 """Replay the numerical checks accompanying the arithmetic notes.
 
-Requires Python 3.11+, NumPy, a C17 compiler and PARI/GP 2.15+.
+Requires Python 3.11+, NumPy, C17 and C++17 compilers and PARI/GP 2.15+.
 """
 import os
 from pathlib import Path
@@ -25,7 +25,8 @@ def main():
                  "odd_quartic_multiples", "first_linear_primes", "prescribed_first_hits", "moving_ring",
                  "two_twist_local", "benchmark_sparse_digits", "benchmark_real_coordinate_conic",
                  "benchmark_frey_degree", "benchmark_digit_curves", "benchmark_thirteen_words",
-                 "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control")
+                 "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control",
+                 "benchmark_kernel_class_group")
     for name in gp_checks:
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
@@ -42,7 +43,9 @@ def main():
                  "benchmark_first_pell_remainder", "benchmark_middle_continuant", "benchmark_shared_words",
                  "benchmark_trace_fibers", "benchmark_trace_483", "benchmark_appell_words",
                  "benchmark_appell_fibers", "benchmark_exterior_units", "benchmark_trace_reciprocity",
-                 "benchmark_trace_axis", "benchmark_trace_739_disks", "benchmark_trace_annulus")
+                 "benchmark_trace_axis", "benchmark_trace_739_disks", "benchmark_trace_annulus",
+                 "benchmark_kernel_483", "benchmark_lift_lattices", "benchmark_weighted_lifts",
+                 "benchmark_739_exterior")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
