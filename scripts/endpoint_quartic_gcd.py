@@ -112,17 +112,22 @@ def quotient_rank(L,k):
     return len(pivots)
 
 
-irreducible_mod_five()
-data, four = rows()
-quartics = [a**4+b**4 for a,b in data]
-assert all(x % 11 for x in quartics)
-shared = [gcd(a,b) for a,b in combinations(quartics,2)]
-print("Endpoint rows, pairs, largest quartic gcd:", len(data),len(shared),max(shared))
-print("Four-row cross-ratio control:", four)
-tested = 0
-for L in range(4,25):
-    for k in range(1,L//4+1):
-        N = (L+1)**2
-        assert quotient_rank(L,k) == N-8*k*(k+1)
-        tested += 1
-print("Quartic ideal dimension checks:", tested)
+def main():
+    irreducible_mod_five()
+    data, four = rows()
+    quartics = [a**4+b**4 for a,b in data]
+    assert all(x % 11 for x in quartics)
+    shared = [gcd(a,b) for a,b in combinations(quartics,2)]
+    print("Endpoint rows, pairs, largest quartic gcd:", len(data),len(shared),max(shared))
+    print("Four-row cross-ratio control:", four)
+    tested = 0
+    for L in range(4,25):
+        for k in range(1,L//4+1):
+            N = (L+1)**2
+            assert quotient_rank(L,k) == N-8*k*(k+1)
+            tested += 1
+    print("Quartic ideal dimension checks:", tested)
+
+
+if __name__ == "__main__":
+    main()

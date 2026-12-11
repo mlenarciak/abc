@@ -801,4 +801,22 @@ Endpoint rows, pairs, largest quartic gcd: 60 1770 13586
 Four-row cross-ratio control: [(198370068098042017, 88724790295020347), (140941076075941483, 49492141448132191), (1044016524553690915, 385677638983813493), (1889662981009339813, 682630487672606639)]
 Quartic ideal dimension checks: 66
 
-All 85 arithmetic checks passed.
+[endpoint_sparse_multiples]
+Affine weight boxes: 20. Ideal dimension checks: 120.
+Actual endpoint rows: 60. Index pairs: 2190.
+Maximum gcd with the benchmark expression: 818. Maximum gcd with a shifted coordinate: 5218.
+
+[supported_trace_roots]
+Signed rational root intervals at 2 <= k <= 12: A=46, F=34, V=264.
+Balanced residuals=88, exact first-order cancellations=5.
+
+[pell_boundary]
+Signed integral recurrences: 1472.
+Constructed signed controls: 964.
+Boundary exponents checked through n=40.
+F_1009 local elimination at n=2: z^9, tau^11, 22 integral shifts.
+F_1009 local elimination at n=3: z^19, tau^15, 97 integral shifts.
+F_1009 local elimination at n=4: z^33, tau^19, 261 integral shifts.
+F_1009 local elimination at n=5: z^51, tau^23, 551 integral shifts.
+
+All 88 arithmetic checks passed.
