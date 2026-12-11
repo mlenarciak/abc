@@ -341,6 +341,9 @@ Control d=269, h=22: the lifted leading coefficient equals 1009^2.
 483: r=3^1474, exponent bits=803254, leading coefficient = 6 mod 37.
 The projected prime-ideal class above 11 has order divisible by a prime > 1021.
 
+[benchmark_483_planted_shifts]
+D=14, h=36000, determinant divisor=1056, recovered [[170521, 1009, 13]]
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -565,4 +568,55 @@ p=801037, v_p(lambda/i-2)=8, leading digit=755913, least squared length at p^14=
 Exterior mass >= 21687025977707186036145351122612416606533109. Fourth-power excess > 10^65.
 First-power excess exceeds 1000000. Exact final brackets: 193 positive A values at both signs and 1 signed R values.
 
-All 60 arithmetic checks passed.
+[benchmark_483_prime_models]
+P mod 25 = 14, digits = 532, sign = -1, relative error < 10^-113
+P mod 25 = 14, digits = 532, sign = +1, relative error < 10^-113
+P mod 25 = 11, digits = 532, sign = -1, relative error < 10^-114
+P mod 25 = 11, digits = 532, sign = +1, relative error < 10^-113
+P mod 25 = 23, digits = 533, sign = -1, relative error < 10^-115
+P mod 25 = 23, digits = 533, sign = +1, relative error < 10^-114
+P mod 25 =  2, digits = 533, sign = -1, relative error < 10^-114
+P mod 25 =  2, digits = 533, sign = +1, relative error < 10^-114
+All eight rational controls pass, with uniform relative error below 10^-113.
+
+[benchmark_paired_returns]
+Lower bounds for the order of 29^4: [(227, 14289), (483, 64641), (739, 151281)].
+Single-place control: least squared length 2400762395141208532001595659456332510494046798125419043091729020853 > 1.058 times 338573^12.
+First square row 27045558090610239037347622, simultaneous CRT row 69836316729454806914330605176118087797461854739042483064534813621291593334769068644861338687562325767431673733118524247561798340937008728039269002030402608677039662450416296717060208580338, least squared length 7324790917048351257093952094153843057553221473158301835622006456403581932346218801422104692092575693827143637661213775279937708938346125706612841220522314811057.
+First square row 3267337133747900159, simultaneous CRT row 3237834433144583296951405747515553871987624114377161129474260212597225277591482228421729287174440040602127293414108350276300394760793132899434421326, least squared length 139019356697724093533675664888542654220796306088747258249735742941978330857719202508372094406203875939639952005222227043048410.
+First square row 836458718725501195329, simultaneous CRT row 38518914317986308505776826090461509466140223289256666634786215950163591553545198790351098351492793900450500202987668234068544401616202848466987875978114085, least squared length 58987630248436583871115540728107755247888413567450550241357867149964376140563623143128743675682033625815894256320761391616144896665.
+First square row 1441175444053290176115010025490227995, simultaneous CRT row 203192736462957758836296428156292876910743347597629041478747329736002427934276809527004538441181409758171543683037549660111996968540094625778739182533799063938769788543637406593604252115281899319361913337107078153234975242210483398356833762134084728469890584801, least squared length 2157992789640054403638549300615125760864026230471613192281738143407739073366986525367990137926983822656865332824787824658039956060825853155890704663083618839686961964603567355550679453674878940856444421381828804083042582585.
+
+[benchmark_739_kernel]
+The exact cofactor residues and the planted kernel 1009 passed.
+Interval [1, 100000000000000000] has stage counts (103826150689, 362307068, 21766958, 0, 0).
+Every square removal from U²+1 leaves m at least 61000000000000000610.
+
+[benchmark_trace_quartic_splitting]
+5000 signed words, 8853 prime-power orientations, 570 common primes of F and P.
+2093 coincident radicands modulo q, 16 signed genus controls. Annulus minima {(-1, 1): 7, (-1, 0): 11, (1, 1): 17, (1, 0): 389}.
+267 finite-field parameters checked against every simplest-quartic root.
+
+[benchmark_483_gaussian_controls]
+P mod 25 =  2, product sign = -1, relative error below 10^-114
+P mod 25 =  2, product sign = +1, relative error below 10^-114
+P mod 25 = 23, product sign = -1, relative error below 10^-114
+P mod 25 = 23, product sign = +1, relative error below 10^-115
+Five ECPP certificates, both quartic laws and all four joint congruences passed.
+
+[benchmark_483_chebyshev]
+159 blocks, half-width multiplier 1/1, 214673393391718925523845188 intervals
+159 blocks, half-width multiplier 15/8, 114492476475583426946050805 intervals
+159 blocks, half-width multiplier 4095/2048, 107362908343404239187505519 intervals
+
+[benchmark_483_integer_shifts]
+Character restrictions False: 15418387594774305460583697 intervals, radius factors 868/64 to 2402/64.
+Character restrictions True: 710691568698748538907302 intervals, radius factors 18110/64 to 239737/64.
+Lifted classes modulo 25: 707201267133661902972021 intervals, radius factors 18208/64 to 239737/64.
+
+[benchmark_483_unrestricted_intervals]
+Character restrictions False, 3975704999954074111118896334873962433255065310911224095625387227310770318786288737783928059169003284299402733107567236345912395900 intervals, radius factors 1188/64 to 3472/64.
+Character restrictions True, 182797321658375911026633402803102567860365439013703117715603086296543748045734119381146829378744038215474087148296713783989777149 intervals, radius factors 25611/64 to 606831/64.
+620 consecutive blocks cover the 530- to 694-digit square-divisor window.
+
+All 69 arithmetic checks passed.

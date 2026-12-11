@@ -61,3 +61,25 @@ If $W/\gcd(W,P)\le L$, then $A|R|-1\le V\le gL|A-R|\le gL(A+|R|)$. Consequently 
 For each survivor the direct digit multiplication brackets $T$ strictly between consecutive traces as the remaining even magnitude increases, or below its first value. On the positive branch the digits and center are nondecreasing in each magnitude, with the center strictly increasing, and the Gram top-left entry is positive. On the negative branch set $v=|R|$ and $f=Av-1\ge3$. The [six-digit conversion](65-the-positive-period-thirteen-word.md) gives the positive digits $(A-1,1,Af^3-1,Af-1,1,Af^2-1)$. Each is nondecreasing in either magnitude. The center $s=Af^4-v$ is positive. At fixed $v$ it strictly increases with $A$, and at fixed $A$ its derivative in $v$ is $4A^2 f^3-1>0$. Thus $sP+2D$ strictly increases and tends to infinity on both branches. This proves the claimed finite exclusion. The [standard-library replay](../scripts/benchmark_739_exterior.py) also checks the Gaussian identities and both gcd identities on 450 nonaxial signed words.
 
 Note 63 establishes splitting on integral rows and asymptotic exterior mass with ineffective thresholds. The bounds above specify a single target, include both signs, and compare the exponents in $F$ to those in its own unknown Pell denominator. They leave the existence of an integral row open.
+
+### The cofactor after square removal at exponent 739
+
+Every integer decomposition $N=mP^2$ satisfies
+
+$$
+ m\ge610(3\cdot10^{18}+17)=1{,}830{,}000{,}000{,}000{,}000{,}010{,}370>1.83\cdot10^{21}.
+$$
+
+Put $C=N/610$ and write $C=dv^2$ with $d$ squarefree. Direct division gives $C\equiv401\pmod{610}$ and $C\equiv17\pmod{24}$. Thus $\gcd(C,610)=1$, and $C\equiv2\pmod3$ already excludes $m=610$. Since $v$ is coprime to 6, $v^2\equiv1\pmod{24}$ and $d\equiv17\pmod{24}$. In particular some prime $q\mid d$ is $2\bmod3$. Every odd prime of $N=U^2+1$ is $1\bmod4$, so this new odd-valuation prime is $5\bmod12$. Direct division excludes all integers in this class from 5 through $1{,}000{,}036$ as divisors of $C$, giving $q\ge1{,}000{,}037$.
+
+The kernel $d$ is $1\bmod8$. For each of the 69 odd primes $\ell\le349$ the integer $C$ is coprime to $\ell$, so $d$ lies in $C(\mathbf F_\ell^\times)^2$. The Chinese remainder sieve used at exponent 483 takes the initial class $C\bmod8$ and gives the following counts on three disjoint intervals. A planted kernel of 1009 checks the $1\bmod8$ class against direct enumeration. [Chinese remainder sieve](70-the-exact-squarefree-kernel-at-483.md) · [Exponent-739 replay](../scripts/benchmark_739_kernel.py)
+
+| Interval for $d$ | Through 53 | Through 89 | Through 107 | Through 349 |
+|---|---:|---:|---:|---:|
+| $[1,10^{17}]$ | 103826150689 | 362307068 | 21766958 | 0 |
+| $(10^{17},10^{18}]$ | 934435475110 | 3260767932 | 195931706 | 0 |
+| $(10^{18},3\cdot10^{18}]$ | 2076523404602 | 7246200309 | 435392763 | 0 |
+
+It follows that $d>3\cdot10^{18}$. The endpoint is divisible by 24, so $d\ge3\cdot10^{18}+17$. Since 610 is squarefree and coprime to $d$, the squarefree part of $N$ is $610d$. Each square removal leaves $m=610d w^2$ for a positive integer $w$, which gives the claimed bound.
+
+For a size-qualified $p$ on this row, $p^4\ge29^{3\cdot739}$ and $p^2\mid N$. Since $p$ divides the square part of $C$, the large-kernel bound gives $p\le\lfloor\sqrt{C/(3\cdot10^{18}+17)}\rfloor$. The lower and upper endpoints have 811 and 1,072 digits, respectively. The residue $m\equiv2\pmod3$ after square removal actually holds at every exponent, since neither $13\cdot29^b$ nor a denominator $P$ with $P^2\mid N$ is divisible by 3. [Lean transfer for all exponents](../lean/BenchmarkSquareHit.lean)

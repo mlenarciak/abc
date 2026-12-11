@@ -38,7 +38,7 @@ def direct(q, low, high):
             group = sum(p > bound for bound in (53, 89, 107))
             groups[group].append((p, {q*x*x % p for x in range(1, p)}))
     counts, divisors = [0] * 4, []
-    for d in range(low + (5-low) % 8, high + 1, 8):
+    for d in range(low + (q-low) % 8, high + 1, 8):
         for i, group in enumerate(groups):
             if any(d % p not in residues for p, residues in group):
                 break

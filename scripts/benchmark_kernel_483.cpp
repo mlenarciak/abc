@@ -23,6 +23,7 @@ constexpr std::size_t tile_size = 64;
 using MaskTables = std::array<std::vector<u64>, mask_primes.size()>;
 
 struct Conditions {
+    unsigned modulo_eight = 0;
     bool allowed[last_prime + 1][last_prime + 1] = {};
     std::vector<unsigned> tail_primes;
 };
@@ -44,8 +45,9 @@ u64 decimal_mod(const std::string& decimal, u64 modulus) {
 }
 
 Conditions make_conditions(const std::string& q) {
-    require(decimal_mod(q, 8) == 5, "the squarefree kernel must be 5 modulo 8");
     Conditions tests;
+    tests.modulo_eight = decimal_mod(q, 8);
+    require(tests.modulo_eight % 2 == 1, "the input must be odd");
     for (unsigned prime = 3; prime <= last_prime; prime += 2) {
         bool composite = false;
         for (unsigned d = 3; d*d <= prime; d += 2) {
@@ -66,7 +68,7 @@ template<class Word, std::size_t N>
 std::vector<Word> components(const Conditions& tests, u64 other,
                              const std::array<unsigned, N>& primes, bool include_eight) {
     u64 modulus = include_eight ? 8 : 1;
-    const unsigned initial = include_eight ? 5 * (other % 8) % 8 : 0;
+    const unsigned initial = include_eight ? tests.modulo_eight * (other % 8) % 8 : 0;
     std::vector<Word> rows(1, initial);
     for (unsigned prime : primes) {
         std::vector<Word> next;

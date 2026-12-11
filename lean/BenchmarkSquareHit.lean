@@ -141,6 +141,52 @@ theorem weighted_logarithm_jets (z : ℤ) :
   · exact ⟨-427*z^4-11340*z^2-115500, by ring⟩
   · exact ⟨854*z^4+22680*z^2+231000, by ring⟩
 
+/-- A prime in the square part of a fifth-power cofactor contributes ten powers
+to the original integer. The divisibility identity holds for any divisor. -/
+theorem tenth_power_of_fifth_cofactor {q p c d z t : ℕ}
+    (hq : q = p^2 * c^5) (hc : c = d * z^2) (ht : t ∣ z) : t^10 ∣ q := by
+  obtain ⟨k, rfl⟩ := ht
+  refine ⟨p^2 * d^5 * k^10, ?_⟩
+  rw [hq, hc]
+  ring
+
+/-- On every benchmark row, removing any square leaves cofactor 2 modulo 3. -/
+theorem square_removal_mod_three (b : ℕ) (m P : ℤ)
+    (h : (13 * 29^b : ℤ)^2 + 1 = m * P^2) : (m : ZMod 3) = 2 := by
+  have hmod := congrArg (fun n : ℤ => (n : ZMod 3)) h
+  simp only [Int.cast_add, Int.cast_mul, Int.cast_pow, Int.cast_one, Int.cast_ofNat] at hmod
+  have hu : (13 * 29^b : ZMod 3) ≠ 0 :=
+    mul_ne_zero (by decide) (pow_ne_zero _ (by decide))
+  have squares : ∀ a : ZMod 3, a ≠ 0 → a^2 + 1 = 2 := by decide
+  rw [squares _ hu] at hmod
+  have units : ∀ a b : ZMod 3, 2 = a * b^2 → a = 2 := by decide
+  exact units _ _ hmod
+
+/-- Fixed divisor of the factors in one residue class of an integer-valued shift.
+The evaluation point is arbitrary in that class, including negative inputs. -/
+theorem residue_block_fixed_divisor (a step t : ℤ) (k : ℕ) :
+    step^k * (k.factorial : ℤ) ∣
+      ∏ j ∈ Finset.range k, ((a + step*t) - (a + step*(j : ℤ))) := by
+  obtain ⟨w, hw⟩ := Nat.factorial_coe_dvd_prod k (-t)
+  refine ⟨(-1 : ℤ)^k*w, ?_⟩
+  calc
+    _ = ∏ j ∈ Finset.range k, ((-1)*step) * ((-t) + (j : ℤ)) := by
+      apply Finset.prod_congr rfl
+      intro j _
+      ring
+    _ = _ := by
+      rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, mul_pow, hw]
+      ring
+
+/-- In the two Laurent tails of p²c⁵ = Q, lower univariate powers
+stay in the chosen band and occur before their pivot in the outward ordering. -/
+theorem fifth_shift_tail_degrees (a b j : ℤ) :
+    (0 ≤ a → a ≤ 4 → 0 ≤ j → j < b →
+      -8 ≤ 5*j-2*a ∧ 5*j-2*a < 5*b-2*a) ∧
+    (0 ≤ b → b ≤ 1 → 0 ≤ j → j < a →
+      5*b-2*a < 5*b-2*j ∧ 5*b-2*j ≤ 5) := by
+  constructor <;> omega
+
 end BenchmarkSquareHit
 
 #print axioms BenchmarkSquareHit.square_neighbor
@@ -155,3 +201,7 @@ end BenchmarkSquareHit
 #print axioms BenchmarkSquareHit.lift_after_gaussian_square
 #print axioms BenchmarkSquareHit.residual_norm_dvd
 #print axioms BenchmarkSquareHit.weighted_logarithm_jets
+#print axioms BenchmarkSquareHit.tenth_power_of_fifth_cofactor
+#print axioms BenchmarkSquareHit.square_removal_mod_three
+#print axioms BenchmarkSquareHit.residue_block_fixed_divisor
+#print axioms BenchmarkSquareHit.fifth_shift_tail_degrees

@@ -13,6 +13,7 @@ B = 10^9;
 check(isprime(6358997), "small factor primality");
 check(factor(N,B) == [2,1;5,2;6358997,1;R,1], "complete bounded division");
 check(gcd(C,R) == 1, "small factor valuations");
+if(getenv("ABC_483_EXTENDED_TRIAL")=="1", check(factor(R,10^10)==Mat([R,1]), "complete trial division through 10^10"); print("The 1407-digit cofactor has no prime divisor through 10^10."));
 check(lift(Mod(2,R)^(R-1)) % 1000003 == 400376, "Fermat certificate");
 check(R % 24 == 5 && R % 5 == 3 && R % 13 == 4 && R % 29 == 14, "cofactor squareclass");
 check(kronecker(R,13) == 1 && kronecker(R,29) == -1, "quadratic symbols");
