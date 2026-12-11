@@ -255,10 +255,48 @@ def benchmark_subgroup_orders():
     return results
 
 
+def benchmark_gap_gcds():
+    """Check exact periods of the known factors and sampled shifts on all three original rows."""
+    # Each entry gives the prime, its prime-power modulus, and the prime factors
+    # of the order of 29^512 at that modulus, including multiplicities.
+    factors = {
+        227: [(5, 5, ()), (613, 613, (3, 3, 17)),
+              (794215501, 794215501, (3, 5, 5, 5, 13, 13, 241))],
+        483: [(5, 5, ()), (5, 25, (5,)), (6358997, 6358997, (19, 11953))],
+        739: [(5, 5, ()), (61, 61, (3,))],
+    }
+    checked = 0
+    residuals = []
+    for exponent, entries in factors.items():
+        K = (169 * 29 ** (2 * exponent) + 1) // 2
+        known = prod(prime for prime, _, _ in entries)
+        assert K % known == 0 and gcd(K // known, known) == 1
+        residual = K // known
+        assert all(gcd(residual - 1, earlier - 1) == 4 for earlier in residuals)
+        residuals.append(residual)
+        for prime, modulus, divisors in entries:
+            period = prod(divisors)
+            assert is_prime(prime) and all(is_prime(factor) for factor in divisors)
+            assert pow(29, 512 * period, modulus) == 1
+            assert all(pow(29, 512 * (period // factor), modulus) != 1 for factor in set(divisors))
+        shifts = {-2, -1, 1, 3, 5, 17, 153, 10000, 227107, 1100000,
+                  15273375, 2 ** 30 * 3 ** 15, 10007 * 11953}
+        for shift in sorted(shifts):
+            if exponent + 256 * shift < 227:
+                continue
+            expected = prod(prime for prime, _, divisors in entries if shift % prod(divisors) == 0)
+            # At the starting row 169*29^(2b) = -1 mod K. Two is a unit.
+            actual = gcd(K, pow(29, 512 * shift, K) - 1)
+            assert actual == expected
+            checked += 1
+    return checked
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run this verifier with Python assertions enabled.')
     print(f'Lower bounds for the order of 29^4: {benchmark_subgroup_orders()}.')
+    print(f'Exact known-factor periods and {benchmark_gap_gcds()} benchmark-row gcd controls passed.')
     row, _, _, _, norm = paired_benchmark_control()
     print(f'Single-place control: least squared length {norm} > 1.058 times 338573^12.')
     for row, norm, first_square in paired_five_controls():

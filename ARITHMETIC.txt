@@ -344,6 +344,12 @@ The projected prime-ideal class above 11 has order divisible by a prime > 1021.
 [benchmark_483_planted_shifts]
 D=14, h=36000, determinant divisor=1056, recovered [[170521, 1009, 13]]
 
+[benchmark_composite_orders]
+b=227, exponent bits 4281862, exact gcd 2434270510565, (29/(K/G))=1
+b=483, exponent bits 7338717, exact gcd 158974925, (29/(K/G))=-1
+b=739, exponent bits 10395572, exact gcd 305, (29/(K/G))=1
+Every qualifying prime on these rows has order of 29^4 above 1100000 with a prime factor above 10000.
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -581,6 +587,7 @@ All eight rational controls pass, with uniform relative error below 10^-113.
 
 [benchmark_paired_returns]
 Lower bounds for the order of 29^4: [(227, 14289), (483, 64641), (739, 151281)].
+Exact known-factor periods and 36 benchmark-row gcd controls passed.
 Single-place control: least squared length 2400762395141208532001595659456332510494046798125419043091729020853 > 1.058 times 338573^12.
 First square row 27045558090610239037347622, simultaneous CRT row 69836316729454806914330605176118087797461854739042483064534813621291593334769068644861338687562325767431673733118524247561798340937008728039269002030402608677039662450416296717060208580338, least squared length 7324790917048351257093952094153843057553221473158301835622006456403581932346218801422104692092575693827143637661213775279937708938346125706612841220522314811057.
 First square row 3267337133747900159, simultaneous CRT row 3237834433144583296951405747515553871987624114377161129474260212597225277591482228421729287174440040602127293414108350276300394760793132899434421326, least squared length 139019356697724093533675664888542654220796306088747258249735742941978330857719202508372094406203875939639952005222227043048410.
@@ -619,4 +626,88 @@ Character restrictions False, 39757049999540741111188963348739624332550653109112
 Character restrictions True, 182797321658375911026633402803102567860365439013703117715603086296543748045734119381146829378744038215474087148296713783989777149 intervals, radius factors 25611/64 to 606831/64.
 620 consecutive blocks cover the 530- to 694-digit square-divisor window.
 
-All 69 arithmetic checks passed.
+[benchmark_483_seventh_power]
+r = 193885960850977029560926254788604296226826213385183096351172295626917, nontrivial seventh symbols restrict b to 1 modulo 7.
+r = 669926630438408832145117700490377875131527831982677327473052823562853, nontrivial seventh symbols restrict b to 1 modulo 7.
+All eight rational and all four combined Gaussian model records have a rejected residual.
+P mod 25 =  2, sign = -1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 =  2, sign = +1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 = 11, sign = -1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 11, sign = +1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 14, sign = -1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 14, sign = +1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 23, sign = -1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 = 23, sign = +1, gcd(483,P-1) = 3, relative error < 10^-114
+Eight signed models and ten ECPP certificates passed.
+13 is a 483rd power modulo the actual full F. The known row prime 6358997 passes the seventh-power test.
+
+[benchmark_483_quartic_kernel]
+The quartic character squares to (754/n) on all 2688 units modulo 6032.
+168 old residue classes reduce to 84, including 42 of the 84 classes with c = 5 mod 16.
+The certified 69-digit control passes all old kernel characters through 349 and fails the quartic lift.
+
+[benchmark_739_root_characters]
+F sign +1, 13-exponent parity 0: prior [389, 509], oriented [509]
+F sign +1, 13-exponent parity 1: prior [17, 193, 433], oriented [433]
+F sign -1, 13-exponent parity 0: prior [11], oriented [11]
+F sign -1, 13-exponent parity 1: prior [7], oriented [7]
+q=  7, U mod q=  6, roots and signs ((2, 1), (3, -1))
+q= 11, U mod q=  5, roots and signs ((3, 1), (7, -1))
+q= 17, U mod q=  7, roots and signs ((3, -1), (11, -1))
+q=193, U mod q= 42, roots and signs ((117, -1), (160, -1))
+q=389, U mod q=281, roots and signs ((57, -1), (116, -1))
+q=433, U mod q=387, roots and signs ((98, 1), (243, 1))
+q=509, U mod q=250, roots and signs ((83, 1), (417, 1))
+Exact digit-word controls by sign of F: {1: 128, -1: 128}
+
+[benchmark_739_surviving_orientations]
+Prime divisors of N through one million: [2, 5, 61]
+Digit-word controls by fourth-power product: {1: 128, -1: 128}
+w=509, A mod w=83, P bits=3723, fixed signs=[-1, -1, -1]
+w=509, A mod w=417, P bits=3692, fixed signs=[-1, -1, -1]
+w=433, A mod w=98, P bits=3665, fixed signs=[-1, -1, 1]
+w=433, A mod w=243, P bits=3689, fixed signs=[-1, -1, 1]
+
+[benchmark_cofactor_directions]
+b=227 first and first transverse: (17, -1, 2) (617, -19, 8) first scores: [(17, -1, 2), (68, -2, 4), (153, -3, 6), (272, -4, 8), (425, -5, 10), (612, -6, 12), (617, -19, 8)]
+b=483 first and first transverse: (8, 2, 1) (353, -17, 4) first scores: [(8, 2, 1), (32, 4, 2), (72, 6, 3), (128, 8, 4), (200, 10, 5), (288, 12, 6), (353, -17, 4), (392, 14, 7), (512, 16, 8), (648, 18, 9), (797, 11, 13)]
+b=739 first and first transverse: (97, 9, 2) (292, 16, 3) first scores: [(97, 9, 2), (292, 16, 3)]
+quartic reciprocity (739, 9, 2) ((0, 2), 0)
+quartic reciprocity (483, -17, 4) ((2, 0), 0)
+quartic reciprocity (227, -1, 2) ((2, 0), 0)
+original b=45283: p=61, pi=(-5, -6), s bits=439963, shortest squared length=1117858816517032912978
+  least k on (2k,k) is s²/5
+original b=182499: p=101, pi=(-1, 10), s bits=1773147, shortest squared length=243642233553131719889713
+  least k on (2k,k) is s²/5
+original b=227, q=613, D fourth power: False
+original b=227, q=794215501, D fourth power: False
+original b=739, q=61, D fourth power: False
+original b=182499, q=941, D fourth power: False
+original b=483, q=6358997, D fourth power: True
+original b=483, q=5, D fourth power: True
+original b=26598883, p=197, exact line multiplier s²/745
+original b=42256099, p=149, exact line multiplier s²/9985
+small or modified-base control: p=37, pi=(-1, -6), s bits=3, shortest squared length=3719977253831368253
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 5
+small or modified-base control: p=3229937, pi=(-679, 1664), s bits=20, shortest squared length=328675239034338283064298154480741866451500670861781589840515997384655407257101
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 66388612205
+small or modified-base control: p=20976502479253, pi=(-4021113, 2192522), s bits=24, shortest squared length=7324790917048351257093952094153843057553221473158301835622006456403581932346218801422104692092575693827143637661213775279937708938346125706612841220522314811057
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 54546832012445
+
+[benchmark_normalized_returns]
+All-row Gaussian contents 1, 1+2i, 5 passed the endpoint and residue checks.
+b=227, level 2, squared norm of content 1, first and independent squared lengths 17, 617.
+b=227, level 3, squared norm of content 5, first and independent squared lengths 2581, 10324.
+b=227, level 4, squared norm of content 25, first and independent squared lengths 247153, 295298.
+b=483, level 2, squared norm of content 1, first and independent squared lengths 8, 353.
+b=483, level 3, squared norm of content 5, first and independent squared lengths 461, 1621.
+b=483, level 4, squared norm of content 25, first and independent squared lengths 31513, 93757.
+b=739, level 2, squared norm of content 1, first and independent squared lengths 97, 292.
+b=739, level 3, squared norm of content 5, first and independent squared lengths 101, 1189.
+b=739, level 4, squared norm of content 25, first and independent squared lengths 4957, 46738.
+All twelve return-lattice bases passed direct exponentiation, Gaussian division and exact index.
+
+All 76 arithmetic checks passed.

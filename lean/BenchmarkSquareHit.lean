@@ -187,6 +187,77 @@ theorem fifth_shift_tail_degrees (a b j : ℤ) :
       5*b-2*a < 5*b-2*j ∧ 5*b-2*j ≤ 5) := by
   constructor <;> omega
 
+/-- A root of the trace coefficient in every quotient where the square hit holds. -/
+theorem moving_power_root {R : Type*} [CommRing R] (a g : R) (k : ℕ)
+    (hit : (a * g ^ (4 * k + 3)) ^ 2 = -1) :
+    (-(a * g ^ (4 * k + 2))) ^ (4 * k + 3) = a := by
+  have hfour : (a * g ^ (4 * k + 3)) ^ 4 = 1 := by
+    calc
+      _ = ((a * g ^ (4 * k + 3)) ^ 2) ^ 2 := by ring
+      _ = 1 := by rw [hit]; ring
+  have hphase : (a * g ^ (4 * k + 3)) ^ (4 * k + 2) = -1 := by
+    rw [pow_add, pow_mul, hfour, one_pow, one_mul, hit]
+  have hmove (n : ℕ) : (a * g ^ n) ^ (n + 1) = a * (a * g ^ (n + 1)) ^ n := by
+    simp only [mul_pow, ← pow_mul, pow_succ a n]
+    rw [Nat.mul_comm n (n + 1)]
+    ring
+  have hodd : Odd (4 * k + 3) := ⟨2 * k + 1, by omega⟩
+  rw [hodd.neg_pow, hmove (4 * k + 2), hphase]
+  ring
+
+/-- The moving prime cancels from the covolume after dividing the Gaussian image. -/
+theorem normalized_image_index (c s p e n I : ℕ) (hp : 0 < p)
+    (h : I * p ^ (2 * e + n) = c * (s * p ^ 2) ^ e * p ^ n) :
+    I = c * s ^ e := by
+  have heq : c * (s * p ^ 2) ^ e * p ^ n = c * s ^ e * p ^ (2 * e + n) := by
+    rw [mul_pow, pow_add, pow_mul]; ring
+  exact Nat.eq_of_mul_eq_mul_right (pow_pos hp _) (h.trans heq)
+
+/-- A Gauss minimum estimate on the normalized lattice has a strict margin when B < A. -/
+theorem normalized_minimum_ceiling (z G A B t : ℝ) (hG : 0 < G) (hA : 0 < A)
+    (ht : 0 < t) (hBA : B < A) (hz : z ≤ G * (A * B) * t) :
+    z / (A ^ 2 * t) < G := by
+  apply (div_lt_iff₀ (mul_pos (sq_pos_of_pos hA) ht)).2
+  have h := mul_pos (mul_pos (mul_pos hG hA) ht) (sub_pos.mpr hBA)
+  nlinarith only [hz, h]
+
+/-- A sign exponent at a prime of order divisible by four cannot agree with the sign at 5. -/
+theorem incompatible_sign_exponents (n t h : ℕ) (oddAtFive : Odd n)
+    (evenAtWitness : n = 2 * t + 4 * h) : False := by
+  obtain ⟨k, hk⟩ := oddAtFive
+  omega
+
+/-- A missed order has a single prime power beyond both parts of the exponent test. -/
+theorem prime_power_outside_order_test (L T bound smooth : ℕ) (miss : ¬ L ∣ T)
+    (smallValues : ∀ n : ℕ, 0 < n → n ≤ bound → n ∣ T)
+    (smallBases : ∀ q e : ℕ, q.Prime → q ≤ smooth → q ^ e ∣ L → q ^ e ∣ T) :
+    ∃ q e : ℕ, q.Prime ∧ q ^ e ∣ L ∧ smooth < q ∧ bound < q ^ e := by
+  rw [Nat.dvd_iff_prime_pow_dvd_dvd] at miss
+  push Not at miss
+  obtain ⟨q, e, hq, hL, hT⟩ := miss
+  exact ⟨q, e, hq, hL, lt_of_not_ge (fun h => hT (smallBases q e hq h hL)),
+    lt_of_not_ge (fun h => hT (smallValues _ (pow_pos hq.pos _) h))⟩
+
+/-- A prime-power factor of the order survives in the gap between two hits
+when its base is coprime to the stride of the progression. -/
+theorem order_factor_dvd_return_gap {G : Type*} [CommGroup G] (a g : G)
+    (b stride k q e : ℕ) (first : (a * g ^ b) ^ 4 = 1)
+    (second : (a * g ^ (b + stride * k)) ^ 4 = 1)
+    (factor : q ^ e ∣ orderOf (g ^ 4)) (coprime : Nat.Coprime q stride) :
+    q ^ e ∣ k := by
+  rw [pow_add, ← mul_assoc, mul_pow, first, one_mul] at second
+  have hit : (g ^ 4) ^ (stride * k) = 1 := by
+    simpa only [← pow_mul, Nat.mul_comm] using second
+  exact (coprime.pow_left e).dvd_of_dvd_mul_left (factor.trans (orderOf_dvd_of_pow_eq_one hit))
+
+/-- The two order-four subgroups can be different on an actual divisor of the 739 row. -/
+theorem mixed_fourth_root_at_739 :
+    (11 : ZMod 305) * 169 = 29 ∧ (11 : ZMod 305) ^ 2 = 121 ∧
+    (11 : ZMod 305) ^ 4 = 1 ∧ (172 : ZMod 305) ^ 2 = -1 ∧
+    (11 : ZMod 305) ≠ 172 ∧ (11 : ZMod 305) ≠ -172 ∧
+    (121 : ZMod 305) ≠ 1 ∧ (121 : ZMod 305) ≠ -1 := by
+  decide
+
 end BenchmarkSquareHit
 
 #print axioms BenchmarkSquareHit.square_neighbor
@@ -205,3 +276,10 @@ end BenchmarkSquareHit
 #print axioms BenchmarkSquareHit.square_removal_mod_three
 #print axioms BenchmarkSquareHit.residue_block_fixed_divisor
 #print axioms BenchmarkSquareHit.fifth_shift_tail_degrees
+#print axioms BenchmarkSquareHit.moving_power_root
+#print axioms BenchmarkSquareHit.normalized_image_index
+#print axioms BenchmarkSquareHit.normalized_minimum_ceiling
+#print axioms BenchmarkSquareHit.incompatible_sign_exponents
+#print axioms BenchmarkSquareHit.prime_power_outside_order_test
+#print axioms BenchmarkSquareHit.order_factor_dvd_return_gap
+#print axioms BenchmarkSquareHit.mixed_fourth_root_at_739
