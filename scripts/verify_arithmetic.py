@@ -27,7 +27,8 @@ def main():
                  "benchmark_frey_degree", "benchmark_digit_curves", "benchmark_thirteen_words",
                  "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control",
                  "benchmark_kernel_class_group", "benchmark_483_planted_shifts", "benchmark_composite_orders",
-                 "benchmark_pell_torus_orders", "pell_quartic", "pell_supported")
+                 "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
+                 "pell_descending", "pell_conductor")
     for name in gp_checks:
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()

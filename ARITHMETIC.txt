@@ -383,6 +383,31 @@ U=8, h=13, d=5, lower bound 25, exact ratio 100686839957267622796318063122857928
 U=8, h=5, d=13, lower bound 169, exact ratio 171574241739139701767455525107280153966210896585888667057037567788994501
 U=2, h=1, d=125, lower bound 244140625, exact ratio 4197010762662585870122528925098478873640815186220492590579494904540039297061
 
+[pell_descending]
+Pairs, even U, blocks, powers: [1831, 897, 1851, 2102]
+Missing seven, sole witnesses, transfers: [3, 440, 2626]
+Unramified split and inert cases: [133, 249]
+Ramified aligned and misaligned signs: [32, 26]
+Multiple witnesses, three-loss blocks, bonus blocks: [1659, 3, 356]
+Reordered, anomalous 3 at composite, nontrivial insertions: [5, 1, 221]
+3*5^a, (1,49),(1,21),(1,105): [159, 1, 1, 1]
+All descending Lucas controls passed
+
+[pell_conductor]
+Pell-index comparisons 160, including 80 direct conductor calls
+[U, n, C, f_1, f_n] = [19, 3, 5, 2896, 14480]
+[U, n, C, f_1, f_n] = [43, 5, 10944601, 2960, 6479203792]
+[U, n, C, f_1, f_n] = [43, 25, 1074912515476958131667135557001526323802759601, 2960, 3181741045811796069734721248724517918456168418960]
+[U, n, C, f_1, f_n] = [7, 7, 45697, 80, 3655760]
+[U, n, C, f_1, f_n] = [1, 7, 1, 16, 16]
+[U, n, C, f_1, f_n] = [13, 17, 2622653943078594900641, 1360, 3566809362586889064871760]
+[U, n, C, f_1, f_n] = [13, 21, 20494975767561338021067051821, 1360, 27873167043883419708651190476560]
+Cofactor field [43, 5, 74, 1] conductor 592
+Cofactor field [317057, 5, 160840226, 5] conductor 6433609040
+Cofactor field [317057, 25, 160840226, 1] conductor 1286721808
+Cofactor field [3467168497, 3229937, 1152290, 1] conductor 9218320
+All conductor and discriminant checks passed
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -760,4 +785,4 @@ opposite 144
 Gram entries 504360
 Both diagonal signs and the q=7 rounding control passed
 
-All 81 arithmetic checks passed.
+All 83 arithmetic checks passed.
