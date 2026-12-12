@@ -55,15 +55,14 @@
 
 \begin{abstract}
 Let \(x^A+y^B=z^C\) be a primitive solution in positive integers
-and \(H=\log(z^C)\). We obtain
-\(\max(\log x,\log y,\log z)>H^{1/100}\)
-for all sufficiently large \(H\). In particular
-\(\min(A,B,C)<H^{99/100}\).
-A determinant at a scale between \(H^{1/100}\) and \(H^{1/100}\log^2 H\)
-gives an upper bound for a least common multiple of two exponents.
-Applying this twice produces a forbidden common divisor by Fermat's
-Last Theorem. The bound does not imply the conjectured absence of
-primitive solutions when all three exponents exceed two.
+and \(H=\log(z^C)\). A direct consequence of existing estimates
+for linear forms in logarithms gives
+\(\max(\log x,\log y,\log z)\gg(H/\log H)^{1/3}\).
+We give the short argument first. We then develop a determinant
+method for controlling two least common multiples of exponents.
+In this pure-power example the determinant yields only the weaker
+exponent \(1/100\). Its purpose here is to examine the cost of
+polynomial elimination at a growing scale.
 \end{abstract}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
@@ -72,6 +71,36 @@ primitive solutions when all three exponents exceed two.
 
 Call a solution primitive if \(\gcd(x,y)=1\).
 All logarithms are natural.
+
+\subsection{A stronger estimate from the even term}
+
+Order the summands so \(x^A\le y^B\), and put \(M_v=\max(1,\log v)\).
+For large \(H\), the archimedean part of \cite[Theorem 2.1]{Local}
+applied to \(y^B/z^C\) gives
+\[
+  H-\log(x^A)\ll M_yM_z\log H.
+\]
+There is precisely one even term \(w^e\). Take the signed ratio
+\(\xi\) of the odd terms, based on \(u,v\), with
+\(1-\xi=\pm w^e/(\text{odd denominator})\).
+The sign allows for the case where the even term is the sum.
+The nonarchimedean part of the same theorem at \(2\) gives
+\[
+  e\le v_2(1-\xi)\ll M_uM_v\log H.
+\]
+Indeed the height of each ratio is at most \(H\). The bases greater than one
+ are coprime, ones may be dropped, and the sign is torsion.
+The odd terms cannot both be one for large \(H\).
+Since the logarithm of every term is at least
+\(\log(x^A)\), these inequalities imply
+\[
+             H\ll M_xM_yM_z\log H.
+\]
+Thus the largest base logarithm is \(\gg(H/\log H)^{1/3}\).
+The next result illustrates a different proof technique and
+makes no improvement to this estimate.
+
+\subsection{The determinant example}
 \begin{theorem}\label{main}
 There is an absolute \(H_0\) such that every primitive solution
 of \(x^A+y^B=z^C\) in positive integers with \(H=\log(z^C)\ge H_0\)
@@ -529,6 +558,11 @@ Research Note 26, 2026.
 \bibitem{Pasten}
 H. Pasten, \emph{A bound related to the abc conjecture},
 \href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284}, Lemma 2.1.
+\bibitem{Local}
+H. Pasten, \emph{The largest prime factor of \(n^2+1\) and
+improvements on subexponential abc},
+\href{https://arxiv.org/pdf/2312.03566\#page=3}{arXiv:2312.03566},
+Theorem 2.1, parts (i) and (ii).
 \bibitem{TW}
 R. Taylor and A. Wiles,
 \href{https://annals.math.princeton.edu/1995/141-3/p02}{\emph{Ring-theoretic properties of certain Hecke algebras}},

@@ -2,6 +2,14 @@
 
 Let $x^A+y^B=z^C$ in positive integers, with $\gcd(x,y)=1$. Set $H=\log(z^C)$ and $T=\log H$.
 
+**The pure-power bound follows more strongly from existing results.** Write $M_v=\max(1,\log v)$. The real estimate in [Pasten, Theorem 2.1(i)](https://arxiv.org/pdf/2312.03566#page=3) gives $H-\log(x^A)\ll M_yM_z\log H$ after ordering $x^A\le y^B$. If $w^e$ is the unique even term, the 2-adic estimate in part (ii) applied to a signed ratio of the two odd terms based on $u,v$ gives $e\ll M_uM_v\log H$. Since $\log(x^A)\le e\log w$, this gives
+$$
+   H\ll M_x M_y M_z\log H,\qquad
+   \max(\log x,\log y,\log z)\gg(H/\log H)^{1/3}.
+$$
+
+## The determinant as a worked example
+
 The [paper](../papers/bases-of-generalized-fermat-equations.pdf) and [TeX source](../papers/bases-of-generalized-fermat-equations.tex) give the following **written result for independent review**. For all sufficiently large $H$,
 $$
   \max(\log x,\log y,\log z)> H^{1/100},\qquad \min(A,B,C)<H^{99/100}.
