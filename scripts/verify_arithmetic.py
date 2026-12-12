@@ -68,7 +68,9 @@ def main():
                  "gaussian_projections", "interpolation_digits", "five_digits",
                  "trace_determinant", "trace_layers", "trace_quadratic", "trace_four_rank",
                  "benchmark_log_lattice", "one_summand_check", "trinomial_parameters",
-                 "trinomial_binary_grid", "projective_kummer")
+                 "trinomial_binary_grid", "projective_kummer",
+                 "fractional_interpolation_check", "triangular_interpolation_check",
+                 "exponent_phases")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

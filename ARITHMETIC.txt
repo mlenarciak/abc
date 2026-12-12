@@ -1139,4 +1139,51 @@ PASS 17 grids, combined rows = 1661
 PASS 3120 rank-two samples with nonzero reductions
 PASS exact logarithmic margin > 0.00004, inputs 23 largest c in bits 16906
 
-All 126 arithmetic checks passed.
+[fractional_interpolation_check]
+quotient g=[0, 1, 2] L=4 rank=40 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5] L=4 rank=100 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 2, 4] L=4 rank=140 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 3, 7] L=3 rank=105 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5, 10] L=3 rank=150 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 2, 3, 5] L=3 rank=105 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5, 9, 15] L=3 rank=315 fields=[2, 3, 5, 7, 65519]
+weighted q=2 M=5 D=6 v=[10, 12] rank=34
+weighted q=3 M=7 D=7 v=[-28, 24] rank=39
+weighted q=2 M=4 D=5 v=[-16, -11, -10] rank=46
+weighted q=3 M=9 D=5 v=[-27, 29, 23] rank=39
+weighted q=5 M=14 D=6 v=[-42, -12, -92] rank=57
+weighted q=2 M=5 D=4 v=[0, 6, 22, -17] rank=40
+x=0 r=4096 r²/M=1.0000000 target=1.0000000
+x=1/2 r=4096 r²/M=0.7709007 target=0.7707470
+x=1 r=4096 r²/M=0.5821596 target=0.5819767
+x=2 r=4096 r²/M=0.3132500 target=0.3130353
+x=4 r=4096 r²/M=0.0747871 target=0.0746294
+PASS: 240 quotient blocks, 6 rational grids, asymptotic checks
+
+[triangular_interpolation_check]
+quotient g=[0, 1, 2] L=4 rank=40 fields=[2, 3, 5, 7, 65519] columns=254
+grid g=[0, 1, 2] q=2 D=4 v=[2, 1] rank=13 joint=16
+quotient g=[0, 2, 3] L=4 rank=60 fields=[2, 3, 5, 7, 65519] columns=354
+grid g=[0, 2, 3] q=3 D=5 v=[-6, 1] rank=18 joint=24
+quotient g=[0, 2, 3, 4] L=4 rank=140 fields=[2, 3, 5, 7, 65519] columns=2111
+grid g=[0, 2, 3, 4] q=2 D=4 v=[-8, -10, -11] rank=24 joint=28
+quotient g=[0, 2, 3, 5] L=4 rank=175 fields=[2, 3, 5, 7, 65519] columns=2993
+grid g=[0, 2, 3, 5] q=3 D=4 v=[-10, 3, 2] rank=21 joint=25
+quotient g=[0, 3, 5, 7] L=4 rank=245 fields=[2, 3, 5, 7, 65519] columns=3546
+grid g=[0, 3, 5, 7] q=3 D=5 v=[-14, -10, -26] rank=39 joint=49
+quotient g=[0, 2, 3, 4, 5] L=3 rank=105 fields=[2, 3, 5, 7, 65519] columns=5598
+grid g=[0, 2, 3, 4, 5] q=2 D=3 v=[10, -2, -3, 6] rank=16 joint=21
+growth r=48 M=11059200 min gap=4 min slack=2300.655000
+growth r=64 M=26214400 min gap=11 min slack=4086.982500
+growth r=100 M=100000000 min gap=39 min slack=9965.123100
+growth r=256 M=1677721600 min gap=383 min slack=65170.142539
+growth r=512 M=13421772800 min gap=1732 min slack=260451.710918
+growth r=1024 M=107374182400 min gap=7356 min slack=1041305.508936
+small-residue matches=1896
+phase and sign tests=5 margin=0.215976
+PASS 130 quotient blocks and 6 joint rank checks
+
+[exponent_phases]
+PASS 863 unequal means, both signs, four tests at N=4000
+
+All 129 arithmetic checks passed.
