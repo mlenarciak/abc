@@ -1298,4 +1298,11 @@ PASS 4480 rational local cancellations
 PASS 2912 Gaussian local cancellations
 PASS 900 volume, product-set and rounding bounds
 
-All 144 arithmetic checks passed.
+[largest_prime_binary]
+PASS split quadratic identities, depths 0,1,>=2: [5426, 88, 6]
+PASS inert quadratic identities, depths 0,1,>=2: [7057, 191, 32]
+PASS 150 dimension exponents and five margin checks
+PASS cofactor ranges [425, 213, 142]
+PASS benchmark prime and prime-square contacts (1174, 167)
+
+All 145 arithmetic checks passed.

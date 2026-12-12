@@ -181,6 +181,7 @@ globs = [
   "LinearCoefficientBound",
   "CenteredJets",
   "MeanPowerProducts",
+  "LargestPrimeBinary",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

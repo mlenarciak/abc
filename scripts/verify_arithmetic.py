@@ -79,7 +79,8 @@ def main():
                  "character_jet_interpolation",
                  "linear_coefficient_bound",
                  "centered_jets",
-                 "mean_power_products")
+                 "mean_power_products",
+                 "largest_prime_binary")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

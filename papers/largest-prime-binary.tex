@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The contribution of large primes in binary recurrences},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} LARGE PRIMES IN BINARY RECURRENCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 33 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Lp}{P^+}
+\newcommand{\Nm}{\operatorname{N}}
+\heading{The contribution of large primes\\[3pt]in binary recurrences}
+
+\begin{abstract}
+Let \(u_n=a\alpha^n+b\beta^n\) be a nondegenerate integer binary
+recurrence. For every sufficiently large \(n\), the primes exceeding
+\(n^{3/5}\exp(\log n/(220\log\log n))\) contribute
+\(n h(\alpha/\beta)+o(n)\) to the logarithm of \(|u_n|\), with
+multiplicity. We combine a simultaneous estimate over primes
+with Stewart's bound for an individual valuation.
+Applied to \(1+169\cdot29^{2n}\), this places a lower bound
+on the part of its square divisor supported on large primes whenever
+its squarefree part is small. We also give a greatest prime factor
+bound for rational power products in any fixed rank.
+\end{abstract}
+
+\section{Statements}
+
+For a nonzero integer $m$ let $\Lp(m)$ denote the greatest prime
+factor of $|m|$, taking $\Lp(\pm1)=1$. All logarithms are natural.
+Let $u_0,u_1,r,s$ be integers with $r^2+4s\ne0$, and put
+\[
+ u_n=ru_{n-1}+su_{n-2}=a\alpha^n+b\beta^n,\qquad
+ \alpha,\beta\text{ the roots of } X^2-rX-s .
+\]
+The representation holds with
+$a=(u_1-\beta u_0)/(\alpha-\beta)$,
+$b=(\alpha u_0-u_1)/(\alpha-\beta)$.
+Assume $ab\alpha\beta\ne0$ and $\alpha/\beta$ is not a root of unity.
+
+Use the absolute logarithmic height \(h\) and set
+\[
+  L_n=\frac{\log n}{\log\log n},\qquad
+  Y_n=n^{3/5}\exp(L_n/220),\qquad
+  E_n=n\exp(-L_n/10000).
+\]
+\begin{theorem}\label{binary}
+As \(n\) tends to infinity,
+\[
+   \sum_{p>Y_n}v_p(u_n)\log p
+             = n h(\alpha/\beta) + O(E_n).                       \tag{1}
+\]
+In particular \(\Lp(u_n)>Y_n\) for every sufficiently large \(n\).
+The implied constant and the threshold may depend on the sequence.
+\end{theorem}
+
+For example, (1) applies to \(2^n-3\) with roots \(2,1\)
+and coefficients \(1,-3\). A fixed divisor raised to a power
+growing with \(n\) changes the total logarithm while leaving the
+main term of (1) unchanged. This explains the appearance of the
+height of the ratio of the roots.
+
+Stewart \cite[(4)]{Stewart} records the lower bound
+\(n^{1/2}\exp(L_n/104)\) for all sufficiently large indices.
+His Theorems 1 and 2 give a stronger greatest prime factor bound
+than \(Y_n\) respectively when \(a/b,\alpha/\beta\) are
+multiplicatively dependent and outside a density-zero exceptional
+set. We use his Lemma 5 in the independent case, together with a
+bound over a collection of primes from \cite{Mean}. The latter
+uses the method of pairing rows from Jaswal \cite{Jaswal}.
+
+\begin{theorem}\label{rational}
+Let $\gamma_1,\ldots,\gamma_k\in\Q^\times$ be fixed multiplicatively
+independent rationals. For $b\in\Z^k$ write
+$\gamma^b=\prod_j\gamma_j^{b_j}$, $B=\max|b_j|$.
+Write $\operatorname{num}$ for the numerator in reduced form.
+As $B\to\infty$ we have
+\[
+           \Lp(\operatorname{num}(\gamma^b-1))
+              \gg_\gamma
+          \left(B(\log B)^{k-1}\right)^{(k+1)/(2k+1)} .            \tag{2}
+\]
+\end{theorem}
+
+For example, (2) gives
+$\Lp(2^n-3^m)\gg(B\log B)^{3/5}$ for positive $n,m$
+with $B=\max(n,m)$.
+
+\section{An estimate for a collection of primes}
+
+Take $F=\Q$ or a quadratic number field. Use the fixed independent
+generators $\gamma_1,\ldots,\gamma_k\in F^\times$, requiring in the quadratic case
+that they have norm one. Let $S$ contain the archimedean places and
+all places over $2$, the ramified rational primes and the primes
+where some generator is not a unit. Include any further fixed
+finite collection of places, keeping $S$ closed under conjugation.
+Write $p\notin S$ to mean that no place above $p$ belongs to $S$.
+Allow $Z=\zeta\gamma^b$ for a root of unity $\zeta\in F$,
+with $b\in\Z^k\setminus\{0\}$ and $B=\max|b_j|$.
+For $p\notin S$ define
+\[
+   e_p(Z)=\ord_{\mathfrak p}(Z-1),\qquad \mathfrak p\mid p.
+\]
+At a split prime the two orders agree since conjugation takes
+$Z$ to $Z^{-1}$ and $Z$ is a unit. In every case
+$\ord_{\mathfrak p}(p)=1$.
+
+\begin{lem}\label{mean}
+For $B\ge1$, real $Y\ge2$ and real $A\ge1$ we have
+\[
+    \sum_{\substack{p\le Y,\ p\notin S\\e_p(Z)\ge A}}\log p
+          \ll_\gamma
+       Y\left(\frac{\log(\ee A)}{A}\right)^{1/(k+1)}
+                              +\log(2 B).                       \tag{3}
+\]
+\end{lem}
+
+\begin{proof}
+Apply \cite[Theorem 1]{Mean} with the single column $l b$,
+where $l$ is the number of roots of unity in $F$,
+cutoff $\lceil A\rceil$, and fixed generator heights.
+Use the identity automorphism for $\Q$ or the split primes in a
+quadratic field. In the latter field apply the theorem separately
+at the inert primes with the nontrivial automorphism $\sigma$.
+At those primes the action of $\sigma$ on residues is raising to
+the $p$-th power. The norm-one condition gives
+$\sigma\gamma_j=\gamma_j^{-1}$. Thus the tested power of $Z$
+is $l(p+1)$ at inert primes and $l(p-1)$ otherwise, and in both cases
+the required depth follows from $e_p(Z)\ge A$.
+The sum of $\log\Nm\mathfrak p$ over $\mathfrak p\mid p$ is
+$[F:\Q]\log p$. The cutoff parameter $T_*$ of that theorem
+is comparable to $A$ with fixed constants. The additive term
+is $O_\gamma(\log(2 B))$ even for $k=1$, since
+$\log(2 B t)/t\ll\log(2B)$ for $t\ge1$.
+\end{proof}
+
+Use the normalization
+\[
+  h(x)=\frac{1}{[F:\Q]}\sum_v\log\max(1,|x|_v)
+\]
+where the norms are the ordinary absolute value at real places,
+its square at complex places and
+$|\cdot|_v=(\Nm\mathfrak p)^{-\ord_{\mathfrak p}(\cdot)}$
+at finite places.
+
+\begin{lem}\label{mass}
+For fixed generators and $S$ as above, as $B\to\infty$ we have
+\[
+                        \sum_{p\notin S}e_p(Z)\log p
+        = h(Z)+O_{\gamma,S}(\log(2 B))\gg_{\gamma,S} B .        \tag{4}
+\]
+\end{lem}
+\begin{proof}
+The logarithmic height of $Z$ is comparable with $B$ for fixed
+independent generators. To check the lower bound, take the
+real-linear map with columns $(\log|\gamma_i|_v)_{v\in S}$.
+These columns are independent over $\R$. Indeed, rounding increasing
+multiples of a nonzero real kernel vector would give infinitely
+many distinct integral vectors with bounded image, hence infinitely
+many distinct elements of $F$ of bounded height.
+This is impossible by finiteness of bounded height in fixed degree.
+For instance the primitive minimal polynomial of degree $d$
+has Mahler measure $\exp(dh)$, hence all its coefficients have
+absolute value at most $2^d\exp(dh)$.
+By compactness the norm of the image is bounded below by a positive
+constant times $B$. The sum of the positive coordinates of
+the image equals half its $\ell^1$ norm by the product formula.
+
+We have $|h(1-Z)-h(Z)|\le\log 2$ by the triangle inequality.
+Compute this height using negative logarithms of absolute values
+by the product formula. At each $v\in S$ the contribution is
+$O_{\gamma,S}(\log(2 B))$ by
+\cite[Theorem 2.1]{Pasten} applied to the fixed multiplicative group
+generated by the $\gamma_i$ and roots of unity, since $h(Z)\ll_\gamma B$ and $Z\ne1$.
+At every $p\notin S$ the contribution is $e_p(Z)\log p$ by our
+normalization. This proves (4).
+\end{proof}
+
+\begin{lem}\label{moment}
+If $Y,M\ge2$ and $e_p(Z)\le M$ for all $p\le Y$ outside $S$, then
+\[
+ \sum_{\substack{p\le Y\\p\notin S}} e_p(Z)\log p
+   \ll_\gamma Y M^{k/(k+1)}(\log(\ee M))^{1/(k+1)}
+                              +M\log(2 B).                     \tag{5}
+\]
+\end{lem}
+\begin{proof}
+Sum (3) over $1\le A\le M$. Use $\log(\ee A)\le\log(\ee M)$ and
+$\sum_{1\le A\le M} A^{-1/(k+1)}\ll M^{k/(k+1)}$.
+\end{proof}
+
+\section{Contribution of the large primes}
+
+The terms $u_n$ vanish for at most one $n$. In
+$F=\Q(\alpha,\beta)$ put
+\[
+           g=\alpha/\beta,\quad
+           t=-a/b,\qquad
+           Z=g^nt,\qquad
+           u_n=b\beta^n(1-Z).
+\]
+Here $a,b$ denote the coefficients of the recurrence.
+If $F$ is quadratic, conjugation interchanges $\alpha,\beta$
+and interchanges $a,b$, so $g,t$ have norm one.
+Choose a basis of the group generated by $g,t$ modulo its torsion,
+lifted to elements $\gamma_j$ of that group. We can apply the preceding
+section with $k=1$ or $2$. The new exponent vector is affine in
+$n$ with nonzero linear part, so $B\asymp n$. Include in $S$ all
+places where $b,\beta$ are not both units. For $p\notin S$ we have
+$e_p(Z)=v_p(u_n)$. By (4) and $|h(Z)-nh(g)|\le h(t)$,
+\[
+        \sum_{p\notin S}v_p(u_n)\log p = nh(g)+O(\log n).
+\]
+We may enlarge $S$ by any fixed finite set. Put $Y=Y_n$.
+For large $n$ no prime above $Y$ belongs to $S$, so it suffices to
+bound (5) by $O(E_n)$.
+
+\paragraph{Rank two.}
+We record the estimate with a variable threshold for later use.
+Put $L=\log n$, and for $W$ tending to infinity put
+\[
+      \lambda(W)=\frac{\log W}{\log\log W},\qquad
+      X=W\exp(\lambda(W)/132),\qquad
+      R_n(W)=\sum_{\substack{p\le X\\p\notin S}}v_p(u_n)\log p .
+\]
+By \cite[Lemma 5]{Stewart}, on enlarging $S$ if necessary, we have
+\[
+                  v_p(u_n)
+       \le p\exp\left(-\frac{\log p}{51.9\log\log p}\right)L
+                    \qquad(p\notin S).
+\]
+Its independence condition is unchanged by the sign in $t$.
+The function of $p$ multiplying $L$ is eventually increasing.
+Thus for $p\le X$ outside $S$ we can use
+$M=XL\exp(-\lambda(W)/52)$ in (5), since
+$\lambda(X)\sim\lambda(W)$.
+
+We claim the bounds
+\begin{align}
+  R_n(W)&\ll W^2 L\exp(-\lambda(W)/5500),                 \tag{6}\\
+  R_n(W)&\ll (W^{5/3} L^{2/3}+W L^2)\exp(-\lambda(W)/5500)
+                          \qquad(W\ge L).                \tag{7}
+\end{align}
+Indeed $R_n(W)\ll XM$ by the Chebyshev bound and
+$1/52-2/132>1/5500$. When $W\ge L$ we have $\log M\ll\log W$.
+By (5) with $k=2$,
+\begin{align*}
+ R_n(W)&\ll XM^{2/3}(\log W)^{1/3}+ML\\
+   &= W^{5/3}L^{2/3}(\log W)^{1/3}
+                \exp(-\lambda(W)/5148)
+       +WL^2\exp(-(1/52-1/132)\lambda(W)),
+\end{align*}
+using $2/(3\cdot52)-5/(3\cdot132)=1/5148$.
+Absorbing $(\log W)^{1/3}$ gives (7).
+
+Take $W=n^{3/5}$. Then $\lambda(W)>(3/5)L_n$ for large $n$,
+so $X>Y_n$. Since $3/(5\cdot5500)>1/10000$, (7) gives
+$R_n(W)\ll E_n$ even after accounting for the powers of $L$.
+
+\paragraph{Rank one.}
+Now $Z=\zeta\gamma_1^j$ with $|j|=B$. Put $l=\#\mu(F)$.
+If $e_p(Z)>0$, then the order $m$ of $\gamma_1$ modulo
+$\mathfrak p$ divides $l j$ and is at most $p+1$ by the
+residue field calculation for (3). Since $p$ is odd and
+unramified, the binomial theorem gives
+\[
+ e_p(Z)\le\ord_{\mathfrak p}(\gamma_1^{l j}-1)
+   = \ord_{\mathfrak p}(\gamma_1^m-1)+v_p(l j/m)
+   \ll \frac{m+\log(2 B)}{\log p}.
+\]
+Indeed raising a principal unit to the $p$-th power adds one
+to the depth, and raising to an exponent prime to $p$ preserves it.
+The first order on the right, multiplied by $\log\Nm\mathfrak p$,
+is at most $[F:\Q](m h(\gamma_1)+\log 2)$.
+Thus $M\ll Y$ suffices for $p\le Y$. By (5) the contribution
+is $O(Y^{3/2}\sqrt{\log Y}+Y\log n)=n^{9/10+o(1)}$ or smaller.
+This finishes the proof of (1). Finally $h(g)>0$ since $g$ has
+infinite order. \qed
+
+\section{The cofactor after removing a prime square}
+
+Put \(x=29^n\) and \(u_n=1+169 x^2\). The roots \(29^2,1\)
+and coefficients \(169,1\) give the rank-two case since the
+primes \(13,29\) are distinct.
+
+\begin{cor}\label{cofactor}
+For any positive divisor \(m\mid u_n\) with \(H=\log m\),
+suppose \(H/L\to\infty\), where \(L=\log n\). Set
+\[
+  W=\begin{cases}
+     (H/L)^{1/2},           &H\le L^3,\\
+     H/L^2,                 &L^3<H\le L^4,\\
+     (H^3/L^2)^{1/5},       &H>L^4 .
+    \end{cases}
+\]
+Uniformly as \(n,H/L\) tend to infinity,
+\[
+ \sum_{p\le W\exp(\lambda(W)/132)} v_p(m)\log p
+               \ll H\exp(-\lambda(W)/5500).                     \tag{8}
+\]
+In particular, for fixed \(\delta>0\) and \(H\ge n^\delta\),
+\[
+ \sum_{p>H^{3/5}\exp(\lambda(H)/220)}v_p(m)\log p
+           =H+O_\delta\big(H\exp(-\lambda(H)/10000)\big).        \tag{9}
+\]
+\end{cor}
+
+\begin{proof}
+The finite places of $S$ cost $O(L)$ altogether. Indeed
+$13,29$ contribute nothing, and at any other fixed prime
+use \cite[Theorem 2.1]{Pasten} on the group generated by
+$-169,29^2$. In the first range use (6), with $W^2L=H$.
+In the next two ranges $W\ge L$, $W^{5/3}L^{2/3}\le H$
+and $WL^2\le H$, so (7) suffices. In all three ranges
+$W\le H/L$ eventually, so $O(L)$ is absorbed in (8).
+
+For (9) take $W'=H^{3/5}$ directly in (7).
+Then $\lambda(W')>(3/5)\lambda(H)$ for large $H$, and
+$L\le\delta^{-1}\log H$. As in the proof of (1), the saving
+absorbs the logarithmic factors. Subtract the estimate for the
+small primes from $H$.
+\end{proof}
+
+Write $u_n=D V^2$ with $D$ squarefree. If $D^2\le170^2 x$,
+then by (1)
+\[
+ \sum_{p>Y_n}v_p(V)\log p
+       \ge \tfrac34 n\log29 - O(E_n).                            \tag{10}
+\]
+Indeed subtract at most $\log D\le\tfrac12 n\log29+\log170$
+from $2n\log29+O(E_n)$ and divide by two. All odd prime
+divisors are $1\bmod4$, since $-1$ is a square modulo each.
+
+For the more specific question on $n=227+256j$, a prime $q$
+with $q^2\mid u_n$ and $q^4\ge x^3$ already supplies the size
+in (10) on its own. In that case use (8) on the \emph{remaining}
+cofactor $m=u_n/q^2$. We have
+\[
+   D\mid m,\qquad m\le170\sqrt{x},\qquad D^2\le170^2 x .
+\]
+In particular $H/L\to\infty$ follows from the squarefree-part
+estimate in \cite[Theorem 1]{Kummer} applied to $u_n$.
+The bound (8) is uniform as the prime factors of $m$ change.
+It does not exclude such $q$, nor does it force prime divisors
+of $m$ to have odd order.
+
+\section{Power products of fixed rational generators}
+
+Use $F=\Q$, $\zeta=1$ and take $Y=\Lp(\operatorname{num}(Z-1))$.
+For primes $p\notin S$ with $e_p(Z)\ge1$ we may use the single
+column $b$ with modulus $p$ in \cite[Theorem 1]{Jets}. Since
+the residue subgroup has order at most $p-1$, this gives
+\[
+           e_p(Z)\ll_\gamma
+             \frac{p}{(\log p)^k}
+                  \left(1+\frac{\log(2 B)}{\log p}\right) .
+\]
+Here one uses the constant bound in terms of $k$ for the minimum
+in that theorem. In particular $B\ll_{\gamma,S}Y^2\log(2B)$
+by (4) and Chebyshev's bound.
+We may take $Y\le B$ as (2) is immediate otherwise.
+Thus $\log B\asymp\log Y$. By eventual monotonicity of
+$x/(\log x)^j$ for each fixed $j$, the displayed upper bound
+is $O_\gamma(Y/(\log Y)^k)$ uniformly for $p\le Y$.
+Take $M=C_\gamma Y/(\log Y)^k$ with a sufficiently large
+constant. Applying (4) and (5) now gives
+\begin{align*}
+ B &\ll_{\gamma,S}
+      YM^{k/(k+1)}(\log(\ee M))^{1/(k+1)}
+                             +M\log(2 B)\\
+   &\ll_\gamma Y^{(2k+1)/(k+1)}(\log Y)^{1-k},
+\end{align*}
+where $S$ can be chosen in terms of $\gamma$.
+Inverting gives (2). \qed
+
+\section*{Scope of verification}
+
+The Lean file \texttt{LargestPrimeBinary.lean} checks the sum over
+thresholds, exponent comparisons and the transfer to the square
+factor. The arithmetic tests in \texttt{largest\_prime\_binary.py}
+include split and inert primes and examples of (8)'s parameter
+choices. The mean estimates and the asymptotic arguments are written
+proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Jaswal}
+M. Jaswal,
+\href{https://hexagonmath.org/pdf/2612.00638v1\#page=4}{\emph{The largest prime factor of \(a^n-b^n\) exceeds
+\(n^{3/2-\epsilon}\) for almost all \(n\)}}, December 2026,
+Theorem 1.4 and \S5.
+\bibitem{Jets}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/7183c1ab5efb00383ee14d7bebef6fc62077e09c/papers/weighted-jets-and-orders.pdf}{\emph{Weighted jets and simultaneous orders of rational power products}},
+Research Note 30, 2026, Theorem 1.
+\bibitem{Kummer}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/3ad2a3e8db7a3692e9298a77fcbdef27684077c9/papers/kummer-roots-and-projective-congruences.pdf}{\emph{Kummer roots and projective congruences for squarefree parts}},
+Research Note 21, 2026, Theorem 1.
+\bibitem{Mean}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/51cc142dd94e0786598f4344f11106d6b3f35c2a/papers/mean-power-products.pdf}{\emph{A mean bound for Fermat quotients of power products}},
+Research Note 32, 2026, Theorem 1.
+\bibitem{Pasten}
+H. Pasten,
+\emph{The largest prime factor of $n^2+1$ and improvements on
+subexponential ABC},
+\href{https://arxiv.org/pdf/2312.03566\#page=3}{arXiv:2312.03566},
+Theorem 2.1.
+\bibitem{Stewart}
+C. L. Stewart, \emph{On prime factors of terms of binary recurrence
+sequences}, \href{https://arxiv.org/pdf/2206.01275\#page=5}{arXiv:2206.01275},
+equation (4), Theorems 1--2, Lemma 5.
+\end{thebibliography}
+\end{document}
