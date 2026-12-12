@@ -416,6 +416,9 @@ All conductor and discriminant checks passed
 [3, 25, 1144, 1144, 1144, 1]
 [4, 1, 361712, 90428, 723424, 0]
 
+[trace_conductor]
+Cubic trace, conductor and field checks by degree 1, 2, 3, 6: [8, 154, 12, 1198] (1372 models).
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -1033,4 +1036,10 @@ n=4: grid ratio > 129, ordinary < 603/1000, divisibility > 613/1000
 PASS 4196 binomial row expansions on actual powers
 PASS 360 direct, convolution and simplex comparisons
 
-All 111 arithmetic checks passed.
+[trace_determinant]
+PASS rank/expansion cases 32 largest row count 224
+PASS signed ideal-floor identities 1000
+PASS double and simple roots at 13 small good primes
+PASS exponents 10000 cases and 75 grid margins
+
+All 113 arithmetic checks passed.

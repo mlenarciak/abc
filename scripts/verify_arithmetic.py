@@ -28,7 +28,7 @@ def main():
                  "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control",
                  "benchmark_kernel_class_group", "benchmark_483_planted_shifts", "benchmark_composite_orders",
                  "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
-                 "pell_descending", "pell_conductor", "exterior_norm")
+                 "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor")
     for name in gp_checks:
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
@@ -60,7 +60,8 @@ def main():
                  "gaussian_allocation", "short_progressions", "mean_elliptic_gcd",
                  "power_progressions", "hermitian_orbit", "power_grid",
                  "sparse_counts", "uniform_digits",
-                 "gaussian_projections", "interpolation_digits", "five_digits")
+                 "gaussian_projections", "interpolation_digits", "five_digits",
+                 "trace_determinant")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
