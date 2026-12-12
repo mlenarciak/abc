@@ -30,7 +30,7 @@ def main():
                  "benchmark_kernel_class_group", "benchmark_483_planted_shifts", "benchmark_composite_orders",
                  "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
                  "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor",
-                 "benchmark_class_order")
+                 "benchmark_class_order", "trinomial_cover", "trinomial_moving")
 
     def run_gp(name):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
@@ -66,7 +66,7 @@ def main():
                  "sparse_counts", "uniform_digits",
                  "gaussian_projections", "interpolation_digits", "five_digits",
                  "trace_determinant", "trace_layers", "trace_quadratic", "trace_four_rank",
-                 "benchmark_log_lattice", "one_summand_check")
+                 "benchmark_log_lattice", "one_summand_check", "trinomial_parameters")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

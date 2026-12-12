@@ -1,4 +1,4 @@
-"""Exact controls for Paper 17.  The estimates for growing grids are written proofs."""
+"""Exact controls for Papers 17 and 19.  The estimates for growing grids are written proofs."""
 from collections import defaultdict
 from fractions import Fraction
 from itertools import product
@@ -86,14 +86,20 @@ def rank(rows, p):
     return len(pivots)
 
 
-def grid(k, r, q):
+def grid(k, r, q, *, binary=False):
+    """Test the strip, either with all labels or with the binary generators of Paper 19."""
     D, K = r*q, (r+k)*q
-    labels = list(product(range(r), repeat=k))
+    if binary:
+        assert r >= k and r > 1 and r & (r - 1) == 0
+        labels = [tuple((1 << h) if i == j else 0 for j in range(k))
+                  for i in range(k) for h in range(r.bit_length()-1)]
+    else:
+        labels = list(product(range(r), repeat=k))
     s = len(labels)
     v = [tuple(a + r*((i + 2*j) % 5 - 2) for j, a in enumerate(g))
          for i, g in enumerate(labels)]
     points = []
-    for y in indices(s, K):
+    for y in indices(s, 2*K+s if binary else K):
         z = [sum(t*h[j] for t, h in zip(y, v, strict=True)) for j in range(k)]
         for x in product(*(range(-(a//D), (K-1-a)//D+1) for a in z)):
             assert all(0 <= D*b+a < K for a, b in zip(z, x, strict=True))

@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Squarefree parts of sums and differences of supported integers},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} TRINOMIAL COVERS AND SQUAREFREE PARTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 19 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Squarefree parts of sums and differences\\[3pt]of supported integers}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\absH}{h_{\rm abs}}
+\newcommand{\OO}{\mathcal O}
+
+\begin{abstract}
+Let \(u,v\) be coprime positive integers with prime divisors in a fixed finite set. For either sign with \(u\pm v\ne0\), the squarefree part of \(|u\pm v|\) exceeds every fixed power of \(\log\max(u,v)\) as the maximum grows. For a prescribed power we can also multiply one side by a suitable fixed power of an arbitrary integer, retaining coprimality. A family of trinomials puts the squarefree part into the field discriminant. Cyclotomic factors evaluated at a root give many elements of controlled height close to one at a common place. Simultaneous interpolation then forces the discriminant to be large.
+\end{abstract}
+
+\section{Results}
+
+For a positive integer \(N\) write \(\sfk(N)\) for the squarefree \(D\) with \(N=DY^2\). Thus a prime contributes precisely when its valuation is odd. An integer is supported on \(S\) if every prime dividing it belongs to \(S\). Throughout, the integers being compared are positive and logarithms are natural.
+
+\begin{theorem}\label{main}
+Fix a finite set \(S\) of rational primes. Let \(u,v\) be coprime integers supported on \(S\), and take either sign with \(u\pm v\ne0\). For every \(M>0\),
+\[
+  \sfk(|u\pm v|)\gg_{S,M} \big(\log(2\max(u,v))\big)^M .
+\]
+\end{theorem}
+
+For example, the result gives \(\sfk(2^n-1)\gg_M n^M\) for every fixed \(M\). This is a question raised by Siksek \cite{Siksek}. Granville's theorem \cite[Theorem 1]{Granville} gives a prime of odd valuation at which 2 has order \(n\), for \(n>2,\ n\ne6\). The estimate here concerns the product of \emph{all} primes of odd valuation. In particular at most \(O_\epsilon(X^\epsilon)\) distinct squarefree parts from this sequence are at most \(X\), for each \(\epsilon>0\). Indeed any corresponding index is \(O_\epsilon(X^\epsilon)\).
+
+On the sequence \(F_b=1+169\cdot29^{2b}\), the theorem gives
+\[
+  \sfk(F_b)\gg_M b^M,\qquad
+  g^2\mid F_b,\quad g>0\quad\Longrightarrow\quad
+            g\ll_M 29^b b^{-M} \qquad(b\ge1).
+\]
+Use exponent \(2M\) for the second bound. These estimates apply also to \(b=227+256j\). To exclude a prime \(p\) with \(p^2\mid F_b\) and \(p^4\ge29^{3b}\) using the squarefree part alone one would need to exceed the possible cofactor \(170\cdot29^{b/2}\). The theorem leaves this open.
+
+\begin{theorem}\label{extra}
+For every fixed \(S,M\) as in Theorem~\ref{main} there is a positive integer \(m=m(S,M)\) with the following property. For \(u,v\) supported on \(S\), allow \emph{any} positive integer \(t\), assuming \(\gcd(ut,v)=1\) and \(ut^m\pm v\ne0\). Then
+\[
+       \sfk(|ut^m\pm v|)\gg_{S,M}
+                  \big(\log(2\max(ut^m,v))\big)^M .
+\]
+\end{theorem}
+
+We first prove a general discriminant estimate. Its determinant is a multivariable adaptation of Pasten's method \cite[\S\S2--4]{Pasten}. The logarithm lattice argument of \cite[Theorem 6]{Volume} gives a related result. Here we give a direct proof by matching integral ideals. For clarity we then prove Theorem~\ref{main} and give the changes for Theorem~\ref{extra}.
+
+\section{Several units close to one}\label{height}
+
+Write \(F\) for a number field of degree \(l\) and \(\Delta=|\disc F|\). For each place \(\nu\) put \(l_\nu=[F_\nu:\Q_v]\), where \(v\) is the underlying rational place. Use absolute values extending the usual ones on \(\Q\), with \(|p|_p=p^{-1}\), and write
+\[
+   \ell_\nu(z)=\frac{l_\nu}l\log|z|_\nu,\qquad
+     \absH(z)=\sum_\nu\max(0,\ell_\nu(z)).
+\]
+For \(z\ne0\) the sum of the \(\ell_\nu(z)\) is zero. At a finite prime \(\pp\) the log is \(-(\ord_\pp z)\log\Nm\pp/l\).
+
+\begin{prop}\label{units}
+Fix a degree bound, a finite set \(S_0\) of primes, \(k\ge1\) and constants \(c,C>0\). Consider a sequence with \(H\to\infty\), \(F\) of bounded degree, and \(Z_1,\dots,Z_k\in F^\times\) units outside the primes over \(S_0\). Suppose
+\[
+  \absH(Z_i)\le CH,\qquad |1-Z_i|_{\nu_0}\le e^{-cH}
+                                            \quad(1\le i\le k)
+\]
+at a common place over \(S_0\) or infinity. For every fixed \(0\ne e\in\Z^k\) assume \(Z^e=\prod_i Z_i^{e_i}\ne1\) eventually. Then
+\[
+                   \liminf\frac{\log\Delta}{\log H}\ge 2k .
+\]
+\end{prop}
+
+\subsection{Matching ideals}
+
+Suppose instead that \(\sqrt\Delta\le H^{k-\epsilon}\) along a subsequence for some fixed \(0<\epsilon<1\). Put
+\[
+       C_1=\sqrt{\log H},\qquad A=\lfloor cH/(4C_1)\rfloor .
+\]
+For each \(j\in\{1,\ldots,A\}^k\), define
+\[
+ b_{\nu j}=\frac1A\sum_i j_i\ell_\nu(Z_i),\qquad
+ \mathfrak a_j=\prod_{\pp\mid S_0}
+         \pp^{\left\lfloor \sum_i j_i\ord_\pp(Z_i)/A\right\rfloor}.
+\]
+The product is over finite primes above members of \(S_0\). Rounding changes the log norm by a bounded amount. In particular
+\[
+     \log\Nm\mathfrak a_j=l\sum_{\nu\mid\infty}b_{\nu j}+O(1).
+\]
+Minkowski's theorem gives a nonzero \(\gamma_j\in\mathfrak a_j\) such that at every infinite place
+\[
+       |\gamma_j|_\nu\le C_2\Delta^{1/(2l)}
+                                        \exp(l b_{\nu j}/l_\nu).
+\]
+Indeed the product of the corresponding real intervals and complex disks has volume a constant times \(C_2^l\sqrt\Delta\exp(l\sum_{\nu\mid\infty}b_{\nu j})\). Take \(C_2\) large in terms of the fixed data and use the fractional ideal covolume \cite[Corollary 14.17]{Minkowski}.
+
+The integral ideal \(\mathfrak c_j=(\gamma_j)\mathfrak a_j^{-1}\) has norm \(O(\sqrt\Delta)\). The number of integral ideals of norm at most \(Y\ge1\) is at most \(Y(1+\log Y)^{l-1}\). At a rational prime the Euler factor for counting ideals is bounded coefficientwise by \((1-X)^{-l}\). Now count ordered \(l\)-tuples of positive integers with product at most \(Y\) by summing over the first \(l-1\) entries.
+
+Group indices by \(\mathfrak c_j\) and the integer parts of \(\ell_\nu(\gamma_j)-b_{\nu j}\) at infinity. The sum of the positive parts of these differences over all places is \(O(1+\log\Delta)\) by the displayed bounds and the finite rounding. The negative parts have the same sum by the product formula. Thus we use \(O(\sqrt\Delta(1+\log\Delta)^{2l})\) groups. Within a group,
+\[
+   \sum_\nu\left|\ell_\nu(\gamma_j/\gamma_{j'})
+          -\frac{j-j'}A\cdot\ell_\nu(Z)\right|\ll1,             \tag{1}
+\]
+where \(\ell_\nu(Z)\) is the vector of the \(k\) logarithms. Indeed the ideal \(\mathfrak c_j\) cancels and the only finite errors left are over \(S_0\).
+
+Refine at \(\nu_0\). At infinity the logarithms of the absolute values of the \(\gamma_j\) lie in an interval of bounded length, by (1). Partition the log moduli and the arguments modulo \(2\pi\) into cells of diameter \(e^{-2C_1}\). At a finite prime \(\pp\), first group by order, which has bounded variation. After dividing by the common uniformizer power, group units modulo \(\pp^m\), with \(m=\lceil C_1/\log\Nm\pp\rceil\). The extra cost is \(\exp(O(C_1))\) groups. Within a final group, at infinity,
+\[
+ |1-Z_i|_{\nu_0}\le e^{-AC_1},\qquad
+ |1-\gamma_j/\gamma_{j'}|_{\nu_0}\le e^{-C_1}.
+\]
+In the finite case \(Z_i\equiv1\bmod\pp^{Am}\) and
+\(\gamma_j/\gamma_{j'}\equiv1\bmod\pp^m\). Indeed
+\((\ord_\pp(1-Z_i))\log\Nm\pp\ge cH\), whereas
+\(Am\log\Nm\pp\le cH\) eventually.
+A largest group gives \(J\subseteq\{1,\dots,A\}^k\) of size at least \(H^{\epsilon-o(1)}\).
+
+\subsection{Choosing the indices}
+
+We show by induction on \(k\) that the matched data cannot exist. For the induction allow any \(A\to\infty\), \(C_1\to\infty\), \(\sum_i\absH(Z_i)\le LAC_1\) and
+\[
+           J\subseteq[-L_0 A,L_0 A]^k\cap\Z^k,\qquad
+                             |J|\ge A^{\eta}
+\]
+with fixed \(L,L_0,\eta>0\). Retain (1), the common-place conditions just proved, the degree bound and eventual absence of any fixed nonzero multiplicative relation. In the finite case require \(m\log\Nm\pp\ge C_1\). These hypotheses hold above, for instance with \(\eta=\epsilon/2\).
+
+Fix a power of two \(r=2^b\ge\max(2,k)\), taken large below. We seek a prime \(A/2<q\le A\) for which the points \(qj/A\bmod\Z^k\), \(j\in J\), visit every box of radius \(1/(8r)\) at least twice, with distance in the maximum norm modulo one and visits counted by index.
+
+For \(0\ne e\in\Z^k\) put \(S_e(q)=\sum_{j\in J}\ee(qe\cdot j/A)\), where \(\ee(x)=\exp(2\pi i x)\), and let \(m_e\) be the largest number of indices with the same \(e\cdot j\). Orthogonality gives
+\[
+          \sum_{q=1}^A |S_e(q)|^2\ll_{e,L_0} A |J| m_e ,
+\]
+since every residue modulo \(A\) allows only boundedly many integer values of \(e\cdot j\). There is a fixed finite list of nonzero frequencies and a fixed \(\delta>0\) such that \(|S_e(q)|\le\delta|J|\) throughout the list suffices for the box condition for large \(A\). Indeed take the product of triangular functions of height one supported in the coordinate intervals of the box. Its mean is positive and its Fourier series converges absolutely by the one-dimensional \(O_r((1+|n|)^{-2})\) coefficient bound. Truncate with uniform error less than a quarter of the mean, independently of translation. Take \(\delta\) so the finite nonconstant part contributes less than another quarter of the mean after averaging over \(J\).
+
+If the prime fails to exist infinitely often, the prime number theorem and the second moment give \(m_e\gg |J|/\log A\) on a subsequence for a single fixed \(e\) from the list. This is impossible for \(k=1\). Otherwise restrict to the corresponding hyperplane, choose one of its indices \(j_0\) and write \(j=j_0+Rj'\) with the columns of \(R\) a fixed integral basis for \(\{x\in\Z^k:e\cdot x=0\}\). Then \(\|j'\|_\infty=O(A)\), and the number of indices is at least \(A^{\eta/2}\) eventually. Replace \(Z\) by the \(k-1\) products with exponents the columns of \(R\). Formula (1) is unchanged, and injectivity of \(R\) preserves the hypothesis on relations. The finite congruences persist. At infinity a fixed monomial changes the error by at most a bounded factor, so one can replace \(C_1\) by \(C_1/2\) and enlarge \(L\). This contradicts induction.
+
+Use a successful prime. Let \(G=\{2^a e_i:1\le i\le k,\ 0\le a<b\}\), where \(e_i\) are the coordinate vectors, and put \(s=kb\). Fix \(j_*\in J\). Choose distinct further indices \(j_g\) from the boxes centered at \(qj_*/A+g/r\), which are disjoint. Thus there are \(v_g\in\Z^k\) such that
+\[
+ \lambda_g=(j_g-j_*)/A,\qquad
+ v_g\equiv g\bmod r,\qquad
+              \|\lambda_g-v_g/(rq)\|_\infty\le 1/(8rq).          \tag{2}
+\]
+
+\subsection{Interpolation with binary exponents}
+
+Put \(D_0=rq,\ K_0=(r+k)q\). In the following set the coordinate inequalities are simultaneous and \(|y|=\sum_{g\in G}y_g\).
+\[
+ \VV=\{(x,y)\in\Z^k\times\Z_{\ge0}^{G}:
+   |y|\le 2K_0+s,\quad 0\le rq x+\textstyle\sum_g v_g y_g<K_0\}.
+\]
+Evaluation on \(\VV\) is injective on polynomials of weighted degree \(<D_0\) in characteristic zero, with each \(x_i\) of weight \(q\) and each \(y_g\) of weight one.
+
+Here are the details. By scalar extension we work over \(\Q\). Suppose a nonzero polynomial \(P\) of the stated weight vanishes on \(\VV\). On the larger grid obtained by deleting both upper bounds, scale \(P\) to take integer values with at least one value prime to \(q\). Indeed clear denominators and divide by the largest common power of \(q\). Some value is nonzero since we may first vary each \(x_i\) above a lower bound for fixed \(y\), then vary \(y\).
+
+Define a linear functional on \(\F_q[u_1,\ldots,u_k,T_g:g\in G]\) by sending \(u^jT^y\) to
+\[
+        P\left((j-\textstyle\sum_g v_g y_g)/(rq),y\right)
+                    \bmod q
+\]
+when \(j\equiv\sum_g v_g y_g\bmod rq\), and to zero otherwise. Choose nonnegative integer vectors \(a_g\equiv v_g\bmod rq\). The functional kills \(I^{K_0}\) for
+\[
+       I=(u_i^r-1,\ u^{a_g}T_g-1:i,g).
+\]
+In fact \((u_i^r-1)^q=u_i^{rq}-1\) takes a unit difference in \(x_i\), lowering the weight by \(q\). The other generators take a simultaneous translation difference in \(y_g,x\), lowering weight by at least one. Both shifts preserve the congruence. We take differences of integral values over \(\Q\) before reducing. In a product of \(K_0\) generators round the number of each \(u_i^r-1\) down to a multiple of \(q\), absorbing the remaining factors into the multiplier. At most \(k(q-1)\) differences are lost.
+
+Write \(T_{ia}=T_{2^ae_i}\). A second presentation is
+\[
+ I=(u_iT_{i0}-1,\ T_{ia}^2-T_{i,a+1}\ (0\le a<b-1),\
+                                         T_{i,b-1}^2-1:i).
+\]
+Indeed each quotient imposes exactly \(u_i^r=1,\ T_{ia}=u_i^{-2^a}\). Products with each \(T_{ia}\) used at most once span modulo \(I\) by binary expansion. Successively reducing coefficients shows that these products times fewer than \(K_0\) generators of the second presentation span modulo \(I^{K_0}\). Every monomial in them has \(j_i<K_0\) and \(|y|\le2K_0+s\). The functional is therefore zero, contradicting its scale. This proves injectivity using only \(k\log_2 r\) labels, where here the logarithm has base two.
+
+\subsection{The determinant}
+
+Use \(\VV\) and its translate by one in \(x_1\). Shift \(x\) by a common integral vector to get \(n\ge0\), each \(n_i=O(q)\), possible by (2). Every component of \(n+\sum_g\lambda_g y_g\) has width at most five for large \(q\). Indeed the strip costs at most two, the translate costs one, and the error at each point is at most \((2K_0+s)/(8rq)<1\).
+
+Put \(T_g=\gamma_{j_g}/\gamma_{j_*}\), now elements of \(F\). On the union of the grids use rows
+\[
+ \begin{aligned}
+    A_{a,\mu}&=\binom na\binom y\mu
+                           &&(q|a|+|\mu|<D_0),\\
+    B_\beta&=\binom y\beta Z^n T^y
+                           &&(|\beta|<D_0/2).
+ \end{aligned}
+\]
+Binomials are products over the coordinates. In a row relation write the polynomial part as \(P(x,y)\). Comparing the relation with its translate gives \(P(x+e_1,y)=Z_1P(x,y)\) on \(\VV\), hence identically by interpolation. The leading coefficient in \(x_1\) forces \(P=0\) as \(Z_1\ne1\) eventually. Dividing by the nonzero exponential and interpolating again kills the other polynomial. Independence of binomial polynomials gives joint row independence.
+
+Choose a nonzero square minor using all rows. Both row counts are of order \(q^s\) for fixed \(k,r\), since \(|a|<r\). Expand at \(\nu_0\) by the binomial theorem,
+\[
+   B_\beta=T^\beta\sum_{a\ge0,\ \mu\ge\beta} A_{a,\mu}
+              \binom\mu\beta(Z-1)^a(T-1)^{\mu-\beta}.
+\]
+This is finite on the grid, using the same definition for higher \(A_{a,\mu}\). Subtract the terms of weight below \(D_0\) using the first rows. At a finite prime the remaining entries have order at least \((D_0-|\beta|)m\) because \(A\ge q\). At the chosen infinite place in the other case their absolute value is at most
+\(\exp(-(D_0-|\beta|)C_1+O(q))\).
+The factor \(T^\beta\) is a unit in the first case and costs at most \(\exp(O(q))\) in the second. The binomial sums have that same upper bound since the coordinates are \(O(q)\) and their number is fixed.
+
+Use the original rows elsewhere. The sum over these places of the local log maxima per exponential row is at most
+\(5\sum_i\absH(Z_i)+O(q)\).
+Indeed (1) gives an error of \(O(q)\) after summing, as we use only \(s\) fixed pairs and \(y_g=O(q)\). The main terms have multipliers of width at most five. Subtract their coordinate minima by the product formula. Omitting \(\nu_0\) costs \(O(q)\) since the logs there are zero or bounded and the multipliers are \(O(q)\). All binomials are integral, with archimedean log cost \(O(q)\). Determinant permutations also cost \(O(q)\) per exponential row, since the total row count is polynomial in \(q\) and its ratio to the second row count is bounded.
+
+The product formula for the determinant, divided by the number of exponential rows, now gives
+\[
+           \frac{rq C_1}{2l}\le5\sum_i\absH(Z_i)+O(q)
+                                             \le10LqC_1+O(q).
+\]
+Choose \(r>20lL\) uniformly for the allowed degrees. This contradicts \(C_1\to\infty\) and proves Proposition~\ref{units}.
+
+\section{A cover with controlled discriminant}
+
+Write \(X=\sigma u/v\), with \(\sigma\in\{1,-1\}\) chosen so \(|v(1+X)|\) is the desired positive integer. Put \(H=\log(2\max(u,v))\). We first work with \(X\) supported on \(S\).
+
+\subsection{The choice of degree}
+
+Fix a squarefree product \(h\) of \(r\) distinct odd primes outside \(S\) from a common interval \([L,2L)\), \(L>2\). Such intervals exist for arbitrarily large \(r\), for instance by the prime number theorem. For every prime \(\ell\mid h\) we have \(\gcd(h,\ell-1)=1\). Indeed if another prime of the interval divided \(\ell-1\), the even quotient would be at least two. Hence \(\gcd(h,\varphi(h))=1\) and raising to the power \(h\) permutes the units modulo \(h\).
+
+Write \(X=\sigma\prod_{p\in S}p^{n_p}\), \(n_p\in\Z\). Use least nonnegative residues, including for negative exponents. Put
+\[
+  A_0=\prod_{p\in S}p^{n_p\bmod h},\qquad
+  A_0 t_0^h\equiv-1\bmod h,\quad 0<t_0<h,\qquad d=1+A_0t_0^h .
+\]
+Then \(h\mid d\) and \(d\ge3\). Set
+\[
+ \begin{aligned}
+   A&=\sigma\prod_{p\in S}p^{n_p\bmod d},
+    &x&=\prod_{p\in S}p^{\lfloor n_p/d\rfloor},\\
+   B&=\sigma t_0\prod_{p\in S}p^{((n_p\bmod h)-(n_p\bmod d))/h}.
+ \end{aligned}
+\]
+The exponents in \(B\) are integers because \(h\mid d\). Since \(h\) is odd,
+\[
+                 X=A x^d,\qquad (d-1)/A=B^h.                  \tag{3}
+\]
+Only finitely many triples \((A,B,d)\) occur for fixed \(S,h\). We can fix any one such triple along a subsequence with \(H\to\infty\). Then \(\absH(x)=H/d+O(1)\). Constants below may depend on \(S,h\).
+
+\subsection{The local discriminant calculation}
+
+Consider
+\[
+ P(T)=AxT^d+dT-(d-1)x,\qquad
+   f(T)=P(T)/(Ax)=T^d+\frac{d}{Ax}T-B^h .
+\]
+The identities
+\[
+  P(T)-TP'(T)/d=(d-1)(T-x),\qquad P'(x)/d=1+X
+\]
+show that \(f\) is separable. Its discriminant is
+\[
+ \disc f=(-1)^{d(d-1)/2+d-1}
+            \frac{d^d(d-1)^{d-1}}{(Ax)^d}(1+X).                \tag{4}
+\]
+Indeed \(f'\) has leading coefficient \(d\), and its \(d-1\) roots \(\beta\) satisfy
+\(\beta^{d-1}=-1/(Ax)\) and \(f(\beta)=(d-1)(\beta-x)/(Ax)\).
+Multiply these values in the derivative resultant.
+
+Let \(S'\) include \(S\), 2 and the primes of \(d(d-1)\), so \(A,B\) are \(S'\)-units. For every root \(z\) put \(F=\Q(z)\). With \(D=\sfk(|v(1+X)|)\) we claim
+\[
+                             |\disc F|\ll_{S,h}D.              \tag{5}
+\]
+We do not require irreducibility. At a prime \(p\notin S'\), \(f\) is integral and monic. If \(p\nmid 1+X\), its separable reduction gives only unramified factors. Otherwise \(T=x\) is the unique repeated root of the reduction, of multiplicity exactly two by \(P''(x)=d(d-1)A x^{d-1}\not\equiv0\bmod p\). Hensel factorization separates a quadratic factor and a factor of separable reduction, with unit resultant \cite[Theorem 2.3]{Local}. The quadratic discriminant therefore has order \(v_p(1+X)\) by (4). For odd \(p\), removing the even power from the square root of that discriminant gives a split or unramified algebra for even order, and a ramified quadratic extension of discriminant exponent one for odd order. Since \(F\otimes\Q_p\) is a direct factor of the algebra defined by \(f\), we have \(v_p(\disc F)\le v_p(D)\).
+
+At all primes \(p\) we have \(v_p(\disc F)\le d(1+\log_p d)\), with the logarithm to base \(p\). In each completion pass to the maximal unramified subextension and take an Eisenstein polynomial of degree \(e\) for a uniformizer. Its derivative evaluated there has valuation at most \(e-1+e v_p(e)\), since the nonzero terms have distinct valuations modulo \(e\) and the leading term has this valuation. This computes the different exponent \cite[Theorem 6.19 and proof]{Local}. Multiply by residue degrees and sum. There are only boundedly many exceptional primes in a fixed finite set. This proves (5).
+
+\subsection{Many simultaneous approximations}
+
+Choose a rational place \(v_0\) over \(S\) or infinity with \(\log |x|_{v_0}\le-cH\) for a fixed \(c>0\). Such a place exists by the sum of the negative log moduli. Take all roots in an algebraic closure of the completion. The coefficient \(d/(Ax)\) has absolute value at least \(\exp(cH-O(1))\), while it is at most \(d\max |z|_{v_0}^{d-1}\) by the elementary symmetric polynomial formula. Choose a root of maximal absolute value and the place of its field \(F\) induced by this embedding. Then \(\log|z|_{v_0}\gg H\). Also \(\absH(z)\ll H\) by the monic equation, using the local bound for a root by the maximum of one and the coefficient moduli, times two at infinity.
+
+The element \(z\) is a unit outside \(S'\) because \(f\) is monic there with unit constant coefficient. Put
+\[
+               y=Bz^{-d/h},\qquad
+               1-y^h=-d/(Ax z^{d-1}).                         \tag{6}
+\]
+Both are units outside \(S'\), and \(0<|y|_{v_0}\le\exp(-c_1H)\) for some fixed \(c_1>0\). For all \(j\mid h\) take the values of the polynomials
+\[
+            F_1(Y)=1-Y,\qquad F_j(Y)=\Phi_j(Y)\quad(j>1)
+\]
+at \(Y=y\), where \(\Phi_j\) is the \(j\)-th cyclotomic polynomial. Each value is integral outside \(S'\) and their product is \(1-y^h\). Thus each is an \(S'\)-unit. Their heights are \(O(H)\) and they are all exponentially close to one at the chosen place, since \(F_j(0)=1\).
+
+Any fixed nonzero multiplicative relation between these functions is nonconstant as a rational function, by their disjoint nonempty zero sets. It can take the value one only at finitely many algebraic arguments. No fixed nonzero algebraic value, in any embedding, can tend to zero above one of a fixed finite set of rational places. Hence each fixed nontrivial relation eventually fails. This is precisely the independence required in Proposition~\ref{units}.
+
+There are \(k=\tau(h)=2^r\) values. It follows from (5) and Proposition~\ref{units} that
+\[
+                \liminf_{H\to\infty}\frac{\log D}{\log H}\ge2k .
+\]
+Now \(r\) was arbitrary. This proves Theorem~\ref{main}.
+
+\section{An unrestricted factor to a fixed power}
+
+\begin{proof}[Proof of Theorem~\ref{extra}]
+Choose \(h\) as before with \(2(\tau(h)-2)>M\). Take \(m\) to be the least common multiple of \(d(d-1)\) over the finite list of degrees in (3). Use the same parameters for \(\sigma u/v\), and then replace \(x\) by \(x t^{m/d}\). Now
+\[
+   X=\sigma ut^m/v=Ax^d,\qquad H=\log(2\max(ut^m,v)).
+\]
+We still have \(\absH(x)=H/d+O(1)\), by coprimality. Outside \(S'\) the only additional case is \(p\mid t\). Here \(v_p(x)=(d-1)a\) for an integer \(a\ge1\). Write \(x=p^{(d-1)a}x_0\). Substituting \(Z=p^a z\) in the monic equation gives
+\[
+         Z^d+\frac{d}{Ax_0} Z-B^h p^{da}=0.
+\]
+The reduction is separable. The zero root is simple, and at every nonzero root the derivative is \((1-d)d/(Ax_0)\) modulo \(p\). Thus the algebra is unramified and (5) holds also here.
+
+This time choose a place over \(S\) or infinity with \(\log|x|_{v_0}\ge cH\), since all positive log mass lies there. In the algebraic closure of the completion take \(\alpha^{d/h}=B\), so \(\alpha^d=B^h\). Then
+\[
+             \prod_{f(z_i)=0}|\alpha-z_i|_{v_0}
+                        =|d\alpha/(Ax)|_{v_0}\ll e^{-cH}.
+\]
+Choose a root \(z\) within \(O(e^{-cH/d})\) of \(\alpha\). The element \(y\) from (6) is now exponentially close to one and never equals one. Its height is \(O(H)\) as before. Enlarge \(S'\) by the primes of the nonzero integers \(\Phi_j(1)\) for \(j\mid h,\ j>1\), and put
+\[
+ W_j=\Phi_j(y)/\Phi_j(1),\qquad
+ Z_j=W_j^{\varphi(j_0)}/W_{j_0}^{\varphi(j)}
+                    \quad(j\mid h,\ j>1,\ j\ne j_0),
+\]
+where \(j_0>1\) is one fixed divisor of \(h\).
+
+To verify the unit condition at an additional prime \(p\mid t\) outside \(S'\), work at any prime of \(F\) above it. The equation for \(Z=p^a z\) shows that \(Z\) is either a unit or reduces to zero. In the latter case the linear coefficient is a unit and \(Z^{d-1}\) has positive order, so \(Z\) has the order of \(p^{da}\). Thus \(z\) has nonzero order in both cases. If \(y\) has positive order, all the \(W_j\) are units. If \(y\) has negative order, the leading term of \(\Phi_j\) shows that the order of \(W_j\) is \(\varphi(j)\) times that of \(y\). These orders cancel exactly in \(Z_j\). All other primes outside \(S'\) are covered by (6).
+
+The \(Z_j\) have heights \(O(H)\) and are exponentially close to one at the chosen place. A fixed nontrivial multiplicative relation cannot hold identically as a rational function of \(y\), by examining a primitive \(j\)-th root of unity for a nonzero exponent. Its finitely many possible arguments are eventually excluded, this time because \(y\to1\) and \(y\ne1\). Apply Proposition~\ref{units} with \(k=\tau(h)-2\), and use (5). This proves the claimed bound for large \(H\), and the bounded range is absorbed in the constant.
+\end{proof}
+
+\subsection{An irreducible family}
+
+The local calculation also works without the parameter selection if the parameters are given. Take \(d\ge3\), \(h=d,\ A=d-1,\ B=1,\ x=t^{d-1}\). The preceding proof gives, for fixed \(d\) with \(\tau(d)>2\),
+\[
+    \liminf_{t\to\infty}
+    \frac{\log\sfk(1+(d-1)t^{d(d-1)})}{\log\log t}
+                                  \ \ge\ 2(\tau(d)-2).
+\]
+For \(d\equiv3\bmod4\) the reciprocal polynomial \(T^{d(d-1)}+d-1\) is Eisenstein at 2. Thus the original polynomial is irreducible over \(\Q\). Taking \(d=3^{2j+1}\) gives irreducible examples with the lower bound on the right tending to infinity. The degree is fixed before \(t\) tends to infinity.
+
+\section*{Scope of verification}
+
+The Lean modules \texttt{TrinomialDiscriminant} and \texttt{TrinomialParameters} check the polynomial resultant and discriminant, the repeated-root criterion, the choice and identities of parameters, (6), and finiteness of the exceptional arguments for a fixed relation between the normalized cyclotomic factors at zero. \texttt{TrinomialMoving} checks the local rescaling, the separability test after that change, and the valuation and independence arguments for the ratios. The local field argument, matching of ideals and determinant estimates are written proofs. Independent finite checks include reducible root algebras and primes of even discriminant order, the degree \(170\) example \(1+169\cdot29^{170}\), and unramified primes over the extra factor. The constants can depend strongly on the desired exponent. No estimate here gives a power of \(\max(u,v)\) for arbitrary fixed support.
+
+\begin{thebibliography}{9}\small
+\bibitem{Siksek}
+S.~Siksek.
+\href{https://mathoverflow.net/questions/149511/squarefree-parts-of-mersenne-numbers}{Squarefree parts of Mersenne numbers}.
+MathOverflow, question 149511, 2013.
+\bibitem{Granville}
+A.~Granville.
+\emph{Primitive prime factors in second order linear recurrence sequences}.
+\href{https://arxiv.org/abs/1212.6306}{arXiv:1212.6306}, Theorem 1.
+\bibitem{Pasten}
+H.~Pasten.
+\emph{A bound related to the abc conjecture}.
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, 2026.
+\bibitem{Volume}
+M.~Lenarciak.
+\href{https://github.com/mlenarciak/abc/blob/6dccf91fca3c696fea2a15f4b9b4e218a5f864d4/papers/squarefree-parts-of-two-squares.pdf}{Squarefree parts of sums of two squares with fixed prime support}.
+Research note 17, 2026.
+\bibitem{Minkowski}
+A.~V.~Sutherland.
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf}{MIT 18.785, Lecture 14}, 2021, Corollary 14.17.
+\bibitem{Local}
+R.~Zhou, notes by L.~Tomczak.
+\href{https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf}{Local Fields}.
+Cambridge Part III, 2022, Theorems 2.3 and 6.19.
+\end{thebibliography}
+\end{document}

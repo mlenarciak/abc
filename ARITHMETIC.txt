@@ -428,6 +428,13 @@ Cubic trace, conductor and field checks by degree 1, 2, 3, 6: [8, 154, 12, 1198]
 [6, 1, 59794698361724267930, 84371122, 337484488]
 PASS 12 norm and ideal controls, six class orders and regulators. bnfcertify on n<=3 only.
 
+[trinomial_cover]
+Fields tested 101, reducible cases 2, exactly ramified good primes 141, repeated prime powers 5
+PASS 100 covers, 252 contacts, n=85 polynomial and three local double roots
+
+[trinomial_moving]
+PASS 25 moving covers, 66 norm supports, 32 separable reductions and zero-branch lifts, 116 local cyclotomic valuations
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -1094,4 +1101,11 @@ weighted mesh cases 19440
 signed rounding cases 197190
 PASS
 
-All 119 arithmetic checks passed.
+[trinomial_parameters]
+PASS 159 parameter sets, largest degree uses 79663 bits
+(1, 4, 3) binary grid size, polynomial and joint ranks: (702, 150, 171)
+(2, 2, 2) binary grid size, polynomial and joint ranks: (760, 16, 19)
+(2, 2, 5) binary grid size, polynomial and joint ranks: (3784, 85, 100)
+(1, 4, 2) binary grid size, polynomial and joint ranks: (345, 70, 80)
+
+All 122 arithmetic checks passed.
