@@ -1246,4 +1246,10 @@ P/G=200   count=22.931282  weighted=0.746108  beta=0.041744
 Target   count=23.096549  weighted=0.748425  beta=0.041584
 PASS
 
-All 138 arithmetic checks passed.
+[simultaneous_order_product]
+PASS 521250 local exponent transfers and good prime coverage
+PASS 1008 scalar and weighted p-adic expansions
+PASS 30 graph minors, scalar ranks and determinant valuations, sizes 9 to 35
+PASS selections, nonunit determinants, congruences (512, 476, 1280)
+
+All 139 arithmetic checks passed.
