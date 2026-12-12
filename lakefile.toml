@@ -176,6 +176,7 @@ globs = [
   "GraphOrderProduct",
   "CentralSection",
   "DeterminantApproximation",
+  "FixedExponentCount",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

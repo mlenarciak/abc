@@ -1,0 +1,460 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Counting large primitive triples with bounded radical},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} COUNTING LARGE TRIPLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 29 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\heading{Counting large primitive triples\\[3pt]with bounded radical}
+
+\begin{abstract}
+Let \(U\) bound the logarithm of the radical of a primitive triple
+\(a+b=c\). We give a count of the triples with \(\log\log c\ge T_0\).
+If \(T_0/\sqrt{U\log U}\) tends to infinity, this count is
+\(\exp(o(U))\) or smaller. We obtain a rate with leading constant
+two at a higher cutoff. A joint estimate for congruences first bounds
+how often the same prime can occur to a large power. A second argument
+handles triples for which only a few primes occur to such powers.
+It uses local interpolation and a count of critical values of two
+monomials. The result gives no bound for the largest individual \(c\).
+\end{abstract}
+
+\section{Statements}
+
+For \(U,T_0>0\) let \(\cA(U,T_0)\) consist of all ordered triples of
+positive integers \(a+b=c\) with \(\gcd(a,b)=1\) and
+\[
+             \log\rad(abc)\le U,\qquad \log\log c\ge T_0 .
+\]
+All logarithms are natural. Put \(Y=\sqrt{U\log U}\) for \(U>1\).
+\begin{theorem}\label{main}
+There is an absolute \(C>0\) such that, uniformly for \(T_0>0\)
+as \(U\to\infty\),
+\[
+ \log(2+\#\cA(U,T_0))
+    \le (2+o(1))U\frac{\log\log U}{\log U}+ C\frac{UY}{T_0}.
+                                                               \tag{1}
+\]
+\end{theorem}
+
+In particular the count is subpower in the radical bound \(\exp U\)
+whenever \(T_0/Y\to\infty\). For \(T_0\ge Y\log U\) the second
+term is absorbed by the \(o(1)\). Both conclusions concern the
+tail in height. They do not address every exception to the integer
+\(abc\) conjecture.
+
+\begin{theorem}\label{repeat}
+For some absolute \(K>0\), any prime \(p\) and large \(U\), the
+number of primitive triples \(a+b=c\) of radical at most \(\exp U\) with
+\(v_p(abc)\ge\exp(KY)\) and \(\log\log c\ge 2KY\) is at most
+\[
+                    \exp(O(\log U+U/Y)).
+                                                               \tag{2}
+\]
+\end{theorem}
+
+We first prove (2), keeping the cost of the residue group explicit.
+Sections 3 and 4 treat a varying list of bases at fixed exponent vectors.
+Section 5 combines the two counts with a product estimate from
+\cite[Corollary 4]{Two}. The latter enters only through the first
+term of (1). All implied constants below are absolute.
+
+\section{One prime in many triples}
+
+Write \(e_l=v_l(abc)\). We use Pasten's bound
+\cite[Theorem 1.10]{Shimura} in the form
+\[
+          \sum_{l\mid abc}\log e_l\le 3U,\qquad
+          \log\log c\le 4U                                          \tag{3}
+\]
+for large \(U\), the second inequality following from
+\(\log c\le U\max_l e_l\).
+
+Fix the position \(X\) of the side divisible by \(p\). Denote by
+\(B,C\) the other two sides in a fixed order and put
+\(\gamma=(B/C)^2\). Then \(p\) is prime to \(BC\) and
+\(\gamma\equiv1\bmod p^{e_p}\), including when \(X=B+C\).
+For \(s\le\lceil U\rceil\) independent such rationals from different
+triples, put \(A_i=e_p\) in the \(i\)-th triple. In the notation of
+\cite[Corollary 4, (9)]{Order}, each
+\[
+ M_i=1+\sum_{l\mid B_i C_i}\log(2l e_l)\le 1+5U
+\]
+by (3). The subgroup modulo \(p\) has at most \(p-1\) elements, so
+\[
+            \sum_{i=1}^s\log A_i\le \log p+C_0sY                 \tag{4}
+\]
+for an absolute \(C_0\). Choose \(K>C_0+2\).
+A set of \(s\) independent ratios above the cutoff then satisfies
+\(s\le \log p/(2Y)\). Since \(\log p\le U\) whenever the class
+is nonempty, we cannot reach \(s=\lceil U\rceil\). Thus the group
+of unsquared positive ratios has rank at most \(\log p/(2Y)\)
+as well.
+
+Take a maximal independent list. Every ratio in the class has
+support in the union of the supports of this list, because its
+valuation vector lies in their rational span. Both \(B,C\) are
+supported there by primitivity. This gives \(O(U^2)\) possible primes.
+At least one of these two sides has logarithm at least
+\(\log c-\log 2\). Hence for some prime \(q\) on that side,
+\[
+           e_q\ge(\log c-\log 2)/U\ge\exp(KY)
+\]
+for large \(U\). Split by this prime and its position. Equation (4)
+gives the second ratio group, formed by omitting the side of \(q\),
+rank at most \(\log q/(2Y)\).
+
+The two ratios, possibly inverted, determine \((a/c,b/c)\) by a
+fixed monomial map. The pairs in the subclass therefore lie in
+a group of rank at most \((\log p+\log q)/(2Y)\).
+These groups are finitely generated since the possible prime
+supports are finite. Beukers and Schlickewei \cite[Theorem 1.1]{BS}
+give at most \(2^{8r+8}\) solutions of the unit equation in a
+group of rank \(r\). Each pair determines one primitive triple.
+Summing over the \(O(U^2)\) choices proves Theorem~\ref{repeat}. \qed
+
+\section{Interpolation with the exponents fixed}
+
+Write \(z^u=\prod z_i^{u_i}\). The dependence on dimension in the next
+estimate will let the number of large exponents grow with \(U\).
+
+\begin{theorem}\label{fixed}
+Let \(n\ge1,\ E\ge2,\ L\ge 1024(n+1)^2+\log E\) and fix
+\(u,v\in\Z^n\) of sup norm at most \(E\). Among primitive positive
+triples \(a+b=c\) satisfying
+\[
+        a/c=z^u,\qquad b/c=z^v,\qquad
+           z\in\Z_{>0}^n,\qquad \max_i\log z_i\le L,
+\]
+the number with \(\log c>L^{C_1 n}\) is at most
+\(E L^{C_2 n^3}\), for absolute constants \(C_1,C_2\).
+\end{theorem}
+
+Only a single factor \(E\) occurs for each fixed pair of exponent
+vectors. In Section 4 we avoid any power of \(E\) in the choice of
+the interpolation prime by using two independent logarithmic
+differentials when available.
+
+Suppose \(j+1\) integer polynomial equations hold on a set of such
+integer points \(z\), with \(j<n\). Put \(s=n-j\) and call \(s\)
+of the coordinates \(x\). Restrict to one residue class modulo a
+prime \(p\) where the Jacobian of the equations in the other \(j\)
+coordinates and one of the \(x\) coordinates is invertible modulo \(p\).
+For a polynomial \(R\) denote the sum of absolute coefficient values
+by \(\|R\|_1\).
+
+\begin{lem}\label{interp}
+If \(s=1\) the class contains at most one solution. If \(s\ge2\)
+there is a nonzero integer polynomial \(R(x)\) vanishing on all
+solutions in the class, with
+\[
+               \deg R\le L^{2n},\qquad \log\|R\|_1\le L^{4n}.
+\]
+The bounds hold also for each nonzero partial derivative of \(R\)
+of any order. They are independent of \(p\) and of the input equations.
+\end{lem}
+
+\begin{proof}
+Assume the class is nonempty and center it at a solution.
+The \(j+1\) indicated coordinates are power series over \(\Z_p\)
+in the increments of the other \(s-1\) coordinates.
+Indeed solve the formal equations at each degree by the same
+invertible constant Jacobian. The series converge at increments
+in \(p\Z_p\). Uniqueness there follows by induction modulo powers
+of \(p\), using the invertible Jacobian to lift each extra digit.
+This proves the assertion for \(s=1\).
+
+For \(s\ge2\) take the \(N=\binom{t+s}{s}\) monomials through degree
+\(t\) in the \(x\) coordinates, where
+\[
+     t=\left\lceil(256n^2 L)^{s-1}\right\rceil,\qquad
+     k=\lceil 16t L\rceil,\qquad r=\lceil N/2\rceil .
+\]
+Then \(t\le L^{2n}\), \(N\le (2t)^s\), and \(\log N\le tL\).
+In the matrix of their values on the solutions, truncate the power
+series of the monomials before degree \(k\). The truncated matrix
+has rank at most \(N'=\binom{k+s-2}{s-1}\), since it factors through
+the monomials in \(s-1\) increments. In fact
+\[
+         N'/N\le s(k+s)^{s-1}/t^s
+            \le s(17L)^{s-1}/t < 1/4 .
+\]
+The difference of the two matrices has entries divisible by \(p^k\).
+In any \(r\)-rowed square minor at least \(r/2\) rows must come from
+the difference in each nonzero term of the multilinear expansion.
+Thus a nonzero integer minor would have logarithm of its absolute
+value at least \((kr/2)\log 2\), yet at most
+\(\log(r!)+rtL\le2rtL\). This is impossible.
+
+There are fewer than \(N/2\) independent evaluation rows.
+To avoid a factor \(N\) in the logarithmic height of \(R\),
+evaluate all coefficient lists in \(\{0,\ldots,B\}^N\) on a basis
+of these rows, with \(B=\lceil 4N\exp(tL)\rceil\).
+There are at most \((1+NB\exp(tL))^{N/2}<(B+1)^N\) images since
+all monomials are positive. Subtract two lists with the same image.
+The resulting polynomial has \(\|R\|_1\le NB\). Differentiation
+costs at most a factor \(t^t\) in this norm, and
+\(\log(NB)+t\log t\le L^{4n}\) by the displayed choices.
+\end{proof}
+
+\section{Critical values and descent}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Put \(M_1=z^u,\ M_2=z^v\), and take the integer polynomial
+\[
+  F=(M_1+M_2-1)\prod_i z_i^{d_i},\qquad d_i=\max(0,-u_i,-v_i),
+                    \qquad \deg F\le2nE.
+\]
+At stage \(j\) use \(j\) polynomials \(P_1,\ldots,P_j\) vanishing
+at the points of interest, starting with no polynomials. Each has the
+two bounds of Lemma~\ref{interp}, and we only keep points where
+their differentials are independent. If \(j=n\), the points are
+isolated and their number is at most \(L^{2n^2}\) by B\'ezout.
+
+For \(j<n\), fix \(j\) coordinates for which the corresponding
+Jacobian minor \(J\) of the \(P_i\) is nonzero and call the other
+\(s=n-j\) coordinates \(x\). If \(j=0\) take \(J=1\).
+On the open set \(J\prod_i z_i\ne0\) of \(P_1=\cdots=P_j=0\)
+these are free local coordinates. Vary \(x_l\) with the other free
+coordinates fixed and multiply this tangent vector by \(J\).
+Its components \(D_{li}(z)\) are Jacobian minors up to sign, or zero.
+Set
+\[
+  A_l=\sum_i u_i D_{li}(z)\prod_{h\ne i}z_h,\qquad
+  B_l=\sum_i v_i D_{li}(z)\prod_{h\ne i}z_h .
+\]
+They give the logarithmic derivatives of \(M_1,M_2\) in these
+directions after multiplication by \(\prod_i z_i\).
+The degrees of \(J,A_l,B_l\) and of the two-row minors of
+\((A_l,B_l)_{l=1}^s\) are \(L^{O(n)}\). At each point their absolute
+values are at most \(\exp(L^{O(n)})\). Indeed evaluating a first
+derivative of a \(P_i\) costs at most
+\(L^{2n}\|P_i\|_1 \exp(L^{2n+1})\), and \(\log E\le L\).
+
+\paragraph{Two independent differentials.}
+Suppose some minor \(A_lB_h-A_hB_l\) is nonzero at the point.
+Choose a prime \(p\) avoiding the product of this minor with
+\(J\prod_i z_i\). We can take \(p\le L^{O(n)}\), since this integer
+has logarithmic size \(L^{O(n)}\) and
+\(\sum_{p\le R}\log p\gg R\) by Chebyshev's estimate.
+Both \(M_i\) are units modulo \(p\), so
+\(M_1 A+M_2 B\) is nonzero modulo \(p\).
+On \(F=0\), the differential of \(F\) is the differential of
+\(M_1+M_2\) times a unit. Thus for one free coordinate the
+\(j+1\) equations \(P_1,\ldots,P_j,F\) have the invertible minor
+required by Lemma~\ref{interp}.
+There are at most \(L^{O(n^2)}\) choices of charts, primes, residue
+classes and minors. This bound uses only \(\log E\), although the
+degree of \(F\) can be of order \(E\).
+
+The lemma gives \(R(x)\). At each retained zero choose a partial
+derivative of \(R\) of order one less than the first nonzero Taylor
+term there, deleting one differentiation from a corresponding
+nonzero derivative. This polynomial vanishes and has nonzero
+gradient in the free coordinates. Its differential is therefore
+independent of the \(dP_i\). Append it to the list.
+The number of possible derivatives is at most
+\((L^{2n}+1)^n=L^{O(n^2)}\). The new polynomial has exactly the
+uniform bounds of the lemma, regardless of earlier stages.
+
+\paragraph{Dependent differentials.}
+Consider all points of the chart where \(F=0\) and all the two-row
+minors vanish. On the smooth ambient chart the span of
+\(dM_1,dM_2\) has dimension at most one. At any retained integer
+point where \(dM_1\ne0\), we have \(dF\ne0\) on this chart. Otherwise
+using an \(A_l\ne0\) gives
+\[
+                        a/b=-B_l(z)/A_l(z).
+\]
+The right side has logarithmic height \(L^{O(n)}\). The left side
+has height at least \(\log c-\log 2\) by coprimality. Taking \(C_1\)
+large enough rules this out.
+
+It suffices to cover the retained points by the following two
+locally closed sets in the chart, with differentials taken on the
+ambient chart.
+\[
+ \{F=0,\ A=0\},\qquad
+ \{F=0,\ \operatorname{rank}(A,B)\le1,\ dF\ne0\}.
+\]
+Over \(\CC\) they have at most \(E L^{O(n^2)}\) irreducible components.
+Indeed cut first by the \(P_i\) and either the entries of \(A\) or the two-row minors, of degrees
+at most \(D=L^{O(n)}\). Their common zero set has sum of component
+degrees at most \(D^n\). This follows by successively taking generic
+linear combinations of the equations, retaining components on which
+all equations vanish and cutting the others, using projective
+B\'ezout after closure at each step. After at most \(n\) dimension
+drops discard any extraneous isolated points. Cutting next by \(F\)
+costs a single factor at most \(2nE\), again retaining any component
+where \(F\) vanishes identically. Restriction to open sets cannot
+increase the component count.
+
+On every component of the first set the ambient \(dM_1\) vanishes.
+On the second, \(dM_1\) is a multiple of \(dF\), which vanishes
+on every tangent vector of the component. Thus in both cases
+the restriction of \(M_1\) has zero differential on the smooth
+locus of the component. In characteristic zero a rational function with zero
+differential on an irreducible variety is constant, for example by
+extending any nonconstant function to a separating transcendence
+basis. This determines \(a/c\), hence the primitive triple.
+
+There are at most \(n\) stages of descent, with \(L^{O(n^2)}\)
+choices per stage, and each terminal count is at most
+\(E L^{O(n^2)}\). This proves the claimed bound.
+\end{proof}
+
+\section{Counting the triples}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First there is a uniform bound \(\exp(O(U))\) for the total number.
+There are at most \(\exp U\) choices for the radical. For each,
+\(a/c,b/c\) belong to the group generated by at most \(U/\log2\)
+primes. Apply the unit equation bound of \cite{BS} to the product
+of this group with itself. We may therefore assume
+\(T_0\ge C_3 Y\), for a sufficiently large absolute constant \(C_3\).
+
+Fix \(0<\epsilon<1\). Put \(u=\log U,\ v=\log u\), and choose
+\[
+  d=\left\lfloor\min\left(\frac{u}{(2+\epsilon)v},
+                           \frac{T_0}{C_4Y}\right)\right\rfloor ,
+\]
+where \(C_4\) is a sufficiently large absolute constant, independent
+of \(\epsilon\), and \(C_3\ge 2C_4\). Take \(K\) from
+Theorem~\ref{repeat}. Call a prime large in exponent if
+\(e_p\ge\exp(KY)\).
+
+If more than \(d\) primes have large exponent then one has
+\(\log p\le U/(d+1)\). Summing (2) over the possible primes,
+the logarithm of two plus this count is bounded by
+\[
+       (2+\epsilon)Uv/u+C_4 UY/T_0 + O(u+U/Y).
+                                                               \tag{5}
+\]
+We used \(d+1\) in the denominator, so rounding \(d\) causes no
+extra error here.
+
+Now suppose there are \(m\le d\) large exponents and put
+\(T_c=\log\log c\). The primes outside this set contribute at most
+\(U\exp(KY)\le (\log c)T_c^{-1/2}\) in logarithmic height, by
+\(T_c\ge C_3Y\), (3) and \(C_3>2K\). In particular \(m\ge1\).
+If \(T_c\ge U/u^4\), then \(U\le c_0T_c^2/\log T_c\) for
+any fixed \(c_0>0\) eventually. Hence \cite[Corollary 4]{Two}
+and the arithmetic--geometric mean give
+\[
+       T_c^{1-o(1)}
+       \le\prod_{p:\,e_p\ge\exp(KY)}
+                   \left(1+m\frac{\log p}{T_c}\right)
+       \le (1+U/T_c)^m .
+\]
+Here \(U\) may exceed the actual logarithm of the radical.
+Since \(\log T_c\ge u-4v\) and \(m\le u/((2+\epsilon)v)\),
+this forces \(\log(1+U/T_c)\ge(2+\epsilon-o(1))v\).
+Consequently in both ranges
+\[
+                   T_c\le U/u^{2+\epsilon/2}                     \tag{6}
+\]
+for all sufficiently large \(U\) depending on \(\epsilon\).
+
+Use dyadic intervals \(H/2\le\log c\le H\), with \(H\) a
+power of two. By (3) there are \(O(U)\) choices. Set
+\[
+   n=d+3,\qquad E=\lceil 2H\rceil,\qquad
+   L=1024(n+1)^2+\log E+U\exp(KY).
+\]
+Use as variables the \(m\) primes of large exponent, the parts of
+\(a,b,c\) left after removing them to their full orders, and ones
+as needed. Their logarithms are at most \(L\). The two ratios
+\(a/c,b/c\) have exponent vectors in the box of Theorem~\ref{fixed}
+since \(e_p\le H/\log 2\).
+Here \(\log L\le 2KY\) for large \(U\) and
+\(n\le4T_0/(C_4Y)\). Taking \(C_4>16K C_1\) guarantees
+\(C_1 n\log L<T_0\). Theorem~\ref{fixed} applies to every such
+triple, uniformly in \(n\).
+
+Summing its estimate over the at most \((2E+1)^{2n}\) choices of
+the two vectors, the logarithm of the upper bound per interval is
+\[
+     O(n\log E+n^3\log L)
+       \ll \frac{u}{v}\frac{U}{u^{2+\epsilon/2}}+u^3Y
+       =o(Uv/u),
+\]
+using (6) on a nonempty interval, since \(\log H\le T_c+\log 2\).
+Summation over the intervals costs only \(O(u)\) in logarithms.
+Combining with (5), and then taking \(\epsilon\) arbitrarily small
+with the same constant in front of \(UY/T_0\), proves (1).
+\end{proof}
+
+\section*{Scope of verification}
+
+This paper was prepared with AI assistance.
+\texttt{FixedExponentCount.lean} proves the local determinant criterion
+for an integer matrix with a truncated factorization modulo \(p^k\).
+The proof uses the rank lemma from \texttt{DeterminantApproximation.lean}.
+One may lift the two
+factors of the power series truncation separately to integers.
+The file also checks the two-row minor test, the arithmetic exclusion
+of cancellation and the tangent calculation in Section 4.
+The script \texttt{fixed\_exponent\_count.py} checks finite cases.
+The count, its geometric arguments and the analytical estimates
+in the cited papers require independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{BS}
+F. Beukers and H. P. Schlickewei,
+\href{https://webspace.science.uu.nl/\string~beuke106/s-units.pdf\#page=1}{\emph{The equation \(x+y=1\) in finitely generated groups}},
+Acta Arith. \textbf{78} (1996), 189--199, Theorem 1.1.
+\bibitem{Two}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/93a646267d143edf8100aa6a138df661ee94d426/papers/prime-powers-on-two-sides.pdf\#page=9}{\emph{Prime powers covering two sides of an abc triple}},
+Research Note 25, 2026, Corollary 4.
+\bibitem{Order}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/93a646267d143edf8100aa6a138df661ee94d426/papers/simultaneous-order-product.pdf\#page=7}{\emph{Simultaneous high orders of rational power products}},
+Research Note 28, 2026, Corollary 4.
+\bibitem{Shimura}
+H. Pasten, \emph{Shimura curves and the \(abc\) conjecture},
+J. Number Theory \textbf{254} (2024), 214--335.
+\href{https://arxiv.org/pdf/1705.09251\#page=8}{arXiv:1705.09251},
+Theorem 1.10.
+\end{thebibliography}
+\end{document}

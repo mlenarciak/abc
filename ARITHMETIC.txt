@@ -1252,4 +1252,20 @@ PASS 1008 scalar and weighted p-adic expansions
 PASS 30 graph minors, scalar ranks and determinant valuations, sizes 9 to 35
 PASS selections, nonunit determinants, congruences (512, 476, 1280)
 
-All 139 arithmetic checks passed.
+[fixed_exponent_count]
+p= 2, n=15, k= 7, determinant valuation 162 >= 56
+p= 2, n=21, k=10, determinant valuation 309 >= 110
+p=11, n=15, k= 7, determinant valuation 90 >= 56
+p=11, n=21, k=10, determinant valuation 186 >= 110
+p=13, n=15, k= 7, determinant valuation 91 >= 56
+p=13, n=21, k=10, determinant valuation 182 >= 110
+p=19, n=15, k= 7, determinant valuation 89 >= 56
+p=19, n=21, k=10, determinant valuation 181 >= 110
+Strict vanishing criterion and 6 sharp local examples
+Large primitive gradient exclusions 1056736, equality witnesses 86
+Interpolation dimensions and coefficient heights 1488
+Full-rank and critical differential tests 1400454 12858
+Prime classes, two-prime classes, incidences 18 690 8870
+PASS
+
+All 140 arithmetic checks passed.

@@ -12,6 +12,8 @@ Paper 19 uses trinomials with controlled discriminants to bound the squarefree p
 
 Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18. Paper 23 excludes that constant by comparing ranks at a denominator prime. Paper 24 gives an extra iterated logarithm in the integer bound using two independent interpolation primes. Paper 25 gives a power improvement when only a bounded number of primes on two sides have large exponents. Paper 26 forces matching linear combinations of prime exponents on any two sides when the radical is sufficiently small. Paper 27 derives a lower bound for the largest base in the generalized Fermat equation from Pasten’s local estimates. Its determinant example gives a weaker exponent without a radical hypothesis. Paper 28 bounds the product of the orders of several independent congruences, including at a composite modulus.
 
+Paper 29 counts the triples with bounded radical in a range of large heights. It allows all prime factors to vary.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -42,6 +44,7 @@ Paper 22 returns to integer triples and proves a decay estimate for the contribu
 | 26 | [Simultaneous relations among the exponents of an abc triple](simultaneous-relations.pdf) | [TeX](simultaneous-relations.tex) | [122](../proofs/122-simultaneous-relations.md) |
 | 27 | [A lower bound for the bases in the generalized Fermat equation](bases-of-generalized-fermat-equations.pdf) | [TeX](bases-of-generalized-fermat-equations.tex) | [123](../proofs/123-bases-of-generalized-fermat-equations.md) |
 | 28 | [Simultaneous high orders of rational power products](simultaneous-order-product.pdf) | [TeX](simultaneous-order-product.tex) | [124](../proofs/124-simultaneous-order-product.md) |
+| 29 | [Counting large primitive triples with bounded radical](counting-large-triples.pdf) | [TeX](counting-large-triples.tex) | [125](../proofs/125-counting-large-triples.md) |
 
 ## Rebuild
 
