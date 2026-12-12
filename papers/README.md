@@ -36,6 +36,10 @@ Paper 39 gives an ineffective exponent $13/60$ over the full range of divisors f
 
 Paper 40 estimates simultaneous approximation to a large square divisor at infinity and at $29$. It gives a distance bound for the square root of the remaining cofactor and covers several sparse moduli at once.
 
+Paper 41 improves the small-order bound of Paper 37 to $G^{7/5}\log^{1/5}(2G)$. Lemma 4 gives a count for points of bounded exponent on a plane curve that is uniform in the heights of the curve and the subgroup generators.
+
+Paper 42 treats algebraic power series at two powers of a fixed integer with arbitrarily different exponents. Theorem 4 classifies infinite families in $P(y)=a q^{-n}+b q^{-m}$ for polynomials whose real zeros are rational and simple.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -78,6 +82,8 @@ Paper 40 estimates simultaneous approximation to a large square divisor at infin
 | 38 | [Rational residues at square divisors up to the midpoint](midpoint-index.pdf) | [TeX](midpoint-index.tex) | [134](../proofs/134-midpoint-index.md) |
 | 39 | [Two divisibilities at moving square divisors](two-divisibilities.pdf) | [TeX](two-divisibilities.tex) | [135](../proofs/135-two-divisibilities.md) |
 | 40 | [Sparse congruences and approximation to square roots](sparse-congruences.pdf) | [TeX](sparse-congruences.tex) | [136](../proofs/136-sparse-congruences.md) |
+| 41 | [Small orders in shifted geometric sequences](small-orders.pdf) | [TeX](small-orders.tex) | [137](../proofs/137-small-orders.md) |
+| 42 | [Rational values of algebraic series on two scales](algebraic-series.pdf) | [TeX](algebraic-series.tex) | [138](../proofs/138-algebraic-series.md) |
 
 ## Rebuild
 

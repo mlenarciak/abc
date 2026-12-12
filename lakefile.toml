@@ -193,6 +193,8 @@ globs = [
   "MidpointIndex",
   "TwoDivisibilities",
   "SparseCongruences",
+  "ClusterOrderMass",
+  "SeparatedAlgebraicSeries",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

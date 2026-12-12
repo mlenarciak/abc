@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Small orders in shifted geometric sequences},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SMALL ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 41 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Small orders in shifted geometric sequences}
+
+\begin{abstract}
+Let $\gamma,\eta$ be fixed multiplicatively independent rationals.
+We prove that the product of the primes dividing $\gamma^n\eta-1$
+at which $\gamma$ has order at most $G$ has logarithm
+$O(G^{7/5}\log^{1/5}(2G))$, uniformly in the integer $n$.
+One may even prescribe a different integer $n$ for each order.
+The proof combines a determinant with a count of points
+on plane curves in a subgroup of finite rank. The order estimate
+extends to number fields of bounded degree with linear dependence
+on the heights of the generators.
+As an application, a prime in the squarefree part of
+$1+169\cdot 841^n$ must have order for $841$
+at least a constant times $\Pi^{5/7}/\log^{1/7}(2+\Pi)$,
+where $\Pi$ is the logarithm of that squarefree part.
+\end{abstract}
+\section{Statements}
+
+Fix nonzero rationals $\gamma,\eta$ such that
+$\gamma^i\eta^j=1$ implies $(i,j)=(0,0)$ for integers $i,j$.
+Write $\chi(i,j)=\gamma^i\eta^j$.
+Let $S$ contain infinity and precisely the primes occurring in
+the numerators or denominators of the two generators.
+All moduli below are positive integers prime to the finite
+primes of $S$. We interpret congruences of rationals by inverting
+unit denominators. Constants in $\ll$ may depend on the generators.
+\begin{theorem}\label{mass}
+Let $G\ge2$ and let $m_L$, $1\le L\le G$, be pairwise coprime
+moduli. Suppose that for each $L$ one can choose an integer
+$n_L$ with
+\[
+            \gamma^L\equiv1,\qquad
+                   \gamma^{n_L}\eta\equiv1\pmod{m_L}.
+\]
+Then
+\[
+          \sum_{L\le G}\log m_L\ll G^{7/5}\log^{1/5}(2G).
+                                                        \tag{1}
+\]
+\end{theorem}
+For instance, take any common $n_L=n$ and let $m_L$ contain each prime
+$q\notin S$ of order $\operatorname{ord}_q\gamma=L$ with exponent
+\[
+  \min\{v_q(\gamma^L-1),v_q(\gamma^n\eta-1)\}.
+\]
+This covers all distinct prime divisors outside $S$ of the numerator
+of $\gamma^n\eta-1$ with such orders. For the valuation beyond this
+minimum the first congruence need no longer hold.
+By a square box of side $\lfloor\sqrt L\rfloor$ there is some
+nonzero $(i,j)$ with $\max(|i|,|j|)\le\sqrt L$ and
+$i-n_L j\equiv0\bmod L$. Then $m_L$ divides the nonzero numerator
+of $\chi(i,j)-1$, giving $\log m_L\ll\sqrt L$ and the elementary
+$O(G^{3/2})$ bound upon summation. Theorem~\ref{mass} saves a power by using two relations at once.
+
+\subsection{Uniform form over number fields}
+
+Let $E$ be a number field of degree $d$ and fix an embedding into $\mathbb C$. At a finite prime $\mathfrak p$ put
+$|z|_{\mathfrak p}=(\mathrm N\mathfrak p)^{-\ord_{\mathfrak p}(z)/d}$.
+At an infinite place use the ordinary absolute value raised to $1/d$ or $2/d$ according as the place is real or complex. We use the product formula and the absolute logarithmic height
+\[
+  \sum_v\log |z|_v=0,\qquad
+  h(z)=\sum_v\log^+|z|_v
+      =\tfrac12\sum_v|\log|z|_v|\qquad(z\in E^\times).
+\]
+See also \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=6}{Bilu, \emph{The many faces of the subspace theorem}, Section 2.2}.
+
+Now let $\gamma,\eta\in E^\times$ be multiplicatively independent, with $\chi$ as above. Write $S$ for the infinite places and the finite places at which one of the generators is not a unit. Set
+\[
+    \mathcal H=1+h(\gamma)+h(\eta),\qquad
+    W(m)=\frac{\log\mathrm N m}{d\,\mathcal H}
+\]
+for a nonzero integral ideal $m$ supported outside $S$. We interpret congruences at its prime powers locally.
+
+\begin{theorem}\label{lattices}
+Let $\mathcal A$ consist of $K\ge1$ distinct sublattices of $\Z^2$ of index at most $G$, $G\ge2$. Assign pairwise coprime ideals $m_\Lambda$ as above such that
+\[
+           \chi(w)\equiv1\bmod m_\Lambda\qquad(w\in\Lambda).
+\]
+Then
+\[
+  \sum_{\Lambda\in\mathcal A} W(m_\Lambda)
+    \ll_d G^{1/2}\min\big\{G,\,K^{9/10}\log^{1/5}(2G)\big\}.
+\]
+\end{theorem}
+To recover (1) take $E=\Q$ and use the lattices $i-n_Lj\equiv0\bmod L$, of distinct indices $L$ with $K\le G$. Several lattices at one index are allowed in Theorem~\ref{lattices}. For example the kernel of $\chi$ modulo a prime ideal has index equal to the order of the subgroup generated by both reductions. One may combine prime ideals with the same kernel by taking their product as the modulus.
+
+\subsection{A moving prime in the cofactor}
+
+\begin{cor}\label{cofactor}
+Put $F_n=1+169\cdot841^n$ for $n>0$. Let $D$ be its squarefree
+part and put $\Pi=\log D$. For large $\Pi$ some prime $q\mid D$
+satisfies
+\[
+          q\gg\Pi,\qquad
+          \operatorname{ord}_q841\gg
+                    \Pi^{5/7}(\log(2+\Pi))^{-1/7}.
+                                                        \tag{2}
+\]
+If $p^2\mid F_n$ for $p\ge29^{3n/4}$, then $q$ occurs to odd
+order in $F_n/p^2$. If $p$ is prime it is distinct from $q$ for
+large $n$. Every other positive index $r$ with $q\mid F_r$ satisfies
+$|r-n|\ge\operatorname{ord}_q841$.
+\end{cor}
+\begin{proof}
+Use $\gamma=841,\ \eta=-169$. The primes of $D$ all lie
+outside $S$. Use the squarefree product at each order in (1),
+taking $G=c\Pi^{5/7}(\log(2+\Pi))^{-1/7}$.
+For $c>0$ small enough these primes cost at most $\Pi/4$.
+Primes at most $c'\Pi$ cost at most $\Pi/4$ for $c'>0$ small,
+by the elementary Chebyshev bound obtained by summing
+$\prod_{j<q\le 2j}q\le\binom{2j}{j}\le 4^j$ for $j$ powers of two.
+This leaves the required prime. Also
+$D\mid F_n/p^2\le170\cdot29^{n/2}<p$ eventually,
+and dividing the two congruences gives $841^{r-n}\equiv1\bmod q$.
+\end{proof}
+No power-sized lower bound for $D$ in $29^n$ follows from the
+order estimate. An isolated large square divisor is still possible.
+
+\section{A uniform bound for points on a curve}
+
+Use $|w|=\max_i|w_i|$ for $w\in\Z^r$. A Laurent polynomial has a binomial factor if in $\mathbb C[U^{\pm1},V^{\pm1}]$ it is divisible by $U^aV^b-c$ for some primitive integer pair $(a,b)$ and nonzero $c\in\mathbb C$.
+
+\begin{lem}\label{curve}
+Fix an integer $r\ge 1$. Let $H\ge 2$ and let $P\in\mathbb C[U,V]$ be nonzero of degrees at most $D_1,D_2$ in $U,V$, with $D_i\ge1$. Suppose $P$ has no binomial factor. For an injective homomorphism
+$\psi:\Z^r\to(E^\times)^2$ the number of $w\in\Z^r$ with $|w|\le H$ and $P(\psi(w))=0$ is
+\[
+                 \ll_{d,r} D_1D_2\log(2H).                     \tag{3}
+\]
+There is no dependence on the heights of the generators or coefficients.
+\end{lem}
+In our application $r=4$ and $\psi(w_1,w_2)=(\chi(w_1),\chi(w_2))$ for two integer pairs. To prove the lemma, we work in the Laurent ring and consider an irreducible factor $F=\sum_\nu c_\nu X^\nu$ over $\mathbb C$, with $X=(U,V)$.
+Let $\mathcal P$ be the convex hull of its support and
+$d_1,d_2$ the two coordinate widths of $\mathcal P$.
+If this polygon lies on a line, then up to a monomial $F$ is
+a polynomial in a single primitive Laurent monomial. Such a nonconstant polynomial has a binomial factor over $\mathbb C$ after removing any monomial.
+We therefore take $\mathcal P$ two-dimensional.
+Write $M=\#(\mathcal P\cap\Z^2)$ and
+$L=\#(2\mathcal P\cap\Z^2)$. We have
+\[
+                M\le 4d_1d_2,\qquad L\le 12 M.
+\]
+The first inequality follows by enclosing the polygon in a
+rectangle. For the second, triangulate with all its lattice points
+as vertices, subdividing triangles or edges successively.
+There are at most $2M$ triangles by the planar graph formula.
+Each has area $1/2$. Indeed, otherwise the two edges from a vertex
+generate a proper sublattice and their half-open parallelogram
+contains a nonzero lattice vector. Reflecting in the parallelogram
+center if necessary gives an extra lattice point on or inside
+the triangle. Thus each triangle doubles to one with six lattice
+points by an integral affine change of coordinates.
+
+\subsection{Distances}
+
+For two points $P_1,P_2$ in the image of $\psi$ put
+\[
+  \rho(P_1,P_2)=
+   \max_{a,b\ {\rm vertices\ of}\ \mathcal P}
+                 h((P_1/P_2)^{a-b}).
+\]
+Here quotients are coordinatewise. We give the details ensuring uniformity when the field and the generators vary.
+
+The set of nonzero algebraic numbers of degree at most $d$ and bounded height is finite. Indeed, the norm $D$ of the denominator ideal in the field of a number $z$ is at most $\exp(d h(z))$. The integer $D$ belongs to that ideal by the order of its additive quotient. Thus $Dz$ is integral, with conjugates bounded in absolute value by $\exp(2d h(z))$. Its monic minimal polynomial has bounded integer coefficients. This proves finiteness. Numbers of height zero are roots of unity by applying finiteness to their powers. Hence a nontorsion number of degree at most $d$ has height at least some $c_d>0$.
+
+The distance comes from a norm on $\mathbb R^r$. For each vertex difference $a-b$, the logarithms $\log|\psi(w)^{a-b}|_v$ extend to linear forms on the real exponent space, only finitely many of them nonzero. Taking half the sum of absolute values over places and then the maximum gives a seminorm. Distinct lattice points have distance at least $c_d$. Indeed two independent vertex differences exist, and torsion for both monomials would imply torsion in both coordinates by the adjugate matrix. This contradicts injectivity for a nonzero exponent. A real null vector other than zero would give infinitely many separated integer points of bounded seminorm by rounding multiples of that vector. Their log vectors would lie in a bounded subset of a finite-dimensional space, impossible. This proves the norm assertion.
+
+\subsection{Heights from many nearby points}
+
+Suppose a ball of radius $R$ about a subgroup point $P_0$ contains more than
+$8d_1d_2$ distinct points $P_i$ on $F=0$ in this subgroup.
+Translate the coordinates by $P_0$, writing
+\[
+          F_0(X)=F(P_0X)=\sum_\nu c_\nu P_0^\nu X^\nu,
+                   \qquad X_i=P_i/P_0 .
+\]
+We claim for every pair of vertices $a,b$ that
+\[
+                 R_{a,b}=\left(\frac{c_a P_0^a}{c_b P_0^b}\right)^M\in E^\times,\qquad
+       h(R_{a,b})\ll M(R+\log(2M)).
+                                                        \tag{4}
+\]
+Use the matrix $A$ of the monomials $X^\nu$ for
+$\nu\in2\mathcal P\cap\Z^2$ evaluated on the $X_i$, with one
+point per row. Each nonzero Laurent polynomial in its complex kernel vanishes at all those points, so is divisible by $F_0$. Indeed, otherwise the two polynomials have no common component by irreducibility.
+
+In this latter case an upper bound of $8d_1d_2$ points follows
+by the plane intersection bound. First remove monomial
+factors, then substitute $U=u^{d_2}, V=v^{d_1}$.
+Degrees are at most $2d_1d_2$ and $4d_1d_2$.
+There is no common component on the axes, or on the torus since
+the substitution is finite there. Each torus point lifts to
+$d_1d_2$ distinct points. This proves the claimed divisibility.
+
+For clarity, the plane intersection bound for two coprime
+polynomials of total degrees $d,e$ follows by projecting any finite
+set of common points onto a generic first coordinate separating those
+points. Choose the second coordinate direction so that both leading
+homogeneous forms are nonzero there. The resultant in the second
+coordinate is then nonzero and of degree at most $de$ in the first.
+Indeed, in the Sylvester determinant the coefficient of the $i$-th
+power in the first polynomial has degree at most $d-i$, and similarly
+for the second. The selected power indices in every determinant term
+sum to $de$ by subtracting the row shifts from the column indices.
+Each projected common point is a root, proving the bound.
+
+The kernel consequently has basis
+\[
+                 X^\nu F_0,\qquad \nu\in\mathcal P\cap\Z^2 .
+\]
+Indeed for a product supported in $2\mathcal P$, the multiplier
+of $F_0$ must be supported in $\mathcal P$ by additivity of
+maximal weights for every real linear functional.
+The indicated multiples are independent by cancellation.
+Take $L-M$ independent rows of $A$.
+The $M$-column minors of the kernel basis matrix are proportional
+up to signs to the complementary minors of these rows, by one
+common scalar. For example, put the independent rows in the form
+$[I\ A']$ by column permutation and row operations. The kernel
+has basis $[-(A')^{\rm tr}\ I]$. Expansion along the identity
+columns gives the same minor of $A'$ up to sign on both sides,
+and changes of basis contribute fixed factors.
+
+For a vertex $a$ use the kernel columns
+$a+(\mathcal P\cap\Z^2)$. Their minor is
+$(c_a P_0^a)^M$ up to sign. Indeed order both index sets
+by a generic linear functional uniquely maximized at $a$ on $\mathcal P$,
+breaking other ties arbitrarily in a common order. The matrix
+is triangular with the indicated coefficient on its diagonal.
+Thus $R_{a,b}$ of (4) is a ratio up
+to sign of two nonzero complementary minors.
+
+Divide each evaluation row by its entry at one fixed monomial $\nu_0$. This leaves the ratio unchanged. To bound its height with no dependence on the number of places, choose two vertex differences $u_1,u_2$ of maximal absolute determinant. Any vertex difference is a combination with both coefficients of absolute value at most one by Cramer's rule. By convexity, each $\nu-\nu_0$ in the translated doubled polygon has coefficients of absolute value at most two. Therefore for every selected row $i$,
+\[
+   \sum_v\max_\nu \log^+|X_i^{\nu-\nu_0}|_v
+   \le 2\sum_{j=1}^2\sum_v |\log|X_i^{u_j}|_v|
+   \le 8 R.
+\]
+At each place bound both complementary minors by the same product of row maxima, allowing an extra $(L-M)!$ at infinity raised to the local weight. By the product formula the height of their ratio is the sum of the placewise maxima of their log absolute values. It is at most $8R(L-M)+\log((L-M)!)$. This proves (4).
+
+\subsection{Packing and the number of scales}
+
+Fix $C\ge1$ so that (4) holds with constant $C$. Two centers of radius-$R$ balls each containing more than $8d_1d_2$ of our points satisfy
+\[
+        \rho(P_0,P_0')\le 2C(R+\log(2M)).
+\]
+Indeed divide $R_{a,b}$ from (4) at the two centers. The coefficient ratio cancels, leaving the $M$-th power of the corresponding monomial on $P_0/P_0'$.
+
+Given a current subset of diameter $R_*$, put $R=R_*/(16C)$. If $R\ge\log(2M)$, choose a maximal $R$-separated subset. The balls about it of radius $R$ cover the current points, and their number is at most $(1+32C)^r$ by disjoint interiors of the radius-$R/2$ balls and comparison of volumes in the normed space. Those containing at most $8d_1d_2$ points each account for $O_r(d_1d_2)$ in total. The other centers have pairwise distances at most $4CR=R_*/4$. The union of their balls has diameter at most $R_*/4+2R\le R_*/2$. Repeat on the points left in this union, using the new actual diameter.
+
+When $R<\log(2M)$ the separation $c_d$ gives $O_{d,r}((1+\log M)^r)=O_{d,r}(d_1d_2)$ points by the same volume argument. To count the preceding steps, take an exponent difference realizing each positive diameter. These vectors have integer coordinates in $[-2H,2H]$ and their norms drop by a factor at least two at every step. All subset sums are distinct, since the norm of the largest differing vector is strictly larger than the sum of all later norms in a finite sequence. Thus for $k$ steps
+\[
+                  2^k\le(4kH+1)^r,
+       \qquad k\ll_r\log(2H).
+\]
+This removes any dependence on the initial diameter. We obtain $O_{d,r}(d_1d_2\log(2H))$ points per irreducible factor. Widths add on products, so summing over the factors proves Lemma~\ref{curve}. \qed
+
+\section{A determinant in a box of exponents}
+
+Return to Theorem~\ref{lattices}. For each nonzero $w\in\Z^2$ we have
+\[
+  \sum_{\Lambda\ni w} W(m_\Lambda)
+       \le h(\chi(w)-1)/\mathcal H\le |w|.
+\]
+Indeed the product of those pairwise coprime ideals divides the numerator ideal of $\chi(w)-1\ne0$. Use the product formula and $h(z-1)\le h(z)+\log 2$. For a lattice of index $L$, the $(\lfloor\sqrt L\rfloor+1)^2$ vectors of the square $[0,\lfloor\sqrt L\rfloor]^2$ meet at most $L$ cosets. A nonzero difference $w\in\Lambda$ thus has $|w|\le\sqrt G$. There are $O(G)$ choices of $w$, yielding $O(G^{3/2})$. In proving the second bound we may therefore assume $K\le G^{10/9}$.
+
+For each $\Lambda$ of index $L$ choose a basis $w_1,w_2$ with $|w_1|\le |w_2|$ and
+$|w_1||w_2|\ll L$. Indeed take a shortest nonzero vector
+in Euclidean norm, extend it to a basis by primitivity in the
+lattice, and subtract a multiple of it from the second vector
+to make the parallel projection no more than half the first length.
+The sine of the angle is at least $\sqrt3/2$. Reorder if needed
+for the maximum norm.
+Fix a parameter $T\ge1$ and consider
+\[
+        T\le W(m_\Lambda)<2T,\qquad A\le |w_1|<2A ,
+                                                               \tag{5}
+\]
+where $A$ is a power of two. Put $B_0=4G/A$.
+We have $|w_2|\le B_0$ by the construction.
+By the estimate for a single $w$ applied to $w_1$,
+\[
+             T\ll A,\qquad A\le B_0,\qquad
+             T\ll \sqrt G,\qquad J=G/T^2\gg1 .
+\]
+Choose a sufficiently large constant $C_2$ and let
+\[
+  D_1=\lceil C_2 B_0/T\rceil,\quad
+  D_2=\lceil C_2 A/T\rceil,\qquad
+            M=(D_1+1)(D_2+1)-1 .
+\]
+Thus $D_1D_2\asymp J$, $M\asymp J$.
+Partition the four exponent coordinates into half-open boxes
+with sides $c_2 T/D_i$ on the two coordinates of $w_i$,
+for a sufficiently small fixed $c_2>0$.
+There are
+\[
+        O\big((1+A D_1/T)^2(1+B_0 D_2/T)^2\big)=O(J^4)
+                                                               \tag{6}
+\]
+boxes needed in (5).
+
+\begin{lem}\label{det}
+For $T\ge G^{1/3}$ and $G$ large, within each such box the pairs $(U,V)=(\chi(w_1),\chi(w_2))$
+satisfy a common nonzero polynomial over $E$ of degrees
+at most $D_1,D_2$ in $U,V$.
+\end{lem}
+\begin{proof}
+Use one row per $\Lambda$ in the box, with the $M$ entries
+\[
+     U^aV^b-1,\qquad 0\le a\le D_1,\quad0\le b\le D_2,\qquad
+                    (a,b)\ne(0,0).
+\]
+We prove every $M$-row determinant is zero. Otherwise write
+$\Delta$ for such a nonzero determinant.
+Outside $S$ each row is divisible by its $m_\Lambda$, so
+\[
+                  \sum_{v\in S}\log|\Delta|_v\ge MT\mathcal H
+                                                               \tag{7}
+\]
+by the product formula and our normalization of $W$.
+At $v\in S$, let $b_v(a,b)=\log |U^aV^b|_v$ at one fixed row,
+the same row throughout $S$. Put $a_v=|\log|\gamma|_v|+|\log|\eta|_v|$,
+so $\sum_v a_v\le 2\mathcal H$. At any other row in this box the
+value changes by at most $2 c_2 T a_v$, by linearity in the two exponent vectors.
+Choose the monomial minimizing $b_v$, including the constant among
+the candidates. Use as columns the differences of all other
+monomials from this one. This is a unimodular column operation. One negates the chosen column and subtracts the old chosen column
+from each remaining column when a change is needed.
+The log absolute value of each entry in column $(a,b)$
+is at most $b_v(a,b)+2c_2Ta_v+\delta_v\log2$, with $\delta_v$ the exponent used in the absolute value at an infinite place and zero elsewhere.
+In summing the determinant estimates over $v\in S$,
+the sum of the $b_v(a,b)$ would be zero with all monomials
+present, by the product formula. Losing one minimum at each
+place costs $O(\mathcal H(D_1 A+D_2 B_0))$ in total since $|b_v(a,b)|\le (2D_1 A+D_2 B_0)a_v$. Therefore
+\[
+  \sum_{v\in S}\log|\Delta|_v
+      \le \log M!+O(M(c_2 T\mathcal H+1))+O(\mathcal H(D_1 A+D_2 B_0)).
+\]
+The ratio $(D_1 A+D_2 B_0)/M\le2T/C_2$.
+Choose $C_2$ large, then $c_2$ small, independently of $G$.
+As $\log M=O(\log G)$, the last upper bound contradicts
+(7) when $T\ge G^{1/3}$ and $G$ is large. There is consequently
+a dependence over $E$ on the columns, as also when fewer than $M$
+rows are present. The columns as formal polynomials are independent,
+so their dependence upon evaluation gives a nonzero polynomial.
+\end{proof}
+
+\section{Summing the contributions}
+
+\begin{proof}[Proof of Theorem~\ref{lattices}]
+For $G$ large, fix $T\ge G^{1/3}$ and $A$ as in (5).
+In each box remove from the polynomial of Lemma~\ref{det}
+all factors of the form $U^aV^b-c$ specified in Section 2.
+In the Laurent ring these are irreducible by a unimodular monomial
+change. The widths in each variable are additive on products.
+Consequently the sum of $|a|$ in this factorization is at most
+$D_1$, and the sum of $|b|$ at most $D_2$.
+Multiply what remains by a Laurent monomial to make a polynomial
+of degrees at most $D_1,D_2$.
+
+For an occupied binomial factor, the vector
+$w=a w_1+b w_2$ is the same at every point of that factor,
+by injectivity of $\chi$. It is nonzero since $w_1,w_2$
+are independent. By the estimate at the start of Section 3, the sum of the corresponding weights $W(m_\Lambda)$ is $O(|a|A+|b|B_0)$.
+Over all these factors the cost is $O(D_1 A+D_2 B_0)=O(JT)$
+per box.
+
+The remaining polynomial satisfies the hypothesis of
+Lemma~\ref{curve}. As $H=4G$ suffices for the exponent vectors,
+we have $O_d(J\log(2G))$ remaining pairs.
+Since $\chi$ is injective, each pair determines the basis and therefore its lattice. The total cost is $O_d(T J\log(2G))$ per box.
+Using (6) and summing over the $O(\log(2G))$ choices of $A$
+gives
+\[
+  \sum_{T\le W(m_\Lambda)<2T} W(m_\Lambda)
+            \ll_d T J^5\log^2(2G)=G^5 T^{-9}\log^2(2G).
+\]
+
+Put
+\[
+            T_0=G^{1/2}K^{-1/10}\log^{1/5}(2G).
+\]
+Since $K\le G^{10/9}$, we have $T_0\ge G^{1/3}$. Smaller weights contribute at most $K T_0$. The sum over $T=2^j T_0$, $j\ge0$, contributes
+\[
+       O_d(G^5 T_0^{-9}\log^2(2G))=O_d(K T_0).
+\]
+This proves the second bound. For bounded $G$ both bounds follow from the short relation argument.
+\end{proof}
+
+\section*{Related result and verification}
+
+The short relation bound $O(G^{3/2})$ for the squarefree part
+of $1+169\cdot841^n$ is in
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/7adf83a7d3753b6e8cb9bd39b60790f56f3090f6/papers/orders-and-progressions.pdf}{\emph{Orders and progressions for prime powers in shifted geometric
+sequences}}, Research Note 37, Section 6.
+Theorem~\ref{lattices} gives a power saving for $K\le G^{10/9-\eps}$ with fixed $\eps>0$. It gives no such improvement for all subgroups of order at most $G$ without a restriction on the number of kernels.
+
+The file \texttt{ClusterOrderMass.lean} proves the vertex determinant, the complementary minor identity in squared form, the determinant reference change, row divisibility, the identity for the omitted weights, the size comparison for the box, the radius reduction, distinctness of the subset sums of diameter vectors and the exponent calculation. The curve count and the asymptotic bounds are written proofs. The script \texttt{cluster\_order\_mass.py} checks both kinds of minors, the packing estimates and the determinant moves. It also checks 426 distinct relation lattices at 400 different indices, including kernels for which $\eta$ lies outside the subgroup generated by $\gamma$ after reduction.
+\end{document}
