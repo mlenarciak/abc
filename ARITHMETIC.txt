@@ -1401,4 +1401,23 @@ PASS
 [sparse_power_saving]
 PASS 500 compressions, 64 exact resultant controls, 100 common-factor cases, 38 terminal residues
 
-All 159 arithmetic checks passed.
+[two_three_squares]
+PASS modulus 9, surviving cells 24
+PASS modulus 16, surviving cells 6
+PASS modulus 5, surviving cells 3
+PASS modulus 7, surviving cells 2
+PASS modulus 13, surviving cells 0
+PASS signed exponent box, 7 positive-root triples
+
+[corner_paths]
+PASS d=3 blocks=2 labels=5/9
+PASS d=3 blocks=5 labels=233/243
+PASS d=4 blocks=3 labels=55/64
+PASS d=4 blocks=4 labels=12/36
+PASS cubic S3 jets: both centers through total order 5, 5/9 labels
+PASS signed moments on 5985 points
+PASS signed concentration and degree surplus parameters
+PASS 140 discriminants after square substitution
+PASS 124 divisor alternatives
+
+All 161 arithmetic checks passed.

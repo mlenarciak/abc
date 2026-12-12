@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Rational squares from powers of two and three},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} POWERS OF TWO AND THREE}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 45 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Rational squares from powers of two and three}
+
+\begin{abstract}
+We determine all integer pairs $(m,n)$ for which $1+2^m+3^n$ is
+a square in $\Q$. Leitner found the three pairs with nonnegative
+exponents. There are four further pairs with negative exponents.
+For two negative exponents the key step is a bound involving only
+the larger denominator. We give an elementary proof and a
+Lean~4 verification of the full classification.
+\end{abstract}
+
+\section{Seven pairs}
+
+\begin{theorem}\label{list}
+Let $m,n\in\Z$. The positive rational solutions of
+$y^2=1+2^m+3^n$ are exactly the following.
+\[
+ \begin{array}{c|rrrrrrr}
+      m&1&5&3&-2&-2&-4&-6\\
+      n&0&1&3&0&-2&-2&-4\\ \hline
+      y&2&6&6&3/2&7/6&13/12&73/72
+ \end{array}
+\]
+\end{theorem}
+
+The nonnegative cases are Leitner's Theorem 3.1 \cite{Leitner}.
+The same equation appears in discussions of integral points on
+covers of a torus by Corvaja and Zannier \cite[p.~76]{CZ} and
+Zannier \cite[p.~434]{Z}. Here only rational square roots are
+considered. An extension of the field can create new solutions.
+
+\begin{lem}\label{prime}
+Let $x>y\ge1$ be positive integers, with $x$ a prime power and
+$\gcd(x,y)=1$. Then
+\[
+           1+\frac{1}{x^2}+\frac{1}{y^2}
+                      \text{ is a square in }\Q
+         \quad\Longleftrightarrow\quad x=y+1 .
+\]
+\end{lem}
+\begin{proof}
+After multiplying by $x^2y^2$ the square root is a positive integer $z$.
+We have $z>y$ and
+\[
+                 (z-y)(z+y)=x^2(y^2+1).
+\]
+Write $x=p^a$. If $p$ is odd, at most one factor on the left
+is divisible by $p$ since their difference is $2y$. Thus one
+factor is divisible by $x^2$. If $p=2$, then $y$ and $z$ are odd.
+One factor has 2-adic valuation one, while the product is divisible
+by $2x^2$ since $y^2+1$ is even. Again one factor is divisible
+by $x^2$. In particular $z+y\ge x^2$. But
+\[
+                 (x^2-y)^2-z^2=x^2\big(x^2-(y+1)^2\big)
+\]
+is nonnegative and $x^2-y>0$. Equality follows, so $x=y+1$.
+Conversely when $x=y+1$, take $z=xy+1$.
+\end{proof}
+
+\section{Negative exponents}
+
+The reduced denominator of $1+2^m+3^n$ is
+$2^{\max(-m,0)}3^{\max(-n,0)}$. Indeed each negative exponent
+gives the unique term of negative valuation at its prime.
+Thus every negative exponent is even.
+
+We will use the observation that
+\begin{equation}\label{gap}
+       z^2=A^2+p^k,\qquad A,z\in\Z_{>0},\quad p\text{ prime},
+       \quad k\ge0
+       \qquad\Longrightarrow\qquad z\le3A .
+\end{equation}
+The factors $z-A$ and $z+A$ are powers of the same prime, so the
+smaller divides their difference $2A$.
+
+Suppose first $m=-2a,n=-2b$ with $a,b\ge1$.
+By Lemma~\ref{prime} we need $|2^a-3^b|=1$.
+For $a\le2$ this gives $(1,1)$ and $(2,1)$. For $a\ge3$ reduction
+modulo $8$ gives $3^b=2^a+1$ with $b$ even. Then
+\eqref{gap} gives $3^{b/2}\le3$, so $(a,b)=(3,2)$.
+
+When $m=-2a<0$ and $n\ge0$, clearing denominators gives
+\[
+                     z^2=1+4^a(1+3^n).
+\]
+For $n>0$ the right side is $2$ modulo $3$. Hence $n=0$, so
+$z^2=1+2^{2a+1}$. By \eqref{gap}, $z\le3$ and $a=1$.
+When $m\ge0$ and $n=-2b<0$ we obtain
+\[
+                     z^2=1+9^b(1+2^m).
+\]
+Reduction modulo $8$ requires $m=1$. Then $z^2=1+3^{2b+1}$
+contradicts \eqref{gap}.
+
+\section{Nonnegative exponents}
+
+We give the residue argument used in the formal verification.
+Now $y$ is an integer. When $n=0$, the equation $y^2=2+2^m$
+forces $m\le1$ by reduction modulo $4$, giving $m=1$.
+When $n=1$, the equation $y^2=4+2^m$ forces $y\le6$ by
+\eqref{gap}. Checking $3\le y\le6$ gives $m=5$.
+
+For $n\ge2$ reduce modulo $9$. The only square among $1+2^i$
+modulo $9$ for $0\le i<6$ occurs at $i=3$, giving
+$m\equiv3\bmod6$. If $m=3$ then $y^2=9+3^n$, so $y\le9$
+and $3^n\le72$ by \eqref{gap}. Only $n=3$ works.
+
+Finally take $m\ge4$ and $n\ge2$. Here is the rest of the
+contradiction, in the order used in Lean.
+\begin{enumerate}
+\item Modulo $16$, only $n\equiv1\bmod4$ makes $1+3^n$ a square.
+\item Modulo $5$, we need $4+2^m$ to be a square. Since $m$ is odd,
+this means $m\equiv1\bmod4$. Together with $m\equiv3\bmod6$,
+this gives $m\equiv9\bmod12$.
+\item Modulo $7$, $2^m\equiv1$ and $n$ is odd. If $n\equiv1\bmod3$
+then $3^n\equiv3$, giving the nonsquare $5$.
+\item Modulo $13$, $2^m\equiv5$ and $3^n$ is $1$ or $9$
+since $n\not\equiv1\bmod3$. This gives $7$ or $2$, both nonsquares.
+\end{enumerate}
+This exhausts the possibilities. Direct substitution verifies
+all seven entries in Theorem~\ref{list}. \qed
+
+\paragraph{Verification.}
+The Lean theorem \texttt{TwoThreeSquares.square\_iff} characterizes
+the pairs for which the expression is a rational square. It includes
+explicit rational witnesses. The theorem \texttt{larger\_factor}
+gives the necessity in Lemma~\ref{prime} after clearing denominators.
+The companion Python script independently checks the complete
+congruence table above its two cutoffs and searches the box
+$-128\le m,n\le128$ by exact rational arithmetic.
+
+\begin{thebibliography}{3}
+\bibitem{CZ} P. Corvaja and U. Zannier,
+\href{https://www.numdam.org/article/ASENS_2005_4_38_1_76_0.pdf}
+{$S$-unit points on analytic hypersurfaces},
+Ann. Sci. \'{E}c. Norm. Sup\'er. (4) 38 (2005), 76--92.
+\bibitem{Leitner} D. J. Leitner,
+\href{https://www.numdam.org/item/10.5802/jtnb.773.pdf\#page=6}
+{Two exponential diophantine equations},
+J. Th\'eor. Nombres Bordeaux 23 (2011), 479--487, Theorem 3.1.
+\bibitem{Z} U. Zannier,
+\href{https://www.numdam.org/article/JTNB_2005__17_1_423_0.pdf\#page=12}
+{Diophantine equations with linear recurrences. An overview of
+some recent progress},
+J. Th\'eor. Nombres Bordeaux 17 (2005), 423--435.
+\end{thebibliography}
+\end{document}

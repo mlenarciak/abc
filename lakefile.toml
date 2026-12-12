@@ -197,6 +197,8 @@ globs = [
   "SeparatedAlgebraicSeries",
   "MultiscaleTransport",
   "SparsePowerSaving",
+  "TwoThreeSquares",
+  "CornerPaths",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

@@ -44,6 +44,10 @@ Paper 43 treats monic equations in any fixed number of powers of one element of 
 
 Paper 44 bounds the smaller factor of a divisor pair in terms of the number of signed powers needed to represent either factor as a quotient. Theorem 1 is effective even when the number of terms grows. The higher-degree result uses Paper 43.
 
+Paper 45 gives the seven integer exponent pairs for which $1+2^m+3^n$ is a rational square. The complete classification is formalized in Lean, including Leitner's three nonnegative cases.
+
+Paper 46 allows different prime bases and arbitrarily separated growth rates. It gives a divisor estimate for quotients of bounded sums of rational units, and a divisibility result under additional conditions on an algebraic equation for the cofactor.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -90,6 +94,8 @@ Paper 44 bounds the smaller factor of a divisor pair in terms of the number of s
 | 42 | [Rational values of algebraic series on two scales](algebraic-series.pdf) | [TeX](algebraic-series.tex) | [138](../proofs/138-algebraic-series.md) |
 | 43 | [Algebraic equations on a grid of powers](algebraic-grids.pdf) | [TeX](algebraic-grids.tex) | [139](../proofs/139-algebraic-grids.md) |
 | 44 | [Divisors with sparse numerators and denominators](sparse-divisors.pdf) | [TeX](sparse-divisors.tex) | [140](../proofs/140-sparse-divisors.md) |
+| 45 | [Rational squares from powers of two and three](two-three-squares.pdf) | [TeX](two-three-squares.tex) | [141](../proofs/141-two-three-squares.md) |
+| 46 | [Algebraic equations at a common place](paths-of-algebraic-branches.pdf) | [TeX](paths-of-algebraic-branches.tex) | [142](../proofs/142-paths-of-algebraic-branches.md) |
 
 ## Rebuild
 
