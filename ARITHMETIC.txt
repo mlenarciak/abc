@@ -927,4 +927,40 @@ order comparisons 81842 excluded 26451 boundaries 939
 finite field norms 595 Newton identities 24665 forced zero traces 6007
 actual power divisors 1138 resultant pairs 27153 weight sums 7920
 
-All 104 arithmetic checks passed.
+[hermitian_orbit]
+p=17, s=-5, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+p=17, s=-2, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=-1, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=1, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=2, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=3, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+p=17, s=7, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+Gaussian Smith images for quaternion matrices: 28
+Hermitian diagonalizations: 2688
+Hermitian prime-level counts: 46
+Miller normalized norm and Laurent identities: 396
+composite norm congruences: 1272
+composite-level line-count tests: 18
+cyclic-pair preservation checks: 9542
+division-orbit cardinalities: 120
+exact quaternion norm identities: 349914
+matrix determinant divisibility checks: 86076
+matrix/contraction blocks: 15
+norm unit fibers: 8282
+opposite signs on actual reductions: 269177
+sign symmetry identities: 396
+theta derivative polynomial identities: 11844
+All checks passed.
+
+[power_grid]
+Sylvester resultants 51 equalities 24
+binomial matrices, full ranks mod 65537 [17, 12, 32, 9, 6] coincident weights 7/11
+Euler quotient boxes 24 coefficients including zeros 15768
+isolated tail between rational endpoints, b = 128 and 256, k = 2, 3, 4, 6
+four-bit square counts by class below 2^64 [(1, 4), (3, 4), (5, 2), (15, 2), (21, 1), (105, 3)]
+independent rows modulo [2, 5, 13, 29] in four sets [256, 300, 100, 94]
+enlarged fixed subgroup, rank loss 2
+multiple factors with common numerical primes 462
+PASS
+
+All 106 arithmetic checks passed.
