@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Small radicals and large exponents in abc triples},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SMALL RADICALS AND LARGE EXPONENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 18 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Small radicals and large exponents\\[3pt]in \(abc\) triples}
+
+\begin{abstract}
+Let \(a+b=c\) be a primitive positive triple, \(U=\log\rad(abc)\)
+and \(V=\min_{X=a,b,c}\log\rad(X)\).
+We obtain
+\[
+  \log\log c\le (1+o(1))\left(\frac V{\log(2+V)}
+                         +\sqrt{\tfrac83 U\log U}\right).
+\]
+In particular the upper limiting constant on the scale \(U/\log U\)
+is at most \(1/3\). A more precise form counts only the primes with
+large exponents on the chosen side. We also obtain a joint restriction
+on large local exponents and the relative sizes of the summands. Near the limiting constant, almost all the log radical on each side must occur with nearly the same exponent. The proof uses Pasten's determinant
+and his bound for the product of the valuations. We retain the leading
+constant in the determinant and integrate a family of estimates for
+the numbers of large exponents.
+\end{abstract}
+
+\section{Results}
+
+All logarithms are natural. Take positive integers \(a,b,c\) with
+\(a+b=c\) and \(\gcd(a,b)=1\). Put
+\[
+   H=\log c,\quad U=\log\rad(abc),\quad e_p=v_p(abc),\quad
+   \rad(n)=\prod_{p\mid n} p.
+\]
+We work as \(c\to\infty\), so \(U\to\infty\), for instance by
+\cite[Theorem 1.10]{Shimura}, since bounded \(U\) would bound all primes and exponents. A side \(X\) can be any of \(a,b,c\).
+Define
+\[
+ V_X=\sum_{\substack{p\mid X\\ e_p>H/(U\log U)}}\log p,\qquad
+ V_*=\min_X V_X,\qquad
+ J_X=\sum_{p\mid abc/X}(\log e_p)\log(2+\log p).
+\]
+
+\begin{theorem}\label{main}
+Uniformly over primitive positive triples,
+\[
+ \log H\le (1+o(1))\left(\frac{V_*}{\log(2+V_*)}
+                                  +\sqrt{\tfrac83 U\log U}\right).
+\]
+In particular
+\[
+                    \limsup\frac{(\log H)\log U}{U}\le\frac13.
+\]
+If \(T_0=\log(H/U)\to\infty\), then for every side \(X\),
+\[
+ T_0\le (1+o(1))\left(\frac{V_X}{\log(2+V_X)}+\sqrt{2J_X}\right).
+\]
+\end{theorem}
+
+The estimate \(V_*\le V\le U/3\), with \(V\) as in the abstract,
+proves the asserted consequences by monotonicity. In particular
+if one side has log radical \(o(\sqrt U(\log U)^{3/2})\),
+we obtain \(\log H\ll\sqrt{U\log U}\).
+For comparison Pasten \cite[Theorem 1.4]{Small} treats a small
+summand in the ordinary absolute value and also gives a bound involving
+the least among the three largest prime factors. Our term \(V_X\)
+can be small even when \(X\) is large and carries a large prime factor.
+The weight in \(J_X\) is motivated by \cite[Theorem 1.1]{Hybrid}.
+
+Pasten proves \(\log H\ll U/\log U\) in \cite[Theorem 1.1]{Grid}.
+We use the interpolation and determinant argument of his
+\S\S2--4 with homogeneous rows as in \cite[Lemma 3]{CT}.
+The adjustments here are an elongated region in the interpolation
+grid, a choice of derivative cutoff close to the degree bound
+and a profile of estimates at every exponent threshold.
+The square-root term for unrestricted exponents uses
+\[
+          \sum_{p\mid abc}\log e_p\le(8/3+o(1))U,                  \tag{1}
+\]
+which is \cite[Theorem 1.10]{Shimura}. The second estimate
+of the theorem involving \(J_X\) does not require (1).
+
+We first prove a version with any selected set of primes. It measures
+how much of \(H\) remains after keeping only the other prime factors.
+
+\begin{theorem}\label{select}
+Let \(S\) be a subset of the primes dividing \(abc/X\), and set
+\[
+    k=|S|,\qquad M_S=\sum_{\substack{p\mid abc/X\\p\notin S}}
+                            e_p\log p,\qquad
+            T=\log\frac H{1+M_S}.
+\]
+Whenever \(T\to\infty\), one has uniformly in the choices of \(X,S\)
+\[
+       T\le\frac{V_X}{\log T}
+           +\sum_{p\in S}\log\left(2+\frac{k\log p}{T}\right)+o(T).
+                                                                  \tag{2}
+\]
+\end{theorem}
+
+\section{A determinant with its leading constant}
+
+For a nonzero rational \(w\) put
+\[
+   \ell_p(w)=-v_p(w)\log p,\qquad \ell_\infty(w)=\log|w|,\qquad
+   h(w)=\sum_v\max(0,\ell_v(w)).
+\]
+Thus \(\sum_v\ell_v(w)=0\).
+
+\begin{lem}\label{det}
+Suppose \(T\to\infty\) and \(A\) is a positive integer with
+\(\log A\ge(1-o(1))T\). Let \(z\in\Q\setminus\{0,1\}\) satisfy
+\(h(z)\le H\), with \(B=H/A=O(T\log T)\).
+Let \(Q\ge1\) be integral, \(p_\infty\ge0\), and
+\[
+       z\equiv1\bmod Q^A,\qquad P=\log Q+p_\infty\le B+O(1).
+\]
+Congruences of rationals are understood locally. When \(p_\infty>0\),
+suppose \(1/2\le |z|\le2\) and \(|1-z|\le e^{-Ap_\infty}\).
+
+Suppose \(J\subset [1,\min(A/4,e^T)]\cap\Z\) has at least \(e^{c_0T}\)
+elements for some fixed \(c_0>0\), and \(T_j\in\Q^\times\), \(j\in J\),
+have a common integral residue modulo \(Q\), possibly a nonunit.
+For finitely supported signed bounds \(C_v\), zero at \(p\mid Q\),
+suppose
+\[
+   \ell_v(T_j)\le(j/A)\ell_v(z)+C_v,\qquad
+                  0\le B_*=\sum_v C_v=O(T\log T).
+\]
+When \(p_\infty>0\), suppose also
+\[
+   |T_j|\le M,\qquad |T_j-T_l|\le M e^{-p_\infty}\quad(j,l\in J),
+       \qquad M=2e^{C_\infty}.
+\]
+Then
+\[
+                 \limsup\frac{P-B_*}{T}
+                       \le\limsup\frac B{T\log T}.                 \tag{3}
+\]
+\end{lem}
+
+\subsection{Selecting a prime}
+
+Fix \(0<b_0<1,\ 0<\delta<1/2\), and a positive integer \(t\). Put
+\[
+     r=\left\lfloor\frac{(1-\delta)\log T}{\log(1/b_0)}\right\rfloor.
+\]
+We claim there is a prime \((1-\delta)A<q\le A\) such that every
+arc of radius \(\delta/r\) contains at least two of the points
+\(qj/A\bmod1,\ j\in J\), counted by index.
+
+The number of bad integers \(q\le A\) for radius \(\xi\le1/2\)
+is \(O(A/(\xi^3|J|))\) when \(\xi|J|\ge2\).
+Indeed the triangular function of height one supported on an arc of
+radius \(\xi\) has constant Fourier coefficient \(\xi\), and other
+coefficients of absolute value at most
+\(\min(\xi,1/(m^2\xi))\) at frequencies \(\pm m,\ m\ge1\),
+by convolution of interval indicators.
+A bad arc therefore implies
+\[
+ |J|\xi-1\le 2\sum_{m\ge1}\min(\xi,1/(m^2\xi))
+                           \left|\sum_{j\in J}e^{2\pi i m qj/A}\right|.
+\]
+Summed over \(1\le q\le A\), the square of the inner absolute value
+has sum at most \(A|J|\gcd(A,m)\) by orthogonality.
+The Euclidean triangle inequality now suffices, using
+\[
+             \sum_{m\ge1}\min(\xi,1/(m^2\xi))\sqrt m\ll \xi^{-1/2}.
+\]
+
+If \(\log A\le4T\) this suffices by the prime number theorem.
+Otherwise partition the interval into blocks of
+\(Y=\lfloor A e^{-2T}\rfloor\) consecutive integers.
+The number of primes in any such block is
+\(O_\delta(YT/\log A)\). In fact the primes there are \(\gg_\delta A\),
+exceed \(Y\) and divide \(\binom{n+Y}Y\) on a block \((n,n+Y]\).
+Its logarithm is at most \(Y\log(e(n+Y)/Y)\).
+A final incomplete block can be covered by one such full block at
+a cost \(o(A/\log A)\).
+If a full block contains a bad \(q\), every integer in it is bad
+for radius \(\delta/(2r)\), since the individual points move by at
+most \(Ye^T/A\le e^{-T}<\delta/(2r)\). Thus the number of bad primes
+from the full blocks is
+\[
+                O_\delta\!\left(\frac{A T r^3}{|J|\log A}\right)
+                     =o(A/\log A).
+\]
+The prime number theorem gives the claim also in this case.
+
+Choose \(j_*\in J\), then distinct further indices \(j_0,\ldots,j_{r-1}\)
+using disjoint arcs centered at \(qj_*/A+i/r\). This gives integers
+\(v_i\equiv i\bmod r,\ |v_i|\le rq/2\) with
+\[
+           \lambda_i=(j_i-j_*)/A,\qquad |q\lambda_i-v_i/r|\le\delta/r .
+\]
+
+\subsection{The interpolation region}
+
+Put \(D=trq,\ K=D+q\) and use the grid
+\[
+ \mathcal V=\{(x,y)\in\Z\times\Z_{\ge0}^r:
+    |y|\le K,\quad 0\le rq x+v\cdot y<K\},\qquad |y|=\sum_i y_i .
+\]
+Evaluation here is injective on polynomials of weighted degree \(<D\)
+with weight \(q\) in \(x\) and one in each \(y_i\).
+We recall the argument of \cite[Lemma 2.1]{Grid} to check the change
+of parameters. Work over \(\Q\). If a nonzero polynomial \(F\) of
+the stated degree vanishes there, scale it to have integral values
+on the infinite grid obtained by deleting the upper bounds, at least
+one value being prime to \(q\). This is possible by Zariski density
+of the latter grid and clearing denominators.
+
+On \(\F_q[u,Y_0,\dots,Y_{r-1}]\) assign \(u^jY^y\) the value
+\(F((j-v\cdot y)/(rq),y)\bmod q\) when \(j\equiv v\cdot y\bmod rq\),
+and zero otherwise. Extend by linearity. Choose nonnegative integers
+\(a_i\equiv v_i\bmod rq\). This functional kills \(I^K\) for
+\[
+       I=(u^r-1,u^{a_i}Y_i-1)_i=(Y_0-1,uY_i-Y_{i-1})_i ,
+\]
+where the subscripts are cyclic in the second presentation.
+Indeed \((u^r-1)^q=u^{rq}-1\) applies a unit difference in \(x\),
+lowering weighted degree by \(q\). Each \(u^{a_i}Y_i-1\)
+applies a simultaneous difference in \(y_i,x\), lowering weighted
+degree by at least one. Both preserve the congruence, and one
+takes differences of integral values over \(\Q\) before reducing.
+Rounding the multiplicity of \(u^r-1\) down to a multiple of \(q\)
+loses at most \(q-1\) factors, leaving more than \(D\).
+
+Both presentations impose \(u^r=1,\ Y_i=u^{-i}\) and no further relations
+in the quotient. Hence the \(Y_i\) span modulo \(I\).
+Successive reduction shows that products of one \(Y_i\) and fewer
+than \(K\) generators in the second presentation span modulo \(I^K\).
+Their monomials have \(j<K\) and \(|y|\le K\), so the functional
+vanishes on all of them. This contradicts the choice of scale.
+
+\subsection{Row counts and local estimates}
+
+Use the union of \(\mathcal V\) with its translate by one in \(x\).
+Put \(n=x+K\), so \(0\le n\le3K\). Write \(T_*=T_{j_*}\)
+and \(W_i=T_{j_i}\). Take the two row families
+\[
+ \binom na\binom y\nu\quad (qa+|\nu|<D),
+       \qquad
+ \binom y\beta z^n T_*^{K-|y|}W^{y-\beta}
+                                     \quad(|\beta|<b_0D),
+\]
+using componentwise powers and binomials and zero for the second
+expression unless \(y\ge\beta\).
+In a relation write the polynomial part as \(F(x,y)\).
+Comparing it on \(\mathcal V\) and its translate gives
+\(F(x+1,y)=zF(x,y)\) there. This is a polynomial identity by
+interpolation, so \(F=0\) by comparing leading coefficients in \(x\).
+Dividing the remaining relation by its common exponential leaves
+a polynomial in \(y\) of degree \(<D\), again zero by interpolation.
+All rows are therefore independent.
+
+For the row counts \(N_0,N_1\) we have
+\[
+ \frac{N_0}{N_1}
+    \le tr\binom{D+r}r\bigg/\binom{\lceil b_0D\rceil-1+r}r
+    \le(1+o(1))tr b_0^{-r},\qquad \log(N_0+N_1)=O(K).
+\]
+The ratio estimate follows by multiplying \(r\) factors and using
+\(r^2/D\to0\). Choose a nonzero square minor using all rows.
+At the selected places expand each second row. The term at \(a\ge0,\nu\ge\beta\)
+has polynomial part \(\binom na\binom y\nu\) and coefficient
+\[
+     \binom\nu\beta (z-1)^a (W-T_*)^{\nu-\beta} T_*^{K-|\nu|},
+                            \qquad |\nu|\le K.
+\]
+Here \(W-T_*\) means the tuple \((W_i-T_*)_i\).
+The identity follows from the binomial theorem.
+Subtract the low weighted terms using the first rows.
+The remainder has order at least \((D-|\beta|)v_p(Q)\)
+at \(p\mid Q\) since \(A\ge q\).
+At a selected infinite place its absolute value is at most
+\(M^{K-|\beta|}\exp(-(D-|\beta|)p_\infty+O(K))\).
+Indeed the sum of absolute binomial factors is at most \(2^n3^{|y|}\).
+
+At other places the multiplier of \(\ell_v(z)\)
+for each nonzero entry in a second row is
+\[
+       n+K j_*/A+\sum_i\lambda_i y_i-\sum_i\beta_i j_i/A .
+\]
+Its width on the grid is at most
+\(w=1+(1+2\delta)K/(rq)\). Thus the sum of its local upper
+contributions is at most \(w h(z)+O(K)\) per second row
+by the product formula. The error allows for omission of a selected
+infinite place. The other term from the local bounds is
+\((K-|\beta|)C_v\). Binomials and determinant permutations cost
+\(O(K)\) per row uniformly in \(r\), since the binomial products
+have total upper argument \(O(K)\).
+Consequently
+\[
+    \sum_\beta (D-|\beta|)(P-B_*)\le
+        N_1(q B_*+w H)+O((N_0+N_1)K).
+\]
+When \(P>B_*\), use \(B_*\le B+O(1)\) and divide by \(N_1(1-b_0)D\).
+The error is \(O_{t,b_0}(1+r b_0^{-r})=o(T)\). Thus
+\[
+            P-B_*\le\frac{1+w/(1-\delta)}{(1-b_0)t r}\,B+o(T).
+\]
+Since \(w\to1+(1+2\delta)t\), take limsups first and then let
+\(t\to\infty,\delta\to0,b_0\to1\), in this order.
+Use \(\log(1/b_0)/(1-b_0)\to1\). This proves Lemma~\ref{det}.
+\qed
+
+\section{Matching corrections}
+
+\begin{proof}[Proof of Theorem~\ref{select}]
+Suppose (2) fails by a fixed positive multiple of \(T\).
+After passing to a subsequence put
+\[
+  g=\lim\frac{V_X}{T\log T},\qquad
+  E=\lim\frac1T\sum_{p\in S}\log(2+k\log p/T).
+\]
+Then \(g+E<1\). Also \(k=o(T)\). Indeed if \(k\gg T\)
+on a subsequence, the average summand there tends to infinity
+by the growth of the prime logarithms. Fix
+\[
+           g<\lambda<s<1,\qquad s>\lambda+E,\qquad
+                            0<\eta<\lambda-g .
+\]
+
+Choose \(z=b/c,\ a/c,\ -a/b\) according as \(X=a,b,c\).
+Then \(h(z)\le H\), the absolute nonzero orders of \(z\) are the
+exponents on the other two sides, and \(v_p(1-z)=e_p\) at \(p\mid X\).
+Take
+\[
+ B_0=(1+2/\log U)V_X+3T,\qquad A=\lfloor H/B_0\rfloor,\qquad
+ Q=\prod_{p\mid X}p^{\lfloor e_p/A\rfloor}.
+\]
+For \(X<c/2\) take \(p_\infty=\log(c/X)/A\), otherwise zero.
+Thus \(z\) satisfies the local conditions.
+Since \(T\le\log H\), we have
+\(B=H/A=B_0+o(1)\), \(\log A\ge(1-o(1))T\).
+The primes of \(X\) omitted from \(V_X\) carry at most \(H/\log U\)
+of \(\log X\), since their sum of \(\log p\)'s is at most \(U\).
+Rounding at the retained primes loses at most \(V_X\).
+The omitted infinite logarithm costs at most \(\log2\)
+before division by \(A\). Therefore
+\[
+       B\ge P=\log Q+p_\infty\ge
+          B(1-1/\log U)-V_X-O(1/A)\ge (3-o(1))T.
+\]
+
+For \(1\le j\le e^{sT}\) let \(f_{jp}\) be a nearest integer to
+\(jv_p(z)/A\), settling ties consistently, and put
+\[
+   \theta_{jp}= jv_p(z)/A-f_{jp},\qquad
+   c_j=\sum_p\theta_{jp}\log p,\qquad
+   t_j=\prod_p p^{f_{jp}} .
+\]
+Outside \(S\) the sum of \(|\theta_{jp}|\log p\)
+is at most \((j/A)M_S\le B e^{-(1-s)T}=o(1)\) per index.
+In fact the sum of the coordinatewise maxima also has this bound,
+by using \(j\le e^{sT}\) separately for each \(p\).
+On \(S\) partition the possible errors into intervals of
+length at most \(\eta T/(2k\log p)\) if \(S\) is nonempty.
+The logarithm of the number of records is at most
+\[
+       \sum_{p\in S}\log(2+k\log p/T)+O_\eta(k)=(E+o(1))T.
+\]
+Write \(c_*\) for the least \(c_j\) in each record. Thus
+\(\sum_p (\max_j\theta_{jp})\log p-c_*\le\eta T\)
+within any record, and in particular \(c_j-c_*\le\eta T\).
+
+Put \(H_0=P-\lambda T\).
+For each \(j\) use every positive integer \(\rho\le e^{H_0}\)
+to form \(\rho t_j\).
+Group these pairs by their record and their residue modulo \(Q\).
+When infinity is selected, group also by intervals of length
+\(M e^{-p_\infty}\) in \([0,M]\) with \(M=2e^{H_0-c_*}\).
+Indeed in this case \(1/2\le z\le1\) and
+\[
+       \log(\rho t_j)=\log\rho+(j/A)\log|z|-c_j\le H_0-c_*.
+\]
+The cost is \(O(e^P)\) groups per record.
+At a fixed \(j\), two distinct \(\rho\)'s in one group differ
+by a nonzero multiple of \(Q\), since \(t_j\) is a \(Q\)-unit.
+If infinity is unselected this contradicts \(e^{H_0}<Q\).
+Otherwise the diameter bound implies
+\[
+           |\rho-\rho'|\le4\exp(H_0+\eta T-p_\infty)<Q
+\]
+for large \(T\). Thus every group has distinct indices.
+The largest group supplies a set \(J\) with
+\[
+      \log|J|\ge(s-\lambda-E-o(1))T .
+\]
+For its elements \(T_j=\rho t_j\) put
+\[
+        C_\infty=H_0-c_*,\qquad
+        C_p=(\log p)\max_{j\in J}\theta_{jp}.
+\]
+Since \(\rho\) is integral these give the local upper bounds.
+Their sum satisfies \(H_0\le B_*\le H_0+\eta T\),
+and \(j\le e^{sT}<A/4\) eventually.
+Lemma~\ref{det} contradicts \(P-B_*\ge(\lambda-\eta)T\),
+since \(B/(T\log T)\to g\). This proves (2).
+\end{proof}
+
+\section{Integrating the exponent profile}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose the bound for \(\log H\) fails by a fixed relative
+amount. Pass to a sequence with \(T_0=\log(H/U)\gg\sqrt{U\log U}\)
+and \(T_0\sim\log H\). Choose \(X\) with \(V_X=V_*\).
+On a further subsequence \(V_X/(T_0\log T_0)\to g<1\).
+Indeed the monotone function \(v/\log(2+v)\) is asymptotic to
+\(dT_0\) at \(v=dT_0\log T_0\) for any fixed \(d>0\).
+This also shows that \(V_X/\log(2+V_X)=(g+o(1))T_0\).
+
+For each \(0<s<1\), put
+\[
+    S(s)=\{p\mid abc/X:e_p>\exp((1-s)T_0)\},\qquad k(s)=|S(s)|.
+\]
+We have \(M_{S(s)}\le U e^{(1-s)T_0}\), so
+\(T\ge sT_0-o(1)\) in Theorem~\ref{select}.
+For clarity (2) gives
+\[
+ \liminf\frac1{T_0}
+       \sum_{p\in S(s)}\log\left(2+\frac{k(s)\log p}{T}\right)
+                              \ge (s-g)_+.                          \tag{4}
+\]
+Indeed \(V_X/\log T\le(g+o(1))T_0\) and
+\((1-o(1))T\ge (s-o(1))T_0\) even if \(T/T_0\) is unbounded.
+Here \(v_+=\max(v,0)\).
+
+By concavity of \(\log\), the sum in (4) is at most
+\[
+    k(s)\log(2+U/T)\le k(s)\big(\tfrac12\log U+O_s(1)\big).
+\]
+The empty sum presents no exception. Thus
+\(\liminf k(s)\log U/T_0\ge2(s-g)_+\).
+Integrating in \(s\) and using Fatou's lemma gives
+\[
+ \liminf\frac{\log U}{T_0^2}\sum_{p\mid abc/X}\log e_p
+          \ge\int_0^1 2(s-g)_+\,ds=(1-g)^2,                       \tag{5}
+\]
+since each prime contributes
+\(\min(1,\log e_p/T_0)\) to the integral of \(k(s)\).
+The same deduction follows by finite lower sums, since \(k(s)\)
+is nondecreasing. By (1),
+\((1-g)T_0\le(\sqrt{8/3}+o(1))\sqrt{U\log U}\),
+contradicting the assumed failure.
+
+Now suppose the bound involving \(J_X\) fails by a fixed relative
+amount along a sequence with \(T_0\to\infty\).
+Again \(V_X/(T_0\log T_0)\to g<1\) on a subsequence, and (4)
+holds without the lower bound \(T_0\gg\sqrt{U\log U}\).
+Here \(J_X=O(T_0^2)\), so for each fixed \(s<1\),
+\[
+         (1-s)T_0\sum_{p\in S(s)}\log(2+\log p)\le J_X .
+\]
+Hence \(k(s)=o(T_0)\), since the individual prime weights tend to
+infinity. For large \(T_0\), \(k(s)\le T\), so (4) implies
+\[
+       \liminf \frac1{T_0}\sum_{p\in S(s)}
+                          \log(2+\log p)\ge(s-g)_+ .
+\]
+Integrating once more gives
+\(\liminf J_X/T_0^2\ge(1-g)^2/2\), the required contradiction.
+\end{proof}
+
+\section{A restriction on large triples}
+
+There is an additional conclusion in the range
+\(\log H/\sqrt{U\log U}\to\infty\). Put \(L=\log H\).
+For each fixed \(0<g<1\), every side \(X\) satisfies
+\[
+      \log(c/X)+
+          \sum_{\substack{p\mid X\\ e_p\ge H/(g L\log L)}}
+                                  e_p\log p
+                  \le (2+o(1))H/\log L.                            \tag{6}
+\]
+To see this take \(A=\lfloor H/(g L\log L)\rfloor\) and the
+same \(P\) as in the proof of Theorem~\ref{select}.
+If \(P/L>g+\eps\) on a subsequence, take \(T=L\) in
+Lemma~\ref{det} and choose
+\[
+   g<\lambda<s<s'<1,\qquad \lambda<g+\eps/2 .
+\]
+Use \(1\le j\le e^{sL}\) and put in \(S\) the primes
+dividing \(abc/X\) with \(e_p>H^{1-s'}\).
+By (1), \(k\ll_{s'}U/L\) and \(k\log U=o(L)\).
+Thus the logarithm of the number of fractional records is \(o(L)\).
+Outside \(S\) the total error is
+\(O(H^{s-s'}U L\log L)=o(1)\).
+Here \(H_0=P-\lambda L\gg L\), so the same matching gives
+exponentially many indices and \(P-B_*\ge(\lambda-\eta)L\)
+for any sufficiently small fixed \(\eta>0\).
+This contradicts (3). Hence \(P/L\le g+o(1)\).
+Each exponent in (6) has \(e_p/A\ge1\), whose floor is at least
+half the argument. Also \(p_\infty=\log(c/X)/A+O(1/A)\).
+Multiplying the bound for \(P\) by \(2A\) proves (6).
+
+Consequently \(\log X\sim H\) for every side in this range, and
+the intermediate exponents
+\[
+          H/(U\log U)<e_p<H/(g L\log L)
+\]
+carry \((1-o(1))H\) of each term. Their count over all three sides
+is at most \((8/3+o(1))U/L\) by (1). Their sum of prime logarithms
+on each side is at least \((g-o(1))L\log L\). In particular an
+extremal sequence attaining the limiting constant \(1/3\)
+would divide the log radical asymptotically equally among the
+three sides.
+
+\section{Individual valuations and the sizes of the summands}
+
+One can also integrate the local estimates from linear forms in logarithms. This gives another restriction on the triples in the previous section. Define
+\[
+ M_X'=\sum_{p\mid abc/X}\log e_p,\qquad
+ W_X=\log\max\left(\{1,\log(c/X)\}\cup\{e_p/p:p\mid X\}\right).
+\]
+
+\begin{prop}\label{local}
+With an absolute implied constant,
+\[
+ W_X\le\sqrt{M_X'\log U}+O(\sqrt U).
+\]
+In particular
+\[
+            W_a^2+W_b^2+W_c^2\le(16/3+o(1))U\log U .
+\]
+When \(L=\log H\) satisfies \(L/\sqrt{U\log U}\to\infty\), we have
+\(X\ge c\exp(-H^{o(1)})\) for each side, and every prime counted by \(V_X\) satisfies \(\log p\ge(1-o(1))L\).
+\end{prop}
+
+\begin{proof}
+For \(t\ge0\), keep the \(k=k(t)\) primes of \(abc/X\) with \(\log e_p>t\). Generate the rational number \(z\) from the proof of Theorem~\ref{select} by these primes, a sign and a single remaining positive rational, omitting that rational if it is one. The remaining rational has height at most \(U e^t\). These generators modulo torsion have positive heights. For \(c>2\), \(z\ne\pm1\), so there is at least one such generator.
+
+Apply \cite[Theorem 2.1]{Small} over \(\Q\). At \(p\mid X\) the left side in the nonarchimedean estimate is \(e_p\log p\), with a factor \(p/\log p\) on the right. At infinity for \(X<c/2\) the left side is \(\log(c/X)\). Otherwise the latter logarithm is at most \(\log2\). The extra logarithmic factor in either estimate is \(O(U)\), since \(p\le e^U\) and (1) gives \(\log H=O(U)\) by \(H\le U\max e_p\). Taking logarithms and using the arithmetic-geometric mean inequality for the \(k\) prime logarithms therefore gives, with an absolute \(C\),
+\[
+   W_X\le t + k\log(CU/k)+O(\log U)
+         \le t+\tfrac12 k\log U+O(\sqrt U).
+\]
+Use zero for the term in \(k\) when the set is empty. The second inequality follows from \(k\log(C\sqrt U/k)\le C\sqrt U\).
+
+Choose \(C_1\) to absorb the last error uniformly in \(t\). Integrate
+\((W_X-C_1\sqrt U-t)_+\le\tfrac12 k(t)\log U\) over \(t\ge0\).
+The integral of \(k(t)\) is \(M_X'\), proving the estimate. On summing its square, use \(\sum_X M_X'=2\sum_{p\mid abc}\log e_p\) and (1).
+In the stated range \(W_X=o(L)\), whereas \(e_p>H/(U\log U)\) implies \(\log e_p\ge(1-o(1))L\). Both last assertions follow from the definition of \(W_X\).
+\end{proof}
+
+\clearpage
+\subsection*{A common scale for large exponents}
+
+\begin{cor}\label{cap}
+Whenever \(L/\sqrt{U\log U}\to\infty\),
+\[
+                  \max_{p\mid abc} e_p\le(1+o(1))E,\qquad
+                  E=\frac H{L\log L}.
+\]
+Along a sequence with \(L\log U/U\to1/3\), for \emph{each} \(X\) we have
+\[
+           \sum_{p\mid X}\left|\frac{e_p}{E}-1\right|\log p
+                              =o(U).
+\]
+\end{cor}
+
+\begin{proof}
+Fix \(0<g<1\). If a prime of \(X\) has \(e_p\ge E/g\), then
+\(\log e_p\ge(1-o(1))L\), hence \(\log p\ge(1-o(1))L\) by Proposition~\ref{local}.
+But this prime occurs in \(Q\) for the choice \(A=\lfloor E/g\rfloor\) in the proof of (6), contradicting \(P\le(g+o(1))L\). Let \(g\) increase to one.
+In the second assertion \(L\log L\sim U/3\). Proposition~\ref{local} implies \(\log X\sim H\), hence
+\(\sum_{p\mid X}(e_p/E)\log p\sim U/3\). The first assertion gives
+\(\log\rad(X)\ge(1-o(1))U/3\) for each side, so all three are asymptotic to \(U/3\). Subtract these two sums. The positive part is at most \(o(1)\log\rad(X)\) by the first assertion, proving the claim about the absolute values.
+\end{proof}
+
+For example, choose any fixed \(0<\eta<1\) on a sequence approaching this limit. For each side, primes outside the window
+\[
+           (1-\eta)E<e_p<(1+\eta)E
+\]
+account for \(o(U)\) of the log radical by Corollary~\ref{cap}, and also for \(o(H)\) of the logarithm of the side by the upper bound on the exponents. The primes in the window have log at least \((1-o(1))L\), so there are at most \((1+o(1))\log L\) of them on each side. The statement allows different primes at each triple.
+
+\section*{Scope of verification}
+The module \texttt{ExponentProfile.lean} checks the prime divisibility in the short intervals and the finite
+weighted lower-sum inequality underlying (5), including its
+quadratic optimization. Given the first inequality of Theorem~1,
+\texttt{ExponentLimit.lean} proves the limiting upper bound in the form
+of an eventual bound for every constant strictly above \(1/3\). The Python file
+\texttt{one\_summand\_check.py} tests finite row counts, rounding
+identities and the same inequality. The determinant argument and the derivation of the profile estimates are written proofs. These bounds leave the \(abc\) conjecture open,
+which would require \(H\le(1+o(1))U\) as an upper bound.
+
+\begin{thebibliography}{9}\small
+\bibitem{Grid}
+H.~Pasten, \emph{A bound related to the abc conjecture},
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}.
+\bibitem{Shimura}
+H.~Pasten, \emph{Shimura curves and the abc conjecture},
+\href{https://arxiv.org/abs/1705.09251}{arXiv:1705.09251},
+Theorem~1.10, p.~8.
+\bibitem{Small}
+H.~Pasten, \emph{The largest prime factor of \(n^2+1\)
+and improvements on subexponential ABC},
+\href{https://arxiv.org/abs/2312.03566}{arXiv:2312.03566}.
+\bibitem{Hybrid}
+H.~Pasten, \emph{An improvement on the largest prime factor of \(n^2+1\)},
+\href{https://arxiv.org/abs/2609.01327}{arXiv:2609.01327}.
+\bibitem{CT}
+M.~Lenarciak,
+\emph{A sublinear conductor bound for the logarithmic discriminant
+of an elliptic curve}, \href{https://github.com/mlenarciak/abc/blob/cde363c25448fe1c89143e9884b0e8181cd02a02/papers/cubic-traces-and-conductors.pdf}{Research note 14}, 2026.
+\end{thebibliography}
+\end{document}

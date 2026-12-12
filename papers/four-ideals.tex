@@ -1,0 +1,398 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Four small ideals and the conductor of an elliptic curve},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FOUR SMALL IDEALS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 15 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Four small ideals and the conductor\\[3pt]of an elliptic curve}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\Pp}{\mathfrak P}
+\newcommand{\cq}{\mathfrak Q}
+
+\begin{abstract}
+Let \(N\) be the conductor of an elliptic curve over \(\Q\). A finite interpolation calculation sharpens the exponent in a bound for the logarithm of its absolute minimal discriminant. We obtain the exponent \(1/2+7/(14+16\sqrt e)=0.673355\ldots\), with an arbitrarily small positive loss. With a prime estimate for real Dirichlet characters the exponent becomes \(5/8\). The calculation reduces a family of grids of unbounded size to one matrix of \(10{,}080\) rows and \(9{,}420\) columns. We describe its construction and give an integer program to verify its rank.
+\end{abstract}
+
+\section{Statement and strategy}
+
+\begin{theorem}\label{main}
+Let \(E/\Q\) have conductor \(N\) and minimal integral invariants \(c_4,c_6,\Delta_E\). For every \(\eps>0\),
+\[
+ \log\max(2,|c_4|,|c_6|,|\Delta_E|)\ll_\eps N^{\alpha+\eps},
+ \qquad
+ \alpha=\frac12+\frac{1}{2(1+8\sqrt e/7)}.
+\]
+If one uses the Riemann hypothesis for real primitive Dirichlet characters, one may take \(\alpha=5/8\).
+\end{theorem}
+
+The earlier paper \cite{CT} applies a version of Pasten's determinant \cite{Det} to a trace-zero integral element of a cubic algebra. There are two independent height bounds. One uses the discriminant of the splitting field. The other first matches ideals in the cubic field and then counts residues. When the logarithmic height is exceptionally large, a single unramified prime \(p\) must carry essentially the entire logarithm of the norm. This is the only situation in which we need to improve the residue count.
+
+Multiplying each approximating ideal by a small primitive ideal increases the number of available choices. Two different choices at the same interpolation index have different residues after matching. Thus the number of choices reduces the cost of the residue condition. The determinant must then absorb the new ideals at the other primes. The two-label argument of \cite[\S5.4]{CT} allows norms up to \(p^\delta\) for any fixed \(\delta<1/4\). Here four labels suffice for any fixed \(\delta<2/7\).
+
+The change of grid has two features. Its four exponents have fixed sum and separate upper bounds. Also, two short translations can be compared after polynomial interpolation. This permits the use of an interval of length \(8+o(1)\) in the first coordinate in the limiting calculation. The fine interpolation step rests on a finite calculation in characteristic zero and a lifting argument modulo a large prime. The auxiliary prime used in lifting, the prime \(p\) in the norm, and the prime \(65521\) certifying the finite rank serve different purposes.
+
+\section{One finite interpolation problem}
+
+Let \(r=4,\ m=21,\ C=40,\ L=8\) and \(s=C-1=39\). For any integer \(n\) put
+\[
+  T_n=\{t\in\{0,\ldots,m-1\}^r:\ \textstyle\sum_i t_i=n\},
+  \qquad H_n=[Z^n](1+\cdots+Z^{m-1})^r,
+\]
+with indices \(0,1,2,3\) and \(H_n=0\) for \(n<0\). On a fixed layer we may use the last three coordinates as independent variables. Give \(X\) weight two and every coordinate of \(t\) weight one.
+
+\begin{lem}\label{coarse}
+For \(0\le n\le s\) and \(c\in\Z\), set \(h_c(t)=\lfloor(c+\sum_i i\,t_i)/r\rfloor\). A polynomial of weighted degree at most \(n\) vanishing on
+\[
+          t\in T_n,\qquad X=j-h_c(t),\quad 0\le j<L,\ j\in\Z,
+                                                               \tag{1}
+\]
+vanishes identically in \(X\) for every \(t\in T_n\). The assertion holds in characteristic zero and in every sufficiently large prime characteristic.
+\end{lem}
+
+\subsection{Polynomial functions on a layer}
+
+For \(0\le d\le n\le s\) the functions on \(T_n\) induced by polynomials of degree at most \(d\) are spanned freely over \(\Q\) by
+\[
+      t\longmapsto\binom tk:=\prod_i\binom{t_i}{k_i},
+          \qquad k\in T_d.                                    \tag{2}
+\]
+For spanning, ordinary monomials can be expressed in falling factorials \((t_i)_{k_i}\). A factor of order \(\ge m\) vanishes. For \(\sum_i k_i<d\), use
+\[
+     (n-\textstyle\sum_i k_i)\prod_i(t_i)_{k_i}
+       =\sum_j(t_j-k_j)\prod_i(t_i)_{k_i}.
+\]
+Each summand raises one order by one. This part of the proof also holds for larger caps and arbitrary \(d\le n\).
+
+For independence use the graded algebra
+\(A=\Q[Z_0,\dots,Z_{r-1}]/(Z_i^m:0\le i<r)\).
+Let \(U\) multiply by \(\sum_i Z_i\), and set
+\(D Z^k=\sum_{i:k_i>0} k_i(m-k_i)Z^{k-e_i}\).
+The monomials are orthogonal with squared lengths
+\(\prod_i k_i!(m-1)!/(m-1-k_i)!\). Then \(D\) is adjoint to \(U\), and
+\(DU-UD\) in degree \(j\) is multiplication by \(r(m-1)-2j\), by direct calculation including \(k_i=m-1\). Hence
+\[
+           \|Ua\|^2=\|Da\|^2+(r(m-1)-2j)\|a\|^2
+             \qquad(a\in A_j).
+\]
+Since \(j<n\le39<40\), the map \(U^{n-d}:A_d\to A_n\) is injective. Its entry at \(t,k\) is
+\((n-d)!\prod_i k_i!/\prod_i t_i!\) times the entry in (2), proving independence. In particular the dimension is \(H_d\). For these fixed caps and layers each basis calculation remains valid modulo all sufficiently large primes by nonvanishing of a minor.
+
+\subsection{The rank calculation}
+
+We prove Lemma~\ref{coarse} first for \(n=s,\ c=0\). Write
+\(F(X,t)=\sum_{a=0}^{19} X^a P_a(t)\).
+The degree bound on \(P_a\) is \(s-2a\). Expand those with \(a\ge L\) in (2) at degree \(s-2a\). This gives
+\[
+           \sum_{a=8}^{19}H_{39-2a}=9420
+\]
+unknown coefficients. For \(t\in T_s\) let \(R_{a,i}(t)\) be the coefficient of \(X^i\) in the remainder of \(X^a\) modulo
+\(\prod_{j=0}^{L-1}(X+h_0(t)-j)\).
+Vanishing on (1) implies
+\[
+       -P_i(t)=\sum_{a=L}^{19}R_{a,i}(t)P_a(t),
+                      \qquad 0\le i<L.                         \tag{3}
+\]
+Take a mixed difference in \(t\) of order \(b>s-2i\), using unit transfers between coordinates. The left side vanishes and the right side is a linear form in the unknowns.
+
+Here are all choices specifying the matrix. For each \(s-2(L-1)<b\le s\) and each \(k\in T_b\), construct an ordered list of transfers as follows.
+\begin{enumerate}
+\item In increasing order of \(j\), choose \(k_j\) transfers with destination \(j\). Choose the largest available source \(i'<j\) each time. The total capacity of source \(i'\) is \(m-1-k_{i'}\). Skip \(k\) if any transfer has no available source.
+\item Start the difference at the vector of source counts and add \(s-b\) units in descending coordinate order, using only the remaining source capacities. There is room since \(r(m-1)\ge2s\). Applying any sublist of transfers keeps the vector in \(T_s\).
+\item For each \(0\le i<L\) with \(b>s-2i\) use the row obtained from (3) by composing the indicated forward differences. For a transfer \(i'\to j\) the difference sends \(f(t)\) to \(f(t+e_j-e_{i'})-f(t)\).
+\end{enumerate}
+
+The accompanying program \texttt{trace\_four\_rank.cpp} constructs this matrix and performs ordinary row elimination modulo \(65521\), with the following result.
+\[
+ \begin{array}{lrrrr}
+ \toprule
+          & |T_s| & \text{rows} & \text{columns} & \text{rank}\\
+ \midrule
+ c=0,\ s=39 & 6160 & 10080 & 9420 & 9420\\
+ \bottomrule
+ \end{array}
+\]
+Primality is checked by trial division. The elimination multiply-adds are below \(65521^2<2^{32}\), and each accumulated coefficient uses at most \(6160\) products below \(65521^2\) in 64 bits. All remainders come from monic polynomials and the binomial values are integral. Thus some minor of the integer matrix is nonzero. No spanning assertion about the chosen differences is needed. This proves that the high coefficients vanish in characteristic zero and modulo every sufficiently large prime. Equation (3) gives the low coefficients.
+
+A cyclic permutation of the coordinates changes \(\sum_i i\,t_i\) by \(s\) up to an integral affine multiple of four. Translating \(X\) by an affine integral function preserves the weighted degree bound. Since \(\gcd(s,4)=1\), this proves the result for every phase \(c\) at the top layer. For descent from \(n+1\) to \(n\), apply the result at \(n+1\) with phase \(c-i\) to
+\[
+                         t_i F(X,t-e_i).
+\]
+When \(t_i=0\) this polynomial vanishes automatically. Every \(v\in T_n\) admits an \(i\) with \(v_i<m-1\), so use \(t=v+e_i\) and divide by \(v_i+1\). This proves Lemma~\ref{coarse}.
+\qed
+
+\section{Lifting to a growing grid}
+
+Let \(q\) be a sufficiently large prime. Fix integers \(v_i\equiv i\bmod 4\) for \(1\le i\le3\), and set
+\[
+ \begin{split}
+ \mathcal Y&=\{y\in\Z^4:0\le y_i<mq,\quad \textstyle\sum_i y_i=Cq-1\},\\
+ \mathcal V&=\{(x,y)\in\Z\times\mathcal Y:
+                       0\le 4qx+\textstyle\sum_{i=1}^3 v_i y_i<4qL\}.
+ \end{split}                                                     \tag{4}
+\]
+Give \(x\) weight \(2q\), and \(y_i\) weight one. We use \(y_1,y_2,y_3\) as independent coordinates.
+
+\begin{lem}\label{fine}
+A polynomial over a field of characteristic zero of weight less than \(Cq\) vanishing on \(\mathcal V\) vanishes identically in \(x\) for every \(y\in\mathcal Y\).
+\end{lem}
+
+\begin{proof}
+It suffices to compare evaluation ranks over \(\Q\), allowing all integer \(x\) for the unrestricted rank. For each coefficient of \(x^a\), apply the spanning argument in (2) to the fine layer. This bounds the unrestricted rank above by
+\[
+        \sum_{a=0}^{19}
+        [Z^{(C-2a)q-1}](1+\cdots+Z^{mq-1})^4 .                \tag{5}
+\]
+For a lower bound on the restricted rank reduce the values of integer-valued polynomials modulo \(q\). Use the rows
+\[
+ x^a\prod_{i=1}^3\binom{y_i}{qk_i+\eta_i},
+ \quad 0\le\eta_i<q,\quad 2qa+q\sum_{i=1}^3 k_i+\sum_{i=1}^3\eta_i<Cq,
+ \quad a,k_i\ge0.
+\]
+Write \(y_i=qt_i+b_i,\ 0\le b_i<q\). The digits \(b_1,b_2,b_3\) fix \(b_0\) via the sum, and
+\[
+ t\in T_n,\qquad
+ n=C-1-\left\lfloor\frac{b_1+b_2+b_3}{q}\right\rfloor
+                \in\{37,38,39\}.
+\]
+Order the blocks of rows and columns lexicographically by \(\eta\) and \((b_1,b_2,b_3)\). Comparing coefficients in
+\((1+Z)^{qt_i+b_i}\equiv(1+Z^q)^{t_i}(1+Z)^{b_i}\bmod q\)
+shows that a row is zero unless every \(\eta_i\le b_i\). On a diagonal block it has value
+\(x^a\prod_{i=1}^3\binom{t_i}{k_i}\)
+with \(2a+\sum_{i=1}^3 k_i\le n\). These functions span all polynomials on that block of coarse weight at most \(n\).
+
+The allowed \(x\) are
+\[
+  x=j-\left\lfloor\frac{c+\sum_{i=1}^3 v_i t_i}{4}\right\rfloor,
+ \qquad c=\left\lfloor\sum_{i=1}^3 v_i b_i/q\right\rfloor,\quad 0\le j<L.
+\]
+An integral affine translation in \(x\) gives (1). By Lemma~\ref{coarse} the diagonal rank is \(\sum_{a=0}^{19}H_{n-2a}\). Choosing a minor in each diagonal block gives at least the sum of these ranks over all digit triples. This sum is exactly (5), since
+\[
+  1+\cdots+Z^{mq-1}
+       =(1+\cdots+Z^{q-1})\sum_{i=0}^{m-1}Z^{iq}
+\]
+and the residue of \((C-2a)q-1\) is always \(q-1\). A nonzero minor of the restricted evaluation modulo \(q\) lifts to a nonzero minor over \(\Q\). Equality of the two ranks now proves the claim, also after scalar extension.
+\end{proof}
+
+\section{The four-ideal determinant}
+
+\subsection{Data furnished by the cubic field}
+
+Use the notation of \cite[\S\S4--5]{CT}. To keep the grid width \(L\) distinct from the splitting field, call the latter \(F\). Let \(K\) be an \'etale cubic algebra of absolute discriminant \(D\) in its maximal order. Let \(\omega\) be a primitive integral element of trace zero and nonzero norm, with images \(\omega_i\), \(1\le i\le3\). Put
+\[
+  W=\log\max(2,\max_i|\omega_i|),\qquad
+  R=\prod_{\substack{\ell\mid\Nm_{K/\Q}\omega\\ \ell\nmid D}}\ell.
+\]
+We work along a sequence with \(DR\to\infty\) and \(W>(DR)^{1/2+\eta_0}\) for some fixed \(\eta_0>0\). By \cite[Theorem 4 and \S5.2 through (S2)]{CT}, \(K\) is a field, \([F:\Q]=6\), and there is a prime \(p\mid R\) and a labeling at a prime above \(p\) such that
+\[
+ \begin{split}
+ u&=\log p\asymp\log(DR),\quad B=v_p(\omega_1),\quad
+                    Bu=(3+o(1))W,\\
+ \log W&\le\min\{\tfrac32\log D,\tfrac12\log D+u\}+o(u).
+ \end{split}                                                    \tag{6}
+\]
+Indeed the proof of concentration there uses just a fixed excess over \(1/2\). The other two images are units. Write \(z=-\omega_2/\omega_3\), so \(z\ne0,1,\ h(z)\le W\). Let \(\cq\) consist of the chosen prime if its residue degree is two, or the product of the chosen prime and its image under the transposition interchanging \(\omega_2,\omega_3\) in the split case. As in \cite[Corollary 7]{CT},
+\[
+                  z\equiv1\bmod\cq^B,\qquad
+                  \tfrac16\log\Nm\cq=u/3.
+\]
+We use the absolute logarithms \(\ell_v\) weighted as in \cite[\S2]{CT}, so \(\sum_v\ell_v(a)=0\) for \(a\ne0\) and \(h(a)=\sum_v\ell_v(a)^+\).
+
+\begin{prop}\label{match}
+Suppose for every sufficiently small fixed \(\rho>0\) one can choose a fixed \(0<\delta<2/7\) such that \(K\) has at least \(p^{\theta-\rho}\) primitive integral ideals of norm at most \(p^\delta\) for all sufficiently large members. Then
+\[
+             \limsup\frac{\log W-\tfrac12\log D}{u}
+                                      \le 1-\theta .             \tag{7}
+\]
+\end{prop}
+
+\begin{proof}
+Suppose the quotient exceeds \(1-\theta+3\rho\) along a subsequence. Apply the matching of \cite[\S5.3]{CT} to the pairs of a correction ideal and an index \(1\le j\le B/4\). We recall the bounds needed here. Choosing one small element per pair and grouping by residual ideal, archimedean offsets and fractional parts leaves at least
+\[
+              B\,p^{\theta-\rho}D^{-1/2}\exp(-o(u))
+\]
+pairs. After division by a reference element, take the quotient of the second and third embeddings. The resulting \(w_j\) are units at the primes of \(\cq\). There are at most \(p+1\) simultaneous residues because the transposition inverts each quotient. For fixed \(j\) two different ideals in this group cannot give the same residue. Indeed the difference from 1 of the ratio of their quotients would have height at most \(2\delta u/3+O(1)\), and if nonzero at least \(u/3\). Equality of quotients forces the ideals equal by primitivity. This step only requires \(\delta<1/2\). By (6), \(\log B=\log W+o(u)\). Thus we obtain a set \(J\) of at least \(p^\rho\) distinct indices with a common unit residue.
+
+Write \(\mu\) for the parameter of the reference pair. Keeping the separate terms of the estimate (S4) in \cite{CT} gives
+\[
+       \ell_v(w_j)\le(j/B-\mu)\ell_v(z)+A_v+E_{j,v}+e_{j,v},
+       \quad
+       \sum_v A_v=0,\quad
+       \sum_v E_{j,v}\le\delta u/3,\quad
+       \sum_v|e_{j,v}|=o(u).                                   \tag{8}
+\]
+All three error terms vanish on \(\cq\), and \(E_{j,v}\ge0\). In fact \(A_v\) is the common difference of the logs of the two images of the reference ideal. For the individual ideal keep only the negative log of the third image at finite places. It sums to one third of the log norm and gives \(E_{j,v}\). The remaining errors come from archimedean offsets and fractional parts. The bounds are uniform for the chosen indices.
+
+\subsection*{Choice of four indices}
+
+Fix a large integer \(h\) and small positive constants \(\tau,\zeta<1/16\). Keep \(\gg_h p^\rho\) indices with \(j/B\) in one interval of length \(h^{-2}\). There is a prime \((1-\zeta)B/2<q\le B/2\) and four distinct indices \(j_0,\dots,j_3\) in this set with
+\[
+ \lambda_i=(j_i-j_0)/B,\qquad
+ |q\lambda_i-v_i/4|\le\tau,\qquad v_i\equiv i\bmod4
+                     \quad(1\le i\le3),\quad q|\lambda_1|\to\infty .
+\]
+Indeed, for a set of \(M\) retained indices the triangular Fourier estimate in the proof of \cite[Lemma 3]{CT} gives \(O_\tau(B/M)\) exceptional integers \(q\le B\) for which an arc of radius \(\tau\) has fewer than \(\tau M/2\) points \(qj/B\bmod1\). Replace the lower bound \(M\tau-1\) in that proof by \(M\tau/2\). The interval contains \(\gg_\zeta B/\log B\) primes by the prime number theorem, and \(M\gg_h p^\rho\) while \(\log B=O(u)\). For a good prime choose \(j_0\) first, and use the arcs centered at \(qj_0/B+i/4\). We can make \(|j_1-j_0|\) tend to infinity.
+
+Abbreviate the selected elements by \(w_0,\dots,w_3\), and let \(V_i=w_i/w_0\). Put
+\[
+ t=\operatorname{round}(1/(h\lambda_1)),\quad
+       |t|=o(q),\qquad |\lambda_1 t-1/h|\le 1/(2h^2).
+\]
+Enlarge \(\mathcal V\) in (4) by its two translates
+\[
+            (x,y_1)\longmapsto(x+a,y_1+b),\qquad
+                 (a,b)=(0,t),\quad(-1,ht),
+\]
+keeping \(y_2,y_3\) fixed and changing \(y_0\) to retain the sum. Call the union \(\mathcal S\). The width of \(x+\sum_{i=1}^3\lambda_i y_i\) on this union is at most
+\[
+                       L+6m\tau+4/h.
+\]
+Indeed the error on each original point is at most \(3m\tau\), and the shifts of this linear form are at most \(2/h\) in absolute value. Each \(y_i\) ranges from at least \(-o(q)\) to at most \(mq+o(q)\), and \(|x|=O(q)\).
+
+\subsection*{Independence of the rows}
+
+Translate the coordinates by constants to get nonnegative integers \(x'=x+O(q)\) and \(y_i'=y_i+o(q)\). Set \(0<\epsilon_0<1/(10h)\). Take a maximal independent selection of the rows
+\[
+             \binom{x'}a\prod_{i=1}^3\binom{y_i'}{\nu_i}
+                          \qquad(2qa+|\nu|<(C-\epsilon_0)q)
+\]
+on \(\mathcal S\). Add the rows
+\[
+ \psi(x,y)\prod_{i=1}^3\binom{y_i'}{\beta_i},\qquad
+ \psi(x,y)=z^x\prod_{i=1}^3 V_i^{y_i},\qquad |\beta|<\epsilon_0 q.
+\]
+If dependent, there is a relation \(P(x,y)+\psi(x,y)G(y)=0\) on \(\mathcal S\) with \(G\) a nonzero polynomial in the three independent coordinates. For each of the two shifts the polynomial
+\[
+       P(x+a,y+b e_1)G(y)-z^a V_1^bP(x,y)G(y+b e_1)
+\]
+has weight less than \(Cq\) and vanishes on \(\mathcal V\). It vanishes identically in \(x\) on each fiber by Lemma~\ref{fine}. Here \(e_1\) refers to the first independent coordinate.
+
+Choose \(y\) with \(9q\le y_i\le11q\) for \(1\le i\le3\) so that \(G(y+kt e_1)\ne0\) for \(0\le k\le h\). Indeed the product of these translates is a nonzero polynomial of degree less than \(q\), and ordinary interpolation in the box applies. All shifted points remain in \(\mathcal Y\) because \(t=o(q)\). Write \(H=P/G\) on these fibers. Applying the first translation \(h\) times yields
+\(H(x,y+ht e_1)=V_1^{ht}H(x,y)\).
+Using the other at \(x+1\) gives the same left side and right side \(z^{-1}V_1^{ht}H(x+1,y)\). Hence
+\(P(x+1,y)=zP(x,y)\)
+identically in \(x\). This forces \(P(x,y)\equiv0\) on this fiber by the leading coefficient, since \(z\ne1\). This contradicts the original relation at any of its \(L\) points of \(\mathcal V\).
+
+\subsection*{Orders and heights}
+
+Take a nonzero minor using all these rows. There are \(O(q^3)\) rows in all and \(\gg_{\epsilon_0}q^3\) added rows, since the degree in \(x\) is bounded. At a prime of \(\cq\), write the exponential as a fixed unit times
+\(z^{x'}\prod_{i=1}^3 V_i^{y_i'}\).
+Expand in \(z-1\) and \(V_i-1\). A term with indices \(a,\nu\) has order at least \(2qa+|\nu|\) since \(B\ge2q\) and \(V_i\equiv1\bmod\cq\). If this weight is less than \((C-2\epsilon_0)q\), the polynomial factor including the row's binomial multiplier has weight less than \((C-\epsilon_0)q\). Its evaluations belong to the span of the first rows, so subtract the term locally without changing the determinant. All remaining entries in each added row have order at least \((C-2\epsilon_0)q\), by integrality of the shifted binomials.
+
+For the other places multiply every added row by the same scalar so the exponential is
+\[
+                         z^x\prod_{i=0}^3 w_i^{y_i'} .
+\]
+This is possible since the sum of the four shifted coordinates is constant. The change is a unit at the selected primes. The coefficient of \(\ell_v(z)\) in (8) after taking the product and including \(z^x\) is \(x+\sum_{i=1}^3\lambda_i y_i\) plus a constant. By the product formula its contribution to the sum of local upper bounds per row is at most \((L+6m\tau+4/h)h(z)\). The common \(A_v\) term sums to zero. Each of the four individual ideals contributes at most \((mq+o(q))\delta u/3\). The remaining errors are \(o(qu)\). Binomial coefficients cost \(O(q)\) at archimedean places and nothing at finite places. The determinant permutation count costs \(O_{\epsilon_0}(\log q)\) per added row, and the ratio of the total row count to the added row count is bounded for fixed \(\epsilon_0\).
+
+Apply the product formula to the scaled determinant and divide by the number of added rows. This gives
+\[
+  (C-2\epsilon_0)q\,u/3
+     \le (L+6m\tau+4/h)h(z)+4mq\delta u/3+o(qu).
+\]
+By (6) and \(h(z)\le W\), passage to the limit gives
+\[
+          C-2\epsilon_0
+          \le\frac{2(L+6m\tau+4/h)}{1-\zeta}+4m\delta .
+\]
+Let \(\epsilon_0,\tau,\zeta\) tend to zero and then \(h\) tend to infinity. This requires \(40\le16+84\delta\), contrary to \(\delta<2/7\). The proposition follows.
+\end{proof}
+
+\section{Conductor exponents}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First we prove \(W\ll_\eps(DR)^{\alpha+\eps}\) for the primitive trace in the preceding section. A countersequence with unbounded ratio forces \(DR\to\infty\) by \cite[Theorem 4]{CT}. Thus (6) applies, and after passing to a subsequence we may suppose
+\(\log D/u\to a\in[0,\infty)\).
+Set \(\gamma=2/7\). We distinguish three ranges.
+
+For \(a<4\gamma\sqrt e=8\sqrt e/7\), the proof of \cite[Lemma 6]{CT} applies with the upper limit \(\gamma\) on \(\delta\). We detail the choice of parameters since the statement of that lemma uses a different upper limit. Take \(x>\max(\gamma,a/4)\) sufficiently close to that maximum, and \(\delta<\gamma\) sufficiently close to \(\gamma\), that
+\[
+  \log(x/\delta)+
+    \begin{cases}
+       \log(4/3),&a\le8/7,\\
+       0,&8/7<a<8\sqrt e/7
+    \end{cases}
+  <1/2.
+\]
+Indeed \(a/4\le\gamma\) in the first range and \(\log(4/3)<1/2\). The Burgess estimate for the quadratic resolvent at \(p^x\) uses only \(x>a/4\). Among integers up to \(p^x\) free of primes below a large fixed power of \(u\), the proportion of character \(-1\) is \(1/2+o(1)\). Discarding primes of \(D\) and factors exceeding \(p^\delta\) costs at most \(\log(x/\delta)+o(1)\) of the original set, as proved there. In the first range also exclude prime factors in \((p^{\delta/2},p^{2\delta/3}]\), at cost at most \(\log(4/3)+o(1)\).
+
+The remaining integers supply a dyadic block of primes with upper endpoint \(P\le p^\delta\), containing \(\gg P/u\) primes of character \(-1\) outside \(D\). Each gives a degree-one prime in \(K\). Taking products of \(k=\lfloor\delta u/\log P\rfloor\) distinct such ideals gives log count at least \(k(\log P-2\log u-O(1))\). In the first range \(k\log P\ge2\delta u/3\), splitting the blocks at the excluded interval. In the second it is at least \(\delta u/2\). The loss can be made arbitrarily small relative to \(u\) by increasing the fixed power in the roughness condition. Thus Proposition~\ref{match} applies with \(\theta=4/21\) in the first range and \(1/7\) in the second.
+
+Since \(DR\ge Dp\), (6) and (7) now give
+\[
+ \limsup\frac{\log W}{\log(DR)}\le
+ \begin{cases}
+    \displaystyle\frac{\min\{3a/2,a/2+17/21\}}{a+1}\le\frac{51}{76},
+       & a\le8/7,\\[6pt]
+    \displaystyle\frac{a/2+6/7}{a+1}\le\frac23,
+       & 8/7<a<8\sqrt e/7,\\[6pt]
+    \displaystyle\frac{a/2+1}{a+1}\le\alpha,
+       & a\ge8\sqrt e/7 .
+ \end{cases}
+\]
+The third line uses (6) alone. Both \(51/76\) and \(2/3\) are less than \(\alpha\).
+
+With the real-character input, the prime count in the proof of \cite[Corollary 7]{CT} extends to every fixed \(\delta>0\), since \(X=p^\delta\) gives \((1+\sqrt X)\log^2(2DX)=o(X)\) by (6). This supplies at least \(p^{\delta-o(1)}\) prime ideals of degree one and norm at most \(p^\delta\). Thus (7) holds with \(\theta=2/7\). In this case the comparison in every range is
+\[
+       \frac{\min\{3a/2,a/2+5/7\}}{a+1}\le\frac58,
+\]
+with equality only at \(a=5/7\).
+
+Finally the construction from the minimal invariants in \cite[\S6]{CT} gives \(DR\ll N\) and bounds the three logarithms by \(O(W+\log(2N))\), handling the exceptional zero invariants there as well. This proves both assertions.
+\end{proof}
+
+\section*{Reproduction and scope}
+
+From the repository root, run \texttt{python3 scripts/trace\_four\_rank.py} with a C++17 compiler available. This recomputes the full finite rank, without a stored matrix. The companion module \texttt{TraceFourBounds.lean} checks the numerical coefficient sums, the range of layers, the determinant margin and the final real inequalities. The interpolation and height arguments are written proofs. In particular the finite rank computation is external to Lean. The real-character estimate is a separate input in the second assertion, as in \cite{CT}. Both exponents bound a logarithmic height by a positive power of the conductor. A polynomial bound on the absolute discriminant would require a logarithmic bound for this height.
+
+\begin{thebibliography}{9}
+\bibitem{CT}
+M.~Lenarciak.
+\emph{A sublinear conductor bound for the logarithmic discriminant of an elliptic curve}.
+Research note 14, 2026. Accompanying manuscript \texttt{cubic-traces-and-conductors.pdf}.
+
+\bibitem{Det}
+H.~Pasten.
+\emph{A bound related to the abc conjecture}.
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, 2026.
+\end{thebibliography}
+\end{document}

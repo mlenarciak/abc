@@ -1,0 +1,47 @@
+# Research papers for review
+
+These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../README.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review. Both the benchmark and the integer abc conjecture remain open.
+
+For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case. Paper 14 gives three bounds for the logarithmic discriminant of an elliptic curve and specifies the analytic inputs for each. Paper 15 works out a finite interpolation problem with four directions. Paper 16 proves a general interpolation theorem and the strongest conductor estimates of the three. It uses Paper 14 and is independent of the numerical rank in Paper 15.
+
+Paper 17 proves a lower bound for the covolume of a lattice of logarithms. It applies the result to ideal class orders and squarefree parts of sums of two squares.
+
+Paper 18 studies the leading constant in a bound for the double logarithm of the largest term in an integer abc triple and the exponents required to approach that constant.
+
+Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate. Paper 20 gives a growing exponent and a discriminant estimate with explicit conditions on the degree, the number of units and the allowed primes. Paper 21 improves the bound using projective congruences, with a stronger conclusion for powers of one rational number.
+
+Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18. Paper 23 excludes that constant by comparing ranks at a denominator prime. Paper 24 gives an extra iterated logarithm in the integer bound using two independent interpolation primes. Paper 25 gives a power improvement when only a bounded number of primes on two sides have large exponents. Paper 26 forces matching linear combinations of prime exponents on any two sides when the radical is sufficiently small. Paper 27 gives a lower bound for the largest base in the generalized Fermat equation without a radical hypothesis.
+
+| Paper | Article (PDF) | Source | Proof notes |
+| --- | --- | --- | --- |
+| 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
+| 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
+| 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
+| 04 | [Prime powers and simultaneous approximation for Gaussian divisors](gaussian-prime-powers.pdf) | [TeX](gaussian-prime-powers.tex) | [99](../proofs/99-allocation-of-gaussian-prime-powers.md) |
+| 05 | [Power divisors in short progressions along exponential sequences](power-divisors-in-short-progressions.pdf) | [TeX](power-divisors-in-short-progressions.tex) | [100](../proofs/100-square-divisors-in-short-progressions.md) · [102](../proofs/102-higher-powers-in-short-progressions.md) |
+| 06 | [An unconditional mean bound for two elliptic divisibility sequences](mean-elliptic-gcd.pdf) | [TeX](mean-elliptic-gcd.tex) | [101](../proofs/101-mean-elliptic-gcd.md) |
+| 07 | [Pointwise bounds for parts of an elliptic gcd on Gaussian twists](hermitian-elliptic-gcd.pdf) | [TeX](hermitian-elliptic-gcd.tex) | [103](../proofs/103-hermitian-elliptic-gcd.md) |
+| 08 | [Perfect powers on a grid of powers of one integer](powers-at-separated-scales.pdf) | [TeX](powers-at-separated-scales.tex) | [104](../proofs/104-powers-at-separated-scales.md) |
+| 09 | [Counting sparse powers by the dimension of their support](counting-sparse-powers.pdf) | [TeX](counting-sparse-powers.tex) | [105](../proofs/105-counting-sparse-powers.md) |
+| 10 | [A uniform lower bound for the digits of a perfect power](uniform-digits-of-powers.pdf) | [TeX](uniform-digits-of-powers.tex) | [106](../proofs/106-uniform-digits-of-powers.md) |
+| 11 | [Digits of projections of Gaussian divisors](gaussian-projections.pdf) | [TeX](gaussian-projections.tex) | [107](../proofs/107-gaussian-projections.md) |
+| 12 | [Interpolation and a uniform bound for sparse powers](interpolation-for-sparse-powers.pdf) | [TeX](interpolation-for-sparse-powers.tex) | [108](../proofs/108-interpolation-for-sparse-powers.md) |
+| 13 | [An absolute exponent bound for five digits in any base](five-digits-any-base.pdf) | [TeX](five-digits-any-base.tex) | [109](../proofs/109-five-digits-any-base.md) |
+| 14 | [A sublinear conductor bound for the logarithmic discriminant of an elliptic curve](cubic-traces-and-conductors.pdf) | [TeX](cubic-traces-and-conductors.tex) | [110](../proofs/110-cubic-traces-and-conductors.md) |
+| 15 | [Four small ideals and the conductor of an elliptic curve](four-ideals.pdf) | [TeX](four-ideals.tex) | [111](../proofs/111-four-ideals.md) |
+| 16 | [Interpolation on layers and small ideals in cubic fields](interpolation-on-layers.pdf) | [TeX](interpolation-on-layers.tex) | [112](../proofs/112-interpolation-on-layers.md) |
+| 17 | [Squarefree parts of sums of two squares with fixed prime support](squarefree-parts-of-two-squares.pdf) | [TeX](squarefree-parts-of-two-squares.tex) | [113](../proofs/113-squarefree-parts-of-two-squares.md) |
+| 18 | [Small radicals and large exponents in abc triples](small-radicals-large-exponents.pdf) | [TeX](small-radicals-large-exponents.tex) | [114](../proofs/114-small-radicals-large-exponents.md) |
+| 19 | [Squarefree parts of sums and differences of supported integers](trinomial-covers-and-squarefree-parts.pdf) | [TeX](trinomial-covers-and-squarefree-parts.tex) | [115](../proofs/115-trinomial-covers-and-squarefree-parts.md) |
+| 20 | [Squarefree parts with a growing exponent](squarefree-parts-with-a-growing-exponent.pdf) | [TeX](squarefree-parts-with-a-growing-exponent.tex) | [116](../proofs/116-squarefree-parts-with-a-growing-exponent.md) |
+| 21 | [Kummer roots and projective congruences for squarefree parts](kummer-roots-and-projective-congruences.pdf) | [TeX](kummer-roots-and-projective-congruences.tex) | [117](../proofs/117-kummer-roots-and-projective-congruences.md) |
+| 22 | [Interpolation and the mean exponents of large primes in abc triples](interpolation-and-mean-exponents.pdf) | [TeX](interpolation-and-mean-exponents.tex) | [118](../proofs/118-interpolation-and-mean-exponents.md) |
+| 23 | [Two interpolation scales and a strict bound for abc triples](two-interpolation-scales.pdf) | [TeX](two-interpolation-scales.tex) | [119](../proofs/119-two-interpolation-scales.md) |
+| 24 | [Two interpolation primes and signed rounding in the abc problem](two-primes-and-signed-rounding.pdf) | [TeX](two-primes-and-signed-rounding.tex) | [120](../proofs/120-two-primes-and-signed-rounding.md) |
+| 25 | [Prime powers covering two sides of an abc triple](prime-powers-on-two-sides.pdf) | [TeX](prime-powers-on-two-sides.tex) | [121](../proofs/121-prime-powers-on-two-sides.md) |
+| 26 | [Simultaneous relations among the exponents of an abc triple](simultaneous-relations.pdf) | [TeX](simultaneous-relations.tex) | [122](../proofs/122-simultaneous-relations.md) |
+| 27 | [A lower bound for the bases in the generalized Fermat equation](bases-of-generalized-fermat-equations.pdf) | [TeX](bases-of-generalized-fermat-equations.tex) | [123](../proofs/123-bases-of-generalized-fermat-equations.md) |
+
+## Rebuild
+
+Each TeX file is self-contained. Run `python3 papers/build.py` from the repository root with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.

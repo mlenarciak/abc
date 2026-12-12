@@ -1,94 +1,194 @@
 Toolchain: Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
 Mathlib:   81a5d257c8e410db227a6665ed08f64fea08e997
-Modules:   87
+Modules:   187
 ========================================================================
-[01/87] OK  BenchmarkDescent (10.5s)
-[02/87] OK  BenchmarkSquareHit (10.9s)
-[03/87] OK  BenchmarkTorusBinomial (11.8s)
-[04/87] OK  BenchmarkRedeiPeriod (14.5s)
-[05/87] OK  BalancedPadicLattice (18.5s)
-[06/87] OK  BenchmarkPellSevenSieve (19.3s)
-[07/87] OK  CyclotomicAddition (9.4s)
-[08/87] OK  BennettSkinnerFrey (11.1s)
-[09/87] OK  DescentAlgebra (9.8s)
-[10/87] OK  CyclotomicOrder (14.8s)
-[11/87] OK  Exponents (8.9s)
-[12/87] OK  FirstMirrorDigit (9.2s)
-[13/87] OK  FirstLinearHensel (15.1s)
-[14/87] OK  FreshFactor (18.2s)
-[15/87] OK  GaussianEqualNorm (15.3s)
-[16/87] OK  FreyTransfer (22.0s)
-[17/87] OK  HeightLowerBoundED (16.4s)
-[18/87] OK  Iut.Abc.Classical (13.0s)
-[19/87] OK  LocalObstruction (11.5s)
-[20/87] OK  IsogenySieve (21.4s)
-[21/87] OK  MordellQCurve (12.2s)
-[22/87] OK  GaussianPade (39.4s)
-[23/87] OK  MovingPrimeQuarter (11.5s)
-[24/87] OK  OddPrimeSupport (12.0s)
-[25/87] OK  OddQuarticMultiples (14.2s)
-[26/87] OK  Cubic (22.6s)
-[27/87] OK  OldPacket (10.8s)
-[28/87] OK  OddSumTransfer (17.6s)
-[29/87] OK  MovingQuarterBound (16.5s)
-[30/87] OK  PellIndex (11.0s)
-[31/87] OK  Budget (18.0s)
-[32/87] OK  PrescribedFactor (11.9s)
-[33/87] OK  PowerPairs (12.3s)
-[34/87] OK  PrimeSquareRelations (14.9s)
-[35/87] OK  PrimitiveMonodromy (11.2s)
-[36/87] OK  BalancedPower (13.3s)
-[37/87] OK  PrimeSupport (15.7s)
-[38/87] OK  PythagoreanABCEndpoint (10.4s)
-[39/87] OK  PythagoreanABCTransfer (11.5s)
-[40/87] OK  BenchmarkFourSeventeenths (34.1s)
-[41/87] OK  QuarticBenchmark (12.9s)
-[42/87] OK  QuarticForm (11.5s)
-[43/87] OK  PythagoreanABC (10.2s)
-[44/87] OK  RamifiedTwist (10.1s)
-[45/87] OK  CarrierABC (23.4s)
-[46/87] OK  RationalSlice (11.0s)
-[47/87] OK  RebalancedGlobalCount (13.3s)
-[48/87] OK  CuspConsecutiveABC (11.9s)
-[49/87] OK  ReducedRegulatorThreshold (11.5s)
-[50/87] OK  Scalar (10.2s)
-[51/87] OK  Restricted (17.9s)
-[52/87] OK  SelmerDepth (10.4s)
-[53/87] OK  GaussianPellTower (125.8s)
-[54/87] OK  SeedDenominator (18.0s)
-[55/87] OK  SplitSextic (16.1s)
-[56/87] OK  ShimuraDegree (20.2s)
-[57/87] OK  TraceTwo (10.9s)
-[58/87] OK  TransferPairs (13.2s)
-[59/87] OK  SquareSlice (20.3s)
-[60/87] OK  GroupDouble (9.3s)
-[61/87] OK  IsogenyDenominator (15.6s)
-[62/87] OK  SplitABC (15.7s)
-[63/87] OK  Triangle (18.5s)
-[64/87] OK  TriangleForward (18.5s)
-[65/87] OK  WeightedCountingGap (15.1s)
-[66/87] OK  TriangleStep (17.5s)
-[67/87] OK  Transfer (18.8s)
-[68/87] OK  FareyStar (16.3s)
-[69/87] OK  InteriorABC (15.5s)
-[70/87] OK  Reverse (14.7s)
-[71/87] OK  WeightedOctic (13.5s)
-[72/87] OK  Pythagorean (18.2s)
-[73/87] OK  Equivalence (11.6s)
-[74/87] OK  NewtonOctic (12.7s)
-[75/87] OK  DeepTransfer (30.7s)
-[76/87] OK  TriangleKernel (19.2s)
-[77/87] OK  PullbackRadical (13.0s)
-[78/87] OK  WeightedDefs (11.3s)
-[79/87] OK  Forward (16.9s)
-[80/87] OK  WeightedFinite (13.8s)
-[81/87] OK  WeightedExample (14.7s)
-[82/87] OK  MovingPrimeBounds (16.0s)
-[83/87] OK  WeightedReverse (18.4s)
-[84/87] OK  WeightedReverseHeight (13.4s)
-[85/87] OK  MovingSquarePrimes (11.7s)
-[86/87] OK  WeightedForward (34.1s)
-[87/87] OK  WeightedEndpoint (10.4s)
+[01/187] OK  AdaptiveRounding (9.4s)
+[02/187] OK  BenchmarkClassOrder (13.9s)
+[03/187] OK  BenchmarkDescent (14.1s)
+[04/187] OK  BenchmarkPellSevenSieve (22.0s)
+[05/187] OK  BalancedPadicLattice (25.5s)
+[06/187] OK  BenchmarkRedeiPeriod (17.8s)
+[07/187] OK  BenchmarkTorusBinomial (15.0s)
+[08/187] OK  BenchmarkSquareHit (15.8s)
+[09/187] OK  BinaryProbeRelations (10.3s)
+[10/187] OK  BennettSkinnerFrey (16.1s)
+[11/187] OK  CubicTraceTransfer (15.7s)
+[12/187] OK  CyclotomicAddition (13.8s)
+[13/187] OK  DescentAlgebra (12.9s)
+[14/187] OK  CyclotomicOrder (19.7s)
+[15/187] OK  EllipticMean (15.7s)
+[16/187] OK  EndpointSparseUnits (14.2s)
+[17/187] OK  EndpointQuarticWeights (14.8s)
+[18/187] OK  EnlargedShell (11.5s)
+[19/187] OK  EndpointSquareclassWeights (14.5s)
+[20/187] OK  ExponentPhases (11.8s)
+[21/187] OK  ExponentLimit (15.2s)
+[22/187] OK  ExponentProfile (11.6s)
+[23/187] OK  Exponents (15.0s)
+[24/187] OK  FareyPrincipalGap (18.6s)
+[25/187] OK  FermatBaseBound (13.9s)
+[26/187] OK  FirstMirrorDigit (20.1s)
+[27/187] OK  FirstLinearHensel (29.1s)
+[28/187] OK  FirstPellRemainder (23.2s)
+[29/187] OK  FiveDigits (24.1s)
+[30/187] OK  FractionalInterpolation (24.0s)
+[31/187] OK  FreshFactor (26.0s)
+[32/187] OK  GaussianAllocation (25.8s)
+[33/187] OK  GaussianEqualNorm (20.9s)
+[34/187] OK  FreyTransfer (30.6s)
+[35/187] OK  GaussianPellOrientations (17.8s)
+[36/187] OK  GaussianNinthCertificate (37.5s)
+[37/187] OK  GaussianProjections (31.9s)
+[38/187] OK  HermitianOrbit (21.2s)
+[39/187] OK  HeightLowerBoundED (23.0s)
+[40/187] OK  HomogeneousTraceRows (17.6s)
+[41/187] OK  GaussianPade (68.0s)
+[42/187] OK  InterpolationDigits (22.8s)
+[43/187] OK  IsogenySieve (26.8s)
+[44/187] OK  HomogeneousTraceDet (16.9s)
+[45/187] OK  Iut.Abc.Classical (18.9s)
+[46/187] OK  LocalObstruction (18.4s)
+[47/187] OK  MixedRows (19.1s)
+[48/187] OK  LucasSubgroupPolynomial (24.8s)
+[49/187] OK  MordellQCurve (22.7s)
+[50/187] OK  MovingPrimeQuarter (18.2s)
+[51/187] OK  MovingJetMass (21.3s)
+[52/187] OK  Cubic (37.7s)
+[53/187] OK  OddPrimeSupport (19.5s)
+[54/187] OK  OddQuarticMultiples (28.8s)
+[55/187] OK  MovingQuarterBound (36.2s)
+[56/187] OK  Budget (36.7s)
+[57/187] OK  OddStepHeight (30.8s)
+[58/187] OK  OldPacket (24.3s)
+[59/187] OK  OddSumTransfer (37.0s)
+[60/187] OK  OverlapMass (22.6s)
+[61/187] OK  PellBoundaryRecurrence (21.1s)
+[62/187] OK  PellBoundaryWeights (22.4s)
+[63/187] OK  PellAppellWords (26.6s)
+[64/187] OK  BenchmarkFourSeventeenths (66.8s)
+[65/187] OK  PellIndex (15.9s)
+[66/187] OK  PellDigitCurves (22.0s)
+[67/187] OK  PellLucasSymbols (19.2s)
+[68/187] OK  PellTowerCenters (17.0s)
+[69/187] OK  PellMiddleContinuant (25.6s)
+[70/187] OK  GaussianPellTower (245.9s)
+[71/187] OK  PellLucasRank (26.6s)
+[72/187] OK  PellTwoPositions (29.3s)
+[73/187] OK  PowerGrid (24.8s)
+[74/187] OK  PowerProgressions (19.5s)
+[75/187] OK  PowerPairs (21.2s)
+[76/187] OK  PellTraceSquareClass (56.0s)
+[77/187] OK  PrescribedFactor (18.0s)
+[78/187] OK  PrimeExteriorUnits (16.4s)
+[79/187] OK  BalancedPower (21.6s)
+[80/187] OK  PrimeSquareRelations (23.6s)
+[81/187] OK  PrimeSupport (30.9s)
+[82/187] OK  PellTraceInterpolation (54.5s)
+[83/187] OK  CarrierABC (48.8s)
+[84/187] OK  PrimitiveMonodromy (17.0s)
+[85/187] OK  PellTraceCube (62.5s)
+[86/187] OK  ProjectiveSelection (13.4s)
+[87/187] OK  ProjectiveCharacterEnergy (22.8s)
+[88/187] OK  PythagoreanABCEndpoint (20.0s)
+[89/187] OK  PellTraceExterior (26.5s)
+[90/187] OK  PellThirteenWords (95.7s)
+[91/187] OK  PythagoreanABCTransfer (20.2s)
+[92/187] OK  QuadraticReturnPair (21.9s)
+[93/187] OK  ProjectiveTwoBlock (26.3s)
+[94/187] OK  QuarticBenchmark (21.6s)
+[95/187] OK  PythagoreanABC (18.6s)
+[96/187] OK  QuarticForm (21.4s)
+[97/187] OK  QuadraticNormGap (18.7s)
+[98/187] OK  RamifiedTwist (20.3s)
+[99/187] OK  RationalSlice (20.2s)
+[100/187] OK  CuspConsecutiveABC (22.0s)
+[101/187] OK  RebalancedGlobalCount (24.3s)
+[102/187] OK  QuadraticNormOverlap (17.9s)
+[103/187] OK  ReducedRegulatorThreshold (19.1s)
+[104/187] OK  ResonancePowers (12.9s)
+[105/187] OK  ResonanceMinorant (22.5s)
+[106/187] OK  ResonanceTransfer (18.2s)
+[107/187] OK  Scalar (19.8s)
+[108/187] OK  SUnitSquareCurves (26.8s)
+[109/187] OK  Restricted (34.9s)
+[110/187] OK  ProjectedResonance (19.2s)
+[111/187] OK  SeedDenominator (30.4s)
+[112/187] OK  SelmerDepth (19.9s)
+[113/187] OK  ShellRank (14.9s)
+[114/187] OK  SharedPellWords (24.7s)
+[115/187] OK  ShellConstants (21.8s)
+[116/187] OK  ShellLattice (13.8s)
+[117/187] OK  IsogenyDenominator (24.9s)
+[118/187] OK  ShortProgressions (17.7s)
+[119/187] OK  SparseCounts (20.0s)
+[120/187] OK  SplitCharacterSubgroup (17.1s)
+[121/187] OK  ShimuraDegree (34.0s)
+[122/187] OK  SplitSextic (29.1s)
+[123/187] OK  SupportedTraceRoots (25.1s)
+[124/187] OK  PellLucasPrime (25.9s)
+[125/187] OK  SupportedTraceTensor (26.7s)
+[126/187] OK  SquareSlice (46.5s)
+[127/187] OK  TraceAxisCertificate (22.2s)
+[128/187] OK  PellLucasSupported (21.2s)
+[129/187] OK  TraceCollectiveBounds (23.2s)
+[130/187] OK  SplitABC (33.0s)
+[131/187] OK  TraceFourBounds (21.3s)
+[132/187] OK  TraceIdealBounds (20.2s)
+[133/187] OK  PellConductorWeight (16.3s)
+[134/187] OK  PellLucasBlocks (15.0s)
+[135/187] OK  TraceLayerOperators (10.5s)
+[136/187] OK  FareyStar (23.0s)
+[137/187] OK  TracePhaseIndependence (12.4s)
+[138/187] OK  PellLucasTorus (13.8s)
+[139/187] OK  InteriorABC (19.3s)
+[140/187] OK  TraceTwo (13.6s)
+[141/187] OK  PellLucasLayer (12.3s)
+[142/187] OK  TransferPairs (16.1s)
+[143/187] OK  Transfer (22.3s)
+[144/187] OK  GroupDouble (11.3s)
+[145/187] OK  Triangle (21.8s)
+[146/187] OK  PellLucasAllOdd (12.3s)
+[147/187] OK  TriangularInterpolation (13.6s)
+[148/187] OK  TriangleForward (22.9s)
+[149/187] OK  PellLucasLocal (13.2s)
+[150/187] OK  TriangleStep (22.4s)
+[151/187] OK  Reverse (19.9s)
+[152/187] OK  ShellInterpolation (12.0s)
+[153/187] OK  SteppedInterpolation (14.1s)
+[154/187] OK  Equivalence (18.8s)
+[155/187] OK  TrinomialDiscriminant (17.2s)
+[156/187] OK  Pythagorean (26.9s)
+[157/187] OK  TrinomialKummerDiscriminant (16.8s)
+[158/187] OK  TrinomialMoving (13.7s)
+[159/187] OK  TrinomialKummerParameters (14.5s)
+[160/187] OK  TrinomialKummerRamification (11.7s)
+[161/187] OK  DeepTransfer (46.2s)
+[162/187] OK  TrinomialParameters (13.8s)
+[163/187] OK  TwistedHalfHeight (14.2s)
+[164/187] OK  TriangleKernel (29.3s)
+[165/187] OK  TwoCoordinateCover (16.8s)
+[166/187] OK  TwoParameterRounding (10.0s)
+[167/187] OK  TwoNorms (13.6s)
+[168/187] OK  TwoSideExponents (10.3s)
+[169/187] OK  TwoSideMinor (9.8s)
+[170/187] OK  UniformDigits (12.2s)
+[171/187] OK  TwoNormsBenchmark (11.7s)
+[172/187] OK  OneDenominator (14.3s)
+[173/187] OK  WeightedCountingGap (16.6s)
+[174/187] OK  WeightedDefs (16.2s)
+[175/187] OK  WeightedOctic (19.0s)
+[176/187] OK  DenominatorBenchmark (16.1s)
+[177/187] OK  WeightedFinite (19.6s)
+[178/187] OK  WeightedExample (20.7s)
+[179/187] OK  MovingPrimeBounds (22.2s)
+[180/187] OK  NewtonOctic (20.3s)
+[181/187] OK  MovingSquarePrimes (18.4s)
+[182/187] OK  WeightedReverseHeight (20.4s)
+[183/187] OK  WeightedReverse (24.3s)
+[184/187] OK  PullbackRadical (16.3s)
+[185/187] OK  WeightedForward (44.6s)
+[186/187] OK  Forward (19.7s)
+[187/187] OK  WeightedEndpoint (13.4s)
 ========================================================================
 Axiom and compiler output per module (deterministic order):
 
@@ -438,6 +538,26 @@ Axiom and compiler output per module (deterministic order):
 [BenchmarkSquareHit]
   'BenchmarkSquareHit.square_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
   'BenchmarkSquareHit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.square_hit_mod_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.neighbor_fourth_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.exponent_norm_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.kernel_rotation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.logarithmic_slope_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.lift_after_gaussian_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.residual_norm_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.weighted_logarithm_jets' depends on axioms: [propext, Quot.sound]
+  'BenchmarkSquareHit.tenth_power_of_fifth_cofactor' depends on axioms: [propext]
+  'BenchmarkSquareHit.square_removal_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.residue_block_fixed_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.fifth_shift_tail_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.moving_power_root' depends on axioms: [propext, Quot.sound]
+  'BenchmarkSquareHit.normalized_image_index' depends on axioms: [propext]
+  'BenchmarkSquareHit.normalized_minimum_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.incompatible_sign_exponents' depends on axioms: [propext, Quot.sound]
+  'BenchmarkSquareHit.prime_power_outside_order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.order_factor_dvd_return_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.gaussian_coordinate_witness_misses_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'BenchmarkSquareHit.mixed_fourth_root_at_739' depends on axioms: [propext, Quot.sound]
   replaying BenchmarkSquareHit
 
 [BenchmarkFourSeventeenths]
@@ -518,6 +638,86 @@ Axiom and compiler output per module (deterministic order):
   'BenchmarkTorusBinomial.torus_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
   replaying BenchmarkTorusBinomial
 
+[GaussianPellOrientations]
+  replaying GaussianPellOrientations
+
+[GaussianNinthCertificate]
+  replaying GaussianNinthCertificate
+
+[FirstPellRemainder]
+  replaying FirstPellRemainder
+
+[PellDigitCurves]
+  replaying PellDigitCurves
+
+[PellMiddleContinuant]
+  replaying PellMiddleContinuant
+
+[PellTwoPositions]
+  replaying PellTwoPositions
+
+[PellTraceSquareClass]
+  replaying PellTraceSquareClass
+
+[PellTraceCube]
+  replaying PellTraceCube
+
+[PellTraceInterpolation]
+  'PellTraceInterpolation.trace_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellTraceInterpolation.opposite_sign_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellTraceInterpolation
+
+[PellTraceExterior]
+  'PellTraceExterior.first_shift_dvd' depends on axioms: [propext, Quot.sound]
+  'PellTraceExterior.exterior_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellTraceExterior
+
+[PellAppellWords]
+  'PellAppellWords.cleared_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellAppellWords.word_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellAppellWords.word_integral_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellAppellWords.trace_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellAppellWords.appell_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellAppellWords.appell_word_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellAppellWords
+
+[PellTowerCenters]
+  'PellTowerCenters.center_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellTowerCenters.scaled_center_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellTowerCenters.force_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellTowerCenters.center_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellTowerCenters.conductor_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellTowerCenters
+
+[PrimeExteriorUnits]
+  'PrimeExteriorUnits.row_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeExteriorUnits.row_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeExteriorUnits.triangular_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeExteriorUnits.residue_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeExteriorUnits.projected_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PrimeExteriorUnits.prescribed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PrimeExteriorUnits
+
+[TraceAxisCertificate]
+  'TraceAxisCertificate.implicit_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TraceAxisCertificate.leading_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TraceAxisCertificate.rectangular_constant' depends on axioms: [propext]
+  'TraceAxisCertificate.rectangular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TraceAxisCertificate.rectangular_endpoint' depends on axioms: [propext, Quot.sound]
+  replaying TraceAxisCertificate
+
+[PellThirteenWords]
+  'PellThirteenWords.sign_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellThirteenWords.benchmark_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellThirteenWords.size_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellThirteenWords
+
+[SharedPellWords]
+  replaying SharedPellWords
+
+[SUnitSquareCurves]
+  replaying SUnitSquareCurves
+
 [QuarticBenchmark]
   'QuarticBenchmark.controls_repeat' depends on axioms: [propext, Quot.sound]
   'QuarticBenchmark.test_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -548,6 +748,450 @@ Axiom and compiler output per module (deterministic order):
   'PellIndex.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
   'PellIndex.support_examples' depends on axioms: [propext]
   replaying PellIndex
+
+[PellLucasSymbols]
+  'PellLucasSymbols.symbol_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.not_square_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.square_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.exterior_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasSymbols
+
+[PellLucasRank]
+  'PellLucasSymbols.prime_index_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.rank_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.exterior_last_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.large_exterior_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasRank
+
+[ProjectiveCharacterEnergy]
+  'ProjectiveCharacter.projective_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectiveCharacter.axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ProjectiveCharacterEnergy
+
+[SplitCharacterSubgroup]
+  'ProjectiveCharacter.split_subgroup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SplitCharacterSubgroup
+
+[PellLucasPrime]
+  'PellLucasSymbols.split_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.layer_cofactor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.layer_exterior_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_cofactor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_exterior_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.prime_power_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasPrime
+
+[PellLucasSupported]
+  'PellLucasSymbols.layerProduct_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.supported_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.supported_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasSupported
+
+[PellLucasBlocks]
+  'PellLucasSymbols.outside_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.descending_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.descending_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasBlocks
+
+[PellLucasTorus]
+  'PellLucasSymbols.Torus.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.Torus.first_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.Torus.trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.Torus.twist_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasTorus
+
+[PellLucasLayer]
+  'PellLucasSymbols.prime_avoids_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.exterior_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.nonsquare_from_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.exterior_product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.exterior_product_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasLayer
+
+[ProjectiveTwoBlock]
+  'ProjectiveCharacter.two_block_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ProjectiveTwoBlock
+
+[PellLucasAllOdd]
+  'PellLucasSymbols.exterior_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.all_odd_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.benchmark_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasAllOdd
+
+[PellLucasLocal]
+  'PellLucasSymbols.nonsquare_three_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.local_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.outside_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.local_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.benchmark_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellLucasLocal
+
+[LucasSubgroupPolynomial]
+  'LucasSubgroupPolynomial.sum_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LucasSubgroupPolynomial.constant_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LucasSubgroupPolynomial.split_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying LucasSubgroupPolynomial
+
+[PellConductorWeight]
+  'PellLucasSymbols.old_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.weight_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.weight_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellLucasSymbols.removed_power_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellConductorWeight
+
+[FareyPrincipalGap]
+  'FareyPrincipalGap.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FareyPrincipalGap.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying FareyPrincipalGap
+
+[QuadraticReturnPair]
+  'QuadraticReturn.no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying QuadraticReturnPair
+
+[QuadraticNormGap]
+  'QuadraticReturn.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying QuadraticNormGap
+
+[QuadraticNormOverlap]
+  'QuadraticReturn.overlap_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'QuadraticReturn.benchmark_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying QuadraticNormOverlap
+
+[EndpointQuarticWeights]
+  'EndpointQuarticWeights.relation_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointQuarticWeights.quartic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointQuarticWeights.gcd_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying EndpointQuarticWeights
+
+[EndpointSparseUnits]
+  'EndpointSparseUnits.complete_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSparseUnits.dropped_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSparseUnits.gcd_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSparseUnits.shared_cutoff' depends on axioms: [propext]
+  replaying EndpointSparseUnits
+
+[SupportedTraceRoots]
+  'SupportedTraceRoots.root_error' depends on axioms: [propext, Quot.sound]
+  'SupportedTraceRoots.signed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SupportedTraceRoots.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SupportedTraceRoots
+
+[SupportedTraceTensor]
+  'SupportedTraceTensor.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SupportedTraceTensor.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SupportedTraceTensor.balanced_cancellation' depends on axioms: [propext]
+  'SupportedTraceTensor.finite_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'SupportedTraceTensor.exponent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SupportedTraceTensor
+
+[PellBoundaryRecurrence]
+  'PellBoundary.surface' depends on axioms: [propext, Quot.sound]
+  'PellBoundary.recurrence' depends on axioms: [propext, Quot.sound]
+  'PellBoundary.integral_power' depends on axioms: [propext, Quot.sound]
+  'PellBoundary.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellBoundaryRecurrence
+
+[PellBoundaryWeights]
+  'PellBoundary.degree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellBoundary.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellBoundary.boundary_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellBoundary.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PellBoundary.finite_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PellBoundaryWeights
+
+[EndpointSquareclassWeights]
+  'EndpointSquareclassWeights.pair_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSquareclassWeights.bottom_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSquareclassWeights.total_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EndpointSquareclassWeights.graph_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying EndpointSquareclassWeights
+
+[TwoNorms]
+  'TwoNorms.integerABC_iff_single_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.integerABC_iff_pair_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.integerABC_iff_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.integerABC_iff_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.integerABC_iff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.integerABC_iff_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TwoNorms
+
+[TwoNormsBenchmark]
+  'TwoNorms.Benchmark.strict_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoNorms.Benchmark.benchmark_of_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TwoNormsBenchmark
+
+[OneDenominator]
+  'OneDenominator.chart_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.criterion_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.ordered_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.integerABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying OneDenominator
+
+[DenominatorBenchmark]
+  'OneDenominator.small_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.benchmark_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OneDenominator.benchmark_of_small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying DenominatorBenchmark
+
+[OverlapMass]
+  'OverlapMass.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OverlapMass.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OverlapMass.signed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OverlapMass.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OverlapMass.sparse_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying OverlapMass
+
+[TwistedHalfHeight]
+  'TwistedHalfHeight.gcd_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedHalfHeight.logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedHalfHeight.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedHalfHeight.rational_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwistedHalfHeight.quadratic_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TwistedHalfHeight
+
+[OddStepHeight]
+  'OddStepHeight.both_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OddStepHeight.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OddStepHeight.active_gain' depends on axioms: [propext, Quot.sound]
+  'OddStepHeight.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OddStepHeight.local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'OddStepHeight.companion_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying OddStepHeight
+
+[TwoCoordinateCover]
+  'TwoCoordinateCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoCoordinateCover.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TwoCoordinateCover.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TwoCoordinateCover
+
+[MovingJetMass]
+  'MovingJetMass.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.share_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.barrier_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.gcd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.common_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.norm_id' depends on axioms: [propext, Quot.sound]
+  'MovingJetMass.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.log_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.exterior_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.squarefree_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'MovingJetMass.middle_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying MovingJetMass
+
+[GaussianAllocation]
+  'GaussianAllocation.spread_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.signed_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.common_ge_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.spread_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.spread_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.signed_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.every_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.coherent_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.half_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'GaussianAllocation.prime_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying GaussianAllocation
+
+[ShortProgressions]
+  'ShortProgressions.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShortProgressions.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShortProgressions.at_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShortProgressions.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ShortProgressions.clipped' depends on axioms: [propext, Quot.sound]
+  'ShortProgressions.reciprocal_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ShortProgressions
+
+[EllipticMean]
+  'EllipticMean.one_visit' depends on axioms: [propext, Quot.sound]
+  'EllipticMean.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.sum_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.small_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'EllipticMean.strong_divisibility' depends on axioms: [propext, Quot.sound]
+  'EllipticMean.translate' depends on axioms: [propext, Quot.sound]
+  'EllipticMean.quartic_square' depends on axioms: [propext, Quot.sound]
+  'EllipticMean.quartic_transfer' depends on axioms: [propext]
+  replaying EllipticMean
+
+[PowerProgressions]
+  'PowerProgressions.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.add_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.reciprocal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.square_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.remove_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PowerProgressions.trace_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying PowerProgressions
+
+[HermitianOrbit]
+  replaying HermitianOrbit
+
+[PowerGrid]
+  replaying PowerGrid
+
+[SparseCounts]
+  replaying SparseCounts
+
+[UniformDigits]
+  replaying UniformDigits
+
+[GaussianProjections]
+  replaying GaussianProjections
+
+[InterpolationDigits]
+  replaying InterpolationDigits
+
+[FiveDigits]
+  replaying FiveDigits
+
+[HomogeneousTraceRows]
+  replaying HomogeneousTraceRows
+
+[HomogeneousTraceDet]
+  replaying HomogeneousTraceDet
+
+[TraceIdealBounds]
+  replaying TraceIdealBounds
+
+[CubicTraceTransfer]
+  replaying CubicTraceTransfer
+
+[TraceFourBounds]
+  replaying TraceFourBounds
+
+[TracePhaseIndependence]
+  replaying TracePhaseIndependence
+
+[TraceLayerOperators]
+  replaying TraceLayerOperators
+
+[TraceCollectiveBounds]
+  replaying TraceCollectiveBounds
+
+[BenchmarkClassOrder]
+  replaying BenchmarkClassOrder
+
+[ExponentProfile]
+  replaying ExponentProfile
+
+[ExponentLimit]
+  replaying ExponentLimit
+
+[TrinomialDiscriminant]
+  replaying TrinomialDiscriminant
+
+[TrinomialParameters]
+  replaying TrinomialParameters
+
+[TrinomialMoving]
+  replaying TrinomialMoving
+
+[BinaryProbeRelations]
+  replaying BinaryProbeRelations
+
+[MixedRows]
+  replaying MixedRows
+
+[ProjectiveSelection]
+  replaying ProjectiveSelection
+
+[TrinomialKummerDiscriminant]
+  'TrinomialKummer.resultant_binomial_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.tri_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.tri_discr' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TrinomialKummerDiscriminant
+
+[TrinomialKummerParameters]
+  'TrinomialKummer.choose_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.choose_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.branch_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.choose_signs' depends on axioms: [propext, Quot.sound]
+  'TrinomialKummer.branch_power_all' depends on axioms: [propext, Quot.sound]
+  'TrinomialKummer.kummer_same_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TrinomialKummerParameters
+
+[TrinomialKummerRamification]
+  'TrinomialKummer.root_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.critical_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'TrinomialKummer.critical_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying TrinomialKummerRamification
+
+[FractionalInterpolation]
+  replaying FractionalInterpolation
+
+[TriangularInterpolation]
+  replaying TriangularInterpolation
+
+[ExponentPhases]
+  replaying ExponentPhases
+
+[ShellInterpolation]
+  replaying ShellInterpolation
+
+[ShellRank]
+  replaying ShellRank
+
+[ShellConstants]
+  replaying ShellConstants
+
+[AdaptiveRounding]
+  replaying AdaptiveRounding
+
+[EnlargedShell]
+  replaying EnlargedShell
+
+[TwoParameterRounding]
+  replaying TwoParameterRounding
+
+[ShellLattice]
+  replaying ShellLattice
+
+[TwoSideMinor]
+  replaying TwoSideMinor
+
+[TwoSideExponents]
+  replaying TwoSideExponents
+
+[SteppedInterpolation]
+  'FractionalInterpolation.integer_consecutive_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying SteppedInterpolation
+
+[ResonanceTransfer]
+  'ResonanceTransfer.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ResonanceTransfer
+
+[ResonanceMinorant]
+  'ResonanceMinorant.minorant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ResonanceMinorant.minorant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ResonanceMinorant.distance_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ResonanceMinorant
+
+[ProjectedResonance]
+  'ProjectedResonance.mass_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ProjectedResonance.cluster_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying ProjectedResonance
+
+[ResonancePowers]
+  'ResonancePowers.product_le' depends on axioms: [propext, Quot.sound]
+  replaying ResonancePowers
+
+[FermatBaseBound]
+  'FermatBaseBound.common_divisor' depends on axioms: [propext, Quot.sound]
+  'FermatBaseBound.mean_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FermatBaseBound.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+  replaying FermatBaseBound
 
 [FirstMirrorDigit]
   'FirstMirrorDigit.polynomial_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -735,4 +1379,4 @@ Axiom and compiler output per module (deterministic order):
   replaying WeightedReverseHeight
 
 ========================================================================
-ALL 87 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 280.2s.
+ALL 187 MODULES COMPILED (-DwarningAsError=true) AND KERNEL-VERIFIED BY leanchecker in 891.8s.

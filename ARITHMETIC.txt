@@ -288,6 +288,159 @@ All 296 proper multiples below the three test rows had more than three digits (i
 From each row through 30 times the row: 8974 divisor multiples tested, 130 sparse hits, all divisible by the full row.
 Nontrivial two-digit controls: 1253 dependent and 12541 independent.
 
+[benchmark_real_coordinate_conic]
+Twelve valuation towers checked through the fourth power. Union density 8951634090686986388731966176243573677/9894724671242132632094676219478623600.
+Seven odd-exponent controls, including 6 with a local obstruction and 1 with a rational point.
+Simultaneous even-valuation control for all 42 eligible primes through 1000 other than 29.
+Matched valuations on two classes modulo 114375. The 5-part through 1000 gives outside-prime density at least 1/150.
+Cutoff 100000: 208 relevant order tests on all rows, lower density > 0.0645; 195 on the period-nine 137-square progression, relative lower density > 0.06928.
+Four least square hits realize the predicted fifth-power classes, including 101 and 941 at j = 2 mod 5.
+Six classes modulo 15 force an exterior prime above 101. Three least square hits verified.
+
+[benchmark_frey_degree]
+Frey degree checks passed: three progression rows, eleven isogeny witnesses and two controls.
+
+[benchmark_digit_curves]
+Polynomial half-word (z,1): remainder 4z+2, 60 exact specializations.
+Conic half-word (a,1,1,b): principal part z+2sqrt(2)-1; 32 integral tests.
+64 symbolic frames, 1782 integral frames, 60 fifth powers and all three trace primes.
+Period nine with three growing digits: prime denominator, squarefree cofactor and fundamental unit at r=42.
+A=2 modulo 3 is impossible; the full two-parameter family specializes to P=1, 2U=R at A=0.
+One class modulo 2274766782289 has exact cofactor valuations 1 at 101, 109, 137 and the exact trace residue modulo 1131.
+Square completion: 1600 integer square gaps; 29 trace zeros among 841 residue pairs, all with unit approximant. Adjacent benchmark indices j=8 through 87 must have distinct first-digit squareclasses.
+The alternative half-word (2,4,2,2) has prime denominator 2801 and square first digit times trace; it misses the size cutoff.
+Squarefree d <= 10000, j=0..255: 1556992 irrational-target pairs, minimum 13-digit block 3627509211666 at [d,j]=[5453, 38]. The rational class 754 is excluded by the square gap.
+Cubic and shifted-norm polynomial identities; 900 consecutive-cube checks. All 13 and 29 trace zeros are smooth modulo their respective primes.
+Rational zero-trace parameter and inverse verified identically; all parameter denominators are units at 13 and 29.
+For every trace the rational chart and its inverse agree; binary quartic and quintic equal P^3 and P^4. Resultant (T^2+4)^6.
+The 25th-root upper and lower gaps have 24 and 49 strictly positive coefficients after s=4+x.
+The opposite-sign trace bounds have 360 and 400 nonzero coefficients with minima 120 and 16. The diagonal remainder has degree 37 and leading coefficient 120.
+
+[benchmark_thirteen_words]
+Period thirteen: 768 tested words, 768 reconstructed continued fractions and 192 centers meeting the relative cutoff.
+At a=2 and v=32 the denominator is prime, the cofactor is squarefree, and the unit is fundamental in the maximal order.
+
+[benchmark_trace_exterior]
+Digit-matrix trace has bidegree (25,16) and coefficient 1 at A^25 R^16.
+12 symbolic forms: F-orders 0,0,1,1,2,2,3,3,4,4,5,5.
+Change of basis and leading-jet pairs invertible on fixed fibres t=0 and t=3/2.
+Maximum trace degree after denominator clearing: 10.
+Exact strip exponents (1/32,1/50), (2/81,2/81), and 2/h for h=6,16,25.
+
+[benchmark_prime_483]
+Trial division through 10^9 gives 2, 5 and 6358997; the 1407-digit quotient is composite.
+All odd primes of the row apart from 5 first appear at exponent 483.
+The residual cofactor is coprime to every other row with progression index 0 through 400001.
+At 6358997 the first benchmark square occurs at progression index 410544957613 with exact valuation two.
+
+[benchmark_nonalternating_control]
+Lengths [9, 15], decimal digits of U,p,Q [366, 287, 151], gap valuations at 17,43 [2, 4], residue mod 75400 60697
+
+[benchmark_kernel_class_group]
+Control d=269, h=22: the lifted leading coefficient equals 1009^2.
+483: r=3^1474, exponent bits=803254, leading coefficient = 6 mod 37.
+The projected prime-ideal class above 11 has order divisible by a prime > 1021.
+
+[benchmark_483_planted_shifts]
+D=14, h=36000, determinant divisor=1056, recovered [[170521, 1009, 13]]
+
+[benchmark_composite_orders]
+b=227, exponent bits 4281862, exact gcd 2434270510565, (29/(K/G))=1
+b=483, exponent bits 7338717, exact gcd 158974925, (29/(K/G))=-1
+b=739, exponent bits 10395572, exact gcd 305, (29/(K/G))=1
+Every qualifying prime on these rows has order of 29^4 above 1100000 with a prime factor above 10000.
+
+[benchmark_pell_torus_orders]
+b=227, exponent bits 506412, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+b=483, exponent bits 926680, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+b=739, exponent bits 1347721, gcd(R,Tr((2+sqrt(3))^T)-2)=1
+
+[pell_quartic]
+U = 317057, g = 25, T = 1268228, isomorphic = 1
+U = 317057, g = 25, T = -1268228, isomorphic = 1
+U = 317057, g = 5, T = 1268228, isomorphic = 0
+U = 43, g = 5, T = 172, isomorphic = 0
+U = 43, g = 5, T = 9414901772, isomorphic = 0
+Discriminant ratio at U = 43, n = 5 is (461 * 23741)^2
+U = 3467168497, g = 3229937, T = 13868673988, isomorphic = 0
+U = 8827, g = 677, T = 52, isomorphic = 1
+U = 8827, g = 677, T = 35308, isomorphic = 0
+U = 1, g = 1, T = 956, isomorphic = 1
+All field comparisons passed
+
+[pell_supported]
+Sole witness at U=22, index 25, q=149474313158902788663957221341501
+Sole witness at U=28, index 25, q=18516502030924937923878463818511501
+Sole witness at U=37, index 25, q=4866874306092041425561143527389263001
+Sole witness at U=93, index 25, q=491518575582946646877571867317418236742135001
+Sole witness at U=103, index 25, q=3789475276063247552194447702938432369534579001
+Sole witness at U=108, index 25, q=9778926489733992346593889711069048731754703501
+Multiple witnesses, matched and opposite singleton signs [107, 15, 12]
+U=2, h=5, d=5, lower bound 25, exact ratio 692290189501
+U=3, h=3, d=5, lower bound 25, exact ratio 599676761
+U=8, h=1, d=65, lower bound 4225, exact ratio 2275246019702731585138227718447642121745922699625469613843375186449856077761
+U=8, h=13, d=5, lower bound 25, exact ratio 100686839957267622796318063122857928021981386071351985127672781
+U=8, h=5, d=13, lower bound 169, exact ratio 171574241739139701767455525107280153966210896585888667057037567788994501
+U=2, h=1, d=125, lower bound 244140625, exact ratio 4197010762662585870122528925098478873640815186220492590579494904540039297061
+
+[pell_descending]
+Pairs, even U, blocks, powers: [1831, 897, 1851, 2102]
+Missing seven, sole witnesses, transfers: [3, 440, 2626]
+Unramified split and inert cases: [133, 249]
+Ramified aligned and misaligned signs: [32, 26]
+Multiple witnesses, three-loss blocks, bonus blocks: [1659, 3, 356]
+Reordered, anomalous 3 at composite, nontrivial insertions: [5, 1, 221]
+3*5^a, (1,49),(1,21),(1,105): [159, 1, 1, 1]
+All descending Lucas controls passed
+
+[pell_conductor]
+Pell-index comparisons 160, including 80 direct conductor calls
+[U, n, C, f_1, f_n] = [19, 3, 5, 2896, 14480]
+[U, n, C, f_1, f_n] = [43, 5, 10944601, 2960, 6479203792]
+[U, n, C, f_1, f_n] = [43, 25, 1074912515476958131667135557001526323802759601, 2960, 3181741045811796069734721248724517918456168418960]
+[U, n, C, f_1, f_n] = [7, 7, 45697, 80, 3655760]
+[U, n, C, f_1, f_n] = [1, 7, 1, 16, 16]
+[U, n, C, f_1, f_n] = [13, 17, 2622653943078594900641, 1360, 3566809362586889064871760]
+[U, n, C, f_1, f_n] = [13, 21, 20494975767561338021067051821, 1360, 27873167043883419708651190476560]
+Cofactor field [43, 5, 74, 1] conductor 592
+Cofactor field [317057, 5, 160840226, 5] conductor 6433609040
+Cofactor field [317057, 25, 160840226, 1] conductor 1286721808
+Cofactor field [3467168497, 3229937, 1152290, 1] conductor 9218320
+All conductor and discriminant checks passed
+
+[exterior_norm]
+[1, 1, 4, 4, 8, 0]
+[2, 1, 218, 218, 436, 0]
+[3, 1, 2288, 2288, 4576, 0]
+[3, 5, 2288, 2288, 4576, 0]
+[3, 25, 1144, 1144, 1144, 1]
+[4, 1, 361712, 90428, 723424, 0]
+
+[trace_conductor]
+Cubic trace, conductor and field checks by degree 1, 2, 3, 6: [8, 154, 12, 1198] (1372 models).
+
+[benchmark_class_order]
+[1, 1, 142130, 4, 48]
+[2, 1, 119530490, 218, 872]
+[3, 25, 160840226, 1144, 1144]
+[4, 1, 84541643790410, 361712, 723424]
+[5, 1, 71099522427733970, 840866, 13453856]
+[6, 1, 59794698361724267930, 84371122, 337484488]
+PASS 12 norm and ideal controls, six class orders and regulators. bnfcertify on n<=3 only.
+
+[trinomial_cover]
+Fields tested 101, reducible cases 2, exactly ramified good primes 141, repeated prime powers 5
+PASS 100 covers, 252 contacts, n=85 polynomial and three local double roots
+
+[trinomial_moving]
+PASS 25 moving covers, 66 norm supports, 32 separable reductions and zero-branch lifts, 116 local cyclotomic valuations
+
+[trinomial_precision]
+PASS [root fields, finite places, cyclotomic norms, arch roots, contact orders] [19, 51, 46, 168, 86]
+
+[trinomial_kummer]
+PASS 30 covers, 48 Kummer branches, 72 contact supports, 30 fields, 2 repeated primes, 4 mixed branches, 3 cases gcd(m,g)>1
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -375,4 +528,722 @@ Residue pairs excluded by prime: {2: 129, 3: 45, 5: 33, 7: 9, 13: 21, 17: 6, 37:
 Odd periods through 150000: {1: 387, 3: 122, 5: 487, 7: 276}
 Period-seven rows meeting the size inequality: 71
 
-All thirty-three arithmetic checks passed.
+[benchmark_sparse_positions]
+54 folds, 4374 signed three-term syndromes, 12 full-row identities
+b=3, p=5: (4386, 881, 221) counts at gcd 1, p, p²
+b=8, p=5: (10650, 2142, 536) counts at gcd 1, p, p²
+b=24, p=17: (36131, 2141, 144) counts at gcd 1, p, p²
+b=1, d=142130: order 348, folded order identity holds
+b=3, d=5: order 2, folded order identity holds
+b=3, d=25: order 10, folded order identity holds
+b=24, d=17: order 16, folded order identity holds
+b=24, d=289: order 272, folded order identity holds
+b=8, k=1: prescribed residue, 18 digits, last at 129
+b=24, k=1: prescribed residue, 50 digits, last at 385
+b=227, k=2: prescribed residue, 445 digits, last at 92617
+b=483, k=2: prescribed residue, 892 digits, last at 197065
+b=739, k=2: prescribed residue, 1361 digits, last at 301513
+b=3001, k=2: prescribed residue, 5348 digits, last at 1224409
+
+[benchmark_pell_orientations]
+Period-nine control and 1496 Gaussian orientation checks passed.
+Repeated-block bound passed for 44 decompositions at m through 2000.
+Mirrored-block norm checked for 2269 decompositions, including 265 empty cores.
+
+[gaussian_unit_shifts]
+Gaussian unit shifts: both polynomial bounds and the square-divisor control passed.
+
+[benchmark_first_pell_remainder]
+First Pell remainder checks passed for 28 maximal-order examples, three supported square divisors, and the proper-power counterexample.
+
+[benchmark_middle_continuant]
+det -1, incompatible: 1944
+det -1, ordinary: 3202
+det -1, size-qualified at relative cutoff: 38
+det +1, incompatible: 1944
+det +1, ordinary: 4508
+det +1, size-qualified at relative cutoff: 28
+Empty-middle control and first benchmark threshold passed.
+
+[benchmark_shared_words]
+Radicands through 600: 166656 distinct state pairs, 37262 common forward words, 7260 nonempty in both directions.
+Sharp coefficient family and Gaussian quintic control passed.
+
+[benchmark_trace_fibers]
+b=227, all 67,635,219 positive even values through 135,270,438 in each projection.
+A survivors after 20 and 32 primes: 2632, 0.
+R survivors after 20 and 31 primes: 2057, 0.
+All 105 index classes, A: 3447 candidate pairs after 35 moduli, zero after modulus 68993.
+All 105 index classes, R: 2043 candidate pairs after 35 moduli, zero after modulus 22111.
+
+[benchmark_trace_483]
+The unrestricted residual factor has 1,407 digits and is composite. An exceptional prime has at least 530 digits and leaves at most a 347-digit cofactor.
+The prime 6,358,997 first divides at b=483 among all nonnegative exponents. Its first benchmark square occurs at progression index 410,544,957,613, with valuation two.
+At b=227 and 483 the signed projections exclude all nonzero magnitudes through 135,270,438.
+The only integral point at b=227 is (0, 26*29^227).
+All 128 even A classes modulo 256 are excluded for nonzero A and R.
+The only integral point is (0, 26*29^483).
+128 auxiliary polynomials and 29835 exact 2-adic samples.
+The finite-field witness primes are [3, 5, 7].
+
+[benchmark_appell_words]
+882 signed integer words (k=1..18), 486 rational parameters (k=1..12), 10 symbolic resultants and derivatives, 459 finite-field counts and 126 prime-square fiber counts and 60 shifted leading terms passed.
+
+[benchmark_appell_fibers]
+b=227, k=5: cutoff 291,900, final candidates 0/1, exact points 0.
+b=227: checked lengths k=5 through 21; the increasing height lower bound excludes every k >= 22.
+b=483, k=5: cutoff 400,416,144,150, final candidates 7/20, exact points 0.
+b=483: checked lengths k=5 through 31; the increasing height lower bound excludes every k >= 32.
+b=739, k=6: cutoff 5,381,545,119,806, final candidates 415/362, exact points 0.
+b=739, k=7: cutoff 3,770,040,040, final candidates 0/0, exact points 0.
+b=739: checked lengths k=6 through 38; the increasing height lower bound excludes every k >= 39.
+
+[benchmark_exterior_units]
+3750 fixed-prime-power 5-adic disk residues permuted exactly.
+157180 interval character discrepancies checked.
+28 complete primitive-character disk counts checked through modulus 625.
+The two even-modulus prime sets, first ordinary and square hits, and exterior witnesses passed.
+Seven small-cofactor negative-Pell controls and three actual benchmark square hits match the fourth-modulus formula.
+Five regular-prime controls exhaust every positive {13,29}-unit through the first independent relation.
+The orders at the square prime and its cofactor prime intersect in the exact modulus p*5489.
+Four 681-digit primes in the 483 size window give fifth-power cofactor models
+matching modulus 1,131,000 and relative height within 10^-325, all strictly above the true cofactor.
+The first square at 101 preserves a non-fifth-power unit. The four exceptional classes at 483 matched.
+2048 rows j=0+1n, primes 1000<q<=20000: 131 nonzero columns, binary rank 129, 277 odd entries.
+2048 rows j=2299+2329n, primes 1000<q<=20000: 125 nonzero columns, binary rank 125, 261 odd entries.
+Four simultaneous valuation periods, both high-step lifting cases, 483 and the 5-divisible-step control passed.
+
+[benchmark_trace_reciprocity]
+Local distributions of (quartic exponent, Legendre sign)
+13 [((0, 1), 1), ((1, -1), 2), ((1, 1), 3), ((2, 1), 2), ((3, -1), 2), ((3, 1), 3)]
+  s with R = 0 [0, 6, 7]
+29 [((0, -1), 6), ((0, 1), 3), ((1, -1), 2), ((1, 1), 3), ((2, -1), 6), ((2, 1), 4), ((3, -1), 2), ((3, 1), 3)]
+  s with R = 0 [0]
+Law I, Law II, both 157 362 73
+Survivors by A mod 4 [(0, 37), (2, 36)]
+13|A 7 [(0, 0, 0), (0, 0, 4), (0, 0, 25), (2, 0, 9), (2, 0, 12), (2, 0, 17), (2, 0, 20)]
+29|A 3 [(0, 0, 0), (2, 5, 0), (2, 8, 0)]
+13|F 12 [(0, 1, 1), (0, 1, 21), (0, 1, 27), (0, 12, 2), (0, 12, 8), (0, 12, 28), (2, 1, 2), (2, 1, 8), (2, 1, 28), (2, 12, 1), (2, 12, 21), (2, 12, 27)]
+29|F 12 [(0, 1, 1), (0, 2, 28), (0, 6, 1), (0, 7, 28), (0, 11, 1), (0, 12, 28), (2, 1, 28), (2, 2, 1), (2, 6, 28), (2, 7, 1), (2, 11, 28), (2, 12, 1)]
+377|F 4 [(0, 1, 1), (0, 12, 28), (2, 1, 28), (2, 12, 1)]
+Signed and unsigned exact Jacobi tests 244
+
+[benchmark_trace_axis]
+93 terms, bidegree (16, 10), order 135, leading coefficient 5 modulo 29. Linear part -62613266945202820606427242471743805801753067529744876821*(9A+R).
+3375e <= 16b+1048. At b=739: e <= 3.
+
+[benchmark_trace_739_disks]
+394 terms, total degree 37, 370 rational-chart samples mod 29^739, height bound 219 bits below the modulus.
+394 terms, total degree 31, 370 rational-chart samples mod 29^739, height bound 630 bits below the modulus.
+All signed integral trace rows at b=739 satisfy 29^2 ∤ F.
+
+[benchmark_trace_annulus]
+Exact negative and positive controls have an integral first coordinate and reduced second denominators 5^5 and 3^5.
+Exact fifth-order expansions, 55 general word controls, 1,624 annulus classes, four lifts modulo 29^751, and two rational exact trace witnesses passed.
+
+[benchmark_kernel_483]
+Both CRT wraps, inclusive endpoints, a semiprime kernel and a nondividing survivor passed.
+Every integer from 1 through 100000000000000000 was covered. Stage counts: (103826177184, 362309208, 21770971, 0, 0).
+The unrestricted endpoint has 695 digits and the fifth-power residual endpoint has 661.
+Distinct ideal classes in the imaginary quadratic field: at least 92809133.
+
+[benchmark_lift_lattices]
+7,100 signed shell identities passed on the original base and coefficient.
+The 483 norm vectors, boundary at 5^5, odd-factor cutoff and all neighboring digits passed.
+
+[benchmark_weighted_lifts]
+7,100 weighted shells, five oriented 483 divisors and nine exact p^8 lattice minima passed.
+p=5, v_p(lambda/i-2)=7, leading digit=1, least squared length at p^13=37635625
+p=29, v_p(lambda/i-2)=8, leading digit=11, least squared length at p^14=351298036366104241
+p=37, v_p(lambda/i-2)=8, leading digit=20, least squared length at p^14=3719977253831368253
+p=101, v_p(lambda/i-2)=8, leading digit=76, least squared length at p^14=319227077113990345312450
+p=137, v_p(lambda/i-2)=8, leading digit=136, least squared length at p^14=9781447300042621098247553
+p=801037, v_p(lambda/i-2)=8, leading digit=755913, least squared length at p^14=6493869716750812906236665911574988922048135683824969251706880160624265
+
+[benchmark_739_exterior]
+450 Gaussian controls. 31 of 121 supports survive the height.
+Exterior mass >= 21687025977707186036145351122612416606533109. Fourth-power excess > 10^65.
+First-power excess exceeds 1000000. Exact final brackets: 193 positive A values at both signs and 1 signed R values.
+
+[benchmark_483_prime_models]
+P mod 25 = 14, digits = 532, sign = -1, relative error < 10^-113
+P mod 25 = 14, digits = 532, sign = +1, relative error < 10^-113
+P mod 25 = 11, digits = 532, sign = -1, relative error < 10^-114
+P mod 25 = 11, digits = 532, sign = +1, relative error < 10^-113
+P mod 25 = 23, digits = 533, sign = -1, relative error < 10^-115
+P mod 25 = 23, digits = 533, sign = +1, relative error < 10^-114
+P mod 25 =  2, digits = 533, sign = -1, relative error < 10^-114
+P mod 25 =  2, digits = 533, sign = +1, relative error < 10^-114
+All eight rational controls pass, with uniform relative error below 10^-113.
+
+[benchmark_paired_returns]
+Lower bounds for the order of 29^4: [(227, 14289), (483, 64641), (739, 151281)].
+Exact known-factor periods and 36 benchmark-row gcd controls passed.
+Single-place control: least squared length 2400762395141208532001595659456332510494046798125419043091729020853 > 1.058 times 338573^12.
+First square row 27045558090610239037347622, simultaneous CRT row 69836316729454806914330605176118087797461854739042483064534813621291593334769068644861338687562325767431673733118524247561798340937008728039269002030402608677039662450416296717060208580338, least squared length 7324790917048351257093952094153843057553221473158301835622006456403581932346218801422104692092575693827143637661213775279937708938346125706612841220522314811057.
+First square row 3267337133747900159, simultaneous CRT row 3237834433144583296951405747515553871987624114377161129474260212597225277591482228421729287174440040602127293414108350276300394760793132899434421326, least squared length 139019356697724093533675664888542654220796306088747258249735742941978330857719202508372094406203875939639952005222227043048410.
+First square row 836458718725501195329, simultaneous CRT row 38518914317986308505776826090461509466140223289256666634786215950163591553545198790351098351492793900450500202987668234068544401616202848466987875978114085, least squared length 58987630248436583871115540728107755247888413567450550241357867149964376140563623143128743675682033625815894256320761391616144896665.
+First square row 1441175444053290176115010025490227995, simultaneous CRT row 203192736462957758836296428156292876910743347597629041478747329736002427934276809527004538441181409758171543683037549660111996968540094625778739182533799063938769788543637406593604252115281899319361913337107078153234975242210483398356833762134084728469890584801, least squared length 2157992789640054403638549300615125760864026230471613192281738143407739073366986525367990137926983822656865332824787824658039956060825853155890704663083618839686961964603567355550679453674878940856444421381828804083042582585.
+
+[benchmark_739_kernel]
+The exact cofactor residues and the planted kernel 1009 passed.
+Interval [1, 100000000000000000] has stage counts (103826150689, 362307068, 21766958, 0, 0).
+Every square removal from U²+1 leaves m at least 61000000000000000610.
+
+[benchmark_trace_quartic_splitting]
+5000 signed words, 8853 prime-power orientations, 570 common primes of F and P.
+2093 coincident radicands modulo q, 16 signed genus controls. Annulus minima {(-1, 1): 7, (-1, 0): 11, (1, 1): 17, (1, 0): 389}.
+267 finite-field parameters checked against every simplest-quartic root.
+
+[benchmark_483_gaussian_controls]
+P mod 25 =  2, product sign = -1, relative error below 10^-114
+P mod 25 =  2, product sign = +1, relative error below 10^-114
+P mod 25 = 23, product sign = -1, relative error below 10^-114
+P mod 25 = 23, product sign = +1, relative error below 10^-115
+Five ECPP certificates, both quartic laws and all four joint congruences passed.
+
+[benchmark_483_chebyshev]
+159 blocks, half-width multiplier 1/1, 214673393391718925523845188 intervals
+159 blocks, half-width multiplier 15/8, 114492476475583426946050805 intervals
+159 blocks, half-width multiplier 4095/2048, 107362908343404239187505519 intervals
+
+[benchmark_483_integer_shifts]
+Character restrictions False: 15418387594774305460583697 intervals, radius factors 868/64 to 2402/64.
+Character restrictions True: 710691568698748538907302 intervals, radius factors 18110/64 to 239737/64.
+Lifted classes modulo 25: 707201267133661902972021 intervals, radius factors 18208/64 to 239737/64.
+
+[benchmark_483_unrestricted_intervals]
+Character restrictions False, 3975704999954074111118896334873962433255065310911224095625387227310770318786288737783928059169003284299402733107567236345912395900 intervals, radius factors 1188/64 to 3472/64.
+Character restrictions True, 182797321658375911026633402803102567860365439013703117715603086296543748045734119381146829378744038215474087148296713783989777149 intervals, radius factors 25611/64 to 606831/64.
+620 consecutive blocks cover the 530- to 694-digit square-divisor window.
+
+[benchmark_483_seventh_power]
+r = 193885960850977029560926254788604296226826213385183096351172295626917, nontrivial seventh symbols restrict b to 1 modulo 7.
+r = 669926630438408832145117700490377875131527831982677327473052823562853, nontrivial seventh symbols restrict b to 1 modulo 7.
+All eight rational and all four combined Gaussian model records have a rejected residual.
+P mod 25 =  2, sign = -1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 =  2, sign = +1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 = 11, sign = -1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 11, sign = +1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 14, sign = -1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 14, sign = +1, gcd(483,P-1) = 21, relative error < 10^-114
+P mod 25 = 23, sign = -1, gcd(483,P-1) = 3, relative error < 10^-114
+P mod 25 = 23, sign = +1, gcd(483,P-1) = 3, relative error < 10^-114
+Eight signed models and ten ECPP certificates passed.
+13 is a 483rd power modulo the actual full F. The known row prime 6358997 passes the seventh-power test.
+
+[benchmark_483_quartic_kernel]
+The quartic character squares to (754/n) on all 2688 units modulo 6032.
+168 old residue classes reduce to 84, including 42 of the 84 classes with c = 5 mod 16.
+The certified 69-digit control passes all old kernel characters through 349 and fails the quartic lift.
+
+[benchmark_739_root_characters]
+F sign +1, 13-exponent parity 0: prior [389, 509], oriented [509]
+F sign +1, 13-exponent parity 1: prior [17, 193, 433], oriented [433]
+F sign -1, 13-exponent parity 0: prior [11], oriented [11]
+F sign -1, 13-exponent parity 1: prior [7], oriented [7]
+q=  7, U mod q=  6, roots and signs ((2, 1), (3, -1))
+q= 11, U mod q=  5, roots and signs ((3, 1), (7, -1))
+q= 17, U mod q=  7, roots and signs ((3, -1), (11, -1))
+q=193, U mod q= 42, roots and signs ((117, -1), (160, -1))
+q=389, U mod q=281, roots and signs ((57, -1), (116, -1))
+q=433, U mod q=387, roots and signs ((98, 1), (243, 1))
+q=509, U mod q=250, roots and signs ((83, 1), (417, 1))
+Exact digit-word controls by sign of F: {1: 128, -1: 128}
+
+[benchmark_739_surviving_orientations]
+Prime divisors of N through one million: [2, 5, 61]
+Digit-word controls by fourth-power product: {1: 128, -1: 128}
+w=509, A mod w=83, P bits=3723, fixed signs=[-1, -1, -1]
+w=509, A mod w=417, P bits=3692, fixed signs=[-1, -1, -1]
+w=433, A mod w=98, P bits=3665, fixed signs=[-1, -1, 1]
+w=433, A mod w=243, P bits=3689, fixed signs=[-1, -1, 1]
+
+[benchmark_cofactor_directions]
+b=227 first and first transverse: (17, -1, 2) (617, -19, 8) first scores: [(17, -1, 2), (68, -2, 4), (153, -3, 6), (272, -4, 8), (425, -5, 10), (612, -6, 12), (617, -19, 8)]
+b=483 first and first transverse: (8, 2, 1) (353, -17, 4) first scores: [(8, 2, 1), (32, 4, 2), (72, 6, 3), (128, 8, 4), (200, 10, 5), (288, 12, 6), (353, -17, 4), (392, 14, 7), (512, 16, 8), (648, 18, 9), (797, 11, 13)]
+b=739 first and first transverse: (97, 9, 2) (292, 16, 3) first scores: [(97, 9, 2), (292, 16, 3)]
+quartic reciprocity (739, 9, 2) ((0, 2), 0)
+quartic reciprocity (483, -17, 4) ((2, 0), 0)
+quartic reciprocity (227, -1, 2) ((2, 0), 0)
+original b=45283: p=61, pi=(-5, -6), s bits=439963, shortest squared length=1117858816517032912978
+  least k on (2k,k) is s²/5
+original b=182499: p=101, pi=(-1, 10), s bits=1773147, shortest squared length=243642233553131719889713
+  least k on (2k,k) is s²/5
+original b=227, q=613, D fourth power: False
+original b=227, q=794215501, D fourth power: False
+original b=739, q=61, D fourth power: False
+original b=182499, q=941, D fourth power: False
+original b=483, q=6358997, D fourth power: True
+original b=483, q=5, D fourth power: True
+original b=26598883, p=197, exact line multiplier s²/745
+original b=42256099, p=149, exact line multiplier s²/9985
+small or modified-base control: p=37, pi=(-1, -6), s bits=3, shortest squared length=3719977253831368253
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 5
+small or modified-base control: p=3229937, pi=(-679, 1664), s bits=20, shortest squared length=328675239034338283064298154480741866451500670861781589840515997384655407257101
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 66388612205
+small or modified-base control: p=20976502479253, pi=(-4021113, 2192522), s bits=24, shortest squared length=7324790917048351257093952094153843057553221473158301835622006456403581932346218801422104692092575693827143637661213775279937708938346125706612841220522314811057
+  least k on (2k,k) is s²/5
+  full kernel agrees; exact least positive k on (2k,k) is 54546832012445
+
+[benchmark_normalized_returns]
+All-row Gaussian contents 1, 1+2i, 5 passed the endpoint and residue checks.
+b=227, level 2, squared norm of content 1, first and independent squared lengths 17, 617.
+b=227, level 3, squared norm of content 5, first and independent squared lengths 2581, 10324.
+b=227, level 4, squared norm of content 25, first and independent squared lengths 247153, 295298.
+b=483, level 2, squared norm of content 1, first and independent squared lengths 8, 353.
+b=483, level 3, squared norm of content 5, first and independent squared lengths 461, 1621.
+b=483, level 4, squared norm of content 25, first and independent squared lengths 31513, 93757.
+b=739, level 2, squared norm of content 1, first and independent squared lengths 97, 292.
+b=739, level 3, squared norm of content 5, first and independent squared lengths 101, 1189.
+b=739, level 4, squared norm of content 25, first and independent squared lengths 4957, 46738.
+All twelve return-lattice bases passed direct exponentiation, Gaussian division and exact index.
+
+[pell_quartic]
+Coprime odd Jacobi pairs checked 9576
+Supported, retained square p = 5 n = 5 q = 1721 S_n mod q² = 193 * q
+Split p = 5 n = 5 q = 461 S_n mod q² = 228 * q
+Nonsplit at p² index p = 5 n = 25 q = 149 S_n mod q² = 2 * q
+Progression, both symbols positive p = 233 n = 233 q = 66173 S_n mod q² = 5233 * q
+Progression, nonsplit p = 233 n = 12349 q = 24697 S_n mod q² = 408 * q
+Planted, both symbols positive p = 3229937 n = 145347165 q = 290694329 S_n mod q² = 94410918 * q
+Positive and negative field criteria, including nonfundamental controls, passed
+
+[split_character_matrix]
+orders 1140
+matched 121
+opposite 144
+Gram entries 504360
+Both diagonal signs and the q=7 rounding control passed
+
+[quadratic_norm_gap]
+fundamental periods 26
+index-seven cutoff 46
+nontrivial overlaps 111
+power inequalities 37944
+primitive norms 4216
+proper convergents 46
+proper overlaps 2
+supported traces 20
+Nonfundamental overlap counterexample verified
+
+[endpoint_quartic_gcd]
+Endpoint rows, pairs, largest quartic gcd: 60 1770 13586
+Four-row cross-ratio control: [(198370068098042017, 88724790295020347), (140941076075941483, 49492141448132191), (1044016524553690915, 385677638983813493), (1889662981009339813, 682630487672606639)]
+Quartic ideal dimension checks: 66
+
+[endpoint_sparse_multiples]
+Affine weight boxes: 20. Ideal dimension checks: 120.
+Actual endpoint rows: 60. Index pairs: 2190.
+Maximum gcd with the benchmark expression: 818. Maximum gcd with a shifted coordinate: 5218.
+
+[supported_trace_roots]
+Signed rational root intervals at 2 <= k <= 12: A=46, F=34, V=264.
+Balanced residuals=88, exact first-order cancellations=5.
+
+[pell_boundary]
+Signed integral recurrences: 1472.
+Constructed signed controls: 964.
+Boundary exponents checked through n=40.
+F_1009 local elimination at n=2: z^9, tau^11, 22 integral shifts.
+F_1009 local elimination at n=3: z^19, tau^15, 97 integral shifts.
+F_1009 local elimination at n=4: z^33, tau^19, 261 integral shifts.
+F_1009 local elimination at n=5: z^51, tau^23, 551 integral shifts.
+
+[endpoint_squareclasses]
+two-row and matrix weight checks passed
+formal square-root series through degree 32
+same-kernel off-branch control 2550978805513307255 5353861889688746491
+Levels 1 through 256, selected rows 205.
+Rank 825/825 including [2, 3, 11, 13, 29], using 865 primes through 12391.
+
+[two_norms]
+Norm pairs 3931, primitive sums 1965, outer charts 1429.
+Small repeated factors [(3, 25)], progression exponents [227, 483, 739, 995].
+
+[fixed_twist_support]
+CRT and reduction through 240 levels, 193 balanced lattices.
+Selected (depth, exponent of 13, exponent of 29): [(1, 2049, 2019), (2, 4097, 3811), (3, 9985, 9955), (5, 45569, 52707)]
+
+[band_mass]
+Exact shell product checks for j=1..64 passed
+   0..   0   t=  1   repeated levels=  0   log Delta=    0.000   upper=       0.000   max repeated k=0
+   3..  28   t=  2   repeated levels=  4   log Delta=    5.521   upper=    3844.095   max repeated k=3
+   0..  40   t= 41   repeated levels=  9   log Delta=  157.666   upper=    7439.035   max repeated k=3
+   3.. 103   t=101   repeated levels= 19   log Delta=  464.236   upper=   32390.059   max repeated k=3
+ 128.. 383   t=256   repeated levels= 36   log Delta= 1404.556   upper=  119487.283   max repeated k=4
+ 903..1153   t= 42   repeated levels= 11   log Delta=  184.711   upper=  117565.235   max repeated k=3
+ 227..4323   t= 17   repeated levels=  4   log Delta=   58.113   upper= 8163825.318   max repeated k=2
+  b=256..511, t=256, signed rank + support=519, largest auxiliary prime=10729
+  b=227..65507, t=256, signed rank + support=519, largest auxiliary prime=9817
+
+[cofactor_lifting]
+q up to 20000 common log mass 19798.684 active primes 645 four successive excess lifts checked at 645 primes
+first examples q,b,d,v_q(F_b) with h_13=h_29=1 [(5, 3, 1, 4), (17, 24, 8, 2), (41, 617, 20, 2), (61, 265, 6, 2), (73, 581, 36, 2), (89, 569, 44, 2), (97, 2171, 48, 2), (101, 699, 50, 2), (109, 1973, 27, 2), (113, 158, 56, 2)]
+
+[twisted_half_height]
+Arithmetic height checks 345508, end runs (one, rational, quadratic) [189, 1380, 531].
+
+[pasten_square_obstruction]
+rational column tests (wide, paired) [6516, 333]
+additional integer interval tests (wide, paired) [7040, 6600]
+
+[pasten_odd_full]
+V, p, Q, q [(13690, 37, 3, 3), (11016818, 2347, 7, 3), (72959708018, 190997, 7, 5), (343155708211058, 13098773, 7, 7), (23600849949834242, 108629761, 7, 9), (257858220978, 119689, 7, 5), (723475457030432, 4754851, 7, 7), (8702429073159804032, 260744563, 7, 9), (2643105659101801538, 31069949, 7, 7), (19178914085824756901282, 2646642517, 7, 9)]
+mixed arithmetic 27017
+endpoint grids 3750 with both parities 2191
+scalar cases 107352
+
+[two_coordinate_cover]
+54 strips, 486 rectangles match Lean.
+Sharpness at (39/160,47/480), equality for d = [1, 9, 12, 20, 21]
+
+[exterior_norm]
+n=1 g=1 m=142130 h29=4 h13=4 H=8 P2_in_29=False
+n=2 g=1 m=119530490 h29=218 h13=218 H=436 P2_in_29=False
+n=3 g=1 m=100525141250 h29=2288 h13=2288 H=4576 P2_in_29=False
+n=3 g=5 m=4021005650 h29=2288 h13=2288 H=4576 P2_in_29=False
+n=3 g=25 m=160840226 h29=1144 h13=1144 H=1144 P2_in_29=True
+n=4 g=1 m=84541643790410 h29=361712 h13=90428 H=723424 P2_in_29=False
+n=227 g=1 log2m_floor=2212 checked_h29>48127
+n=483 g=5 log2m_floor=4695 checked_h29>216726
+3D exterior checks 318
+Pell periods 8
+both split primes 144
+coefficient checks 360
+complete class orders 6
+essential exclusions 2
+ideal identities 8
+large class prefixes 2
+proper convergents 8
+proper norms with 29 218
+
+[moving_jet_mass]
+all three gains 42
+divisibilities 8497
+elements 1712
+layers 5136
+strict mass gains 1692
+
+[gaussian_allocation]
+PASS {'both signs': 343, 'coherent': 464, 'g > 1': 268, 'half primes': 19, 'inputs': 206, 'large slopes': 755, 'local jets': 13816, 'mixed': 2484, 'nonprimitive': 268, 'rational jets': 3876, 'representations': 3004, 'signed': 969, 'splittings': 2736}
+
+[short_progressions]
+Weight controls 1890 strict envelope controls 8
+18-row minor modulo 1000003 original 794381 finite 794381 arch 604768
+Finite divisibility tests including primes dividing q 144
+Exact bivariate column expansions 216
+Weighted orders 87740 endpoint identities 1600
+Progression content tests 2980
+Moving-power columns 240 positions 49840
+Reciprocal and translated trace controls 141
+
+[mean_elliptic_gcd]
+strong divisibility 62410 projective translations 27360
+interpolation rows 132 evaluations 3700 zeros 549
+visits 24288 with a pole 893 with long levels 4590 nontrivial products at nonzeros 2374
+block and exception tests 61440
+quartic transfer 128
+
+[power_progressions]
+order comparisons 81842 excluded 26451 boundaries 939
+finite field norms 595 Newton identities 24665 forced zero traces 6007
+actual power divisors 1138 resultant pairs 27153 weight sums 7920
+
+[hermitian_orbit]
+p=17, s=-5, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+p=17, s=-2, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=-1, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=1, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=2, all 5185, ordinary bases 4096, bases of Gaussian generators 3584
+p=17, s=3, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+p=17, s=7, all 5185, ordinary bases 4608, bases of Gaussian generators 4096
+Gaussian Smith images for quaternion matrices: 28
+Hermitian diagonalizations: 2688
+Hermitian prime-level counts: 46
+Miller normalized norm and Laurent identities: 396
+composite norm congruences: 1272
+composite-level line-count tests: 18
+cyclic-pair preservation checks: 9542
+division-orbit cardinalities: 120
+exact quaternion norm identities: 349914
+matrix determinant divisibility checks: 86076
+matrix/contraction blocks: 15
+norm unit fibers: 8282
+opposite signs on actual reductions: 269177
+sign symmetry identities: 396
+theta derivative polynomial identities: 11844
+All checks passed.
+
+[power_grid]
+Sylvester resultants 51 equalities 24
+binomial matrices, full ranks mod 65537 [17, 12, 32, 9, 6] coincident weights 7/11
+Euler quotient boxes 24 coefficients including zeros 15768
+isolated tail between rational endpoints, b = 128 and 256, k = 2, 3, 4, 6
+four-bit square counts by class below 2^64 [(1, 4), (3, 4), (5, 2), (15, 2), (21, 1), (105, 3)]
+independent rows modulo [2, 5, 13, 29] in four sets [256, 300, 100, 94]
+enlarged fixed subgroup, rank loss 2
+multiple factors with common numerical primes 462
+PASS
+
+[sparse_counts]
+full-dimensional polynomial powers and sign cancellations 576 265
+signed numerator bits, square counts all/constructed and after division by 9 32 (172, 136) (64, 64)
+signed numerator bits, square counts all/constructed and after division by 9 64 (612, 528) (256, 256)
+signed numerator bits, square counts all/constructed and after division by 9 96 (1308, 1176) (576, 576)
+k, odd roots below 2^20 with at most k+1 bits 3 2 [1, 3]
+k, odd roots below 2^20 with at most k+1 bits 4 4 [1, 3, 5, 7]
+k, odd roots below 2^20 with at most k+1 bits 5 3 [1, 3, 5]
+k, odd roots below 2^20 with at most k+1 bits 6 3 [1, 3, 5]
+k, odd roots below 2^20 with at most k+1 bits 7 3 [1, 3, 5]
+q, k, r, B, powers exact/constructed 3 3 2 30 (62, 36)
+q, k, r, B, powers exact/constructed 4 3 3 24 (973, 0)
+q, k, r, B, powers exact/constructed 6 3 3 18 (1760, 1)
+q, k, r, B, powers exact/constructed 7 4 2 24 (25, 15)
+q, k, r, B, powers exact/constructed 8 3 2 15 (118, 30)
+q, k, r, B, powers exact/constructed 10 4 3 20 (10286, 0)
+q, k, r, B, powers exact/constructed 11 5 2 20 (18, 6)
+q, k, r, B, powers exact/constructed 29 3 3 12 (90876, 0)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 2 46 3 1 (1898, 1240) (235, 181)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 3 24 3 1 (837, 190) (154, 50)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 4 18 2 4 (191, 136) (20, 16)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 8 12 3 27 (5282, 246) (1688, 106)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 10 12 2 6 (281, 90) (70, 30)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 12 10 2 15 (359, 130) (85, 42)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 29 8 2 19 (573, 114) (213, 57)
+q, B, r, lists, exact/constructed, units-digit exact/constructed 29 8 3 66 (58055, 132) (41367, 132)
+PASS
+
+[uniform_digits]
+weighted simplex volume bounds 500
+incidence gap comparisons 5455
+points in restricted dense projections 41974
+projected injections, forward and reverse first/last/interior [242, 292, 127, 274]
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 11 0 0 30 20 120 63 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 2 7 0 1 150 45 388 72 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 9 0 1 150 45 282 54 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 2 11 0 2 300 48 352 46 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 7 0 2 300 48 288 46 True
+p, k, J, h, columns, minor size, valuation, bound, dependent 2 9 0 3 720 60 214 30 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 2 23 2 0 29 20 350 144 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 19 1 1 140 36 175 64 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 2 18 2 2 240 36 357 54 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 29 2 2 300 48 348 72 False
+p, k, J, h, columns, minor size, valuation, bound, dependent 3 27 2 2 360 36 279 54 False
+PASS
+
+[gaussian_projections]
+finite box contradictions 30
+tau, systems, final column free modulo 1000003 1/2 567 19
+tau, systems, final column free modulo 1000003 1/3 45 5
+tau, systems, final column free modulo 1000003 1/4 27 2
+tau, systems, final column free modulo 1000003 2/5 54 1
+tau, systems, final column free modulo 1000003 2/3 140 2
+tau, systems, final column free modulo 1000003 3/4 175 2
+multiple factors, strict weighted-square gain 400 395
+PASS
+
+[interpolation_digits]
+PASS 250 translated polynomial limits and tangent directions
+PASS 360 exponential interpolation determinants
+PASS 500 highest directional derivatives and coordinate merges
+
+[five_digits]
+n=1: grid ratio > 38, ordinary < 510/1000, divisibility > 830/1000
+n=2: grid ratio > 39, ordinary < 593/1000, divisibility > 773/1000
+n=3: grid ratio > 30, ordinary < 675/1000, divisibility > 702/1000
+n=4: grid ratio > 129, ordinary < 603/1000, divisibility > 613/1000
+PASS 4196 binomial row expansions on actual powers
+PASS 360 direct, convolution and simplex comparisons
+
+[trace_determinant]
+PASS rank/expansion cases 32 largest row count 224
+PASS signed ideal-floor identities 1000
+PASS double and simple roots at 13 small good primes
+PASS exponents 10000 cases and 75 grid margins
+
+[trace_layers]
+spin commutator and group Parseval for r=6, m=3, P=3, dim=729
+spin commutator and group Parseval for r=10, m=2, P=5, dim=1024
+confluent full rank for P=12, A=2, L=3, 2640 systems
+layer r=10, m=2, P=5, q=1, s=5, degs=[2, 2], target=90, ranks [90, 90, 84, 90, 90]
+layer r=10, m=2, P=5, q=1, s=5, degs=[2, 1], target=55, ranks [55, 55, 55, 55, 55]
+layer r=6, m=3, P=3, q=1, s=6, degs=[2, 2], target=42, ranks [42, 42, 42]
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=2
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=3
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=5
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=7
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=11
+layer r=6, m=2, P=3, q=3, s=8, degs=[5, 2], target=273, ranks [273]
+PASS
+
+[trace_quadratic]
+Coprime-pair injections at 29 primes, split and inert sizes [8626, 8363]
+Dyadic inequalities checked: 10000
+Gain and exponent: (0.09085033420258748, 0.5952077105989874)
+PASS
+
+[trace_four_rank]
+Layer size 6160
+High coefficient count 9420
+Matrix 10080 x 9420 over F_65521
+Rank 9420
+PASS
+
+[benchmark_log_lattice]
+R and distinct frequencies of the square: [(2, 2), (5, 22), (10, 114), (18, 1974)]
+(1, 2, 2) grid size, polynomial and joint ranks: (42, 13, 16)
+(1, 3, 3) grid size, polynomial and joint ranks: (606, 231, 266)
+(2, 2, 2) grid size, polynomial and joint ranks: (1980, 45, 50)
+(2, 2, 3) grid size, polynomial and joint ranks: (7280, 156, 171)
+Ramanujan coefficients, grid ranks and local expansion checks passed.
+
+[one_summand_check]
+short-interval prime controls 1976
+row counts 468
+weighted mesh cases 19440
+signed rounding cases 197190
+PASS
+
+[trinomial_parameters]
+PASS 159 parameter sets, largest degree uses 79663 bits
+(1, 4, 3) binary grid size, polynomial and joint ranks: (702, 150, 171)
+(2, 2, 2) binary grid size, polynomial and joint ranks: (760, 16, 19)
+(2, 2, 5) binary grid size, polynomial and joint ranks: (3784, 85, 100)
+(1, 4, 2) binary grid size, polynomial and joint ranks: (345, 70, 80)
+
+[trinomial_binary_grid]
+PASS mixed B ((1,),) r q 2 2 labels 1 rank 10 tested 15 y_max 3
+PASS mixed B ((2,),) r q 2 2 labels 2 rank 26 tested 30 y_max 4
+PASS mixed B ((3,),) r q 2 2 labels 3 rank 48 tested 50 y_max 4
+PASS mixed B ((5,),) r q 2 2 labels 5 rank 124 tested 124 y_max 4
+PASS mixed B ((7,),) r q 2 2 labels 5 rank 124 tested 158 y_max 5
+PASS mixed B ((1, 0), (0, 1)) r q 2 2 labels 2 rank 32 tested 164 y_max 3
+PASS mixed B ((1, 1), (0, 2)) r q 2 2 labels 3 rank 56 tested 174 y_max 3
+PASS mixed B ((2, 1), (0, 2)) r q 2 2 labels 4 rank 90 tested 158 y_max 3
+PASS mixed B ((2, 1), (0, 3)) r q 2 2 labels 5 rank 136 tested 170 y_max 3
+PASS mixed B ((3, 1), (0, 2)) r q 2 2 labels 6 rank 196 tested 248 y_max 3
+PASS mixed B ((1,),) r q 3 2 labels 2 rank 56 tested 95 y_max 5
+PASS mixed B ((2,),) r q 2 3 labels 2 rank 45 tested 53 y_max 5
+PASS 12 mixed grids, total rows = 943
+PASS strip B ((1,),) r q 2 2 labels 1 rank 20 tested 20 y_max 7
+PASS strip B ((2,),) r q 2 2 labels 2 rank 70 tested 74 y_max 10
+PASS strip B ((3,),) r q 2 2 labels 3 rank 200 tested 203 y_max 10
+PASS strip B ((1, 0), (0, 1)) r q 2 2 labels 2 rank 120 tested 316 y_max 7
+PASS strip B ((1, 1), (0, 2)) r q 2 2 labels 3 rank 308 tested 536 y_max 7
+PASS 17 grids, combined rows = 1661
+
+[projective_kummer]
+PASS 3120 rank-two samples with nonzero reductions
+PASS exact logarithmic margin > 0.00004, inputs 23 largest c in bits 16906
+
+[fractional_interpolation_check]
+quotient g=[0, 1, 2] L=4 rank=40 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5] L=4 rank=100 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 2, 4] L=4 rank=140 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 3, 7] L=3 rank=105 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5, 10] L=3 rank=150 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 1, 2, 3, 5] L=3 rank=105 fields=[2, 3, 5, 7, 65519]
+quotient g=[0, 2, 5, 9, 15] L=3 rank=315 fields=[2, 3, 5, 7, 65519]
+weighted q=2 M=5 D=6 v=[10, 12] rank=34
+weighted q=3 M=7 D=7 v=[-28, 24] rank=39
+weighted q=2 M=4 D=5 v=[-16, -11, -10] rank=46
+weighted q=3 M=9 D=5 v=[-27, 29, 23] rank=39
+weighted q=5 M=14 D=6 v=[-42, -12, -92] rank=57
+weighted q=2 M=5 D=4 v=[0, 6, 22, -17] rank=40
+x=0 r=4096 r²/M=1.0000000 target=1.0000000
+x=1/2 r=4096 r²/M=0.7709007 target=0.7707470
+x=1 r=4096 r²/M=0.5821596 target=0.5819767
+x=2 r=4096 r²/M=0.3132500 target=0.3130353
+x=4 r=4096 r²/M=0.0747871 target=0.0746294
+PASS: 240 quotient blocks, 6 rational grids, asymptotic checks
+
+[triangular_interpolation_check]
+quotient g=[0, 1, 2] L=4 rank=40 fields=[2, 3, 5, 7, 65519] columns=254
+grid g=[0, 1, 2] q=2 D=4 v=[2, 1] rank=13 joint=16
+quotient g=[0, 2, 3] L=4 rank=60 fields=[2, 3, 5, 7, 65519] columns=354
+grid g=[0, 2, 3] q=3 D=5 v=[-6, 1] rank=18 joint=24
+quotient g=[0, 2, 3, 4] L=4 rank=140 fields=[2, 3, 5, 7, 65519] columns=2111
+grid g=[0, 2, 3, 4] q=2 D=4 v=[-8, -10, -11] rank=24 joint=28
+quotient g=[0, 2, 3, 5] L=4 rank=175 fields=[2, 3, 5, 7, 65519] columns=2993
+grid g=[0, 2, 3, 5] q=3 D=4 v=[-10, 3, 2] rank=21 joint=25
+quotient g=[0, 3, 5, 7] L=4 rank=245 fields=[2, 3, 5, 7, 65519] columns=3546
+grid g=[0, 3, 5, 7] q=3 D=5 v=[-14, -10, -26] rank=39 joint=49
+quotient g=[0, 2, 3, 4, 5] L=3 rank=105 fields=[2, 3, 5, 7, 65519] columns=5598
+grid g=[0, 2, 3, 4, 5] q=2 D=3 v=[10, -2, -3, 6] rank=16 joint=21
+growth r=48 M=11059200 min gap=4 min slack=2300.655000
+growth r=64 M=26214400 min gap=11 min slack=4086.982500
+growth r=100 M=100000000 min gap=39 min slack=9965.123100
+growth r=256 M=1677721600 min gap=383 min slack=65170.142539
+growth r=512 M=13421772800 min gap=1732 min slack=260451.710918
+growth r=1024 M=107374182400 min gap=7356 min slack=1041305.508936
+small-residue matches=1896
+phase and sign tests=5 margin=0.215976
+PASS 130 quotient blocks and 6 joint rank checks
+
+[exponent_phases]
+PASS 863 unequal means, both signs, four tests at N=4000
+
+[shell_rank_check]
+shell q=2 g=[0, 1, 2] v=[6, -9] offset=13 D=8 Dj=6 T=15 K=19 rank=58
+slice q=2 g=[0, 1, 2] v=[6, -9] t=6 D=8 Dj=4 W=9 K=42 rank=30
+shell q=3 g=[0, 1, 3] v=[-3, 5] offset=-25 D=9 Dj=7 T=20 K=24 rank=63
+slice q=3 g=[0, 1, 3] v=[-3, 5] t=4 D=9 Dj=5 W=12 K=49 rank=39
+shell q=2 g=[0, 2, 3, 4] v=[12, -10, 5] offset=7 D=7 Dj=5 T=14 K=16 rank=117
+slice q=2 g=[0, 2, 3, 4] v=[12, -10, 5] t=0 D=7 Dj=3 W=9 K=35 rank=74
+shell q=3 g=[0, 2, 4, 6] v=[-24, 22, -16] offset=-39 D=7 Dj=6 T=15 K=18 rank=102
+slice q=3 g=[0, 2, 4, 6] v=[-24, 22, -16] t=4 D=7 Dj=4 W=8 K=39 rank=80
+shell q=5 g=[0, 1, 3, 5] v=[15, 9, -18] offset=42 D=7 Dj=6 T=19 K=22 rank=86
+slice q=5 g=[0, 1, 3, 5] v=[15, 9, -18] t=0 D=7 Dj=4 W=10 K=41 rank=80
+shell q=2 g=[0, 1, 2, 3, 4] v=[8, -5, 2, 17] offset=-9 D=5 Dj=4 T=12 K=15 rank=83
+slice q=2 g=[0, 1, 2, 3, 4] v=[8, -5, 2, 17] t=2 D=5 Dj=2 W=8 K=33 rank=65
+block tests with exact saturation: 144
+PASS
+
+[shell_constants]
+rho=96 left=42/625 right<=18473/300000 margin>=1687/300000
+rho=56 left=161/625 right<=611/2400 margin>=181/60000
+PASS 600 Taylor expansions, 168 nonunits, 356 with e < q h
+
+[enlarged_shell_check]
+two-prime visits [30, 32, 21, 22, 22]
+signed terms after enlargement 637916
+extra-row envelopes checked
+PASS
+
+[two_parameter_rounding]
+PASS 2250 collisions, counts for swap, opposite signs, negative cost, pivot error [168, 334, 1028, 943]
+PASS 139230 signed vertical bounds
+PASS 256 reciprocal intervals on a 22-step mesh
+
+[two_side_powers]
+unit blocks 25, exact inverse entries 9617
+nested shell flags 12, rank drops 5, nontrivial indices 4
+artificial flags 80, rank drops 229, nontrivial indices 315
+sharp rank-defect blocks 120
+lifted narrow bands 36, verified columns 20152
+PASS
+
+[stepped_grid_test]
+PASS 30 grids, 2220 independent rows, 216 inverse coefficients
+
+[resonance_transfer_check]
+PASS 30 cyclic group ring identities, 20 negative resonant phases in five complete grids
+
+[resonance_minorant_check]
+PASS 150 one-variable kernels, 47 product kernels, 282 cyclic expansions, 1092 projected masses, 15472 of 97968 positive distance tests
+
+[fermat_base_bound]
+LCM checks 85184, signed adjustment checks 83
+Unit blocks 6, rows 177, exact inverse entries 7743
+Comparison 0.008146534653465 > 0.007900096480766
+P/G= 64   count=22.594265  weighted=0.741505  beta=0.042084
+P/G=100   count=22.773023  weighted=0.743964  beta=0.041904
+P/G=150   count=22.878455  weighted=0.745393  beta=0.041797
+P/G=200   count=22.931282  weighted=0.746108  beta=0.041744
+Target   count=23.096549  weighted=0.748425  beta=0.041584
+PASS
+
+All 138 arithmetic checks passed.

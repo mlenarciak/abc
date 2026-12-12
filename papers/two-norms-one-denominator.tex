@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Two norms and one elliptic denominator in the integer abc conjecture},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} TWO NORMS AND ONE DENOMINATOR}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 01 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 11 December 2026}\end{center}}
+\begin{document}
+
+\heading{Two norms and one elliptic denominator\\[3pt] in the integer \(abc\) conjecture}
+
+\begin{abstract}
+A lower bound on the radical of the two legs of a primitive right triangle suffices for the integer \(abc\) conjecture. We give finite-height inequalities connecting this test to square divisors of \(u^2+v^2\), the repeated factors of \((u^2+v^2)(u^2+2v^2)\), and a uniform denominator estimate on quadratic twists of a fixed elliptic curve. On the sequence \(169\cdot29^{2b}+1\), one fixed exponent below \(3/8\) in the denominator estimate would exclude sufficiently large square divisors in the specified range. A lattice construction with the same two denominator primes rules out a loss smaller than the square of a logarithm on the full two-exponent family. The required upper bounds remain open.
+\end{abstract}
+
+\section{A finite-height comparison}
+
+Write \(\rad n\) for the product of the distinct primes dividing a positive integer \(n\), \(\sfk n\) for the product of those occurring to odd exponent, and \(E(n)=n/\rad n\). The convention for \(abc\) used here is that for every \(\eps>0\),
+\[
+ c\ll_\eps\rad(abc)^{1+\eps}\qquad
+ (a+b=c,\quad a,b>0,\quad\gcd(a,b)=1).
+\]
+Throughout the note \(u,v\) are coprime positive integers. Put
+\[
+ F=u^2+v^2,\qquad V=u^2+2v^2,\qquad M=FV,\qquad J=\rad(uv).
+\]
+We compare three maxima, with an empty maximum taken to be zero.
+\[
+ W(T)=\max_{\substack{a+b=c\le T\\ \gcd(a,b)=1}}\frac{c}{\rad(abc)},\quad
+ P(X)=\max_{F=h^2\le X}\frac{h}{J},\quad
+ L(X)=\max_{F\le X}\frac{E(M)}{J}.
+\]
+The summands in \(W\) are positive. In \(P\) and \(L\) the maximum is over primitive pairs.
+
+\begin{theorem}\label{t:first}
+For all \(T\ge2\) and \(X\ge1\),
+\[
+             W(T)\le4P(4T^4),\qquad P(X)\le L(X)\le2W(X^2).
+\]
+In the first inequality one may restrict \(P\) to \(u\) odd and \(v\) even.
+\end{theorem}
+
+\begin{proof}
+Exchange the summands in \(a+b=c\) if necessary to make \(b\) odd. The integers \(c,a\) are then coprime and of opposite parity. Euclid's parametrization gives
+\[
+ u=c^2-a^2=b(c+a),\qquad v=2ca,\qquad h=c^2+a^2 .
+\]
+An odd common prime of the legs would divide both \(a\) and \(c\), and \(u\) is odd. Hence the triangle is primitive. We have \(c^2\le h\le2c^2\) and
+\[
+                 J=\rad(2(c+a)abc)\le4c\rad(abc).
+\]
+This proves the first inequality. If \(h^2\mid n\), comparison at each prime gives \(h\le E(n)\), so \(P(X)\le L(X)\).
+
+For the last inequality use the coprime sum
+\begin{equation}\label{eq:norm}
+                        v^4+u^2V=F^2.
+\end{equation}
+Its radical \(R\) satisfies \(R\le J\rad(M)\), since every prime in it divides \(uvM\). Thus
+\[
+                   \frac{E(M)}J\le\frac{M}{R}\le\frac{2F^2}{R}.
+\]
+The right side is bounded by \(2W(X^2)\).
+\end{proof}
+
+\begin{cor}\label{c:legs}
+Each of the following bounds, required for every \(\eps>0\), is equivalent to integer \(abc\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(E(M)\ll_\eps JF^\eps\).
+ \item \(E(F)\ll_\eps JF^\eps\).
+ \item \(h\ll_\eps JF^\eps\) for every \(h^2\mid M\).
+ \item \(h\ll_\eps JF^\eps\) for every \(h^2\mid F\).
+ \item \(h\ll_\eps JF^\eps\) when \(F=h^2\).
+\end{enumerate}
+\end{cor}
+\begin{proof}
+One has \(E(F)\le E(M)\), and \(h^2\mid n\) implies \(h\le E(n)\). Therefore each intervening test is bounded above by the first and implies the last. By Theorem~\ref{t:first} it remains to compare \(abc\) with \(W(T)\ll_\eta T^\eta\) for every \(\eta>0\). One direction uses \(\rad(abc)\le c^3\). In the other direction take \(T=c\) and \(\eta=\eps/(1+\eps)\), then raise \(c^{1-\eta}\ll_\eta\rad(abc)\) to the power \(1+\eps\).
+\end{proof}
+
+\section{One denominator}
+
+Consider the twists
+\begin{equation}\label{eq:curve}
+                       D y^2=x(x^2-6x+1), \qquad D\in\Z_{>0}.
+\end{equation}
+We use the portion with \(x=A/t^2>3+2\sqrt{2}\), where \(A,t\) are coprime positive integers of opposite parity and \(k=t^3y\) is integral. Put \(B=t^2\) and \(G=A^2-6AB+B^2\). Equivalently,
+\[
+                 A>B,\qquad G>0,\qquad AG=Dk^2 .
+\]
+The smallest possible \(D\) for given \(A,t\) is \(\sfk(AG)\). Let \(Q(Y)\) be the maximum of
+\(\sqrt{A/D}/\rad(t)\) over these points with \(A\le Y\). This is a finite maximum, since one may take the smallest \(D\) for each pair.
+
+\begin{theorem}\label{t:curve}
+For \(X,Y\ge1\) one has
+\[
+               P(X)\le Q(2X^2), \qquad Q(Y)\le32W(Y^4).
+\]
+In particular integer \(abc\) is equivalent to the uniform bound
+\begin{equation}\label{eq:den}
+                 A\ll_\eps D\,\rad(t)^2 A^\eps
+                 \qquad\text{for every }\eps>0 .
+\end{equation}
+It suffices to impose \eqref{eq:den} when \(G\) is a square.
+\end{theorem}
+
+\begin{proof}
+In a primitive right triangle order the legs so \(u\) is odd and \(v\) is even. Set
+\[
+  A=FV,\quad t=uv,\quad D=V,\quad k=h\lvert u^4-2v^4\rvert.
+\]
+We have \(A>t^2\), and \(\gcd(A,t)=1\) since \(u\) is odd and coprime to \(v\). The equality
+\[
+ G=(A-3B)^2-8B^2=(u^4-2v^4)^2
+\]
+gives \(G>0\) and \(AG=Dk^2\). Now \(A\le2F^2\) and \(\sqrt{A/D}=h\).
+
+For the converse apply the definition of \(W\) to
+\begin{equation}\label{eq:identity}
+                 (A+B)^2G+16 A^2B^2=(A-B)^4 .
+\end{equation}
+The sum is primitive because \(A-B\) is odd and coprime to \(AB\). Its radical satisfies
+\[
+ R\le 2\rad(t)(A+B)(A-B)\rad(AG)
+       \le 2\rad(t)A^2\sqrt{D A^3}.
+\]
+Indeed \(\rad(AG)\le D|k|=\sqrt{DAG}\) and \(G\le A^2\). Since \(A>2B\), we have
+\[
+          W(A^4)\ge\frac{(A-B)^4}{R}
+                \ge \frac{\sqrt{A/D}}{32\rad(t)}.
+\]
+Together with Theorem~\ref{t:first} this proves the claims.
+\end{proof}
+
+For comparison, K\"uhn and M\"uller~\cite[Theorem 1.1(i)]{km} derive a denominator inequality for rational points on a fixed elliptic curve under uniform \(abc\) over number fields. Here the twist varies, its cost in \eqref{eq:den} is explicit, and the two polynomial identities \eqref{eq:norm} and \eqref{eq:identity} suffice for the forward estimates.
+
+\section{A slice with two denominator primes}
+
+Take \(t=13^a29^b\) for positive integers \(a,b\), use \(u=t,\ v=1\), and set \(F=t^2+1\). For any \(h^2\mid F\) the choices
+\begin{equation}\label{eq:slice}
+       A=F(F+1),\qquad D=A/h^2,\qquad k=h\,|t^4-2|
+\end{equation}
+give a point on \eqref{eq:curve}. Here \(A\) is even, \(t\) is odd, \(\rad(t)=377\), \(G=(t^4-2)^2\) and \(A/D=h^2\).
+
+\begin{cor}\label{c:cut}
+Suppose for some \(0\le\alpha<3/8\) one has \(A\ll D A^\alpha\) on the points of \eqref{eq:slice} with \(a=1\). Only finitely many \(b\) admit an integer \(h\) with
+\[
+             h^2\mid 169\cdot29^{2b}+1,\qquad h^4\ge29^{3b}.
+\]
+\end{cor}
+\begin{proof}
+Put \(X=29^b\). Then \(A\asymp X^4\), so \(X^{3/2}\le h^2\ll X^{4\alpha}\), which bounds \(b\).
+\end{proof}
+This includes the progression \(b\equiv227\pmod{256}\). No primality of \(h\) is needed. The comparison ceases to give a contradiction at \(\alpha=3/8\).
+
+\begin{theorem}\label{t:lattice}
+With \(D=\sfk(AG)\) on the same chart there are infinitely many pairs
+\[
+   a\equiv1\pmod{256},\quad b\equiv227\pmod{256},\quad
+                 a\asymp b\to\infty
+\]
+for which \(A/D\gg(\log A)^2\). With \(a=1\) fixed there are infinitely many \(b\equiv227\pmod{256}\) for which \(A/D\gg\log A\). Both conclusions already follow from powers of 5 in \(F\).
+\end{theorem}
+
+\begin{proof}
+For \(n\ge1\) let \(d=5^{n-1}\). The order of \(29^4\) modulo \(5^n\) equals \(d\), since \(29^4\equiv6\bmod25\) and raising a unit congruent to 1 modulo 5 to the fifth power increases the valuation of its difference from 1 by exactly one. This follows by binomial expansion. Hence \(29^4\) generates the entire group of units congruent to 1 modulo 5. There is a unique \(s_n\bmod d\) satisfying \(13^4 29^{4s_n}\equiv1\bmod5^n\).
+
+The lattice
+\[
+ \Lambda_n=\{(a,b)\in\Z^2:b\equiv s_n a\pmod d\}
+\]
+has determinant \(d\) and \(\Lambda_{n+1}\subseteq\Lambda_n\). For every point of this lattice with \(a\) odd, \(t^4\equiv1\bmod5^n\) and \(t^2\equiv-1\bmod5\), whence \(5^n\mid F\) for positive exponents. With the smallest \(D\) this gives \(A/D\ge5^{2\lfloor n/2\rfloor}\ge d\). For \(a=1\), take the simultaneous solution of \(b\equiv s_n\bmod d\) and \(b\equiv227\bmod256\) in \([d,257d)\). This proves the second claim.
+
+For the first claim, let \(\lambda_n\) be the length of a shortest nonzero lattice vector. Pigeonholing the integer points of \([0,\lfloor\sqrt d\rfloor]^2\) by their classes modulo the lattice proves \(\lambda_n\le\sqrt{2d}\). We claim
+\begin{equation}\label{eq:short}
+                 \lambda_n\ge\tfrac12\sqrt d
+                 \quad\text{for infinitely many }n .
+\end{equation}
+Otherwise, shortest vectors at consecutive large levels have determinant of absolute value less than \(\sqrt5\,d/4<d\). This determinant is a multiple of \(d\), so all these vectors eventually lie on one fixed line. Write them as \(j_n(r,s)\) for a fixed primitive integer vector. The rational number \(z=13^{4r}29^{4s}\ne1\) lies in \(1+5\Z_5\), and \(z^{j_n}\equiv1\bmod 5^n\). Binomial expansion again gives \(v_5(j_n)\ge n-v_5(z-1)\), contradicting \(\lambda_n\le\sqrt{2d}\).
+
+At a level in \eqref{eq:short} extend a shortest vector to a basis, which is possible by primitivity in the lattice. Subtract an integer multiple of the first vector from the second to make the parallel projection at most \(\lambda_n/2\) in absolute value. The perpendicular component has length \(d/\lambda_n\), so the second vector has length at most \(\sqrt{9d/2}\). The required residue classes meet \(\Lambda_n\), by the preceding one-exponent construction. Translating one solution by \(256\Lambda_n\) preserves the classes. Rounding in this basis places such a translate within \(128(\sqrt2+\sqrt{9/2})\sqrt d\) of \((2000\sqrt d,2000\sqrt d)\). Consequently \(a,b\asymp\sqrt d\), giving \(\log A\asymp\sqrt d\) and the result.
+\end{proof}
+
+The prime supplying these examples is fixed. Their guaranteed square divisors grow only logarithmically in height, far below the cutoff in Corollary~\ref{c:cut}.
+
+\section{Allowing the denominator support to vary}
+
+\begin{prop}
+No fixed power of \(\log A\) can replace \(A^\eps\) in \eqref{eq:den}, even with \(G\) a square.
+\end{prop}
+\begin{proof}
+Fix \(r\) distinct odd primes \(p_1,\dots,p_r\), and put \(P_0=\prod_i p_i\). For any \(m\ge1\) set \(T=2^m\). The \((T+1)^r\) products \(\prod_i p_i^{e_i}\) with \(0\le e_i\le T\) are distinct. Two coincide modulo \(T^r\). Divide them by their odd gcd and label the resulting integers \(a<c\). Then \(b=c-a\) is a positive multiple of \(T^r\), and
+\[
+ T^r<c\le P_0^T,\qquad
+ \rad(abc)\le 2 P_0 b/T^r,\qquad
+ \frac c{\rad(abc)}\ge\frac{T^r}{2P_0}.
+\]
+The two explicit transfers in Theorems~\ref{t:first} and~\ref{t:curve} produce a point with \(G\) square, \(c^8\le A\le32c^8\), and \(\sqrt{A/D}/\rad(t)\ge T^r/(8P_0)\). Since \(\log A\ll_r T\) for fixed primes chosen as the first \(r\) odd primes, taking \(2r\) larger than the prescribed power proves the proposition.
+\end{proof}
+
+One can read off a sharper scale from Bright's triples~\cite[Introduction, (1.2)]{br}. They have \(c/\rad(abc)>\exp(6.563\sqrt{\log c}/\log\log c)\) infinitely often. Since the transfer gives \(\sqrt{A/D}/\rad(t)\ge c/(4\rad(abc))\) and \(\log A=8\log c+O(1)\), on the chart with \(G\) a square we have
+\[
+  \limsup_{A\to\infty}\frac{\log\log A}{\sqrt{\log A}}
+           \log\left(\frac{A}{D\,\rad(t)^2}\right)\ge \frac{6.563}{\sqrt2}.
+\]
+This use of the transfer permits the denominator primes to vary.
+
+\paragraph{Scope of verification.}
+The equivalences in Corollary~\ref{c:legs} and Theorem~\ref{t:curve}, and the sufficient exponent in Corollary~\ref{c:cut}, are formalized in Lean~4 using the files \texttt{TwoNorms}, \texttt{OneDenominator}, \texttt{TwoNormsBenchmark} and \texttt{DenominatorBenchmark} in the accompanying repository~\cite{repo}. The finite-height maxima, lattice argument and final construction are proved here in the text. The manuscript and computations were prepared with AI assistance.
+
+\begin{thebibliography}{9}\small
+\bibitem{br} C. Bright, \href{https://arxiv.org/pdf/2301.11056}{A new lower bound in the \(abc\) conjecture}, Canadian Mathematical Bulletin 67 (2024), 369--378.
+\bibitem{km} U.~K\"uhn and J.~S.~M\"uller, \emph{A height inequality for rational points on elliptic curves implied by the \(abc\)-conjecture}, Theorem 1.1(i), \href{https://www.math.uni-hamburg.de/home/js.mueller/abc-elliptic.pdf}{August 2013 preprint}.
+\bibitem{repo} M.~Lenarciak, \emph{Alternate formulations of the integer \(abc\) conjecture and their equivalence proofs}, \href{https://github.com/mlenarciak/abc/pull/5}{review branch}, Note 93, Lean modules and verification records.
+\end{thebibliography}
+\end{document}
