@@ -1268,4 +1268,27 @@ Full-rank and critical differential tests 1400454 12858
 Prime classes, two-prime classes, incidences 18 690 8870
 PASS
 
-All 140 arithmetic checks passed.
+[character_jet_interpolation]
+PASS 90 full modular ranks (2 to 60 rows)
+PASS 2520 local power checks
+PASS 6000 weighted size checks
+
+[linear_coefficient_bound]
+PASS 5420 integer derivative checks
+PASS 36 full modular jet ranks, range 3 60
+PASS 5120 local row and truncation checks
+PASS 810 cutoff and cost checks
+
+[centered_jets]
+Centered reductions and lifted Taylor evaluations 240 usable directions 30
+Truncated multiple congruences 4851
+Weighted box counts 732
+Cubic Taylor rows 329
+Affine quotients and slope recovery 2821
+Cubic elimination identities 729
+Primitive denominator separations 339306
+Dependent-base factorizations and affine ratios 6480
+Explicit dimension and size budgets 72
+PASS
+
+All 143 arithmetic checks passed.

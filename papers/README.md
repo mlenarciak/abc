@@ -14,6 +14,10 @@ Paper 22 returns to integer triples and proves a decay estimate for the contribu
 
 Paper 29 counts the triples with bounded radical in a range of large heights. It allows all prime factors to vary.
 
+Paper 30 uses weighted Taylor coefficients on a torus to improve Paper 28. In fixed rank the cost for one relation is now linear in the logarithm of the largest coefficient.
+
+Paper 31 improves the count in Paper 29 at a fixed multiple of the square-root cutoff. A separate theorem counts solutions expressed as two monomials with independently varying integer bases and exponents.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -45,6 +49,8 @@ Paper 29 counts the triples with bounded radical in a range of large heights. It
 | 27 | [A lower bound for the bases in the generalized Fermat equation](bases-of-generalized-fermat-equations.pdf) | [TeX](bases-of-generalized-fermat-equations.tex) | [123](../proofs/123-bases-of-generalized-fermat-equations.md) |
 | 28 | [Simultaneous high orders of rational power products](simultaneous-order-product.pdf) | [TeX](simultaneous-order-product.tex) | [124](../proofs/124-simultaneous-order-product.md) |
 | 29 | [Counting large primitive triples with bounded radical](counting-large-triples.pdf) | [TeX](counting-large-triples.tex) | [125](../proofs/125-counting-large-triples.md) |
+| 30 | [Weighted jets and simultaneous orders of rational power products](weighted-jets-and-orders.pdf) | [TeX](weighted-jets-and-orders.tex) | [126](../proofs/126-weighted-jets-and-orders.md) |
+| 31 | [Counting primitive triples with variable bases and exponents](variable-exponent-triples.pdf) | [TeX](variable-exponent-triples.tex) | [127](../proofs/127-variable-exponent-triples.md) |
 
 ## Rebuild
 

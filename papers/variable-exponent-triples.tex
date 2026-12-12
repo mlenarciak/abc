@@ -1,0 +1,681 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Counting primitive triples with variable bases and exponents},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} VARIABLE BASES AND EXPONENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 31 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PiZ}{\mathcal Z}
+\newcommand{\ud}{\mathrm d}
+\heading{Counting primitive triples with\\[3pt]variable bases and exponents}
+
+\begin{abstract}
+Let \(U\) bound the logarithm of the radical of a primitive
+triple \(a+b=c\). We give a power saving in the logarithm of
+the count when \(\log\log c\) exceeds a large constant times
+\(\sqrt{U\log U}\). The main estimate counts solutions of the
+unit equation given by two monomials whose bases and exponents
+can all vary independently. We use a local determinant with a
+separate size bound on each coordinate. When the Taylor coefficients
+lose rank, differentiating with respect to the center reduces the
+count to a packing problem in a fixed group of rationals.
+\end{abstract}
+
+\section{Statements}
+
+For \(U>1,\ T_0>0\) put \(Y=\sqrt{U\log U}\). Write
+\(\A(U,T_0)\) for the primitive positive triples \(a+b=c\) with
+\(\log\rad(abc)\le U\) and \(\log\log c\ge T_0\).
+Primitivity means \(\gcd(a,b)=1\), and all logarithms are natural.
+
+\begin{theorem}\label{main}
+For some absolute constant \(C>0\), as \(U\) tends to infinity,
+\[
+   \log(2+\#\A(U,CY))\ll
+            U^{2/3}Y^{1/3}=U^{5/6}(\log U)^{1/6}.
+\]
+\end{theorem}
+
+Here and below implied constants are absolute. This improves the
+count of \cite[Theorem 1]{Count} and applies already at a fixed
+multiple of \(Y\). It leaves open the largest individual height.
+The argument uses the repeated-prime estimate of \cite[Theorem 2]{Count}
+and the following count, which is independent of the radical condition.
+
+Let \(n\ge1,\ N=3n\). Use \(t=(z,u,v)\) with
+\(z\in\Z_{>0}^n\) and \(u,v\in\Z^n\). Choose \(L_i\ge2\)
+for \(1\le i\le N\) and consider all presentations
+\[
+  |t_i|\le\exp L_i,\qquad
+           M_u=z^{u}=\frac ac,\qquad M_v=z^{v}=\frac bc .         \tag{1}
+\]
+As usual \(z^{u}=\prod_i z_i^{u_i}\). The bases need not be primes
+or multiplicatively independent. Put
+\[
+          r=\binom{N+3}{3}+3,\qquad
+          T=\left\lceil r(64N)^N\prod_{i=1}^{N} L_i\right\rceil .
+\]
+
+\begin{theorem}\label{variable}
+At most \(T^{32N^2}\) distinct primitive positive triples in (1)
+satisfy \(\log c>2^{16}rNT\).
+\end{theorem}
+
+For fixed \(n\), the count above this cutoff is polynomial in the
+logarithmic size bounds, including those on the exponents. The
+uniform dependence on \(n\) makes it possible to use the estimate
+with a growing number of primes. Only three of the \(L_i\)
+in the application will be larger than \(4U\).
+
+\section{Taylor series with a moving center}
+
+On a smooth chart \(V\) in the \(N\) coordinates let the defining
+integer polynomials be \(P_1,\ldots,P_j\), \(j<N\). Choose a
+nonzero Jacobian minor \(J\) and denote the \(s=N-j\) free
+coordinates by \(x\). Restrict to \(J\PiZ\ne0\), where
+\(\PiZ=\prod_i z_i\). When working over \(\CC\) we may take
+one irreducible component of this chart. The derivatives
+\(\partial_l\) along the free coordinates are the commuting
+derivations in these local coordinates.
+
+For \(t\) near \(y\) on the chart consider the germ
+\[
+  E_u(y,t)=\exp\left(\sum_i u_i(t)
+                  \log\frac{z_i(t)}{z_i(y)}\right),               \tag{2}
+\]
+and similarly \(E_v\). The logarithms here are the series at one.
+All Taylor coefficients in the free increments \(x(t)-x(y)\)
+are rational functions of \(y\) on the chart.
+At \(y\), form the two columns of Taylor coefficients of
+\(E_u,E_v\) in orders \(1,\ldots,r\). Call their rank the
+rank at \(y\). When convenient multiply each row by the
+multi-index factorial and by powers of \(J\PiZ\), taking the same
+nonzero multiplier on both columns.
+
+For a polynomial \(P=\sum_\alpha c_\alpha t^\alpha\) use the size
+\[
+  \ell(P)=\log\max\left(1,\sum_\alpha|c_\alpha|
+                                  \exp\left(\sum_i L_i\alpha_i\right)\right).
+\]
+It bounds the logarithm of any nonzero evaluation in the box.
+It is subadditive under multiplication. On adding \(m\) polynomials
+the bound is their maximum size plus \(\log m\).
+
+\begin{lem}\label{local}
+Suppose \(y\) is a point in (1), and \(p>2r\) a prime at which
+\(J(y)\PiZ(y)\) is a unit and the combination of the two Taylor
+columns with coefficients \(M_u(y),M_v(y)\) is nonzero modulo \(p\).
+Consider the points in (1) on the same chart congruent
+to \(y\) in all coordinates modulo \(p^2\), with exponents also
+congruent modulo \(p-1\). There is a nonzero integer polynomial
+\(R(x)\) vanishing on all these points with
+\[
+            \deg R\le T,\qquad
+            \ell(R)\le 6T.                                 \tag{3}
+\]
+These bounds also hold for the divided derivatives
+\((\partial^\alpha R)/\alpha!\), where \(\alpha!=\prod_i\alpha_i!\).
+\end{lem}
+
+\begin{proof}
+Write \(X=x(t)-x(y)\). The remaining coordinates of \(t\) are
+series over \(\Z_p\) in \(X\) by successive solution using the
+invertible constant Jacobian. They converge for \(X\in p\Z_p^s\)
+and give the unique lift there reducing to \(y\), by lifting one
+digit at a time.
+Write \(z_i(y)=\theta_i\langle z_i(y)\rangle\) with
+\(\theta_i^{p-1}=1\) and \(\langle z_i(y)\rangle\in1+p\Z_p\).
+For the indicated integral points the analytic expression
+\[
+  M_u(y)\,E_u(y,t)\,
+     \exp\left(\sum_i(u_i(t)-u_i(y))
+                        \log\langle z_i(y)\rangle\right)
+\]
+equals \(M_u(t)\), since the torsion factors are fixed. Add the
+analogous expression for \(v\) and subtract one, giving a series
+\(F(X)\) with \(F(0)=0\).
+Its coefficients through order \(r\) in positive degree reduce
+modulo \(p\) to the combination of the two centered columns with
+coefficients \(M_u(y),M_v(y)\). Both are units at \(p\).
+Thus some coefficient of degree at most \(r\) is a unit.
+
+For every degree \(d\ge1\), the valuations of the coefficients
+of \(F\) are at least \(-(d-1)/(p-1)\). This holds for
+\(\log(1+W)\) with \(W\) integral of positive order by
+\(v_p(i)\le(i-1)/(p-1)\), and is preserved by multiplication by
+integral series. Exponentiating a series of positive order with
+these bounds preserves them in positive degree, since
+\(v_p(i!)\le(i-1)/(p-1)\) for \(i\ge1\).
+Consequently \(F(pV)\) has integral coefficients tending to zero.
+Their minimum valuation \(b\) satisfies \(1\le b\le r\).
+The reduction of \(G(V)=p^{-b}F(pV)\) modulo \(p\) is nonzero
+of degree at most \(r\).
+
+Let \(h\) be the lowest nonzero degree of this reduction, so
+\(1\le h\le r\). At the retained points \(V=X/p\) belongs to
+\(p\Z_p^s\). Put \(K=\lceil16T\rceil\) and
+\(M_b=\binom{b+s-1}s\). Consider the \(M_K\) coefficients before
+degree \(K\) of each series
+\(V^\mu G\) for \(|\mu|<K-h\). These \(M_{K-h}\) coefficient
+vectors are independent modulo \(p\). Indeed, in a nontrivial
+combination the lowest term is the product of two nonzero lowest
+homogeneous terms, of total degree less than \(K\).
+Complete the vectors to an integral \(p\)-adic basis using a unit
+minor. On evaluation at the retained points the truncated products
+vanish modulo \(p^K\), since their full series vanish and
+the omitted tails have valuation at least \(K\).
+Hence all evaluation vectors of polynomials through degree \(K-1\)
+over \(\Z_p\) are linear combinations modulo \(p^K\) of at most
+\[
+           M_K-M_{K-h}\le h\binom{K+s-2}{s-1}
+                           \le r(17T)^{s-1}
+\]
+vectors.
+
+Write \(I\) for the indices of free coordinates. Use the
+\(M\) monomials \(\prod_{i\in I}t_i^{\mu_i}\) with
+\(0\le\mu_i\le T/(sL_i)\). Their absolute values are at most
+\(\exp(T)\), and their degrees are at most \(T\). The choice of \(T\)
+gives
+\[
+   \frac{T^s}{s^s\prod_{i\in I}L_i}\le M\le (1+T)^s,\qquad
+           \log M\le T,\qquad \frac{r(17T)^{s-1}}M<\frac14 .
+\]
+They are integral polynomials in \(V\) of degree less than \(K\).
+Thus the integer evaluation matrix agrees modulo \(p^K\) with an
+integral \(p\)-adic matrix of rank less than \(M/4\).
+
+For \(b_0=\lceil M/2\rceil\) each square minor of order \(b_0\)
+must use at least \(b_0/2\) rows of the error matrix in each
+nonzero determinant term expanded by rows. A nonzero integer minor
+would have logarithm of absolute value at least
+\((Kb_0/2)\log 2\), yet at most
+\(b_0(\log M+T)\le2 b_0 T\). This is impossible.
+The integer evaluation matrix has rank less than \(M/2\).
+With \(B=\lceil8M\exp(T)\rceil\), evaluate the coefficient lists
+in \(\{0,\ldots,B\}^M\) on a basis of evaluation rows. Allowing for signs
+of the monomials gives at most
+\((1+2MB\exp(T))^{M/2}<(B+1)^M\) images. Subtracting two lists
+with the same image gives \(R\) with
+\(\ell(R)\le T+\log(MB)\le5T\). The divided derivatives are integral
+and multiply each monomial coefficient by a product of binomials
+at most \(2^T\), while decreasing the weights. This proves (3).
+\end{proof}
+
+\section{Persistent rank loss}
+
+We work over \(\CC\). In this section \(V\) may also be a smooth
+dense open of an irreducible subvariety of a chart. Take \(x\)
+to be local coordinates on \(V\) supplied by a separating
+transcendence basis. Order along the diagonal refers to total
+order in \(x(t)-x(y)\) for generic \(y\). Differentiating in \(y\)
+while holding \(t\) fixed decreases a lower bound for this order
+by at most one.
+
+We recall a generalized Wronskian argument, compare
+\cite[Theorem 3]{BD}.
+
+\begin{lem}\label{wron}
+Let \(V\) be an irreducible smooth chart as above and let \(W\)
+be a \(b\)-dimensional complex vector space of rational functions
+on \(V\). At generic \(y\) the Taylor coefficients of orders
+\(0,\ldots,b-1\) determine a function of \(W\) uniquely.
+In particular, for a polynomial in the coordinates of \(t\)
+of degree at most three, with coefficients rational in \(y\),
+order at least \(\binom{N+3}3\) along the diagonal implies
+vanishing on \(V\times V\).
+\end{lem}
+
+\begin{proof}
+Use a row of basis functions and its successive derivatives in
+the free coordinates, taking their span over \(\CC(V)\).
+The dimension starts at one and must increase at every order
+until it is \(b\). Otherwise the span is closed under all the
+derivations. In a reduced row basis the derivatives have zeros
+in the pivot columns, so vanish altogether. Its entries are then
+constant, since the free coordinates give a separating
+transcendence basis in characteristic zero. A proper constant
+subspace would imply a nontrivial constant relation among the
+basis functions. The final assertion uses the space of restrictions
+of all the indicated degree-three polynomials.
+\end{proof}
+
+Define rational one-forms in \(y\), depending on the second point \(t\),
+by
+\[
+      \Omega_u(y,t)=\sum_i u_i(t)\,\ud_y\log z_i(y),\qquad
+                   \ud_y E_u=-\Omega_u E_u .
+\]
+
+Use the analogous notation for \(v\).
+
+\begin{lem}\label{rank}
+Suppose the two columns of centered Taylor coefficients on \(V\)
+both vanish generically, or are generically nonzero with the second
+equal to \(\lambda\) times the first, \(\lambda\ne0,1\).
+Let \(D_0\) be any prime divisor of a normal projective model of \(V\).
+For \(w=u,v\) the function
+\[
+                        \sum_i w_i(t)\ord_{D_0} z_i
+\]
+is constant on \(V\).
+\end{lem}
+
+\begin{proof}
+It suffices for \(\Omega_w\) to be independent of \(t\), or to be
+the logarithmic differential in \(y\) of a nonzero rational function
+of \(y,t\), up to sign. Indeed take residues at \(D_0\) in the
+first variable. In a uniformizer, the logarithmic differential of a
+rational function of order \(a\) has residue \(a\). This integer
+is independent of the second variable by taking the order along
+\(D_0\times V\), equivalently working over the function field of
+the second factor.
+
+Write \(\delta=x(t)-x(y)\). If both columns vanish, then
+\(E_w=1+O(\delta^{r+1})\) and differentiation in \(y\) gives
+\(\Omega_w=O(\delta^r)\). Its coefficients are linear in the
+coordinates of \(t\), so Lemma~\ref{wron} gives \(\Omega_w=0\).
+Otherwise \(\lambda\in\CC(V)\), and
+\[
+           E_v=1-\lambda+\lambda E_u+O(\delta^{r+1}).             \tag{4}
+\]
+
+Differentiate (4) in the center while holding \(t\) fixed. We obtain
+\[
+  A E_u=B+O(\delta^r),\qquad
+  A=\ud\lambda+\lambda(\Omega_v-\Omega_u),\quad
+  B=\ud\lambda-(1-\lambda)\Omega_v .                              \tag{5}
+\]
+If \(A\) is identically zero, \(B=0\) by Lemma~\ref{wron}.
+Both \(\Omega_u,\Omega_v\) are then independent of \(t\).
+
+Otherwise take a nonzero coordinate of \(A\) and denote it and
+the corresponding coordinate of \(B\) by \(A_0,B_0\).
+For \(w=u,v\) we have
+\[
+    A_0 E_w=B_w+O(\delta^r),\qquad
+    B_u=B_0,\quad B_v=(1-\lambda)A_0+\lambda B_0 .
+\]
+Each \(B_w\) is nonzero, since \(A_0\) cannot have order at least
+\(r\) by Lemma~\ref{wron}. Differentiating once more gives
+\[
+        A_0\ud_y B_w-B_w\ud_y A_0+A_0 B_w\Omega_w
+                      =O(\delta^{r-1}).
+\]
+The left side has degree at most three in the coordinates of \(t\).
+It vanishes identically by Lemma~\ref{wron}. Hence
+\(-\Omega_w=\ud_y\log(B_w/A_0)\), as needed.
+\end{proof}
+
+\subsection{Ratios on an exceptional component}
+
+Suppose \(V\) is a smooth dense open of an irreducible locally
+closed set \(Z\) on which all bases are nonzero. Consider one
+retained presentation \(y_0\in Z\) and put
+\[
+                  f=z^{u(y_0)},\qquad g=z^{v(y_0)}.
+\]
+Let \(D_Z\) be the integer matrix of the orders \(\ord_{D_0}z_i\)
+in Lemma~\ref{rank}, retaining just its finitely many nonzero rows.
+By that lemma \(u(t)-u(y_0)\) and \(v(t)-v(y_0)\) lie in its kernel.
+These are coordinate identities on all of \(Z\), including singular
+points. The kernel has a basis of integral vectors, and for every
+integral vector \(d\) in it the character \(z^d\) is constant.
+Indeed its divisor is zero, so it is regular on the normal projective
+model and hence constant there. This identity holds on \(Z\) since
+the bases do not vanish. Therefore \(d\cdot\log(z(t)/z(y))=0\) as
+a germ on the diagonal. It follows that
+\[
+    E_u(y,t)=f(t)/f(y),\qquad E_v(y,t)=g(t)/g(y)
+\]
+as germs on \(V\). For any retained presentation \(t\in Z\),
+the differences of exponent vectors are integral and we also have
+\[
+   M_u(t)=f(t)\,z(y_0)^{u(t)-u(y_0)},\qquad
+   M_v(t)=g(t)\,z(y_0)^{v(t)-v(y_0)}.                              \tag{6}
+\]
+
+If both columns on \(V\) vanish, then \(\ud f=\ud g=0\), so both
+functions are constant. Otherwise \(f\) is nonconstant since its
+column is nonzero. By (4) in orders one and two we have
+\[
+  \partial_i g=\alpha\partial_i f,\qquad
+  \partial_i\partial_j g=\alpha\partial_i\partial_j f,\qquad
+                         \alpha=\lambda g/f .
+\]
+Differentiate the first identity and use the second to get
+\((\partial_j\alpha)\partial_i f=0\) for all \(i,j\).
+Thus \(\alpha\) is a nonzero constant and \(g=\alpha f+\beta\)
+with \(\beta\ne0\) since \(\lambda\ne1\).
+Where \(\lambda\) extends regularly on \(Z\) it still equals
+\(\alpha f/g\). At two such points \(t,t'\) write
+\(\lambda=\lambda(t),\ \lambda'=\lambda(t')\). Then
+\[
+      \frac{g(t)}{g(t')}=\frac{1-\lambda'}{1-\lambda},
+      \qquad
+      \frac{f(t)}{f(t')}=\frac{\lambda}{\lambda'}
+                            \frac{1-\lambda'}{1-\lambda}.         \tag{7}
+\]
+This will let us bound the ratios by Taylor coefficients on the
+original chart, even at singular points of \(Z\).
+
+\section{Descent and dependence on dimension}
+
+\begin{proof}[Proof of Theorem~\ref{variable}]
+At stage \(j\) use the chart equations \(P_1,\ldots,P_j\)
+with independent differentials at all points in the class. Start
+with the empty list. We maintain the bounds (3) on each polynomial
+from Lemma~\ref{local}. Write \(D=T^2\) for a convenient bound
+on the degrees of the auxiliary equations below.
+There are at most \(2^N\) choices for the coordinate minor \(J\).
+If \(j=N\), the points are isolated and their number is at most
+\(D^N\) by B\'ezout.
+
+\paragraph{Bounds for derivatives.}
+Write \(W=J\PiZ\), taking \(J=1\) if \(j=0\).
+The tangent operators \(\Delta_l=J\partial_l\) have ambient
+polynomial coefficients given by signed minors. In particular
+the signed minors have degree at most \(NT\) and size \(\ell\)
+at most \(8NT\). Indeed there are at most \(j!\) terms and
+each ordinary partial derivative increases size by at most
+\(\log T\) on a polynomial of degree at most \(T\).
+Thus \(W\) has degree at most \(2NT\) and size at most \(9NT\).
+
+Introduce formal variables \(H_i\) for the logarithms in (2).
+Define a polynomial derivation
+\[
+           \D_l=\PiZ\Delta_l+
+                \sum_i(\PiZ/z_i)(\Delta_l z_i)
+                                      \partial_{H_i}.
+\]
+It represents \(W\partial_l\) with \(y\) fixed. For \(g_u=\sum u_i H_i\),
+a derivative of order \(a\) of \(E_u\) has the form
+\(E_u W^{-2a} R_a\), where \(R_0=1\). On taking one more derivative
+in the \(l\)-th direction the new numerator is
+\[
+   R_{a+1}=W\D_lR_a-2aR_a\D_l W+W R_a\D_l g_u .                  \tag{8}
+\]
+To get the numerator at the center set all \(H_i=0\).
+This gives integer polynomial representatives of the Taylor rows
+after multiplying by the stated factorial and \(W^{2a}\).
+
+Assign weight zero to the \(H_i\) in the definition of \(\ell\).
+Each coefficient of \(\D_l\) has degree at most \(2NT\) and
+size at most \(9NT\). Thus (8) increases degree by at most
+\(4NT+2\) per step. Up to step \(r\) a use of \(\D_l\)
+on \(P=R_a,W,g_u\) increases size by at most \(10NT\).
+Indeed the extra differentiation and summation cost is at most
+\(\log(2N\max(1,\deg P))\le T\), since all degrees in question are
+at most \(6rNT\) and \(T\ge r(64N)^N\).
+As \(\ell(g_u)\le 2T\), the three terms of (8), including the
+factor \(2a\) and the sum, give
+\(\ell(R_{a+1})\le\ell(R_a)+32NT\).
+The same estimates hold for \(v\). In particular all row entries
+after clearing have size at most \(32rNT\).
+A two-row minor has degree at most \(12rNT<D\) and size at most
+\(65rNT\).
+
+\paragraph{Points for interpolation.}
+Write \(C_u,C_v\) for the two columns using the polynomial
+representatives. Take the following cases.
+\begin{enumerate}
+\item Some two-row minor \(Q\) is nonzero.
+\item Just one column is nonzero. Take \(Q\) a nonzero entry.
+\item Both columns are equal and nonzero. Again take \(Q\) a
+nonzero entry.
+\end{enumerate}
+Choose a prime \(p>2r\) not dividing \(WQ\) evaluated at the point.
+Its log absolute value is at most \(74rNT\). We can choose
+\(p\le T^2\). Indeed for \(X=T^2\) the log product of primes
+up to \(X\) is at least
+\[
+  2\lfloor X/2\rfloor\log 2-\log(X+1)-\sqrt X\log X\ge X/4 .
+\]
+Bound the central binomial coefficient at \(\lfloor X/2\rfloor\)
+by the product of the highest prime powers up to \(X\), using
+the floor formula for factorial valuations. The contribution beyond
+the first powers is at most \(\sqrt X\log X\) in the logarithm.
+Now \(X/4>74rNT+2r\log(2r)\) by the choice of \(T\).
+In all three cases Lemma~\ref{local} applies. Indeed the column
+coefficients \(M_u,M_v\) are units and sum to one, and the factors
+used to clear the rows are units as well.
+The number of choices of entry or minor, prime and residue classes
+is at most
+\(3(r+1)^{2N}T^2 T^{6N}\le T^{10N}\),
+since there are at most \((r+1)^N\) rows and \(p^{3N}\)
+choices of residues.
+For each nonempty class take one polynomial \(R\) given there.
+At any retained point append to the chart a divided partial derivative
+of \(R\) in the free coordinates of order one less than the first
+nonzero Taylor term, deleting one differentiation from a corresponding
+nonzero derivative. It vanishes and has nonzero gradient in these
+coordinates. Its differential is therefore independent of the
+previous ones. The number of choices is at most
+\((1+\deg R)^N\le T^{2N}\), and (3) applies to the new equation.
+
+\paragraph{The exceptional locus.}
+We are left with both columns zero or both nonzero, distinct and
+proportional. In the first case impose vanishing of every entry.
+In the second impose vanishing of every two-row minor and choose
+a row \(\nu\) where \(C_{u,\nu},C_{v,\nu}\) and their difference
+are all nonzero. There are at most \((r+1)^N\) choices. On this
+open set
+\[
+           C_v=\lambda C_u,\qquad
+       \lambda=C_{v,\nu}/C_{u,\nu},\qquad \lambda\ne0,1 .          \tag{9}
+\]
+There are at most \(D^N\) irreducible components of the
+resulting locally closed set. Indeed all equations have degree
+at most \(D\). Take generic linear combinations successively,
+retaining components contained in the common zero set and cutting
+all others of positive dimension. Projective B\'ezout after closure
+at each step gives the bound after at most \(N\) cuts.
+Restriction to the open chart cannot increase the component count.
+
+Every such component is terminal. A component of dimension zero
+gives at most one triple. On any component \(Z\) of positive
+dimension restrict both \(t\) and \(y\) in (2) to \(Z\).
+At a generic smooth point \(y\) of \(Z\) the restricted columns
+still have rank at most one. Indeed substitution of any system
+of local coordinates of \(Z\) into the ambient Taylor series
+acts by a common linear map on the two truncated columns,
+since all ambient free increments have zero constant term.
+Consequently the restricted columns either vanish together or
+satisfy (4) with the same \(\lambda\) as in (9). In particular
+the hypotheses of Lemma~\ref{rank} hold on a smooth dense open of
+\(Z\). This use of restriction avoids having to find new equations
+for its singular strata.
+
+Fix \(y_0\) in the set of retained presentations on \(Z\), if
+nonempty. In the nonzero case (9) makes \(\lambda\) regular on
+all of \(Z\) and its values at the retained points are rational
+of logarithmic height at most \(32rNT\) by the derivative bounds.
+Here \(h(a/b)=\log\max(|a|,|b|)\) in lowest terms.
+In the notation of Section 3.1 the ratios of the \(f\)-values
+and of the \(g\)-values at any two retained points therefore have
+height at most \(128rNT+2\log2\le130rNT\), by (7) or by
+constancy. We used \(h(1-x)\le h(x)+\log 2\). This bound does
+not require a height estimate for the basis of \(\ker D_Z\).
+
+\paragraph{Packing in a fixed group.}
+For a positive rational \(x\) let \(\mathcal L(x)\) be the vector
+of logarithms of absolute values over all rational places, normalized
+by \(|p|_p=1/p\). Its norm, half the \(\ell^1\) norm, is \(h(x)\).
+For a pair of vectors take the maximum of the two norms.
+Consider
+\[
+ b(t)=\big(\mathcal L(M_u(t)/f(t)),\ \mathcal L(M_v(t)/g(t))\big).
+\]
+By (6) these vectors lie in a space of dimension at most \(2n\)
+generated by the vectors of the fixed \(z_i(y_0)\) in the two
+positions. Split the heights into dyadic shells
+\(H\le\log c<2H\), starting with \(H=2^{16}rNT\). There are
+at most \(T^2\) shells since
+\(\log c=h(M_u)\le n\exp(\max_i L_i)\max_i L_i\).
+
+Both preceding ratio heights are below \(H/100\). On each shell the differences \(b(t)-b(t')\)
+have norm at most \(5H\) by the triangle inequality and
+\(h(M_u)=h(M_v)=\log c\). If the norm is at most \(H/3\), the ratios
+\(r_1=M_u(t)/M_u(t')\) and \(r_2=M_v(t)/M_v(t')\) have heights
+at most \(0.35H\). For distinct triples we have \(r_1\ne r_2\)
+since both pairs sum to one. Write \(r_1=p/q,\ r_2=w/z\) in lowest terms with positive entries. Then
+\[
+ M_u(t')=\frac{1-r_2}{r_1-r_2}=\frac{q(z-w)}{pz-wq}.
+\]
+The reduced denominator divides the nonzero difference \(pz-wq\).
+Since both products are positive,
+\[
+  H\le h(M_u(t'))\le\log|pz-wq|\le h(r_1)+h(r_2)\le0.7H,
+\]
+a contradiction. Choose one representative of each distinct triple.
+The open balls of radius \(H/6\) about their vectors are disjoint
+and contained in a ball of radius \(5H+H/6\) about one of them.
+Comparing volumes gives at most \(31^{2n}\) triples per shell.
+In dimension zero there is at most one by the same separation.
+Thus each component contributes at most \(T^3\) triples since \(31^{2n}\le T\).
+
+\paragraph{Total complexity.}
+After choosing one of at most \(2^N\) coordinate minors, the
+interpolation branch has at most \(T^{12N}\) continuations.
+For the exceptional locus there are at most \(1+(r+1)^N\)
+choices before taking components and at most \(D^N T^3\)
+triples per choice. Thus there are at most \(T^{16N}\)
+continuations or terminal triples per stage. No equation from a
+terminal branch is carried to the next stage. There are at most
+\(N\) stages, with a final factor at most \(D^N\) for isolated
+points. Since \(T^{16N^2}D^N\le T^{32N^2}\), this proves
+Theorem~\ref{variable}.
+\end{proof}
+
+\section{Counting}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use the preliminary bound \cite[\S2, (3)]{Count}
+\[
+      \log v_p(abc)\le 3U\quad(p\mid abc),\qquad \log\log c\le4U.
+\]
+Let \(K\) be the constant of \cite[Theorem 2]{Count}. For any fixed
+prime \(p\) there are at most \(\exp(O(\log U+U/Y))\) triples
+with \(v_p(abc)\ge\exp(KY)\) and \(\log\log c\ge 2KY\).
+
+Take \(T_0=C Y\) with \(C>2K\) an absolute constant to be fixed.
+Put \(d=\lfloor(U/Y)^{1/3}\rfloor\).
+Call a prime large in exponent if \(v_p(abc)\ge\exp(KY)\).
+If there are more than \(d\) such primes, one is at most
+\(\exp(U/(d+1))\). Summing the repeated-prime estimate over these
+possibilities costs at most
+\[
+O\left(U^{2/3}Y^{1/3}\right)
+\]
+in the logarithm of two plus the count.
+
+For \(k\le d\) primes large in exponent, use the primes themselves
+as the first \(k\) coordinates and the remaining parts of
+\(a,b,c\) as three further bases. The other coordinates are the
+exponents in \(a/c,b/c\). For each prime the pair is
+\((e_p,0),(0,e_p)\) or \((-e_p,-e_p)\) with \(e_p=v_p(abc)\).
+The remaining bases have exponents in \(\{-1,0,1\}\).
+Thus \(n=k+3,\ N=3n\) and (1) holds. Use \(L_i=4U\) for the primes and the exponents and
+\(L_i=U\exp(KY)\) for the three remaining bases.
+Indeed the nonzero exponents have logarithm of absolute value at most \(3U\), the primes
+at most \(U\), and each remaining part at most \(U\exp(KY)\) in
+logarithm by the radical bound. Therefore
+\[
+     \log T \ll N\log U+Y\ll Y,\qquad
+                   N^2\log T\ll U^{2/3}Y^{1/3}.
+\]
+The constants are independent of \(C\).
+Choose \(C\) so large that \(\log(2^{16}rNT)<CY\) in this range.
+By Theorem~\ref{variable} the logarithm of two plus this count
+is at most \(O(N^2\log T)\) for each \(k\). Summing over \(k\)
+adds \(O(\log U)\), proving the claim.
+\end{proof}
+
+\section{An example with dependent bases}
+
+The fixed group in (6) can be nontrivial. Fix a positive integer \(C\).
+Take the five bases \(x,2x,x+C,3(x+C),C\) and exponent vectors
+\[
+             (1-i,i,0,0,-1),\qquad (0,0,1-j,j,-1).
+\]
+Thus \(M_u=2^i x/C\) and \(M_v=3^j(1+x/C)\).
+On this family, even as \(i,j\) vary, the centered functions at a
+point with first coordinate \(x_0\) are
+\[
+          E_u=x/x_0,\qquad E_v=(x+C)/(x_0+C).
+\]
+Indeed the constant factors in the bases disappear on division by
+their values at the center. Hence the two restricted columns are
+proportional with \(\lambda=x_0/(x_0+C)\).
+
+At \(C=91\), the choices \((x,i,j)=(26,1,-1),(14,2,-1)\)
+give the triples \((4,3,7)\) and \((8,5,13)\). In (7) the two values
+of \(\lambda\) are \(2/9\) and \(2/15\). They recover the ratios
+\(13/7\) and \(39/35\) for the frozen monomials. The first actual
+ratio is \(13/14\), the extra factor \(1/2\) coming from
+the change in \(i\). Formula (6) keeps track of that factor in the
+packing step. Both examples lie below the cutoff of Theorem~\ref{variable}.
+
+\section*{Scope of verification}
+
+The Lean file \texttt{CenteredJets.lean} proves a derivative rank
+theorem for a family of derivations with a specified field of constants.
+It also checks algebraic identities for differentiating in the center,
+the affine slope and ratio identities, separation by the reduced
+denominator and numerical inequalities for the
+monomial box. The arithmetic tests in \texttt{centered\_jets.py}
+check finite instances. The descent, the geometric applications and
+the count are written proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{BD}
+A. Bostan and P. Dumas,
+\href{https://arxiv.org/pdf/1301.6598\#page=4}{\emph{Wronskians and linear independence}},
+arXiv:1301.6598, Theorem 3.
+\bibitem{Count}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/f266704153e5f76b0fac2c116b19837b3a0c1e5c/papers/counting-large-triples.pdf}{\emph{Counting large primitive triples with bounded radical}},
+Research Note 29, 2026, \S2 and Theorem 2.
+\end{thebibliography}
+\end{document}

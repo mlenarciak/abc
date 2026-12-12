@@ -75,7 +75,10 @@ def main():
                  "two_side_powers", "stepped_grid_test",
                  "resonance_transfer_check", "resonance_minorant_check",
                  "fermat_base_bound", "simultaneous_order_product",
-                 "fixed_exponent_count")
+                 "fixed_exponent_count",
+                 "character_jet_interpolation",
+                 "linear_coefficient_bound",
+                 "centered_jets")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],
