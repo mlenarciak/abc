@@ -1329,4 +1329,10 @@ nonunit chart (1, 5) precision 25600 monomials 15 max depth 4 max terms 97
 nonunit chart (2, 7) precision 204800 monomials 15 max depth 4 max terms 195
 nonunit chart (3, 11) precision 691200 monomials 15 max depth 4 max terms 292
 
-All 148 arithmetic checks passed.
+[neighbor_orders]
+PASS 4350 odd Pell powers
+PASS 24310 pairs of rational quotients
+PASS 46 square divisors including 4 composites and 125912 signed common divisor tests
+PASS 768 large square controls and 282 counterexamples after dropping the cofactor condition
+
+All 149 arithmetic checks passed.

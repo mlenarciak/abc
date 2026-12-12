@@ -82,7 +82,8 @@ def main():
                  "mean_power_products",
                  "largest_prime_binary",
                  "primitive_progressions",
-                 "centered_deformation")
+                 "centered_deformation",
+                 "neighbor_orders")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

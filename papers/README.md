@@ -26,6 +26,8 @@ Paper 34 gives two bounds for rational primes below primitive divisors in number
 
 Paper 35 bounds the logarithm of the number of large triples by $O(U^{3/4}(\log U)^{1/4})$ at the cutoff from Paper 31. See Section 3 for the local estimate when a Jacobian is divisible by the chosen prime.
 
+Paper 36 bounds the index of a common divisor of $p\pm1$ and $Q\pm1$ when $p^2$ divides the benchmark value and $Q>1$ divides its predecessor. The Lean proof includes the Pell descent and both independent signs.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -63,6 +65,7 @@ Paper 35 bounds the logarithm of the number of large triples by $O(U^{3/4}(\log 
 | 33 | [The contribution of large primes in binary recurrences](largest-prime-binary.pdf) | [TeX](largest-prime-binary.tex) | [129](../proofs/129-largest-prime-binary.md) |
 | 34 | [Large rational primes below primitive divisors in number fields](rational-primes-below-primitive-divisors.pdf) | [TeX](rational-primes-below-primitive-divisors.tex) | [130](../proofs/130-rational-primes-below-primitive-divisors.md) |
 | 35 | [Counting large triples by local deformation](counting-triples-by-local-deformation.pdf) | [TeX](counting-triples-by-local-deformation.tex) | [131](../proofs/131-counting-triples-by-local-deformation.md) |
+| 36 | [Common divisors of signed neighbors of square divisors](signed-neighbors-of-square-divisors.pdf) | [TeX](signed-neighbors-of-square-divisors.tex) | [132](../proofs/132-signed-neighbors-of-square-divisors.md) |
 
 ## Rebuild
 

@@ -185,6 +185,8 @@ globs = [
   "FrobeniusShortRelation",
   "PrimitiveProgressions",
   "CenteredDeformation",
+  "PellQuotient",
+  "NeighborOrders",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

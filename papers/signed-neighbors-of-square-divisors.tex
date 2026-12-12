@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Common divisors of signed neighbors of square divisors},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SIGNED NEIGHBORS OF SQUARE DIVISORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 36 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Common divisors of signed neighbors\\[3pt]of square divisors}
+
+\begin{abstract}
+Let $mp^2=1+169\cdot29^{2n}$ and take any divisor $Q>1$ of
+$169\cdot29^{2n}$. If $p^4\ge29^{3n}$, the index of the common
+divisor $\gcd(p\pm1,Q\pm1)$ in $p\pm1$ is at least a constant
+times $29^{n/16}$. The signs are independent and $p$ need not be
+prime. We construct a short multiple of a power of $29$ and analyze
+the case where it vanishes. A separate descent on a negative Pell
+equation excludes an exceptional cofactor. We give an example
+showing why that exclusion matters.
+\end{abstract}
+
+\section{The restriction on a square divisor}
+
+Let $n\ge1$ and put $x=29^n$ and $F_n=1+169x^2$. All divisors
+and indices in the statements below are positive integers.
+For $p\ge2$ with $p^2\mid F_n$, write $F_n=mp^2$.
+
+\begin{theorem}\label{main}
+Let $Q=13^a29^j>1$, with $0\le a\le2$ and $0\le j\le2n$.
+Take $\epsilon,\sigma\in\{1,-1\}$ independently and put
+\[
+  D=\gcd(p-\epsilon,Q-\sigma),\qquad t=\frac{p-\epsilon}{D}.
+\]
+Then
+\[
+                       p\le10^4 mt^4 .                          \tag{1}
+\]
+In particular, if $p^4\ge x^3$, then
+\[
+       29^n\le (170\cdot10^4)^4 t^{16},
+       \qquad t\ge(170\cdot10^4)^{-1/4}29^{n/16}.               \tag{2}
+\]
+\end{theorem}
+
+For instance, take any divisor $d>1$ of either neighbor $p-\epsilon$
+whose index $(p-\epsilon)/d$ is less than the right side of the
+lower bound in (2). Under its size hypothesis, neither $1$ nor
+$-1$ occurs among $29^j\bmod d$ for $1\le j\le2n$. If $d$ is
+coprime to $29$, the order of $29$ modulo $d$ therefore exceeds
+$2n$. The same exclusions apply to $13\cdot29^j$ and
+$169\cdot29^j$, including $j=0$. Indeed any such congruence would
+give $d\mid D$ and $t\le(p-\epsilon)/d$.
+
+The benchmark in this series takes $n=227+256i$ for $i\ge0$ and
+asks for finiteness of the indices with a prime $p$ satisfying
+the square and size conditions. Theorem~\ref{main} is a necessary
+condition. It leaves open the case where every index $t$ in (2)
+is large.
+
+\section{A bound for two factors}
+
+\begin{lem}\label{sign}
+Let $Q>1$, $Y\ge1$, $p\ge2$ and $m\ge10$ satisfy $mp^2=1+QY$.
+Suppose
+\[
+       m\ne1+Y,\qquad T\mid Q,\quad T\mid Y,\qquad
+                   \min(Q,Y)\le169 T                              \tag{3}
+\]
+for a positive integer $T$. Then (1) holds for any common divisor
+$D$ of $p-\epsilon$ and $Q-\sigma$, with $t=(p-\epsilon)/D$.
+\end{lem}
+
+\begin{proof}
+Suppose $p>10^4 mt^4$, so $D>9000mt^3$. Absorb the second sign
+by setting
+\[
+  d=\sigma D,\quad q=\sigma Q,\quad y=\sigma Y,\quad e=\sigma\epsilon.
+\]
+There are positive integers $h,l$ with
+\[
+ q=1+dh,\qquad y=m-1+dl,\qquad m(td+e)^2=1+qy.                     \tag{4}
+\]
+Indeed $q\equiv1\bmod D$ and $p^2\equiv1\bmod D$ imply the two
+divisibilities. We have $h=(Q-\sigma)/D>0$.
+The integer $l=(Y-\sigma(m-1))/D$ is greater than $-1$ since $D>m$.
+A zero value would violate (3).
+
+We will use
+\[
+           W=mt^2+hl-2et(h+l).
+\]
+Direct expansion of (4) gives
+\[
+    d^2W=q(2y+1-m-2etd)-y(1+2etd).
+\]
+As $d$ is coprime to $q$, we have $T\mid W$.
+To bound its size, note that $D\le Q+1$, $D\le Y+m$ and
+\[
+  D^2 hl\le (Q+1)(Y+m)\le4 QY <4mp^2\le16mt^2D^2.
+\]
+Here $Y\ge D-m>m$ and $p\le 2tD$.
+Thus $h+l\le hl+1\le17mt^2$ and
+\[
+              |W|\le 51mt^3<(D-m)/169\le T .
+\]
+This forces $W=0$. Positivity gives $e=1$.
+
+Set $k=mt^2-hl$. Equations (4) yield
+\[
+ \begin{aligned}
+ dk&=h(m-1)+l-2mt,\\
+ qk&=m(h-t)^2-h^2,\qquad yk=(mt-l)^2-mt^2.
+ \end{aligned}\tag{5}
+\]
+The first follows by expanding and canceling $d$. For the next
+two multiply the first by $h$ or $l$ and use (4).
+
+We have $k\ne0$. Otherwise $W=0$ gives $hl=mt^2$ and $h+l=mt$,
+hence $mt(h-t)=h^2$. The middle identity in (5) gives
+$m(h-t)^2=h^2$. Consequently $h=2t$ and $m=4$, impossible.
+Now $|q|\ge Dh-1>4mt^2h$. If $h\le 2t$ then
+$|qk|\le(m+4)t^2<|q|$, also impossible. Therefore $h>2t$.
+Since $(h-2t)(l-2t)=(4-m)t^2<0$, we have $l<2t$.
+The middle identity of (5) gives $|qk|<mh^2$, so
+\[
+                      4t^2|k|<h .
+\]
+Finally $W=0$ gives $2h(l-t)=2tl-k$. The absolute value on the
+right is less than $2h$ since $2tl<4t^2<h$ and $|k|<h$. Hence
+$l=t$ and $k=2t^2$. The last identity of (5) becomes
+$2y=(m-1)^2-m$, impossible by parity.
+\end{proof}
+
+\section{Excluding the exceptional cofactor}
+
+\begin{lem}\label{pell}
+If $mp^2=1+X^2$ with $X=13\cdot29^n$ and $n\ge1$, there is no
+solution of $mw^2=1+z^2$ in positive integers with $z<X$.
+\end{lem}
+\begin{proof}
+We include the argument for the support $\{13,29\}$ from
+\href{https://github.com/mlenarciak/abc/blob/04f5efa1130397f2912e020b46fb6c7316afda51/proofs/12-supported-pell-units.md}{Note 12},
+working directly over $\Z[\sqrt m]$. Consecutive squares show that
+$m$ is nonsquare. Choose the smallest unit $\theta>1$ of norm $-1$
+in this ring. Such units have two positive coefficients and are
+discrete above $1$, as the conjugate is the negative reciprocal.
+There is no unit $\eta$ of norm $1$ with $1<\eta<\theta$, since then
+$\theta/\eta$ would contradict minimality. Dividing by powers of
+$\theta$ now shows that $X+p\sqrt m$ is an odd power of $\theta$.
+A solution with $z<X$ would make this power greater than one.
+
+Choose an odd prime $r=2i+1$ dividing the exponent. Then
+\[
+ X+p\sqrt m=(v+w\sqrt m)^r,\quad v,w>0,\quad v^2-mw^2=-1 .
+\]
+The rational coordinate of $(v+w\sqrt m)^{2j+1}$ is $vR_j$ with
+\[
+ R_0=1,\quad R_1=4v^2+3,\quad R_{j+2}=(4v^2+2)R_{j+1}-R_j ,
+\]
+using the trace and norm of $(v+w\sqrt m)^2$. Hence
+$R_j\equiv2j+1\bmod 4v^2$. The differences start above two and
+increase, so $R_i>r$. Since $R_i\mid X$ we have $R_i\equiv1\bmod4$
+and $r\equiv1\bmod4$.
+
+If $r\mid R_i$ then $0\equiv X\equiv v^r\bmod r$ by the binomial
+theorem. Thus $r\mid v$ and $R_i\equiv r\bmod r^2$. In all cases a
+prime $q\ne r$ divides $R_i$, and $q\nmid v$ by the recurrence
+congruence. As $mp^2\equiv1\bmod q$, take a square root of $m$
+in $\F_q$. The ratio of the two images of $v\pm w\sqrt m$ has
+$r$-th power $-1$ and differs from $-1$ because $q\nmid2v$.
+Their product is $-1$, so the ratio has order $2r$. Now $r$ must
+be an odd prime divisor of $12$ or $28$, contradicting
+$r\equiv1\bmod4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $F_n\equiv2\bmod24$, we have $\gcd(p,6)=1$, $p^2\equiv1\bmod24$
+and $m\equiv2\bmod24$. Lemma~\ref{pell} with $z=w=1$ rules out
+$m=2$, so $m\ge26$. Take
+\[
+      Y=13^{2-a}29^{2n-j},\qquad T=29^{\min(j,2n-j)} .
+\]
+If $m=1+Y$, then $Y\equiv1\bmod24$. The four products of the
+powers of $13$ and $29$ with exponents zero or one are distinct
+modulo $24$, and both bases square to one. Hence $Y$ is a square
+$z^2$, with $z<13x$ since $Q>1$. This contradicts
+Lemma~\ref{pell} with $w=1$.
+
+Both factors $Q,Y$ are divisible by $T$. The one with the smaller
+exponent of $29$ is at most $169T$. Lemma~\ref{sign} gives (1).
+Now $p^3\le10^4 F_n t^4\le170\cdot10^4 x^2t^4$.
+Under $p^4\ge x^3$, raise the last bound to the fourth power and
+use $x^9\le p^{12}$ to obtain (2).
+\end{proof}
+
+\section{Why the exclusion is needed}
+
+For odd $r\ge3$ let $X+p\sqrt{10}=(3+\sqrt{10})^r$. Then
+$3\mid X$ by expansion. Take $m=10$, $Y=9$, $Q=X^2/9$ and $T=1$.
+All the hypotheses of Lemma~\ref{sign} hold except $m\ne1+Y$.
+Since
+\[
+                9(Q-1)=10(p-1)(p+1),
+\]
+the index for either sign of $\epsilon$ and $\sigma=1$ divides $9$.
+But $p$ grows without bound, so (1) fails for all sufficiently
+large odd $r$.
+
+\paragraph{Verification.}
+The Lean module \texttt{PellQuotient} proves the descent over $m$
+using the odd Lucas obstruction in \texttt{GaussianPellTower}.
+In \texttt{NeighborOrders}, the theorems \texttt{signed\_divisor},
+\texttt{neighbor\_bound} and \texttt{benchmark\_index} prove
+Lemma~\ref{sign} and the two inequalities (1) and (2) in their
+integer forms for any common divisor. The order interpretation
+and the example above are written consequences. The accompanying
+script \texttt{neighbor\_orders.py} tests the identities, including
+the effect of removing the cofactor exclusion.
+\end{document}
