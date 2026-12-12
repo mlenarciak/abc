@@ -438,6 +438,9 @@ PASS 25 moving covers, 66 norm supports, 32 separable reductions and zero-branch
 [trinomial_precision]
 PASS [root fields, finite places, cyclotomic norms, arch roots, contact orders] [19, 51, 46, 168, 86]
 
+[trinomial_kummer]
+PASS 30 covers, 48 Kummer branches, 72 contact supports, 30 fields, 2 repeated primes, 4 mixed branches, 3 cases gcd(m,g)>1
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -1132,4 +1135,8 @@ PASS strip B ((1, 0), (0, 1)) r q 2 2 labels 2 rank 120 tested 316 y_max 7
 PASS strip B ((1, 1), (0, 2)) r q 2 2 labels 3 rank 308 tested 536 y_max 7
 PASS 17 grids, combined rows = 1661
 
-All 124 arithmetic checks passed.
+[projective_kummer]
+PASS 3120 rank-two samples with nonzero reductions
+PASS exact logarithmic margin > 0.00004, inputs 23 largest c in bits 16906
+
+All 126 arithmetic checks passed.
