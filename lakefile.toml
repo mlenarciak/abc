@@ -126,6 +126,8 @@ globs = [
   "MovingJetMass",
   "GaussianAllocation",
   "ShortProgressions",
+  "EllipticMean",
+  "PowerProgressions",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

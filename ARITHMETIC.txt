@@ -915,4 +915,16 @@ Progression content tests 2980
 Moving-power columns 240 positions 49840
 Reciprocal and translated trace controls 141
 
-All 102 arithmetic checks passed.
+[mean_elliptic_gcd]
+strong divisibility 62410 projective translations 27360
+interpolation rows 132 evaluations 3700 zeros 549
+visits 24288 with a pole 893 with long levels 4590 nontrivial products at nonzeros 2374
+block and exception tests 61440
+quartic transfer 128
+
+[power_progressions]
+order comparisons 81842 excluded 26451 boundaries 939
+finite field norms 595 Newton identities 24665 forced zero traces 6007
+actual power divisors 1138 resultant pairs 27153 weight sums 7920
+
+All 104 arithmetic checks passed.

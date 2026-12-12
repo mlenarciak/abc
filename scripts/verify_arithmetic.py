@@ -57,7 +57,8 @@ def main():
                  "endpoint_squareclasses", "two_norms", "fixed_twist_support", "band_mass",
                  "cofactor_lifting", "twisted_half_height", "pasten_square_obstruction", "pasten_odd_full",
                  "two_coordinate_cover", "exterior_norm", "moving_jet_mass",
-                 "gaussian_allocation", "short_progressions")
+                 "gaussian_allocation", "short_progressions", "mean_elliptic_gcd",
+                 "power_progressions")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
