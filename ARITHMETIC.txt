@@ -1354,4 +1354,10 @@ PASS 27099 checks including 14071 with integral scaled cubic ratio
 PASS 6 indices with a composite square divisor tested
 PASS 430 Pell checks including 331 large common divisors, up to 77 digits
 
-All 152 arithmetic checks passed.
+[two_divisibilities]
+PASS square class controls 9350
+PASS complementary divisibilities and nontrivial upper half cases 18374 6891
+PASS multiplicity triples and surviving equal indices 152525 8
+PASS full column rank tests 24 and one rank drop by one
+
+All 153 arithmetic checks passed.

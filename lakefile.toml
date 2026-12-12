@@ -191,6 +191,7 @@ globs = [
   "PrimeSumset",
   "SquarefreeReturn",
   "MidpointIndex",
+  "TwoDivisibilities",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

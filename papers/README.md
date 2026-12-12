@@ -32,6 +32,8 @@ Paper 37 controls prime powers using the size of the prime and the residue order
 
 Paper 38 raises the signed index exponent of Paper 36 from $1/16$ to $1/4$ up to the midpoint. It allows moving rational coefficients with explicit dependence on their size. The key integer is in (10).
 
+Paper 39 gives an ineffective exponent $13/60$ over the full range of divisors for fixed rational shifts. A limiting polynomial survives the two multiplicity constraints at one parameter. Section 7 rules out extending it to first order.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -72,6 +74,7 @@ Paper 38 raises the signed index exponent of Paper 36 from $1/16$ to $1/4$ up to
 | 36 | [Common divisors of signed neighbors of square divisors](signed-neighbors-of-square-divisors.pdf) | [TeX](signed-neighbors-of-square-divisors.tex) | [132](../proofs/132-signed-neighbors-of-square-divisors.md) |
 | 37 | [Orders and progressions for prime powers in shifted geometric sequences](orders-and-progressions.pdf) | [TeX](orders-and-progressions.tex) | [133](../proofs/133-orders-and-progressions.md) |
 | 38 | [Rational residues at square divisors up to the midpoint](midpoint-index.pdf) | [TeX](midpoint-index.tex) | [134](../proofs/134-midpoint-index.md) |
+| 39 | [Two divisibilities at moving square divisors](two-divisibilities.pdf) | [TeX](two-divisibilities.tex) | [135](../proofs/135-two-divisibilities.md) |
 
 ## Rebuild
 
