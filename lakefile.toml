@@ -130,6 +130,8 @@ globs = [
   "PowerProgressions",
   "HermitianOrbit",
   "PowerGrid",
+  "SparseCounts",
+  "UniformDigits",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

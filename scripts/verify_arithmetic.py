@@ -58,7 +58,8 @@ def main():
                  "cofactor_lifting", "twisted_half_height", "pasten_square_obstruction", "pasten_odd_full",
                  "two_coordinate_cover", "exterior_norm", "moving_jet_mass",
                  "gaussian_allocation", "short_progressions", "mean_elliptic_gcd",
-                 "power_progressions", "hermitian_orbit", "power_grid")
+                 "power_progressions", "hermitian_orbit", "power_grid",
+                 "sparse_counts", "uniform_digits")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
