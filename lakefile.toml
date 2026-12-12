@@ -149,6 +149,8 @@ globs = [
   "TrinomialDiscriminant",
   "TrinomialParameters",
   "TrinomialMoving",
+  "BinaryProbeRelations",
+  "MixedRows",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

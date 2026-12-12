@@ -435,6 +435,9 @@ PASS 100 covers, 252 contacts, n=85 polynomial and three local double roots
 [trinomial_moving]
 PASS 25 moving covers, 66 norm supports, 32 separable reductions and zero-branch lifts, 116 local cyclotomic valuations
 
+[trinomial_precision]
+PASS [root fields, finite places, cyclotomic norms, arch roots, contact orders] [19, 51, 46, 168, 86]
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -1108,4 +1111,25 @@ PASS 159 parameter sets, largest degree uses 79663 bits
 (2, 2, 5) binary grid size, polynomial and joint ranks: (3784, 85, 100)
 (1, 4, 2) binary grid size, polynomial and joint ranks: (345, 70, 80)
 
-All 122 arithmetic checks passed.
+[trinomial_binary_grid]
+PASS mixed B ((1,),) r q 2 2 labels 1 rank 10 tested 15 y_max 3
+PASS mixed B ((2,),) r q 2 2 labels 2 rank 26 tested 30 y_max 4
+PASS mixed B ((3,),) r q 2 2 labels 3 rank 48 tested 50 y_max 4
+PASS mixed B ((5,),) r q 2 2 labels 5 rank 124 tested 124 y_max 4
+PASS mixed B ((7,),) r q 2 2 labels 5 rank 124 tested 158 y_max 5
+PASS mixed B ((1, 0), (0, 1)) r q 2 2 labels 2 rank 32 tested 164 y_max 3
+PASS mixed B ((1, 1), (0, 2)) r q 2 2 labels 3 rank 56 tested 174 y_max 3
+PASS mixed B ((2, 1), (0, 2)) r q 2 2 labels 4 rank 90 tested 158 y_max 3
+PASS mixed B ((2, 1), (0, 3)) r q 2 2 labels 5 rank 136 tested 170 y_max 3
+PASS mixed B ((3, 1), (0, 2)) r q 2 2 labels 6 rank 196 tested 248 y_max 3
+PASS mixed B ((1,),) r q 3 2 labels 2 rank 56 tested 95 y_max 5
+PASS mixed B ((2,),) r q 2 3 labels 2 rank 45 tested 53 y_max 5
+PASS 12 mixed grids, total rows = 943
+PASS strip B ((1,),) r q 2 2 labels 1 rank 20 tested 20 y_max 7
+PASS strip B ((2,),) r q 2 2 labels 2 rank 70 tested 74 y_max 10
+PASS strip B ((3,),) r q 2 2 labels 3 rank 200 tested 203 y_max 10
+PASS strip B ((1, 0), (0, 1)) r q 2 2 labels 2 rank 120 tested 316 y_max 7
+PASS strip B ((1, 1), (0, 2)) r q 2 2 labels 3 rank 308 tested 536 y_max 7
+PASS 17 grids, combined rows = 1661
+
+All 124 arithmetic checks passed.

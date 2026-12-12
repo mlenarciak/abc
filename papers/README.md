@@ -8,7 +8,7 @@ Paper 17 proves a lower bound for the covolume of a lattice of logarithms. It ap
 
 Paper 18 studies the leading constant in a bound for the double logarithm of the largest term in an integer abc triple and the exponents required to approach that constant.
 
-Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate.
+Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate. Paper 20 gives a growing exponent and a discriminant estimate with explicit conditions on the degree, the number of units and the allowed primes.
 
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
@@ -31,6 +31,7 @@ Paper 19 uses trinomials with controlled discriminants to bound the squarefree p
 | 17 | [Squarefree parts of sums of two squares with fixed prime support](squarefree-parts-of-two-squares.pdf) | [TeX](squarefree-parts-of-two-squares.tex) | [113](../proofs/113-squarefree-parts-of-two-squares.md) |
 | 18 | [Small radicals and large exponents in abc triples](small-radicals-large-exponents.pdf) | [TeX](small-radicals-large-exponents.tex) | [114](../proofs/114-small-radicals-large-exponents.md) |
 | 19 | [Squarefree parts of sums and differences of supported integers](trinomial-covers-and-squarefree-parts.pdf) | [TeX](trinomial-covers-and-squarefree-parts.tex) | [115](../proofs/115-trinomial-covers-and-squarefree-parts.md) |
+| 20 | [Squarefree parts with a growing exponent](squarefree-parts-with-a-growing-exponent.pdf) | [TeX](squarefree-parts-with-a-growing-exponent.tex) | [116](../proofs/116-squarefree-parts-with-a-growing-exponent.md) |
 
 ## Rebuild
 
