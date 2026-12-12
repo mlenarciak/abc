@@ -91,7 +91,10 @@ def main():
                  "separated_algebraic_series",
                  "multiscale_transport", "algebraic_transport_jets",
                  "sparse_power_saving", "two_three_squares",
-                 "corner_paths")
+                 "corner_paths",
+                 "grid_families",
+                 "almost_sparse_units", "sparse_approximation",
+                 "contact_polygon")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

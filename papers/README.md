@@ -48,6 +48,12 @@ Paper 45 gives the seven integer exponent pairs for which $1+2^m+3^n$ is a ratio
 
 Paper 46 allows different prime bases and arbitrarily separated growth rates. It gives a divisor estimate for quotients of bounded sums of rational units, and a divisibility result under additional conditions on an algebraic equation for the cofactor.
 
+Paper 47 bounds how many affine families are needed to describe all rational roots on a power grid. The bound is uniform over integer bases. For divisors this gives a computable bound on the number of exceptions under a fixed digit and degree budget.
+
+Paper 48 allows sums of almost units. It determines the distribution of prime factors over places of finite extensions in a field of rational sequences. It also bounds approximation to a square divisor at fixed places and modulo moving integers.
+
+Paper 49 uses the degrees of the primary factors of a special fiber to test a proposed auxiliary equation at a moving prime. Its composite version also controls how many prime factors a divisor needs.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -96,6 +102,9 @@ Paper 46 allows different prime bases and arbitrarily separated growth rates. It
 | 44 | [Divisors with sparse numerators and denominators](sparse-divisors.pdf) | [TeX](sparse-divisors.tex) | [140](../proofs/140-sparse-divisors.md) |
 | 45 | [Rational squares from powers of two and three](two-three-squares.pdf) | [TeX](two-three-squares.tex) | [141](../proofs/141-two-three-squares.md) |
 | 46 | [Algebraic equations at a common place](paths-of-algebraic-branches.pdf) | [TeX](paths-of-algebraic-branches.tex) | [142](../proofs/142-paths-of-algebraic-branches.md) |
+| 47 | [Bounding the number of families on a power grid](counting-power-grid-families.pdf) | [TeX](counting-power-grid-families.tex) | [143](../proofs/143-counting-power-grid-families.md) |
+| 48 | [Divisors represented by sums of almost units](almost-units-and-moving-primes.pdf) | [TeX](almost-units-and-moving-primes.tex) | [144](../proofs/144-almost-units-and-moving-primes.md) |
+| 49 | [Moving primes and the degrees of special fibers](moving-primes-and-special-fibers.pdf) | [TeX](moving-primes-and-special-fibers.tex) | [145](../proofs/145-moving-primes-and-special-fibers.md) |
 
 ## Rebuild
 

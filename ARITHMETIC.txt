@@ -1420,4 +1420,26 @@ PASS signed concentration and degree surplus parameters
 PASS 140 discriminants after square substitution
 PASS 124 divisor alternatives
 
-All 161 arithmetic checks passed.
+[grid_families]
+check_ordered_paths PASS 32096
+check_root_interpolation PASS 9600
+check_stripping PASS (6000, 604)
+check_extreme_divisibility PASS 1595
+
+[almost_sparse_units]
+PASS normalized codimension 8688
+PASS exact denominator elimination 28
+PASS exact algebraic elimination 150
+PASS Gaussian order and slopes 65340
+
+[sparse_approximation]
+PASS exact Taylor quotient rank and signed weight 18
+PASS triangular translates and pole integrality 13500
+PASS normalized losses and shift margin 11475
+
+[contact_polygon]
+polygon profiles / lattice contacts PASS (800, 150877)
+repeated-fiber ideals / quotient dimensions PASS (23, 1254)
+interpolation / degree inequalities PASS (612, 1000)
+
+All 165 arithmetic checks passed.

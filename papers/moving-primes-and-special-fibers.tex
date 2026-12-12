@@ -1,0 +1,754 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Moving primes and the degrees of special fibers},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} MOVING PRIMES AND SPECIAL FIBERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 49 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Moving primes and the degrees of special fibers}
+
+\begin{abstract}
+Fix $\sigma>0$ and let $p\ge 29^{\sigma n}$ be a prime with $p^2\mid 1+169\cdot29^{2n}$. We give a necessary
+condition for a fixed equation $G(13\cdot29^n,p,Y)=0$ to have a rational
+solution. If $G$ is irreducible in the generic fiber, its fiber at
+$(\sqrt{-1},0)$ must have a primary factor of relative degree at least
+$(\ord_p(1+169\cdot29^{2n})/2)(\log_{29}p)/n-o(1)$. For example, for
+each $\eta>0$ only finitely many $n$ admit such a prime above
+$29^{(1/2+\eta)n}$ with $2p^2-1$ a square. We prove a quadratic
+inequality for composite divisors that keeps track of the primes
+assigned to each factor. The proof uses linear conditions on one
+auxiliary polynomial, with a separate monomial ideal for each factor.
+\end{abstract}
+
+\section{A test for an auxiliary equation}
+
+Write $i=\sqrt{-1}$, $q=29$, $\log=\log_{29}$ and
+\[
+             x=13q^n,\qquad F_n=1+x^2,\qquad n\in\Z_{\ge1}.
+\]
+Suppose $G\in\Q[U,T,Y]$ has $Y$-degree $d\ge1$ and is irreducible in
+$\Q(U,T)[Y]$. Assume $G(i,0,Y)$ is not the zero polynomial. In the
+homogenization in $Y$ of degree $d$, factor the fiber at $(i,0)$ over
+$\Q(i)$ into relatively prime powers of irreducible homogeneous forms.
+Let their degrees \emph{including multiplicity} be $f_1,\ldots,f_b$.
+A possible factor at infinity counts, and $\sum f_j=d$. Put $f_*=\max f_j$.
+
+\begin{theorem}\label{prime}
+For each $\sigma,\eta>0$, outside finitely many $n$ the following holds for
+every prime $p\ge q^{\sigma n}$ with $p^2\mid F_n$. If $G(x,p,Y)$ has a rational root,
+then
+\begin{equation}\label{primebound}
+          \frac{\ord_p F_n}{2}\frac{\log p}{n}
+                    \le \frac{f_*}{d}+\eta .
+\end{equation}
+For rational $\sigma,\eta>0$ the number of exceptional indices admits a
+computable upper bound. We give no bound here for their maximum.
+\end{theorem}
+
+\begin{cor}\label{square}
+Let $A\in\Q[U,T]$ be nonsquare in $\Q(U,T)$ and let
+$A(i,0)$ be a nonzero square in $\Q(i)$. For any fixed $\eta>0$ there
+are only finitely many $n$ for which $A(x,p)$ is a rational square at
+some prime $p$ with $p^2\mid F_n$ and $p\ge q^{(1/2+\eta)n}$.
+\end{cor}
+
+Indeed $Y^2-A$ gives $f_*=1$ and $d=2$, so use
+Theorem~\ref{prime} with $\eta/2$. For $A=2T^2-1$ the fiber has roots
+$i,-i$. The equation is nonvacuous since $n=3$, $p=5$ gives
+$F_3=100525141250$ and $2p^2-1=49$. The prime here is small. As a
+second example $Y^4+1-T$ is irreducible by Eisenstein at $T-1$,
+while $Y^4+1=(Y^2-i)(Y^2+i)$ over $\Q(i)$, giving the same upper
+threshold for fourth powers $p-1$.
+
+The benchmark range is $p^4\ge q^{3n}$. Here $\ord_pF_n=2$ for all
+sufficiently large $n$. An auxiliary equation admitting rational roots on
+an infinite such sequence must have $f_*/d\ge3/4$.
+A split quadratic already excludes the sequence, provided one can
+supply the auxiliary root. The divisibility $p^2\mid F_n$ by itself
+does not supply one.
+
+\section{Prime weights}
+
+We first treat $G$ monic in $Y$ with coefficients in $\Z[U,T]$.
+For $D\ge2$ with $D^2\mid F_n$ put
+\[
+ s=\frac{\log D}n,\qquad
+ \lambda_\ell=\frac{(\ord_\ell D)\log\ell}n,\qquad
+ \mu_\ell=\frac{(\ord_\ell F_n)\log\ell}n,\qquad
+ r_\ell=\frac{\mu_\ell}{\lambda_\ell}\quad(\ell\mid D,\ \ell\text{ prime}).
+\]
+In particular $\sum\lambda_\ell=s$, $\sum\mu_\ell\le2+O(1/n)$ and
+$r_\ell\ge2$. The following partition will be specified by fixed
+polynomial tests on $(x,D,y)$ where $G(x,D,y)=0$, $y\in\Q$.
+
+\begin{theorem}\label{many}
+There is a rule assigning each $\ell\mid D$ to one of the primary factors
+of degrees $f_j$. For any partition into sets $I_j$ allowed by this
+rule, put
+\begin{equation}\label{energy}
+ E_j=\sum_{\ell,h\in I_j}\lambda_\ell\lambda_h\min(r_\ell,r_h),
+ \qquad \mathcal E=\sum_{j=1}^b E_j/f_j .
+\end{equation}
+For every $\eta>0$, outside finitely many $n$ one has
+\begin{equation}\label{main}
+                     \mathcal E\le 2s/d+\eta .
+\end{equation}
+The number of exceptional indices is computably bounded for rational
+$\eta>0$.
+\end{theorem}
+
+When $D=p$ we have $\mathcal E=s^2\ord_p F_n/f_j$ for one $j$.
+Division by $s$ gives \eqref{primebound} for $s$ bounded away from zero.
+This accounts for the hypothesis $p\ge q^{\sigma n}$ in Theorem~\ref{prime}.
+
+One can use the number of distinct prime factors even with a
+nontrivial partition. Set $s_j=\sum_{\ell\in I_j}\lambda_\ell$ and
+$D_*=\sum_{j:I_j\ne\varnothing} f_j$. By Cauchy--Schwarz,
+\[
+      \frac{s^2}{D_*}\le\sum_j\frac{s_j^2}{f_j}
+             \le\frac{\mathcal E}2\le\frac sd+\frac{\eta}2 .
+\]
+Indeed $r_\ell\ge2$ in \eqref{energy}. Consequently
+$s\le D_*/d+o(1)$, since an excess of $\delta>0$ would force
+$\eta/2\ge\delta^2/d$. In particular, if $D$ has at most $r$ distinct
+prime divisors, one can bound $D_*$ by the sum of the $r$ largest
+primary degrees, using the whole list if $r\ge b$.
+
+\section{The cost of selecting one factor}
+
+Put $R=\Q[T,W]$. In the algebra
+\[
+  \mathcal A=R[U,Y]/(U^2+1-W,\ G(U,T,Y))
+\]
+the elements $U^eY^j$ with $0\le e<2$ and $0\le j<d$ form an $R$-basis
+by monic division. Eliminating $W$ and using generic irreducibility shows
+that $\mathcal A$ is a domain. With $\mathfrak m=(T,W)$, we have
+\[
+ \mathcal A/\mathfrak m\mathcal A
+  =\Q(i)[Y]/(G(i,0,Y))
+  \simeq\prod_{j=1}^b B_j,\qquad \dim_\Q B_j=2f_j.
+\]
+Use the Chinese remainder theorem to lift the coordinate idempotents to
+fixed $u_j\in\mathcal A$, taking the last lift so that $\sum u_j=1$
+exactly.
+
+\paragraph{Assignment rule.}
+Evaluate at $(U,T,W,Y)=(x,D,F_n,y)$. For every $\ell\mid D$, choose any
+$j$ with $\ord_\ell u_j(x,D,F_n,y)\le0$, using $\ord_\ell0=+\infty$.
+At least one exists by the sum identity. There is no need to specify a
+set of good primes.
+
+\begin{lem}\label{crt}
+Let $C\subset\Z_{\ge0}^2$ be finite and closed under decreasing either
+coordinate. Let $J\subset R$ be the ideal with monomial basis
+$T^aW^c$ for $(a,c)\notin C$. If $t\ge1$ exceeds $a+c$ on $C$, the
+condition
+\begin{equation}\label{projection}
+                         u_j^t Q\in J\mathcal A
+\end{equation}
+on $Q\in\mathcal A$ has codimension $2 f_j\# C$ over $\Q$.
+\end{lem}
+
+\begin{proof}
+Filter $\mathcal A/J\mathcal A$ by powers of $\mathfrak m$.
+Freeness gives a copy of $\mathcal A/\mathfrak m\mathcal A$ for each
+$(a,c)\in C$ in the graded part of degree $a+c$.
+On each such copy multiplication by $u_j$ is a projection of rank
+$2 f_j$. Thus the characteristic polynomial of multiplication by $u_j$
+on the quotient is
+\[
+                 Z^{(2d-2f_j)\# C}(Z-1)^{2f_j\# C}.
+\]
+Also $u_j(1-u_j)\in\mathfrak m\mathcal A$, so $u_j^t(1-u_j)^t=0$ on
+this quotient. The $t$th power therefore kills the generalized
+zero space and acts invertibly on the generalized one space.
+Its rank is $2 f_j\# C$, proving the claim also when $C$ is empty.
+\end{proof}
+
+\section{A finite count for the local conditions}
+
+\begin{lem}\label{count}
+Let $w_j,r_j$ be two lists of nonnegative reals, $1\le j\le m$.
+Write $\phi(r)=\sum_j w_j\min(r,r_j)$. The number of pairs of
+nonnegative integers $(a,c)$ satisfying $a+r_j c<\phi(r_j)$ for at
+least one $j$ with $r_j>0$ is at most
+\[
+       1+\sum_j w_j+\sum_j w_j r_j+
+                 \tfrac12\sum_{j,k}w_jw_k\min(r_j,r_k).
+\]
+\end{lem}
+
+\begin{proof}
+Order the $r_j$ decreasingly and write $r_{m+1}=0$,
+$\delta_j=r_j-r_{j+1}$, $X_j=w_1+\cdots+w_j$.
+For any $c\ge0$,
+\[
+  \phi(r_j)-r_j c=\sum_{k\ge j}\delta_k(X_k-c).
+\]
+Hence the largest positive part over $j$ is
+$\sum_k\delta_k(X_k-c)_+$ since the $X_k$ are increasing.
+Only $c<X_m$ can occur. Allowing one rounding unit per such row and
+using
+$\sum_{c\ge0,\ c\in\Z}(X-c)_+\le X+X^2/2$
+gives the bound by expanding $\sum_k\delta_k X_k$ and
+$\sum_k\delta_k X_k^2$. The empty list has no pairs.
+\end{proof}
+
+Choose a positive integer $L$, to be fixed independently of $n$.
+For the group $I_j$ set
+\[
+ \phi_j(r)=\frac{1}{f_j}\sum_{h\in I_j}\lambda_h\min(r,r_h).
+\]
+Take as $C_j$ all nonnegative integral pairs $(a,c)$ for which
+\[
+                    a+r_\ell c<L\phi_j(r_\ell)
+                    \quad\text{for some }\ell\in I_j .
+\]
+This is a decreasing set. Its coordinates are bounded respectively
+by $L\sum\mu_h/f_j$ and $L\sum\lambda_h/f_j$. Apply
+Lemma~\ref{count} with weights $L\lambda_h/f_j$ to get
+\begin{equation}\label{cost}
+    \sum_j 2 f_j\# C_j\le L^2\mathcal E+O_G(L).
+\end{equation}
+The constant is effective and independent of the number of primes.
+For example $s\le2$, $\sum\mu_h\le4$ give an error at most $2d+12L$.
+Take $t=6L+1$ and impose \eqref{projection} for every $j$ using
+its own ideal $J_j$.
+
+
+\section{Excluding a fixed curve}
+
+\begin{lem}\label{curves}
+Given a nonzero polynomial $H(U,T)\in\Q[U,T]$ and a fixed $\sigma>0$,
+only finitely many $n$ admit an integer $D\ge q^{\sigma n}$ with
+\[
+                    D^2\mid F_n,\qquad H(x,D)=0 .
+\]
+For rational $\sigma$ the number of such indices is computably bounded.
+\end{lem}
+
+\begin{proof}
+Clear denominators. A fixed nonzero coefficient of $H$ as a polynomial
+in $T$ vanishes for at most its $U$-degree many indices. At all other
+indices $H(x,T)$ is nonzero and its coefficients use at most a fixed
+computable number $L$ of signed powers of $q$, by expansion.
+A constant in $T$ gives no root. Otherwise the divisor corollary
+of \cite[\S9]{countgrid} applied with $\ell=h=1$, $u=0$ gives
+$\log\min(D,F_n/D)\le C n^{1-1/L}$ apart from a computably bounded
+number of indices. Since $F_n/D\ge D$, this leaves only
+$n\le(C/\sigma)^L$ in addition.
+\end{proof}
+
+There is also a short qualitative proof independent of \cite{countgrid}.
+Suppose there were infinitely many such indices. Take an irreducible
+factor of $H$ with positive $T$-degree $h$ that vanishes infinitely often.
+Write $n=e k+r$ with $e=h!$ and $0\le r<e$ fixed on a subsequence,
+$t=q^k$. For large complex $t$ the roots in $T$ are single-valued
+analytic functions there. Indeed the discriminant and leading
+coefficient have no zeros near infinity, and the substitution
+$U=13q^r t^e$ kills the monodromy around infinity.
+Choose one branch giving $D$ infinitely often. By a polynomial root
+bound it has at most a pole at infinity. Its expansion there has
+algebraic coefficients, since automorphisms of $\mathbb C$ over
+$\overline{\Q}$ permute the finite set of formal roots.
+Multiplying by $t^{-B}$ for a sufficiently large integer $B$ gives a
+convergent power series at zero in $1/t$. Along our sequence its
+values are rational and integral off $29$, of logarithmic height
+$O(\log t)$ since $D^2\le F_n$. The inputs are $S$-units for
+$S=\{\infty,29\}$ with height equal to their logarithmic decay.
+Corvaja--Zannier \cite[Theorem 1]{CZ} implies that the series is
+a polynomial over $\Q$, since a proper connected subgroup coset in
+one variable is a point.
+Thus both $D$ and $F_n/D^2$ are rational functions of $t$ taking
+integral values on an unbounded sequence of positive integers.
+Each must be a polynomial. In Euclidean division the polynomial part
+has bounded denominators on integers, whereas a nonzero proper part
+tends to zero without vanishing eventually. But
+$1+169 q^{2r}t^{2e}$ has no repeated roots, forcing $D$ constant,
+which contradicts $D\ge q^{\sigma n}$.
+
+\section{The auxiliary polynomial}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+Suppose $\mathcal E>2s/d+\eta$. As
+$\mathcal E\le s\sum_{\ell\mid D}\mu_\ell\le4s$, we have $s>\eta/4$.
+Set $A=\mathcal E-\eta/4$. Seek $Q$ in the span of the basis monomials
+\[
+       T^aW^c U^eY^j,\quad
+       sa+2c\le LA,\quad 0\le e<2,\quad 0\le j<d .
+\]
+Counting by the area of the triangle, or rounding both coordinates
+down, gives at least $d L^2 A^2/(2s)$ such monomials. Moreover
+\[
+  \frac{d A^2}{2s}-\mathcal E
+      =\frac{d}{2s}\left[\mathcal E(\mathcal E-2s/d-\eta/2)
+                                       +\eta^2/16\right]
+      \ge d\eta^2/64 .
+\]
+Choose $L$ effectively large in terms of $G,\eta$. Lemma~\ref{crt}
+and \eqref{cost} leave a nonzero solution to all the conditions
+\eqref{projection} simultaneously.
+
+All $C_j$ and the spanning sets of $Q$ lie in fixed finite boxes,
+since $s>\eta/4$ and $A\le 8$. For each possible list of sets that
+admits a solution, fix one by rational linear algebra, clearing its
+coefficients to integers. There are finitely many $Q$, effectively
+enumerable even if one includes sets never realized. Choose a common
+integer $B\ge1$ clearing denominators in the expressions of
+$u_j^t Q$ in the free basis over $R$. By \eqref{projection}, these
+expressions use only pairs outside $C_j$.
+
+Write $z=Q(x,D,F_n,y)$. By monicity $y\in\Z$ and the root bound gives
+$\log\max(1,|y|)\le C_G n$ for computable $C_G$. If $z\ne0$, its
+archimedean size satisfies
+\[
+        \log|z|\le n\big(LA+1+(d-1)C_G\big)+O_{L,G,\eta}(1).
+\]
+Here $\log x=n+\log13$ and $\log F_n\le2n+\log170$.
+At every $\ell\in I_j$, evaluate $B u_j^t Q$.
+Each monomial has order at least
+$L(\ord_\ell D)\phi_j(r_\ell)$ by the definition of $C_j$, and
+$\ord_\ell u_j\le0$. Thus
+\[
+ \log |z|\ge
+   nL\sum_j\sum_{\ell\in I_j}\lambda_\ell\phi_j(r_\ell)-\log B
+   =nL\mathcal E-\log B .
+\]
+Choose $L$ above also to ensure $L\eta/4>2+(d-1)C_G$.
+Then $z\ne0$ is impossible for effectively large $n$.
+
+If $z=0$, eliminate $W$ from $Q$ by $W=1+U^2$ and set
+\[
+                   H(U,T)=\operatorname{Res}_Y(G,Q).
+\]
+This polynomial is nonzero. The representative of $Q$ stays nonzero
+after the substitution since the even and odd powers of $U$ are
+independent over $\Q[T,1+U^2]$, and its $Y$-degree is less than $d$.
+Use irreducibility of $G$ over $\Q(U,T)$. But $H(x,D)=0$, so
+Lemma~\ref{curves}, with $\sigma=\eta/4$, bounds the number of indices
+for each polynomial on the finite list.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{prime}]
+For monic integral $G$, \eqref{main} with error $2\sigma\eta/d$
+gives \eqref{primebound} upon multiplying by $f_j/(2s)$, since
+$f_j\le d$ and $s\ge\sigma$. In general clear fixed denominators.
+Choose an integer $c$ with $a(U,T)=G(U,T,c)$ nonzero at $(i,0)$.
+By Lemma~\ref{curves} we may discard the indices with $a(x,p)=0$.
+Replace $Y$ by $c+1/Z$, multiply by $Z^d$, then replace $Z$ by
+$Y/a$ and multiply by $a^{d-1}$. The resulting polynomial is monic
+integral, generically irreducible and has the same primary degrees,
+since these projective changes of coordinate are invertible both
+generically and over the special point. A rational root $y$ of the
+original equation gives the rational root $a(x,p)/(y-c)$ of the new
+one. The monic case applies.
+\end{proof}
+
+\section{Products of consecutive integers}
+
+The cubic and higher degree tests can enforce several distinct prime
+factors in a divisor without an estimate for the size of the auxiliary
+root. Here is a family where all of the primary degrees equal one.
+
+\begin{cor}\label{classes}
+Fix a nonzero polynomial $P\in\Z[U]$ and a positive integer $d$.
+Suppose $D^2\mid F_n$, $D\ge2$ and some integer $y$ satisfies
+\[
+              \prod_{j=0}^{d-1}(y-j)=D P(x).
+\]
+If at most $r$ distinct primes divide $D$, then
+\[
+                   \frac{\log D}n\le\frac rd+o(1).
+\]
+More precisely, group the primes by the assignment in
+Theorem~\ref{many} and let $D_j$ be the product of the full prime
+powers of $D$ in group $j$. For $\ell\ge d$ dividing $D$, its group
+is the unique $j$ with $\ell\mid y-j$. Then
+\[
+        \sum_{j=0}^{d-1}
+            \left(\frac{\log D_j}n-\frac sd\right)^2
+                  \le\frac{s(1-s)}d+o(1).
+\]
+For every fixed positive rational error in either inequality, the
+number of exceptional indices admits a computable upper bound.
+\end{cor}
+
+\begin{proof}
+The equation is primitive and linear in $T$ before $T=D$ is substituted,
+so is irreducible in $\Q[U,T,Y]$, hence also over $\Q(U,T)$ as a
+polynomial in $Y$ by monicity. Use the lifts
+\[
+                 u_j=\prod_{0\le k<d,\ k\ne j}\frac{Y-k}{j-k},
+\]
+which sum to one by interpolation. For $\ell\ge d$ they select
+exactly the indicated group. Since $r_\ell\ge2$, Theorem~\ref{many}
+gives $\sum_j (\log D_j/n)^2\le s/d+o(1)$.
+Subtract $s^2/d$ to get the second inequality. Also
+$s^2\le r\sum_j(\log D_j/n)^2$ by Cauchy--Schwarz. This gives
+the first bound, with any fixed excess forcing a computable fixed
+excess in \eqref{main}.
+\end{proof}
+
+For instance, take $d=9$ and $P(U)=U^{20}+U+1$. In the benchmark
+range $D^4\ge q^{3n}$ the integer on the right can be a product of
+nine consecutive integers only if $D$ has at least seven distinct
+prime divisors, outside a finite set of indices. The high degree of
+$P$ is harmless. By comparison, the exclusion for $2p^2-1=y^2$ in
+Section 1 has a direct proof. At an odd prime $p$,
+$p^2\mid y^2-x^2$ and $p\nmid 2x$ imply $p^2\mid y-x$ or
+$p^2\mid y+x$. Both factors are $O(q^n)$, and equality $y=\pm x$
+would give $F_n=2p^2$, impossible modulo $29$ since $2$ is a
+quadratic nonresidue. Also $4\nmid F_n$, so $p=2$ does not arise.
+
+
+\section{Moving coefficients}
+
+Write $h(c)$ for the base-$q$ logarithm of the larger of the absolute
+numerator and positive denominator of a rational number in lowest terms.
+
+\begin{theorem}\label{movingcoeff}
+In Theorems~\ref{prime} and~\ref{many}, allow $G$ to vary subject to
+a fixed bound on its total degree, retaining the respective hypotheses.
+Fix an integer $B_0\ge1$. Suppose each rational coefficient $c$ of $G$
+satisfies a nonzero polynomial equation over $\mathbb Z$ of degree at
+most $B_0$, each coefficient of which is a sum of at most $B_0$ signed
+powers of $q$. The positions are arbitrary nonnegative integers.
+
+For fixed rational $\eta>0$ and, where required, rational $\sigma>0$,
+the number of exceptional indices remains computably bounded under
+$h(c)\le c_0n$ for some sufficiently small computable $c_0>0$ depending
+only on the fixed data. For Theorem~\ref{many} use the lifts specified
+below. In particular the asymptotic conclusions hold for $h(c)=o(n)$.
+\end{theorem}
+
+For example, coefficients can be quotients of sparse sums or rational
+square roots of such quotients. The factors of $G(i,0,Y)$ need not
+be supplied by sparse expressions.
+
+\begin{proof}
+Put $M=1+\max_c h(c)$. We first explain the variant of
+Lemma~\ref{curves} needed here. Suppose $H(U,T)\ne0$ has bounded
+degree and rational coefficients of height $O(M)$, given by a fixed
+finite list of rational expressions in the coefficients of $G$, $i$,
+and a bounded list of further algebraic values. Each such value must
+satisfy a nonzero polynomial of bounded degree with coefficients given
+by polynomial expressions of bounded degree and bounded integral
+coefficients in the preceding values. As before, $D^2\mid F_n$ and
+$\log D/n$ is bounded below by a fixed positive constant.
+For $M/n$ sufficiently small, $H(x,T)$ is a nonzero polynomial.
+Indeed take a nonzero coefficient in $T$ and use the root bound in $U$
+to bound its roots in modulus by $q^{O(M)}<x$.
+
+
+Clear the expression denominators in $H(x,T)$ by a nonzero scalar.
+Eliminate each adjoined value in reverse order, ending with $i$ and
+the input coefficients of $G$. For the last value still present, say
+$z$ with equation $P(Z)=0$, let $V(z,T)$ be the current nonzero
+polynomial. Form
+\[
+             \operatorname{Res}_Z(P(Z),X+V(Z,T)).
+\]
+With all earlier values fixed this is a nonzero scalar times the product
+of $X+V(\zeta,T)$ over the roots of $P$ with multiplicities. Take the
+coefficient of the lowest nonzero power of $X$, as a polynomial in $T$
+before substituting $T=D$. This removes any identically zero factors
+$V(\zeta,T)$ while retaining $V(z,T)$ as a factor. Iteration gives,
+if $H(x,D)=0$, a nonzero equation for $D$ with integer coefficients.
+Its degree and the signed counts of its coefficients are computably
+bounded. Indeed $x=13q^n$ has bounded signed count, there are only
+finitely many determinant expansions, degree choices and coefficient
+selections, and signed counts are subadditive and submultiplicative.
+Now \cite[\S9]{countgrid} bounds the number of indices exactly as in
+Lemma~\ref{curves}.
+
+For Theorem~\ref{prime}, the projective change at the end of the fixed
+proof uses a choice of integer between zero and $d$ avoiding the special
+fiber. Discard its exceptional zeros at $(x,p)$ by the preceding argument.
+Make the change directly over $\mathbb Q$ without first clearing
+denominators. The new polynomial is monic, has coefficient heights
+$O(M)$, and uses fixed polynomial expressions in the original coefficients.
+We therefore treat a monic polynomial with rational coefficients, retaining
+the original inputs for elimination.
+
+
+The real and imaginary parts of the coefficients of the monic primary
+factors of $G(i,0,Y)$ have heights $O(M)$. Indeed multiply the roots
+by a common denominator of the coefficients of the specialized monic
+polynomial. This makes the scaled roots algebraic integers. The root
+bound and elementary symmetric formulas bound the resulting Gaussian
+integer coefficients by $q^{O(M)}$. Use as further adjoined values the
+roots of $G(i,0,Y)$ and $G(-i,0,Y)$, so the real and imaginary parts in
+question are fixed expressions in the enlarged list.
+Choose $u_j$ from B\'ezout identities for the primary factors, lifting
+$a+ib$ to $a+Ub$ and making the sum one with the last lift.
+Use the inverse Sylvester matrices for a factor and the complementary
+product, or $u_1=1$ for a single factor.
+
+
+Choose the scale $L$ in the fixed proof using the uniform degree bound.
+In the archimedean root estimate we may use the same computable $C_G$
+for all these equations when $M\le n$, by the root bound.
+The supports of $Q$ and the sets $C_j$ range over finite computable lists.
+In $\mathcal A$ compute the contact equations by the monic reductions
+$U^2=W-1$ and $G=0$. Select a nonzero solution by a maximal-rank minor
+and one free column. All these coefficients have heights $O(M)$ and
+belong to a finite computable list of rational expressions in the inputs
+and the adjoined values. Keep $Q$ rational, so its resultant $H$ remains
+of this form.
+
+The numerical $y$ has a denominator of logarithm $O(M)$ by monicity.
+A common integer of logarithm $O(M)$ clears the coefficients of $Q$ and
+the reduced $u_j^t Q$ including the evaluated powers of $y$.
+This costs $O(M)$ in total in the lower bound on $\log|z|$ when $z\ne0$.
+The archimedean estimate has the same additional error. All constants
+are computable, since only boundedly many additions, multiplications and
+divisions of rationals are used apart from the stated root bounds.
+Thus for $M/n$ sufficiently small the strict comparison still forces
+$z=0$, and the moving variant of Lemma~\ref{curves} applies to $H$.
+Choose $c_0$ accordingly and discard a computably bounded initial range.
+\end{proof}
+
+There is an obstruction to simply dropping the digit condition. If
+$mp^2=F_n$ with $p$ prime and $\log m=o(n)$, take
+\[
+            G(U,T,Y)=Y^2-1-(1+U^2-mT^2).
+\]
+It is irreducible since $2+U^2-mT^2$ is squarefree and nonconstant.
+The fiber at $(i,0)$ splits into two simple linear factors, and
+$G(x,p,1)=0$ with $\log p/n\to1$. An extension to arbitrary moving
+coefficients of height $o(n)$ would itself exclude such sequences.
+This observation does not assert their existence.
+
+
+\section{Gaussian divisors with rational probes}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+
+Here is a version of the angular estimate of Note 99 \cite{angular} with a
+computable bound on the number of exceptions. Let
+\[
+  \alpha=a+ib\mid x+i,\qquad A=a^2+b^2,\qquad A\mid F_n,
+  \qquad a,b\in\mathbb Z .
+\]
+Apply the weights $\lambda_\ell,\mu_\ell,r_\ell$ of Section 2 to $D=A$,
+now allowing $r_\ell\ge1$. Put
+\[
+       E=\sum_{\ell,h\mid A}\lambda_\ell\lambda_h
+                                  \min(r_\ell,r_h),
+\]
+where the sum is over ordered pairs of prime divisors. We have
+$\sum\lambda_\ell,\sum\mu_\ell\le4$ and $0\le E\le16$.
+Take nonzero homogeneous integer polynomials $N,M$ in two variables
+of positive degrees $d,e$.
+
+\begin{theorem}\label{gaussian}
+For rational $\eta>0$ one can compute a constant $C$ and a bound on
+the number of indices $n$ admitting any failure of the following assertion.
+If $\min(A,F_n/A)>C$, then $N(a,b)M(a,b)\ne0$ and
+\begin{equation}\label{homogeneous}
+   \frac{\log A}{2n}
+       +\frac{\log|N(a,b)|}{dn}
+       -\frac{\ord_q M(a,b)}{en}\ \ge\ \frac{E}{2}-\eta.
+\end{equation}
+\end{theorem}
+
+For two independent fixed integral linear forms $L_1,L_2$, choose $N$
+to be the smaller in absolute value. The larger has modulus comparable
+to $\sqrt A$, so the sum of the first two terms can be replaced by
+$\log|L_1(a,b)L_2(a,b)|/n$ with an extra $O(1/n)$.
+If $\alpha^2\mid x+i$ and $s=(\log A)/n$, then $r_\ell\ge2$ and $E/2\ge s^2$.
+At $s\ge3/4$ this gives
+\[
+             \frac{|L_1(a,b)L_2(a,b)|}{q^{\ord_q M(a,b)/e}}
+                      \ \ge\ q^{(9/16-o(1))n}.
+\]
+The bound on the number of violations at fixed positive slack is
+computable. This last assertion needs no lower endpoint cutoff since
+$F_n/A\ge A$.
+
+
+\begin{lem}\label{gausscurve}
+For any nonzero $P(U,Y)\in\mathbb Q[U,Y]$ there is a computable $C$
+such that only a computably bounded number of $n$ admit
+$\alpha$ as above with $a\ne0$, $\min(A,F_n/A)>C$ and
+$P(x,-b/a)=0$.
+\end{lem}
+
+\begin{proof}
+A fixed nonzero leading coefficient in $Y$ vanishes for at most its
+degree in $U$ many indices. Discard these, and assume positive $Y$-degree.
+Scale the root by that leading coefficient to make the equation monic.
+Apply the power-grid theorem of \cite{countgrid} with the single parameter
+$n$ and $U=13q^n$. Rank-zero families account for a computably bounded
+number of indices. For positive-rank families write $n=r+kt$ where
+$1\le k$ is computably bounded and $0\le r<k$, changing the parameter
+by a sign and a translation. For positive $n$ we have $t\ge0$. With
+$Z=q^t$, the original root $-b/a$ is the value of a rational function
+of $Z$ satisfying
+\[
+                    P(13q^r Z^k,Y)=0
+\]
+identically. The denominator used to undo the scaling is nonzero at
+the point under consideration.
+
+There is an effectively enumerable finite list of candidate rational functions. Indeed each such function gives a primitive linear factor
+in $Y$ of the displayed polynomial over $\mathbb Z[Z,Y]$ after clearing
+denominators. Degree additivity and the sum-norm bound in
+\cite[\S2]{countgrid} give computable coefficient bounds for these
+integral factors. Write the function as $P_1(Z)/P_2(Z)$ in coprime
+integral polynomials. Since $a,b$ are coprime by $\alpha\mid x+i$,
+\[
+       B(Z):=P_1(Z)^2+P_2(Z)^2=g^2 A\qquad (Z=q^t),
+\]
+where $g=\gcd(P_1(Z),P_2(Z))$ at this value of $Z$. A polynomial B\'ezout
+identity gives a computable nonzero integer multiple of $g$ independent
+of $t$.
+
+
+The polynomial $V=1+169 q^{2r} Z^{2k}$ is primitive and irreducible
+by the Gaussian Eisenstein argument of \cite[\S8]{countgrid}. If
+$V\nmid B$, then $A$ divides a fixed nonzero integer by a B\'ezout
+identity for $V,B$. Otherwise $F_n\mid g^2 A$ by Gauss's lemma,
+so $F_n/A\mid g^2$. Both cases give the required computable bound.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{gaussian}]
+We may assume $0<\eta<1$. The case $a=0$ forces $A=1$.
+Apply Lemma~\ref{gausscurve} to the fixed polynomials $N(1,-Y)$
+and $M(1,-Y)$ to discard zeros. Write
+\[
+  X=\frac{\log A}{2n},\qquad
+  Z=\min\left(X,\frac{\log|N(a,b)|}{dn}\right),\qquad
+  v=\frac{\ord_q M(a,b)}{en}.
+\]
+Thus $0\le Z\le X\le2$ and $0\le v\le X+O(1/n)\le3$ for effectively
+large $n$. Suppose $X+Z-v<E/2-\eta$. Choose a large even integer $H$
+depending only on the fixed data, and put $K=H(E/2-\eta/4)$.
+
+We seek a nonzero polynomial
+\[
+         Q(U,Y_1,Y_2)=\sum_{-3H\le t\le8H} U^{t+3H} Q_t(Y_1,Y_2)
+\]
+with each $Q_t$ homogeneous of degree $H$. For this $t$ let $J_t$
+be the set of integers $0\le j\le H$ with
+\[
+        -v j\le t\le K-Xj-Z(H-j).
+\]
+If $J_t$ is empty take $Q_t=0$. Otherwise require divisibility of $Q_t$
+by both
+\[
+           N^{\lceil(H-\max J_t)/d\rceil},\qquad
+           M^{\lceil\min J_t/e\rceil}.
+\]
+In degree $H$ a divisibility by a form of degree $m$ costs at most $m$
+linear conditions. Hence this leaves at least $\#J_t-d-e$ dimensions,
+even when the two forms share a factor. Summing first over $j$, the
+total dimension is at least
+\[
+ (H+1)\left(K-\frac H2(X+Z-v)-1\right)-O_{d,e}(H)
+        \ \ge\ H^2(E/4+\eta/4)-O_{d,e}(H).
+\]
+Indeed each interval for $t$ gives at least its signed length minus one
+integer points, and any nonempty interval lies in the displayed box.
+
+
+Set $\phi(r)=\sum_{\ell\mid A}\lambda_\ell\min(r,r_\ell)$. In the
+unique expansion of $Q(U,1,-Y)$ in the basis
+\[
+           (Y-U)^j(1+U^2)^c U^\nu,\qquad \nu=0,1,
+\]
+kill all coefficients with $j+r_\ell c<(H/2)\phi(r_\ell)$ for some
+$\ell\mid A$. By Lemma~\ref{count} with weights $H\lambda_\ell/2$
+this costs at most $H^2 E/4+O(H)$ conditions.
+Thus a nonzero solution exists for $H$ sufficiently large. All these
+choices involve only finite sets in effective boxes. Choose an integral
+solution for each possible pattern admitting a solution. The list is
+finite and computable.
+
+Write $z=Q(x,a,b)$. At infinity the conditions on $N$ imply
+\[
+           |z|\le q^{n(3H+K)+O(1)} .
+\]
+Indeed divide $Q_t$ by the prescribed power of $N$. The remaining form
+is bounded at $(a,b)$ by a constant times $\sqrt A$ to its degree,
+and $|N(a,b)|\le O(1)q^{dnZ}$. With $j=\max J_t$ the upper
+bound for $t$ gives the assertion since $Z\le X$.
+Similarly the power of $M$ and the lower bound for $t$ at
+$j=\min J_t$ give $\ord_q z\ge 3Hn-O(1)$.
+Fixed denominators of the forms after division account for the
+bounded errors.
+
+Moreover $A\mid xa+b$ by $\alpha\mid x+i$, and $(A,a)=1$.
+Thus at $\ell\mid A$ the contact expansion evaluated with
+$Y=-b/a$ gives
+\[
+       \ord_\ell z\ge \tfrac H2(\ord_\ell A)\phi(r_\ell).
+\]
+Here the expansion has integral coefficients, and its value is
+$z/a^H$. Since $q\nmid A$, a nonzero $z$ would satisfy
+\[
+           \log|z|\ge n(3H+HE/2)-O(1),
+\]
+contradicting the upper bound for effectively large $n$. Therefore
+$z=0$, and applying Lemma~\ref{gausscurve} to the finite list of
+nonzero $Q(U,1,-Y)$ gives the assertion.
+\end{proof}
+
+\paragraph{Verification.}
+\texttt{FiberProjection.lean} derives the rank from nilpotence and the
+graded characteristic polynomials. \texttt{ContactPolygon.lean} proves
+the lattice count and scalar degree bounds. Python checks finite profiles
+and repeated factors. The Diophantine theorems are written proofs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{CZ} P.~Corvaja and U.~Zannier,
+\href{https://www.numdam.org/article/ASENS_2005_4_38_1_76_0.pdf\#page=3}{$S$-unit
+points on analytic hypersurfaces},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{38} (2005), 76--92, Theorem 1.
+\bibitem{countgrid} M.~Lenarciak,
+\emph{Bounding the number of families on a power grid},
+Research Note 47, \S9, companion manuscript.
+\bibitem{angular} M.~Lenarciak,
+\emph{How prime-power allocations constrain a Gaussian divisor},
+Proof Note 99, Theorem 1.
+\end{thebibliography}
+\end{document}
