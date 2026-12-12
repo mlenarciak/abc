@@ -1186,4 +1186,25 @@ PASS 130 quotient blocks and 6 joint rank checks
 [exponent_phases]
 PASS 863 unequal means, both signs, four tests at N=4000
 
-All 129 arithmetic checks passed.
+[shell_rank_check]
+shell q=2 g=[0, 1, 2] v=[6, -9] offset=13 D=8 Dj=6 T=15 K=19 rank=58
+slice q=2 g=[0, 1, 2] v=[6, -9] t=6 D=8 Dj=4 W=9 K=42 rank=30
+shell q=3 g=[0, 1, 3] v=[-3, 5] offset=-25 D=9 Dj=7 T=20 K=24 rank=63
+slice q=3 g=[0, 1, 3] v=[-3, 5] t=4 D=9 Dj=5 W=12 K=49 rank=39
+shell q=2 g=[0, 2, 3, 4] v=[12, -10, 5] offset=7 D=7 Dj=5 T=14 K=16 rank=117
+slice q=2 g=[0, 2, 3, 4] v=[12, -10, 5] t=0 D=7 Dj=3 W=9 K=35 rank=74
+shell q=3 g=[0, 2, 4, 6] v=[-24, 22, -16] offset=-39 D=7 Dj=6 T=15 K=18 rank=102
+slice q=3 g=[0, 2, 4, 6] v=[-24, 22, -16] t=4 D=7 Dj=4 W=8 K=39 rank=80
+shell q=5 g=[0, 1, 3, 5] v=[15, 9, -18] offset=42 D=7 Dj=6 T=19 K=22 rank=86
+slice q=5 g=[0, 1, 3, 5] v=[15, 9, -18] t=0 D=7 Dj=4 W=10 K=41 rank=80
+shell q=2 g=[0, 1, 2, 3, 4] v=[8, -5, 2, 17] offset=-9 D=5 Dj=4 T=12 K=15 rank=83
+slice q=2 g=[0, 1, 2, 3, 4] v=[8, -5, 2, 17] t=2 D=5 Dj=2 W=8 K=33 rank=65
+block tests with exact saturation: 144
+PASS
+
+[shell_constants]
+rho=96 left=42/625 right<=18473/300000 margin>=1687/300000
+rho=56 left=161/625 right<=611/2400 margin>=181/60000
+PASS 600 Taylor expansions, 168 nonunits, 356 with e < q h
+
+All 131 arithmetic checks passed.

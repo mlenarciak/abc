@@ -8,7 +8,7 @@ Paper 17 proves a lower bound for the covolume of a lattice of logarithms. It ap
 
 Paper 18 studies the leading constant in a bound for the double logarithm of the largest term in an integer abc triple and the exponents required to approach that constant.
 
-Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate. Paper 20 gives a growing exponent and a discriminant estimate with explicit conditions on the degree, the number of units and the allowed primes. Paper 21 improves the bound using projective congruences, with a stronger conclusion for powers of one rational number. Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18.
+Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate. Paper 20 gives a growing exponent and a discriminant estimate with explicit conditions on the degree, the number of units and the allowed primes. Paper 21 improves the bound using projective congruences, with a stronger conclusion for powers of one rational number. Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18. Paper 23 excludes that constant by comparing ranks at a denominator prime.
 
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Paper 19 uses trinomials with controlled discriminants to bound the squarefree p
 | 20 | [Squarefree parts with a growing exponent](squarefree-parts-with-a-growing-exponent.pdf) | [TeX](squarefree-parts-with-a-growing-exponent.tex) | [116](../proofs/116-squarefree-parts-with-a-growing-exponent.md) |
 | 21 | [Kummer roots and projective congruences for squarefree parts](kummer-roots-and-projective-congruences.pdf) | [TeX](kummer-roots-and-projective-congruences.tex) | [117](../proofs/117-kummer-roots-and-projective-congruences.md) |
 | 22 | [Interpolation and the mean exponents of large primes in abc triples](interpolation-and-mean-exponents.pdf) | [TeX](interpolation-and-mean-exponents.tex) | [118](../proofs/118-interpolation-and-mean-exponents.md) |
+| 23 | [Two interpolation scales and a strict bound for abc triples](two-interpolation-scales.pdf) | [TeX](two-interpolation-scales.tex) | [119](../proofs/119-two-interpolation-scales.md) |
 
 ## Rebuild
 
