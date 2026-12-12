@@ -895,4 +895,24 @@ large class prefixes 2
 proper convergents 8
 proper norms with 29 218
 
-All 99 arithmetic checks passed.
+[moving_jet_mass]
+all three gains 42
+divisibilities 8497
+elements 1712
+layers 5136
+strict mass gains 1692
+
+[gaussian_allocation]
+PASS {'both signs': 343, 'coherent': 464, 'g > 1': 268, 'half primes': 19, 'inputs': 206, 'large slopes': 755, 'local jets': 13816, 'mixed': 2484, 'nonprimitive': 268, 'rational jets': 3876, 'representations': 3004, 'signed': 969, 'splittings': 2736}
+
+[short_progressions]
+Weight controls 1890 strict envelope controls 8
+18-row minor modulo 1000003 original 794381 finite 794381 arch 604768
+Finite divisibility tests including primes dividing q 144
+Exact bivariate column expansions 216
+Weighted orders 87740 endpoint identities 1600
+Progression content tests 2980
+Moving-power columns 240 positions 49840
+Reciprocal and translated trace controls 141
+
+All 102 arithmetic checks passed.
