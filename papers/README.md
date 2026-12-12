@@ -22,6 +22,10 @@ Paper 32 uses one determinant over many primes. Its mean estimate for Fermat quo
 
 Paper 33 gives a lower bound with exponent $3/5$ for the greatest prime factor of every sufficiently late term of a nondegenerate integer binary recurrence. It measures the contribution of large primes after removing a prime square in the benchmark.
 
+Paper 34 gives two bounds for rational primes below primitive divisors in number fields. The first is uniform within each fixed field. The second counts exceptional orders uniformly in bounded degree, using arithmetic progressions to sum over divisors.
+
+Paper 35 bounds the logarithm of the number of large triples by $O(U^{3/4}(\log U)^{1/4})$ at the cutoff from Paper 31. See Section 3 for the local estimate when a Jacobian is divisible by the chosen prime.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -57,6 +61,8 @@ Paper 33 gives a lower bound with exponent $3/5$ for the greatest prime factor o
 | 31 | [Counting primitive triples with variable bases and exponents](variable-exponent-triples.pdf) | [TeX](variable-exponent-triples.tex) | [127](../proofs/127-variable-exponent-triples.md) |
 | 32 | [A mean bound for Fermat quotients of power products](mean-power-products.pdf) | [TeX](mean-power-products.tex) | [128](../proofs/128-mean-power-products.md) |
 | 33 | [The contribution of large primes in binary recurrences](largest-prime-binary.pdf) | [TeX](largest-prime-binary.tex) | [129](../proofs/129-largest-prime-binary.md) |
+| 34 | [Large rational primes below primitive divisors in number fields](rational-primes-below-primitive-divisors.pdf) | [TeX](rational-primes-below-primitive-divisors.tex) | [130](../proofs/130-rational-primes-below-primitive-divisors.md) |
+| 35 | [Counting large triples by local deformation](counting-triples-by-local-deformation.pdf) | [TeX](counting-triples-by-local-deformation.tex) | [131](../proofs/131-counting-triples-by-local-deformation.md) |
 
 ## Rebuild
 

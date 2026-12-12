@@ -441,6 +441,14 @@ PASS [root fields, finite places, cyclotomic norms, arch roots, contact orders] 
 [trinomial_kummer]
 PASS 30 covers, 48 Kummer branches, 72 contact supports, 30 fields, 2 repeated primes, 4 mixed branches, 3 cases gcd(m,g)>1
 
+[frobenius_power_products]
+Field x^6 + 3*x^5 + 6*x^4 + 11*x^3 + 12*x^2 - 3*x + 1, split base 31, cumulative 93
+Field x^8 + 4*x^6 + 2*x^4 + 28*x^2 + 1, split base 73, cumulative 221
+Field x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, split base 29, cumulative 287
+Field x^10 + x^9 + x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1, split base 23, cumulative 353
+Frobenius orders: [6, 48, 12, 8, 2, 3, 0, 0, 0, 4, 0, 0]
+PASS projected classes 353, signed 146, paired 207, lifted 1059
+
 [quartic_polarizations]
 Level 80: elliptic [400, 16, 2, [2, 4]]; Hecke (p,c0,c1,c2) [(3, 4, 0, 1), (11, -4, 1, 0)]; H1 rank 26, determinant 1, packet rank 4, Smith [4, 4, 4, 4]
 Level 90: elliptic [450, 64, 4, [-2, -2]]; Hecke (p,c0,c1,c2) [(7, 4, 0, 1), (11, 2, 1, 0)]; H1 rank 42, determinant 1, packet rank 4, Smith [16, 16, 16, 16]
@@ -1305,4 +1313,20 @@ PASS 150 dimension exponents and five margin checks
 PASS cofactor ranges [425, 213, 142]
 PASS benchmark prime and prime-square contacts (1174, 167)
 
-All 145 arithmetic checks passed.
+[primitive_progressions]
+PASS 14040 progression incidences
+PASS totient weights and root-class counts (1152, 4900)
+PASS 24 full ranks (row counts 7 to 72 )
+PASS 2640 ramified row operations
+
+[centered_deformation]
+geometric fiber checks 64
+transverse rank controls 336
+deformation degree and floor checks 2388
+residual equation checks 24
+close slopes isolated 900
+nonunit chart (1, 5) precision 25600 monomials 15 max depth 4 max terms 97
+nonunit chart (2, 7) precision 204800 monomials 15 max depth 4 max terms 195
+nonunit chart (3, 11) precision 691200 monomials 15 max depth 4 max terms 292
+
+All 148 arithmetic checks passed.

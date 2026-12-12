@@ -1,0 +1,1030 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Counting large triples by local deformation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} LOCAL DEFORMATION AND LARGE TRIPLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 35 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ud}{\mathrm d}
+\heading{Counting large triples by local deformation}
+
+\begin{abstract}
+Let \(U\) bound the logarithm of the radical of a primitive triple
+\(a+b=c\). We bound the logarithm of the number of triples with
+\(\log\log c\ge C\sqrt{U\log U}\) by
+\(O(U^{3/4}(\log U)^{1/4})\).
+We eliminate two residual ratios before descending in the prime and
+exponent coordinates. A deformation on a \(p\)-adic chart then lets
+one prime serve throughout the descent, including at points where
+Jacobian minors have positive valuation. Multiplier ideals give
+transverse equations of controlled degree. An evaluation rank argument
+recovers integral equations of controlled height.
+\end{abstract}
+
+\section{Statement and parameters}
+
+For \(U>1\) put \(\Lambda=\sqrt{U\log U}\), and let
+\(\A(U,T)\) consist of all ordered triples of positive integers with
+\[
+ a+b=c,\quad \gcd(a,b)=1,\quad \log\rad(abc)\le U,\quad
+                               \log\log c\ge T .
+\]
+Here \(\rad\) denotes the product of the distinct prime divisors and logarithms are natural.
+
+\begin{theorem}\label{main}
+There is an absolute constant \(C>0\) such that, as \(U\to\infty\),
+\[
+  \log(2+\#\A(U,C\Lambda))\ll U^{3/4}(\log U)^{1/4}.
+\]
+\end{theorem}
+
+This improves the exponent \(5/6\) in \cite[Theorem 1]{Jets}
+at the same scale of cutoff. The estimate concerns the number of
+large triples. It leaves open the maximum possible value of \(c\).
+
+\paragraph{Outline.}
+A few very high powers can leave many smaller prime powers in
+the three sides. Two ratios encode all those residual factors.
+Section~2 constructs equations that determine the two ratios locally.
+This lets us descend using only the coordinates for the selected
+primes and their exponents. At each subsequent step a new equation
+must have a nonzero differential along the current variety.
+Section~3 supplies a local estimate even when this differential
+vanishes after reduction modulo the chosen prime. Section~4 applies
+it unless the Taylor equations persist as the center moves, a case
+in which we can count directly. Sections~5 and 6 turn the local
+estimate into the next integral equation and bound the cost of the
+descent.
+
+Write \(e_l=v_l(abc)\). We use two inputs from
+\cite[Theorem 2 and (3)]{Count}. For large \(U\),
+\(\sum_{l\mid abc}\log e_l\le3U\).
+For a sufficiently large absolute \(K_0\), the number of triples
+in \(\A(U,2K_0\Lambda)\) with \(e_l\ge\exp(K_0\Lambda)\) at
+any one prescribed prime \(l\) is at most
+\(\exp(O(\log U+U/\Lambda))\), uniformly in \(l\).
+
+Call such a prime selected. Fix the number \(k\ge1\) of selected
+primes, listed in increasing order, and their assignments to sides.
+Use
+\[
+ d=2k,\qquad L=U\exp(K_0\Lambda).
+\]
+We will treat \(d\le U\). Write \(x\) for the \(d\) coordinates
+given by the primes and their exponents, so that \(\log x_i\le4U\).
+Write \(X,Y,Z\) for the products of the selected prime powers
+on the three sides. Thus
+\begin{equation}\label{present}
+  XR_a+YR_b=ZR_c=c,\qquad
+  1\le R_a,R_b,R_c\le\exp L,\qquad
+  y=(R_a/R_c,R_b/R_c).
+\end{equation}
+The residual bound follows by summing \(e_l\log l\) over unselected
+primes. The products \(X,Y,Z\) are pairwise coprime. A point \(x\)
+gives at most one triple once \(\log c>4L\). Indeed, two independent
+integral residual vectors have a nonzero cross product proportional
+to the primitive vector \((X,Y,-Z)\), impossible since
+\(Z\ge c\exp(-L)>2\exp(2L)\). Proportional vectors give the same
+primitive triple. In particular any point set \(S\) under consideration
+has \(\log(2+\#S)=O(dU)\).
+
+\begin{prop}\label{fixed}
+With these choices, the logarithm of two plus the count for the fixed
+assignment is
+\begin{equation}\label{target}
+  O\big(d\log L+d^3\log U+\log U+U/\Lambda\big)
+\end{equation}
+provided \(\log\log c>C_1(\log L+d^2\log U)\), with a sufficiently
+large absolute \(C_1\).
+\end{prop}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Take \(k_*=\lfloor(U/\log U)^{1/4}\rfloor\). For \(k>k_*\)
+one selected prime is at most \(\exp(U/(k_*+1))\).
+Sum the fixed-prime estimate over these possibilities.
+For \(1\le k\le k_*\), \(d^2\log U\le4\Lambda\), so use
+Proposition~\ref{fixed} with \(C\) sufficiently large and sum over
+at most \(3^{k_*+1}\) assignments. Each cost in the logarithm
+is \(O(U^{3/4}(\log U)^{1/4})\). For \(k=0\) the bound on \(R_c\)
+excludes all triples.
+\end{proof}
+
+All estimates below have absolute implied constants. In particular
+\(\log L\le 10U\) for large \(U\). For a polynomial in \((x,y)\)
+we use the weighted logarithmic norm
+\[
+ \ell(P)=\log\max\left(1,\sum_{\alpha,\beta}|P_{\alpha\beta}|
+                 \exp(4U|\alpha|+L|\beta|)\right).
+\]
+It bounds the logarithmic absolute value at our points. Clearing
+the common denominator \(R_c^{\deg_y P}\) costs at most another
+\(\ell(P)\) for nonzero integral \(P\).
+
+\section{Elimination of the two residual ratios}
+
+For a finite set \(S\) of points let \(H_S(D)\) denote the rank of
+evaluations, in characteristic zero, of monomials of total degree
+at most \(D\) in \(x\) only. For \(D'\ge D\ge d\),
+\begin{equation}\label{hilbert-dilate}
+ H_S(D')\le (1+2dD'/D)^d H_S(D).
+\end{equation}
+Divide every exponent by \(\lfloor D/d\rfloor\) with remainder.
+The remainder monomials have total degree at most \(D\), and each
+quotient vector yields a common multiplier on evaluations.
+
+\begin{lem}\label{residual}
+The points of Proposition~\ref{fixed} can be covered by
+\(\exp(O(\log L+d^2\log U))\) sets, each carrying two integral
+polynomials \(P_1,P_2\) in \((x,y)\), vanishing there with
+invertible \(y\)-Jacobian. Their degrees and weighted logarithmic
+norms are at most \(L\exp(O(d^2\log U))\).
+\end{lem}
+
+\begin{proof}
+We first record the rank argument used twice below.
+Take a basis of \(H_S(D)\) consisting of monomials, and multiply
+by each of a list of \(m\) distinct monomials in \(y\) of degree
+at most \(J\). Multiply rows by \(R_c^J\). Suppose these
+\(M=mH_S(D)\ge4\) integer columns have entries bounded by \(\exp H\)
+where \(H\ge\max(10,\log M,4UD+LJ)\). Suppose further that they
+agree modulo \(p^{\lceil64H\rceil}\) with an integral \(p\)-adic
+matrix of rank at most \(M/64\) over \(\Q_p\).
+Every minor of order \(n=\lceil M/8\rceil\) vanishes over \(\Q\).
+In fact its expansion by rows uses at least \(n/2\) error rows in
+each nonzero term, whereas its logarithmic absolute value is at
+most \(n(H+\log M)\) if nonzero.
+
+Take \(B_0=\lfloor\exp(8H)\rfloor\) and evaluate coefficient vectors
+in \(\{0,\ldots,B_0\}^M\) on a basis of evaluation rows. Some fiber has
+size at least
+\[
+  (B_0+1)^M(1+2B_0M\exp H)^{-M/8}>(B_0+1)^{M/2}.
+\]
+Projection to suitable coordinates distinguishes the elements of
+an affine space of dimension \(a\) by \(a\) coordinates. Thus the
+differences in this fiber include at least \(M/2\) independent
+polynomial relations with coefficient sup norm at most \(B_0\).
+Let \(S'\) consist of points where all their coefficients as
+polynomials in \(y\) vanish. The space of coefficient lists vanishing
+there has dimension \(m(H_S(D)-H_{S'}(D))\). Hence
+\(H_{S'}(D)\le H_S(D)/2\).
+On \(S\setminus S'\) a single linear combination remains a nonzero
+polynomial in \(y\) at each \(x\), by avoiding one proper linear
+condition per point with multipliers in \(\{0,\ldots,\#S\}\).
+At each point a divided derivative in \(y\) still vanishes and has
+nonzero \(y\)-gradient, by taking one derivative less than the first
+nonzero homogeneous Taylor term. There are at most \((J+1)^2\)
+choices. The new polynomial has weighted logarithmic norm
+\(O(H+dU)\), including the binomial factors of size at most \(2^J\).
+Repeat on \(S'\) with the same parameters, choosing a new monomial
+basis. There are \(O(1+\log M)\) iterations if the rank estimates
+hold on every subset.
+
+\subsection*{First equation}
+For each point choose \(p>5\), \(p\ll U\) prime to \(abc\), using
+Chebyshev's estimate and the radical bound. Split by \(p\), by \(x\)
+modulo \(p^2\) and by the exponents also modulo \(p-1\), at cost
+\(\exp(O(d\log U))\). Write \(v=(x-x_0)/p\) on one such class.
+Each of \(X,Y,Z\) and its inverse is represented there by a convergent
+series in \(v\) whose coefficients of degree \(i\) have valuation
+at least \(i/2\), with \(v_p(p)=1\). Indeed, keep the Teichm\"uller
+factor of each prime power fixed, and use the analytic expression
+\[
+  \exp(e(v)\log\langle l(v)\rangle)
+\]
+for the remaining factor with prime \(l\) and exponent \(e\).
+Before scaling, positive-degree coefficients of the logarithm have
+valuations at least \(-(i-1)/(p-1)\) by the logarithm series.
+Multiplication by an integral affine exponent and exponentiation
+preserve this bound, using \(v_p(j!)\le(j-1)/(p-1)\) for \(j\ge1\)
+and separating the constant term. Scaling adds \(i\).
+The scaled bound is preserved by sums and products and holds also
+for integral polynomials in \(x\).
+On the class we have
+\[
+          y_2=Z/Y-(X/Y)y_1=b(x)+a(x)y_1 .
+\]
+
+Take all monomials \(y_1^i y_2^j\), \(i+j\le J_1\), with
+\[
+ J_1=\lceil(10^7dU)^{2d}\rceil,\quad
+ D_1=\lceil LJ_1/U\rceil,\quad H_1=16UD_1.
+\]
+Use \(J_1,D_1,H_1\) for \(J,D,H\) above. The height requirements
+hold by \eqref{present} and \(H_S(D_1)\le(1+D_1)^d\).
+Substitute the equation for \(y_2\), expand in \(y_1\) and truncate
+each coefficient series in \(v\) through degree \(\lceil128H_1\rceil\).
+The error vanishes modulo \(p^{\lceil64H_1\rceil}\).
+The approximating rank is at most
+\((J_1+1)H_S(\lceil128H_1\rceil)\), since \(v\) is affine in \(x\).
+Equation \eqref{hilbert-dilate} makes this at most \(M/64\), using
+\(m=(J_1+1)(J_1+2)/2\). We obtain \(P_1\) with
+\(\deg_y P_1\le J_1,\ \ell(P_1)\ll H_1\).
+Write \(Q_i=\partial P_1/\partial y_i\) at a retained point.
+Interchange \(y_1,y_2\) and \(X,Y\) if necessary, splitting into
+two classes so that \(Q_2\ne0\).
+
+\subsection*{A valuation independent of the height of the triple}
+We claim that
+\begin{equation}\label{val}
+ 0\le v_p(Q_1-(X/Y)Q_2)\le A,\qquad
+                   A=H_1\exp(O(d\log U)).
+\end{equation}
+If this derivative were zero, the primitive vector
+\((X,Y,-Z)\) would be proportional to
+\((Q_1,Q_2,-Q_1y_1-Q_2y_2)\), of projective logarithmic height
+\(O(H_1)\) after clearing denominators. This contradicts
+\(\log Z\ge\log c-L\) by our cutoff. If \(Q_1=0\) the bound
+follows from the size of the nonzero numerator of \(Q_2\)
+and the fact that \(X/Y\) is a unit. Otherwise put \(\xi=(X/Y)Q_2/Q_1\).
+We have \(v_p(Q_1)\log p\ll H_1\).
+For \(v_p(1-\xi)>0\) we have \(\xi\ne-1\), and
+\(v_p(1-\xi)=v_p(1-\xi^2)\).
+Use \cite[Theorem 2.1(ii)]{Pasten} on \(\xi^2\) in the group
+generated by the primes of \(XY\) and \((Q_2/Q_1)^2\)
+if the latter is different from one. The number of generators is
+at most \(d+1\), their product of logarithmic heights is at most
+\(O(H_1)(4U)^d\), \(p\ll U\) and
+\(\log\max(\ee,p\,h(\xi^2))=O(U+\log H_1)=O(U+d\log U)\)
+for the logarithmic height \(h\).
+This gives \eqref{val} uniformly. Choose the integer \(A\)
+also at least \(\max(100J_1^2,H_1)\).
+
+\subsection*{Second equation}
+Write \(P_1(x,Y_1,b(x)+a(x)Y_1)=\sum_{j=0}^{J_1}h_j(x)Y_1^j\).
+The \(h_j\) are series as above. At least one \(j\ge1\)
+satisfies \(v_p(h_j(x))\le A\), since \(y_1\) is a \(p\)-integral
+root and the derivative is bounded by \eqref{val}.
+Take \(E=\lfloor A/(10J_1^2)\rfloor\). Choose an integer
+\(\rho\in[2A,4A]\) so that among
+\(v_p(h_j(x))-\rho j\) the minimum \(b_0\) occurs at a unique
+\(k'\ge1\), with gap at least \(E\). Each pair of finite valuations
+excludes at most \(2E+1\) integers and the constant term cannot win.
+Split by \(k',\rho\) and \(-4AJ_1\le b_0\le-A\), at cost
+\(\exp(O(\log L+d\log U))\). Set
+\[
+ z=p^\rho y_1,\qquad c_j(x)=p^{-b_0-\rho j} h_j(x).
+\]
+At the points \(c_{k'}\) is a unit and the other \(c_j\) have
+valuation at least \(E\). The coefficients of degree \(i\) of
+the series \(c_j\) have valuations at least \(i/2-4AJ_1\).
+
+Take the monomials \(1,y_1,\ldots,y_1^{J_2}\) with
+\[
+ J_2=\lceil(10^{10}dU J_1^4)^{2d}\rceil,\quad
+ D_2=\lceil16AJ_2/U\rceil,\quad H_2=16UD_2.
+\]
+Use \(J_2,D_2,H_2\) for \(J,D,H\). In \(y_1^j=p^{-\rho j}z^j\)
+repeatedly replace
+\[
+            z^{k'}=-c_{k'}^{-1}\sum_{a\ne k'}c_a z^a .
+\]
+Each replacement increases valuation on each coefficient by
+at least \(E\) at the points. After
+\(q=\lceil(64H_2+4AJ_2)/E\rceil\) replacements along any path,
+discard remaining terms with exponent at least \(k'\).
+The error vanishes modulo \(p^{\lceil64H_2\rceil}\).
+Over the common denominator \(c_{k'}^q\) the numerators have
+degree less than \(k'\) in \(z\), with series in \(v\) whose
+coefficients of degree \(i\) have valuations at least
+\(i/2-4AJ_1q-4AJ_2\), including the monomials in \(x\).
+Truncate at degree
+\[
+  \lceil2(64H_2+4AJ_1 q+4AJ_2)\rceil\le10^6J_1^3H_2
+\]
+using \(E\ge A/(20J_1^2)\). The resulting matrix is integral at
+the points because it agrees to positive precision with integral
+values. Its rank is at most \(k'H_S(\lceil10^6J_1^3H_2\rceil)\),
+the denominator and the clearing scalar being row factors.
+Equation \eqref{hilbert-dilate} makes this at most \(M/64\).
+We obtain \(P_2(x,y_1)\) with nonzero \(y_1\)-derivative,
+giving the required invertible Jacobian. Finally
+\(\log J_2=O(d^2\log U)\), \(\log H_2\le\log L+O(d^2\log U)\),
+and the iteration and derivative choices above respect the
+claimed number of sets.
+\end{proof}
+
+\section{A deformation on a fixed local chart}
+
+Here and below degree of an open variety means the sum of degrees
+of the components of its projective closure. A series in \(v\)
+on the unit polydisc is called restricted if its coefficients
+tend to zero \(p\)-adically.
+
+\begin{lem}\label{deform}
+Let \(r\ge1,\ A\ge100r^2\) be integers, \(p>2r\) a prime and
+\(V\) a smooth open of dimension \(s\ge1\) and degree \(\delta\)
+in affine \(d\)-space over \(\Q_p\). Suppose the open in its
+closure is defined by \(J\ne0\) for an integral polynomial \(J\).
+Let \(\Delta\) be a polynomial vector field tangent to \(V\)
+with integral coefficients of degree at most \(A\).
+Suppose \(F(v)\) is a series over \(\Q_p\) with all
+degree-\(i\) coefficients of valuation at least \(i/2\).
+Let \(S\) be a finite set in \(V\cap\Z_p^d\) satisfying
+\[
+  F(v)=0,\qquad v_p(J(v))\le A,\qquad
+  \min_{1\le j\le r} v_p(\Delta^j F(v)/j!)\le A .
+\]
+For \(K\ge A\) an integer, evaluations at \(S\) of any list of
+integral polynomials of degree at most \(K\) agree modulo \(p^K\)
+with an integral matrix of rank over \(\Q_p\) at most
+\begin{equation}\label{rank}
+     \delta A \big(10^{10}(r+1)\big)^{10d} K^{s-1}.
+\end{equation}
+\end{lem}
+
+The exponent of \(A\) in \eqref{rank} is one, independently of
+dimension. No unit Jacobian hypothesis is imposed on \(V\).
+
+\begin{proof}
+\subsection*{Moving to an algebraic hypersurface}
+Take an integer \(\rho\in[4A,8A]\) and the flow
+\[
+ \Phi(v,z)=\left(\sum_{j\ge0}\frac{(p^\rho z)^j}{j!}
+                                          \Delta^j v_i\right)_i
+                   \qquad(z\in\Z_p).
+\]
+The series converge uniformly, give integral coordinates and act
+on restricted series by the same expansion. Indeed \(\Delta\)
+preserves the integral restricted series and has operator norm
+at most one in coefficient sup norm. Use the product rule on
+polynomials and then continuity. The composition rule is addition
+of parameters. The flow preserves the closure of \(V\), since
+\(\Delta\) preserves the vanishing ideal there by tangency and
+density. Starting at \(v\in S\) the flow remains in \(V\) since
+its displacement is divisible by \(p^\rho\).
+
+At each point choose \(\rho\) so that among
+\(v_p(p^{\rho j}\Delta^j F(v)/j!)\), \(1\le j\le r\),
+the minimum \(b\) occurs at a unique \(k'\) with gap at least
+\(E=\lfloor A/(10r^2)\rfloor\).
+Try \(2r^2+2\) choices spaced by \(2E+1\) starting at \(4A\).
+These lie in the stated interval and each pair of finite
+valuations excludes at most one. We have
+\(b\le A+\rho r\le(8r+1)A\).
+For \(j>r\) the valuations are at least
+\(\rho j-j/(p-1)\ge b+E\).
+Fix \(\rho,k'\), without splitting by \(b\).
+
+Let \(D=64rA\) and let \(F_0\) be the truncation through degree
+\(D\). In the series \(p^{-b}F_0(\Phi(v,z))\) the coefficient at
+\(z^{k'}\) is a unit and all others have valuation at least \(E\),
+including the constant term. This follows from \(F(v)=0\) and
+the valuation at least \(D/2\) of the omitted part in coefficient
+norm. The \((k'-1)\)-st derivative in \(z\) thus has a root
+\(z_0\in p^E\Z_p\) by the unit linear coefficient and Hensel
+lifting, since \(p>2r\). Set \(v'=\Phi(v,z_0)\). We have
+\[
+ v'\in V'=V\cap\{G=0,\ \Delta G\ne0\},\qquad G=\Delta^{k'-1}F_0 ,
+\]
+because the \(z\)-derivatives of the flow correspond to powers
+of \(p^\rho\Delta\), and the \(k'\)-th derivative stays nonzero.
+Thus \(V'\) is smooth of dimension \(s-1\) when nonempty and
+has degree at most \(65rA\delta\) by B\'ezout. No component
+on which \(G\) vanishes identically meets \(\Delta G\ne0\).
+
+\subsection*{Reducing in the displacement variable}
+Write \(v=\Phi(v',z_*)\) for \(z_*=-z_0\).
+The \(k'\)-th coefficient \(Q(v')\) in \(F_0(\Phi(v',z))\)
+has valuation \(b\). All others have valuation at least \(b+E\)
+by the translation rule and \(z_0\in p^E\Z_p\). Write
+\(F=\sum_{l\ge0}F_l\), with \(F_l\) for \(l\ge1\) consisting of
+the homogeneous degrees in \((lD,(l+1)D]\). Put
+\[
+  Q_{lj}=\frac{p^{\rho j}}{j!}\Delta^j F_l,\qquad Q=Q_{0k'} .
+\]
+At \(v'\) every \(Q_{lj}/Q\), apart from \((l,j)=(0,k')\),
+has valuation at least \(E\). For \(l\ge1\) or \(j>r\) we have
+\begin{equation}\label{qval}
+  v_p(Q_{lj}/Q)\ge lD/2+\rho j-j/(p-1)-b
+                         \ \ge A(l+\max(0,j-r))
+\end{equation}
+using \(b\le A+\rho r,\ D=64rA\).
+
+Let \(R\) be an integral polynomial of degree at most \(K\).
+Expand \(R(\Phi(v',z_*))\) in \(z_*\) and omit indices \(j>K/A\)
+by their valuations. Use \(F(\Phi(v',z_*))=0\) to replace
+\[
+         z_*^{k'}=-
+             \sum_{(l,j)\ne(0,k')}\frac{Q_{lj}(v')}{Q(v')}z_*^j .
+\]
+After \(q=\lceil K/E\rceil\) replacements along any path discard
+remaining terms of exponent at least \(k'\). Also omit paths for
+which the sum of \(l+\max(0,j-r)\) exceeds \(K/A\). All omissions
+have valuation at least \(K\) by \eqref{qval} and the gap \(E\).
+Only finitely many paths remain, chosen independently of the point.
+Put everything over \(Q(v')^q\). The degree in \(v'\) of each
+numerator is at most
+\begin{equation}\label{qdeg}
+  2K+q(D+rA)+(K/A)(D+A)\le10^6(r+1)^3K .
+\end{equation}
+Indeed \(2K\) includes the flow applied to \(R\).
+Each \(Q_{lj}\) costs at most \((l+1)D+jA\) and a padding factor
+\(Q\) costs at most \(D+rA\). Use \(E\ge A/(20r^2)\) and \(K\ge A\).
+This gives an approximating matrix made from polynomial evaluations
+through degree \eqref{qdeg} on \(V'\) multiplied by one of the
+\(k'\) row factors \(z_*^i/Q(v')^q,\ 0\le i<k'\).
+The matrix is integral at the points since it agrees with integral
+values modulo \(p^K\).
+
+We recall the Hilbert upper bound for a variety of degree
+\(\delta'\) and pure dimension \(m\) in characteristic zero.
+The rank of polynomial evaluations through degree \(t\) is at most
+\(\delta'\binom{t+m}m\). To see this, work over an algebraic
+closure, sum over irreducible components and normalize each projective
+closure. For the pullback \(L'\) of \(\OO(1)\), a general hyperplane
+gives a reduced divisor with components mapping birationally onto
+components of the hyperplane section of total degree the original
+degree. Indeed the normalization is finite and an isomorphism
+on a dense open, and the general section avoids containing any
+component of the exceptional image. It is generically reduced by
+Bertini, with no embedded primes on the normalization by the
+\(S_2\) property. The restriction exact sequence bounds
+\(h^0((L')^t)-h^0((L')^{t-1})\) by the sum of the corresponding
+section dimensions at \(t\) on the normalizations of the divisor
+components. Induct on dimension and sum from \(0\) to \(t\),
+using vanishing in negative powers in positive dimension by ampleness.
+Pullback of polynomial sections is injective modulo the vanishing
+ideal. This proves the bound, with the dimension-zero case immediate.
+
+Apply the bound on \(V'\), and sum over at most
+\((2r^2+2)r\) choices of \(\rho,k'\). Using
+\(\binom{t+m}m\le(t+1)^m\) gives \eqref{rank}.
+\end{proof}
+
+\section{Taylor equations with auxiliary logarithms}
+
+After Lemma~\ref{residual} we descend by adding equations in \(x\)
+only. At each stage the chart has \(j<d\) such equations
+\(Q_1,\ldots,Q_j\), with a specified nonzero coordinate Jacobian
+minor \(J\), and the two equations \(P_1,P_2\) with invertible
+\(y\)-Jacobian. Initially \(j=0,\ J=1\). The dimension is
+\(s=d-j\), and \(s\) coordinates of \(x\) serve as local
+parameters. Let \(B\ge\max(U,L,d+2)\) bound degrees and weighted
+logarithmic norms of all chart equations.
+
+Put \(t=(x,y)\), \(N=d+2\) and \(r=100(N+2)^4\).
+Let \(z\) be the list of prime coordinates followed by \(y_1,y_2\),
+all nonzero on the open. Use the exponent lists \(u,w\) in
+\[
+             M_u=(X/Z)y_1,\qquad M_w=(Y/Z)y_2 .
+\]
+Their entries are constant or signed exponent coordinates.
+At an actual point \(M_u+M_w=1\). For a center \(q\) and
+auxiliary variables \(\ell_i\), set
+\[
+ E^*_\nu(q,t)=\exp\left(
+  \sum_i \nu_i(t)\log(z_i(t)/z_i(q))
+                  +\sum_i(\nu_i(t)-\nu_i(q))\ell_i(q)\right),
+            \qquad \nu=u,w .
+\]
+The labels \(\ell_i(q)\) are held fixed in the Taylor expansion
+in the second argument. Consider the algebraic system
+\begin{equation}\label{jets}
+ \tau(E^*_u-1)+(1-\tau)(E^*_w-1)=0
+     \quad\text{through order }r,\qquad a_0\tau(1-\tau)=1 .
+\end{equation}
+A point \(q\) is called feasible if \eqref{jets} admits a complex
+solution in \(\ell_i,\tau,a_0\).
+
+\subsection*{Degrees and heights}
+Clearing denominators in \eqref{jets} gives polynomial equations in
+the center and the auxiliary variables of degree \(O(rNB)\),
+of degree at most \(r+3\) in the auxiliary variables alone.
+After specialization at a retained point they can be made integral
+with logarithmic coefficient size at most
+\begin{equation}\label{aux}
+                         B\exp(O(N\log N)).
+\end{equation}
+There are at most \((r+1)^N+1\) equations in at most \(N+2\)
+unknowns at a fixed point.
+
+For details take \(J_*\) the product of the full chart Jacobian
+minor and the product of the bases. Every local coordinate derivative
+on \(t\), multiplied by \(J_*\), acts on coordinate functions and
+the symbols \(H_i=\log(z_i(t)/z_i(q))\) by integral polynomials
+of degrees \(O(NB)\) and weighted norms \(O(NB+N\log N)\) on the
+logarithmic scale, by the minors formula. Give the formal symbols
+\(H_i,\ell_i\) weight zero. Ordinary derivatives of polynomials
+increase the logarithmic norm by at most the logarithm of their
+degree. Applying the product rule to the exponential, the
+\(a\)-th iterated derivative of \(E^*_\nu\) is \(E^*_\nu\) times
+a polynomial divided by \(J_*^{2a}\). At each step the degree of
+the numerator increases by \(O(NB)\), the label degree by at most
+one and its weighted logarithmic norm by
+\(O(NB+N\log N+\log(a+2))\). Indeed the differentiated exponent
+uses \(\sum_i\nu_i(t)(H_i+\ell_i)\), as its remaining terms are
+constant in \(t\). Set \(t=q,\ H_i=0,\ E^*_\nu=1\) and clear
+multi-index factorials. Clearing the \(R_c\)-denominator adds
+at most the weighted logarithmic norm again. This proves
+\eqref{aux} by the same recursion as \cite[(8)]{Jets}.
+
+\subsection{Infeasible points and one prime for all stages}
+
+If \eqref{jets} is infeasible at a rational point, the arithmetic
+Nullstellensatz \cite[Theorem 1]{KPS} gives a combination over
+the integer polynomial ring equal to a nonzero integer of logarithmic
+absolute value bounded by \eqref{aux}. Indeed the bound there is
+linear in the logarithmic coefficient size, with a factor at most
+\((r+3)^{O(N)}\) times polynomial factors in \(N\) and in the
+logarithm of the number of equations.
+
+Choose a prime \(p>2r\) prime to \(abc\) and to the numerator
+of the \(y\)-Jacobian at the point. Do this \emph{once} after
+Lemma~\ref{residual}, before any equations \(Q_i\) are added.
+The nonzero numerator has logarithmic size at most
+\(L\exp(O(d^2\log U))\), so Chebyshev gives such a prime up to
+\(L\exp(O(d^2\log U))\). Split by this prime, by all coordinates
+modulo \(p^2\), and by exponents modulo \(p-1\).
+The cost is \(\exp(O(d\log L+d^3\log U))\).
+In a class write \(x=x_0+p v\).
+The equations \(P_1,P_2\) give a unique analytic lift \(y(v)\)
+in the chosen residue class by integral formal inversion. The
+coefficients of degree \(i\) have valuation at least \(i\) by scaling.
+Consequently
+\[
+                        F(v)=M_u(v)+M_w(v)-1
+\]
+is an analytic function on the ambient \(v\)-ball with coefficient
+valuations at least \(i/2\) in degree \(i\), using the prescribed
+Teichm\"uller values as in Lemma~\ref{residual}.
+
+On a later chart take at \(q\)
+\[
+ \ell_i=\log_p\langle z_i(q)\rangle,\qquad
+ \tau=M_u(q),\qquad a_0=1/(\tau(1-\tau)).
+\]
+All are integral \(p\)-adically. In the germ at \(q\),
+\(M_\nu(t)=M_\nu(q)E^*_\nu(q,t)\) with these labels by the
+logarithm addition formula. The Nullstellensatz certificate
+shows that some cleared coefficient of positive order at most
+\(r\) has valuation bounded by \eqref{aux}. Removing the
+denominator clearing and factorials cannot increase valuation.
+Scaling to the free \(v\)-coordinates adds at most \(r\).
+
+Let \(D_i=J\partial_i\) be the polynomial tangent fields for
+the free \(v\)-coordinates on the scaled \(x\)-chart. They are
+integral with degrees at most \(NB\), since the common scaling
+factor \(p^j\) in every \(j\)-row minor cancels, leaving the
+original minors evaluated at \(x_0+p v\). There is a direction
+\(c'\in\{0,\ldots,r\}^s\) such that, with \(\Delta=\sum_i c'_iD_i\),
+\begin{equation}\label{dir}
+   \min_{1\le i\le r}v_p(\Delta^i F(v)/i!)
+                            \le B\exp(O(N\log N)).
+\end{equation}
+Indeed, mixed Taylor coefficients of each order are recovered
+from the pure directional coefficients on this grid by polynomial
+interpolation with unit denominators, since \(p>2r\). For
+\(\partial_{c'}=J^{-1}\Delta\), induction gives
+\[
+ J^{2a-1}\partial_{c'}^a=\sum_{i=1}^a A_{ai}\Delta^i
+\]
+with integral polynomial coefficients by the product rule.
+The integer \(J(x)\ne0\) has valuation \(O(NB+N\log N)\).
+These facts give \eqref{dir}.
+
+Let \(S\) be the infeasible subset in this class and on this chart,
+and take any subunion of components of the \(x\)-chart containing
+its projections, of total degree \(\delta\). We obtain
+\begin{equation}\label{rankbound}
+ H_S(h)\le \exp(O(d\log U))\,\delta B h^{s-1}
+         \qquad(h\ge B\exp(C_2 d\log U))
+\end{equation}
+for an absolute \(C_2\). Indeed, apply Lemma~\ref{deform} with
+\(A\) a sufficiently large integer of size \(B\exp(O(N\log N))\)
+and \(K=\lceil128d U h\rceil\) to monomials through degree \(h\)
+after scaling. The open of the \(x\)-chart is defined by \(J\ne0\),
+and the fields are tangent to each component. The bounds for \(J\)
+and \eqref{dir} supply its hypotheses without excluding any more
+primes. Add the rank bounds for the \((r+1)^s\) directions. If the
+approximating rank is \(R\), every minor of order \(2R+1\) vanishes
+over \(\Q\), as in Lemma~\ref{residual}. The log size of each entry
+is at most \(4Uh\), and that of the number of columns is at most
+\(d\log(1+h)\). This proves \eqref{rankbound}.
+
+\subsection{Feasible points}
+
+\begin{lem}\label{feasible}
+If \(\log c>B\exp(C_3d\log U)\) with \(C_3\) sufficiently large,
+the number of triples with feasible centers on this chart is at most
+\[
+                  B^{O(d)}\exp(O(\log U+U/\Lambda)).
+\]
+\end{lem}
+
+\begin{proof}
+The locus of \eqref{jets} in the center and auxiliary variables
+on the chart has at most \((BrN)^{O(N)}\) irreducible components
+by B\'ezout. Take a smooth dense open \(W\) of one component and
+allow both \(q,t\) to move on \(W\). Restricting the jet relation
+to \(W\) preserves the order since all increments substituted in
+the second argument have zero constant term. With
+\(\lambda=-\tau/(1-\tau)\ne0,1\), we have
+\[
+               E^*_w=1-\lambda+\lambda E^*_u+O(\delta^{r+1})
+\]
+where \(\delta\) denotes local coordinate differences.
+Holding \(t\) fixed, write
+\[
+ \Omega_\nu(q,t)=\sum_i \nu_i(t)\ud_q\log z_i(q)
+       -\sum_i(\nu_i(t)-\nu_i(q))\ud_q\ell_i(q)
+       +\sum_i\ell_i(q)\ud_q\nu_i(q),\qquad
+             \ud_q E^*_\nu=-\Omega_\nu E^*_\nu .
+\]
+
+We give the differentiation argument to record why arbitrary
+auxiliary logarithms are allowed. The coefficients of \(\Omega_\nu\)
+are affine in the original coordinates of \(t\).
+A polynomial of degree at most three in those coordinates, with
+coefficients rational in \(q\), vanishes identically on \(W\times W\)
+if its order along the diagonal is at least \(\binom{N+3}3\).
+Indeed the space of restrictions has dimension at most this number,
+so use the generic Wronskian bound \cite[Lemma 4]{Jets}.
+Differentiating the displayed identity in \(q\) lowers the order
+by at most one, giving
+\[
+ A_0 E^*_u=B_0+O(\delta^r),\quad
+ A_0=\ud\lambda+\lambda(\Omega_w-\Omega_u),\quad
+ B_0=\ud\lambda-(1-\lambda)\Omega_w.
+\]
+If \(A_0\) vanishes identically, then so does \(B_0\) by the
+Wronskian bound, and both \(\Omega_u,\Omega_w\) are independent of \(t\).
+Otherwise take a nonzero coordinate \(A_1\) of \(A_0\) and the
+corresponding coordinate \(B_u\) of \(B_0\). Put
+\(B_w=(1-\lambda)A_1+\lambda B_u\). Both \(B_\nu\) are nonzero,
+since \(A_1E^*_\nu=B_\nu+O(\delta^r)\) and \(A_1\) cannot have order
+at least \(r\). A second differentiation gives
+\[
+    A_1\ud_q B_\nu-B_\nu\ud_q A_1+A_1 B_\nu\Omega_\nu
+                             =O(\delta^{r-1}).
+\]
+The left side has degree at most three in \(t\), hence vanishes
+identically. Thus \(-\Omega_\nu=\ud_q\log(B_\nu/A_1)\).
+
+Take residues in \(q\) at any prime divisor \(D_0\) on a normal
+projective model of \(W\), working over the function field of
+the second factor. A rational logarithmic differential has integral
+residue. The term \(-\sum_i\nu_i(t)\ud_q\ell_i(q)\) has zero
+residue since it is exact in \(q\), and the other added terms
+are independent of \(t\). Equivalently subtract the forms for
+two generic second points before taking residues. In either
+case
+\[
+                    \sum_i\nu_i(t)\ord_{D_0} z_i
+                 \quad\text{is constant on }W.
+\]
+
+If the order matrix on the prime coordinates has a nonzero kernel,
+it has a nonzero integral kernel vector. The corresponding character
+has zero divisor, hence is constant on the normal projective model.
+This identity extends over the whole component since the bases do
+not vanish. Fix a representative retained point if there is one.
+By unique factorization every other retained point uses a selected
+prime from the list of this representative, since the primes within
+the point are distinct. Apply the fixed-prime estimate to each of
+the at most \(k\) primes in the list. We have
+\(\log\log c\ge2K_0\Lambda\) by hypothesis after enlarging \(C_1\).
+
+Otherwise the prime order matrix has full column rank. The exponents
+of \(y_1,y_2\) are fixed, so the two constant order identities fix
+all prime exponent coordinates. They are integers on any component
+with a retained point. Consequently the label correction vanishes and
+\(E^*_u=f(t)/f(q),\ E^*_w=g(t)/g(q)\) for the rational monomials
+\(f=M_u,\ g=M_w\) with these fixed exponents.
+If \(f\) is constant then so is \(g\) by the first-order relation,
+giving at most one primitive triple. Otherwise put
+\(\alpha=\lambda g/f\). The first two jet identities imply
+\[
+  \partial_i g=\alpha\partial_i f,\qquad
+  \partial_i\partial_j g=\alpha\partial_i\partial_j f .
+\]
+Thus \(\partial_j\alpha=0\) for all \(j\), using one nonzero
+\(\partial_i f\), and \(g=\alpha f+\beta\) with \(\alpha,\beta\)
+nonzero constants since \(\lambda\ne0,1\).
+The identity \(\lambda=\alpha f/g\) holds on the entire component.
+Unless \(\alpha=-1,\ \beta=1\), the equation \(f+g=1\)
+gives at most one primitive triple. In that last case
+\(\tau=f=a/c\) at all retained points.
+
+First remove all centers on any component counted by a fixed prime
+or a single triple. At each remaining center every component in
+the auxiliary fiber has constant \(\tau\), by the preceding
+identity on all components meeting that center. All values have
+logarithmic height at most \(B\exp(O(N\log N))\).
+Indeed the specialized system has degree at most \(r+3\) in
+at most \(N+2\) variables and logarithmic coefficient size bounded
+by \eqref{aux}. On any fiber component intersect with general
+integral affine hyperplanes until obtaining an isolated point of
+the full system with these additional equations. Use the arithmetic
+B\'ezout bound \cite[Corollary 2.10 and the formula following it]{KPS}
+on isolated points, which dominates the height of each coordinate.
+
+For clarity, the hyperplanes can have coefficients of log size
+\(O(N\log(r+3))\). The projective closure of a component has degree
+at most \((r+3)^{N+2}\); the union of its intersections with
+infinity and with the other components has degree at most
+\(2(r+3)^{2N+4}\). At each step choose an integral linear form
+containing no component of the current section or the current
+bad set. Avoid at most the sum of their degrees many proper linear
+conditions by a box of side length larger than that sum.
+After as many cuts as the component dimension, a nonempty finite
+section remains away from the bad locus. This proves the claimed
+height bound. Since the height of \(a/c\) is \(\log c\), our
+hypothesis excludes all remaining centers.
+\end{proof}
+
+\section{Transverse polynomials}
+
+A high-order zero of a polynomial on a smooth chart can be
+differentiated to a simple one. If the order is large, iterating
+polynomial tangent fields can raise the degree substantially.
+We first construct a transverse polynomial over \(\CC\), and then
+recover small integral equations.
+
+\begin{lem}\label{geometry}
+Let \(V\) be a smooth open of dimension \(s\ge1\) in the zero set
+of \(j=d-s\) polynomials \(Q_1,\ldots,Q_j\) on affine \(d\)-space
+over \(\CC\). Fix one coordinate Jacobian minor nonzero throughout
+the open. Let \(R\) be a polynomial and suppose a finite set
+\(S\subset V\) satisfies \(m\le\ord_{V,q}R<2m\) for all \(q\in S\),
+where \(m\ge1\) is an integer. Then \(S\) splits into at most
+\(2s+1\) subsets, each carrying a polynomial \(G\) over \(\CC\),
+vanishing there with nonzero restricted differential at each point,
+and
+\begin{equation}\label{geometrydegree}
+           \deg G\le2+(s+1)\deg R/m+(2s+3)\sum_i\deg Q_i .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use on \(\mathbb P^d\) the effective rational divisor
+\[
+ \mathfrak D=(1-\eps)\sum_i\operatorname{div} Q_i+
+          \frac{s+1}{m}\operatorname{div} R,\qquad
+                   \eps=\frac1{2(j+1)m},
+\]
+using homogenizations, and add a nonnegative fraction less than one
+of the hyperplane at infinity to make the degree integral.
+This does not change the germs on our affine chart.
+
+First every germ of the multiplier ideal \(\mathcal J(\mathfrak D)\)
+at \(q\in S\) vanishes there. In local analytic coordinates
+\(u_1,\ldots,u_j,v_1,\ldots,v_s\) with \(u_i=Q_i\), take
+\(|u_i|\le\rho^m,\ |v_\ell|\le\rho\). Then \(|R|\ll\rho^m\)
+by the order on \(V\), using the convergent Taylor series also off
+\(V\). For a unit germ the integral in the analytic criterion for
+membership \cite[\S1]{Laz} on this box is bounded below by
+a positive constant times
+\[
+   \rho^{2jm+2s}\rho^{-2jm(1-\eps)}\rho^{-2(s+1)}
+                    =\rho^{2jm\eps-2},
+\]
+which tends to infinity as \(\rho\downarrow0\).
+
+Next the image of the ideal in \(\OO_V\) near each such point contains
+\(\mathcal J(V,((s+1)/m)\operatorname{div}(R|_V))\).
+Use the smooth flag cut by \(Q_1,\ldots,Q_j\) in a neighborhood of
+\(q\). At each step \cite[Theorem 3.3, (3.1) and (3.2)]{Laz}
+lifts a germ in the multiplier ideal on the new divisor to
+the adjoint ideal on the previous variety, contained in the
+multiplier ideal there with coefficient \(1-\eps\) on this divisor.
+The remaining divisors restrict properly since the \(Q_i\) are
+independent at \(q\) and \(R|_V\) is a nonzero germ. Apply this
+from the bottom of the flag upwards.
+On \(V\) take a smooth curve through \(q\) whose tangent avoids
+the lowest nonzero homogeneous term of \(R|_V\), using smooth
+linear sections near \(q\) if \(s>1\).
+The restriction theorem \cite[Theorem 3.2]{Laz} on these sections
+shows that the restricted ideal contains the curve multiplier ideal,
+which has order \(\lfloor ((s+1)/m)\ord_{V,q}R\rfloor<2(s+1)\).
+In particular the order of the ideal on \(V\) is at most \(2s+1\).
+
+By \cite[Theorem 2.11 and its proof]{Laz},
+\(\mathcal J(\mathfrak D)(\deg \mathfrak D)\) is globally generated,
+since the additional twist is \(K_{\mathbb P^d}+(d+1)\OO(1)=0\).
+Thus the restrictions of ordinary degree-\(\deg\mathfrak D\)
+polynomials generate all these germs up to local multipliers.
+A single generic section realizes the minimal restricted order
+at every point of the finite set by avoiding finitely many proper
+linear subspaces. Split by this order \(a=1,\ldots,2s+1\).
+A generic constant linear combination \(\Delta\) of the polynomial
+Jacobian tangent fields has \(\Delta^a\) of the section nonzero
+at all points of order \(a\). Indeed the leading homogeneous term
+is tested on a generic tangent vector and all lower terms vanish.
+Apply \(\Delta^{a-1}\) to the section. Each application adds at most
+\(\sum_i\deg Q_i\) to degree, giving \eqref{geometrydegree}.
+\end{proof}
+
+The polynomial just constructed may have coefficients of
+arbitrarily large height. Its role in the next lemma is solely
+to certify that a certain map has large rank. Recovering a small
+equation then uses the coordinates of the points alone.
+
+\begin{lem}\label{integral}
+Suppose \(S\subset\Z^d\), with logarithmic coordinate size at most
+\(4U\), lies on a smooth chart \(V\) with rational equations.
+Suppose a complex polynomial \(G\) of degree at most \(D\ge d\)
+vanishes on \(S\) with nonzero restricted differential at each point.
+Then \(S\) can be covered by \(O(1+d\log(2D))\) sets, each
+carrying one integral polynomial of degree at most \(2D\)
+and weighted logarithmic norm at most \(D\exp(O(d\log U))\),
+vanishing on that set with nonzero restricted differential throughout.
+\end{lem}
+
+\begin{proof}
+Use all \(M\) monomials through degree \(2D\) and let \(b=H_S(2D)\).
+Their evaluation rows have entries of absolute value at most
+\(\exp(8UD)\), and \(\log M\le d\log(1+2D)\).
+Set \(C_*=(1+4d)^d\), take
+\(B_0=\lceil\exp(100C_*(8UD+\log M+1))\rceil\), and evaluate
+vectors in \(\{0,\ldots,B_0\}^M\) on a basis of \(b\) rows.
+Differences within a largest fiber are integral kernel vectors
+of sup norm at most \(B_0\). By projection to coordinates as in
+Lemma~\ref{residual}, their complex span \(W\) has codimension in
+the full kernel at most
+\[
+ b\left(\frac{\log(1+2MB_0\exp(8UD))}{\log(B_0+1)}-1\right)
+                                \le b/(4C_*) .
+\]
+Let \(S'\) consist of points where all polynomials in \(W\) have
+zero differential along the chart. The differential map from the
+full kernel to the direct sum of cotangent spaces along \(S'\) has
+rank at most \(b/(4C_*)\). On the other hand multiplying \(G\) by
+polynomials of degree at most \(D\) shows that the rank is at least
+\(H_{S'}(D)\), since each multiplier value is recovered from the
+differential by the nonzero factor \(\ud G\). Thus
+\begin{equation}\label{rankdrop}
+             H_{S'}(2D)\le C_* H_{S'}(D)\le b/4
+\end{equation}
+by \eqref{hilbert-dilate}.
+On \(S\setminus S'\) a single integral combination of a basis of
+the small differences has nonzero restricted differential everywhere,
+by avoiding at most \(\#S\) proper linear subspaces. Use multipliers
+in \(\{0,\ldots,\#S\}\), since \(\log(2+\#S)=O(d U)\).
+Repeat on \(S'\) with the original \(G\). Equation \eqref{rankdrop}
+gives at most \(O(1+\log M)\) sets.
+\end{proof}
+
+\section{Descent and complexity}
+
+\begin{proof}[Proof of Proposition~\ref{fixed}]
+At each stage fix a nonzero coordinate Jacobian minor for the
+\(x\)-chart with equations \(Q_i\), with at most \(2^d\) choices.
+The feasible centers have already been counted by
+Lemma~\ref{feasible}. For the remaining points \(S\), consider the
+union of components of the \(x\)-chart containing their projections.
+It has pure dimension \(s=d-j\), degree \(\delta\le B^d\),
+and a smooth open on the chosen minor. At each rational point
+with independent differentials there is a unique geometric component.
+It is fixed under Galois, hence defined over \(\Q\). We may
+therefore apply \eqref{rankbound} to this union over \(\Q_p\)
+and use the same degree over \(\CC\).
+
+Take \(h=\lceil B\exp(C_4d\log U)\rceil\) with a sufficiently
+large absolute constant \(C_4\). By \eqref{rankbound},
+\[
+                 H_S(h)<\tfrac14\delta(h/2)^s/s! .
+\]
+We claim there is a polynomial \(R\) of degree at most \(h\)
+vanishing on \(S\) and nonzero on components of total degree
+at least \(\delta/2\).
+
+Indeed, any subunion of these components of degree \(\delta'\)
+has Hilbert function at degree \(h\) at least
+\begin{equation}\label{hilbert-lower}
+                 \delta'\binom{h-\sum_i\deg Q_i+s}s .
+\end{equation}
+Project generically by linear forms to affine \(s\)-space.
+The geometric generic fiber consists of \(\delta'\) distinct
+points on the open with invertible Jacobian in the remaining
+\(j\) variables, by general linear section and generic smoothness.
+In the fiber variables \(z'\), with a given point \(z'_0\), write
+\[
+ Q_i(z')-Q_i(z'_0)=\sum_l A_{il}(z')(z'_l-z'_{0l})
+\]
+by changing one coordinate at a time, keeping projected coordinates
+fixed. At \(z'_0\) the determinant of \(A\) is the Jacobian.
+It vanishes at every other fiber point. Hence monomials in \(z'\)
+through degree \(\sum_i\deg Q_i\) span the whole fiber. Choose
+\(\delta'\) of them independent on the geometric generic fiber.
+Their products by monomials in projected coordinates through degree
+\(h-\sum_i\deg Q_i\) are independent on the subunion by extension
+to that fiber. This gives \eqref{hilbert-lower}, including \(j=0\)
+using the constant one.
+
+Take the subunion on which all degree-\(\le h\) equations of
+\(S\) vanish identically. Its Hilbert function is at most \(H_S(h)\),
+so its degree is less than \(\delta/2\) by \eqref{hilbert-lower}
+and \(h\ge2\sum_i\deg Q_i\). A generic linear combination of
+the equations vanishes identically on no additional component.
+This is the desired \(R\). Remove the covered components, then
+repeat on the remainder, using its own degree in \eqref{rankbound}.
+There are \(O(1+\log\delta)\) repetitions.
+
+On each covered component the order of \(R\) at a retained point
+is at most \(\delta h\). Indeed take a general linear curve section
+through the point transverse to the first nonzero homogeneous term
+and use B\'ezout on the curve component through it.
+Split by dyadic intervals for the order, at most
+\(O(1+\log(\delta h))\) choices. Apply Lemma~\ref{geometry} on
+each group to obtain a geometric transverse polynomial of degree
+\(O(d^2 h)\), then Lemma~\ref{integral}. Add the resulting integral
+equation to the \(x\)-chart. Its differential is independent on
+the indicated locus, and both degree and weighted logarithmic
+norm satisfy
+\[
+                         B_{\rm next}\le B\exp(O(d\log U)).
+\]
+At \(j=d\) the projected points are isolated, at most \(B^d\) by
+B\'ezout, and each gives at most one triple by \eqref{present}.
+
+Starting at Lemma~\ref{residual} and iterating at most \(d\) times,
+\[
+                     \log B\ll\log L+d^2\log U .
+\]
+Thus \(C_1\) can be chosen once so every height cutoff used above
+holds at every stage. Branching after the choice of coordinate
+minor is polynomial in \(d,\log B\), including the dyadic orders,
+the degree halving, the order in Lemma~\ref{geometry} and the rank
+decrease in Lemma~\ref{integral}. The local directions cost no
+branching since their bounds were summed in \eqref{rankbound}.
+As \(\log L\le 10U\), there are at most \(\exp(O(d\log U))\)
+continuations per stage. Include the initial splitting of
+Lemma~\ref{residual}, the fixed-prime residue classes, and the
+terminal counts from Lemma~\ref{feasible} and B\'ezout. Their
+total cost in the logarithm is \eqref{target}.
+\end{proof}
+
+\section*{Scope of verification}
+
+The file \texttt{CenteredDeformation.lean} proves the finite choice
+of a separated slope, the numerator degree bound and the linear
+algebra of \eqref{rankdrop}. The script \texttt{centered\_deformation.py}
+checks arithmetic examples, including exact reductions of polynomials
+along a flow on a chart with nonunit Jacobian. The analytic,
+geometric and height arguments are written proofs for review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Count}
+M. Lenarciak,
+\emph{Counting large primitive triples with bounded radical},
+Research Note 29, Theorem 2 and (3), 2026.
+\bibitem{Jets}
+M. Lenarciak,
+\emph{Counting primitive triples with variable bases and exponents},
+Research Note 31, Theorem 1, Lemma 4 and (8), 2026.
+\bibitem{KPS}
+T. Krick, L. M. Pardo and M. Sombra,
+\href{https://arxiv.org/pdf/math/9911094}{\emph{Sharp estimates for the arithmetic Nullstellensatz}},
+Theorem 1 and Corollary 2.10 with the following formula.
+\bibitem{Laz}
+R. Lazarsfeld,
+\href{https://arxiv.org/pdf/0901.0651}{\emph{A short course on multiplier ideals}},
+\S1 and Theorems 2.11, 3.2 and 3.3.
+\bibitem{Pasten}
+H. Pasten,
+\href{https://arxiv.org/pdf/2312.03566\#page=3}{\emph{The largest prime factor of \(n^2+1\)
+and improvements on subexponential ABC}}, Theorem 2.1(ii).
+\end{thebibliography}
+\end{document}

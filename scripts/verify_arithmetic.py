@@ -31,7 +31,7 @@ def main():
                  "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
                  "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor",
                  "benchmark_class_order", "trinomial_cover", "trinomial_moving", "trinomial_precision",
-                 "trinomial_kummer")
+                 "trinomial_kummer", "frobenius_power_products")
 
     def run_gp(name):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
@@ -80,7 +80,9 @@ def main():
                  "linear_coefficient_bound",
                  "centered_jets",
                  "mean_power_products",
-                 "largest_prime_binary")
+                 "largest_prime_binary",
+                 "primitive_progressions",
+                 "centered_deformation")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

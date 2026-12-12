@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Large rational primes below primitive divisors in number fields},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RATIONAL PRIMES BELOW PRIMITIVE DIVISORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 34 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\N}{\mathrm N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\al}{\alpha}
+\heading{Large rational primes below primitive\\[3pt]divisors in number fields}
+
+\begin{abstract}
+Let $\al$ be an algebraic number of infinite multiplicative order.
+For every sufficiently large $n$ we find a prime ideal at which
+$\al$ has residue order exactly $n$ and whose underlying rational prime
+exceeds $n\exp(\log n/(104\log\log n))$. The threshold can be chosen
+uniformly in a fixed number field. We use Yu's estimate when
+Frobenius acts by a sign modulo torsion. In the other case two
+conjugates give a short relation by pigeonhole.
+For bases of bounded degree we also bound the number of indices
+$n\le x$ lacking such an ideal above a prime exceeding $n^{3/2-\eps}$
+by $O(x^{1-\eps})$. A mean bound in arithmetic progressions pays
+for the factor $n/\varphi(n)$ in this count.
+\end{abstract}
+
+\section{Statements}
+
+For $\al\in\overline\Q^\times$ of infinite order, denote by $P_n(\al)$
+the greatest rational prime $p$ below a prime ideal of $\Q(\al)$ where
+$\al$ is a unit with multiplicative order exactly $n$ in the residue field.
+Set $P_n(\al)=1$ if there is no such prime. The order condition concerns
+one prime ideal above $p$. Other ideals over $p$ may give smaller orders.
+It is unchanged by passing to a larger number field.
+All logarithms are natural. Put $\kappa=1/(7\e^2)$.
+
+\begin{theorem}\label{prim}
+Let $K$ be a number field and $0<\lambda<\kappa/2$.
+For all sufficiently large $n$ in terms of $K,\lambda$ and
+all $\al\in K^\times$ of infinite order,
+\[
+                 P_n(\al)>n\exp\left(\lambda\frac{\log n}{\log\log n}\right).
+\]
+In particular one can take $\lambda=1/104$.
+\end{theorem}
+
+For the rational and quadratic cases see Bilu, Gun and Hong
+\cite[Theorems 1.1--1.5]{BGH} and Hong \cite{Hong}.
+Theorem~\ref{prim} in particular gives the growth asked about in
+\cite[Remarks 1.6 and 9.1]{BGH} for the norm of the ideal,
+since the norm is at least the rational prime. Our threshold may
+depend on the field. This first proof is independent of the
+interpolation results in the present series.
+
+\begin{theorem}\label{almost}
+Let $d\ge1$, $0<\eps<1/2$ and $x\ge3$. Uniformly for
+$\al$ of degree at most $d$ and infinite multiplicative order,
+\[
+  \#\{n\le x:P_n(\al)\le n^{3/2-\eps}\}\ll_d x^{1-\eps}.
+\]
+\end{theorem}
+
+Jaswal \cite[Theorems 1.1 and 6.1]{Jaswal} gives a bound
+$O(x^{1-\eps}\log\log x)$ for the greatest prime factor
+in the rational and Lucas--Lehmer settings, and $O(x^{1-\eps})$
+on prime indices. We use his idea of pairing rows, in the
+form of \cite{Mean}. The change that removes the factor
+$\log\log x$ is to impose congruences on primes before summing
+the valuation estimates. For example, for all integers $a>b>0$
+the number of $n\le x$ with no prime above $n^{3/2-\eps}$
+dividing $a^n-b^n$ is $O(x^{1-\eps})$ with an absolute constant.
+Apply Theorem~\ref{almost} to $a/b$.
+
+\paragraph{Notation.}
+We may work in a Galois extension $K/\Q$, taking the Galois
+closure in Theorem~\ref{prim} and the splitting field of $\al$
+in Theorem~\ref{almost}. Put $D=[K:\Q]$ and $w_K=\#\mu(K)$.
+In Theorem~\ref{almost}, $D\le d!$. Write
+\[
+  h(z)=D^{-1}\sum_v\log\max(1,|z|_v),\qquad H=h(\al).
+\]
+At a finite place $\PP$ take
+$\log|z|_{\PP}=-\ord_{\PP}(z)\log\N\PP$, at infinity the usual
+absolute values, squared at complex places. A nontorsion element
+of $K^\times$ has height $\gg_D 1$ by \cite[Lemma 4.2]{BGH}.
+
+At $\PP\mid p$ let $f$ be the residue degree and choose $\sigma$
+in the decomposition group lifting $x\mapsto x^p$ on the residue
+field. Such a lift exists even at ramified primes
+\cite[Theorem 7.58 and p.~139]{Milne}. Then $\sigma\PP=\PP$,
+$\N\PP=p^f$ and $\sigma x\equiv x^p\bmod\PP$ for any local unit.
+At unramified primes $\sigma$ has order $f$.
+Where $\al$ is a unit write $n_\PP$ for its residue order
+and $A_\PP=\ord_\PP(\al^{n_\PP}-1)$. Thus $n_\PP\mid p^f-1$.
+
+\section{Frobenius acting by a sign}
+
+For $H(X)=\sum_j h_j X^j\in\Z[X]$ write
+$x^{H(\sigma)}=\prod_j(\sigma^j x)^{h_j}$.
+\begin{lem}\label{padded}
+Fix $K$, an element $\sigma\in\Gal(K/\Q)$ of order $f$ and
+a sign $\eta=\pm1$ with $\eta^f=1$. Take independent
+$\beta_1,\ldots,\beta_r\in K^\times$ with
+$\sigma\beta_j=\beta_j^\eta$. Let $Z=\prod\beta_j^{b_j}\ne1$,
+$B=\max|b_j|$ and $H_*=\prod h(\beta_j)$.
+For $0<c<\kappa$ and any unramified $\PP$ with this Frobenius
+at which the $\beta_j$ are units,
+\[
+       \ord_{\PP}(Z-1)
+         \le H_* p\exp\left(-c\frac{\log p}{\log\log p}\right)\log(2B)
+                                                               \tag{1}
+\]
+provided $p$ exceeds a threshold depending only on $K,r,c$.
+\end{lem}
+
+\begin{proof}
+Use Stewart's device \cite[pp.~316--317]{Yu}, adding independent
+generators of exponent zero before applying \cite[Theorem 1]{Yu}.
+Let $w=\log p$ and $m=\lfloor\kappa w/\log w\rfloor>r$.
+We need $m-r$ additional generators, still satisfying the same sign
+condition, each of height at most $(f/D)(1+o(1))\log m$.
+
+Take $m$ distinct rational primes $q_i\ll_K m\log m$ splitting
+completely in $K$. This follows from natural density $1/D$ for
+these primes \cite[Theorem 28.9 and Remark 28.12]{Cheb}
+and the prime number theorem. We may omit any fixed finite list.
+Choose a prime ideal
+$\mathfrak q_i$ above each $q_i$. Multiply it by one of a fixed
+finite list of integral ideals representing the inverse classes
+to get $(\pi_i)$, omitting all $q_i$ below the supports of that list.
+Use the finiteness of the class group and Dirichlet's unit
+theorem \cite[Theorems 4.4 and 5.9]{Milne}. Balance the generators
+by units so that
+$|\tau\pi_i|\ll_K q_i^{1/D}$ at every embedding $\tau$. Indeed
+the differences of the logarithms from their weighted mean lie
+in the real span of the unit lattice and can be reduced to a fixed
+fundamental domain. Thus $h(\pi_i)\le(\log q_i)/D+O_K(1)$.
+Take $G=(X^f-1)/(X-\eta)$ and form $\pi_i^{G(\sigma)}$.
+These have the desired sign since $(X-\eta)G=X^f-1$ and the
+desired height since $G$ has $f$ coefficients of absolute value one.
+The ideals $\sigma^j\mathfrak q_i$, $0\le j<f$, are distinct.
+Each of the $m$ candidates therefore has valuation $\pm1$ at its own
+$\mathfrak q_i$ and all the others have valuation zero there,
+proving independence. All candidates are local units at $\PP$
+since $q_i<p$ for large $p$ and the remaining support is fixed.
+
+The $q_i$ need not avoid the supports of the $\beta_j$.
+Modulo torsion the $m$ candidates span a space of dimension $m$
+over $\Q$. In the quotient by the span of the given $r$ generators
+the image still has dimension at least $m-r$. Retain $m-r$ candidates
+independent there. The combined set is independent, and the height
+and unit conditions are uniform in the original generators.
+
+In \cite[(1.6)]{Yu} the saturated generators $\vartheta$ have
+a positive power in the subgroup generated by our elements and
+roots of unity. Hence $\sigma\vartheta/\vartheta^\eta\in\mu(K)$.
+It follows that the whole residue subgroup in that formula is
+annihilated by $w_K(p-\eta)$, so $p^f/\delta=O_K(p)$ by cyclicity.
+In \cite[(1.19)--(1.24)]{Yu} use rank $m$ and coefficient bound
+$\max(3,B)$. Independence means all the heights in $\Omega$ are
+ordinary heights, so
+\[
+             \Omega\le H_*\exp(o(m))(f\log m/D)^m .
+\]
+The root-of-unity condition (1.5) there applies only at two.
+For unramified $p\ge5$, equations (1.9), (1.22), (1.24), (1.28) and (1.30) of \cite{Yu}
+with $a^{(1)}=7(p-1)/(p-2)$ and Stirling's formula give
+\[
+ \frac{\ord_\PP(Z-1)}{H_*\log(2 B)}
+  \le \exp(o(m))(7\e m f\log m)^m
+             \max\left\{\frac{p}{(fw)^{m+1}},\frac{\e^m}{m^m}\right\}.
+\]
+Indeed $(m+1)^{m+1}/m!=\exp(m+o(m))$, the remaining powers of
+$m,w$ cost $\exp(o(m))$, and
+$\max(\log(3B),fw)/\log(2B)=O_K(w)$ uniformly.
+The second term gives $\exp(o(w))$ after multiplication.
+For the first, $7\e m\log m/w=\e^{-1}+o(1)$, so the exponential
+saving is $\exp(-(\kappa+o(1))w/\log w)$. This proves (1).
+\end{proof}
+
+\section{Primitive divisors in every degree}
+
+\begin{lem}\label{mass}
+Uniformly as $n$ tends to infinity,
+\[
+ \frac1D\sum_{n_\PP=n} A_\PP\log\N\PP
+      =\varphi(n)H + O_D\big(H\,2^{\omega(n)}\log n\big)
+           \asymp_D \varphi(n) H .                              \tag{2}
+\]
+Here $\omega$ counts distinct prime divisors.
+\end{lem}
+\begin{proof}
+Compute $h(\Phi_n(\al))$ using the negative parts of the
+logarithms. By \cite[Proposition 8.1]{BGH} the height is
+$\varphi(n)H+O(2^{\omega(n)}\log n)$, and the archimedean
+contribution to this computation is $O_D(H\,2^{\omega(n)}\log n)$.
+At finite places of residue order $n$ the valuation is $A_\PP$
+by the cyclotomic factorization. The other finite places contribute
+at most $\log n$ in total, by \cite[Proposition 8.2(3)]{BGH} for
+$n\ge2^{D+1}$ and the product formula for $n$. This proves (2)
+since $H\gg_D 1$, $2^{\omega(n)}\le2\sqrt n$ and
+$\varphi(n)\gg n/\log\log n$ for large $n$
+\cite[Theorem 15]{RS}.
+\end{proof}
+
+\begin{lem}\label{ind}
+Choose a Frobenius lift $\sigma_\PP$ at each prime ideal, allowing
+ramification. The part of the sum in (2) with
+$\al,\sigma_\PP\al$ multiplicatively independent is
+$\ll_D H\sqrt n\,(2D)^{\omega(n)}$, with no upper bound on $p$.
+\end{lem}
+\begin{proof}
+Group the ideals by $\sigma=\sigma_\PP$, residue degree $f$ and
+$t=p\bmod n$. In each group two of the $(\lfloor\sqrt n\rfloor+1)^2$
+pairs $0\le i,j\le\lfloor\sqrt n\rfloor$ give equal $i+tj\bmod n$.
+Their nonzero difference vector $(u,v)$ gives a single number
+\[
+  x=\al^u(\sigma\al)^v\ne1,\quad x\equiv1\bmod\PP,\quad
+          x^n\equiv1\bmod\PP^{A_\PP}
+\]
+for the entire group. The last congruence uses $\sigma\PP=\PP$.
+Since $p\nmid n$ the quotient $(x^n-1)/(x-1)$ is a unit.
+Thus $\ord_\PP(x-1)\ge A_\PP$ and the product formula gives
+\[
+     \sum_{\PP\text{ in group}} A_\PP\log\N\PP
+           \le D(h(x)+\log2)\ll_D H\sqrt n .                    \tag{3}
+\]
+The congruence $t^f\equiv1\bmod n$ admits at most
+$(2f)^{\omega(n)}$ classes by the structure of the unit groups
+modulo prime powers and the Chinese remainder theorem. Sum over
+at most $D$ choices each for $\sigma$ and $f$.
+\end{proof}
+
+Since $\omega(n)!\le n$, Lemma~\ref{ind} gives $H n^{1/2+o_D(1)}$.
+In particular all but $o_D(\varphi(n)H)$ of (2) comes from places
+where the chosen lift acts on $\al$ by a sign modulo torsion.
+
+\begin{proof}[Proof of Theorem~\ref{prim}]
+Suppose $P_n(\al)\le Y=n\exp(\lambda\log n/\log\log n)$.
+Every contributing prime satisfies $n\mid p^f-1$, so $p$ tends
+to infinity uniformly for fixed $K$. Thus all contributing primes
+are unramified for large $n$. By Lemma~\ref{ind} we need only
+consider the dependent case. Here equality $h(\al)=h(\sigma\al)>0$ forces
+$\sigma\al/\al^\eta$ to be a root of unity for a sign $\eta$,
+necessarily with $\eta^f=1$. Thus
+$\beta=\al^{w_K}$ satisfies $\sigma\beta=\beta^\eta$.
+In particular $n\mid w_K(p-\eta)$, so there are $O_K(1+Y/n)$
+possible $p$. Also $\log p\sim\log n$ uniformly.
+Choose $2\lambda<c<\kappa$.
+By (1) applied to $\beta^n$ with $h(\beta)=w_K H$,
+\[
+ A_\PP\le \ord_\PP(\beta^n-1)
+   \le w_K H Y\exp\left(-(c+o(1))\frac{\log n}{\log\log n}\right)\log(2n).
+\]
+The normalized total from this case is at most
+$H n\exp((2\lambda-c+o(1))\log n/\log\log n)=o(H\varphi(n))$.
+There are only finitely many $\sigma$, contradicting (2).
+\end{proof}
+
+\section{A mean estimate in one residue class}
+
+In this section $K$ may vary. All valuation orders are integral,
+even at ramified primes. For $Y\ge2$ let $\mathcal B$ be the
+integers in $[1,Y]$ in one residue class modulo $q\ge1$.
+Write $J=\#\mathcal B\ge1$. Fix $\sigma\in\Gal(K/\Q)$.
+
+\begin{lem}\label{ap}
+For real $u\ge1$, take the prime ideals $\PP$ above rational primes
+$p\in\mathcal B$ with $\al,\sigma\al$ units at $\PP$ and
+\[
+           \ord_\PP(\al^p/\sigma\al-1)\ge u H .
+\]
+Then
+\[
+          \sum_{\PP}\log\N\PP
+            \ll_D \sqrt{Y J\log(2Y)/u}+1.                        \tag{4}
+\]
+\end{lem}
+
+\begin{proof}
+Set $S=\log(2Y)$, $\rho=(JS/(Yu))^{1/2}$ and $A=\lceil uH\rceil$.
+The sum of residue degrees over each $p$ is at most $D$.
+If $\rho\ge1$ use the Chebyshev bound, and if $Y\rho\ge JS$
+use the trivial bound $DJS$. Otherwise $\rho u>1$.
+Set $\Theta=2^{24}\rho$ and take
+\[
+  (e,L)=
+  \begin{cases}
+  (1,\lceil Y\rho/S\rceil)& Y\rho/S>32,\\
+  (0,12)& Y\rho/S\le32.
+  \end{cases}
+\]
+Choose a rational $C$ between $\Theta/(2H)$ and $\Theta/H$.
+Then
+\[
+      2CA\ge\Theta u>2^{24},\qquad
+      L^e\,2CA\ge 2^{24} L^e \rho u
+                            \ge 2^{24}J/32 .                     \tag{5}
+\]
+Write $\mathcal B=\{r+qj:0\le j<J\}$ and take the integer set
+\[
+        T=\{qj:0\le j<J\}
+             \ \cup\ \{r+qj:0\le j\le2J-2\}\subset[0,2Y].
+\]
+Thus $|T|\le3J$, $|T+T|\le12J$ by counting occurrences of $r$,
+and $|T\cap(T+p)|\ge J$ for each $p\in\mathcal B$.
+
+\paragraph{Interpolation.}
+Use the distinct centers $(\xi,t)=(\al^t(\sigma\al)^i,t)$,
+$i=0,1,\ t\in T$, dropping the last coordinate if $e=0$.
+For all sufficiently large multiples $R$ of a fixed integer the
+matrix below has full row rank, with all indices integral.
+\[
+    \binom c\mu\binom{\eta}{\theta} t^{\eta-\theta}\xi^c,\qquad
+    \begin{array}{ll}
+     \text{rows}&\text{center and }\theta,\mu\ge0,\quad\theta+A\mu<R,\\
+     \text{columns}&0\le c\le2CR,\quad0\le\eta\le eLR .
+    \end{array}                                                 \tag{6}
+\]
+Use $\theta=0$ for $e=0$, and interpret the Taylor factor as
+$[X^\theta](t+X)^\eta$ including at zero.
+
+Here are the changes to the proof of \cite[Lemma 2]{Mean},
+using \cite[Section 2]{Jets}. The body is $[-C,C]$, of weight $A$,
+followed by a common shift by $CR$ of the exponents. This shift
+acts by a triangular change of rows. The coordinate projection
+condition follows from $2CA\ge12$. For a curve through at most two
+centers the same product count as there applies. Otherwise it
+contains two centers from the same translate, with different $t$.
+The character is nonconstant since $\al$ has infinite order, and
+the additive coordinate varies if present. For $b=1+e$ the number
+of $b$-fold products is at most $(b+1)|bT|\le36J$, where $bT$ is
+the sum of $b$ copies of $T$. Thus $L^e\,2CA$ exceeds
+$36J(2b)^b/b!$ by (5), as required by the multiplicity argument.
+The finite cover uses each distinct toric coordinate once and still
+has $1$ as a simple root. This verifies the interpolation assertion.
+Fix a square minor using all rows with determinant $\Delta\ne0$
+and denote its size by $N_*$.
+
+\paragraph{Finite row operations.}
+At each $\PP$ in (4), for $t,t-p\in T$ pair
+\[
+  (\al^{t-p}\sigma\al,t-p)\ \longrightarrow\ (\al^t,t).
+\]
+There are at least $J$ distinct targets among at most $6J$ centers.
+With or without the additive coordinate, every source precedes
+its target when ordered by $\log|\xi|_v$ at a place maximizing
+$\log|\al|_v>0$, as in \cite[Section 4]{Mean}.
+Put $\lambda=\al^p/\sigma\al-1$. Use the finite expansions
+\[
+  (\al^t)^c=(\al^{t-p}\sigma\al)^c\sum_{\nu=0}^c
+                         \binom c\nu\lambda^\nu,\qquad
+  [X^\theta](t+X)^\eta
+   =\sum_{j\ge0}\binom{\theta+j}j p^j
+                         [X^{\theta+j}](t-p+X)^\eta .
+\]
+If $e=0$ take only $j=0$. The product
+$\binom c\mu\binom c\nu$ is a fixed integral combination of
+$\binom c i$ with $i\le\mu+\nu$, by counting ordered pairs
+of subsets according to their union. Here and below a binomial
+coefficient is zero beyond the top index, so the first sum can
+be extended by zero.
+
+For $s=R-\theta-A\mu$, all terms with $j+A\nu<s$ thus give
+an integral combination of source rows over the local ring.
+All other terms have order at least $s$ since
+$\ord_\PP\lambda\ge A$ and $\ord_\PP p\ge1$.
+Subtract the retained combinations of original rows simultaneously.
+This unit triangular operation works at every ramification index.
+The remaining entries at the target have order at least $s$.
+The mean of $s$ per target is asymptotic to $R/(2+e)$ by the
+centroid of the simplex. Thus
+\[
+        \liminf_R\frac{\ord_\PP\Delta}{N_* R}\ge\frac1{18}.
+\]
+
+\paragraph{Global comparison.}
+Use the original rows at the remaining places. Divide all logarithmic
+costs by $D$. Per row the height cost of $\xi^c$ is bounded by
+$2CR(2Y+1)H\ll RY\rho$, since $h(\sigma\al)=H$.
+The additive factors are integers of log size
+$O(eLR\log(2Y))=O(RY\rho)$.
+With $\mu\le R/A$ the binomial cost is at most
+\[
+             (R/A)\log(\e\,2CA)\ll_D R .
+\]
+Indeed $2CA\ge1$, $2CA\ll_D u$, $A\ge uH$, $H\gg_D 1$,
+and $x\log(\e\,2CR/x)$ increases up to $2CR$.
+Permutation costs are $O(\log N_*)=O(\log R)$ per row for
+fixed data. Applying the product formula to $\Delta$ and taking
+the limit after division by $N_*R$ proves (4).
+\end{proof}
+
+\section{Removing the totient loss}
+
+For $N<n\le2N$ and $N\le Y\le N^2$, put
+\[
+       B_n(Y)=\frac{1}{D H}\sum_{\substack{n_\PP=n\\p\le Y}}
+                        A_\PP\log\N\PP .
+\]
+First fix a residue class modulo $q\le2N$. The sum of the
+contributions to $B_n(Y)$ from this class over all the indices
+in the interval is
+\[
+                             \ll_D Y\sqrt{N/q}.                  \tag{7}
+\]
+To see this, each $\PP$ contributes at only one $n$. We have
+$\log\N\PP\ge\log N$ and
+\[
+              A_\PP\log\N\PP
+                   \le D h(\al^{n_\PP}-1)\ll_D NH.
+\]
+Thus $A_\PP/H\le M=C_D N/\log N$ for large $N$.
+At this place $\al^p/\sigma\al$ is a principal unit, and its
+$n_\PP$-th power is one modulo $\PP^{A_\PP}$ since $\sigma$
+fixes $\PP$. As $p\nmid n_\PP$ this implies
+$\ord_\PP(\al^p/\sigma\al-1)\ge A_\PP$.
+Integrate (4) over $1\le u\le M$, summing over at most $D$
+choices of $\sigma$. For $0<u<1$ use $O_D(Y)$ by Chebyshev.
+Since $J\le1+Y/q\le3Y/q$, the bound is
+\[
+   \ll_D Y+\sqrt{Y J M\log(2Y)}+M\ll_D Y\sqrt{N/q},
+\]
+as claimed. Empty progressions contribute zero.
+
+Use the identity $n/\varphi(n)=\sum_{q\mid n}\mu^2(q)/\varphi(q)$.
+If $q\mid n_\PP$ is squarefree then $p^f\equiv1\bmod q$.
+For any $1\le f\le D$ there are at most $f^{\omega(q)}$
+such classes by the Chinese remainder theorem. Applying (7) gives
+\begin{align*}
+ \sum_{N<n\le2N}\frac{B_n(Y)}{\varphi(n)}
+    &\le \frac1N\sum_{q\le 2N}\frac{\mu^2(q)}{\varphi(q)}
+                \sum_{\substack{N<n\le 2N\\q\mid n}} B_n(Y)\\
+    &\ll_D \frac{Y}{\sqrt N}
+             \sum_{q\ge1}\frac{\mu^2(q)D^{\omega(q)}}{\sqrt q\,\varphi(q)}
+       \ll_D \frac{Y}{\sqrt N}.                                  \tag{8}
+\end{align*}
+The Euler product converges since its factor at a prime $\ell$
+is $1+D/((\ell-1)\sqrt\ell)$.
+For $P_n(\al)\le Y$ the summand on the left is bounded below
+by a positive constant for large $N$ by (2). Take $Y=(2N)^{3/2-\eps}$,
+which lies in the indicated range for $N\ge8$.
+This gives $O_D(N^{1-\eps})$ exceptions. The dyadic sum is
+geometric with ratio at most $2^{-1/2}$, and $D\le d!$.
+This proves Theorem~\ref{almost}. \qed
+
+\begin{cor}
+Both theorems remain true if only primes with
+$n\mid w_K(p-1)$ or $n\mid w_K(p+1)$ are allowed, with $K$ as
+in the notation of Section~1. If every nonidentity element
+$\sigma\in\Gal(K/\Q)$ gives multiplicatively independent
+$\al,\sigma\al$, both remain true with the primes required to
+split completely in $K$.
+\end{cor}
+\begin{proof}
+In the dependent case raising to $w_K$ gives the asserted congruence
+even for a ramified lift. For the second assertion choose a
+nonidentity lift at every nonsplit prime, possible also at ramified
+primes by nontriviality of inertia. In either case all excluded
+ideals together contribute $o_D(\varphi(n)H)$ by Lemma~\ref{ind}.
+The arguments after (3) and (8) therefore still apply.
+\end{proof}
+
+\paragraph{Example.}
+Take $\al=2+\sqrt2$ and $K=\Q(\sqrt2)$. The two positive conjugates
+are distinct and have product two, so their equal heights rule out
+any dependence. We can therefore require $p\equiv1\bmod n$ and
+$p\equiv\pm1\bmod8$ simultaneously. Indeed the residue field at a
+split prime is $\F_p$, and the second congruence is the supplementary
+law for the quadratic character of two.
+
+\section*{Scope of verification}
+
+\texttt{FrobeniusShortRelation.lean} proves the short residue relation
+and its lift to powers of an ideal in Section 3.
+\texttt{PrimitiveProgressions.lean} checks the progression construction
+and the local binomial identity. It also checks the expansion of
+$n/\varphi(n)$, the uniform Euler product bound and the count
+conditional on the aggregate divisibility estimates.
+The PARI/GP and Python controls cover Frobenius actions, progressions
+and divisibility identities. The analytic and geometric estimates
+are written proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{BGH}
+Y.~Bilu, S.~Gun and H.~Hong,
+\href{https://arxiv.org/pdf/2108.09857\#page=16}{\emph{Uniform explicit Stewart's theorem on prime factors of linear recurrences}},
+arXiv:2108.09857v5, \S\S1, 4, 8 and 9.
+\bibitem{Hong}
+H.~Hong,
+\href{https://doi.org/10.1007/s40590-022-00453-4}{\emph{Stewart's theorem revisited: suppressing the norm $\pm1$ hypothesis}},
+Bol. Soc. Mat. Mex. \textbf{28} (2022), abstract.
+\bibitem{Jaswal}
+M.~Jaswal,
+\href{https://hexagonmath.org/pdf/2612.00638v1\#page=2}{\emph{The largest prime factor of $a^n-b^n$ exceeds
+$n^{3/2-\epsilon}$ for almost all $n$}}, December 2026,
+Theorems 1.1 and 6.1 and \S\S3, 5.
+\bibitem{Jets}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/7183c1ab5efb00383ee14d7bebef6fc62077e09c/papers/weighted-jets-and-orders.pdf}{\emph{Weighted jets and simultaneous orders of rational power products}},
+Research Note 30, 2026, \S2.
+\bibitem{Mean}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/51cc142dd94e0786598f4344f11106d6b3f35c2a/papers/mean-power-products.pdf}{\emph{A mean bound for Fermat quotients of power products}},
+Research Note 32, 2026, Lemma 2 and \S4.
+\bibitem{Milne}
+J.~S.~Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{\emph{Algebraic Number Theory}},
+v3.08, Theorems 4.4, 5.9 and 7.58.
+\bibitem{RS}
+J.~B.~Rosser and L.~Schoenfeld,
+\href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf\#page=9}{\emph{Approximate formulas for some functions of prime numbers}},
+Illinois J. Math. \textbf{6} (1962), 64--94, Theorem 15.
+\bibitem{Cheb}
+A.~V.~Sutherland,
+\href{https://math.mit.edu/classes/18.785/2018fa/LectureNotes28.pdf\#page=6}{\emph{Number Theory I}},
+MIT 18.785, Fall 2018, Lecture 28, Theorem 28.9 and Remark 28.12.
+\bibitem{Yu}
+K.~Yu, \emph{$p$-adic logarithmic forms and a problem of Erd\H os},
+Acta Math. \textbf{211} (2013), 315--382.
+\href{https://doi.org/10.1007/s11511-013-0106-x}{doi:10.1007/s11511-013-0106-x},
+Theorem 1 and equations (1.6), (1.9), (1.19)--(1.24),
+(1.28) and (1.30).
+\end{thebibliography}
+\end{document}
