@@ -742,15 +742,21 @@ For \(p\mid Z\) in \(S\), put the fractional part of \(x_Zu_p\)
 into \(\lceil C_1mt_p\rceil\) bins. There are at most
 \(T^{2\rho+o(1)}\) records, fewer than the number of pairs.
 Subtract parameters and integer parts in two matching pairs.
-If the resulting \(X\)-parameter is zero, the other parameters
-are nonzero opposites. Exchange \(X,B\) and reverse signs on \(C\).
-After a possible simultaneous sign change, denote the parameters
-by \(L=a_1'+b_1'>0,\ a_1',\ b_1'\). All have magnitude at most
-\(T^{\rho'}\). The new errors \(\theta_p=d_p-x_Zu_p\) satisfy (5)
-with the sum over all three sides. Only on \(X\) is nonnegativity
-of \(d_p\) needed.
+Negate the resulting \(X\)-parameter and its integer parts, so the
+three signed parameters sum to zero. They are not all zero. After
+permuting sides and changing the common sign if needed, write them
+as \(-L,a_1',b_1'\) with \(L=a_1'+b_1'>0\) and
+\(0\le a_1'\le b_1'\). Indeed one sign occurs only once among the
+nonzero terms, or there are just two opposite terms. Restore the
+positive sign on the new \(X\), carrying the integer parts through
+every sign change. All parameters have magnitude at most \(T^{\rho'}\)
+and the new errors \(\theta_p=d_p-x_Zu_p\) satisfy (5) over all
+three sides.
 
-Take \(l_0\mid C\) as before. Use the same \(A_*,A,Q,P\), but put
+Take \(l_0\mid C\) as before. Since \(1\le b_1'\le L\), we have
+\(d_{l_0}\ge1\) and
+\((1-Lu_{l_0})_+\le|\theta_{l_0}|\), as needed when the pivot
+divides every multiplier. Use the same \(A_*,A,Q,P\), but put
 \[
    V_0=\prod_{l\mid BC}l^{-d_l},\quad
    \lambda=\frac{d_{l_0}}{e_{l_0}}-\frac1{A_*}

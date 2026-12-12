@@ -15,6 +15,8 @@ For the first result take $S$ to be the primes meeting the exponent cutoff. The 
 
 **All three sides.** Section 7 applies the two signed parameters from Note 120. With $abc$ in place of $XC$ in the second result, the product is at least $T^{1-o(1)}$. If at most $k$ primes of the entire triple meet the exponent cutoff, this gives $T\le U^{k/(k+1)+o(1)}$.
 
+For the sign choice in Section 7, first negate the difference on $X$. The three differences now sum to zero. Permute the sides and choose an overall sign so the ordered list is $(-L,a',b')$ with $0\le a'\le b'$ and $L=a'+b'>0$. This guarantees $1\le b'\le L$ even if one difference vanishes. At the selected prime on $C$ it gives $(1-Lu_{l_0})_+\le|\theta_{l_0}|$, which Section 6 needs when the prime divides every multiplier.
+
 ## Why the lattice indices matter
 
 A simultaneous approximation on the selected primes would give a short parameter $L<T^\rho$, $\rho<1/2$, if the product were too small. The determinant argument in Sections 4–6 of the paper excludes this. It uses three steps.
