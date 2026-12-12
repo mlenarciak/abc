@@ -1386,4 +1386,16 @@ Nonzero critical points 4756 noncoprime collision examples 486
 Two-term substitutions 1800
 PASS
 
-All 156 arithmetic checks passed.
+[multiscale_transport]
+q=2, h=(11, 4, 1), W=13, N=4, gap=2, stride=2. 64 columns, rank 56, 6 coupled kernel vectors. bins [1, 2, 9], residual orders [56, 60] > 54, mixed jet checks 36.
+q=3, h=(11, 4, 1), W=13, N=4, gap=2, stride=3. 64 columns, rank 52, 10 coupled kernel vectors. bins [1, 2, 9], residual orders [58, 60] > 54, mixed jet checks 36.
+PASS
+
+[algebraic_transport_jets]
+z=1/3, y=None, exact coefficients 603, Laurent poles 40
+z=1/27, y=1/3, exact coefficients 153, Laurent poles 5
+z=2/5, y=None, exact coefficients 603, Laurent poles 40
+z=8/125, y=2/5, exact coefficients 153, Laurent poles 5
+PASS
+
+All 158 arithmetic checks passed.

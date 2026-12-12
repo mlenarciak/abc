@@ -195,6 +195,7 @@ globs = [
   "SparseCongruences",
   "ClusterOrderMass",
   "SeparatedAlgebraicSeries",
+  "MultiscaleTransport",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

@@ -40,6 +40,8 @@ Paper 41 improves the small-order bound of Paper 37 to $G^{7/5}\log^{1/5}(2G)$. 
 
 Paper 42 treats algebraic power series at two powers of a fixed integer with arbitrarily different exponents. Theorem 4 classifies infinite families in $P(y)=a q^{-n}+b q^{-m}$ for polynomials whose real zeros are rational and simple.
 
+Paper 43 treats monic equations in any fixed number of powers of one element of a number field. Section 8 applies it to polynomial values, the signed digit count of integer roots, and algebraic relations for a large square divisor or the remaining cofactor.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -84,6 +86,7 @@ Paper 42 treats algebraic power series at two powers of a fixed integer with arb
 | 40 | [Sparse congruences and approximation to square roots](sparse-congruences.pdf) | [TeX](sparse-congruences.tex) | [136](../proofs/136-sparse-congruences.md) |
 | 41 | [Small orders in shifted geometric sequences](small-orders.pdf) | [TeX](small-orders.tex) | [137](../proofs/137-small-orders.md) |
 | 42 | [Rational values of algebraic series on two scales](algebraic-series.pdf) | [TeX](algebraic-series.tex) | [138](../proofs/138-algebraic-series.md) |
+| 43 | [Algebraic equations on a grid of powers](algebraic-grids.pdf) | [TeX](algebraic-grids.tex) | [139](../proofs/139-algebraic-grids.md) |
 
 ## Rebuild
 
