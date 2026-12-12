@@ -2,6 +2,7 @@
 
 Requires Python 3.11+, NumPy, C17 and C++17 compilers and PARI/GP 2.15+.
 """
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import shutil
@@ -28,8 +29,10 @@ def main():
                  "benchmark_trace_exterior", "benchmark_prime_483", "benchmark_nonalternating_control",
                  "benchmark_kernel_class_group", "benchmark_483_planted_shifts", "benchmark_composite_orders",
                  "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
-                 "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor")
-    for name in gp_checks:
+                 "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor",
+                 "benchmark_class_order")
+
+    def run_gp(name):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
         script = (directory / f"{name}.gp").read_text()
         result = subprocess.run([gp, "-fq", "-s", "256M"], input=script + f'\nprint("{sentinel}");\n',
@@ -37,7 +40,8 @@ def main():
         if result.returncode or result.stderr.strip() or not result.stdout.endswith(sentinel + "\n"):
             sys.exit(f"{name} failed\n{result.stdout}{result.stderr}")
         report = result.stdout.removesuffix(sentinel + "\n").rstrip()
-        print(f"\n[{name}]\n{report}", flush=True)
+        return report + "\n"
+
     python_checks = ("quartic_polarizations", "prime_support", "benchmark_orders", "split_prime_laplacian",
                  "split_prime_rectangles", "first_mirror_depth", "gaussian_prime_square",
                  "benchmark_support_sieve", "benchmark_row_gaps", "benchmark_pell_periods",
@@ -61,10 +65,40 @@ def main():
                  "power_progressions", "hermitian_orbit", "power_grid",
                  "sparse_counts", "uniform_digits",
                  "gaussian_projections", "interpolation_digits", "five_digits",
-                 "trace_determinant", "trace_layers", "trace_quadratic", "trace_four_rank")
-    for name in python_checks:
-        print(f"\n[{name}]", flush=True)
-        subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)
+                 "trace_determinant", "trace_layers", "trace_quadratic", "trace_four_rank",
+                 "benchmark_log_lattice", "one_summand_check")
+
+    def run_python(name):
+        result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],
+                                env=env, text=True, capture_output=True)
+        if result.returncode or result.stderr.strip():
+            sys.exit(f"{name} failed\n{result.stdout}{result.stderr}")
+        return result.stdout
+
+    try:
+        workers = int(os.environ.get("ARITHMETIC_WORKERS", "1"))
+        if workers < 1:
+            raise ValueError
+    except ValueError:
+        sys.exit("ARITHMETIC_WORKERS must be a positive integer.")
+    if sys.flags.optimize or env.get("PYTHONOPTIMIZE", "") not in ("", "0"):
+        sys.exit("Replay requires Python assertions. Disable optimization and unset PYTHONOPTIMIZE.")
+    # Keep GP and Python entries distinct even when they have the same stem.
+    tasks = [(run_gp, name) for name in gp_checks] + [(run_python, name) for name in python_checks]
+    if workers == 1:
+        for run, name in tasks:
+            print(f"\n[{name}]", flush=True)
+            print(run(name), end="", flush=True)
+    else:
+        # Start the largest sieves and matrix early. The report always uses catalog order.
+        long_runs = {"trace_four_rank", "benchmark_appell_fibers", "benchmark_composite_orders",
+                     "benchmark_trace_483", "benchmark_739_kernel", "benchmark_trace_fibers"}
+        priority = sorted(range(len(tasks)), key=lambda i: tasks[i][1] not in long_runs)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            jobs = {i: pool.submit(tasks[i][0], tasks[i][1]) for i in priority}
+            for i, (_, name) in enumerate(tasks):
+                print(f"\n[{name}]", flush=True)
+                print(jobs[i].result(), end="", flush=True)
     print(f"\nAll {len(gp_checks) + len(python_checks)} arithmetic checks passed.", flush=True)
 
 

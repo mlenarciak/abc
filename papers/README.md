@@ -4,6 +4,10 @@ These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments beh
 
 For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case. Paper 14 gives three bounds for the logarithmic discriminant of an elliptic curve and specifies the analytic inputs for each. Paper 15 works out a finite interpolation problem with four directions. Paper 16 proves a general interpolation theorem and the strongest conductor estimates of the three. It uses Paper 14 and is independent of the numerical rank in Paper 15.
 
+Paper 17 proves a lower bound for the covolume of a lattice of logarithms. It applies the result to ideal class orders and squarefree parts of sums of two squares.
+
+Paper 18 studies the leading constant in a bound for the double logarithm of the largest term in an integer abc triple and the exponents required to approach that constant.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -22,6 +26,8 @@ For the integer equivalences start with paper 01. On the benchmark, paper 03 tre
 | 14 | [A sublinear conductor bound for the logarithmic discriminant of an elliptic curve](cubic-traces-and-conductors.pdf) | [TeX](cubic-traces-and-conductors.tex) | [110](../proofs/110-cubic-traces-and-conductors.md) |
 | 15 | [Four small ideals and the conductor of an elliptic curve](four-ideals.pdf) | [TeX](four-ideals.tex) | [111](../proofs/111-four-ideals.md) |
 | 16 | [Interpolation on layers and small ideals in cubic fields](interpolation-on-layers.pdf) | [TeX](interpolation-on-layers.tex) | [112](../proofs/112-interpolation-on-layers.md) |
+| 17 | [Squarefree parts of sums of two squares with fixed prime support](squarefree-parts-of-two-squares.pdf) | [TeX](squarefree-parts-of-two-squares.tex) | [113](../proofs/113-squarefree-parts-of-two-squares.md) |
+| 18 | [Small radicals and large exponents in abc triples](small-radicals-large-exponents.pdf) | [TeX](small-radicals-large-exponents.tex) | [114](../proofs/114-small-radicals-large-exponents.md) |
 
 ## Rebuild
 
