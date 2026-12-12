@@ -1,0 +1,25 @@
+# Research papers for review
+
+These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../README.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review. Both the benchmark and the integer abc conjecture remain open.
+
+For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case.
+
+| Paper | Article (PDF) | Source | Proof notes |
+| --- | --- | --- | --- |
+| 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
+| 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
+| 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
+| 04 | [Prime powers and simultaneous approximation for Gaussian divisors](gaussian-prime-powers.pdf) | [TeX](gaussian-prime-powers.tex) | [99](../proofs/99-allocation-of-gaussian-prime-powers.md) |
+| 05 | [Power divisors in short progressions along exponential sequences](power-divisors-in-short-progressions.pdf) | [TeX](power-divisors-in-short-progressions.tex) | [100](../proofs/100-square-divisors-in-short-progressions.md) · [102](../proofs/102-higher-powers-in-short-progressions.md) |
+| 06 | [An unconditional mean bound for two elliptic divisibility sequences](mean-elliptic-gcd.pdf) | [TeX](mean-elliptic-gcd.tex) | [101](../proofs/101-mean-elliptic-gcd.md) |
+| 07 | [Pointwise bounds for parts of an elliptic gcd on Gaussian twists](hermitian-elliptic-gcd.pdf) | [TeX](hermitian-elliptic-gcd.tex) | [103](../proofs/103-hermitian-elliptic-gcd.md) |
+| 08 | [Perfect powers on a grid of powers of one integer](powers-at-separated-scales.pdf) | [TeX](powers-at-separated-scales.tex) | [104](../proofs/104-powers-at-separated-scales.md) |
+| 09 | [Counting sparse powers by the dimension of their support](counting-sparse-powers.pdf) | [TeX](counting-sparse-powers.tex) | [105](../proofs/105-counting-sparse-powers.md) |
+| 10 | [A uniform lower bound for the digits of a perfect power](uniform-digits-of-powers.pdf) | [TeX](uniform-digits-of-powers.tex) | [106](../proofs/106-uniform-digits-of-powers.md) |
+| 11 | [Digits of projections of Gaussian divisors](gaussian-projections.pdf) | [TeX](gaussian-projections.tex) | [107](../proofs/107-gaussian-projections.md) |
+| 12 | [Interpolation and a uniform bound for sparse powers](interpolation-for-sparse-powers.pdf) | [TeX](interpolation-for-sparse-powers.tex) | [108](../proofs/108-interpolation-for-sparse-powers.md) |
+| 13 | [An absolute exponent bound for five digits in any base](five-digits-any-base.pdf) | [TeX](five-digits-any-base.tex) | [109](../proofs/109-five-digits-any-base.md) |
+
+## Rebuild
+
+Each TeX file is self-contained. Run `python3 papers/build.py` from the repository root with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.

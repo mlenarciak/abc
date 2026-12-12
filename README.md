@@ -4,6 +4,8 @@ A self-contained collection of **Lean 4 kernel-verified** and written equivalenc
 
 The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
+The [research papers](papers/README.md) give self-contained articles in TeX and PDF. Each article links through the index to the corresponding proof notes and checks.
+
 **Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The same benchmark would follow from a uniform bound below exponent $7/8$ on the largest coefficient of a specified primitive supersingular vector. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
 
 ---
