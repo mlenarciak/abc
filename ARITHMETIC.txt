@@ -1349,4 +1349,9 @@ PASS 1711 rational exponent comparisons
 PASS 188 quadratic hits including 74 split, 24 at depth two or more
 PASS 11740 finite local expansions from hits including 31 at depth two or more
 
-All 151 arithmetic checks passed.
+[midpoint_index]
+PASS 27099 checks including 14071 with integral scaled cubic ratio
+PASS 6 indices with a composite square divisor tested
+PASS 430 Pell checks including 331 large common divisors, up to 77 digits
+
+All 152 arithmetic checks passed.

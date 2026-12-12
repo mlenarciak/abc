@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Rational residues at square divisors up to the midpoint},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RATIONAL RESIDUES UP TO THE MIDPOINT}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 38 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Rational residues at square divisors\\[3pt]up to the midpoint}
+
+\begin{abstract}
+Let $mp^2=1+169\cdot29^{2n}$ and $p^4\ge29^{3n}$.
+For $Q=13^i29^j$ with $0\le i\le2$ and $0\le j\le n$,
+take any common divisor $D$ of $ap-b>0$ and $cQ-d\ne0$. For fixed coefficients with $a,c>0$ and $b\ne0$, we bound the index
+$(ap-b)/D$ from below by a constant times $p^{1/3}$ when
+$a,b$ are coprime. We give explicit dependence on all four
+coefficients. The proof uses a cubic identity producing a
+positive integer from the ratio $Q^3/(169\cdot29^{2n})$.
+The two bounds and the reduction to the benchmark size are
+verified in Lean.
+\end{abstract}
+
+\section{Statement and consequence for small residues}
+
+Let $n\ge1$ and write $x=29^n$, $U=13x$ and $F_n=1+U^2$.
+All numbers in the hypotheses are integers. Let $p\ge2$,
+possibly composite, satisfy $p^2\mid F_n$, and write $m=F_n/p^2$.
+Take
+\[
+  Q=13^i29^j,\qquad 0\le i\le2,\quad 0\le j\le n .
+\]
+This covers every divisor $Q\le U$ of $U^2$ since $29>13$.
+It also covers $Q=169\cdot29^n$.
+
+\begin{theorem}\label{main}
+Let $a,c>0$, $b\ne0$, and suppose $a,b$ are not both even.
+Assume $ap>b$ and $cQ\ne d$, and put
+\[
+ A=\max(a,|b|,c,|d|),\qquad D=\gcd(ap-b,cQ-d),
+               \qquad t=\frac{ap-b}D.
+\]
+Then at least one of the following bounds holds.
+\[
+      p\le300000\,m A^5 t,\qquad
+      p\le250000\,A^{11}t^3.                                     \tag{1}
+\]
+If $p^4\ge x^3$, we have
+\[
+       51\,000\,000\,A^5t\ \ge\ p^{1/3}\ \ge\ 29^{n/4}.           \tag{2}
+\]
+Both conclusions hold with any positive common divisor in place of
+the gcd.
+\end{theorem}
+
+For $a=c=1$ and $b,d\in\{1,-1\}$, (2) improves the exponent
+$1/16$ in \href{https://github.com/mlenarciak/abc/blob/098835d3673ba8f70a54f8d1cdc99958969eba33/papers/signed-neighbors-of-square-divisors.pdf}{Paper 36, Theorem 1}
+to $1/4$ in this range. That earlier result also covers $n<j\le2n$.
+
+For example, assume $p^4\ge x^3$ and take $D$ dividing
+$p-\epsilon$, $\epsilon\in\{1,-1\}$, with $t=(p-\epsilon)/D$.
+A nonzero integer pair $(c,d)$ with $cQ\equiv d\bmod D$ satisfies
+\[
+    \max(|c|,|d|)\ge\min\left\{D,Q,
+             \left(\frac{29^{n/4}}{51\,000\,000\,t}\right)^{1/5}\right\}.
+                                                                    \tag{3}
+\]
+Indeed $c=0$ costs at least $D$ and $cQ=d$ costs at least $Q$.
+Otherwise make $c$ positive by changing signs and use (2).
+No invertibility of $c$ modulo $D$ is needed.
+
+\section{Bounds from divisibility}
+
+We prove (1). Write $C=mb^2-a^2$. If $C=0$, then
+$(ap)^2=b^2 F_n$ and $F_n\equiv2\bmod4$, which forces first
+$b$ and then $a$ to be even. Thus $|C|\ge1$, and
+\[
+   m\le mb^2\le |C|+A^2\le 2A^2 |C|,\qquad |C|\le 2m A^2.         \tag{4}
+\]
+If $D\le200000\,m A^5$, then $p\le tD+|b|$ gives the first
+bound. Suppose henceforth that
+\[
+                       D>200000\,m A^5 .                          \tag{5}
+\]
+We exploit any integral ratio
+\[
+         R=E U^2/Q^k,\qquad k\in\{2,3\},\quad 1\le E\le28561.
+\]
+Reducing $mp^2=1+U^2$ after multiplication by $E c^k a^2$ gives
+\[
+           D\mid E c^k C-a^2 d^k R.                              \tag{6}
+\]
+Indeed $ap\equiv b$ and $cQ\equiv d\bmod D$.
+As $2|E c^k C|\le 4\cdot28561\,m A^5<D$, this forces
+$E c^k |C|\le a^2 |d|^k R$. Otherwise (6) would give a nonzero
+multiple of $D$ of absolute value less than $D$.
+By (4),
+\[
+  E c^k m Q^k\le2A^{4+k} R Q^k=2A^{4+k} E U^2
+                         <2A^{4+k} E m p^2,
+\]
+hence
+\[
+                         (cQ)^k\le2A^{4+k}p^2 .                   \tag{7}
+\]
+
+Set
+\[
+ H=(cQ-d)/D,\quad h=aH,\quad T=ct,\quad J=bH-td .
+\]
+Then $H$ is a positive integer since $cQ-d$ is nonzero and
+greater than $-D$. We have
+\[
+     hp=TQ+J,\qquad |J|\le A(H+t)\le2AtH.
+\]
+As $TQ=t(DH+d)\ge(D-A)tH$ with $D>5A$, this gives
+\[
+                  hp\le2TQ,\qquad TQ\le2hp .                     \tag{8}
+\]
+
+If $3j\le2n$, then $28561 U^2/Q^3=13^{6-3i}29^{2n-3j}$ is
+integral. Apply (7) for $k=3$ to obtain
+\[
+                  p^3\le(2t)^3(cQ)^3\le16 t^3 A^7 p^2 ,
+\]
+which suffices for (1).
+
+\section{A positive integer from the opposite ratio}
+
+Now let $3j\ge2n$. We can always take $k=2$ in (7), since
+$169 U^2/Q^2=13^{4-2i}29^{2n-2j}$ is integral. By (8) this gives
+\[
+  h^2 p^2\le4t^2(cQ)^2\le8 A^6 t^2p^2,\qquad
+  h\le3 A^3t,\quad |J|\le A(h+t)\le4 A^4t.                        \tag{9}
+\]
+The ratio available in degree three now has $U^2$ in the denominator.
+Put
+\[
+         B=169 Q^3/U^2=13^{3i}29^{3j-2n}.
+\]
+It is a positive integer with $B\le28561 Q$, since $3j-2n\le j$
+and $13^{2i}\le28561$. Consider the integer
+\[
+               K=mT^3 B-169h^2TQ+338h^2J .
+\]
+The identity
+\[
+                    Kp^2=T^3 B+169(3hp-J)J^2                     \tag{10}
+\]
+removes the first-order error $J$ from the estimate. Indeed
+$mp^2B=B+169Q^3$, and with $X=TQ$ we have
+\[
+           X^3-(X-2J)(X+J)^2=(3(X+J)-J)J^2 .
+\]
+By (8), $0<3hp-J\le4hp$. Thus $K\ge1$. The upper estimates
+in (8) and (9) yield
+\[
+ \begin{aligned}
+   p^2 &\le Kp^2\le 57122\,hpT^2+676\,hp J^2\\
+       &\le (171366\,A^5+32448\,A^{11})pt^3
+        \le 250000\,A^{11}pt^3 .
+ \end{aligned}
+\]
+This proves the second bound in (1).
+
+Finally, if $p^4\ge x^3$, then
+\[
+                  m^3p^6\le170^3 x^6\le170^3p^8 .
+\]
+In the first case of (1) substitute $m\le170p^{2/3}$ and divide
+by $p^{2/3}$. In the second case take cube roots and use $A\ge1$.
+This proves (2). \qed
+
+\section*{Scope of verification}
+
+The Lean file \texttt{MidpointIndex.lean} proves (10) as
+\texttt{midpoint\_identity}, (1) as \texttt{midpoint\_bound}
+and the integer power form of (2) as \texttt{midpoint\_benchmark}.
+The lattice interpretation (3) is a written consequence.
+The script \texttt{midpoint\_index.py} checks both kinds of
+integral ratios on divisors of $F_n$. To test (5) with large $D$ it
+also uses odd powers of $u+\sqrt{u^2+1}$ with $Q=U$, retaining
+the integral ratios. Those controls have different prime support
+and are separate from the benchmark.
+
+The estimate is a restriction on rational residues. It leaves open
+whether the benchmark square divisors occur at arbitrarily large
+indices.
+\end{document}

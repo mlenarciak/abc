@@ -190,6 +190,7 @@ globs = [
   "OrderCovers",
   "PrimeSumset",
   "SquarefreeReturn",
+  "MidpointIndex",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

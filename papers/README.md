@@ -30,6 +30,8 @@ Paper 36 bounds the index of a common divisor of $p\pm1$ and $Q\pm1$ when $p^2$ 
 
 Paper 37 controls prime powers using the size of the prime and the residue order together. Section 6 gives an elementary bound on primes of small order in the squarefree part, independent of the interpolation argument.
 
+Paper 38 raises the signed index exponent of Paper 36 from $1/16$ to $1/4$ up to the midpoint. It allows moving rational coefficients with explicit dependence on their size. The key integer is in (10).
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -69,6 +71,7 @@ Paper 37 controls prime powers using the size of the prime and the residue order
 | 35 | [Counting large triples by local deformation](counting-triples-by-local-deformation.pdf) | [TeX](counting-triples-by-local-deformation.tex) | [131](../proofs/131-counting-triples-by-local-deformation.md) |
 | 36 | [Common divisors of signed neighbors of square divisors](signed-neighbors-of-square-divisors.pdf) | [TeX](signed-neighbors-of-square-divisors.tex) | [132](../proofs/132-signed-neighbors-of-square-divisors.md) |
 | 37 | [Orders and progressions for prime powers in shifted geometric sequences](orders-and-progressions.pdf) | [TeX](orders-and-progressions.tex) | [133](../proofs/133-orders-and-progressions.md) |
+| 38 | [Rational residues at square divisors up to the midpoint](midpoint-index.pdf) | [TeX](midpoint-index.tex) | [134](../proofs/134-midpoint-index.md) |
 
 ## Rebuild
 
