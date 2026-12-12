@@ -1042,4 +1042,32 @@ PASS signed ideal-floor identities 1000
 PASS double and simple roots at 13 small good primes
 PASS exponents 10000 cases and 75 grid margins
 
-All 113 arithmetic checks passed.
+[trace_layers]
+spin commutator and group Parseval for r=6, m=3, P=3, dim=729
+spin commutator and group Parseval for r=10, m=2, P=5, dim=1024
+confluent full rank for P=12, A=2, L=3, 2640 systems
+layer r=10, m=2, P=5, q=1, s=5, degs=[2, 2], target=90, ranks [90, 90, 84, 90, 90]
+layer r=10, m=2, P=5, q=1, s=5, degs=[2, 1], target=55, ranks [55, 55, 55, 55, 55]
+layer r=6, m=3, P=3, q=1, s=6, degs=[2, 2], target=42, ranks [42, 42, 42]
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=2
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=3
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=5
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=7
+Lucas triangular counts r=6, m=3, H=6, C=5, W=2, q=11
+layer r=6, m=2, P=3, q=3, s=8, degs=[5, 2], target=273, ranks [273]
+PASS
+
+[trace_quadratic]
+Coprime-pair injections at 29 primes, split and inert sizes [8626, 8363]
+Dyadic inequalities checked: 10000
+Gain and exponent: (0.09085033420258748, 0.5952077105989874)
+PASS
+
+[trace_four_rank]
+Layer size 6160
+High coefficient count 9420
+Matrix 10080 x 9420 over F_65521
+Rank 9420
+PASS
+
+All 116 arithmetic checks passed.

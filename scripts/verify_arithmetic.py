@@ -61,7 +61,7 @@ def main():
                  "power_progressions", "hermitian_orbit", "power_grid",
                  "sparse_counts", "uniform_digits",
                  "gaussian_projections", "interpolation_digits", "five_digits",
-                 "trace_determinant")
+                 "trace_determinant", "trace_layers", "trace_quadratic", "trace_four_rank")
     for name in python_checks:
         print(f"\n[{name}]", flush=True)
         subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")], env=env, check=True)

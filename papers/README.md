@@ -2,7 +2,7 @@
 
 These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../README.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review. Both the benchmark and the integer abc conjecture remain open.
 
-For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case. Paper 14 gives three bounds for the logarithmic discriminant of an elliptic curve and specifies the analytic inputs for each.
+For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case. Paper 14 gives three bounds for the logarithmic discriminant of an elliptic curve and specifies the analytic inputs for each. Paper 15 works out a finite interpolation problem with four directions. Paper 16 proves a general interpolation theorem and the strongest conductor estimates of the three. It uses Paper 14 and is independent of the numerical rank in Paper 15.
 
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
@@ -20,6 +20,8 @@ For the integer equivalences start with paper 01. On the benchmark, paper 03 tre
 | 12 | [Interpolation and a uniform bound for sparse powers](interpolation-for-sparse-powers.pdf) | [TeX](interpolation-for-sparse-powers.tex) | [108](../proofs/108-interpolation-for-sparse-powers.md) |
 | 13 | [An absolute exponent bound for five digits in any base](five-digits-any-base.pdf) | [TeX](five-digits-any-base.tex) | [109](../proofs/109-five-digits-any-base.md) |
 | 14 | [A sublinear conductor bound for the logarithmic discriminant of an elliptic curve](cubic-traces-and-conductors.pdf) | [TeX](cubic-traces-and-conductors.tex) | [110](../proofs/110-cubic-traces-and-conductors.md) |
+| 15 | [Four small ideals and the conductor of an elliptic curve](four-ideals.pdf) | [TeX](four-ideals.tex) | [111](../proofs/111-four-ideals.md) |
+| 16 | [Interpolation on layers and small ideals in cubic fields](interpolation-on-layers.pdf) | [TeX](interpolation-on-layers.tex) | [112](../proofs/112-interpolation-on-layers.md) |
 
 ## Rebuild
 
