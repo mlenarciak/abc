@@ -132,6 +132,8 @@ globs = [
   "PowerGrid",
   "SparseCounts",
   "UniformDigits",
+  "GaussianProjections",
+  "InterpolationDigits",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

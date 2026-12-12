@@ -1009,4 +1009,20 @@ p, k, J, h, columns, minor size, valuation, bound, dependent 3 29 2 2 300 48 348
 p, k, J, h, columns, minor size, valuation, bound, dependent 3 27 2 2 360 36 279 54 False
 PASS
 
-All 108 arithmetic checks passed.
+[gaussian_projections]
+finite box contradictions 30
+tau, systems, final column free modulo 1000003 1/2 567 19
+tau, systems, final column free modulo 1000003 1/3 45 5
+tau, systems, final column free modulo 1000003 1/4 27 2
+tau, systems, final column free modulo 1000003 2/5 54 1
+tau, systems, final column free modulo 1000003 2/3 140 2
+tau, systems, final column free modulo 1000003 3/4 175 2
+multiple factors, strict weighted-square gain 400 395
+PASS
+
+[interpolation_digits]
+PASS 250 translated polynomial limits and tangent directions
+PASS 360 exponential interpolation determinants
+PASS 500 highest directional derivatives and coordinate merges
+
+All 110 arithmetic checks passed.
