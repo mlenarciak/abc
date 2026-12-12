@@ -1291,4 +1291,11 @@ Dependent-base factorizations and affine ratios 6480
 Explicit dimension and size budgets 72
 PASS
 
-All 143 arithmetic checks passed.
+[mean_power_products]
+PASS 1144600 source-target pairs
+PASS 48 full modular jet ranks, range 10 120
+PASS 4480 rational local cancellations
+PASS 2912 Gaussian local cancellations
+PASS 900 volume, product-set and rounding bounds
+
+All 144 arithmetic checks passed.

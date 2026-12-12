@@ -18,6 +18,8 @@ Paper 30 uses weighted Taylor coefficients on a torus to improve Paper 28. In fi
 
 Paper 31 improves the count in Paper 29 at a fixed multiple of the square-root cutoff. A separate theorem counts solutions expressed as two monomials with independently varying integer bases and exponents.
 
+Paper 32 uses one determinant over many primes. Its mean estimate for Fermat quotient valuations separates the generator heights from the size of the exponents and extends to number fields.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -51,6 +53,7 @@ Paper 31 improves the count in Paper 29 at a fixed multiple of the square-root c
 | 29 | [Counting large primitive triples with bounded radical](counting-large-triples.pdf) | [TeX](counting-large-triples.tex) | [125](../proofs/125-counting-large-triples.md) |
 | 30 | [Weighted jets and simultaneous orders of rational power products](weighted-jets-and-orders.pdf) | [TeX](weighted-jets-and-orders.tex) | [126](../proofs/126-weighted-jets-and-orders.md) |
 | 31 | [Counting primitive triples with variable bases and exponents](variable-exponent-triples.pdf) | [TeX](variable-exponent-triples.tex) | [127](../proofs/127-variable-exponent-triples.md) |
+| 32 | [A mean bound for Fermat quotients of power products](mean-power-products.pdf) | [TeX](mean-power-products.tex) | [128](../proofs/128-mean-power-products.md) |
 
 ## Rebuild
 

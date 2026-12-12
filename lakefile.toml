@@ -180,6 +180,7 @@ globs = [
   "CharacterJetInterpolation",
   "LinearCoefficientBound",
   "CenteredJets",
+  "MeanPowerProducts",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A mean bound for Fermat quotients of power products},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} A MEAN BOUND FOR POWER PRODUCTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 32 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\vol}{\operatorname{vol}}
+\heading{A mean bound for Fermat quotients\\[3pt]of power products}
+
+\begin{abstract}
+We estimate the total logarithmic weight of primes at which several
+power products have large Fermat quotient valuations. The dependence
+on the exponent coefficients is additive and logarithmic, while the
+main term uses the heights of the generators. We work over a number
+field and use a field automorphism to describe the congruences.
+Two translates of a progression supply pairs of rows in a single
+interpolation determinant. For large valuation thresholds the
+determinant can be taken on the torus alone.
+\end{abstract}
+
+\section{Statement}
+
+Let \(F\) be a number field of degree \(d_F\) and
+\(\sigma\in\operatorname{Aut}(F)\). For \(x\in F^\times\) write
+\[
+ h(x)=\frac{1}{d_F}\sum_v\log\max(1,|x|_v).
+\]
+Use the usual real absolute value, its square at a complex place,
+and \(|x|_{\pp}=(\Nm\pp)^{-\ord_{\pp}x}\) at a finite place.
+Let \(\alpha_1,\ldots,\alpha_k\in F^\times\) be multiplicatively
+independent, \(h_i=h(\alpha_i)\), \(h_0=\min(1,h_1,\ldots,h_k)>0\),
+\(H=\prod_i h_i\). Put \(\alpha^x=\prod_i\alpha_i^{x_i}\) for
+\(x\in\Z^k\).
+
+Fix \(1\le s\le k\) independent columns \(b_i\in\Z^k\) of sup norm
+at most \(B\), and positive integers \(A_i\). Set
+\[
+ V=\prod_{i=1}^s A_i,\qquad
+ T_*=\max(1,V/H),\qquad S=\log(\ee T_*),\qquad
+ \rho=(S/T_*)^{1/(k+1)} .
+\]
+Let \(a=1\) if \(s<k\), and \(a=\min_i A_i\) if \(s=k\).
+
+\begin{theorem}\label{main}
+For real \(Y\ge2\) take the prime ideals \(\pp\) over odd
+\(p\le Y\) with \(\ord_\pp p=1\), at which \(\alpha_j,\sigma\alpha_j\)
+are units and
+\[
+ \alpha_j^p\equiv\sigma\alpha_j\bmod\pp \quad(1\le j\le k),\qquad
+ \ord_\pp\left(\frac{(\alpha^{b_i})^p}{\sigma(\alpha^{b_i})}-1\right)
+                    \ge A_i\quad(1\le i\le s).
+\]
+For their set \(\mathcal P\) we have, with an absolute constant,
+\[
+ \boxed{\quad\frac1{d_F}\sum_{\pp\in\mathcal P}\log\Nm\pp
+     \ll k^2\left(Y\rho+\frac{\log(2kBa/h_0)}a\right).\quad}       \tag{1}
+\]
+\end{theorem}
+
+For \(F=\Q\) this tests \(v_p((\alpha^{b_i})^{p-1}-1)\),
+the usual Fermat quotient valuation plus one. For a quadratic field,
+conjugation and norm-one generators give exponent \(p+1\)
+at inert primes. At split primes one uses the identity automorphism.
+The estimate can still allow isolated primes with very large orders.
+
+For independent positive rational bases, Jaswal \cite[Theorem 1.4]{Jaswal}
+bounds the primes in a dyadic range at which all the depths reach a
+common level $S_0$. Writing $h$ for the sum of the logarithmic heights of
+the bases and $t=S_0/h\ge1$, his bound in $s$ bases has order
+$Y(t^{-s}\log(\ee t))^{1/(s+1)}$ with a constant depending on $s$.
+Our argument uses his method of pairing rows.
+In (1) the ambient rank can exceed the number of tested products.
+Here the exponent of $T_*$ depends on the ambient rank and the
+main term only uses the generator heights. The tested products can
+have much larger heights and the cutoffs may differ across products.
+
+For example, for independent $u,v\in\Q^\times$ and integers
+$i,j$ depending on $Y$, not both zero, the odd primes $p\le Y$ with
+$p$-unit bases and
+\[
+       v_p((u^i v^j)^{p-1}-1)\ge Y^\delta h(u)h(v)
+\]
+carry total logarithmic weight
+\[
+          \ll_\delta Y^{1-\delta/3}(\log Y)^{1/3}
+                            +\log(2\max(|i|,|j|))
+\]
+for fixed $0<\delta<1$. The implied constant is independent of
+$u,v$. For $|i|,|j|\le\exp(Y^{1-\delta/3})$ this gives
+a power saving over a sum of order $Y$. The integers $i,j$
+are fixed across the sum.
+
+\section{Two translates of a progression}
+
+We use the interpolation argument of \cite[Theorem 2]{Jets}.
+For \(T\subseteq\R^n\) rational, let \(I(T)\) record the increases
+of \(\dim(T\cap\operatorname{span}(e_1,\dots,e_i))\).
+For a symmetric rational polytope \(K=-K\) with interior use
+\(K_T\) for its projection modulo \(T\). Give the quotient lattice
+covolume one. In dimension zero take the volume to be one.
+Fix integer weights \(a_1\ge\dots\ge a_n\ge1\).
+Write \(P^{[\theta]}(x)=[u^\theta]P(x+u)\).
+
+\begin{lem}\label{add}
+Let \(z,w\in(\CC^\times)^n\), with the coordinates of \(z\)
+multiplicatively independent. Fix integers \(Y\ge2,\ L\ge12\)
+and \(e\in\{0,1\}\). For every proper rational \(T\) of
+codimension \(d\), and for the whole body respectively, suppose
+\[
+  \vol(K_T)\prod_{j\notin I(T)}a_j\ge12^d,\qquad
+          L^e\vol(K)\prod a_j\ge64^{n+e}Y .                        \tag{2}
+\]
+Use the distinct centers
+\[
+        (\xi,t)=(z^t w^i,t),\qquad i=0,1,\qquad 0\le t<2Y ,
+\]
+where \(t\) is integral and the last coordinate is omitted for \(e=0\).
+Choose polynomials \(P_\eta\) of degree \(\eta\) with \(P_0=1\).
+For all sufficiently large multiples \(D\) of a fixed integer
+the following matrix has full row rank.
+\[
+ \binom c\mu P_\eta^{[\theta]}(t)\xi^c,\qquad
+ \begin{array}{ll}
+ \text{rows}&\text{center and }(\theta,\mu),\quad\theta+\sum a_j\mu_j<D,\\
+ \text{columns}&(c,\eta),\quad c\in DK\cap\Z^n,\quad 0\le\eta\le eLD.
+ \end{array}
+\]
+Here \(\eta,\mu_j,\theta\) are nonnegative integers, \(\theta=0\)
+for \(e=0\), and the binomial denotes a product over coordinates.
+\end{lem}
+
+\begin{proof}
+We check the changes to \cite[\S2]{Jets}. For a curve through one
+of the specified centers, let \(T\) be the space of constant
+characters, \(d\) its codimension and \(\epsilon=1\) or \(0\)
+according as the additive coordinate varies or is constant or absent.
+Put \(b=d+\epsilon\ge1\), and let \(M_C\) count distinct \(b\)-fold
+products of centers on the curve after translation and quotient.
+The multiplicity argument there requires
+\[
+      L^\epsilon\vol(K_T)\prod_{j\notin I(T)}a_j
+                              >M_C(2b)^b/b! .
+\]
+If at most two centers lie on the curve, \(M_C\le b+1\), so use
+\((b+1)(2b)^b/b!\le(4\ee)^b<12^b\) and \(L\ge12\).
+Otherwise two of the centers come from the same translate with
+distinct \(t\). Hence \(T=0\) by independence, and
+\(\epsilon=e\). The sum of the \(b\) indices \(t\) and the number
+of occurrences of \(w\) determine a product, giving
+\(M_C\le2bY(b+1)\). Now \(2b(b+1)\le4^b\), so (2) suffices.
+
+In the finite cover of \cite[\S2.3]{Jets}, take in coordinate \(j\)
+the product of \(x_j-\xi_j\) over the distinct values of \(\xi_j\),
+each used once. The roots are simple, and Eisenstein at \(x_j=1\)
+still applies since \(z^0\) occurs. After duplicate centers have
+been removed the lifted points remain distinct. The pole bound,
+the separation on the blowup and descent are unchanged.
+\end{proof}
+
+\section{Choosing the columns}
+
+We prove Theorem~\ref{main}. Replacing \(Y\) by its integer part
+suffices. For \(T_*\le4\) use the Chebyshev bound
+\(\sum_{p\le Y}\log p\ll Y\), since the sum of residue degrees
+over each prime is at most \(d_F\) and \(\rho\gg1\).
+Assume \(T_*>4\), put \(\Theta=2^{12}\rho\), and choose
+\[
+  (e,L)=
+  \begin{cases}
+    (1,\lceil Y\rho/S\rceil)&\text{if }Y\rho/S>32,\\
+    (0,12)&\text{if }Y\rho/S\le32.
+  \end{cases}
+\]
+In the first case \(L<Y\). Since \(\rho^{k+1}T_*=S\),
+\[
+   L^e\Theta^k V/H=2^{12k}L^e S/\rho
+        \ge2^{12k}Y/32^{1-e}.
+\]
+In particular \(\Theta^k V/H>1\) in both cases.
+
+In the notation of \cite{Order,Jets}, take the full lattice $\Z^k$.
+Order the $A_i$ decreasingly and take $A_i=1$ for $i>s$,
+extending the given columns by coordinate vectors to a rational
+basis with matrix $M_0$. Write $\Delta_0=|\det M_0|$.
+For rational $T\subset\R^k$, let $I(T)$ record dimension
+increases in the flag of these columns, $\Delta(T)$ the covolume of
+$D_h(T\cap\Z^k)$ inside $D_hT$ for $D_h=\operatorname{diag}(h(\alpha_j))$,
+and $J(T)$ the integral of $\prod_i(1-|x_i|)_+$ on $D_hT$, with
+$J(0)=1$. Minimize
+\[
+         R(T)=\frac{\Delta(T)}
+         {J(T)\Theta^{\dim T}\prod_{i\in I(T)}A_i}.
+\]
+
+Take a minimizing $T$, with dimension $n\ge1$ since
+$R(\R^k)=H/(\Theta^k V)<1$. Use the integral basis $u_j$
+of $T\cap\Z^k$ adapted to the flag in \cite[Lemma 2]{Order}.
+Write $x=\sum c_j u_j$ and $Z_j=\alpha^{u_j}$,
+and take the weights $a_j=A_{i_j}$ for
+$I(T)=\{i_1<\cdots<i_n\}$.
+By the section argument of \cite[\S3]{Jets}, a symmetric rational
+polytope $K$ in $c$-coordinates, between the body
+$\|D_h x\|_\infty\le16\Theta$ and its contraction by $3/4$,
+satisfies the first condition of (2) and
+\[
+      L^e\operatorname{vol}(K)\prod a_j
+                \ge12^n L^e/R(T)\ge12^n2^{12k}Y/32^{1-e}>64^{n+e}Y.
+\]
+
+Apply Lemma~\ref{add} in one complex embedding with
+\(z=Z,\ w=\sigma Z\). The coordinates of \(Z\) are
+multiplicatively independent. For \(e=1\) choose
+\[
+  M=\lcm(1,\ldots,L),\qquad
+  P_\eta(X)=\left(\binom XL\right)^{\lfloor\eta/L\rfloor}
+                         \binom X{\eta\bmod L}.
+\]
+For \(e=0\) use \(M=P_0=1\). There is a nonzero square minor
+\(\mathcal M\) over \(F\) using all rows
+\[
+     \binom c\mu M^\theta P_\eta^{[\theta]}(t)\xi^c,\qquad
+                    \theta+\sum_j a_j\mu_j<D.                     \tag{3}
+\]
+As in \cite[\S3]{Jets}, shift all \(c\) by one common integral
+vector to make each coordinate minimum zero. This preserves rank
+by triangular binomial translation and a nonzero scaling for each
+center. Write \(N_*\) for the number of rows.
+
+\section{Pairing rows at a prime}
+
+Fix \(\pp\in\mathcal P\) over \(p\), excluding \(p\le L\)
+only if \(e=1\) and always excluding \(v_p(\Delta_0)>a/4\).
+Write
+\[
+      \lambda_j=\log_p\left(Z_j^p/\sigma Z_j\right).
+\]
+The logarithm is taken on principal units in \(F_\pp\).
+Its argument is a principal unit, and
+\[
+ \ord_\pp\lambda_j\ge a_j-v_p(\Delta_0)\ge 3a_j/4 .
+\]
+Indeed \(\Delta_0u_j\) is an integral combination of the
+first \(i_j\) columns, each giving the required congruence
+to order at least \(a_j\) by the hypotheses. For columns added from
+the standard basis the required order is one. Apply the logarithm
+and use \(\ord_\pp p=1\). The series for log and exp on the
+given ideal converge and are inverse since \(p\) is odd.
+
+For \(Y\le t<2Y\), put \(t'=t-p\) and consider the directed pairs
+\[
+     (Z^{t'}\sigma Z,t')\longrightarrow (Z^t,t).
+\]
+For \(e=0\) ignore the additive coordinate. Sources are distinct,
+as are targets. Order the centers by \(\log|\xi_1|_{v_0}\), breaking
+ties arbitrarily, where \(v_0\) maximizes \(\log|Z_1|_v\).
+This maximum is positive. Otherwise the powers of \(Z_1\) would
+all be algebraic integers in \(F\) with conjugates bounded by one,
+hence finite in number by bounding their minimal polynomial
+coefficients. This would contradict independence.
+Since \(\sigma\) permutes places respecting our normalizations,
+\[
+    t'\log|Z_1|_{v_0}+\log|\sigma Z_1|_{v_0}
+          \le(t'+1)\log|Z_1|_{v_0}<t\log|Z_1|_{v_0}.
+\]
+Thus every source precedes its target. We can use all \(Y\)
+pairs, even when some centers occur in both roles.
+
+For a target row \((\theta,\mu)\), put
+\(u=D-\theta-\sum_j a_j\mu_j>0\). Expand
+\begin{align*}
+ P_\eta^{[\theta]}(t)
+   &=\sum_{b\ge0}\binom{\theta+b}b p^b
+                         P_\eta^{[\theta+b]}(t'),\\
+ (Z^t)^c
+   &=(Z^{t'}\sigma Z)^c
+              \prod_j\sum_{\nu_j\ge0}
+                        \frac{(\lambda_j c_j)^{\nu_j}}{\nu_j!}.
+\end{align*}
+For \(e=0\) the first expansion is just \(1\).
+Every term with \(b+\sum a_j\nu_j<u\) gives an integral linear
+combination of source rows over the local valuation ring.
+Indeed \(\binom c\mu c^\nu\) expands integrally in binomial
+polynomials of weight at most \(\sum a_j(\mu_j+\nu_j)\), by
+\(x\binom xa=a\binom xa+(a+1)\binom x{a+1}\).
+The factors \(M^{-b}\) are units, and the Taylor coefficients of
+\(P_\eta\) at integers are integral at \(\pp\).
+Since \(\ord_\pp\lambda_j\) is integral and
+\[
+           \lceil3a_j/4\rceil-1/(p-1)\ge a_j/2 ,
+\]
+the factorial bound \(v_p(i!)\le i/(p-1)\) gives valuation at least
+\(b+\frac12\sum a_j\nu_j\) in each term. In particular every omitted
+term has valuation at least \(u/2\).
+
+Subtract the indicated combinations of original source rows at all
+targets simultaneously. This is a unit lower triangular operation,
+so the determinant is unchanged. The remaining entries
+at each target have valuation at least \(u/2\), and all other entries
+are integral at \(\pp\). As \(D\) tends to infinity through admissible
+multiples, the mean of \(u\) over the allowed indices at each center
+is asymptotic to \(D/(n+e+1)\), by the centroid of the weighted
+simplex. The target fraction is at least \(Y/(4Y)=1/4\), so
+\[
+       \liminf_{D\to\infty}
+        \frac{\ord_\pp(\det\mathcal M)}{N_*D}
+                      \ge\frac{1}{8(n+2)}.                       \tag{4}
+\]
+
+\section{Comparison}
+
+At all remaining places use the original rows. The cost of the
+exponential factors per row, summed over these places and divided
+by \(d_F\), is at most \(32kD\Theta(2Y+1)\).
+Indeed for a fixed center the coefficient of
+\(\log|\alpha_j|_v\) has width at most \(2Y\cdot32D\Theta/h_j\)
+as \(c\) varies. The width for \(\log|\sigma\alpha_j|_v\) is at
+most \(32D\Theta/h_j\). Subtract the minimum in each case by the
+product formula, since at the primes of (4) both generators are
+units. The bound follows from invariance of height under \(\sigma\).
+
+The binomial part costs nothing finite. By \(\Theta\le2^{12}\)
+and \cite[Lemma 2]{Order}, the shifted \(c_j\) are at most
+\(2^{k+18}(kB)^k D/h_0\). Use
+\(\prod\binom{c_j}{\mu_j}\le\binom{\sum c_j}{\sum\mu_j}\)
+and \(\sum\mu_j\le D/a\). With
+\(C=k2^{k+18}(kB)^k/h_0\), the logarithmic cost at each
+archimedean embedding is at most
+\[
+              (D/a)\log(\ee Ca)\ll (kD/a)\log(2kBa/h_0),
+\]
+using monotonicity of \(x\log(\ee CD/x)\) up to \(CD\).
+
+For \(e=1\), \cite[Lemma 3]{Jets} gives integrality of
+\(M^\theta P_\eta^{[\theta]}(t)\) and bounds its log cost by
+\[
+                  4LD+(LD+L)\log(4\ee Y/L)\ll DY\rho
+\]
+since \(L\asymp Y\rho/S\) and \(\log(4\ee Y/L)\ll S\).
+For \(e=0\) there is no such cost. The permutation cost per row
+is \(O(\log N_*)=O(\log D)\) for fixed data.
+
+Apply the product formula to the determinant and divide by \(N_*D\).
+Taking limits in (4) proves (1) on the retained primes.
+Those above \(p\le L\) in the additive case contribute \(O(L)\)
+after normalization. The primes with \(v_p(\Delta_0)>a/4\)
+contribute at most \(4\log(\Delta_0)/a\le4k\log(kB)/a\).
+This proves Theorem~\ref{main}. \qed
+
+\section*{Scope of verification}
+
+The Lean file \texttt{MeanPowerProducts.lean} checks selected finite
+steps, including the row subtraction, the source weights and the
+local comparison. The script \texttt{mean\_power\_products.py}
+tests finite interpolation, pairing and local cancellations.
+The geometric and analytic arguments are written proofs for review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Jaswal}
+M. Jaswal,
+\href{https://hexagonmath.org/pdf/2612.00638v1\#page=4}{\emph{The largest prime factor of \(a^n-b^n\) exceeds
+\(n^{3/2-\epsilon}\) for almost all \(n\)}}, December 2026,
+Theorem 1.4 and \S5.
+\bibitem{Order}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/93a646267d143edf8100aa6a138df661ee94d426/papers/simultaneous-order-product.pdf}{\emph{Simultaneous high orders of rational power products}},
+Research Note 28, 2026, Lemma 2.
+\bibitem{Jets}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/7183c1ab5efb00383ee14d7bebef6fc62077e09c/papers/weighted-jets-and-orders.pdf}{\emph{Weighted jets and simultaneous orders of rational power products}},
+Research Note 30, 2026, Theorem 2, \S3 and Lemma 3.
+\end{thebibliography}
+\end{document}
