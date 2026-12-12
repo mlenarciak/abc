@@ -1025,4 +1025,12 @@ PASS 250 translated polynomial limits and tangent directions
 PASS 360 exponential interpolation determinants
 PASS 500 highest directional derivatives and coordinate merges
 
-All 110 arithmetic checks passed.
+[five_digits]
+n=1: grid ratio > 38, ordinary < 510/1000, divisibility > 830/1000
+n=2: grid ratio > 39, ordinary < 593/1000, divisibility > 773/1000
+n=3: grid ratio > 30, ordinary < 675/1000, divisibility > 702/1000
+n=4: grid ratio > 129, ordinary < 603/1000, divisibility > 613/1000
+PASS 4196 binomial row expansions on actual powers
+PASS 360 direct, convolution and simplex comparisons
+
+All 111 arithmetic checks passed.

@@ -134,6 +134,7 @@ globs = [
   "UniformDigits",
   "GaussianProjections",
   "InterpolationDigits",
+  "FiveDigits",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",
