@@ -1,0 +1,551 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Divisors and integer parts of algebraic powers},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} DIVISORS AND INTEGER PARTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 53 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Divisors and integer parts of algebraic powers}
+
+\begin{abstract}
+Let $x_i=\lfloor\alpha_i^n\rfloor$ for distinct real algebraic
+$\alpha_i>1$ that are not algebraic integers. Two coprime
+integer polynomials at these $x_i$ have logarithmic gcd $o(n)$.
+We also treat common factors with sums of powers. In particular,
+a divisor of $1+169\cdot29^{2n}$ given by a bounded-degree
+rational function of integer parts and powers must have
+subexponential size or subexponential cofactor. For this
+conclusion the bases may be algebraic integers, and we allow
+rounding errors of size $\exp(o(n))$. We prove an exact formula
+for the asymptotic denominator of a reduced fraction.
+\end{abstract}
+
+\section{Statements}
+
+All heights are logarithmic. Throughout, $n$ tends to infinity
+through any sequence of positive integers. Consider, for instance,
+\[
+   x=\lfloor(3/2)^n\rfloor,\quad
+   y=\lfloor(9/4)^n\rfloor,\quad F_n=1+169\cdot29^{2n}.
+\]
+We will show
+\[
+  \log\gcd(x,y)=o(n),\qquad
+  \log\gcd(x^2+y^2+1,F_n)=o(n).
+\]
+The two bases in this example are multiplicatively dependent.
+
+\begin{theorem}\label{floor}
+Let $\alpha_i>1$ be distinct real algebraic numbers, none
+an algebraic integer. Let $x_i$ be integers with
+$\log(1+|\alpha_i^n-x_i|)=o(n)$. Let $P,Q$ be nonzero
+coprime polynomials in the corresponding variables over $\Q$,
+with integer coefficients. Then eventually their values are nonzero and
+\[
+        \log\gcd(P(\mathbf x),Q(\mathbf x))=o(n).
+\]
+Also, for nonzero $P$ as above and nonzero integers $A_n$
+that are bounded sums of terms satisfying \eqref{terms} below,
+\[
+        \log\gcd(P(\mathbf x),A_n)=o(n).
+\]
+\end{theorem}
+
+Fix a finite Galois number field $k\subset\mathbb C$ containing
+the data, a finite set $S$ of places including all infinite places,
+and the absolute logarithmic Weil height $h$. Write
+$\ell_v(z)=\log|z|_v$ with the absolute values normalized by
+local degree divided by $[k:\Q]$. Use the following conditions on
+nonzero terms $a=a_n\in k$,
+\begin{equation}\label{terms}
+        h(a)=O(n),\qquad
+        b_S(a)=\sum_{v\notin S}|\ell_v(a)|=o(n).
+\end{equation}
+All fixed algebraic powers with exponents $O(n)$ qualify
+after a fixed enlargement of $S$. We allow products of those
+powers with arbitrary nonzero elements of height $o(n)$.
+A bounded sum means a bounded number of summands, with the
+empty sum allowed. All absolute values without subscripts are
+ordinary complex moduli.
+
+\begin{theorem}\label{bench}
+Let $q\ge2$ be an integer and $B\in\Z[Z]$ nonconstant with
+$B(0)\ne0$. Suppose
+\begin{equation}\label{pullback}
+        B(q^r Z^e)\text{ is irreducible over }\Q
+        \qquad(e\ge1,\ 0\le r<e).
+\end{equation}
+Take a fixed number of integers $x_i$ satisfying
+\[
+                \log(1+|x_i-\omega_i|)=o(n)
+\]
+where each $\omega_i$ is a bounded sum of terms as in \eqref{terms}.
+Let $D$ be a positive divisor of $|B(q^n)|$ given by
+\[
+                         D=P_n(\mathbf x)/Q_n(\mathbf x),
+\]
+with nonzero denominator. The polynomials have bounded degree,
+and their coefficients are bounded sums of terms in $k^\times$
+with $b_S=o(n)$. For these last coefficient terms no height
+bound at $S$ is required. Then
+\begin{equation}\label{end}
+                    \log\min(D,|B(q^n)|/D)=o(n).
+\end{equation}
+\end{theorem}
+
+Clearing a bounded number of denominators also permits ratios
+of such sums in the coefficients. In particular we may take
+$x_i$ to be floors of powers of arbitrary positive real algebraic
+numbers, with or without relations among the powers.
+
+\begin{cor}\label{cor}
+Theorem~\ref{bench} applies to $q=29$, $B(Z)=1+169Z^2$.
+If $p^2\mid F_n$ and $p>0$ has such a representation, then
+$\log p=o(n)$, with no primality hypothesis. In particular a
+sequence with $\log p\gg n$ cannot lie within $\exp(o(n))$
+of a bounded sum of terms satisfying \eqref{terms}.
+\end{cor}
+\begin{proof}
+Put $a=13\cdot29^r$. The monic reciprocal of the pullback is
+\[
+              Z^{2e}+a^2=(Z^e+ia)(Z^e-ia).
+\]
+In $\Z[i]$ the prime $3+2i$ divides $a$ exactly once, since
+$13=(3+2i)(3-2i)$ with nonassociate primes and $13\nmid29$.
+Both factors are Eisenstein at that prime. They are distinct
+and interchanged by conjugation, so there is no proper rational
+factor of positive degree. This proves \eqref{pullback}.
+Now apply \eqref{end} with $D=p\le F_n/p$. For the last
+assertion take the single integer $x_1=p$.
+\end{proof}
+
+For gcd estimates at tuples of units see the theorem of
+Corvaja--Zannier and Levin in \cite[Theorem 1.13(a)]{LW}.
+For digital properties of individual integer parts see
+Luca--Mignotte \cite[Theorem 3.1]{LM}. Here the new variables in
+the gcd calculation are integers close to sums of powers.
+The case of rational coefficient terms and no integer-part
+variables in Corollary~\ref{cor} also follows from
+\cite[Theorem 1]{sparse}. The argument below uses the translated
+spaces of \cite[Section 3]{frac}.
+
+\section{Denominators in a ring of sequences}
+
+We recall exactly which results of \cite{frac} are used.
+Start with a finite list of sequences in $k$ of height $O(n)$,
+including the integer variables and the terms in their centers.
+Other terms of height $O(n)$ may be included as needed.
+Enlarge $S$ to be Galois invariant and include all conjugate terms
+in the list. In a proof by contradiction start on a sequence
+witnessing failure by a fixed positive multiple of $n$.
+After diagonal extraction, every fixed rational expression
+over $k$ in the list, where defined, is either eventually zero
+or eventually nonzero. Its height divided by $n$ has a limit,
+as does $\ell_v/n$ for each $v\in S$ in the nonzero case.
+Write $H$ for this field modulo eventual equality, $w_v$
+for the limiting local weights, $w_v(0)=-\infty$ and
+\[
+ E=\{a\in H:h(a)=o(n)\},\qquad
+ b^+(a)=\lim\frac1n\sum_{v\notin S}\max(0,\ell_v(a)),\qquad
+ \mathcal A=\{a\in H:b^+(a)=0\}.
+\]
+The limit defining $b^+$ exists by subtraction from the height.
+Put $b^+(0)=0$. Then $\mathcal A$ is an $E$-algebra.
+For nonzero $a\in H$ write $W(a)=\sum_{v\in S}w_v(a)$.
+This is nonnegative on $\mathcal A\setminus\{0\}$ by the product formula.
+
+Use a finite Galois-stable family of terms satisfying \eqref{terms}
+in $H$, including those in the centers. Modulo $E^\times$ they
+generate a free abelian group of rank $a$. Lift a basis
+$T_1,\ldots,T_a$ to products of their signed powers. By
+\cite[Lemma 4]{frac},
+\[
+         R=E[T_1^{\pm1},\ldots,T_a^{\pm1}]\subset\mathcal A
+\]
+is a Laurent polynomial ring. The weight of a nonzero Laurent
+polynomial at $v$ is the maximum of the weights of its monomials.
+Each such monomial has weight sum zero. A nonzero $g\in R$
+has $W(g)=0$ exactly when it is a unit.
+
+\paragraph{Integer variables.}
+At a finite $v$ use center zero. At an infinite $v$ represented by
+$\sigma\in\operatorname{Gal}(k/\Q)$ use the inverse conjugates
+$\omega_{v,i}=\sigma^{-1}\omega_i$, choosing one representative
+per place. Since the $x_i$ are integers, these centers in $R$ satisfy
+$w_v(x_i-\omega_{v,i})\le0$. Select a maximal sublist of the $x_i$
+linearly independent modulo $R$ over $E$, and denote the selected
+list by $X_1,\ldots,X_t$. The other integers are affine functions
+of this list, with slopes in $E$ and constant terms in $R$.
+By the translated coefficient criterion of \cite[Proposition 5]{frac}
+the selected list is algebraically independent over
+$\operatorname{Frac} R$. In particular
+\[
+                A=R[X_1,\ldots,X_t]\subset\mathcal A
+\]
+is a polynomial ring over $R$. Write $\eta_{v,i}$ for the centers
+of the selected list. For $g\ne0$ in $A$, $w_v(g)$ is the maximum
+of the weights of the coefficients in the expansion in
+$\mathbf X-\boldsymbol\eta_v$. This uses the local assertion of
+the same criterion at \emph{each} $v$.
+
+\begin{lem}\label{positive}
+For $0\ne g\in A$ one has $W(g)=0$ if and only if $g$ is a unit of $A$.
+\end{lem}
+\begin{proof}
+A top total $\mathbf X$-degree coefficient $c\ne0$ is unchanged by
+every translation. Thus $W(g)\ge W(c)\ge0$. If $W(g)=0$, then
+$c$ is a unit of $R$, and after dividing by $c$ every shifted
+coefficient has weight at most zero at its respective place.
+If the degree is positive, a partial derivative of order one less
+than that degree gives a nonconstant affine polynomial
+$b+\sum c_i X_i$ with the same property. Indeed remove one
+factor from the chosen top monomial and use the remaining
+multi-index for differentiation. Each $c_i\in R$ has all weights
+nonpositive and is therefore in $E$, by the height formula.
+The translated constant terms and the bounds on
+$X_i-\eta_{v,i}$ show that $b+\sum c_i X_i$ also has all weights
+nonpositive. It belongs to $\mathcal A$, hence to $E$.
+This contradicts independence. The degree-zero case and the
+converse are the assertions for $R$.
+\end{proof}
+
+\subsection{The cost of a denominator}
+
+\begin{lem}\label{den}
+Fix $z\in H$. If $U$ is a finite-dimensional $E$-subspace of
+$\mathcal A+z\mathcal A$ of dimension $m$, and $\mathcal B_v$
+are separate bases at $v\in S$, then
+\[
+               \sum_{v\in S}\sum_{b\in\mathcal B_v}w_v(b)
+                          \ \ge\ -m b^+(z).
+\]
+\end{lem}
+\begin{proof}
+First work over $k$ instead of $E$. Fix a reference basis and
+let $\mathbf u$ be its vector of values, expressed coordinatewise
+as $a_i+zb_i$ with $a_i,b_i\in\mathcal A$. At the finite places
+outside $S$,
+\[
+          \sum_{v\notin S}\max_i\ell_v(u_i)
+                 \le n b^+(z)+o(n).
+\]
+Indeed each local maximum is bounded by the positive log size of
+$z$ plus the sum of the positive log sizes of the $a_i,b_i$.
+The selected bases are given by fixed independent $k$-linear
+forms $L_{v,i}$ at each place. If the asserted inequality failed,
+for some $c>0$ the projective form of the Subspace Theorem would apply,
+since for $h_{\rm pr}(\mathbf u)=\sum_v\max_i\ell_v(u_i)=O(n)$
+we would have
+\[
+ \sum_{v\in S}\sum_{i=1}^m
+   \big(\ell_v(L_{v,i}(\mathbf u))-\max_j\ell_v(u_j)\big)
+      \le -m h_{\rm pr}(\mathbf u)-cn.
+\]
+Use \cite[Section 1.1, (1.1)]{EF} with a sufficiently small fixed
+positive exponent. A recurring fixed linear relation contradicts
+the extraction. For dimension one the product formula suffices.
+
+To pass to $E$ take the $k$-span of all monomials of degree at most
+$j$ in the entries of all the change of basis matrices. Its
+dimension $b_j$ has $b_{j+1}/b_j\to1$ along a subsequence by
+polynomial growth. Enlarge the reference basis by multiplying
+it by a $k$-basis of the degree-$\le j+1$ space, giving dimension
+$mb_{j+1}$. The selected bases times a $k$-basis at degree
+$\le j$ are independent there and can be completed using the
+enlarged reference basis. Multipliers have weight zero and the
+whole space still lies in $\mathcal A+z\mathcal A$. Apply the
+$k$-case, divide by $b_j$ and take the stated subsequence.
+\end{proof}
+
+\section{Coprime polynomial values}
+
+\begin{theorem}\label{fraction}
+For coprime nonzero $f,g\in A$,
+\begin{equation}\label{deneq}
+                         b^+(f/g)=W(g).
+\end{equation}
+Equivalently their common outside divisibility satisfies
+\[
+        \sum_{v\notin S}
+              \max(0,-\max(\ell_v(f),\ell_v(g)))=o(n).
+\]
+In particular $\mathcal A\cap\operatorname{Frac} A=A$.
+\end{theorem}
+\begin{proof}
+Put $z=f/g$. The local identity
+$\max(0,\ell_v(z))=\max(\ell_v(f),\ell_v(g))-\ell_v(g)$ and the
+product formula give
+\begin{equation}\label{difference}
+        b^+(z)-W(g)=
+          \lim\frac1n\sum_{v\notin S}\max(\ell_v(f),\ell_v(g)).
+\end{equation}
+The positive contributions on the right before division by $n$
+total $o(n)$, since $f,g\in\mathcal A$. Thus $b^+(z)\le W(g)$,
+and equality is equivalent to the gcd assertion.
+
+\paragraph{Counting multiples.}
+Set $d=a+t$. If $d=0$ the theorem is immediate. Otherwise take a
+large integer $N$, and $C\ge1$ bounding the absolute values of all
+exponent coordinates in the Laurent polynomials $\eta_{v,i}$.
+Let $V_N$ be the $E$-span of the monomials
+$\mathbf T^\nu\mathbf X^\lambda$ with
+\[
+     |\lambda|\le N,\qquad
+     \pm\nu_i+C|\lambda|\le(C+1)N\quad(1\le i\le a).
+\]
+This space has dimension $\asymp N^d$ and is preserved by each
+translation $\mathbf X\mapsto\mathbf X\pm\boldsymbol\eta_v$.
+We claim that
+\begin{equation}\label{codim}
+             I_N=V_N\cap(f,g)A
+                \quad\text{has codimension }O(N^{d-2})
+                \text{ in }V_N.
+\end{equation}
+
+Multiply $V_N$ by a Laurent monomial to put it in a polynomial
+box of individual degrees $<L$ with $L=O(N)$. This does not change
+the rank of its image in $A/(f,g)A$, since the monomial is a unit.
+Also multiply $f,g$ individually by Laurent monomials to make
+them ordinary polynomials $f_0,g_0$ with no factor $T_i$. They
+are coprime in the ordinary polynomial ring, since localization
+only inverts the $T_i$. Write their individual degrees as $r_i,s_i$
+for $1\le i\le d$. In the whole box the dimensions of the
+multiples of $f_0$, of $g_0$, and of both are respectively
+\[
+       \prod_i(L-r_i),\qquad \prod_i(L-s_i),\qquad
+       \prod_i(L-r_i-s_i).
+\]
+Individual degrees add on products and the intersection consists
+of multiples of $f_0g_0$. Thus the box image has dimension at most
+\[
+    L^d-\prod_i(L-r_i)-\prod_i(L-s_i)+\prod_i(L-r_i-s_i)
+       \ \le\ L^{d-2}\sum_{i\ne j} r_i s_j .
+\]
+Indeed the expression on the left counts points in
+$\{0,\ldots,L-1\}^d$ in some lower strip of width $r_i$
+and some upper strip of width $s_j$. The same coordinate cannot
+serve twice for large $L$. This proves \eqref{codim}, including
+a zero bound for $d=1$.
+
+\paragraph{Comparing weights.}
+Let $m=\dim_E I_N$. The space $I_N/g$ lies in
+$\mathcal A+z\mathcal A$. At each $v$ write $I_N$ in the basis
+$\mathbf T^\nu(\mathbf X-\boldsymbol\eta_v)^\lambda$ of $V_N$.
+Order columns by nonincreasing $w_v(\mathbf T^\nu)$ and take
+an echelon basis. Each row has weight at most the weight of
+its pivot by the bound on $X_i-\eta_{v,i}$. Summing the column
+weights over the entire box and all places gives zero. At each
+place only $O(N^{d-2})$ nonpivot columns are omitted, of weight
+$O(N)$ each. Dividing the rows by $g$ and using Lemma~\ref{den}
+gives
+\[
+          -m b^+(z)\le -m W(g)+O(N^{d-1}).
+\]
+Here the limit in $n$ was taken first for each fixed $N$.
+As $m\asymp N^d$, letting $N$ grow yields the desired reverse
+inequality. Finally, a reduced fraction in $\mathcal A$ now has
+$W(g)=0$, so $g$ is a unit by Lemma~\ref{positive}.
+\end{proof}
+
+\subsection{Integer parts of powers}
+
+For Theorem~\ref{floor} include all conjugate powers in the family,
+and include the terms of $A_n$ for the second assertion.
+The proof of \cite[Section 4]{frac} gives algebraic independence
+of \emph{all} the $x_i$ over $\operatorname{Frac} R$. In brief,
+a dependence would force a nonzero affine witness whose constant
+term has to contain a prescribed positive-weight power at the
+identity embedding. The finite-place bounds would then force that
+base to be integral. This argument allows the extra terms.
+
+Thus $P(\mathbf x)$ and $Q(\mathbf x)$ are coprime in $A$.
+Indeed coprimality over $\Q$ persists under field extension,
+as is seen by treating each variable in turn over the field of
+fractions of the others and using univariate Bézout. No factor
+involving a Laurent variable divides a polynomial with constant
+coefficients except for units, by additivity of exponent widths.
+Likewise $P(\mathbf x)$ is coprime to every nonzero $A_n\in R$
+because it has a coefficient in $\Q^\times$.
+
+Theorem~\ref{fraction} gives the required bound away from $S$.
+At every finite $v\in S$, the centers are zero, so the local
+formula gives $w_v(P(\mathbf x))=0$ since the coefficients are
+fixed. This handles the remaining primes. For rational integers
+the normalized sum over all finite places is exactly the ordinary
+logarithmic gcd. Nonzero values eventually follow from independence
+on every extracted subsequence, completing the proof.
+
+\section{Divisors of irreducible pullbacks}
+
+\paragraph{First remove arbitrarily large coefficient scales.}
+Suppose \eqref{end} fails along a sequence. We can assume that
+the coefficient terms in $P_n,Q_n$ have height $O(n)$ after
+replacing the representation by another on a subsequence.
+Here are the details. Both $D$ and the $x_i$ have height $O(n)$
+by divisibility and the hypothesis on the centers. Freeze all term
+counts. For every pair of nonzero coefficient terms take a limit
+of the height of their ratio divided by $n$ in $[0,\infty]$.
+Group terms whose ratio has height $O(n)$, an equivalence
+relation. For each class choose a representative $u_j$.
+In the identity
+\[
+                        P_n(\mathbf x)-D Q_n(\mathbf x)=0
+\]
+the contribution from class $j$ is $u_j v_j$ with $h(v_j)=O(n)$.
+We claim that each contribution vanishes eventually.
+
+Otherwise keep a fixed nonempty list of nonzero contributions on a
+subsequence. Write them as $z_j=u_j v_j$. Their individual $b_S$
+are $O(n)$, but every pairwise ratio height divided by $n$ tends to
+infinity. Take a shortest recurring $k$-linear dependence and
+absorb its fixed nonzero coefficients into the terms. Write it
+as $\sum_{j=1}^{m+1} z_j=0$ with $m\ge2$ by the ratio condition.
+At each $v\in S$ replace one of the first $m$ coordinates of largest
+absolute value by their sum, fixing the choices on a subsequence.
+For the first $m$ coordinates put $H_0=\sum_v\max_{j\le m}\ell_v(z_j)$,
+so $H_0\ge h(z_1/z_2)$ and $n=o(H_0)$. The sum of log sizes of
+the new bases over $S$ is
+\[
+       \sum_{v\in S}\left(\sum_{j=1}^{m+1}\ell_v(z_j)
+                            -\max_{j\le m}\ell_v(z_j)\right)
+               =-H_0+O(n)
+\]
+by the product formula. Normalization subtracts $mH_0+O(n)$.
+The Subspace Theorem \cite[(1.1)]{EF} gives a shorter recurring
+dependence, proving the claim. Choose a class with nonzero
+denominator contribution, pass to it, and divide both its
+polynomials by $u_j$. The new terms satisfy \eqref{terms}.
+
+\paragraph{Reduction to a Laurent factorization.}
+Make the extraction of Section 2 including these terms, their
+conjugates, the centers, their summands and conjugates, $D$ and
+$q^n$. Include the places over primes dividing $q$ in $S$. Use $q^n$,
+all coefficient and center terms, and their conjugates as generators.
+Now $D$ lies in $\operatorname{Frac} A$. Because $D$ and
+$|B(q^n)|/D$ are integers, Theorem~\ref{fraction} puts both
+in $A$. The polynomial degree in $\mathbf X$ of their product is
+zero. Therefore
+\[
+                         D,\quad B(q^n)/D \in R .
+\]
+
+\paragraph{Descent to rational factors.}
+By an integral change of basis in the free group we may write
+$q^n=u T_1^e$ with $u\in E^\times$ and $e\ge1$.
+Fix $r=n\bmod e$ on a subsequence. Set $t=q^{(n-r)/e}$.
+The ratio $t/T_1$ has height $o(n)$ since its $e$-th power does.
+Adjoin $t$ to $H$ and repeat the diagonal extraction if necessary,
+extending $E$ by the elements of small height in the larger field.
+The original monomials still have positive limiting ratio heights
+when distinct, so the Laurent independence argument still applies.
+We may replace $T_1$ by $t$. The new group of monomials modulo
+small factors is stable under Galois action because the original
+generating family was stable and $t$ is rational.
+
+Now $D$ divides $B(q^r t^e)$ in
+$E[t^{\pm1},T_2^{\pm1},\ldots,T_a^{\pm1}]$. By additivity of
+exponent widths in all variables other than $t$, and by
+$B(0)\ne0$, one can write
+\[
+         D=U H_1(t),\qquad H_1\in E[Z]\text{ monic},\quad
+         H_1(0)\ne0,\qquad H_1\mid B(q^r Z^e)\text{ in }E[Z],
+\]
+where $U$ is a Laurent unit. Indeed strip the monomial factors
+and normalize the leading coefficients in the two factors.
+Each coefficient of $H_1$ is algebraic over $\Q$ because it is a
+symmetric function of a subset of the roots of a fixed rational
+polynomial. Such a coefficient in $E$ is a constant in $k$,
+by the finite set of possible values and the diagonal extraction.
+
+For $\sigma\in\operatorname{Gal}(k/\Q)$ one has
+$U H_1(t)=(\sigma U)(\sigma H_1)(t)$ since $D$ and $t$ are rational.
+The supports of $H_1$ and $\sigma H_1$ agree. A finite nonempty
+support cannot be invariant under a nonzero translation, hence
+$\sigma U/U\in E^\times$. Monicity gives $\sigma U=U$ and
+$\sigma H_1=H_1$. Therefore $H_1\in\Q[Z]$. By \eqref{pullback},
+either $D$ or $B(q^n)/D$ is a Laurent unit.
+
+\paragraph{Size of the unit.}
+For a fixed rational prime $p$, the $p$-part of $B(q^n)$ has
+logarithm $o(n)$. To see this enlarge $S$ at the start to contain
+all places over $p$. At a finite place over $p$ the Laurent weight
+of $B(q^n)$ is zero by its nonzero constant term, $w_v(q^n)\le0$
+and the local maximum formula. Apply this simultaneously to the
+finitely many rational primes below the finite places of $S$.
+A Laurent unit has $b_S=o(n)$, also after replacing $T_1$ by $t$.
+For the rational integer factor that is a unit the log size from
+all other primes is consequently $o(n)$ too. This proves
+\eqref{end} and Theorem~\ref{bench}.
+
+\paragraph{Scope and verification.}
+The results are ineffective. The centers belong to a fixed number
+field. In particular allowing a moving square root of the cofactor
+as an extra coefficient would require a further argument.
+The result does not exclude arbitrary large square divisors.
+\texttt{GaussianPullback.lean} proves the full rational
+irreducibility assertion for $1+169Z^2$ at $q=29$.
+\texttt{FloorGcd.lean} checks the mixed box bound, the local
+denominator identity and the final rank comparison.
+The remaining arguments are written proofs. The script
+\texttt{floor\_gcd.py} checks 5,022 mixed boundary counts and
+240 cases of the translated ideal $(X-T,X^2-T+1)$.
+For $1\le n\le600$ the two sample gcds in Section 1 have
+maxima $685$ and $466$ respectively. This finite check makes
+no prediction about the rate of convergence.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{EF} J.-H.~Evertse and R.~G.~Ferretti,
+\href{https://math.leidenuniv.nl/reports/files/2010-17.pdf\#page=2}
+{A further improvement of the quantitative Subspace Theorem},
+2010 preprint, Section 1.1, equation (1.1).
+\bibitem{LM} F.~Luca and M.~Mignotte,
+\href{https://hrcak.srce.hr/en/file/68578\#page=5}{Arithmetic properties of the integer part of the powers of an algebraic number},
+Glasnik Mat. 44 (2009), 285--307, Theorem 3.1.
+\bibitem{LW} A.~Levin and J.~T.-Y.~Wang,
+\href{https://www.degruyterbrill.com/document/doi/10.1515/crelle-2019-0033/pdf\#page=6}
+{Greatest common divisors of analytic functions and Nevanlinna theory on algebraic tori},
+J. reine angew. Math. 767 (2020), 77--107, Theorem 1.13(a).
+\bibitem{sparse} M.~Lenarciak,
+\emph{Divisors represented by sums of almost units}, Research Note 48.
+\bibitem{frac} M.~Lenarciak,
+\emph{Polynomial bounds for fractional parts of powers}, Research Note 52.
+\end{thebibliography}
+\end{document}

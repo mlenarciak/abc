@@ -1461,4 +1461,11 @@ k 10 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0)
 k 11 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0)]
 PASS 382 supports and every k >= 12 by endpoint bounds
 
-All 168 arithmetic checks passed.
+[shifted_powers]
+Checked 1900 translated pivots and four trace examples through n=150.
+
+[floor_gcd]
+Checked 5022 mixed boundaries and 240 translated ideals.
+Maximum sample gcds through n=600, in the order of the paper: [685, 466]
+
+All 170 arithmetic checks passed.

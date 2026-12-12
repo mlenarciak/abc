@@ -1,0 +1,539 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Polynomial bounds for fractional parts of powers},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FRACTIONAL PARTS OF POWERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 52 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Polynomial bounds for fractional parts of powers}
+
+\begin{abstract}
+Let $\alpha_1,\ldots,\alpha_t>1$ be distinct real algebraic
+numbers, none an algebraic integer. A nonzero polynomial with
+algebraic coefficients at their individual fractional parts
+$\{\alpha_i^n\}$ has absolute value $\exp(o(n))$. This holds
+even for multiplicatively dependent bases. We give a version
+with moving coefficients and classify the exceptional relations
+when some bases are algebraic integers. On each of finitely many
+progressions one eliminates one variable per qualifying field trace.
+The proof uses the Subspace Theorem on polynomial spaces
+preserved by several different translations.
+\end{abstract}
+
+\section{Polynomial estimates}
+
+For example, writing $y=\{(3/2)^n\}$ and $z=\{(9/4)^n\}$, we obtain
+\[
+           |y^2+z^2-1|>\exp(-\epsilon n)
+\]
+for each $\epsilon>0$ and all sufficiently large $n$. The same
+conclusion holds with the circle replaced by any fixed nonzero
+polynomial with algebraic coefficients. The exponent is
+ineffective. This says nothing about equidistribution.
+
+Fix a finite Galois number field $k\subset\mathbb C$, its
+indicated embedding, and a finite set $S$ of places containing
+all infinite places. Write $\ell_v(z)=\log|z|_v$ with local
+absolute values raised to local degree divided by $[k:\Q]$, so that
+$\sum_v\ell_v(z)=0$ for $z\in k^\times$. Put
+\[
+ h(z)=\sum_v\max(0,\ell_v(z)),\qquad
+ b_S(z)=\sum_{v\notin S}|\ell_v(z)|\quad(z\ne0),\qquad h(0)=0.
+\]
+Let $n\to\infty$ through any sequence of positive integers.
+We allow coefficients in $k$ that are ratios of bounded sums
+of terms $a=a_n\in k^\times$ with
+\begin{equation}\label{terms}
+                  h(a)=O(n),\qquad b_S(a)=o(n).
+\end{equation}
+Allow zero, and require nonzero denominators. The number of terms
+is bounded independently of $n$. This class is closed under fixed
+rational operations where defined. It includes all coefficients of
+height $o(n)$. We may enlarge $S$ by any fixed finite set.
+
+Let $\alpha_i\in k$ be distinct real numbers $>1$. Take arbitrary
+integers $x_i=x_{i,n}$ satisfying
+\[
+     y_i=\alpha_i^n-x_i,\qquad
+     \log(1+|y_i|)=o(n)\qquad(1\le i\le t).
+\]
+Here and in all statements about ordinary sizes, $|\cdot|$
+denotes the usual complex modulus. For a polynomial $P$ put
+$\|P\|=\max_\nu |[Y^\nu]P|$.
+
+\begin{theorem}\label{simple}
+Suppose no $\alpha_i$ is an algebraic integer. For any sequence
+of nonzero polynomials $P_n\in k[Y_1,\ldots,Y_t]$ of bounded
+degree with coefficients as above, eventually $P_n(\mathbf y)\ne0$ and
+\begin{equation}\label{main}
+             \log |P_n(\mathbf y)|=\log\|P_n\|+o(n).
+\end{equation}
+\end{theorem}
+
+For one base and the distance to the nearest integer, see
+Corvaja--Zannier \cite[Theorem 1]{CZ}. For exponentially close
+linear combinations of powers with small coefficients see
+Kulkarni--Mavraki--Nguyen \cite[Theorem 1.4]{KMN}.
+Here taking the integer parts separately permits nonlinear tests
+in the individual errors. The next result gives the precise
+substitutions needed for arbitrary real algebraic bases $>1$.
+
+\subsection{The trace substitutions}
+
+Let $M$ be the number of roots of unity in $k$. Restrict to
+$n=Ml+r$ with $0\le r<M$ and put $\gamma_i=\alpha_i^M$.
+Partition the indices by conjugacy of $\gamma_i$ over $\Q$.
+For each class $I$ test the following conditions with $i\in I$.
+\begin{enumerate}[label=(\roman*)]
+\item $\gamma_i$ is an algebraic integer.
+\item Every conjugate of $\gamma_i$ of modulus $>1$ is one of
+the $\gamma_j$ for $j\in I$.
+\item $\alpha_i^r\in\Q(\gamma_i)$.
+\end{enumerate}
+The test is independent of the representative. Indeed, under (iii),
+for the embedding $\sigma_j$ of $\Q(\gamma_i)$ taking
+$\gamma_i$ to $\gamma_j$, the ratio
+\[
+              \epsilon_j=\sigma_j(\alpha_i^r)/\alpha_j^r
+\]
+is an $M$-th root of unity and is real, hence is $1$ or $-1$.
+This also gives (iii) for $j$. For a class passing the test put
+\[
+ T_l=\operatorname{Tr}_{\Q(\gamma_i)/\Q}(\alpha_i^r\gamma_i^l),
+ \quad C_l=\sum_{\sigma:\,|\sigma\gamma_i|\le1}
+          \sigma(\alpha_i^r)(\sigma\gamma_i)^l,
+ \quad d_l=\sum_{j\in I}\epsilon_jx_j-T_l .
+\]
+Here $\sigma$ runs through the embeddings of $\Q(\gamma_i)$.
+Since $\gamma_i$ is integral, so is $\alpha_i$. Thus $T_l,d_l$
+are integers. As $C_l$ is bounded, $h(d_l)=o(n)$ by the exact identity
+\begin{equation}\label{trace}
+            \sum_{j\in I}\epsilon_j y_j=-C_l-d_l.
+\end{equation}
+For ordinary floors the integers $d_l$ range over a finite set.
+
+\begin{theorem}\label{general}
+In each class passing (i)--(iii), eliminate one variable by
+\eqref{trace}. Let $R_n$ be the resulting polynomial in the
+remaining variables, with coefficients evaluated in $k$.
+Where $R_n$ is identically zero the original value is zero.
+On the indices with $R_n\ne0$, eventually $P_n(\mathbf y)\ne0$ and
+\[
+                  \log |P_n(\mathbf y)|=\log\|R_n\|+o(n).
+\]
+In particular, for all sufficiently large $n$, the value vanishes
+exactly when the substitutions yield the zero polynomial.
+\end{theorem}
+
+The substitutions preserve the allowed coefficient class after
+enlarging $S$ to include the finite places at which conjugates of
+the bases are nonunits. A class that loses an index fails (ii) in
+the remaining list. Thus it suffices to prove \eqref{main} when
+no class passes all three tests. We first prove a general result
+on simultaneous approximation with different centers at each place.
+
+\section{Small coefficients and local weights}
+
+Arguments by contradiction below start with an arbitrary infinite
+subsequence, for example one with a fixed positive multiple of $n$
+lost in \eqref{main}. Fix a finite list of sequences in $k$ of
+height $O(n)$, including the integers $x_i$, the powers of all
+conjugates of the bases, and the terms in the coefficient formulas.
+We may fix their numbers and zero patterns. Pass to a subsequence
+where every polynomial over $k$ in this list either vanishes
+eventually or is eventually nonzero. Also arrange that the limits
+\[
+            w_v(z)=\lim\ell_v(z)/n\quad(v\in S),\qquad
+            \lim h(z)/n
+\]
+exist for every nonzero rational expression in the list. This is
+a countable diagonal extraction. Every fixed expression where defined
+has height $O(n)$ by the elementary height inequalities, and
+$|\ell_v(z)|\le h(z)$ for $z\ne0$. Thus the sequences generated by
+the list over $k$, up to eventual equality, form a field $H$.
+Further subsequences preserve the field and the indicated limits.
+
+Write $w_v(0)=-\infty$. Weights add on products. Even at infinity
+$w_v(a+b)\le\max(w_v(a),w_v(b))$. Put
+\[
+ E=\{z\in H:h(z)=o(n)\},\qquad
+ \mathcal A=\left\{z\in H:\sum_{v\notin S}\max(0,\ell_v(z))=o(n)\right\},
+\]
+including zero in both. The first is a field and the second an
+$E$-algebra. For $z\in\mathcal A$,
+\begin{equation}\label{small}
+                 z\in E\quad\Longleftrightarrow\quad
+                 w_v(z)\le0\ \text{for all }v\in S.
+\end{equation}
+
+\begin{lem}[Local bases]\label{st}
+Let $U\subset\mathcal A$ be a nonzero finite-dimensional
+$E$-space. If at each $v\in S$ we choose any $E$-basis
+$u_{v,1},\ldots,u_{v,m}$ of $U$, then
+\[
+                        \sum_{v\in S}\sum_i w_v(u_{v,i})\ge0 .
+\]
+\end{lem}
+\begin{proof}
+First work over $k$ in place of $E$. Fix one coordinate
+basis. At each $n$, multiplying the vector of its values by a
+positive integer of log size $o(n)$ makes the coordinates integral
+outside $S$. Indeed take the norm of the ideal clearing their
+denominators there. Its logarithm is at most $[k:\Q]$ times the
+sum of the outside positive log sizes of the coordinates.
+This integer lies in the ideal, and changes no limiting weight.
+
+At each $v$ the chosen basis is obtained by fixed independent
+$k$-linear forms in the coordinates. A negative total weight would
+give a product of the absolute values of these forms over $S$ of
+size $\le e^{-cn}$ with $c>0$. The projective logarithmic height
+of the vector is $O(n)$. For dimension at least two this gives
+the strict inequality in Schlickewei's Subspace Theorem
+\cite[Theorem 2.5]{Bilu} with a sufficiently small fixed positive
+exponent. A fixed $k$-linear relation then holds infinitely often,
+contradicting the extraction and independence. For dimension one
+use the product formula.
+
+For the passage to $E$ choose a reference $E$-basis $u_1,\ldots,u_m$.
+Let $B_j$ be the $k$-span of all monomials of degree at most $j$
+in the entries of all the change of basis matrices. Since
+$b_j=\dim_k B_j$ is positive, nondecreasing and polynomially bounded,
+$b_{j+1}/b_j\to1$ along some $j\to\infty$. Use the $k$-space
+$\sum_i B_{j+1}u_i$, of dimension $mb_{j+1}$. At $v$ take the
+$u_{v,i}$ times a $k$-basis of $B_j$. These $mb_j$ elements are
+independent and belong to this space. Complete by products of
+the $u_i$ with elements of a $k$-basis of $B_{j+1}$. The
+multipliers have weight zero. Apply the $k$-case for each fixed $j$,
+divide by $b_j$ and take the indicated subsequence in $j$.
+\end{proof}
+
+\subsection{The coefficient ring}
+
+Take a finite family of elements satisfying \eqref{terms} in $H$,
+including all our coefficient terms and conjugate powers.
+Modulo $E^\times$ they generate a free abelian group of finite
+rank, since $h(a^j)=|j|h(a)$ rules out torsion. Lift a basis
+to products $T_1,\ldots,T_a$ of signed powers of these elements.
+Every $\mathbf T^\eta$, $\eta\in\Z^a$, satisfies \eqref{terms},
+and its height divided by $n$ has positive limit if $\eta\ne0$.
+All the original terms are Laurent monomials times elements of $E$.
+
+\begin{lem}\label{laurent}
+The $T_i$ are algebraically independent over $E$. In
+$R=E[T_1^{\pm1},\ldots,T_a^{\pm1}]\subset\mathcal A$ one has
+\[
+  w_v(g)=\max_{\eta:c_\eta\ne0} w_v(\mathbf T^\eta)
+  \quad\text{for }0\ne g=\sum c_\eta\mathbf T^\eta,\quad v\in S.
+\]
+Also $W(g)=\sum_{v\in S}w_v(g)\ge0$, with equality exactly for
+units of $R$.
+\end{lem}
+\begin{proof}
+For every monomial the weight sum is zero by \eqref{terms} and
+the product formula. For two distinct monomials the sum of the
+local maxima of their weights equals the positive limiting
+height of their ratio divided by $n$. Indeed the contribution of
+places outside $S$ is $o(n)$ before division by $n$.
+
+In a shortest dependence of distinct monomials, any deletion of
+one member gives a basis of their span. At each $v$ delete one of
+maximal weight. The resulting total weight is negative, contrary to
+Lemma~\ref{st}. This proves independence. In the support of $g$
+use the monomials as bases everywhere, and at one place replace
+one maximal monomial by $g$. Their total weight cannot drop.
+The triangle bound gives equality at that place. The statement
+about $W$ now follows from the two-monomial calculation.
+\end{proof}
+
+\section{A criterion using translated coefficients}
+
+Put $K=\operatorname{Frac} R$. In this section $\mathbf x\in\mathcal A^t$
+is arbitrary. Suppose given $\boldsymbol\omega_v\in R^t$ with
+\begin{equation}\label{centers}
+               w_v(x_i-\omega_{v,i})\le0
+                    \qquad(v\in S,\ 1\le i\le t).
+\end{equation}
+
+\begin{prop}\label{criterion}
+The $x_i$ are algebraically dependent over $K$ if and only if there are
+$b\in R$ and $0\ne\mathbf c\in E^t$ with
+\begin{equation}\label{obstruction}
+               w_v\left(b+\sum_i c_i\omega_{v,i}\right)\le0
+                         \qquad(v\in S).
+\end{equation}
+In this case $b+\sum_i c_i x_i\in E$. If independent, then
+for each $v\in S$ and $0\ne G\in K[\mathbf Z]$ one has
+\begin{equation}\label{norm}
+                w_v(G(\mathbf x-\boldsymbol\omega_v))
+                   =\max_\lambda w_v([\mathbf Z^\lambda]G).
+\end{equation}
+\end{prop}
+
+In particular the transcendence degree over $K$ equals the
+dimension over $E$ of the span of the images of $x_i$ in the
+additive quotient $H/R$. Selecting a basis there expresses all
+other $x_i$ as affine functions of the selected ones with slopes
+in $E$ and constant terms in $R$.
+
+\begin{proof}
+Condition \eqref{obstruction} implies $b+\sum c_i x_i\in E$
+by \eqref{centers} and \eqref{small}. For the converse suppose
+there is dependence and restrict to a minimal dependent subtuple,
+still of length denoted by $t$. It suffices to find $\mathbf c$
+on this subtuple. The kernel of evaluation at $\mathbf x$ on
+$R[\mathbf Z]$ is generated by a single polynomial $F$ of positive
+$\mathbf Z$-degree. Indeed, take the minimal polynomial in the
+last variable over $K(x_1,\ldots,x_{t-1})$. Clear denominators
+and take its primitive part over the unique factorization domain
+$R[Z_1,\ldots,Z_{t-1}]$. The assertion follows by Gauss's lemma.
+Write
+\[
+             F_v(\mathbf Z)=F(\mathbf Z+\boldsymbol\omega_v).
+\]
+At $\mathbf x-\boldsymbol\omega_v$ the kernel is generated by $F_v$.
+
+\paragraph{Finite spaces preserved by the translations.}
+Fix an integer $C\ge1$ bounding the absolute values of all exponent
+coordinates appearing in the Laurent polynomials $\omega_{v,i}$.
+For integers $L,N$ use the $E$-span of the monomials
+$\mathbf T^\eta\mathbf Z^\lambda$ with
+\begin{equation}\label{box}
+           |\lambda|\le L,\qquad
+           \pm\eta_j+C|\lambda|\le N\quad(1\le j\le a),
+           \qquad |\lambda|=\sum_i\lambda_i .
+\end{equation}
+Take $L,N$ large enough to contain $F$. Expansion of either
+translation $\mathbf Z\mapsto\mathbf Z\pm\boldsymbol\omega_v$
+preserves every displayed upper bound. In particular the space of
+evaluated values is common to all $v$, and lies in $\mathcal A$.
+
+Each of the $2a+1$ linear functions of exponents on the left of
+\eqref{box} has an additive maximum on products of nonzero
+polynomials, because the two leading parts have nonzero product.
+The maximum for $F_v$ equals that for $F$, by translation and
+inverse translation. Thus the multipliers $B$ such that $BF_v$
+belongs to our space are precisely the span of a common finite set
+$\mathcal D$ of monomials. Subtract the corresponding maxima for
+$F$ from the bounds in \eqref{box} to obtain $\mathcal D$. It
+contains $1$.
+
+\paragraph{Deleting the relations.}
+At a given $v$ give a monomial the weight $w_v(\mathbf T^\eta)$,
+breaking ties lexicographically on $(\eta,\lambda)$. This order is
+preserved by multiplication by any monomial. Use leading terms
+only on finite supports. Delete the leading monomials of $BF_v$
+for $B\in\mathcal D$ from the list \eqref{box}. They are distinct,
+and these relations span the kernel. Triangular elimination gives
+an $E$-basis of the evaluated space from the remaining monomials.
+Each has actual weight at most its assigned weight by
+\eqref{centers}. The assigned total before deletion is zero when
+summed over $S$. The sum of the deleted weights is
+\[
+               |\mathcal D|\sum_{v\in S} m_v,\qquad
+               m_v=\max_\lambda w_v([\mathbf Z^\lambda]F_v),
+\]
+since every multiplier has weight sum zero and Lemma~\ref{laurent}
+computes the weight of each coefficient.
+Lemma~\ref{st} gives $\sum_v m_v\le0$.
+Here the evaluated space is nonzero since it contains $1$.
+
+\paragraph{From a relation to a linear form.}
+A nonzero top total $\mathbf Z$-degree coefficient $g$ of $F$
+is unchanged in every $F_v$. Hence
+\[
+                    0\le W(g)\le\sum_v m_v\le0 .
+\]
+By Lemma~\ref{laurent}, $g$ is a unit. Divide $F$ by $g$.
+Now every coefficient of its $v$-translate has weight $\le0$ at $v$,
+since the previous $m_v$ must have equalled $w_v(g)$ individually.
+
+This last property persists under all partial derivatives in the
+$Z_i$. Translation commutes with them and each output coefficient
+is an input coefficient multiplied by an integer. In characteristic
+zero a suitable derivative of order $\deg_{\mathbf Z} F-1$ is
+a nonconstant affine polynomial $b+\sum_i c_i Z_i$. For example,
+differentiate according to a top monomial with one factor removed.
+The $c_i\in R$ have nonpositive weights at every $v$, so are in $E$
+by \eqref{small}. The constant terms of the translates give
+\eqref{obstruction}.
+
+\paragraph{The independent case.}
+For \eqref{norm} clear a common denominator to take $G\in R[\mathbf Z]$.
+Choose \eqref{box} containing all its terms. There are no deletions,
+since the $x_i$ are algebraically independent over $K$.
+At the selected place replace one monomial of maximal assigned
+weight in the support of $G$ by $G$. Its evaluation in the
+translated basis is precisely $G(\mathbf x-\boldsymbol\omega_v)$.
+A strict drop from the maximum would contradict Lemma~\ref{st}.
+The opposite inequality follows from \eqref{centers} and
+Lemma~\ref{laurent}. This proves \eqref{norm}.
+\end{proof}
+
+\section{Application to powers}
+
+We prove Theorem~\ref{general} in the remaining case where no class
+passes the three tests. Suppose the conclusion fails infinitely
+often, either by zero values or by a discrepancy of at least
+$\epsilon n$ for fixed $\epsilon>0$. Work on such a sequence and
+perform the extraction of Section 2, including every conjugate
+power in the family defining $R$. Take the original integers
+$x_i$. At finite places in $S$ put $\omega_{v,i}=0$.
+At an infinite place represented by $\sigma\in\operatorname{Gal}(k/\Q)$ put
+\[
+                        \omega_{v,i}=(\sigma^{-1}\alpha_i)^n .
+\]
+This is well defined since $\alpha_i$ is real. At $v$ its value under
+$\sigma$ is $\alpha_i^n$ and $\sigma$ fixes $x_i$, proving
+\eqref{centers}.
+
+Suppose \eqref{obstruction} holds and choose $i$ with $c_i\ne0$.
+At the indicated embedding the monomials $\alpha_j^n$ have
+distinct exponents in $\mathbf T$, since the ratio of two distinct
+positive bases has positive logarithmic height. Here and below a
+monomial can include a nonzero factor in $E$. Each has positive
+weight at this embedding. Lemma~\ref{laurent} therefore forces
+$b$ to contain exactly the term $-c_i\alpha_i^n$ at its exponent.
+At every finite $v\in S$, $w_v(b)\le0$, so $|\alpha_i|_v\le1$.
+Outside $S$ the bases are units by our enlargement. This proves (i).
+
+At each embedding $\sigma$ with $|\sigma\alpha_i|>1$ the same term
+of $b$ has positive weight. A term of
+$\sum_j c_j(\sigma^{-1}\alpha_j)^n$ must cancel it exactly at its
+exponent. Thus
+\[
+                  h\big((\alpha_i/\sigma^{-1}\alpha_j)^n\big)=o(n).
+\]
+The ratio is a root of unity, by the height formula for powers
+and the height-zero criterion. To see the latter, an element of
+height zero is integral with all conjugates of modulus at most one.
+The monic integer polynomials formed from the conjugates of its
+powers have bounded coefficients, so two powers coincide.
+It follows that $\sigma\gamma_i=\gamma_j$, proving (ii).
+
+For $\sigma$ fixing $\gamma_i$ this forces $j=i$, since the
+$\gamma_j$ are distinct. There is only one matching exponent.
+Exact cancellation gives
+$c_i(\sigma^{-1}\alpha_i)^n=c_i\alpha_i^n$ in $H$. Cancelling
+$c_i$ and using $n=Ml+r$ shows that $\sigma$ fixes $\alpha_i^r$.
+This proves (iii) by Galois theory, a contradiction.
+
+Proposition~\ref{criterion} now gives independence. At the indicated
+embedding apply \eqref{norm} to $P_n(-\mathbf Z)$, whose coefficients
+are in $K$ by construction. The weight normalization is a fixed
+positive factor times the ordinary log size divided by $n$.
+Because the number of coefficients is bounded, \eqref{norm}
+contradicts the assumed failure. This completes the proof of both
+theorems, with the case of no remaining variables immediate.
+
+\section{Exponential rates and examples}
+
+\begin{cor}\label{rates}
+For a fixed polynomial $P$ with algebraic coefficients and
+$x_i=\lfloor\alpha_i^n\rfloor$, fix $r$ and the tuple of integers
+$d_l$ from \eqref{trace}. On each such infinite set of indices
+either the value is identically zero or it is eventually nonzero
+and $n^{-1}\log|P(\mathbf y)|$ has a limit. The possible finite
+limits form a finite set given by the following rule.
+\end{cor}
+\begin{proof}
+After extending $k$ at the start to contain the coefficients,
+each reduced coefficient is a sum $\sum_\mu a_\mu\mu^l$ of fixed
+algebraic terms. The $\mu$ are products of conjugates of the
+$\gamma_i$ of modulus at most one, allowing the empty product.
+Combine equal bases and discard zero coefficients. Distinct
+remaining bases have no root-of-unity ratio, since they are $M$-th
+powers in $k$. Indeed a root-of-unity ratio of such powers makes
+the ratio of the original elements itself a root of unity.
+Consequently their powers have distinct exponents in the Laurent
+ring of Section 2 after extraction on any subsequence.
+By Lemma~\ref{laurent}, each nonempty sum has limiting log size
+divided by $n$ equal to $\max_\mu(\log|\mu|)/M$, and is eventually
+nonzero. Take the largest such rate over all reduced coefficients
+and use Theorem~\ref{general}. If all the sums are empty the value
+is identically zero. There are finitely many $r$ and tuples of $d_l$.
+The rule does not decide which tuples recur.
+\end{proof}
+
+\begin{itemize}
+\item For $\alpha=\sqrt2$, even powers are integers. On odd
+indices (iii) fails, so every fixed nonzero polynomial in the
+fractional part has limiting rate zero.
+\item For $\alpha_1,\alpha_2=(5\pm\sqrt5)/2$, both bases exceed
+one. Their powers have integral sum and neither power is rational
+for $n\ge1$. Thus the fractional parts sum to one. Eliminating
+one variable gives rate zero for every fixed polynomial whose
+restriction to that line is nonzero.
+\item For $1+\sqrt5$ and $\sqrt5-1$, the conjugate of the first
+is the negative of the second. Both powers are irrational.
+Their sum is integral on even indices, and their difference is
+integral on odd indices. Thus the fractional parts sum to one on
+even indices and coincide on odd indices.
+\item For $\alpha=(1+\sqrt5)/2$, the other conjugate is
+$-\alpha^{-1}$. On odd indices the fractional part is
+$\alpha^{-n}$ and on even indices it is $1-\alpha^{-n}$.
+Here the omitted conjugate contributes an actual negative rate.
+\end{itemize}
+
+\paragraph{Verification and scope.}
+The companion file \texttt{ShiftedCoefficients.lean} proves the
+descent from bounded translated coefficients to an affine witness
+over a characteristic-zero domain. The local bounds in that file
+are abstract predicates stable under positive integer multiples.
+The Subspace Theorem and the rest of the argument are written
+proofs. The script \texttt{shifted\_powers.py} tests finite examples
+of the translated spaces and the trace identities by exact arithmetic.
+No assertion about the frequency of large square divisors or a
+proof of the $abc$ conjecture follows from this estimate alone.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Bilu}
+Y.~Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=7}{The many faces of the subspace theorem},
+Astérisque 317 (2008), 1--38, Theorem 2.5.
+\bibitem{CZ}
+P.~Corvaja and U.~Zannier,
+\href{https://arxiv.org/pdf/math/0403522\#page=1}{On the rational approximations to the powers of an algebraic number},
+Theorem 1.
+\bibitem{KMN}
+A.~Kulkarni, N.~M.~Mavraki and K.~D.~Nguyen,
+\href{https://arxiv.org/pdf/1511.08525\#page=3}{Algebraic approximations to linear combinations of powers},
+Theorem 1.4.
+\end{thebibliography}
+\end{document}

@@ -96,7 +96,9 @@ def main():
                  "almost_sparse_units", "sparse_approximation",
                  "contact_polygon",
                  "two_scales_gini",
-                 "interior_residue", "interior_endpoint")
+                 "interior_residue", "interior_endpoint",
+                 "shifted_powers",
+                 "floor_gcd")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

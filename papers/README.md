@@ -58,6 +58,10 @@ Paper 50 bounds how much prime-power mass two Pell approximations can share at s
 
 Paper 51 proves that long digit intervals in large power divisors have growing nonzero count. It also excludes equal blocks at a shorter length and gives the exact limit of its interpolation inequality.
 
+Paper 52 bounds polynomial values at the individual fractional parts of algebraic powers and gives the trace substitutions needed for integral bases.
+
+Paper 53 bounds common divisors of polynomials in rounded powers. For the benchmark it rules out large square divisors given by rational functions of rounded sums in a fixed number field.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -111,6 +115,8 @@ Paper 51 proves that long digit intervals in large power divisors have growing n
 | 49 | [Moving primes and the degrees of special fibers](moving-primes-and-special-fibers.pdf) | [TeX](moving-primes-and-special-fibers.tex) | [145](../proofs/145-moving-primes-and-special-fibers.md) |
 | 50 | [Prime factors across two scales](prime-factors-across-two-scales.pdf) | [TeX](prime-factors-across-two-scales.tex) | [146](../proofs/146-prime-factors-across-two-scales.md) |
 | 51 | [Interior digits of large power divisors](interior-digits-of-divisors.pdf) | [TeX](interior-digits-of-divisors.tex) | [147](../proofs/147-interior-digits-of-divisors.md) |
+| 52 | [Polynomial bounds for fractional parts of powers](polynomials-at-fractional-powers.pdf) | [TeX](polynomials-at-fractional-powers.tex) | [148](../proofs/148-polynomials-at-fractional-powers.md) |
+| 53 | [Divisors and integer parts of algebraic powers](divisors-and-integer-parts.pdf) | [TeX](divisors-and-integer-parts.tex) | [149](../proofs/149-divisors-and-integer-parts.md) |
 
 ## Rebuild
 
