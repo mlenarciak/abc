@@ -10,7 +10,7 @@ Paper 18 studies the leading constant in a bound for the double logarithm of the
 
 Paper 19 uses trinomials with controlled discriminants to bound the squarefree parts of sums and differences. It gives a benchmark lower bound beyond every fixed power of the index. It includes a direct proof of the required interpolation estimate. Paper 20 gives a growing exponent and a discriminant estimate with explicit conditions on the degree, the number of units and the allowed primes. Paper 21 improves the bound using projective congruences, with a stronger conclusion for powers of one rational number.
 
-Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18. Paper 23 excludes that constant by comparing ranks at a denominator prime. Paper 24 gives an extra iterated logarithm in the integer bound using two independent interpolation primes.
+Paper 22 returns to integer triples and proves a decay estimate for the contribution of small primes and exact agreement of certain exponent means at the limiting constant of Paper 18. Paper 23 excludes that constant by comparing ranks at a denominator prime. Paper 24 gives an extra iterated logarithm in the integer bound using two independent interpolation primes. Paper 25 gives a power improvement when only a bounded number of primes on two sides have large exponents.
 
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Paper 22 returns to integer triples and proves a decay estimate for the contribu
 | 22 | [Interpolation and the mean exponents of large primes in abc triples](interpolation-and-mean-exponents.pdf) | [TeX](interpolation-and-mean-exponents.tex) | [118](../proofs/118-interpolation-and-mean-exponents.md) |
 | 23 | [Two interpolation scales and a strict bound for abc triples](two-interpolation-scales.pdf) | [TeX](two-interpolation-scales.tex) | [119](../proofs/119-two-interpolation-scales.md) |
 | 24 | [Two interpolation primes and signed rounding in the abc problem](two-primes-and-signed-rounding.pdf) | [TeX](two-primes-and-signed-rounding.tex) | [120](../proofs/120-two-primes-and-signed-rounding.md) |
+| 25 | [Prime powers covering two sides of an abc triple](prime-powers-on-two-sides.pdf) | [TeX](prime-powers-on-two-sides.tex) | [121](../proofs/121-prime-powers-on-two-sides.md) |
 
 ## Rebuild
 

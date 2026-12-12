@@ -1218,4 +1218,12 @@ PASS 2250 collisions, counts for swap, opposite signs, negative cost, pivot erro
 PASS 139230 signed vertical bounds
 PASS 256 reciprocal intervals on a 22-step mesh
 
-All 133 arithmetic checks passed.
+[two_side_powers]
+unit blocks 25, exact inverse entries 9617
+nested shell flags 12, rank drops 5, nontrivial indices 4
+artificial flags 80, rank drops 229, nontrivial indices 315
+sharp rank-defect blocks 120
+lifted narrow bands 36, verified columns 20152
+PASS
+
+All 134 arithmetic checks passed.
