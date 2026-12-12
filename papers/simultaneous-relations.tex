@@ -1,0 +1,556 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Simultaneous relations among the exponents of an abc triple},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RELATIONS AMONG EXPONENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 26 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\dd}{\operatorname{dist}}
+\heading{Simultaneous relations among the exponents\\[3pt]of an abc triple}
+
+\begin{abstract}
+Let \(a+b=c\) be a primitive positive triple. Write \(H=\log c\),
+\(T=\log H\), \(U=\log\rad(abc)\). We show that
+\(U\le c_0T^2/\log T\) for a sufficiently small absolute constant
+\(c_0>0\) forces any two sides to admit integer linear combinations
+of their prime exponents with the same value \(S>H/(2T)\).
+The third side admits a combination within \(H^{1-\delta}\) of
+\(S\), for some absolute \(\delta>0\). The coefficients are
+\(O(U/T)\). The proof combines interpolation on a modified
+triangle with a finite trigonometric polynomial and exact
+orthogonality over one period.
+\end{abstract}
+
+\section{Statement}
+
+Let \(a,b\) be positive coprime integers with \(c=a+b\).
+Use the notation of the abstract and put
+\[
+   \mathcal P=\{p:p\text{ prime},\ p\mid abc\},\qquad
+   e_p=v_p(abc),\qquad w_p=e_p/H .
+\]
+Write \(X,B,C\) for the three sides in any order.
+For an integer vector \(h\) indexed by \(\mathcal P\) set
+\(
+ S_Z=\sum_{p\mid Z}h_p e_p
+\)
+for each side \(Z\), and use \(\|x\|=\dd(x,\Z)\).
+
+\begin{theorem}\label{main}
+There are absolute \(c_0,\delta>0\) such that, if \(T\) is
+sufficiently large and \(U\le c_0T^2/\log T\), there is an
+integer vector \(h\) with
+\[
+ \max_p |h_p|\le 3\cdot10^5 U/T,\qquad
+ S_X>H/T,\qquad S_B=S_C,\qquad |S_X-S_C|\le H^{1-\delta}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{weighted}
+Under the same hypotheses, prescribe \(T/16\le G\le T/8\)
+and integers \(2\le m_p\le T^3\) for \(p\in\mathcal P\)
+such that \(\sum_{\mathcal P}(\log p)/m_p\le10^{-5}T\).
+The same conclusions on \(S_Z\) hold with
+\[
+       |h_p|\le 2m_p,\qquad \|2G S_X/H\|>1/4 .
+\]
+\end{theorem}
+
+These are necessary conditions. Even three exactly equal sums are
+compatible with the conclusions. Excluding them in general would
+need further arithmetic information. We use the determinant method
+of \cite{Grid,Interp,Two}. The new feature here is a shift of \(2G\)
+between two scales. This gives a target for simultaneous approximation
+whose failure implies the relations in Theorem~\ref{weighted}.
+
+It suffices first to work along any sequence \(T\to\infty\) with
+\[
+                      U=o(T^2/\log T).                           \tag{1}
+\]
+Choose any real parameter \(\nu\) with
+\[
+          (1+U/T)\log T=o(\nu),\qquad \nu=o(T).                  \tag{2}
+\]
+For the prescribed \(m_p,G\) we will obtain the asserted coefficient
+and phase bounds with
+\[
+       S_B=S_C,\qquad |S_X-S_C|
+                \le H\exp(-(1+o(1))\nu).                        \tag{3}
+\]
+We give the uniform deduction at the end of the paper.
+
+Pasten \cite[Theorem 1.10]{Shimura} and \cite[Proposition 4]{Earlier}
+give
+\[
+ \begin{gathered}
+ \sum_{p\mid abc}\log e_p=O(U),\\
+ \max\big(\{\log(c/Z):Z=a,b,c\}\cup\{e_p/p:p\mid abc\}\big)
+                 \le \exp(O(\sqrt{U\log U}))=H^{o(1)} .
+ \end{gathered}                                                    \tag{4}
+\]
+Put \(\mathcal D=\{p\in\mathcal P:e_p\ge H^{9/10}\}\).
+Then \(n_*=\#\mathcal D=O(U/T)\).
+Since \(H\le U\max e_p\), there is a prime with \(e_p\ge H/U\).
+It lies in \(\mathcal D\), and its logarithm is at least
+\((1-o(1))T\). In particular \(U\gg T\).
+Choose \(z=\pm B/C\) so that \(|1-z|=X/C\).
+
+\section{A forbidden asymmetric approximation}
+
+Put \(\kappa=10^{-4}\). We show that for large \(T\) along our
+sequence there are no real scales \(P,A_B,A_C\) satisfying,
+with \(A_X=P\),
+\[
+ \begin{gathered}
+  e^\nu\le P\le4e^\nu,\qquad
+    |A_B|\le H,\qquad A_B+A_C=P-2G,\\
+     \sum_{Z=X,B,C}\ \sum_{p\mid Z}\|A_Zw_p\|\log p\le\kappa T .
+ \end{gathered}                                                    \tag{5}
+\]
+Suppose otherwise. Let \(d_p\) be nearest integers to \(A_Zw_p\)
+and put
+\[
+ Q=\prod_{p\mid X}p^{d_p},\qquad V_0=\prod_{l\mid BC}l^{-d_l},
+ \qquad \lambda=-A_B/H,\qquad R=P-2G.
+\]
+All \(d_p\) on \(X\) are nonnegative and
+\(|\log Q-P|\le\kappa T+o(1)\) by (4).
+For \(\ell_l(t)=-v_l(t)\log l\) and \(\ell_\infty(t)=\log|t|\),
+put \(F_v=\ell_v(V_0)-\lambda\ell_v(z)\).
+At a prime \(l\) of \(B\) this gives
+\(F_l=(d_l-A_Bw_l)\log l\).
+At \(l\mid C\) it gives \(F_l=(d_l-A_Cw_l+R w_l)\log l\).
+All other finite \(F_l\) vanish. Thus
+\[
+ \sum_{l\mid B}|F_l|+
+ \sum_{l\mid C}|F_l-R w_l\log l|\le\kappa T,\qquad
+                 |F_\infty+R|\le\kappa T+o(1).                   \tag{6}
+\]
+
+\subsection{Labels}
+
+Put \(A=\lfloor H/P\rfloor\). There are \(\ge H^{3/4-o(1)}\) integers \(1\le j\le H^{3/4}\), and positive rationals \(t_j\) supported on \(BC\), with
+\[
+ |\ell_v(t_j)-(j/A)\ell_v(z)|\le \epsilon_v,\qquad
+ \sum_v\epsilon_v=o(1).
+\]
+Indeed record fractional parts \(jv_l(z)/A\) in \(\lceil T^3\rceil\) equal bins at the \(O(U/T)\) primes with \(|v_l(z)|>H^{1/8}\). This costs \(\exp(o(T))\) by (1). Subtract a smallest retained index, then round the exponents to integers. At all remaining primes \(j|v_l(z)|/A\ll H^{-1/8+o(1)}\). Thus finite errors \(T^{-3}\log l\) supported on \(BC\) and infinite error \(T^{-3}U\) work.
+
+For each such \(j\), the map \((\rho,u)\mapsto \rho V_0t_j-u\bmod Q\) on \(0\le \rho\le Qe^{-G}\), \(0\le u\le8e^G\) has a collision by cardinality. A difference, oriented to make \(u\) positive, has both coordinates nonzero. Pigeonhole the new \(u\) to get a set \(J\) with \(|J|>H^{1/2}\) and
+\[
+ W(j)=\rho_j V_0t_j\equiv c_*\pmod Q,\qquad
+ 0<|\rho_j|\le Qe^{-G},\quad 1\le c_*\le8e^G,\qquad j\in J.
+ \tag{7}
+\]
+In particular, for \(\lambda(j)=\lambda+j/A\),
+\[
+ \ell_l(W(j))\le\lambda(j)\ell_l(z)+F_l+\epsilon_l,\qquad
+ \ell_\infty(W(j))\le\lambda(j)\ell_\infty(z)+G+2\kappa T+o(1).
+ \tag{8}
+\]
+
+Take
+\[
+ d=6,\qquad M=\left\lceil\frac{dP}{2G}\right\rceil,\qquad
+ L=M+d,\qquad g_i=M+i-1\quad(1\le i\le d+1).
+\]
+There is a prime \(q\in[A-A^{.99},A]\) and \(d\) distinct labels \(j_i\in J\) such that
+\[
+        |q\lambda(j_i)-v_i/L|\le L^{-2},
+               \qquad v_i\equiv -g_i\pmod L.
+ \tag{9}
+\]
+Indeed orthogonality as in \cite[Section 4]{Two} shows that for all but \(O(A L^6/|J|)\) integers \(1\le q\le A\) every interval of radius \(L^{-2}\) contains \(qj/A\bmod1\) for some \(j\in J\). To see this, use the periodic triangular tent of height one, radius \(\xi=L^{-2}\), constant coefficient \(\xi\), other Fourier coefficients bounded by \(\min(\xi,1/(h^2\xi))\). For each frequency \(h\ne0\), the squared sum over \(q\) of the absolute value of the corresponding exponential sum on \(J\) is at most \(A|J||h|\). The triangle inequality in \(\ell^2\) gives the exception bound since \(\sum_h\sqrt{|h|}\min(\xi,1/(h^2\xi))\ll \xi^{-1/2}\). There are \(\gg A^{.99}/\log A\) candidate primes by Guth and Maynard \cite[Corollary 1.3]{GM}, applied if necessary on a subinterval of half the length. Since the exceptional count is \(H^{1/2+o(1)}\) or less, a suitable prime exists. Choose the disjoint intervals about \(-q\lambda-g_i/L\). Write \(W_i=W(j_i),\lambda_i=\lambda(j_i)\). The effective grid scale
+\[
+          q'=(1+d/M)q
+\]
+satisfies
+\[
+       H/q=P+o(1),\qquad H/q'=R+o(1),
+ \tag{10}
+\]
+since \(P A^{-.01}=o(1)\) and \(G^2/P=o(1)\).
+
+\subsection{The adjusted triangular grid}
+
+Use
+\[
+    D=q\lceil100P/G\rceil,\qquad
+    K=\lceil D(1+2G/(5P))\rceil,\qquad n=x+3K,\quad m=K-|y|.
+\]
+Here \(x\in\Z\), \(y\in\mathbb N^d\), \(|y|=\sum y_i\). Put \(j=Lqx+v\cdot y\). The grid
+\[
+      0\le j/M\le m-q'
+ \tag{11}
+\]
+interpolates weighted degree \(<D\) (\(x\) weight \(q\), each \(y_i\) weight one). We detail this step.
+
+Let \(D_*=D+q-1\). In \(\F_q[u^{\pm1},Y_1,\dots,Y_d]\) put \(Y_{d+1}=1\), \(G_i=Y_i-u^{g_i}\), \(I=(G_1,\ldots,G_{d+1})\). Modulo \(I^{D_*}\) the monomials \(u^jY^y\) with
+\[
+     j\ge0,\qquad j/M+|y|\le(1+1/M)D_*+L/M
+ \tag{12}
+\]
+span the ring. To see it, expand \(G_i^a\). For \(i=1\) the term \(Y_i^{a-k}u^{Mk}\) costs \(a\). For \(i>1\) replace \(u^{g_i k}\) by \(Y_{i-1}^k u^k\), valid modulo \(G_{i-1}\), at cost \(\le a+k/M\) in the displayed degree. Thus a product of the compressed expansions, times \(1,u,\ldots,u^{L-1}\), satisfies (12) when the sum of orders is \(<D_*\). Induct in descending lexicographic order on the powers of the \(G_i\), the first coordinate first. Errors in the first changed factor increase an earlier power, and total powers \(\ge D_*\) vanish. Since those powers of \(u\) span the quotient by \(I\), all multiples of the product of the \(G_i\) powers follow by induction, including the zero tuple. This is the compression argument of \cite{Interp} with consecutive final labels.\par
+If interpolation fails, a nonzero rational polynomial of the indicated weight vanishes on (11), since the evaluation matrix is integral. Scale its values on \(\Z\times\mathbb N^d\) to be integral, some value prime to \(q\). Attach to a monomial \(u^jY^y\) the value at \(((j-v\cdot y)/(Lq),y)\) modulo \(q\) when integral coordinates, zero otherwise. The functional kills \(I^{D_*}\). The alternative generators \(u^{v_i}Y_i-1\) and \(u^L-1\) give exact differences in \(y_i\), respectively after grouping \(q\) factors of \(u^L-1\), exact differences in \(x\). At most \(q-1\) factors are omitted. These are differences of integral values prior to reduction modulo \(q\). Since
+\[
+ (1+1/M)D_*+L/M+q'\le K
+\]
+by \(1/M\le G/(3P)\) and \(q/D\le G/(100P)\), (12) proves that the functional is zero, a contradiction.
+
+Work henceforth on the larger grid \(\mathcal G\) with \(0\le j/M\le m\), containing (11) and its translate by one in \(x\). Take the rows
+\[
+ \mathcal A:\ \binom n a\binom y\mu\quad(qa+|\mu|<D),
+ \qquad
+ \mathcal E:\ \binom y\beta z^n c_*^m\prod_i W_i^{y_i-\beta_i}
+                          \quad (|\beta|<D/4).
+ \tag{13}
+\]
+Read the latter as zero unless \(y\ge\beta\) componentwise. They are independent by the usual translation argument. A relation with polynomial part \(F\) gives \(F(x+1,y)-zF(x,y)=0\) on (11), hence identically. Since \(z\ne1\), the highest \(x\)-coefficient gives \(F=0\). Dividing the remaining relation by its common exponential and applying interpolation again proves the claim. Write \(a_0,b_0\) for the respective row counts. Then \(b_0\asymp D^d\), \(a_0\ll(D/q)D^d\).
+\subsection{Elimination of a unit minor}\label{inverse}
+
+The ratio \(a_0/b_0\) can be much larger than \(T\). Replace each nonempty \(x\) fiber by forward differences at its minimum \(x_0(y)=\lceil-v\cdot y/(Lq)\rceil\), using every order from zero to one below the length. This preserves rank. We have \(0\le n\le6K\) throughout by (9) since \(|\lambda|\le1\) and \(\max|\lambda_i|\le1+o(1)\). Write \(n_0=x_0+3K\).
+
+For each \(0\le a<D/q\) define
+\[
+      D_a=\min(D-qa-1,\lfloor K-q'(a+1)\rfloor).
+\]
+Take the square block of polynomial rows \((a,\mu)\) with \(|\mu|\le D_a\) and columns of order \(a\) at each \(|y|\le D_a\), omitting negative cutoffs. The indicated columns exist because the initial \(j/M<q'\). A row \((a,\mu)\) on a column \((j_1,y)\) is
+\[
+            \binom{n_0(y)}{a-j_1}\binom y\mu
+\]
+with a negative lower index giving zero. This matrix is block triangular with diagonal blocks given by binomial evaluation on full lower sets, hence has determinant one up to sign. Only \(O(b_0)\) polynomial rows are absent. Indeed each cutoff decreases by \(O(q)\) since \((q'-q)D/q=O(q)\), so at most \(O(qD^{d-1})\) rows are omitted per order.
+
+Every entry of the inverse has logarithmic size \(o(DT)\). To prove it, assign arbitrary values \(g_j(y)\) of modulus at most one to these columns. Write the polynomial as
+\[
+       \sum_a \binom n a f_a(y),\qquad \deg f_a\le D_a.
+\]
+Descending in \(j\), the required recursion is
+\[
+       f_j(y)=g_j(y)-\sum_{a>j}\binom{n_0(y)}{a-j}f_a(y),
+                \qquad |y|\le D_j.
+\]
+At an arbitrary \(|y|\le K\), express \(f_j(y)\) by values \(f_j(t)\) at \(t\le y\), \(|t|\le D_j\). The absolute interpolation coefficient is at most
+\[
+     \sum_{t\le \mu\le y}\binom y\mu\binom\mu t
+           =\binom yt 2^{|y|-|t|}
+\]
+by the Newton formula. Iterate the recursion with these expressions. Along a chain of strictly increasing orders each product of the \(x\) factors is at most \((6K)^{D/q}\), and there are at most \(2^{D/q+1}\) chains. For any one chain of length \(s\le D/q+1\) the successive \(y\) indices are coordinatewise nonincreasing. The product of powers of two is at most \(2^K\), and the products of the binomials sum over all such chains of indices to at most \((s+1)^K\) by the multinomial theorem. Recovering a binomial coefficient of \(f_j\) by finite differences costs at most another \(2^K\). The log bound follows from
+\[
+    K\log(D/q+2)+(D/q)\log(6K)=o(DT)
+\]
+by (2).
+
+Extend the chosen block to a full nonzero minor using all rows and containing its columns. This is possible by column independence there and full row rank. Evaluate its determinant by eliminating this block. For any place, every entry in an exponential row of the resulting Schur complement is bounded by the maximum in that row before elimination, with an additional factor \(\exp(o(DT))\) at infinity only. At finite places this follows from integrality of the block inverse. At infinity use its bound above, the exponential \(O(D)\) log bound for polynomial entries and \(\log(a_0+b_0)=O(T)\). Each remaining polynomial row costs \(o(DT)\) at infinity and nothing finite, with only \(O(b_0)\) such rows. The permutation cost is \(o(DT)\) per remaining row. The same row comparison applies after any subtraction of polynomial rows from exponential rows since such subtractions do not change the full determinant or the eliminating block.
+
+\subsection{Product formula}
+
+At each \(p\mid Q\), expand a row \(\beta\) in powers of \(z-1,W_i-c_*\) before differences. A term with indices \(a,\mu\) has binomial part \(\binom n a\binom y{\beta+\mu}\) and scalar of valuation at least \(e_pa+d_p|\mu|\), by (7) and the binomial theorem. Subtract the terms with \(qa+|\beta+\mu|<D\). The remaining entries have valuation at least
+\[
+      (D-|\beta|)\min(d_p,e_p/q).
+\]
+Indeed \(qa+|\mu|\ge D-|\beta|\). Forward differences preserve this bound, so the minor gains in log at least \((D-|\beta|)(P-\kappa T)-o(D)\) per exponential row using (5), (10) and the fact that \(\sum_{p\mid X}w_p\log p=(\log X)/H\).
+
+At the other places apply (8) on the raw grid columns prior to differences. Differences cost at most \(O(D)\) at infinity and nothing finite. Remove the row constant \((3K-\sum_i\beta_i\lambda_i)\ell_v(z)\) by the product formula, as omitted primes have \(\ell_p(z)=0\). The remaining coefficient \(s=x+\sum\lambda_i y_i\) satisfies
+\[
+        -K/(qL^2)\le s\le m/q'+K/(qL^2)
+\]
+by (9). At each finite \(l\nmid Q\), the log cost is therefore at most
+\[
+    (K-m-|\beta|)(F_l+\epsilon_l)+s\ell_l(z).
+\]
+At \(l\mid C\) combine the upper bound on \(s\) with (6), (10).
+The contribution \(m e_l\log l/q'\) cancels
+\(m R w_l\log l\) up to \(o(D)\) in total. At \(l\mid B\)
+use the lower bound on \(s\). Endpoint errors cost
+\(O(DP/L^2)=o(D)\). The sum of the local maxima over these finite
+places and all others outside \(Q\) is at most
+\((K-|\beta|)(R+\kappa T)+o(D)\).
+
+At infinity both \(\log c_*\) and the adjusted cost of each
+\(W_i\) are at most \(G+2\kappa T+O(1)\). The \(s\) term costs
+\(o(D)\) since \(|\ell_\infty(z)|\le H^{o(1)}\) by (4).
+Including the binomial cost, the total there is at most
+\((K-|\beta|)(G+2\kappa T)+O(D)\).
+Thus each exponential row saves in log at least
+\[
+ \begin{aligned}
+ &(D-|\beta|)(P-\kappa T)
+          -(K-|\beta|)(R+G+3\kappa T)-o(DT)\\
+ &\hspace{12mm}\ge (3/4-2/5)DG-4\kappa KT-o(DT).
+ \end{aligned}
+\]
+Since \(G\ge T/16\) and \(K/D\to1\), this exceeds \(DT/100\).
+By the elimination in Section~\ref{inverse} this contradicts the
+product formula for the chosen minor. This rules out (5).
+
+\section{A finite trigonometric polynomial}
+
+Let \(w_Z\) be the vector in \(\R^{\mathcal P}\) equal to \(w_p\)
+at primes of \(Z\) and zero at the other primes. Set
+\[
+      \xi=2G w_X,\qquad v_1=w_B-w_C,\qquad v_2=w_X+w_C.
+\]
+We first show that for every \(|b_1|\le H,\ |b_2|\le e^\nu\),
+\[
+   \sum_{p\in\mathcal P}(\log p)\,
+       \|(\xi+b_1v_1+b_2v_2)_p\|>\kappa T/2 .                  \tag{14}
+\]
+Suppose the left side were at most \(\kappa T/2\).
+Pigeonhole the vectors \(4je^\nu v_2\) on the \(n_*\) coordinates
+of \(\mathcal D\) modulo one using \(\lceil T^3\rceil\) bins
+per coordinate and integer \(0\le j\le\lceil T^3\rceil^{n_*}\).
+This gives an \(r\) with
+\[
+       4e^\nu\le r\le e^{\nu+O(n_*\log T)},\qquad
+              \max_{p\in\mathcal D}\|r(v_2)_p\|\le T^{-3}.
+\]
+Take \(A_B=b_1\), \(A_C=b_2+r-b_1\), \(P=2G+b_2+r\).
+Then \(P\ge3e^\nu\) and
+\(\nu'=\log P=\nu+o(\nu)\), since \(n_*\log T=o(\nu)\).
+The shift by \(r v_2\) costs at most
+\(U(T^{-3}+rH^{-1/10})=o(1)\) in (14).
+These scales satisfy (5) with \(\nu'\) in place of \(\nu\),
+a contradiction. The range of \(b_1\) covers a full period.
+This is essential for the equality in (3).
+
+We need a trigonometric polynomial with nonnegative Fourier
+coefficients that is nonpositive on all the translates in (14).
+Write \({\rm e}(t)=\exp(2\pi\mathrm i t)\). For \(m\ge2\) take
+\[
+   F_m(x)=\left|\frac1m\sum_{j=0}^{m-1}{\rm e}(jx)\right|^4,
+    \qquad f_m(h)=m^{-4}(a*a)(h),\quad a(h)=(m-|h|)_+ .
+\]
+Thus \(f_m\) gives the Fourier coefficients of \(F_m\).
+For all integers \(h\) we claim
+\[
+  2 f_m(h)- f_m(h+1)- f_m(h-1)\le\frac{16}{m^2} f_m(h).           \tag{15}
+\]
+Indeed the left side is
+\(m^{-4}(2a(h)-a(h-m)-a(h+m))\),
+nonpositive if \(|h|\ge m\) and at most \(2/m^3\) otherwise.
+By symmetry suppose \(0\le h<m\). In the convolution take
+just \(0\le j\le\lfloor m/2\rfloor\).
+Then \(a(j)\ge m/2\), and \(a(h-j)\ge a(h)/2\) by considering
+\(j\le h\) and \(j>h\) separately. Thus \(m^4 f_m(h)\ge
+m^2 a(h)/8\), which proves (15) and gives \(f_m(0)\ge1/(8m)\).
+
+Put \(V=\sum_{\mathcal P}(\log p)/m_p\),
+\(\alpha_p=(\log p)/(m_p V)\) so that \(\sum\alpha_p=1\).
+Define
+\[
+ \kk(x)=\left(\prod_{\mathcal P} F_{m_p}(x_p)\right)
+       \left(1-\frac1{16}\sum_{\mathcal P}
+                 \alpha_p m_p^2\sin^2(\pi x_p)\right).
+\]
+Its Fourier coefficients \(c'_h\) are nonnegative. Indeed
+multiplication by \(\sin^2(\pi x_p)\) replaces \(f_{m_p}\)
+by a quarter of the second difference on the left of (15).
+Put \(c_h=\prod f_{m_p}(h_p)\). We obtain
+\[
+        c'_h\ge \tfrac34 c_h.                                    \tag{16}
+\]
+Both coefficient lists are supported on \(|h_p|\le 2m_p\) and
+each sums to one. If \(\kk(x)>0\), Cauchy--Schwarz and
+\(|\sin(\pi x_p)|\ge 2\|x_p\|\) give
+\[
+  \sum_{\mathcal P}(\log p)\|x_p\|
+    = V\sum_{\mathcal P}\alpha_p m_p\|x_p\|
+    \le V\left(\sum_{\mathcal P}\alpha_p m_p^2\|x_p\|^2\right)^{1/2}
+    <2V\le\kappa T/2 .
+\]
+Consequently \(\kk\) is nonpositive at every point in (14).
+
+\section{Exact equality and approximation}
+
+Write \(\mathcal E=\{h:h\cdot v_1=0\}\).
+To avoid losses from the possibly numerous primes with small
+exponents, put \(\mathcal I=\mathcal P\setminus\mathcal D\) and define
+\[
+       W=\int_0^1\prod_{p\in\mathcal I}
+                  F_{m_p}(\theta H(v_1)_p)\,d\theta.
+\]
+We have \(W>0\) by continuity at zero. Since \(Hv_1\) is integral,
+orthogonality and \(0\le F_m\le1\) imply
+\[
+        \sum_{h\in\mathcal E} c'_h
+        =\int_0^1\kk(\theta H v_1)\,d\theta\le W .
+\]
+On the other hand, (16) and the very same orthogonality on
+\(\mathcal I\) imply
+\[
+   \sum_{\substack{h\in\mathcal E\\ h|_{\mathcal D}=0}}c'_h
+        \ge\tfrac34 W\prod_{p\in\mathcal D} f_{m_p}(0)
+        \ge W T^{-4n_*} .                                        \tag{17}
+\]
+Here \(n_*\ge1\) and \(m_p\le T^3\). Only the number of large
+exponents enters the comparison of the two bounds.
+
+Take \(N=\lceil e^{3\nu}\rceil\). In (14) integrate over
+\(b_1=\theta H\), \(0\le\theta\le1\), and average over
+\(b_2=e^\nu(i-j)/N\) for \(0\le i,j<N\). The nonpositivity
+of \(\kk\) gives, by taking real parts,
+\[
+   \sum_{h\in\mathcal E}
+      c'_h \cos(2\pi h\cdot\xi)
+      \left|\frac1N\sum_{j=0}^{N-1}
+            {\rm e}\big(je^\nu h\cdot v_2/N\big)\right|^2
+                 \le 0 .                                       \tag{18}
+\]
+All integrals in this argument could equivalently be finite averages
+over equally spaced points, taking more points than the largest
+absolute frequency in \(\theta\).
+
+On the support of \(c'_h\) we have \(|h_p|\le2T^3\),
+\(\#\mathcal P\le U/\log 2\) and \(w_p\le1/\log 2\).
+Consequently \(e^\nu|h\cdot v_2|/N\le1/2\) by (2).
+If \(|h\cdot v_2|>\exp(-\nu+5n_*\log T)\), the geometric sum in (18)
+has squared modulus at most
+\((2e^\nu|h\cdot v_2|)^{-2}\le T^{-10n_*}\).
+These terms cost at most \(WT^{-10n_*}\) in absolute value.
+
+For the frequencies in (17) we have
+\(e^\nu|h\cdot v_2|+|h\cdot\xi|=o(1)\), uniformly, since
+\(w_p<H^{-1/10}\) on \(\mathcal I\). They contribute at least
+\((1-o(1))WT^{-4n_*}\) to (18), and all satisfy
+\(|h\cdot v_2|\le\exp(-\nu+5n_*\log T)\).
+Hence some frequency in the support must satisfy
+\[
+  h\cdot v_1=0,\quad |h\cdot v_2|\le\exp(-\nu+5n_*\log T),\quad
+                    \|h\cdot\xi\|>1/4 .
+\]
+Reverse the signs on \(B,C\) and orient the whole vector to make
+\(S_X\) positive. As \(2G\le T/4\), this gives \(S_X>H/T\).
+The sign change turns the first equality into \(S_B=S_C\)
+and the second estimate into (3), proving the sequential claim.
+
+\subsection{Absolute constants}
+
+If the uniform statement of Theorem~\ref{weighted} fails, take
+counterexamples with \(T\to\infty\) and \(c_0=\delta=1/j\)
+as \(j\to\infty\). This gives (1). Choose
+\[
+    \nu=\sqrt{T\big(T/j+(1+U/T)\log T\big)}.
+\]
+Then (2) holds and \(T/j=o(\nu)\), so (3) contradicts the choice
+of counterexamples. This proves Theorem~\ref{weighted}.
+Taking \(m_p=\lceil 10^5 U/T\rceil\) throughout proves
+Theorem~\ref{main}. Indeed these values are at most \(T^3\)
+and at least two for large \(T\). The latter follows from
+(4) by decreasing \(c_0\) so the maximum in (4) is at most
+\(H^{1/4}\), whence \(U\ge T/2\) using \(H\le U\max e_p\).
+
+\section{A consequence for perfect powers}
+
+\begin{cor}\label{powers}
+Under the hypotheses of Theorem~\ref{main} all sides exceed one.
+If the sides are powers with respective positive integral exponents
+\(A_1,A_2,A_3\), then
+\[
+ \lcm(A_i,A_j)\ll HU/T^2\quad(i\ne j),\qquad
+ A_1A_2A_3\ll H^2(U/T^2)^2.
+\]
+In particular a family with \(A_1A_2A_3\gg H^2\) satisfies
+\(T\ll\sqrt{U\log U}\).
+\end{cor}
+
+\begin{proof}
+Use (4) with the maximum bounded by \(H^{1/4}\), as above.
+This excludes a side equal to one. For \(p\in\mathcal D\)
+we have \(\log p\ge T/2\), so
+\[
+   \sum_{p\mid abc}e_p\le6H/T+(U/\log2)H^{9/10}\ll H/T.
+\]
+Given two sides, take them for \(B,C\).
+The positive common value \(S_B=S_C\) is a multiple of their least
+common multiple of exponents, and is \(O(HU/T^2)\).
+This proves the pairwise assertion. Now
+\[
+ A_1A_2A_3\le\gcd(A_1,A_2,A_3)\lcm(A_1,A_2)\lcm(A_2,A_3),
+\]
+since \(\lcm(\gcd(A_1,A_2),\gcd(A_2,A_3))\) divides \(A_2\).
+The triple gcd is at most two by Fermat's Last Theorem
+\cite[Theorem 0.5]{Wiles}. The product estimate follows.
+If \(A_1A_2A_3\gg H^2\), it contradicts \(U/T^2\le c_0/\log T\)
+for large \(T\). Hence \(U>c_0T^2/\log T\), as claimed.
+\end{proof}
+
+\section*{Scope of verification}
+
+This paper was prepared with AI assistance.
+\texttt{SteppedInterpolation.lean} proves the interpolation with
+consecutive labels in (11). The unit determinant is covered by
+\texttt{TwoSideMinor.lean}. \texttt{ResonanceMinorant.lean},
+\texttt{ResonanceTransfer.lean} and \texttt{ProjectedResonance.lean}
+verify finite parts of the coefficient estimates, averaging and
+selection of a frequency. The divisibility and numerical implication
+in the perfect-power corollary are checked in \texttt{ResonancePowers.lean}
+assuming the bound on the triple gcd. The determinant estimates, Fourier
+application and limiting statements are written mathematics for
+independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Earlier}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/6dccf91fca3c696fea2a15f4b9b4e218a5f864d4/papers/small-radicals-large-exponents.pdf}{Small radicals and large exponents in abc triples}, Research Note 18, 2026.
+\bibitem{Interp}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/62195be57c4660697f4f10b9a8cee2134399da09/papers/interpolation-and-mean-exponents.pdf}{Interpolation and the mean exponents of large primes in abc triples}, Research Note 22, 2026.
+\bibitem{Two}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/07cf832d9ffff7266eef6f806fc14eca0dcdb83a/papers/two-primes-and-signed-rounding.pdf}{Two interpolation primes and signed rounding in the abc problem}, Research Note 24, 2026.
+\bibitem{Shimura}
+H.~Pasten, \emph{Shimura curves and the abc conjecture},
+\href{https://arxiv.org/abs/1705.09251}{arXiv:1705.09251},
+Theorem~1.10, p.~8.
+\bibitem{Grid}
+H.~Pasten, \emph{A bound related to the abc conjecture},
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, Lemma 2.1 and Theorem 1.1.
+\bibitem{GM}
+L.~Guth and J.~Maynard, \emph{New large value estimates for Dirichlet polynomials},
+\href{https://arxiv.org/pdf/2405.20552\#page=2}{arXiv:2405.20552},
+Corollary~1.3, pp.~2--3.
+\bibitem{Wiles}
+A.~Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem},
+Annals of Mathematics \textbf{141} (1995), 443--551,
+\href{https://wstein.org/edu/Spring2003/21n/papers/Wiles,Modular_Elliptic_Curves_and_Fermats_Last_Theorem.pdf\#page=6}{Theorem 0.5, p.~448}.
+\end{thebibliography}
+\end{document}

@@ -1226,4 +1226,13 @@ sharp rank-defect blocks 120
 lifted narrow bands 36, verified columns 20152
 PASS
 
-All 134 arithmetic checks passed.
+[stepped_grid_test]
+PASS 30 grids, 2220 independent rows, 216 inverse coefficients
+
+[resonance_transfer_check]
+PASS 30 cyclic group ring identities, 20 negative resonant phases in five complete grids
+
+[resonance_minorant_check]
+PASS 150 one-variable kernels, 47 product kernels, 282 cyclic expansions, 1092 projected masses, 15472 of 97968 positive distance tests
+
+All 137 arithmetic checks passed.

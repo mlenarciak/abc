@@ -72,7 +72,8 @@ def main():
                  "fractional_interpolation_check", "triangular_interpolation_check",
                  "exponent_phases", "shell_rank_check", "shell_constants",
                  "enlarged_shell_check", "two_parameter_rounding",
-                 "two_side_powers")
+                 "two_side_powers", "stepped_grid_test",
+                 "resonance_transfer_check", "resonance_minorant_check")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],
