@@ -70,7 +70,8 @@ def main():
                  "benchmark_log_lattice", "one_summand_check", "trinomial_parameters",
                  "trinomial_binary_grid", "projective_kummer",
                  "fractional_interpolation_check", "triangular_interpolation_check",
-                 "exponent_phases", "shell_rank_check", "shell_constants")
+                 "exponent_phases", "shell_rank_check", "shell_constants",
+                 "enlarged_shell_check", "two_parameter_rounding")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

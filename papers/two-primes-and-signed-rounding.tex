@@ -1,0 +1,807 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Two interpolation primes and signed rounding in the abc problem},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} TWO PRIMES AND SIGNED ROUNDING}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 24 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\I}{\mathcal I}
+\heading{Two interpolation primes and signed rounding\\[3pt]in the abc problem}
+
+\begin{abstract}
+Let \(a+b=c\) be a primitive positive triple. Write \(U=\log\rad(abc)\)
+and \(\log_i\) for the \(i\)-fold iterated natural logarithm. We obtain
+\[
+           \log\log c \le
+          \left(\frac12+o(1)\right)\frac{U}{(\log U)\log_3 U}.
+\]
+An auxiliary determinant uses two primes in one short interval.
+The two primes give independent interpolation parameters for
+polynomial and exponential rows. This allows us to remove additional
+Taylor terms while retaining enough rank. A simultaneous approximation
+with two integer parameters then forces many distinct prime divisors
+at each of a range of scales. We sum these lower bounds against the
+logarithmic weights of the primes.
+\end{abstract}
+
+\section{Results}
+
+Let \(a,b\) be coprime positive integers and \(c=a+b\to\infty\). Put
+\[
+ H=\log c,\quad T=\log H,\quad \tau=\log T,\quad \Lambda=T\tau,\,
+ U=\log\rad(abc),\ V=U/\Lambda,
+ \quad \rad(n)=\prod_{p\mid n}p .
+\]
+All estimates are as \(c\to\infty\).
+
+\begin{theorem}\label{main}
+Uniformly over these triples we have
+\[
+               V\ge(2-o(1))\log_3 T .
+\]
+Consequently \(T\le(1/2+o(1))U/((\log U)\log_3 U)\).
+\end{theorem}
+
+For the consequence, the estimate is immediate if \(T\le U/(\log U)^2\).
+Otherwise \(\log T\sim\log U\) by the first assertion. Pasten
+\cite[Theorem 1.1]{Grid} obtained \(T\ll U/\log U\). The new factor
+\(\log_3 U\) tends to infinity very slowly. Even this estimate for
+\(T\) leaves a large gap to the abc conjecture, which would give
+\(H\le(1+o(1))U\).
+
+We use three earlier arguments. The local estimates in
+\cite[Section 6]{Earlier} control the sizes of the summands and
+the primes with large valuations. The fractional interpolation of
+\cite[Sections 2--3]{Interp} allows the valuation scale to vary.
+Finally we use the two restrictions of an integer grid in
+\cite[Sections 5--8]{Shell}. The numerical upper bounds for the
+limiting constant from those papers are unnecessary here.
+We give details of the changes, in particular the simultaneous
+choice of two primes, the cost of the new rows and the treatment
+of signed errors.
+
+\subsection{The count at each scale}
+
+It suffices to work on an arbitrary sequence with \(V\le3\log\log\tau\).
+For \(p\mid abc\), write
+\[
+ e_p=v_p(abc),\qquad u_p=\Lambda e_p/H,\qquad t_p=\log p/\Lambda.
+\]
+We have \(\sum_p t_p=V\) and for each side \(Z=a,b,c\),
+\(\sum_{p\mid Z}t_p u_p=(\log Z)/H\).
+By Pasten \cite[Theorem 1.10]{Shimura} and \cite[Proposition 4]{Earlier},
+\[
+ \sum_p\log e_p=O(U),\qquad
+ \max\left(\{\log(c/Z)\}\cup\{e_p/p:p\mid Z\}\right)
+                 \le \exp(O(\sqrt{U\log U}))=H^{o(1)}.             \tag{1}
+\]
+In particular \(\log Z=H+O(H^{o(1)})\).
+Fix any \(0<\epsilon<1/10\). All statements involving the real scale
+\(\nu\) will be uniform for
+\[
+      \nu_-=(\log\tau)^2\le\nu\le\nu_+=\sqrt\tau .                  \tag{2}
+\]
+Thus \(\log\tau=o(\nu)\), \(\nu=o(\tau)\), and \(1+V=\nu^{o(1)}\).
+Let \(\I(\nu)=\{p\mid abc:u_p\ge \exp(-(1+\epsilon)\nu)\}\).
+We will prove both bounds in (3).
+\[
+ \begin{split}
+ t_p&\ge\frac{1-2\epsilon}{\nu}
+                   \qquad(p\in\I(\nu)),\\
+ \#\I(\nu)&\ge(2-4\epsilon)\frac{\nu}{\log\nu}.
+ \end{split}                                                     \tag{3}
+\]
+Both hold for all sufficiently late triples. The first is a bound
+on a single prime, proved in Section~\ref{single}. The second uses
+the two-parameter construction and is proved in the remaining
+sections.
+
+\begin{proof}[Deduction of Theorem~\ref{main} from (3)]
+Integrate over (2). A prime counted at scale \(\nu\) must have
+\(\nu\ge(1-2\epsilon)/t_p\), so
+\[
+ (2-4\epsilon)\log\frac{\log\nu_+}{\log\nu_-}
+ \ \le\ \int_{\nu_-}^{\nu_+}\#\I(\nu)\frac{d\nu}{\nu^2}
+ \ \le\ \frac{1}{1-2\epsilon}\sum_{p\mid abc}t_p .
+\]
+The logarithm on the left is
+\(\log\log\tau-\log(4\log\log\tau)\sim\log_3 T\).
+Since \(\epsilon\) is arbitrary this proves the theorem.
+\end{proof}
+
+\section{A uniform estimate for one prime}\label{single}
+
+Take \(p\in\I(\nu)\), let \(X\) be its side and \(z=\pm B/C\)
+for the remaining sides so that \(|1-z|=X/C\).
+Write \(P=\log p\), \(A=e_p\). We have \(z\equiv1\bmod p^A\),
+\(H/A\le\Lambda\exp((1+\epsilon)\nu)\), \(\log A\sim T\), and
+\(P\ge(1-o(1))T\) by (1). Fix \(0<\lambda<1\).
+
+Write \(\ell_l(t)=-v_l(t)\log l\) at a prime and
+\(\ell_\infty(t)=\log|t|\). As in \cite[Section 3]{Interp},
+there are \(\gg\exp(c_0T)\) distinct indices \(1\le j\le A/4\)
+for some \(c_0>0\), and nonzero rationals \(T_j\) with common
+integral residue modulo \(p\), such that
+\[
+ \ell_v(T_j)\le(j/A)\ell_v(z)+C_v,\qquad
+ C_v\ge0,\quad C_p=0,\quad B_*=\sum_v C_v=P-\lambda T+o(1).
+\]
+Indeed fix \(\lambda<s<s'<1\). Partition the fractional parts of
+\(jv_l(z)/A\) for \(1\le j\le H^s\) into intervals of length
+at most \(U^{-2}\) at the \(O(U/T)\) primes with
+\(|v_l(z)|>H^{1-s'}\). The number of records is
+\(\exp(O((U/T)\log U))=\exp(o(T))\). Subtract the smallest index
+in a largest class from each of the others. The resulting indices
+have errors at most \(U^{-2}\) from integers at these primes and
+at most \((H/A)H^{s-s'}=o(U^{-2})\) elsewhere.
+Use the nearest integral exponents to define positive rationals
+\(t_j'\). With integral multipliers \(1\le d\le e^{P-\lambda T}\)
+group all \(d t_j'\) by residue modulo \(p\).
+Indices in each group are distinct. A largest group works, with
+\(C_l=U^{-2}\log l\) on the support of \(z\), zero elsewhere
+finite, and \(C_\infty=P-\lambda T+U^{-1}\).
+
+Here are the variable parameters in the determinant. Fix
+\(0<\theta<1/2\), \(0<b_*<1\). Take
+\[
+ r=\left\lfloor\frac{(1-\theta)\tau}{\log(1/b_*)}\right\rfloor,\quad
+ \delta=\frac{(1+\epsilon+\theta)\nu}r,\quad
+ g_0=0,\quad g_i=r+\lfloor(1+\delta)g_{i-1}\rfloor,\quad M=g_r .
+\]
+The geometric sum gives \(M=T^{o(1)}\) and
+\[
+       r/M\ll(\nu/r)\exp(-(1+\epsilon+\theta/2)\nu)
+\]
+since \(r\log(1+\delta)=(1+\epsilon+\theta+o(1))\nu\).
+Choose an interpolation prime \(A/2<q\le A\), a reference
+index \(j_*\) and distinct further indices \(j_i\), \(0\le i<r\),
+such that for integers \(v_i\equiv g_i\bmod M\),
+\[
+          |q(j_i-j_*)/A-v_i/M|\le1/(4M).
+\]
+This follows from the one-dimensional estimate of
+\cite[Section 2.1]{Earlier}, or the two-dimensional version
+in Section~\ref{twoprime} below. Put
+\(D=q\lceil r^2e^{5\nu}\rceil\),
+\(K=\lfloor(1+\delta)(D+q-1)+r+1\rfloor\).
+
+Use the grid
+\[
+  y\in\Z_{\ge0}^r,\quad |y|\le K,\qquad
+  0\le Mqx+v\cdot y<r(D+q-1)+(r+2)M
+\]
+and its translate by one in \(x\). The original grid interpolates
+weight \(<D\) with \(x\) of weight \(q\) and \(y_i\) of weight one,
+by \cite[Lemma 3]{Interp}. For \(n=x+3K\) use rows
+\[
+ \binom n a\binom y\mu\quad(qa+|\mu|<D),\qquad
+ \binom y\beta z^n T_{j_*}^{K-|y|}
+           \prod_i T_{j_i}^{y_i-\beta_i}
+                          \quad(|\beta|<b_*D).
+\]
+Here \(|y|=\sum y_i\), binomials of tuples are products, and the
+second expression is zero unless \(y_i\ge\beta_i\) for all \(i\).
+The translation eliminates the polynomial part of any relation by
+\(F(x+1,y)=z F(x,y)\) and comparison in the highest power of \(x\).
+The second family is independent by interpolation after division
+by the common exponential and row factors. The ratio of polynomial
+to exponential row counts is \(O((D/q)b_*^{-r})=o(T)\)
+by the simplex count since \(\log(D/q)=o(\tau)\).
+
+For clarity, the width \(w\) of \(x+\sum_i (j_i-j_*)y_i/A\)
+satisfies
+\[
+   w q/D\ll r q/D+r/M+1/M,\qquad wH/D=o(T).
+\]
+For the last estimate use \((H/q)r/M\ll
+\Lambda(\nu/r)\exp(-\theta\nu/2)=o(T)\), and \(r q/D\le e^{-5\nu}/r\).
+Thus the determinant bound of \cite[Section 3]{Interp} gives
+\[
+          (1-b_*)D(\lambda T-o(1))\le (K-D)P+wH+o(DT).
+\]
+Indeed in a full minor the row with index \(\beta\) saves
+\((D-|\beta|)P\) at \(p\) by binomial expansion in \(z-1\)
+and \(T_{j_i}-T_{j_*}\), subtracting terms of weight \(<D\).
+At other places the product formula bounds the slope cost by \(wH\)
+and the remaining cost by \((K-|\beta|)B_*+O(K)\).
+Binomials and permutations cost \(O(K)\) per row because
+\(0\le n\le6K\) and the logarithm of the row count is \(O(r\log D)=o(K)\).
+This proves the displayed estimate also for the varying parameters.
+
+Since \(K/D-1=(1+\epsilon+\theta+o(1))\nu/r\), we have
+\[
+       \liminf\frac{\nu P}{\Lambda}
+       \ge\frac{\lambda(1-b_*)(1-\theta)}
+                    {(1+\epsilon+\theta)\log(1/b_*)}.
+\]
+Let \(\lambda,b_*\uparrow1\) and \(\theta\downarrow0\).
+The result \(1/(1+\epsilon)>1-2\epsilon\) proves the first bound of
+(3), uniformly since the prime and scale were arbitrary.
+
+\section{Two signed parameters}\label{match}
+
+Suppose the second bound of (3) fails infinitely often, at scales
+satisfying (2). Write \(\I=\I(\nu)\) and
+\(\I_Z=\{p\in\I:p\mid Z\}\). For now assign the sides arbitrarily
+as \(X,B,C\). Choose \(l_0\mid C\) with \(u_{l_0}\ge1/(2V)\).
+This is possible since \(\sum_{p\mid C}t_p u_p\to1\).
+In particular \(l_0\in\I(\nu_-)\), and applying the first bound of
+(3) there gives
+\[
+           \log l_0\gg\Lambda/\nu_-\gg T .                       \tag{4}
+\]
+The ratio \(\Lambda/(\nu_-T)\) tends to infinity.
+
+Let \(D_0=\lceil 5(1+V)\rceil\). For each pair \(j,k\) of
+nonnegative multiples of \(D_0\) up to \(e^\nu/2\), assign
+\[
+               x_X=j+k,\qquad x_B=j,\qquad x_C=k .
+\]
+For \(p\in\I_Z\) record the fractional part of \(x_Zu_p\)
+in bins of length at most \(\nu^{-1-\epsilon}\).
+Also record each of the three sums
+\(\sum_{p\in\I_Z}t_p\{x_Zu_p\}\) and the fractional part for
+\(l_0\) in bins of length at most \(\tau^{-2}\).
+Here we use the least number of equal bins allowed on
+\([0,1)\) or \([0,1+V)\). The logarithm of the number of records
+is at most
+\[
+    \#\I\,((1+\epsilon)\log\nu+O(1))
+                     +O(\log\tau+\log(1+V)) < (2-\epsilon)\nu .
+\]
+The pairs have log count \(2\nu-o(\nu)\), so two records agree.
+
+Subtract the parameters in those two pairs, obtaining \(a_1,b_1\).
+Let \(L=a_1+b_1\). If \(L\ne0\), take the sign giving \(L>0\).
+If \(L=0\), exchange \(X,B\). The three differences in their new
+order are now \(a_1,0,-a_1\). In this case replace the signs
+on the third side alone, then orient all three so the differences
+become \(|a_1|,0,|a_1|\). All absolute error bounds are preserved,
+including the absolute values of the three signed sums.
+Renaming the two parameters if needed, we have in every case
+\[
+    x_X=L=a_1+b_1,\quad x_B=a_1,\quad x_C=b_1,\quad
+    D_0\le L\le e^\nu,\qquad |a_1|,|b_1|\le e^\nu .
+\]
+
+Let \(d_p\) be the corresponding differences of integer parts,
+with the same changes of side or sign. Put \(d_p=0\) off \(\I\).
+For \(p\mid Z\) set \(\theta_p=d_p-x_Zu_p\).
+Off \(\I\) we have \(|\theta_p|\le e^{-\epsilon\nu}\).
+Since the sum of all \(t_p\) is \(V\le3\log\log\tau=\nu^{o(1)}\),
+\[
+ \sum_{p\mid Z}t_p|\theta_p|=o(1/\nu),\qquad
+ \left|\sum_{p\mid Z}t_p\theta_p\right|=O(\tau^{-2}),\qquad
+ |\theta_{l_0}|\le\tau^{-2}.                                    \tag{5}
+\]
+The exponentially small error is \(o(\tau^{-2})\) by (2).
+
+Choose \(z=\pm B/C\) with \(|1-z|=X/C\). Put
+\[
+ A_*=\frac{H}{L\Lambda},\qquad
+ \lambda=\frac{d_{l_0}}{e_{l_0}}-\frac1{A_*}
+             =(-a_1+\theta_{l_0}/u_{l_0})\Lambda/H .
+\]
+Then \(\log A_*\sim T\), \(|\lambda|\le H^{-1+o(1)}\).
+Define
+\[
+ Q=\prod_{p\mid X}p^{d_p},\qquad V_0=\prod_{l\mid BC} l^{-d_l},
+ \qquad P=\log Q.
+\]
+At primes of \(X\) the \(d_p\) are nonnegative since \(L>0\)
+and \(|\theta_p|<1\). Whenever \(d_p\ge1\),
+\(e_p/A_*=Lu_p\ge d_p/2\) for large \(T\).
+The multiplier \(V_0\) is rational with no prime from \(X\).
+From (1), (5) and the definition of \(A_*\),
+\[
+ P=L\Lambda+o(T),\qquad
+       \sum_{p\mid X}(d_p-e_p/A_*)_+\log p=o(\Lambda/\nu).         \tag{6}
+\]
+
+\subsection{The cost at each place}
+
+For \(l\mid BC\) write
+\(F_l=\ell_l(V_0)-\lambda\ell_l(z)\), and put \(F_l=0\)
+at other primes. Set \(R=\sum_l F_l\). Then
+\[
+  \frac{F_l}{\log l}=
+  \begin{cases}
+    \theta_l+(\theta_{l_0}/u_{l_0})u_l,&l\mid B,\\
+    e_l/A_*+\theta_l-(\theta_{l_0}/u_{l_0})u_l,&l\mid C.
+  \end{cases}                                                     \tag{7}
+\]
+In particular \(F_{l_0}/\log l_0=e_{l_0}/A_*\) exactly.
+Since \(\sum_{p\mid Z}t_pu_p\le1\), the absolute error of these
+approximations to zero and \(e_l/A_*\), weighted by \(\log l\),
+is \(o(\Lambda/\nu)\) in total. Indeed \(V\tau^{-2}=o(1/\nu)\).
+Their signed errors sum to \(o(T)\), using
+\(V/\tau=o(1)\). Hence
+\[
+ \begin{split}
+ R&=L\Lambda+o(T)=P+o(T),\qquad
+                   \ell_\infty(V_0)=\lambda\ell_\infty(z)-R,\\
+ \sum_l(-F_l)_+
+    &+\sum_{l\mid C}(e_l\log l/A_*-F_l)_+=o(\Lambda/\nu).
+ \end{split}                                                     \tag{8}
+\]
+The archimedean statement follows from the product formula.
+The allowance \(F_l\) may have either sign. This feature lets us
+use both parameters in the count of records.
+
+\section{Two interpolation primes}\label{twoprime}
+
+Let \(A\) be an integer with \(\log A\sim T\), \(J\) a set of
+\(\gg\exp(c_0T)\) distinct integers in \([1,A/4]\) for some fixed
+\(c_0>0\), and \(M\ge1\) an integer with \(\log M=o(T)\).
+There are distinct primes \(q,q'\) in
+\([(1-T^{-1/4})A,A]\) such that every axis-parallel box on
+\((\mathbb R/\Z)^2\) of radius \(\xi=1/(4M)\) in both coordinates
+contains at least two visits
+\[
+                    (qj/A,\ q'j/A),\qquad j\in J.
+\]
+
+Indeed the periodic tent function of height one supported on
+\([-\xi,\xi]\) has constant Fourier coefficient \(\xi\).
+The other coefficients are
+\(\xi(\sin(\pi h\xi)/(\pi h\xi))^2\), bounded by
+\(c_h=\min(\xi,1/(h^2\xi))\). Set \(c_0'=\xi\),
+\(c_h'=c_h\) otherwise. Then \(\sum c_h'=O(1)\) and
+\(\sum c_h'\sqrt{|h|}=O(\xi^{-1/2})\).
+Translating the product of two tents to a box with at most
+one visit shows that a bad pair of integers \(v,v'\in[1,A]\)
+satisfies
+\[
+ |J|\xi^2-1\le
+ \sum_{(h,k)\ne(0,0)}c_h'c_k'
+     \left|\sum_{j\in J}\exp(2\pi i j(hv+kv')/A)\right|.
+\]
+By orthogonality the squared Euclidean norm over the two integers
+of the inner sum is at most \(A^2|J|\gcd(A,h,k)\). For fixed \(j\)
+we count \(j'\) with \(A\mid h(j-j')\), \(A\mid k(j-j')\), at
+most \(\gcd(A,h,k)\) choices. The triangle inequality and
+\(\sqrt{\gcd(A,h,k)}\le\sqrt{|h|}+\sqrt{|k|}\) give
+\(O(A^2/(\xi^5|J|))\) bad pairs. There are \(\gg A/T^{5/4}\)
+primes in the indicated interval by \cite[Theorem 6.9]{Dusart}.
+This proves the assertion. It includes the one-prime choice in
+Section~\ref{single}, by projection and disjoint arcs centered
+at \(qj_*/A+g_i/M\) after fixing \(j_*\).
+
+\subsection{The common residue}
+
+Return to (6)--(8). Take \(A=\lfloor A_*\rfloor\) and \(G=T/4\).
+The argument of Section~\ref{single} with \(s=3/4,s'=7/8\)
+gives at least \(\exp((3/4-o(1))T)\) indices \(j\le H^{3/4}\)
+and \(t'_j\) with simultaneous errors
+\[
+ \big|\ell_v(t'_j)-(j/A)\ell_v(z)\big|\le\epsilon_v ,
+\]
+where \(\epsilon_l=U^{-2}\log l\) at primes of \(z\),
+zero elsewhere finite, and \(\epsilon_\infty=U^{-1}\).
+Here \(H/A\ll\Lambda e^\nu\), so the rounding and record
+bounds used there still apply.
+For each index pigeonhole
+\(\rho V_0 t'_j-u\bmod Q\) over integers
+\(0\le \rho\le e^{P-G}\), \(0\le u\le8e^G\).
+There are more than \(Q\) pairs. Subtract two in one class.
+The two differences are nonzero since both ranges have length
+below \(Q\) and \(V_0t'_j\) is a \(Q\)-unit. Orient to make
+the new \(u>0\). A second pigeonhole in \(u\) gives
+\(\ge e^{T/3}\) distinct indices with
+\[
+   W(j)=\rho_j V_0 t'_j\equiv c_*\pmod Q,\quad
+      0<|\rho_j|\le e^{P-G},\quad 1\le c_*\le8e^G                 \tag{9}
+\]
+for a single integer \(c_*\). Since \(\log l_0\gg\Lambda/\nu_-\),
+\(c_*\) is prime to \(l_0\). Keep the indices with
+\(l_0\nmid\rho_j\) if they number at least \(e^{T/4}\), and
+otherwise keep those with \(l_0\mid\rho_j\).
+
+\subsection{Independent lists of labels}
+
+Use the parameters
+\[
+ \begin{split}
+ r&=\lfloor\tau/10\rfloor,\quad M=r^5\,2^r,\quad
+          \delta=e^{-2\nu}/r,\quad h=\lceil10M\nu/r\rceil,\\
+ D&=q\lceil r^2e^{3\nu}\rceil,\quad K=\lceil(1+\delta)D\rceil,\quad
+ N=\lfloor200\nu D/r\rfloor,\quad W=\lceil r^5 D\,2^{-r}\rceil .
+ \end{split}                                                     \tag{10}
+\]
+Here \(q\) will be chosen below. We have \(\nu=o(r)\),
+\(\log r=o(\nu)\), \(\log(D/q)=(3+o(1))\nu\), \(N=o(D)\)
+and \(W=o(\delta D)\).
+Choose \(0=g_0<\cdots<g_r=M\), \(0=g'_0<\cdots<g'_r=M\)
+with
+\[
+ g_i\le h+\chi g_{i-1},\quad \chi=1+\delta/4-h/M,\qquad
+ g'_i\le h'+\chi' g'_{i-1},\quad
+ \chi'=2-10/r,\quad h'/M=O(2^{-r}).
+\]
+Use \(g_i=\lfloor M(1-\chi^i)/(1-\chi^r)\rfloor\).
+The increments before rounding are at least
+\(M(1-\chi)\chi^{r-1}\to\infty\) since
+\(\chi^r=\exp(-(10+o(1))\nu)\).
+The slack at each step before rounding is
+\((M\delta/4-h\chi^r)/(1-\chi^r)\to\infty\).
+Independently use
+\(g'_i=\lfloor M(\chi'^i-1)/(\chi'^r-1)\rfloor\) and
+\(h'=\lceil M(\chi'-1)/(\chi'^r-1)\rceil+2\).
+Again the increments tend to infinity and \((\chi')^r\asymp2^r\).
+
+Apply Section~\ref{twoprime} to the retained indices.
+Choose the two primes first, then take boxes centered at
+\((-g_i/M-q\lambda,-g'_i/M-q'\lambda)\bmod1\).
+Their first-coordinate arcs are disjoint.
+There are distinct \(j_i\), \(0\le i<r\), and integers \(v_i,v'_i\)
+such that with \(\lambda_i=\lambda+j_i/A\), \(W_i=W(j_i)\),
+\[
+ \begin{split}
+  |q\lambda_i-v_i/M|&\le1/(4M),\qquad v_i\equiv-g_i\bmod M,\\
+  |q'\lambda_i-v'_i/M|&\le1/(4M),\qquad v'_i\equiv-g'_i\bmod M .
+ \end{split}                                                     \tag{11}
+\]
+Note that \(H(1/q-1/A_*)=O(T^{-1/4}\Lambda e^\nu)=o(T)\).
+The error bounds above thus continue to hold with \(q\) replacing
+\(A_*\) in the sums (6) and (8).
+
+\section{Extra polynomial rows and their rank}
+
+Assume first \(l_0\nmid\rho_{j_i}\) for the selected indices.
+Put \(n=x+3K,\ m=K-|y|\), \(y\in\Z_{\ge0}^r\).
+Consider the rows
+\[
+  \A:\ \binom n a\binom y\mu\quad(qa+|\mu|<D),\qquad
+  \C:\ \binom y\beta z^n c_*^m\prod_i W_i^{y_i-\beta_i}
+                                      \quad(|\beta|<D/2).
+\]
+Write \(a_0,b_0\) for the counts, so that
+\(a_0/b_0\ll(D/q)2^r=o(T)\).
+Enlarge \(\A\) to \(\widetilde\A\) by including every binomial
+row satisfying
+\[
+       a\ge a_*=\left\lceil100\nu D/(rq)\right\rceil,\qquad
+                         qa/2+|\mu|<D .                           \tag{12}
+\]
+The cost is at most \(a_0 e^{-40\nu}\). For each \(a\) the
+\(y\)-degree is below \(D(1-50\nu/r)\), giving a proportion at
+most \(\exp(-(50-o(1))\nu)\) of the rows at \(a=0\) by the simplex
+count. There are at most \(2D/q+1\) choices of \(a\).
+We will control the drop in rank without needing to interpolate
+these additional rows.
+
+For integral \(0\le t\le\delta D/2\) take the nested grids
+\[
+     \G_t:\quad 0\le m\le N,\qquad
+        0\le j/M=qx+v\cdot y/M\le \min(20\nu D/r,m-t).
+                                                               \tag{13}
+\]
+On each of these the rank of the original \(\A\) is at least
+\(a_0(1-e^{-150\nu})\). Here is the computation using
+\cite[Section 5]{Shell}. Put \(Z=(y_i)_{i>0}\), \(m'=m-t\),
+\(y_0=K-t-m'-|Z|\), and take
+\[
+   J_0=\lfloor N-t-20\nu D/r-2\rfloor,\qquad L_0=D+q-1 .
+\]
+In addition to total weighted degree \(<D\), impose
+\(q\deg_x+\deg_{m'}<J_0-q+1\) on each monomial. The omitted
+monomials have \(Z\)-degree at most
+\((1-(180+o(1))\nu/r)D\). Their count divided by \(a_0\) is at most
+\[
+        O(r D/q)\exp(-(180+o(1))\nu)<e^{-150\nu},
+\]
+using at most \(D/q\) choices of the \(x\)-degree, \(D+1\)
+choices of the \(m'\)-degree and \(a_0\ge\binom{D+r-1}{r}\).
+
+For interpolation in the remaining space the two required inequalities
+in \cite[Section 5]{Shell} are
+\[
+  h L_0/M+r+2\le20\nu D/r,\qquad
+                  (1+\delta/4)L_0+r+3\le K-t .
+\]
+They follow from (10) since \(\delta D/q\to\infty\).
+To detail their use, in the dual functional over \(\F_q\)
+the extra degree condition annihilates the \(J_0\)-th power of
+\(H_0-1\) for the variable \(H_0\) corresponding to \(m'\),
+because \(M\mid v_0\). After extracting \((H_0-1)^k\)
+for \(k<J_0\), triangular compression with the first list applies
+at order \(L_0-k\). It gives spanning monomials \(u^j Z^\gamma\)
+with \(0\le j/M\le20\nu D/r\),
+\(|\gamma|+j/M\le(1+\delta/4)(L_0-k)+r+2\).
+Multiplication by \(H_0^{\lceil j/M\rceil}\) modulo the next
+power of \(H_0-1\) puts every term of the expansion inside
+\(j/M\le m'\le N-t,\ |\gamma|+m'\le K-t\).
+Descending induction gives the interpolation assertion.
+This application is purely finite and uses no bound on \(U/\Lambda\)
+from \cite{Shell}.
+
+Thus the total drop in rank of \(\widetilde\A\) throughout
+(13) is at most \(a_0(e^{-40\nu}+e^{-150\nu})\).
+Telescope in steps of \(3W\) to find \(t,t+3W\) whose rank
+drop is \(o(b_0)\). Indeed the average drop divided by \(b_0\)
+is bounded by
+\[
+ \ll (D/q)2^r(e^{-40\nu}+e^{-150\nu})\,\frac{W}{\delta D}
+    \ll r^{O(1)}e^{5\nu}(e^{-40\nu}+e^{-150\nu})=o(1).
+                                                               \tag{14}
+\]
+To cancel \(2^r\) here we have taken \(W/D\) of order \(r^5 2^{-r}\).
+This is why the second list of labels must have nearly all its
+steps available for exponential growth.
+
+\subsection{The thin slice with a different interpolation prime}
+
+Use \(\G_{t+3W}\) as low columns. As high columns use the band
+\(t\le m-j/M\le t+W\) in \(\G_t\).
+For each integer \(t+2W\le m\le t+2W+\lfloor D/r\rfloor\)
+the band contains every column with \(|Z|\le K-m\) and
+\[
+           0\le j'=M(m-t-\lfloor W/4\rfloor)
+                    -M q' x-v'\cdot y\le MW/2 .                  \tag{15}
+\]
+Indeed \(u'=q'x+v'\cdot y/M=O(D)\) on (15), and by (11)
+\[
+ \big|j/M-u'\big|
+       \le |q/q'-1|\,|u'|+O(D/M)
+                   =O(D(T^{-1/4}+1/M))=o(W).
+\]
+Thus \(j/M\) lies in \([m-t-W,m-t]\) and in \([0,20\nu D/r]\).
+In particular both grids use the very same integer columns.
+
+At fixed \(m\) the coefficient of \(Z_i\) in \(j'\) is
+\(v'_0-v'_i\equiv g'_i\bmod M\). Apply fractional interpolation
+\cite[Lemma 3]{Interp} with the affine offset as in
+\cite[Section 6]{Shell}, the lifting prime \(q'\) and variable
+\(-x\). Here the interpolation is needed only for polynomials in
+\(Z\), so changing the weight of \(x\) causes no loss.
+The required inequalities hold for large \(r\),
+\[
+ \chi'(\lceil D/2\rceil+q'-1)+r+1\le K-m,\qquad
+ (h'/M)(\lceil D/2\rceil+q'-1)+r+2\le W/2 .
+\]
+Indeed \(K-m\ge D-(1+o(1))D/r\) and \(\chi'=2-10/r\).
+Interpolation in \(m\) up to degree \(\lfloor D/r\rfloor\) now
+gives rank \(b\gg b_0\) for the matrix \(\B\) of binomials
+\(\binom y\beta\) on the high columns. The fraction lost by the
+degree cutoff in \(m\) tends to \(e^{-2}\) by the simplex formula.
+
+\subsection{Valuations separate the two families}
+
+For \(d(x,y)=z^n c_*^m\prod_i W_i^{y_i}\) and \(e=e_{l_0}\),
+(4), (7), (9) and (11) give uniformly
+\[
+ \begin{split}
+ -v_{l_0}(d(x,y))
+   &=3Ke+e x+\sum_i(e\lambda_i+e/A_*+O(U^{-2}))y_i\\
+   &=3Ke+(e/A_*)(K-m+j/M)+o((e/A_*)W).
+ \end{split}
+\]
+Here \(e/A_*=L u_{l_0}\ge1\),
+\(|q/A_*-1|=O(T^{-1/4})\) and \(D/M=o(W)\).
+Consequently the high weights exceed the low ones by at least
+\(W\). Apply the block rank comparison of \cite[Section 7]{Shell}
+to a nonsingular minor of the enlarged polynomial family on
+the low set and a rank \(b\) minor of \(\B\) on the high set.
+After nonzero row scalings the \(\C\) rows are exactly the rows
+of \(\B\) multiplied columnwise by \(d(x,y)\).
+All unscaled binomial entries have log size \(O(D)\) since
+\(0\le n\le6K\), by (11) and (13).
+The deficiency divided by \(b_0\) is therefore
+\[
+  \ll (1+a_0/b_0)\frac{D}{W\log l_0}
+     \ll r^{O(1)} e^{3\nu} 4^r\,\frac{\nu_-}{\Lambda}=o(1).
+\]
+Together with (14) this means that a basis of
+\(\widetilde\A\) on \(\G_t\) can be extended by
+\(\gg b_0\) of the original exponential rows.
+
+\section{The determinant and the cost of the signed errors}
+
+On each nonempty fiber of (13) use forward differences in \(x\)
+starting at \(x_0=\lceil-v\cdot y/(Mq)\rceil\), of all orders from
+zero to the fiber length minus one. This triangular operation
+preserves rank. Choose a nonsingular minor with all the selected
+rows after taking differences.
+
+\subsection{Expanded Taylor subtraction}
+
+At \(p\mid Q\) expand as in Section~\ref{single}, now in \(z-1\)
+and \(W_i-c_*\) before the column operation. For each exponential
+row subtract all terms with binomial part in \(\widetilde\A\).
+This is legitimate even if the corresponding polynomial rows on
+the grid are dependent. The explicit expression for the remaining
+entries proves the valuation bound, independently of any
+denominators in the representations by a basis. For a term
+with binomial part \(\binom n a\binom y{\beta+\mu'}\),
+the scalar is
+\[
+ \binom{\beta+\mu'}\beta
+       c_*^{K-|\beta|-|\mu'|}(z-1)^a\prod_i(W_i-c_*)^{\mu'_i}
+\]
+with nonnegative exponent of \(c_*\), so its valuation is at
+least \(e_p a+d_p|\mu'|\). Put \(d=D-|\beta|\).
+If the term remains, \(qa+|\mu'|\ge d\). For \(a<a_*\) we obtain
+\[
+       e_p a+d_p|\mu'|\ge d_pd-a_*(qd_p-e_p)_+.
+\]
+For \(a\ge a_*\), (12) also gives \(qa/2+|\mu'|\ge d\).
+As \(e_p/q\ge d_p/2\), the valuation is at least \(d_pd\).
+The same bounds persist after the integral column operation.
+Thus the saving per exponential row is \(Pd-o(DT)\), since by (6)
+\[
+      qa_*\sum_{p\mid Q}(d_p-e_p/q)_+\log p
+            \le O(\nu D/r)\,o(\Lambda/\nu)=o(DT).
+\]
+The extra rows in (12) are what make the tolerance in (5) sufficient.
+
+\subsection{The other places}
+
+Use the original rows after column differences. In order \(j_1\)
+the exponential entry becomes
+\[
+  \binom y\beta z^{x_0+3K}(z-1)^{j_1}c_*^m\prod_i W_i^{y_i-\beta_i}.
+\]
+As before, the entry is zero unless \(y_i\ge\beta_i\) for all \(i\).
+We have \(qj_1\le m\le N\) by (13) and
+\(x_0+\sum_i\lambda_i y_i=O(1)\) since \(K/(Mq)=o(1)\).
+For a fixed row the coefficient of \(\ell_v(z)\)
+in the height bound is
+\(x_0+3K+\sum_i\lambda_i(y_i-\beta_i)\), with width \(O(1)\).
+Its summed cost after local maximization is \(O(H)=o(DT)\) by the
+product formula, since \(\ell_p(z)=0\) at the omitted primes
+and \(H/q\ll\Lambda e^\nu\).
+
+For \(l\nmid Q\) use (7)--(9). After removal of this slope
+the log cost is at most
+\[
+ (K-m-|\beta|)(F_l+\epsilon_l)+j_1\ell_l(z-1).
+\]
+Write \(b_l=\ell_l(z-1)\) and \(d_{\max}=20\nu D/(rq)\).
+Since \(m\ge qj_1\), this is at most
+\[
+ (K-|\beta|)(F_l+\epsilon_l)
+        +N(-F_l)_+ +d_{\max}(b_l-q F_l)_+ .
+\]
+For \(l\mid C\) we have \(b_l=e_l\log l\).
+At the remaining finite places \(b_l\le0\), so the sum of
+the positive parts in the last term is at most \(q\,o(\Lambda/\nu)\)
+by (8) and the estimate for replacing \(A_*\) by \(q\).
+Since \(N=O(\nu D/r)\), both errors together cost \(o(DT)\).
+The reduced upper bound on \(m\) is essential for the negative
+\(F_l\) terms.
+
+At infinity, after removing the slope, (8) and (9) give
+\[
+ \begin{split}
+ &(K-m-|\beta|)(P-G-R+\epsilon_\infty)+m(G+\log 8)
+                         +d_{\max}(\log(X/C))_++O(D)\\
+ &\hspace{12mm}\le (K-|\beta|)(P-G-R)+o(DT)
+ \end{split}
+\]
+by (1), \(R-P=o(T)\) and \(N=o(D)\).
+All polynomial entries are integral everywhere finite.
+Binomials, polynomial differences and permutations cost \(O(D)\)
+per row at infinity since \(\log(a_0+b_0)=o(D)\).
+Thus these expenses are \(o(DT)\) per exponential row by
+\(a_0/b_0=o(T)\).
+
+Summing gives at most \((K-|\beta|)(P-G)+o(DT)\) per such
+row away from \(Q\). Comparing with the saving at \(Q\)
+by the product formula for the minor yields
+\[
+                  DG/2\le(K-D)P+o(DT)=o(DT)
+\]
+since \(P\ll\Lambda e^\nu\), \(K-D\le De^{-2\nu}/r+1\).
+This contradicts \(G=T/4\).
+
+\subsection{If the distinguished prime divides every multiplier}
+
+In this remaining case of (9) use the original \(\A\) and \(\C\)
+without (12), on the complete triangular grid and its translate.
+Explicitly use
+\[
+  0\le j<hL_0+(r+2)M,\qquad
+             |y|+j/M\le (1+\delta/4)L_0+r+2
+\]
+and its translate by one in \(x\), where \(L_0=D+q-1\).
+Independence follows as in \cite[Section 4]{Shell} from the first
+list in (11). The difference orders still satisfy
+\(qj_1\le m\), \(j_1\le20\nu D/(rq)\), because
+\((1+\delta/4)L_0+r+2+q\le K\).
+
+The subtraction at \(Q\) now loses at most
+\(D\sum_{p\mid Q}(d_p-e_p/q)_+\log p=o(D\Lambda/\nu)\).
+Indeed any remaining term with \(a\ge D/q\) already has valuation
+at least \((D-|\beta|)\min(d_p,e_p/q)\), as do those with smaller
+\(a\) by the original weight cutoff.
+In the finite-place estimate we can decrease \(F_{l_0}\) by
+\(\log l_0\), thanks to the factor in every multiplier.
+The resulting allowance is nonnegative by (7) and
+\(e_{l_0}/A_*=L u_{l_0}\ge1\).
+This gives a saving at least \((D/2)\log l_0\) in the main term
+at extra cost at most \(q d_{\max}\log l_0=o(D\log l_0)\).
+Allowing \(m\le K\) throughout costs
+\(o(D\Lambda/\nu)\) at negative finite allowances and \(O(DT)\)
+at infinity. All these losses are \(o(D\log l_0)\) by (4)
+and \(\nu\ge\nu_-\). This again contradicts the product formula.
+
+We have proved the second assertion of (3), completing the proof.
+
+\section*{Scope of verification}
+
+This paper was prepared with AI assistance.
+\texttt{TwoParameterRounding.lean} proves the simultaneous
+pigeonhole statement with three signed sums and one distinguished
+coordinate, the reorientation, the algebraic identities behind
+(7) and the signed bound for vertical differences.
+\texttt{AdaptiveRounding.lean} proves signed error identities and
+the finite mesh form of the counting upper bound.
+\texttt{EnlargedShell.lean} proves the two-cutoff Taylor estimate.
+The finite interpolation and block rank lemmas are covered by
+the modules of \cite{Interp,Shell}. The choice of parameters,
+analytic estimates, determinant application and passage to the limit
+are written proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Grid}
+H.~Pasten, \emph{A bound related to the abc conjecture},
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, Lemma 2.1 and Theorem 1.1.
+\bibitem{Shimura}
+H.~Pasten, \emph{Shimura curves and the abc conjecture},
+\href{https://arxiv.org/abs/1705.09251}{arXiv:1705.09251},
+Theorem~1.10, p.~8.
+\bibitem{Earlier}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/6dccf91fca3c696fea2a15f4b9b4e218a5f864d4/papers/small-radicals-large-exponents.pdf}{Small radicals and large exponents in abc triples}, Research Note 18, 2026.
+\bibitem{Interp}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/62195be57c4660697f4f10b9a8cee2134399da09/papers/interpolation-and-mean-exponents.pdf}{Interpolation and the mean exponents of large primes in abc triples}, Research Note 22, 2026.
+\bibitem{Shell}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/70968c2706cb04e09a77b18b9e7ac4b1065ed1e8/papers/two-interpolation-scales.pdf}{Two interpolation scales and a strict bound for abc triples}, Research Note 23, 2026.
+\bibitem{Dusart}
+P.~Dusart, \emph{Estimates of some functions over primes without R.H.},
+\href{https://arxiv.org/pdf/1002.0442\#page=9}{arXiv:1002.0442}, Theorem 6.9, p.~9.
+\end{thebibliography}
+\end{document}

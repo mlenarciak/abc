@@ -4,7 +4,7 @@ A self-contained collection of **Lean 4 kernel-verified** and written equivalenc
 
 The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
-The [research papers](papers/README.md) give self-contained articles in TeX and PDF. Each article links through the index to the corresponding proof notes and checks.
+The [research papers](papers/README.md) provide drafts for review in TeX and PDF. Each article links through the index to the corresponding proof notes and checks.
 
 **Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The same benchmark would follow from a uniform bound below exponent $7/8$ on the largest coefficient of a specified primitive supersingular vector. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
 
@@ -12,7 +12,13 @@ The [research papers](papers/README.md) give self-contained articles in TeX and 
 
 ## Moving primes in integer abc
 
-For positive coprime $a+b=c$ with $R=\operatorname{rad}(abc)$, a [written argument](proofs/114-small-radicals-large-exponents.md) gives $\limsup (\log\log c)(\log\log R)/\log R\le 1/3$. Along a sequence approaching this limit the three sides must each account for one third of the log radical asymptotically. On each side the exponents carrying almost all this weight must concentrate around the same value. [Proof and assumptions](papers/small-radicals-large-exponents.pdf) · [Lean limit calculation](lean/ExponentLimit.lean)
+For primitive positive triples $a+b=c$, put $R=\operatorname{rad}(abc)$ and $U=\log R$. [Paper 24](papers/two-primes-and-signed-rounding.pdf) gives the written estimate for independent review
+$$
+ \log\log c \le \left(\tfrac12+o(1)\right)\frac{U}{(\log U)\log_3 U}.
+$$
+Here $\log_3 U=\log\log\log U$. This adds a growing divisor to the scale in [Pasten, Theorem 1.1](https://arxiv.org/pdf/2612.02284v1#page=2). It still allows $\log c$ to be much larger than $U$. [Proof outline and scope of verification](proofs/120-two-primes-and-signed-rounding.md) · [Lean simultaneous approximation](lean/TwoParameterRounding.lean)
+
+The argument uses [local valuation estimates](papers/small-radicals-large-exponents.pdf), [interpolation with variable steps](papers/interpolation-and-mean-exponents.pdf) and [a rank comparison at a denominator prime](papers/two-interpolation-scales.pdf). Papers 18, 22 and 23 also trace the successive bounds and necessary conditions at the earlier constant $1/3$.
 
 At exponent loss $1/16$, the number of exceptional pairs through height $H$ is $O_\eta(H^{31/24+\eta})$, allowing every prime factor to vary. Two quadratic-residue tests rule out entire quartic kernels at every height. For a fixed set of $k$ pairwise quadratic-residue primes, exactly $(5/8)^k$ of the eligible last primes pass both tests. An additional test relates two pairs of the same kernel at primes dividing the determinant of their slopes. [Counting proof and verified exception](proofs/20-counting-moving-primes.md) · [Kernel obstructions, eligibility and auxiliary primes](proofs/21-moving-kernel-descent.md)
 
@@ -187,6 +193,7 @@ The final column assumes the indicated upper bound for **these additive families
 | Projective congruences extend the preceding benchmark estimate to $c<2\log 2$. For $2^n-1$ the corresponding multiplier of $\log n$ gains another exponential with $c<0.6736\log 2$. | [Kummer roots](proofs/117-kummer-roots-and-projective-congruences.md) · [Paper](papers/kummer-roots-and-projective-congruences.pdf) · [Lean discriminant proof](lean/TrinomialKummerDiscriminant.lean) |
 | At the upper limit $1/3$ in Note 114, each side would have one or two primes with $\log p\ge U/8$. The arithmetic means of their exponents would agree exactly on all three sides. | [Interpolation and mean exponents](proofs/118-interpolation-and-mean-exponents.md) · [Paper](papers/interpolation-and-mean-exponents.pdf) · [Lean interpolation](lean/TriangularInterpolation.lean) |
 | Two interpolation scales rule out the limiting case of Notes 114 and 118. With $T=\log\log c$ and $U=\log\operatorname{rad}(abc)$ the written bound is $\limsup T\log T/U<300/901$. | [Two scales](proofs/119-two-interpolation-scales.md) · [Paper](papers/two-interpolation-scales.pdf) · [Lean rank comparison](lean/ShellRank.lean) |
+| **Integer bound for review.** For $T=\log\log c$ and $U=\log\operatorname{rad}(abc)$ the written argument gives $U\ge(2-o(1))T\log T\,\log_3 T$, where $\log_3$ denotes a third iterated natural logarithm. | [Two primes and signed rounding](proofs/120-two-primes-and-signed-rounding.md) · [Paper](papers/two-primes-and-signed-rounding.pdf) · [Lean matching theorem](lean/TwoParameterRounding.lean) |
 | Gaussian quartic and rational quadratic reciprocity leave 73 of 754 local branches on the four-digit and signed six-digit benchmark charts. At $b=739$ every signed integral trace row on these charts has $29^2\nmid (1+AR)$. | [Reciprocity proof and finite tests](proofs/69-reciprocity-on-the-trace-words.md) |
 | Every fixed algebraic curve in the digits of a fixed-length half-period contains only finitely many benchmark exceptions. A repeated word anywhere in the minimal period has continuant less than $2\sqrt m$, with optimal universal coefficient. | [Digit curves](proofs/59-curves-of-pell-digits.md) · [Repeated words](proofs/60-shared-pell-words.md) |
 | For any odd $M$ and index class $a$, a set of primes of natural density $1/(2M^2)$ can hit only indices $j\equiv a\pmod M$. Some such classes force an odd-valuation cofactor prime above any prescribed cutoff. | [Prime classes and first hits](proofs/55-real-coordinate-norm-conic.md#prescribing-an-odd-residue-class-before-the-first-hit) |

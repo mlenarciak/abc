@@ -1207,4 +1207,15 @@ rho=96 left=42/625 right<=18473/300000 margin>=1687/300000
 rho=56 left=161/625 right<=611/2400 margin>=181/60000
 PASS 600 Taylor expansions, 168 nonunits, 356 with e < q h
 
-All 131 arithmetic checks passed.
+[enlarged_shell_check]
+two-prime visits [30, 32, 21, 22, 22]
+signed terms after enlargement 637916
+extra-row envelopes checked
+PASS
+
+[two_parameter_rounding]
+PASS 2250 collisions, counts for swap, opposite signs, negative cost, pivot error [168, 334, 1028, 943]
+PASS 139230 signed vertical bounds
+PASS 256 reciprocal intervals on a 22-step mesh
+
+All 133 arithmetic checks passed.
