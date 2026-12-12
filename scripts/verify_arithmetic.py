@@ -73,7 +73,8 @@ def main():
                  "exponent_phases", "shell_rank_check", "shell_constants",
                  "enlarged_shell_check", "two_parameter_rounding",
                  "two_side_powers", "stepped_grid_test",
-                 "resonance_transfer_check", "resonance_minorant_check")
+                 "resonance_transfer_check", "resonance_minorant_check",
+                 "fermat_base_bound")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

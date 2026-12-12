@@ -1235,4 +1235,15 @@ PASS 30 cyclic group ring identities, 20 negative resonant phases in five comple
 [resonance_minorant_check]
 PASS 150 one-variable kernels, 47 product kernels, 282 cyclic expansions, 1092 projected masses, 15472 of 97968 positive distance tests
 
-All 137 arithmetic checks passed.
+[fermat_base_bound]
+LCM checks 85184, signed adjustment checks 83
+Unit blocks 6, rows 177, exact inverse entries 7743
+Comparison 0.008146534653465 > 0.007900096480766
+P/G= 64   count=22.594265  weighted=0.741505  beta=0.042084
+P/G=100   count=22.773023  weighted=0.743964  beta=0.041904
+P/G=150   count=22.878455  weighted=0.745393  beta=0.041797
+P/G=200   count=22.931282  weighted=0.746108  beta=0.041744
+Target   count=23.096549  weighted=0.748425  beta=0.041584
+PASS
+
+All 138 arithmetic checks passed.

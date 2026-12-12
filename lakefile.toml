@@ -172,6 +172,7 @@ globs = [
   "ResonanceMinorant",
   "ProjectedResonance",
   "ResonancePowers",
+  "FermatBaseBound",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A lower bound for the bases in the generalized Fermat equation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} GENERALIZED FERMAT EQUATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 27 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\linespread{0.97}\selectfont
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\al}{\alpha}
+\heading{A lower bound for the bases\\[3pt]in the generalized Fermat equation}
+
+\begin{abstract}
+Let \(x^A+y^B=z^C\) be a primitive solution in positive integers
+and \(H=\log(z^C)\). We obtain
+\(\max(\log x,\log y,\log z)>H^{1/100}\)
+for all sufficiently large \(H\). In particular
+\(\min(A,B,C)<H^{99/100}\).
+A determinant at a scale between \(H^{1/100}\) and \(H^{1/100}\log^2 H\)
+gives an upper bound for a least common multiple of two exponents.
+Applying this twice produces a forbidden common divisor by Fermat's
+Last Theorem. The bound does not imply the conjectured absence of
+primitive solutions when all three exponents exceed two.
+\end{abstract}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+
+\section{Statements}
+
+Call a solution primitive if \(\gcd(x,y)=1\).
+All logarithms are natural.
+\begin{theorem}\label{main}
+There is an absolute \(H_0\) such that every primitive solution
+of \(x^A+y^B=z^C\) in positive integers with \(H=\log(z^C)\ge H_0\)
+satisfies
+\[
+           \max(\log x,\log y,\log z)> H^{1/100},\qquad
+                        \min(A,B,C)< H^{99/100}.
+\]
+\end{theorem}
+
+The second assertion follows from the first since each term has
+logarithm at most \(H\). We write \(T=\log H\), \(\kappa=1/100\),
+and assume below that all three logarithms of bases are at most
+\(H^\kappa\). The following estimate is the main step.
+
+\begin{prop}\label{lcm}
+Let \(U=u^a,\ V=v^b,\ X=w^e\) be the three pairwise coprime
+terms of a positive sum, in any order such that
+\[
+  U\le V,\quad H-\log 2\le\log V,\log X\le H,\quad
+      \max(\log u,\log v,\log w)\le H^\kappa .
+\]
+Then \(\lc(a,b)<2000H/T\) for sufficiently large \(H\).
+\end{prop}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Interchange the summands so \(x^A\le y^B\). For large \(H\),
+both \(y,z\ge2\) and \(B,C\le H/\log 2\).
+By Matveev's estimate in the form of \cite[Theorem 9.4]{BMS},
+\[
+        \log|1-y^Bz^{-C}|\ge -O((1+T)\log y\log z)=o(H).
+\]
+Here the rational linear form in multiplicative notation is nonzero,
+the field has degree one and the height parameters may be taken to be
+\(\log y,\log z\). Thus \(\log(x^A)=H-o(H)\), so
+each of \(A,B,C\) exceeds \(H^{1-\kappa}/2\) eventually.
+
+Apply Proposition~\ref{lcm} with \(U=x^A\) and each of the two orders
+for \(V,X\) among \(y^B,z^C\). Then
+\[
+  \gcd(A,B,C)\ge
+  \frac{\gcd(A,B)\gcd(A,C)}A
+    =\frac{ABC}{\lc(A,B)\lc(A,C)}
+    \gg T^2 H^{1-3\kappa}.
+\]
+The inequality follows because the least common multiple of the
+two pairwise gcds divides \(A\). For large \(H\) the common divisor
+is greater than two, contradicting Fermat's Last Theorem
+\cite[Theorem 0.5]{Wiles}, \cite{TW}.
+\end{proof}
+
+The proof of Proposition~\ref{lcm} uses a shifted form of the
+interpolation method of \cite[Lemma 2.1]{Pasten}. The triangular
+compression and the integer minor are related to
+\cite[\S4]{Interp} and \cite[\S2]{TwoSides}.
+We include their proofs because the dependence on the two degrees
+is essential here. The use of a shift in the local approximation
+comes from \cite{Shift}.
+
+\section{An exact adjustment of two exponents}
+
+Suppose instead that \(\lc(a,b)\ge2000H/T\).
+Let \(\zeta=\pm U/V\) with \(|1-\zeta|=X/V\). In particular
+\(\zeta\ne0,1\), \(\log|\zeta|\le0\).
+Choose an integer \(k\) so that
+\[
+   P=kH/e=H^\kappa T+O(H^\kappa),\qquad
+   Q=w^k,\qquad A_0=\lfloor H/P\rfloor,\qquad G=.85T.
+\]
+This choice is possible since \(H/e\le 2H^\kappa\). We have
+\(\log Q=P+o(1)\) and \(\zeta\equiv1\bmod Q^{A_0}\).
+
+Choose \(R\in(H/\lc(a,b))\Z\) so that
+\[
+                 2G\le\Delta=P-R\le2.001G.                       \tag{1}
+\]
+The step size is at most \(T/2000<.001G\).
+There are integers \(i_0,j_0\) with
+\[
+       R/H=i_0/a+j_0/b,\qquad \lambda=-i_0/a,\quad |\lambda|\le1.
+\]
+Indeed the additive subgroup generated by \(1/a,1/b\) has the
+indicated step after multiplying by \(H\). Changing the two summands
+by opposite integers gives the last condition. Put
+\(V_0=u^{-i_0}v^{-j_0}\).
+Write \(\ell_l=-v_l\log l\) at primes and
+\(\ell_\infty=\log|\cdot|\). Directly,
+\[
+ F_l=\ell_l(V_0)-\lambda\ell_l(\zeta)
+     =\frac{R}{H}v_l(V)\log l,\qquad
+ F=\sum_l F_l=R+o(1).
+\]
+Thus \(\ell_\infty(V_0)=\lambda\ell_\infty(\zeta)-F\) by the
+product formula. These finite-place equalities hold prime by prime,
+even if the bases are composite.
+
+\subsection{The labels}
+
+For \(1\le j\le A_0/4\) record the fractional parts of
+\(ja/A_0,jb/A_0\) in \(\lceil H^{2\kappa}\rceil\) equal bins each.
+Subtract the least index in a largest class from all the others
+in that class. This gives \(H^{1-5\kappa-o(1)}\) or more distinct
+positive indices and positive rationals \(t_j\), obtained as
+\(u^{a'}v^{-b'}\) for the nearest integers \(a',b'\) to the two
+rescaled exponents. At all places
+\[
+      |\ell_l(t_j)-(j/A_0)\ell_l(\zeta)|\le\epsilon_l,\qquad
+                  \sum_l\epsilon_l\ll H^{-\kappa},               \tag{2}
+\]
+with the infinite-place error at most the sum of the finite ones.
+Indeed at a prime we may take
+\(\epsilon_l=H^{-2\kappa}v_l(uv)\log l\).
+
+For each such \(j\) use the residues
+\(\rho V_0t_j-c\bmod Q\) over integers
+\(0\le\rho\le Qe^{-G}\), \(0\le c\le8e^G\). A collision exists by
+cardinality. Each coordinate of the difference is nonzero since the
+ranges have length below \(Q\) and \(V_0t_j\) is a unit modulo \(Q\).
+Take the sign giving positive \(c\) and retain a largest class in this
+coordinate. This yields a set \(J\) of size at least \(H^{.10-o(1)}\)
+and a common integer \(1\le c_*\le8e^G\) with
+\[
+          W(j)=\rho_j V_0t_j\equiv c_*\pmod Q,\qquad
+                         0<|\rho_j|\le Qe^{-G}.                  \tag{3}
+\]
+The common residue need not be invertible.
+
+\section{Interpolation in a triangle}
+
+Use the parameters
+\[
+      d=100,\quad M=\lceil dP/\Delta\rceil,\quad L=M+d,\qquad
+                   g_i=M+i-1\quad(1\le i\le d+1).
+\]
+Choose a prime \(A_0-A_0^{.97}\le q\le A_0\),
+distinct \(j_i\in J\) and integers \(v_i\) so that
+\[
+       W_i=W(j_i),\quad \lambda_i=\lambda+j_i/A_0,\quad
+      v_i\equiv-g_i\bmod L,\qquad |q\lambda_i-v_i/L|\le L^{-2}
+                   \quad (1\le i\le d).                         \tag{4}
+\]
+To see this, set \(\xi=L^{-2}\) and use the periodic triangular tent
+of radius \(\xi\), height one. Its constant Fourier coefficient is
+\(\xi\), and each coefficient at \(h\ne0\) is bounded by
+\(\min(\xi,1/(h^2\xi))\). If some arc of radius \(\xi\) contains no
+visit \(qj/A_0\bmod1,\ j\in J\), then
+\[
+            \xi |J|\le
+  \sum_{h\ne0}\min(\xi,1/(h^2\xi))
+       \left|\sum_{j\in J} \exp(2\pi i h qj/A_0)\right|.
+\]
+Summed over \(1\le q\le A_0\), the square of the inner absolute
+value has sum at most \(A_0|J||h|\) by orthogonality.
+The triangle inequality in Euclidean norm gives at most
+\(O(A_0/(\xi^3|J|))=A_0 H^{-.04+o(1)}\) exceptional integers,
+since the sum of the coefficient bounds times \(\sqrt{|h|}\) is
+\(O(\xi^{-1/2})\).
+By Guth and Maynard \cite[Corollary 1.3]{GM} the interval has
+\(\gg A_0^{.97}/\log A_0\) primes, more than the exceptional count.
+Use the disjoint arcs centered at \(-g_i/L-q\lambda\) for any good
+prime. With \(q'=qL/M\), we have
+\[
+                H/q=P+o(1),\qquad H/q'=R+o(1),                  \tag{5}
+\]
+since \(P A_0^{-.03}=o(1)\) and \(\Delta^2/P=o(1)\).
+
+Fix the constants
+\[
+     c_1=170,\qquad c_2=.032,\qquad b_*=.968,
+\]
+and take \(D=q\lceil c_1P/G\rceil,\ K=\lceil D(1+c_2G/P)\rceil\).
+For \(x\in\Z,\ y\in\Z_{\ge0}^d\), use
+\[
+   |y|=\sum y_i,\qquad m=K-|y|,\quad n=x+3K,\quad
+                         j=Lqx+v\cdot y .
+\]
+Our grid is given by \(0\le j/M\le m\). Throughout, \(0\le n\le6K\)
+by (4) and \(|\lambda|\le1\). Assign weight \(q\) to \(x\) and one
+to the \(y_i\).
+
+\begin{lem}
+The smaller grid \(0\le j/M\le m-q'\) interpolates all rational
+polynomials of weighted degree less than \(D\).
+\end{lem}
+
+\begin{proof}
+Put \(D_*=D+q-1\). In
+\(\F_q[t^{\pm1},Y_1,\ldots,Y_d]\), set \(Y_{d+1}=1\),
+\(G_i=Y_i-t^{g_i}\), and \(I=(G_1,\ldots,G_{d+1})\).
+Modulo \(I^{D_*}\) the ring is spanned by the monomials
+\[
+           t^jY^y,\qquad j\ge0,\quad
+                    j/M+|y|\le (1+1/M)D_*+L/M.                 \tag{6}
+\]
+Indeed expand a product of powers of the \(G_i\) of total order
+less than \(D_*\). In \(G_1^\nu\) each
+\(Y_1^{\nu-k}t^{Mk}\) costs \(\nu\) in the displayed degree.
+For \(i>1\) replace \(t^{g_i k}\) in \(G_i^\nu\) by
+\(Y_{i-1}^k t^k\), at total cost at most \(\nu+k/M\). The error
+is a multiple of \(G_{i-1}\).
+Induct in descending lexicographic order of the tuple of powers,
+the first coordinate first. Errors in the first changed factor
+increase an earlier power, and total orders at least \(D_*\) vanish.
+To include all ring multiples of each product, first reduce its
+multiplier modulo \(I\) to a combination of \(1,t,\ldots,t^{L-1}\),
+since \(1-t^L=G_{d+1}\). The discarded multiples increase some
+power. This proves (6), including the tuple of all zero powers.
+
+If a nonzero polynomial of the stated weight vanished on the smaller
+grid, scale it to integral values on \(\Z\times\Z_{\ge0}^d\), some
+value prime to \(q\), by clearing denominators and removing common
+powers of \(q\). Define a linear functional by assigning to each
+\(t^jY^y\) the scaled value at \(((j-v\cdot y)/(Lq),y)\) reduced
+modulo \(q\) when the first argument is integral, zero otherwise.
+It kills \(I^{D_*}\). Indeed alternate generators of \(I\) are
+\(t^{v_i}Y_i-1,\ t^L-1\) by (4). The former give first differences
+in \(y_i\) and groups of \(q\) copies of the latter give a first
+difference in \(x\) since
+\((t^L-1)^q=t^{Lq}-1\). After expanding at most \(q-1\)
+ungrouped factors, every term thus uses differences of weight
+at least \(D\), applied to the integral values before reduction.
+The functional also kills the monomials (6), as
+\[
+                     (1+1/M)D_*+L/M+q'\le K .
+\]
+For this inequality use (1), \(q/D\le G/(170P)\) and
+\(2.001/100+2/170<.032\). This contradicts the choice of scaling.
+\end{proof}
+
+\section{A determinant with a large integer block}
+
+On the full grid use the rows
+\[
+ \begin{aligned}
+ \A:\quad &\binom n a\binom y\mu
+                           &&(qa+|\mu|<D),\\
+ \B:\quad &\binom y\beta\zeta^n c_*^m\prod_i W_i^{y_i-\beta_i}
+                           &&(|\beta|<b_*D).
+ \end{aligned}                                                    \tag{7}
+\]
+Here binomials of tuples are products and the lower indices are
+nonnegative integers. The local index \(a\) of a polynomial row is
+unrelated to the exponent of \(u\). A term with \(y\ngeq\beta\)
+vanishes. These rows are independent. If a relation has polynomial
+part \(F_1\), subtract \(\zeta\) times the relation on the smaller
+grid from its translate by one in \(x\), also in the full grid.
+Then \(F_1(x+1,y)=\zeta F_1(x,y)\) on the smaller grid, so identically
+by interpolation. Comparison in the highest power of \(x\) gives
+\(F_1=0\). After removing the common exponential and row factors, the
+other part vanishes by ordinary polynomial interpolation.
+
+Replace the columns on each nonempty fiber of fixed \(y\) by forward
+differences in \(x\), starting at the minimum \(x_0(y)\) and using
+all orders from zero to one below the fiber length. This is an
+invertible integer operation. For \(0\le a<D/q\) let
+\[
+           D_a=\min(D-qa-1,\lfloor K-q'(a+1)\rfloor).
+\]
+Use the square block of polynomial rows \((a,\mu)\), \(|\mu|\le D_a\),
+and columns of order \(a\) at each \(|y|\le D_a\), with negative
+cutoffs giving no indices. These columns exist since initially
+\(j/M<q'\). The entry in a row \((a,\mu)\) and column \((u,y)\) is
+\[
+             \binom{x_0(y)+3K}{a-u}\binom y\mu ,
+\]
+where a negative lower index gives zero. The matrix is block triangular
+in \(a,u\) and the diagonal blocks are unit triangular on ordering by
+total degree. Its determinant is one.
+
+\subsection{The cost depends on each row degree}
+
+Choose a nonsingular full minor containing the columns of this block,
+possible by their independence. Eliminate the unit block, retaining the
+remaining matrix, whose determinant agrees in absolute value. At finite
+places elimination cannot increase the maximum absolute value on any
+remaining row, since the block inverse and the polynomial rows are
+integral. This also applies after subtracting polynomial rows from
+exponential rows.
+
+At infinity let \(M_\nu\) denote any upper bound on the absolute
+entries of a remaining row before elimination, with horizontal index
+\(\nu=\mu\) or \(\nu=\beta\). Its entries after elimination are at most
+\[
+        M_\nu\exp\big((K-|\nu|)\log(D/q)+o(DT)\big)               \tag{8}
+\]
+uniformly. Here the factor \(K-|\nu|\) is important.
+
+To verify (8), a diagonal block \(B[\mu,y]=\binom y\mu\)
+has inverse \(B^{-1}[y,\mu]=(-1)^{|\mu|-|y|}\binom\mu y\)
+by the binomial theorem.
+Expand the whole inverse by the finite geometric series after removing
+the diagonal blocks. In a product of the original remaining row,
+the inverse and a polynomial column, each chain has at most
+\(2D/q+1\) successive horizontal binomial factors from this expansion.
+Starting at a tuple \(y'\ge\nu\) because of the original row, the
+successive tuples are coordinatewise nondecreasing. Their upper
+endpoint has total degree at most \(K\).
+On any fixed path of \(s\) factors with endpoints \(y',y''\), the sum
+of their products over intermediate tuples is bounded by
+\[
+                   \binom{y''}{y'}s^{|y''|-|y'|}
+\]
+by assigning each added element to its step. The first factor costs
+at most \(2^K\). The vertical binomials in the inverse cost at most
+\((6K)^{D/q}\) in product since their positive gaps telescope.
+There are at most \(2^{D/q+1}\) choices of vertical steps.
+Choosing the endpoints costs \(\exp(O_d(\log K))\), and the terminal
+polynomial column has entries of size \(\exp(O(D))\).
+Since \((D/q)\log K=o(D)\), these bounds imply (8). This argument
+also allows the cutoffs \(D_a\) to vary.
+
+\subsection{Counting the remaining degrees}
+
+Let \(b_0\) be the number of exponential rows and let \(\mathcal E\)
+denote the polynomial rows omitted from the unit block.
+Then \(b_0\sim (b_* D)^d/d!\), and the simplex count gives
+\[
+  \frac1{b_0D}\sum_{\beta}(K-|\beta|)
+          =\omega+o(1),\qquad \omega=1-\frac{d}{d+1}b_* .        \tag{9}
+\]
+Here the number of tuples of degree at most \(s\) is
+\(\binom{s+d}d\) and their mean degree is \(ds/(d+1)\), by summing
+\(j\binom{j+d-1}{d-1}=d\binom{j+d-1}d\) up to \(s\). Set
+\[
+     \theta=2.001,\qquad t_0=\frac{c_2-1/c_1}{\theta},\qquad
+     Z_0=\frac{c_1\theta(1-t_0)^{d+1}}{(d+1)b_*^d}.
+\]
+We have
+\[
+ \#\mathcal E\le (Z_0+o(1))b_0,\quad
+ \frac1{b_0D}\sum_{(a,\mu)\in\mathcal E}(K-|\mu|)
+   \le Z_0\left(t_0+\frac{2(1-t_0)}{d+2}\right)+o(1).           \tag{10}
+\]
+
+Here is the count. Write \(s=qa/D\). The number of missing horizontal
+degrees for the row order \(a\) is at most
+\[
+     [(q'-q)a+q'-(K-D)]_++O(1)
+      \le D(G/P)\big(\theta(s-t_0)_++o(1)\big)
+\]
+uniformly, using \(q'/q=1+\Delta/P+O(G^2/P^2)\).
+Each degree has at most
+\(D^{d-1}((1-s)^{d-1}+o(1))/(d-1)!\) tuples.
+On the missing range \((K-|\mu|)/D=s+o(1)\).
+Since \(D/q\sim c_1 P/G\), summing and dividing by \(b_0\)
+gives the integrals
+\[
+   \frac{dc_1\theta}{b_*^d}
+                 \int_{t_0}^1 (1-s)^{d-1}(s-t_0)s^j\,ds,
+               \qquad j=0,1 ,
+\]
+up to \(o(1)\) upper errors. The substitution
+\(s=t_0+(1-t_0)t\) gives (10).
+
+\section{Local estimates and comparison}
+
+At each \(p\mid Q\) expand the second family of (7) before taking
+differences in \(x\), using \(\zeta-1\) and \(W_i-c_*\).
+A term with binomial part \(\binom n a\binom y{\beta+\mu}\)
+has coefficient
+\[
+    \binom{\beta+\mu}\beta c_*^{K-|\beta|-|\mu|}
+               (\zeta-1)^a \prod_i (W_i-c_*)^{\mu_i}
+\]
+with a nonnegative exponent of \(c_*\), of valuation at least
+\((qa+|\mu|)v_p(Q)\) by (3) and \(q\le A_0\).
+Subtract all terms with \(qa+|\beta+\mu|<D\) using polynomial rows.
+The remaining entries, also after differencing, have valuation at least
+\((D-|\beta|)v_p(Q)\). Thus the logarithmic gain at the primes of \(Q\)
+is at least \((D-|\beta|)P-o(D)\) per exponential row.
+
+Use the original rows at the remaining places. Before differencing,
+remove the row constant
+\((3K-\sum_i\beta_i\lambda_i)\ell_l(\zeta)\) at each place by the
+product formula, since the omitted primes have \(\ell_p(\zeta)=0\).
+The remaining coefficient of \(\ell_l(\zeta)\) is
+\(\sigma=x+\sum_i\lambda_i y_i\), and (4) gives
+\[
+             -K/(qL^2)\le\sigma\le m/q'+K/(qL^2).
+\]
+At a finite remaining place the other log cost is at most
+\[
+                   (K-m-|\beta|)(F_l+\epsilon_l).
+\]
+For \(l\mid V\), the term from \(m/q'\) cancels \(m F_l\)
+up to a total error \(o(D)\) by (5), since
+\(\ell_l(\zeta)=v_l(V)\log l\).
+At \(l\mid U\) use the lower endpoint and \(F_l=0\).
+The two endpoint errors together cost \(O(DP/L^2)=o(D)\).
+Thus after maximizing at each finite place separately, the total
+bound is \((K-|\beta|)R+o(D)\). Taking differences does not
+increase these local maxima.
+
+At infinity use \(\log|\zeta|\le0\), so the lower endpoint suffices
+even if \(U/V\) is very small. By (2)--(3), after removing its
+slope contribution each \(W_i\) costs at most
+\(P-G-F+o(1)=\Delta-G+o(1)\), and \(c_*\) costs at most
+\(G+O(1)\le\Delta-G+O(1)\). Including the binomial and differencing
+costs gives the bound
+\((K-|\beta|)(\Delta-G)+O(D)\).
+Polynomial rows cost \(O(D)\) at infinity and nothing finite.
+
+Before the expense in (8) each exponential row therefore gains
+\[
+       (D-|\beta|)P-(K-|\beta|)(P-G)
+            =(K-|\beta|)G-(K-D)P
+\]
+up to \(O(D)\). The remaining determinant has size \(O(b_0)\) by
+(10), so permutations cost \(O_d(\log D)=o(D)\) per row.
+Apply the product formula, use (8)--(10) and
+\(\log(D/q)=\kappa T+O(1)\), and divide by \(b_0DT\). This gives
+\[
+     .85(\omega-c_2)
+       \le \kappa\left[\omega+Z_0
+         \left(t_0+\frac{2(1-t_0)}{d+2}\right)\right]+o(1).
+\]
+The left side exceeds \(0.00814\), whereas the constant on the right
+is less than \(0.00791\), both by rational arithmetic. This proves
+Proposition~\ref{lcm}. \qed
+
+\section*{Scope of verification}
+This paper was prepared with AI assistance.
+\texttt{FermatBaseBound.lean} checks the estimate using two least
+common multiples, the mean simplex degree in (9) and the strict rational
+margins. The integer determinant and triangular
+interpolation steps have companion files \texttt{TwoSideMinor.lean}
+and \texttt{SteppedInterpolation.lean}.
+The script \texttt{fermat\_base\_bound.py} checks finite examples of
+the local adjustment, the inverse bounds and the degree counts.
+The full theorem is a written proof for independent review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{BMS}
+Y. Bugeaud, M. Mignotte and S. Siksek,
+\emph{Classical and modular approaches to exponential Diophantine
+equations I. Fibonacci and Lucas perfect powers},
+Ann. of Math. \textbf{163} (2006), 969--1018.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf\#page=21}{Theorem 9.4, p.~989}.
+\bibitem{GM}
+L. Guth and J. Maynard,
+\emph{New large value estimates for Dirichlet polynomials},
+\href{https://arxiv.org/pdf/2405.20552\#page=2}{arXiv:2405.20552},
+Corollary 1.3.
+\bibitem{Interp}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/62195be57c4660697f4f10b9a8cee2134399da09/papers/interpolation-and-mean-exponents.pdf}{Interpolation and the mean exponents of large primes in abc triples}, Research Note 22, 2026.
+\bibitem{TwoSides}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/a502e5b4326114146e595ba368658b290c7678d8/papers/prime-powers-on-two-sides.pdf}{Prime powers covering two sides of an abc triple},
+Research Note 25, 2026.
+\bibitem{Shift}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/9eb023f6ea066b78ddad14ac6c4a7957e13dbce0/papers/simultaneous-relations.pdf}{Simultaneous relations among the exponents of an abc triple},
+Research Note 26, 2026.
+\bibitem{Pasten}
+H. Pasten, \emph{A bound related to the abc conjecture},
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284}, Lemma 2.1.
+\bibitem{TW}
+R. Taylor and A. Wiles,
+\href{https://annals.math.princeton.edu/1995/141-3/p02}{\emph{Ring-theoretic properties of certain Hecke algebras}},
+Ann. of Math. \textbf{141} (1995), 553--572.
+\bibitem{Wiles}
+A. Wiles,
+\href{https://annals.math.princeton.edu/1995/141-3/p01}{\emph{Modular elliptic curves and Fermat's Last Theorem}},
+Ann. of Math. \textbf{141} (1995), 443--551.
+\end{thebibliography}
+\end{document}
