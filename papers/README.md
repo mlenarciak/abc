@@ -42,6 +42,8 @@ Paper 42 treats algebraic power series at two powers of a fixed integer with arb
 
 Paper 43 treats monic equations in any fixed number of powers of one element of a number field. Section 8 applies it to polynomial values, the signed digit count of integer roots, and algebraic relations for a large square divisor or the remaining cofactor.
 
+Paper 44 bounds the smaller factor of a divisor pair in terms of the number of signed powers needed to represent either factor as a quotient. Theorem 1 is effective even when the number of terms grows. The higher-degree result uses Paper 43.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -87,6 +89,7 @@ Paper 43 treats monic equations in any fixed number of powers of one element of 
 | 41 | [Small orders in shifted geometric sequences](small-orders.pdf) | [TeX](small-orders.tex) | [137](../proofs/137-small-orders.md) |
 | 42 | [Rational values of algebraic series on two scales](algebraic-series.pdf) | [TeX](algebraic-series.tex) | [138](../proofs/138-algebraic-series.md) |
 | 43 | [Algebraic equations on a grid of powers](algebraic-grids.pdf) | [TeX](algebraic-grids.tex) | [139](../proofs/139-algebraic-grids.md) |
+| 44 | [Divisors with sparse numerators and denominators](sparse-divisors.pdf) | [TeX](sparse-divisors.tex) | [140](../proofs/140-sparse-divisors.md) |
 
 ## Rebuild
 

@@ -1398,4 +1398,7 @@ z=2/5, y=None, exact coefficients 603, Laurent poles 40
 z=8/125, y=2/5, exact coefficients 153, Laurent poles 5
 PASS
 
-All 158 arithmetic checks passed.
+[sparse_power_saving]
+PASS 500 compressions, 64 exact resultant controls, 100 common-factor cases, 38 terminal residues
+
+All 159 arithmetic checks passed.

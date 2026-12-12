@@ -196,6 +196,7 @@ globs = [
   "ClusterOrderMass",
   "SeparatedAlgebraicSeries",
   "MultiscaleTransport",
+  "SparsePowerSaving",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

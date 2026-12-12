@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Divisors with sparse numerators and denominators},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} DIVISORS WITH SPARSE REPRESENTATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 44 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Divisors with sparse numerators and denominators}
+
+\begin{abstract}
+Let $D$ divide $F_n=1+169\cdot29^{2n}$. Suppose $D$ is a quotient
+of two nonzero sums of at most $L$ signed powers of $29$ each.
+We prove the effective bound
+$\log_{29}\min(D,F_n/D)\le (4+24/L)L^{2/L}n^{1-1/L}$.
+There is no bound on the positions of the powers, and $L$ may grow.
+Thus divisors with both factors exponentially large require at least
+a constant times $\log n$ signed terms, even allowing a denominator.
+For $mp^2=F_n$ a separate argument gives
+$\log_{29}p=O_L(n^{1-1/L})$ when either $p$ or $m$ satisfies a
+bounded-degree equation with at most $L$ such terms per coefficient.
+This last assertion uses the ineffective grid theorem of Research Note~43.
+\end{abstract}
+
+\section{An effective estimate for every divisor}
+
+Set $q=29$, $F_n=1+169q^{2n}$ and take $n\ge1$ throughout.
+For an integer $A$, let $w(A)$ be the minimum length of a sum
+of signed nonnegative powers of $q$ representing $A$. Repetition
+is allowed, and $w(0)=0$. Write $\log$ for the natural logarithm.
+
+\begin{theorem}\label{divisor}
+Let $D$ be a positive divisor of $F_n$. Suppose there are nonzero
+integers $A,B$ with $D=A/B$ and $w(A),w(B)\le L$, where $L\ge1$
+is an integer. Then
+\begin{equation}\label{power}
+ \log_q\min(D,F_n/D)
+       \le (4+24/L)L^{2/L} n^{1-1/L}
+       \le 32 n^{1-1/L}.
+\end{equation}
+For $L\le2$ the only possibilities are $D=1,2$.
+\end{theorem}
+
+In particular let $mp^2=F_n$ with $m,p$ positive integers.
+For $D=p$ we have $\min(D,F_n/D)=p$ even if $p$ is composite.
+For $D=m$ the left hand side in \eqref{power} is
+$\min(\log_q m,2\log_q p)$. Keeping both factors matters, since
+$F_n$ itself has a bounded signed count.
+
+\begin{cor}\label{logbound}
+Fix $0<\delta\le1$. If $D$ and $F_n/D$ are at least $q^{\delta n}$,
+every such representation satisfies
+\[
+           L\ge \frac{\log n}{\log(32/\delta)},\qquad
+           L\ge \left(\frac1{\log(4/\delta)}-o(1)\right)\log n.
+\]
+At $p^4\ge q^{3n}$ the second estimate for $D=p$ has coefficient
+$1/\log(16/3)$.
+\end{cor}
+\begin{proof}
+The first inequality follows by taking logarithms in
+$n^{1/L}\le32/\delta$. Thus $L$ tends to infinity with $n$ and the
+first factor in \eqref{power} tends to $4$, giving the second.
+\end{proof}
+
+We prove the theorem by bounding the gcd of $F_n$ with a short
+sum after removing any whole factors of $F_n$. Each of $A$ and $B$
+can use its own simultaneous approximation. Only the integer value
+$F_n$ of the two resulting polynomials has to agree.
+
+\section{A bound for the remaining gcd}
+
+\begin{lem}\label{overlap}
+Let $A\ne0$ be a sum of at most $L$ signed powers of $q$, with
+exponents in an interval of length $W$. Write $A=F_n^e A_*$ with
+$e\ge0$ maximal. For every real $X\ge1$,
+\begin{equation}\label{gcd}
+ \log_q\gcd(F_n,A_*)\le
+ \big(2\log_q L+(1+W/n)\log_q338\big) X^{L-1}+\frac{4n}{X}.
+\end{equation}
+When $W\le n$ the same conclusion holds for $A$ itself with
+$(1+W/n)\log_q338$ replaced by $\log_q169$.
+\end{lem}
+
+\subsection{The resultant estimate}
+
+Let $S=\Z[1/q]$. Take $n=ht+v$ with integers $h\ge1$ and $0\le v<h$, and let
+\[
+    C(T)=1+169 q^{2v} T^{2h},\qquad
+    B(T)=\sum_i c_i q^{b_i} T^{a_i}\in S[T]\setminus\{0\},
+\]
+where $c_i,b_i$ are integers, $a_i$ nonnegative integers,
+$0\le a_i\le D_0$ and $\sum_i|c_i|\le L$. Suppose
+\[
+                   |b_i-v a_i/h|\le E
+\]
+for all $i$. Factor $B=C^z G$ with $z$ maximal. Then $G\in S[T]$, by division in $S[[T]]$ since $C(0)=1$. If $p$ is a positive divisor of $F_n$ and divides $G(q^t)$ in $S$, then
+\begin{equation}\label{resultbound}
+          \log_q p\le 2h\log_q L+D_0\log_q338+4h E.
+\end{equation}
+When $z=0$, $338$ can be replaced by $169$.
+
+Indeed $C$ is irreducible over $\Q$. Its reciprocal is the product of the two conjugate irreducibles $T^h\pm13q^v\sqrt{-1}$ over $\Q(\sqrt{-1})$, by Eisenstein at either Gaussian prime above $13$. Hence $R=\operatorname{Res}(C,G)\in S$ is nonzero and divisible in $S$ by $p$, since $C(q^t)=F_n$. This last assertion follows by taking the adjugate of the Sylvester matrix to write the resultant in the ideal $(C,G)$. As $q\nmid p$,
+\[
+                 p\le |R|_\infty |R|_q,\qquad |q|_q=1/q.
+\]
+For a root $\theta$ of $C$ the absolute values are
+$|\theta|_\infty=169^{-1/(2h)}q^{-v/h}$ and $|\theta|_q=q^{v/h}$. We claim
+\[
+                 |G(\theta)|_\infty\le L\,2^{D_0/(2h)}q^E,
+                 \qquad |G(\theta)|_q\le q^E.
+\]
+When $z=0$ omit the factor involving $2$. Otherwise, expand $C^{-z}B$ at $T=0$ through degree $\deg G$. Evaluating at $\theta$ gives
+\[
+ G(\theta)=
+    \sum_{a_i\le\deg G}c_i q^{b_i}\theta^{a_i}
+                   \binom{z+\lfloor(\deg G-a_i)/(2h)\rfloor}{z}.
+\]
+Indeed $-169q^{2v}\theta^{2h}=1$, and the sum of the binomial factors gives the displayed positive integer. Its upper index is at most $D_0/(2h)$. This proves the claim. In the product formula for the resultant the powers of $q$ from the leading coefficient of $C$ cancel between the two absolute values, leaving $169^{\deg G}$. Multiplication over the $2h$ roots proves \eqref{resultbound}.
+
+\subsection{Compressing the exponents}
+\begin{proof}[Proof of Lemma~\ref{overlap}]
+Remove the lowest power of $q$ from $A$. This leaves the gcd and
+the exponent $e$ unchanged. Write the new integer as
+$\sum_i c_i q^{w_i}$ with $0\le w_i\le W$, $\min w_i=0$ and
+$\sum_i|c_i|\le L$. There are at most $r=L-1$ positive exponents.
+Choose an integer $1\le h\le X^r$ and nearest integers $a_i$
+to $h w_i/n$ with
+\[
+                        |h w_i/n-a_i|\le1/X.
+\]
+Indeed in the $r$-dimensional torus take translates of a cube of
+side $1/X$ by the multiples $0,\ldots,\lfloor X^r\rfloor$ of the
+vector of positive $w_i/n$, padding with zeros. Their total volume
+is greater than one, so two overlap. Use the difference of the
+multipliers, taking $h=1$ if $r=0$.
+
+Write $n=ht+v$ with $0\le v<h$, and set $b_i=w_i-ta_i$.
+Then $A=B(q^t)$ after the removal of the lowest power, and
+\[
+ h b_i-v a_i=h w_i-na_i,\qquad
+ |b_i-v a_i/h|\le n/(hX),\qquad 0\le a_i\le h(1+W/n).
+\]
+In particular $B\ne0$. Factor it as above. Since
+$C(q^t)=F_n$ is coprime to $q$, the equality
+$A=F_n^zG(q^t)$ in $S$ implies $z\le e$. Thus $\gcd(F_n,A_*)$
+divides $G(q^t)$ in $S$. Use \eqref{resultbound} with this gcd in
+place of $p$ to obtain \eqref{gcd}.
+If $W\le n$ the $a_i$ are at most $h$. Then $\deg B<2h$, so
+$z=0$, and we may use the gcd with $A$ itself and $D_0=h$.
+\end{proof}
+
+\section{Quotients}
+
+We first record a two-term estimate. If a positive divisor $P$ of
+$F_n$ divides a nonzero signed sum of at most two powers of $q$
+with exponent gap at most $W$, then either $P\le2$ or
+\begin{equation}\label{two}
+                         \log_q P\le4\sqrt W .
+\end{equation}
+Indeed, if $P>2$ it divides $q^w\pm1$ for some $1\le w\le W$.
+There are integers $1\le a\le\sqrt w$ and $b$ with
+$2an=bw+r$, $|r|\le\sqrt w$ by the circle argument of
+Lemma~\ref{overlap}, with $X=\sqrt w$ and the single coordinate
+$2n/w$. It follows that $169^a q^r\equiv\pm1\bmod P$.
+Clear any negative power of $q$. The resulting multiple of $P$
+is nonzero since $13$ and $29$ are distinct primes. Thus
+$\log_q P\le a\log_q169+|r|+\log_q2\le4\sqrt W$.
+
+\begin{proof}[Proof of \eqref{power}]
+Put $H=\log_q D$ and write $A-DB=0$ using shortest signed
+representations. Cut the ordered exponents at every gap exceeding
+$H+\log_q(2L)$. At any cut the sum below it is divisible by the
+first power above it and has absolute value smaller than that power.
+Thus each group separately sums to zero.
+No nonempty subsum in a shortest representation vanishes.
+Consequently in the first group the contributions $A_0$ and $B_0$
+from the two original sums are both nonzero, with
+\[
+             A_0=D B_0,\qquad
+             W=(2L-1)(H+\log_q(2L))
+\]
+an upper bound for the width of the group.
+
+Write $A_0=F_n^i A_*$ and $B_0=F_n^j B_*$ with maximal exponents.
+If $i\le j$ then $D\mid A_*$. If $i>j$ then
+$F_n/D\mid B_*$. In either case it suffices to bound the gcd in
+Lemma~\ref{overlap} for one of the two sums. This argument works
+even if $A,B$ have large common factors.
+
+If $n<L^2$ then $\log_q\min(D,F_n/D)\le n+1\le2n$, which suffices
+for \eqref{power}. Otherwise take $X=(n/L^2)^{1/L}$.
+Here $H\le2n+2\le4n$ and $\log_q(2L)\le n$, so that
+$W\le10Ln$. Since $2\log_q L+(1+10L)\log_q338\le24L$,
+Lemma~\ref{overlap} gives
+\[
+     \log_q\min(D,F_n/D)\le24L X^{L-1}+4n/X
+                  =(4+24/L)L^{2/L} n^{1-1/L}.
+\]
+The coefficient is $28$ and $32$ for $L=1,2$ respectively.
+For $L\ge3$ use $L^{1/L}\le3^{1/3}<3/2$, by monotonicity,
+to bound it by $27$.
+\end{proof}
+
+\subsection{The exact list for two signed terms}
+
+Suppose $L\le2$ and $D>2$. Since $q\nmid D$, cancel the lowest power
+of $q$ from both sums and take absolute values. Among all resulting
+representations choose one minimizing $a$ in
+\[
+  D=(q^a\pm1)/V,\qquad
+  V\in\{1,2\}\ (b=0),\qquad V=q^b\pm1\ (b\ge1).
+\]
+Here $a>b\ge0$. Indeed a single power or two equal powers in the
+numerator give at most $2$, and $b\ge a$ would also give $D\le2$.
+If $b>0$, then $b\mid a$. Otherwise reduction modulo $V$ gives
+a nonzero multiple of $V$ of the form $q^r\pm1$, $0<r<b$, which
+is too small. If $a=2b$, divisibility forces the numerator to be
+$q^{2b}-1$ and the quotient is $q^b\mp1$, contrary to minimality.
+Hence $3b\le a$ when $b>0$.
+
+Because $q^a\equiv\pm1\bmod D$, reduce $2n$ to a residue
+$r$ modulo $a$ with $|r|\le\lfloor a/2\rfloor$. Clearing any
+negative power in $169q^r\equiv\pm1\bmod D$ gives
+\[
+             q^{a-b}/3 < D \le 170 q^{\lfloor a/2\rfloor}.
+\]
+The lower bound follows directly from the quotient.
+As $510<q^2$, we have $a\le2b+2$.
+For the remaining integral quotients, $q^{2a}\equiv1\bmod D$
+makes the last column a complete test.
+\[
+\begin{array}{c|l|c}
+ (a,b)& D &\min_{D,\ 0\le j<a}(F_j\bmod D)\\\hline
+ (1,0)&14,15,28,30&2\\
+ (2,0)&420,421,840,842&170\\
+ (3,1)&813,871&157\\
+ (4,1)&23576,25260&170\\
+ (6,2)&706441,708123&170
+\end{array}
+\]
+Here $F_0=170$. No row gives a divisor, while $1,2$ always work.
+This completes the proof of Theorem~\ref{divisor}.
+
+\section{Higher-degree equations}
+
+\begin{theorem}\label{higher}
+Fix integers $k,L\ge1$. Suppose $mp^2=F_n$ with $m,p$ positive
+integers and either $m$ or $p$ satisfies a nonzero polynomial
+equation of degree at most $k$ with integer coefficients $c_i$
+of signed count $w(c_i)\le L$. Then for all sufficiently large $n$
+\[
+       H=\log_q p\le
+         (4+2\log_q L+\log_q169)n^{1-1/L}.
+\]
+If $L\le2$ then $H=O_k(1)$. This latter bound is effective for
+equations on $p$.
+\end{theorem}
+
+\begin{proof}
+Corollary 9 of \emph{Algebraic equations on a grid of powers}
+(Research Note~43, pp.~13--14) gives $H=o(n)$ for fixed $k,L$.
+For an equation on $p$, use $\sum c_i p^i=0$ directly.
+For an equation on $m$, substitute $m=F_n/p^2$ and clear $p^{2k}$
+to obtain
+\[
+                         \sum_i c_i F_n^i p^{2(k-i)}=0 .
+\]
+Expand the powers of $F_n$ by the binomial theorem and each $c_i$
+as a shortest sum. The terms $\gamma q^a p^b$ have $b\le2k$ and
+$\sum|\gamma|\le(k+1)L170^k$. As before, cut the ordered exponents
+$a$ at gaps exceeding $J=2kH+\log_q((k+1)L170^k)$.
+Every group sums to zero and has width at most
+$W=((k+1)^2L-1)J$.
+
+Eventually $W\le n$. Every term of the first group therefore uses
+an original digit with no shift by $2n$ or more, since the constant
+term of every $F_n^i$ is one. The coefficient of each power of $p$
+present in this group is a nonempty signed subsum of a single $c_i$,
+hence is nonzero. Divide out the lowest power of $p$ present.
+The constant coefficient is now a nonzero sum of at most $L$
+signed terms divisible by $p$. Use the last part of
+Lemma~\ref{overlap} with $X=n^{1/L}$ to conclude.
+
+For $L\le2$ and $p>2$, \eqref{two} gives $H^2\le16W$, a quadratic
+inequality bounding $H$ in terms of $k$ alone. For equations on $p$
+there were no shifts, so we may apply this last argument without
+first assuming $W\le n$. This gives the asserted effectivity.
+\end{proof}
+
+\subsection{Effective bounds with at most three terms}
+
+\begin{prop}\label{three}
+Suppose $L\le3$ in Theorem~\ref{higher}. For equations on $p$,
+the threshold is effective. For equations on $m$, the index $n$
+itself is bounded effectively in terms of $k$.
+\end{prop}
+\begin{proof}
+Use the original equation directly on the relevant $D=p$ or $m$.
+Cut at gaps exceeding $k\log_q D+\log_q(3(k+1))$.
+As in the previous proof, the first group yields a nonzero sum
+$A$ of at most three signed powers divisible by $D$, of width at most
+\[
+           W_D=(3k+2)(k\log_q D+\log_q(3(k+1))).
+\]
+Here $F_n\equiv2\bmod8$, so $p$ is odd and $m$ even.
+If $A$ is even it consists of two terms, since each power is odd.
+Hence either $D\le2$ or $(\log_q D)^2\le16W_D$ by \eqref{two}.
+This bounds $D$ effectively in terms of $k$.
+
+If $A$ is odd, $D=p$ and $F_n\nmid A$. Therefore $A_*=A$ in
+Lemma~\ref{overlap}. Since $\log_q p\le n+1$, the ratio $W_p/n$
+is bounded explicitly in terms of $k$. Apply \eqref{gcd} with
+$L=3$ and $X=n^{1/3}$ to obtain $H\ll_k n^{2/3}$ effectively.
+Thus $W_p\le n$ beyond a computable threshold, and the final bound
+of Lemma~\ref{overlap} then gives the claimed coefficient with the
+original $L$.
+
+It remains to pass from bounded $m$ to bounded $n$.
+By Lemma 3 of Research Note~36, \emph{Common divisors of signed
+neighbors of square divisors}, $13q^n+p\sqrt m$ is the least unit
+greater than one of norm $-1$ in $\Z[\sqrt m]$. Indeed the first
+coordinate of such a unit $u$ is $(u-1/u)/2$, increasing with $u$.
+Any unit of norm $1$ greater than one is larger, since division by
+a smaller such unit would contradict minimality.
+We give an elementary upper bound for one unit of norm $1$.
+
+The integer $m$ is nonsquare, since $F_n$ lies strictly between
+consecutive squares. Put $B=2m+1$ and $Q_i=(B+1)^i$ for
+$0\le i\le2B^3$. For each $i$ choose integers $1\le v_i\le Q_i$
+and $u_i>0$ with $|u_i-v_i\sqrt m|\le1/Q_i$ by the circle argument.
+Then
+\[
+   1<u_i+v_i\sqrt m\le BQ_i,\qquad
+   1\le |u_i^2-mv_i^2|\le B .
+\]
+The pairs are distinct, since the nonzero error is at least
+$1/(BQ_i)>1/Q_{i+1}$. There are at most $2B^3$ choices for
+the signed norm and the two residues modulo its absolute value.
+Two pairs agree on these data. Divide the larger element by the
+smaller. The quotient lies in $\Z[\sqrt m]$ by multiplication by
+the conjugate and the residue equalities. Its norm is one.
+Thus $13q^n<B(B+1)^{2B^3}$, as required.
+\end{proof}
+
+In particular $w(m)>3$ for every $n\ge1$. Otherwise $m$ itself
+is a sum of two signed powers, and Theorem~\ref{divisor} gives
+$m=2$. This contradicts the smaller solution $2\cdot1^2=1+1^2$
+in Research Note~36, Lemma 3.
+
+The use of the grid theorem in Theorem~\ref{higher} does not give a
+uniform estimate as the degree or digit count grows. In particular
+the effective logarithmic lower bound of Corollary~\ref{logbound}
+applies to a quotient representation. Neither estimate excludes
+a large square divisor with unrestricted digit counts.
+
+\paragraph{Verification.}
+The module \texttt{SparsePowerSaving.lean} checks the compression
+identity, the choice of a divisor or its complement, a binomial bound,
+the five remaining exponent pairs, nonvanishing of every residue in
+the table and selected real inequalities. The proof of the resultant estimate
+and the application of the grid theorem are written arguments.
+The script \texttt{sparse\_power\_saving.py} tests compression,
+division by the common polynomial, exact Sylvester determinants
+and both possible orders of the common factors.
+\end{document}
