@@ -94,7 +94,9 @@ def main():
                  "corner_paths",
                  "grid_families",
                  "almost_sparse_units", "sparse_approximation",
-                 "contact_polygon")
+                 "contact_polygon",
+                 "two_scales_gini",
+                 "interior_residue", "interior_endpoint")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],

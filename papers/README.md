@@ -54,6 +54,10 @@ Paper 48 allows sums of almost units. It determines the distribution of prime fa
 
 Paper 49 uses the degrees of the primary factors of a special fiber to test a proposed auxiliary equation at a moving prime. Its composite version also controls how many prime factors a divisor needs.
 
+Paper 50 bounds how much prime-power mass two Pell approximations can share at separated scales. It gives a quantitative lower bound on the number of signed base-29 digits in a square root of a divisor with small cofactor.
+
+Paper 51 proves that long digit intervals in large power divisors have growing nonzero count. It also excludes equal blocks at a shorter length and gives the exact limit of its interpolation inequality.
+
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
@@ -105,6 +109,8 @@ Paper 49 uses the degrees of the primary factors of a special fiber to test a pr
 | 47 | [Bounding the number of families on a power grid](counting-power-grid-families.pdf) | [TeX](counting-power-grid-families.tex) | [143](../proofs/143-counting-power-grid-families.md) |
 | 48 | [Divisors represented by sums of almost units](almost-units-and-moving-primes.pdf) | [TeX](almost-units-and-moving-primes.tex) | [144](../proofs/144-almost-units-and-moving-primes.md) |
 | 49 | [Moving primes and the degrees of special fibers](moving-primes-and-special-fibers.pdf) | [TeX](moving-primes-and-special-fibers.tex) | [145](../proofs/145-moving-primes-and-special-fibers.md) |
+| 50 | [Prime factors across two scales](prime-factors-across-two-scales.pdf) | [TeX](prime-factors-across-two-scales.tex) | [146](../proofs/146-prime-factors-across-two-scales.md) |
+| 51 | [Interior digits of large power divisors](interior-digits-of-divisors.pdf) | [TeX](interior-digits-of-divisors.tex) | [147](../proofs/147-interior-digits-of-divisors.md) |
 
 ## Rebuild
 

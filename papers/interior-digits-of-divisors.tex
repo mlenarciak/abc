@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Interior digits of large power divisors},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} INTERIOR DIGITS OF LARGE POWER DIVISORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 51 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Interior digits of large power divisors}
+
+\begin{abstract}
+Let $p$ be any positive integer with $p^2\mid 1+169\cdot29^{2n}$
+and $p\ge29^{3n/4}$. In every interval of at least
+$(1/6+\sqrt2/10+\varepsilon)n$ consecutive base-$29$ digits of $p$,
+the number of nonzero digits tends to infinity, uniformly in $p$
+and in the position of the interval, for each fixed $\varepsilon>0$. Already at length
+$(3/16+\varepsilon)n$ no two blocks agree, even if they overlap.
+We prove the results for $p^h$ dividing a binomial in any
+fixed base, allowing both coefficients to vary. The argument
+combines the Subspace Theorem with a determinant inequality and
+a calculation of weighted derivatives in a trapezoid.
+\end{abstract}
+
+\section{Statements}
+
+Fix integers $q,h\ge2$ and let $n\to\infty$ through positive integers.
+Suppose
+\[
+ P=A_n q^{hn}+B_n=mp^h,\qquad
+ A_n,m,p\in\Z_{>0},\quad B_n\in\Z\setminus\{0\},\quad
+ \log(A_n+|B_n|)=o(n).
+\]
+There are no primality or coprimality hypotheses. Pass to a sequence with
+\[
+      u=n\log q,\qquad \frac{\log p}{u}\to s\in(0,1],\qquad \beta=s(1-s).
+\]
+A \emph{sparse integer} is an integer sequence expressible as a bounded
+sum of $c q^j$ with integral $0\le j=O(n)$ and rational coefficients
+$c$ of logarithmic height $o(n)$. We use $h_{\Q}(a/b)=\log\max(|a|,|b|)$
+in lowest terms. A \emph{sparse rational} is a quotient of two sparse
+integers with nonzero denominator. Write $\|x\|$ for the distance to
+the nearest integer.
+
+\begin{theorem}\label{main}
+Let $0<l\le t$ be integers with $l/n\to L$, $t/n\to T\le s$.
+Suppose a sparse rational $z$ satisfies
+\[
+                     \|p q^{-t}-z\|\le q^{-l+o(n)} .
+\]
+Then $L\le2\beta$. If $s\ge3/4$, one also has
+\[
+        L\le L_*:=\frac16+\frac{\sqrt2}{10}=0.308088\ldots .
+\]
+\end{theorem}
+
+Positions are numbered from zero at the units digit. For ordinary
+digits or, for odd $q$, balanced digits between
+$-(q-1)/2$ and $(q-1)/2$, the digits below position $t-l$ contribute
+at most $q^{-l}$ to $p q^{-t}$. A block on $[t-l,t)$ of bounded
+nonzero count therefore gives such a $z$, by dividing the block
+integer by $q^l$. When $p\ge q^{3n/4}$, for every fixed $\varepsilon>0$
+the nonzero count in every interval of length at least
+$(L_*+\varepsilon)n$ inside the digits of $p$ tends to infinity.
+Indeed any failure gives a counterexample after taking subsequences
+with the three indicated limits. The ordinary and balanced expansions without leading zeros
+both have $\log_q p+O(1)$ positions.
+For $s=1$ the same conclusion holds at every fixed positive fraction of $n$.
+Section~\ref{blocks} proves the assertion about equal blocks and
+a simultaneous bound for disjoint intervals.
+
+\paragraph{Strategy.}
+A determinant estimate for integral sequences bounds the error in
+approximating $p$ times a sparse rational by an integer. It proves
+the bound $2\beta$ by eliminating the sparse part of a block.
+For the shorter interval we retain the two pieces on either side.
+A second determinant forces these pieces onto a curve, and constrains
+the leading homogeneous form. A norm over the roots of a binomial
+then reduces the problem to a two-variable interpolation inequality.
+
+\section{Two weights on a Laurent ring}\label{field}
+
+Take subsequences whenever necessary. Start with any fixed finite
+list of powers of $q$, including $q^{hn}$ and all powers used in
+the sparse representations under consideration. Pass to limits for
+their exponents divided by $n$. Choose a basis of the finitely generated
+additive subgroup of $\mathbb R$ generated by those limits. Lift its
+elements to the same integral combinations of the exponent sequences.
+The resulting powers $\mathbf T=(T_1,\ldots,T_\tau)$ of $q$ express every
+power on the list as a Laurent monomial times a small factor $q^{o(n)}$.
+
+Generate $E$ over $\Q$ by the small factors, $A_n,B_n$ and the small
+coefficients. Include all generators, $\mathbf T,m,p$ and the auxiliary
+rational sequences being used in a diagonal subsequence extraction.
+Every polynomial equality over $\Q$ in the list then holds eventually
+or fails eventually. Taking rational operations modulo eventual equality
+gives a field of sequences. Every fixed element of $E$ has height $o(u)$.
+
+Use two groups of places, the real place and all primes $\ell\mid q$.
+Set $\omega_\ell=v_\ell(q)\log\ell/\log q$, $\omega_\infty=1$,
+and use $|\ell|_\ell=\ell^{-1}$. A cost $c$ at $q$ for a sequence $z$
+means $\log|z|_\ell\le(c+o(1))\omega_\ell u$ for \emph{each} $\ell\mid q$.
+At infinity use the analogous convention. Write
+\[
+         R=E[\mathbf T^{\pm1}],\qquad K=\operatorname{Frac} R .
+\]
+On a monomial the limiting weights $h_\infty,h_q$, defined by dividing
+the local logarithm by $\omega_v u$, are opposites. The limit at each
+$\ell\mid q$ is the same after this normalization. At either group
+the weights distinguish distinct monomials, so on Laurent polynomials
+the largest term gives the limiting weight. This also proves algebraic
+independence over $E$. Use additivity to extend to $K^\times$, with
+$h_v(0)=-\infty$ for maxima. For $f\ne0$ put
+$W(f)=h_\infty(f)+h_q(f)$. On $R$ this is the width of the support,
+nonnegative and zero precisely for units.
+
+Call a finite list integral outside $q$ up to small denominators if
+a common positive integer of logarithm $o(u)$ multiplies the entries
+into $\Z[1/q]$. We will always use sequences of logarithmic height
+$O(u)$. These properties persist on each fixed finite list in a module
+generated over $R$ by such sequences.
+
+Let a finite-dimensional $E$-space have a basis satisfying these
+conditions. Take separate $E$-bases at the two groups, using the
+same basis for every $\ell\mid q$. If the costs of their entries
+are $c_{v,i}$, then
+\begin{equation}\label{ST}
+           0\le\sum_{v\in\{\infty,q\}}\sum_i c_{v,i}.
+\end{equation}
+This is the dimension estimate of \cite[Lemma 2]{dim} with common
+factor one. Here are details for general $q$. Let $E_j$ be the
+$\Q$-span of all products of at most $j$ entries of the two change of
+basis matrices, including $1$, and $r_j=\dim_\Q E_j$. Polynomial
+growth gives $r_{j+1}\le(1+\delta)r_j$ for some fixed $j$, for any
+$\delta>0$. Multiply the initial basis by a basis of $E_{j+1}$ to
+get an independent list over $\Q$. At each group the local basis
+times a basis of $E_j$ gives independent rational linear forms on
+this list. Complete them by coordinate projections. Their number
+of extra coordinates is at most $\delta r_j$ times the original
+dimension, and the extra costs per coordinate are bounded independently
+of $j$ since the multipliers are small.
+
+After clearing all small denominators the list is integral outside
+$q$, of logarithmic projective height $O_j(u)$. If \eqref{ST} failed,
+taking $\delta$ small and using $\sum_{\ell\mid q}\omega_\ell=1$ would
+give a product of the local absolute values of the forms at most
+$\exp(-c_0 u)$ for some $c_0>0$. The Subspace Theorem
+\cite[Theorem 2.5]{Bilu} then forces a fixed rational dependence on a
+subsequence, contradicting stabilization and independence. For dimension
+one the product formula suffices.
+
+\section{A determinant inequality}
+
+Let $\mathcal M\subset K^a$ be a finitely generated $R$-module of rank $a$. The determinant of $a$ rows of $\mathcal M$ means the determinant in these coordinates. Denote the gcd of these determinants by $G\in K^\times$, clearing denominators first and scaling the gcd back. This is well-defined up to a unit of $R$ by unique factorization, and it suffices to take determinants of members of any fixed generating set.
+
+\begin{lem}\label{thin}
+For every $\eta>0$ there is a basis $e_1,\ldots,e_a$ over $K$ with rows in $\mathcal M$ and
+\[
+                        W(\det e)\le W(G)+\eta .
+\]
+\end{lem}
+\begin{proof}
+First, any ideal of $R$ with gcd one contains an element of width at most any prescribed positive number. Indeed take coprime nonzero $f,g$ in the ideal, choosing $g$ as a constant linear combination of generators avoiding each prime factor of $f$. This is possible over the infinite field $E$ by avoiding finitely many proper linear subspaces. In the $E$-space of monomials supported on $[0,M]^\tau$, the subspace of multiples of $f$ has dimension
+$\prod_i(M+1-w_i(f))$ for large $M$, with $w_i$ the coordinate width. This follows since both coordinate extrema add under multiplication. Similarly for $g$, and their intersection consists of the multiples of $fg$. Thus the sum has codimension $O(M^{\tau-2})$, zero for $\tau=1$. The monomial weights range over an interval of length $O(M)$. Partitioning into intervals of any fixed positive length gives one interval with $\gg M^{\tau-1}$ monomials. Their span intersects the subspace nontrivially for large $M$, proving the assertion.
+
+
+After multiplying the module by a common denominator assume $\mathcal M\subset R^a$. For each $i$ project the submodule whose coordinates after $i$ vanish onto coordinate $i$. Its image is a nonzero ideal $I_i$ since the module contains a nonzero multiple of $R^a$. Then
+\[
+                            G=\prod_i \gcd I_i
+\]
+up to a unit. To see this localize at any irreducible of $R$. These projected ideals localize to the corresponding ideals over the local ring by clearing denominators. Each is now principal, and triangular rows lifting the generators form a basis, by elimination starting at the last coordinate. Their determinant gives the asserted equality of valuations. Now choose an element of $I_i$ of width at most $W(\gcd I_i)+\eta/a$ by the first paragraph after dividing by the gcd. Take triangular lifts of these elements.
+\end{proof}
+
+\begin{lem}\label{det}
+Identify $K^a$ with a $K$-space of sequences by a fixed basis. Suppose $\mathcal M$ satisfies the height and integrality conditions above. At each group $v$ let $U_v$ be a $K$-basis of this space in row coordinates, with
+$\log|(U_v)_i|_v\le(c_{v,i}+o(1))u$ for the sequence given by its $i$th row. Then
+\begin{equation}\label{detineq}
+              \sum_v h_v(\det U_v)-W(G)\le\sum_{v,i}c_{v,i}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Choose $e$ as in Lemma~\ref{thin}. Fix one place and express the rows of $e$ in the basis $U_v$, with coefficient matrix $e U_v^{-1}$. On coordinate rows $z=(z_j)$ in this basis use the upper bound
+\[
+                 H(z)=\max_j(h_v(z_j)+c_{v,j}).
+\]
+
+
+Process the rows in order. In each choose a pivot attaining the maximum and use that row to clear the pivot column in later rows. This gives rows $z_i=e_i+\sum_{j<i} b_{ij} e_j$ whose total upper bound is
+\[
+           \sum_i H(z_i)=\sum_j c_{v,j}
+                       +h_v(\det e)-h_v(\det U_v)
+\]
+by multiplying the pivots. Here and below $H$ uses the coordinates in $U_v$. Replace each $b_{ij}\in K$ by an element of $R$ so that the resulting bound does not increase. In fact for a nonzero Laurent denominator factor out its unique largest monomial including its coefficient. The remaining factor $1-r$ has $h_v(r)<0$ and its inverse is approximated with arbitrarily small error weight by a finite geometric sum. Thus all errors times the earlier fixed rows can be taken below the required weight.
+
+Now use \eqref{ST} on the $E$-space with basis $\mathbf T^\nu e_i$, $0\le \nu_l\le M$. At the chosen place replace each basis element by $\mathbf T^\nu z_i$ using the Laurent replacements, whenever all resulting monomial indices stay in the box. These replacements preserve a basis by triangularity with diagonal one. The $O(M^{\tau-1})$ unchanged elements have the same monomial weights and only a bounded extra cost per element. Do this separately at both groups. The total monomial weights cancel, so division by $(M+1)^\tau$ and passage to the limit give
+\[
+          0\le\sum_{v,j}c_{v,j}+
+                       W(\det e)-\sum_v h_v(\det U_v).
+\]
+Let $\eta$ decrease to zero.
+\end{proof}
+
+\subsection{The coefficient bound}\label{alg}
+
+If necessary make a unimodular monomial change of variables so that
+\[
+  U=-A_n q^{hn}/B_n=\gamma T_1^e,\qquad
+  \gamma\in E^\times,\quad e\in\Z_{>0},\quad P=B_n(1-U).
+\]
+Here $h_\infty(T_1)=h/e$ and $h_q(T_1)=-h/e$. In particular $P$ is
+squarefree in $R$ by separability. Its irreducible factors $\pi$
+can be chosen in $E[T_1]$ with nonzero constant term. They have
+$W(\pi)=h\,\deg(\pi)/e$, and $h_\infty(P)=h$, $h_q(P)=0$.
+We also have $h_\infty(p)=s$, $h_q(p)=0$ in the sense of limits,
+since at any $\ell\mid q$ the valuation of $P$ equals that of $B_n$
+for large $n$. This notation for costs outside $K$ presupposes
+no algebraicity.
+
+Let $z$ be algebraic over $K$ and integral outside $q$ up to small
+denominators, with costs $A\ge0$ at infinity and zero at $q$.
+If its monic minimal polynomial is $\sum_{i=0}^l a_i Z^i$, then
+\begin{equation}\label{monic}
+        a_i\in R,\qquad h_\infty(a_i)\le(l-i)A,\qquad h_q(a_i)\le0 .
+\end{equation}
+Indeed use the module generated by $1,z,\ldots,z^k$, with the first $l$ entries as coordinates. The maximal minors of the coefficient rows of the monomial translates of the minimal polynomial by $1,\ldots,Z^{k-l}$ equal up to sign the complementary determinants of the entries. This follows by reducing the relation matrix to $[I\ A']$ after a column permutation. Its last-degree triangular pivot minor is one, and in the complementary basis the entries have matrix $\left[\begin{smallmatrix}-A'\\I\end{smallmatrix}\right]$. In either matrix the two minors reduce to the same minor of $A'$ up to sign.
+
+If an irreducible $\pi$ occurs in a denominator, choose the largest $i$ attaining the least $\pi$-order. The columns $i,\ldots,i+k-l$ give a determinant of order $(k-l+1)\ord_\pi(a_i)$. Indeed any other term of this order would require all its coefficient indices at most $i$, and their sum is $(k-l+1)i$, forcing the diagonal. Thus $-W(G)\to\infty$ for the gcd in Lemma~\ref{det}, since one determinant equals one. This contradicts that lemma with the fixed coordinate basis.
+
+Now at infinity choose the largest $i$ maximizing $h_\infty(a_i)+iA$ and at $q$ the largest $i$ maximizing $h_q(a_i)$. At each place the same diagonal argument gives the weight of the minor as $(k-l+1)h_v(a_i)$, as the total of the indices is fixed. Apply Lemma~\ref{det} to the two complementary bases. The archimedean cost of the $l$ remaining powers is $(l-i)kA+O(1)$ for the real choice of $i$, and their cost at $q$ is zero. Division by $k$ proves \eqref{monic}, using $a_l=1$.
+
+These deductions work as well with the groups interchanged.
+In particular, extending $-h_v$ from $K$ to any splitting field as
+a valuation, the negative valuation of each conjugate of $z$ is
+at most its corresponding cost. A larger value would make the
+monic term strictly dominant.
+
+\section{Sparse residues and simultaneous intervals}\label{blocks}
+
+Use $\lambda=1-s$ and let $\operatorname{den}$ denote the reduced
+positive denominator.
+\begin{theorem}\label{residue}
+Let $A,B$ be sparse integers with $B\ne0$. Given $\epsilon>0$,
+at all sufficiently late indices one has either
+\begin{equation}\label{res-exact}
+        \|pA/B\|=0,\qquad \operatorname{den}(A/B)<q^{\epsilon n},
+\end{equation}
+or
+\begin{equation}\label{res-bound}
+        \|pA/B\|\ \ge\ q^{-\epsilon n}
+                   \min\{q^{-s\lambda n},\,p/|B|\}.
+\end{equation}
+In particular if $B$ has size at most $q^{(s(2-s)+o(1))n}$,
+the lower bound in \eqref{res-bound} has exponent
+$-s(1-s)-\epsilon+o(1)$ relative to $n$.
+\end{theorem}
+\begin{proof}
+Suppose both alternatives fail on a subsequence. It suffices to
+consider $0<\epsilon<1/2$, since a conclusion for a smaller
+positive $\epsilon$ implies the one stated. Choose $X\in\Z$
+nearest to $pA/B$ and put $r=X/p$. Use the construction of
+Section~\ref{field} with the exponents and coefficients of $A,B$ in the
+list, and include $X$ in the diagonal extraction. Thus $A,B\in R$
+and all sequences have logarithmic height $O(n)$.
+
+First suppose $r$ is transcendental over $K$. For a large integer
+$N$ put $k=\lfloor\lambda N\rfloor$. Use the $N+1$ rows
+\[
+           P^{\ell_{k-j}}p^{k-j} X^j,\qquad
+           \ell_i=\lceil(-i)_+/h\rceil,\qquad 0\le j\le N.
+\]
+They are integral, including when $k-j<0$, and are independent
+over $K$ since they are nonzero $K$-multiples of $p^k r^j$.
+Take them as the coordinate basis and generate the module over
+$R$ by them, so its determinant gcd is one. At $q$ take this same
+basis with zero costs. At infinity replace $X$ in all rows by
+$X-pA/B$. This triangular change over $K$ has determinant one.
+The changed rows need only give a basis over $K$ in Lemma~\ref{det},
+so an arbitrary denominator $B$ in this change is allowed.
+By failure of \eqref{res-bound} the sum of the costs at infinity
+can be taken to be
+\begin{align*}
+ \sum_{j=0}^N \big(s(k-j)+h\ell_{k-j}-(s\lambda+\epsilon)j\big)
+ &=\tfrac12\big(sk^2+\lambda(N-k)^2-(s\lambda+\epsilon)N^2\big)+O(N)\\
+ &=-\epsilon N^2/2+O(N).
+\end{align*}
+This follows by splitting at $j=k$, using
+$h\ell_i=(-i)_++O(1)$. Choose $N$ large but fixed.
+The negative sum contradicts Lemma~\ref{det}.
+
+Thus $L=K(r)$ is finite. The two algebraic sequences
+\[
+           P r^h=mX^h,\qquad P(Br-A)^h=m(BX-Ap)^h
+\]
+are integral. Apply \eqref{monic} to both, using any fixed
+sufficiently large real weight for the first and $h-h\epsilon$
+for the second. The latter is valid since
+$|BX-Ap|<p q^{-\epsilon n}$.
+Extend the weights to the field of the conjugates.
+All conjugates of $r$ and $Br-A$ have $q$-weight at most zero,
+and those of $Br-A$ have real weight at most $-\epsilon$.
+Also the traces of $r$ and $Br-A$ over $K$ belong to $R$ since
+at every irreducible the displayed identities give each
+conjugate order at least $-1/h$ by squarefreeness of $P$. The orders of the traces are integral.
+Hence the trace of $Br-A$ is zero by $W\ge0$ on $R\setminus\{0\}$.
+Consequently
+\[
+             A/B=\operatorname{Tr}_{L/K}(r)/[L:K]\in R,
+                        \qquad h_q(A/B)\le0 .
+\]
+In this last Laurent representation every nonzero monomial
+has nonnegative real weight, since distinct monomial weights
+are distinct and $h_q$ is the opposite weight on monomials.
+Thus each is a power of $q$ of exponent at least $-o(n)$
+times a coefficient of log height $o(n)$. This gives
+$\operatorname{den}(A/B)=q^{o(n)}$. A nonzero
+$\|pA/B\|$ is at least the reciprocal of this denominator,
+contrary to failure of \eqref{res-bound}. Hence \eqref{res-exact}
+holds eventually, also a contradiction.
+\end{proof}
+
+\subsection{Repeated and linearly related digit blocks}
+
+Fix a positive integer $r$ and $\delta>0$. Consider integers
+$L,t_1,\ldots,t_r$ with
+\[
+  (s(1-s)+\delta)n\le L\le t_1<\cdots<t_r
+                         \le (s(2-s)+o(1))n .
+\]
+For each $i$ let $C_i$ be the integer formed by the $L$
+ordinary base-$q$ digits of $p$ in positions $t_i-L$ through
+$t_i-1$, numbering from zero. Leading zeros are allowed.
+For any integers $c_i$ with $\max_i|c_i|=q^{o(n)}$, the implication
+\begin{equation}\label{block-imp}
+      \sum_i c_i C_i\equiv0\bmod q^L
+            \quad\Longrightarrow\quad
+      \sum_i c_i q^{-t_i}=0
+\end{equation}
+holds eventually. Indeed put $B=q^{t_r}$ and
+$A=\sum_i c_i q^{t_r-t_i}$. The congruence implies
+$\|pA/B\|\le q^{-L+o(n)}$ by retaining the first $L$
+fractional digits of each $p q^{-t_i}$.
+Take $\epsilon$ less than $\delta/2$ in
+Theorem~\ref{residue}. The second alternative fails, whereas
+$|A/B|\le q^{-L+o(n)}$ makes the first possible only if $A=0$.
+This proves \eqref{block-imp}. It holds also for balanced digits
+for odd $q$, since the contribution of the omitted
+lower digits is still bounded by $q^{-L}$.
+
+In particular no two blocks in this range coincide, by taking
+coefficients $1,-1$. No such block of zeros occurs either.
+These conclusions apply to overlapping blocks as well.
+At $p^4\ge q^{3n}$ one can take every length at least
+$(3/16+\delta)n$ and every window contained in the digits of
+$p$, uniformly for all large $n$, by passage to a subsequence
+with limiting $s\in[3/4,1]$.
+
+\subsection{Sparse intervals at arbitrary positions}
+
+For $i=1,\ldots,r$ take disjoint intervals of digit positions
+$[t_i-l_i,t_i)$ with $0<l_i\le t_i$, and suppose
+\[
+           \lim l_i/n=L_i,\qquad
+           \lim t_i/n=T_i\le s(2-s).
+\]
+
+\begin{cor}\label{windows}
+Suppose for each $i$ there is a sparse rational sequence $z_i$ with
+\[
+             \|p q^{-t_i}-z_i\|\le q^{-l_i+o(n)}.
+\]
+Then, with $\beta=s(1-s)$,
+\begin{equation}\label{windowbound}
+                      \sum_{i=1}^r (L_i-\beta)_+\le \beta.
+\end{equation}
+This applies whenever each of the indicated blocks, read as
+an integer in ordinary or balanced digits, is sparse rational.
+In particular at $p^4\ge q^{3n}$ the number of nonzero digits
+in \emph{every} interval of length at least $(3/8+\delta)n$
+inside the digits of $p$ tends to infinity for every fixed
+$\delta>0$. When $s=1$ the same assertion holds with $3/8$
+replaced by zero.
+\end{cor}
+
+\begin{proof}
+Suppose \eqref{windowbound} fails. Choose $\beta'>\beta$ with
+$\sum_i(L_i-\beta')_+>\beta'$, dropping the indices with
+$L_i\le\beta'$. Pass to the Laurent field of Section~\ref{field} including
+the coefficients and powers for the $z_i$ and for the endpoints.
+Thus $z_i\in K$. Replace each $z_i$ by a Laurent polynomial
+$f_i\in R$ with real error weight less than $-L_i$, by truncating
+the geometric expansion of the denominator as in Lemma~\ref{det}.
+We construct Laurent polynomials $A_i$, not all zero, whose
+individual monomials have real weights in $[0,L_i-\beta']$
+and such that
+\[
+           \sum_i A_i f_i
+       \quad\text{has no monomial of weight in }(-\beta',0).
+\]
+Here we allow one additional Laurent variable
+$T_*=q^{\lfloor\gamma n\rfloor}$, where $\gamma>0$ is
+arbitrarily small and independent over $\Q$ of the original
+basis weights. This preserves distinctness of monomial weights.
+Use as unknowns over $E$ the coefficients of
+$\mathbf T^\nu T_*^j$ with $\nu\in[-M,M]^t\cap\Z^t$
+and $j\in\Z$ satisfying the respective interval condition,
+where $t$ is the number of original variables.
+For each fixed $\nu$ this gives at least
+$\sum_i((L_i-\beta')/\gamma-1)$ unknowns.
+To annihilate the indicated product coefficients there are at most
+\[
+              (2M+2C+1)^t(\beta'/\gamma+1)
+\]
+equations, where $C$ bounds the absolute values of the original
+exponents in all $f_i$. Choose $\gamma$ small using the strict
+inequality for the sum, then $M$ large but fixed. There are more
+unknowns than equations, proving existence.
+
+Let $B_0$ be the sum of the terms of nonnegative weight in
+$\sum_i A_i f_i$. Choose integers $X_i$ giving the nearest
+integer approximations to $p q^{-t_i}-z_i$. Then
+\[
+    \left|p\sum_i A_i q^{-t_i}
+                  -\left(B_0+\sum_i A_i X_i\right)\right|
+                      \le q^{-\beta'n+o(n)} .
+\]
+All individual monomials of $A_i,B_0$ have nonnegative real
+weights, so their rational denominators have size $q^{o(n)}$.
+Take a common positive integer multiple $M_0=q^{o(n)}$ of
+these denominators. Put
+\[
+            B=q^{\max_i t_i},\qquad
+            A=M_0 B\sum_i A_i q^{-t_i}.
+\]
+These are sparse integers. Indeed, the nonnegative-weight
+monomials are powers of $q$ up to rational factors of log
+height $o(n)$, absorbing any negative exponent of size $o(n)$.
+The summands $A_i q^{-t_i}$ have monomial weights in
+\[
+                 [-T_i,-T_i+L_i-\beta'] .
+\]
+These intervals are pairwise disjoint by disjointness of the
+digit intervals, even when two of the limiting digit intervals
+share an endpoint. Hence $A\ne0$, and $|A/B|\le q^{-\beta'n+o(n)}$.
+But $\|pA/B\|\le q^{-\beta'n+o(n)}$ by the construction.
+This contradicts both alternatives of Theorem~\ref{residue}
+with sufficiently small $\epsilon$.
+
+Finally take $z_i$ to be the indicated block integer divided
+by $q^{l_i}$, since omitted lower digits contribute at most
+$q^{-l_i}$. For a single block the bound gives $L_1\le 2\beta$,
+and $2\beta\le3/8$ when $3/4\le s\le1$. Any failure of the
+uniform assertions would give, by subsequence extraction, such
+a block with bounded signed count and $L_1>2\beta$.
+\end{proof}
+
+\section{The two omitted pieces}
+
+We prove the second bound of Theorem~\ref{main}. Suppose
+$s\ge3/4$ and $L>L_*$. We may arrange
+\[
+ a=s-T>0,\quad c=T-L>0,\quad a+c+L=s .
+\]
+Indeed shrink the interval at both ends by replacing $t,l,z$
+with $t-j,l-2j,q^jz$, where $j=\lfloor\epsilon n\rfloor$ for
+small fixed $\epsilon>0$. The norm bound persists since
+$\|q^j v\|\le q^j\|v\|$. The first bound of Theorem~\ref{main}
+still applies. In particular
+\begin{equation}\label{regions}
+      \frac34+L_*<s+L\le s+2s(1-s)\le\frac98 .
+\end{equation}
+
+We use the decomposition
+\[
+     p=D x+b+y,\qquad D=q^t,\qquad h_\infty(x)\le a,\quad
+      h_\infty(y)\le c,\quad h_q(x),h_q(y)\le0
+\]
+with $b$ Laurent supported on monomials of real weights in
+$[c,T]$. Here and below a weight bound for a sequence specifies a cost,
+allowing zero terms and limiting upper bounds.
+Use Section~\ref{field} including all exponents of $z$ and the endpoint
+positions. We have $z\in K$. Truncate its Laurent expansion at
+infinity as in Lemma~\ref{det} to a polynomial $f$ with
+$h_\infty(z-f)<-L$, dropping terms below weight $-L$.
+Take $x$ to be the sum of an integer nearest to $p/D-z$ and the
+part of $f$ of nonnegative weight. Set $b$ equal to $D$ times the
+remaining part of $f$. With $y=p-Dx-b$ the bounds follow
+from the approximation and $a\ge0$. All these sequences
+are integral outside $q$ up to multipliers of log size $o(n)$,
+as required by Lemma~\ref{det}.
+
+We may assume $c\le a$ by interchanging the two groups of places.
+More explicitly, when $c>a$ put $r_0=\lfloor sn\rfloor$ and replace
+\[
+ \begin{split}
+ p'&=q^{-r_0}p,\quad m'=q^{-hn+hr_0}m,\quad P'=A_n+B_n q^{-hn},\\
+ x'&=q^{-(t-l)}y,\quad y'=q^{-r_0+t}x,\quad
+ D'=q^{-r_0+t-l},\quad b'=q^{-r_0}b .
+ \end{split}
+\]
+Include the new exponents in the Laurent construction from the start.
+Then $p'=D'x'+b'+y'$ and $m'p'^h=P'$. With $h_q$ as first
+weight the costs for $x',y'$ are $c,a$ and with $h_\infty$
+as second weight both costs are zero. The first weight of $D'$
+is $s-c$, while the monomials of $b'$ have first weights between
+$a$ and $s-c$. All new sequences satisfy the same integrality
+convention outside $q$. The weights of $p'$ are $s,0$, those
+of $P'$ are $h,0$. Take $U=-B_n q^{-hn}/A_n$ and invert the
+Laurent variable $T_1$ if necessary. Thus $P'=A_n(1-U)$ with
+$U$ a monomial of first weight $h$ times a scalar in $E$.
+
+We drop the primes, calling the two weights $h_+,h_-$ in their
+chosen order, and using $a\ge c$. Thus
+\begin{equation}\label{pieces}
+ p=Dx+b+y,\quad h_+(D)=s-a,\quad h_-(D)=a-s .
+\end{equation}
+The first costs of $x,y$ are $a,c$ and the second costs are zero.
+Every monomial of $b$ has first weight in $[c,s-a]$.
+
+\subsection{Exclusion of a finite extension}
+
+If $x,y$ are both algebraic over $K$, so are $p,m$.
+Apply \eqref{monic} to these four sequences with respective
+first costs $a,c,s,h(1-s)$ and second cost zero. At both groups
+the bounds on $p,m$ are attained by every conjugate since
+$p^hm=P$. In the finite field extension $K'=K(x,y)$ we get
+\[
+                  \operatorname{Tr}_{K'/K}(z/p)\in R,\qquad z=x,y,b .
+\]
+Indeed at any irreducible of $R$ each conjugate of $p$ has order at
+most $1/h$ by integrality of $m$ and squarefreeness of $P$.
+Each trace has order at least $-1/h$, hence nonnegative order since
+it lies in $K$. Yet the three traces have first weight strictly
+negative and second weight at most zero. Hence they all vanish,
+contradicting \eqref{pieces} after division by $p$ and taking the trace.
+
+\subsection{A translated triangle}
+
+Fix $0<\rho<1$. Let $k$ increase, put $b_0=\lfloor(1/\rho-1)k\rfloor$,
+and use the lattice triangle and list
+\begin{equation}\label{rows}
+ \mathcal S=\{(i,j)\in\Z^2:i\ge-b_0,\ j\ge0,\ i+j\le k\},
+ \qquad P^{\ell_i} p^i x^j,\quad
+          \ell_i=\lceil(-i)_+/h\rceil .
+\end{equation}
+These sequences are integral outside $q$ up to small denominators
+by $p^hm=P$. At the first group replace $x$ by
+$z_1=x-(p-b)/D=-y/D$. This triangular change has determinant one
+and preserves the generated $R$-module. Indeed $D$ is a unit,
+the $p$ exponent can only increase, $\ell_i$ can only decrease
+and the inverse works the same way. The row costs at the first
+and second groups are, respectively,
+\[
+                    C(i,j)=si-Lj+h\ell_i,\qquad 0.
+\]
+If $x,y$ are algebraically independent, so are $p,x$.
+Both bases have determinant one in the original coordinates and
+$G=1$ in Lemma~\ref{det}. But
+\[
+  \sum_{\mathcal S}C(i,j)=\frac{(k+b_0)^3}6
+   \big(s\rho^3+(1-s)(1-\rho)^2(2+\rho)-L\big)+O(k^2).
+\]
+Indeed integrate $si_++(1-s)(-i)_+-Lj$ over the triangle.
+The boundary and rounding errors cost $O(k^2)$.
+At $\rho=1/2$ the bracket is $s/8+5(1-s)/8-L\le1/4-L<0$,
+contradicting Lemma~\ref{det}. This leaves transcendence degree one.
+
+\section{Determinants of the relation matrices}
+
+The ideal of relations on $(x,y)$ is generated over $K$ by an irreducible polynomial $F(X,Y)$ of degree $d\ge1$. Indeed take a primitive minimal equation over the rational function field in a transcendental coordinate. Clear denominators and take $F$ primitive over $R$. Write
+\[
+ \begin{split}
+   F_0(A,X)&=F(X,A-DX-b)=\sum f_{ij} A^i X^j,\\
+   F_1(A,Z)&=F_0(A,Z+(A-b)/D).
+ \end{split}
+\]
+Both have degree $d$ and are primitive over $R$ by the invertible affine changes.
+For each irreducible factor $\pi\mid P$ define
+\[
+   \kappa_\pi=\min_{f_{ij}\ne0}\big(i+h\ord_\pi f_{ij}\big),
+       \qquad \kappa=\frac1h\sum_{\pi\mid P}W(\pi)\kappa_\pi .
+\]
+The least $A$ exponent of $F_0$ is zero by irreducibility and $p\ne0$.
+Put
+\begin{equation}\label{height}
+ H=\max_{i,j}\big(h_+([X^iY^j]F)+ai+cj\big)
+                   +\max_{i,j} h_-([X^iY^j]F).
+\end{equation}
+Use the maximum of coefficient weight plus monomial weight
+for the weight of a polynomial. This is additive on products
+by choosing lexicographically largest terms of maximal weight.
+Then $H$ is the sum of the first weight of $F_1$ with variable
+weights $s,-L$ and the second weight of $F_0$ with variable
+weights $0,0$. In the second group the substitution and inverse
+have nonpositive coefficient weights. For the first,
+$A=DX+b+Y$, $Z=-Y/D$ and the inverse
+$X=Z+(A-b)/D$, $Y=-DZ$ are nonincreasing with the indicated weights
+since $c-(s-a)=-L$.
+
+Take $k\ge d$ and use the multiplier triangle
+\[
+    \mathcal B=\{(a',j)\in\Z^2:a'\ge-b_0,\ j\ge0,\ a'+j\le k-d\}.
+\]
+The space of relations over $K$ on the list \eqref{rows} has a basis given by the coefficient rows of
+\[
+             A^{a'} X^j F_0(A,X),\qquad (a',j)\in\mathcal B,
+\]
+with each column $(i,l)$ divided by $P^{\ell_i}$. Indeed the relation ideal in the Laurent variable $A$ is still principal, and the least $A$ exponent and total degree add in products in $K[A^{\pm1},X]$. The corresponding basis at the first group uses $A^{a'} Z^j F_1(A,Z)$ with the same column scalings. This follows also by substitution, since the changes on both the full list and the multiplying monomials from $\mathcal B$ are triangular with determinant one.
+
+Use $G_*$ for the fractional gcd of the maximal minors in the original relation matrix. For each group choose a nonzero such minor $M_v$ of the corresponding matrix, with columns $\mathcal J_v\subset\mathcal S$. Lemma~\ref{det} gives
+\begin{equation}\label{plucker}
+   \sum_v h_v(M_v)-W(G_*)\le
+                        \sum_{\mathcal S\setminus\mathcal J_+} C(i,j).
+\end{equation}
+Indeed maximal minors of the relation basis equal complementary determinants of the entries up to sign and a common nonzero scalar, by the same reduction to $[I\ A']$ used for \eqref{monic}. This scalar is common to the two groups since the two changes have determinant one. More explicitly, append arbitrary rows to the relation basis to make a square matrix. Its determinant is an alternating form on the quotient by the relation rows, hence a scalar times the determinant of their evaluated sequences in any fixed coordinate basis. Appending coordinate vectors yields the stated complementary identity. Changing the relations and full list preserves the scalar by the two determinants. Its width therefore cancels in \eqref{plucker}.
+
+
+At each group choose the lexicographically largest coefficient index $(i_v,l_v)$ attaining the polynomial weight of $F_0$ or $F_1$ used for $H$. Take the columns
+$\mathcal J_v=\mathcal B+(i_v,l_v)$. Before the column divisions, the weight of the minor is $|\mathcal B|$ times the coefficient weight. Indeed the sum of all the indices selected in any determinant term is fixed after subtracting the row shifts. Thus the variable weights contribute the same total for every term. To equal the diagonal weight every index must attain the maximum and hence be lexicographically at most $(i_v,l_v)$. Their sum forces all to be equal to it, giving only the diagonal. After the column divisions, \eqref{plucker} becomes
+\begin{equation}\label{det2}
+          \sum_{\mathcal B} (H+sa'-Lj) - W(G_*)\le
+                                     \sum_{\mathcal S} C(i,j)
+\end{equation}
+since the costs $h\ell_i$ on selected columns cancel exactly.
+
+\subsection{The gcd along the binomial}
+
+At irreducibles outside $P$ the unscaled relation matrix has unit
+gcd of its maximal minors by primitivity of $F_0$ and injectivity
+of multiplication by a nonzero polynomial over the residue field.
+The column divisions do not change this. We claim
+\begin{equation}\label{gcd}
+        -W(G_*)\ge \sum_{(a',j)\in\mathcal B}
+              (h\ell_{a'}-\kappa\,{\bf1}_{a'<0}) - O(k).
+\end{equation}
+Fix $\pi\mid P$ and put $b_\pi=\kappa_\pi$. For $a'<-b_\pi$
+take columns $(a'+i_*,j+l_*)$, where $(i_*,l_*)$ is the
+lexicographically largest minimizer for $b_\pi$.
+For $a'\ge-b_\pi$ take columns $(a'+i_0,j+l_0)$, using the
+lexicographically largest index of order zero at $\pi$.
+These two column sets are disjoint since $i_*\le b_\pi\le i_0$.
+
+For an entry $f_{il}$ in row $(a',j)$ and column $(a'+i,j+l)$
+use the adjusted order
+\[
+             h\ord_\pi f_{il} +(-a'-b_\pi)_+-(-a'-i)_+ .
+\]
+This is nonnegative, and the adjustment beyond $h$ times the order
+has the same total in every determinant term. For $a'<-b_\pi$
+equality requires $i+h\ord_\pi f_{il}=b_\pi$ and a negative first
+coordinate of the column. These rows use all negative columns in
+any term of adjusted order zero. The remaining rows must use
+nonnegative columns and coefficients of order zero. The lexicographic
+choice in each group and the fixed sum of indices within that
+group force the diagonal. Thus the minor is nonzero and the indicated
+orders add exactly.
+
+After the column divisions, minus $h$ times the order of this
+determinant is
+\[
+  \sum_{\substack{(a',j)\in\mathcal B\\a'<-b_\pi}}
+       \big(-a'-b_\pi+R_h(a'+i_*)\big),
+     \qquad R_h(z)=z-h\lfloor z/h\rfloor .
+\]
+Replacing $R_h(a'+i_*)$ by $R_h(a')$ costs $O(k)$ since for each $j$
+the negative range of $a'$ is an interval and the remainder is periodic.
+Including the boundedly many missing negative levels costs $O(k)$.
+For $a'<0$ we have $-a'+R_h(a')=h\ell_{a'}$.
+Use the gcd separately at each $\pi$ and sum with weights
+$W(\pi)/h$, which add to one. This proves \eqref{gcd}.
+
+\subsection{The height inequality}
+
+Combining \eqref{det2} and \eqref{gcd} gives
+\[
+ H|\mathcal B|-\kappa|\mathcal B\cap\{a'<0\}|
+ \le\sum_{\mathcal S\setminus\mathcal B} C(i,j)+O(k).
+\]
+Here $|\mathcal B|=(k+b_0)^2/2+O(k)$, with nonnegative first
+coordinate on $k^2/2+O(k)$ points. On each of the $d$ diagonal
+layers of the difference the sum is
+$(s k^2+(1-s)b_0^2-L(k+b_0)^2)/2+O(k)$.
+Divide by $|\mathcal B|$ and let $k$ increase. For each fixed
+$0<\rho<1$ we obtain
+\begin{equation}\label{heightineq}
+       H+Ld\le\big(s\rho^2+(1-s)(1-\rho)^2\big)d
+                                      +(1-\rho^2)\kappa .
+\end{equation}
+
+\section{The leading form at the roots of the binomial}
+
+Put
+\[
+  \theta_0=s-a,\quad\theta_1=s-c,\quad \theta=(\theta_0+\theta_1)/2=(s+L)/2,
+  \quad \Delta=\theta_1-\theta_0=a-c .
+\]
+Thus $L\le\theta_0\le\theta_1\le1$. For a nonzero Laurent
+polynomial $C(U,V)$ with terms $U^j V^i$, let $i_0,i_1$ be the
+extreme $i$ values, $r=i_1-i_0$, and put
+\[
+     w=\max(hj-\theta_1 i)-\min(hj-\theta_0 i)
+                          +\Delta(i_0+i_1)/2 .
+\]
+All maxima and minima are over nonzero coefficients. This expression
+is invariant under monomial shifts, additive on products, and at least
+$\Delta r/2$ by using one term with $i=i_0$ for both extrema.
+Write $\nu$ for the least $hj+i$ with nonzero coefficient at
+$(U-1)^j(V-1)^i$ in the Taylor expansion at $(1,1)$.
+This index is also additive by multiplying initial forms.
+
+\subsection{Taking a product over the roots}
+
+Use the leading homogeneous part $F_d$ of $F$. In the ring $R[V]$,
+\[
+   F_d(1,-DV)=\sum_{i=0}^d f_{i,d-i}D^i(1-V)^i .
+\]
+The coefficient of $(1-V)^i$ is divisible by
+$\pi^{\lceil(\kappa_\pi-i)_+/h\rceil}$ for each $\pi\mid P$.
+Separate the left side according to the monomials in $T_2,\ldots,T_\tau$
+and take one nonzero piece $M C_0(T_1,V)$ with $M$ such a monomial.
+The divisibilities hold separately on this piece since
+$\pi\in E[T_1]$.
+
+Write $U=\gamma T_1^e$ as in Section~\ref{alg}, using the current
+orientation. Over an algebraic closure of $E$ form
+\[
+            C(U,V)=\prod_{\zeta^e=1}C_0(\zeta T_1,V).
+\]
+Invariance gives the stated Laurent polynomial in $U,V$.
+The $e$ roots of $U=1$ are distinct. At a fixed such root in the
+$T_1$-coordinate, the factors sample every root once.
+A root belonging to $\pi$ gives index at least $\kappa_\pi$,
+since the local parameter $U-1$ has a simple zero there.
+Consequently
+\begin{equation}\label{weighted}
+              \nu\ge\sum_{\pi\mid P}(\deg\pi)\kappa_\pi=e\kappa .
+\end{equation}
+
+Write $i'_0,i'_1$ for the extreme indices in $V$ of $C_0$, and
+$r'=i'_1-i'_0\le d$. Compute the two extrema for $C_0$ with
+$hj$ replaced by $hj/e$, the weight of $T_1^j$.
+A term of $M C_0$ at $(i,j)$ comes from the coefficient of
+$X^{d-i}Y^i$ in $F$. Including the variable costs of \eqref{height},
+its first weight is
+$h_+(M)+hj/e-\theta_1 i+ad$
+and its second weight is $-h_+(M)-hj/e+\theta_0 i$.
+The sum of their separate maxima is bounded by $H$.
+The extrema and widths add under the product, since all factors
+have identical supports. Thus $r=er'$ and
+\begin{equation}\label{trap}
+   \frac we\le H-ad+\Delta(i'_0+i'_1)/2
+             \le H-cd-\Delta r'/2 .
+\end{equation}
+This step allows $1-U$ to have several irreducible factors in $R$.
+
+\section{An interpolation inequality}
+
+In this section use $x,y$ for the two slopes $\theta_0,\theta_1$,
+respectively, and put $z=x+y$. We will use the functions
+\[
+  E(\rho,z)=\rho^2+(1-z+L_*)(1-2\rho),\quad
+  \mathcal W(\rho,z;r,\nu)=(1-\rho^2)\nu-(z/2-E(\rho,z))r .
+\]
+
+\begin{lem}\label{moment}
+For $L_*\le x\le y\le1$ and $z\in[3/4+L_*,9/8]$, there exists
+a single $\rho\in(1/2,3/4)$ with $E(\rho,z)\le x$ such that
+\begin{equation}\label{rankbound}
+                      w\ge \mathcal W(\rho,z;r,\nu)
+\end{equation}
+on every nonzero Laurent polynomial $C(U,V)$ with the preceding
+weights, for every integer $h\ge2$.
+\end{lem}
+
+\begin{proof}[Conclusion of Theorem~\ref{main} from Lemma~\ref{moment}]
+Here $z=s+L$ and $L>L_*$. Choose $\rho$ from the lemma.
+Write $E_0=E(\rho,z)$. Then
+\[
+    E_0-\big(s\rho^2+(1-s)(1-\rho)^2\big)=(2\rho-1)(L-L_*)>0 .
+\]
+By \eqref{weighted}, \eqref{trap} and \eqref{rankbound},
+\[
+  (1-\rho^2)\kappa
+   \le H-cd+(\theta-E_0-\Delta/2)r'
+   \le H-cd+(\theta_0-E_0)d=H+(L-E_0)d .
+\]
+This contradicts \eqref{heightineq}.
+\end{proof}
+
+\subsection{Choice of the triangle}
+
+Terminating decimals in the proof stand for exact rationals.
+For $x\le .38$ or $x\ge .42$ take $\rho=.58$,
+which gives $E(\rho,z)\le .30712\le x$.
+For $.38\le x\le .42$ use instead
+\[\begin{gathered}
+ x_0=2/5,\quad y_0=2/3,\quad z_0=16/15,\quad \rho_0=1/\sqrt2,\\
+ t=x-x_0-(\sqrt2-1)(z-z_0),\quad \rho=\rho_0+\tfrac54\min(t,0).
+\end{gathered}\]
+Here $t\ge-.045$ and $.64\le \rho\le .708$.
+Writing $\gamma=1-z+L_*\in[.183,.25]$ gives $E(\rho_0,z)=x-t$.
+When $t<0$,
+\[
+ E(\rho,z)-x=t\big(\tfrac52(\rho_0-\gamma)-1+\tfrac{25}{16}t\big)<0.
+\]
+Thus $E(\rho,z)\le x$ always. At $x=.38,.42$ either choice works.
+
+\subsection{The discriminant}
+
+It suffices to prove Lemma~\ref{moment} on irreducible Laurent
+factors. For $r=0$ the only positive-index factor up to a unit
+is $U-1$, with $w=\nu=h$. For $r\ge1$ shift the $V$ exponents
+to $[0,r]$. Specializing $U=1$ gives a nonzero polynomial
+in $V$, so $\nu\le r$. When $r\ge2$ we claim
+\begin{equation}\label{disc}
+                       \nu(\nu-1)\le 2(r-1)w .
+\end{equation}
+The discriminant in $V$ is nonzero by separability. Its monomials
+in the coefficients have degree $2r-2$ and sum of coefficient
+indices $r(r-1)$ by the two scaling laws. Bounding the largest
+$U$-exponent with slope $\theta_1$ and the smallest with slope
+$\theta_0$ thus bounds the exponent width by $(2r-2)w/h$.
+
+For the other direction translate $V$ by $1$, preserving the
+discriminant. The coefficient $c_i$ of $V^i$ after translation
+satisfies $h\ord_{U=1} c_i\ge(\nu-i)_+$.
+In the universal resultant of a polynomial of degree $r$ and
+its derivative, a polynomial row shifted by $j$ contributes
+$(\nu-i+j)_+$ to this sum of bounds in column $i$, numbered from
+zero. A derivative row contributes $(\nu-1-i+j)_+$.
+In any permutation term the total is at least $\nu(\nu-1)$.
+
+Indeed $D(t)=t_+^2-(t-1)_+^2$ is increasing and $2$-Lipschitz.
+For a first-kind row,
+\[
+ D(2\nu-1-i)\le D(\nu-1-j)+2(\nu-i+j)_+ .
+\]
+Exchange $\nu,\nu-1$ on the right for the derivative rows.
+Summing over the columns $0,\ldots,2r-2$ and row shifts
+$0,\ldots,r-2$ and $0,\ldots,r-1$ telescopes the left side
+to $(2\nu-1)^2$ and the two $D$ sums to $(\nu-1)^2+\nu^2$.
+This proves the assertion. The universal resultant is the leading
+coefficient times the discriminant up to sign. Divide after collecting
+like terms. The leading index $r$ contributes zero to the sum of
+positive parts, so the bound remains valid for each discriminant
+monomial even if the specialized leading coefficient vanishes at one.
+The order of the discriminant at one is therefore at least
+$\nu(\nu-1)/h$. Comparing with the width proves \eqref{disc}.
+
+\paragraph{Exact rational reduction.}
+For each irreducible of positive $r$, the function $\mathcal W$ is convex
+in $\rho$ since $\nu\le r$. Hence on the middle interval we need
+check only $.64,.708$ for \eqref{rankbound}, with the one exceptional
+support below treated directly at the actual $\rho$. For all finite
+checks replace $L_*$ by $.308$ in $E,\mathcal W$ to increase the right side,
+and enlarge the region to
+\[
+           .308\le x\le y\le1,\qquad 1.058\le x+y\le9/8.
+\]
+Call the modified functions $E',\mathcal W'$.
+Set $a=1-\rho^2$ and $c=.529-E'(\rho,1.058)$. Then $\mathcal W'\le a\nu-cr$,
+since the slope in $z$ is $(2\rho-3/2)r$.
+The discriminant bound $\nu(\nu-1)\le2(r-1)w$ excludes $r\ge18$,
+since for each of the three rational values of $\rho$ the quadratic
+\[
+            8cr(r-1)-(2a(r-1)+1)^2
+\]
+is positive and increasing there. For $1\le r\le17$ retain only
+$1\le\nu\le r$ and, for $r\ge2$,
+$\nu(\nu-1)<2(r-1)(a\nu-cr)$.
+Indeed the quadratic is the negative discriminant of the difference
+$\nu(\nu-1)-2(r-1)(a\nu-cr)$ as a quadratic in $\nu$.
+Every retained pair satisfies
+\[
+             a\nu-cr\le \min(.529r,12-9r/16).
+\]
+Consequently $h\ge12$ is automatic, since the two extreme
+monomials give $w\ge|hj-zr/2|$ for an integer $j$.
+
+For $2\le h\le11$, minimize $w-\mathcal W'$ for any fixed support on each
+of the three closed regions, cut by $x=.38,.42$.
+Its minimum occurs at a vertex of the subdivision by all lines
+$dx=hj$ and $dy=hj$ with $1\le d\le r$,
+$1\le j\le\lfloor d/h\rfloor$. Indeed one obtains linear functions
+on every cell since any change of the active monomials requires such
+a tie. At a retained vertex shift to $i_0=0$ and choose a monomial
+$(i,j)=(b,0)$ realizing the lower extreme, for $0\le b\le r$.
+A strict violation must have support contained in
+\[
+           0\le i\le r,\qquad
+       x(i-b)\le hj < yi-xb+\mathcal W'-(y-x)r/2.
+\]
+Keep only lists containing both endpoint indices, translate the
+minimum $j$ of each list to zero, and remove duplicates within each
+$(\rho,\text{region},h,r,\nu)$.
+The corresponding Euler matrix has rows $i^d j^e$ for
+$d,e\ge0,\ d+he<\nu$ and the listed points as columns.
+A polynomial of the stated index gives a kernel vector since these
+Euler derivatives at $(1,1)$ are combinations of ordinary derivatives
+of no higher weight.
+
+The exact rational computation in \texttt{interior\_endpoint.py} gives
+\[
+\begin{array}{c|rrrrrrrrrr}
+ h&2&3&4&5&6&7&8&9&10&11\\\hline
+ \text{lists}&172&85&52&36&17&10&5&3&2&0 .
+\end{array}
+\]
+Of the $382$ matrices, $379$ have independent columns.
+At $(h,r,\nu)=(2,15,8)$ one list of $21$ points has rank $20$,
+dropping to $19$ after deleting the only column with $i=0$.
+Its kernel therefore cannot give the required width $r$.
+Both remaining lists occur on the middle region for
+$(h,r,\nu)=(2,6,4)$, one at each endpoint of the $\rho$-interval.
+They are identical and every six of their seven columns are independent.
+Thus the actual support, up to translation, must be exactly
+\[
+             (0,0),(1,0),(3,1),(4,1),(5,1),(6,1),(6,2).
+\]
+
+\paragraph{The exceptional support.}
+For this list, with $X=x-x_0$ and $Y=y-y_0$,
+\[
+ w=\max(0,4-6y)+\max(x,6x-2)+3(y-x)
+       \ge 6/5+2|X|+3|Y|.
+\]
+At $(\rho_0,z_0)$ the value of $\mathcal W$ is $6/5$. Throughout
+$.64\le \rho\le .708,\ .183\le\gamma\le .25$,
+\[
+ |\partial_z \mathcal W|=|12\rho-9|\le1.32,\qquad
+ |\partial_{\rho} \mathcal W|=|4\rho-12\gamma|\le .64.
+\]
+Use the actual $\rho$, for which $|\rho-\rho_0|\le(5/4)(.59|X|+.42|Y|)$.
+It follows that $\mathcal W\le6/5+2|X|+3|Y|$. This proves \eqref{rankbound} and completes the proof of Lemma~\ref{moment}. \qed
+
+\paragraph{Limit of this support comparison.}
+With $x=x_0,y=y_0$, the exceptional support is realized by
+\[
+       U^2 V^6-27UV^6+90UV^5-105UV^4+40UV^3+6V-5 .
+\]
+Its initial form in $u'=U-1$, $v'=V-1$ is
+$u'^2+15u'v'^2-45v'^4$. Thus $\nu=4$ and $w=6/5$.
+If $L_*$ in the assertion is replaced by any
+$\lambda\in[.308,L_*)$, the requirement $E(\rho,z_0)\le x_0$ forces
+$\rho<\rho_0$, since the modified $E$ is increasing on $(1/2,3/4)$
+and exceeds $x_0$ at $\rho_0$.
+Yet the modified $\mathcal W$ strictly decreases up to $\rho_0$ because
+$4\rho_0-12(1-z_0+\lambda)<0$, and exceeds $6/5$ there.
+Decreasing $\lambda$ further only increases both quantities for $\rho>1/2$.
+Thus the support assertion itself is sharp for $h=2$,
+without implying sharpness of the arithmetic bound.
+
+\paragraph{Scope and verification.}
+This is an ineffective restriction on the digits of a divisor.
+It leaves open the existence of infinitely many large divisors with
+unrestricted digits. The determinant and Subspace Theorem arguments
+are written proofs. \texttt{InteriorDigits.lean} proves the Sylvester
+permutation inequality. \texttt{InteriorResidue.lean} checks the finite
+row sum for general $h$. \texttt{InteriorWindows.lean} checks the change of
+orientation and the final height comparison.
+\texttt{InteriorEndpoint.lean} checks the central choice of $\rho$ and
+the exceptional support. The finite interpolation step uses the exact
+Python calculation above.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Bilu}
+Y.~Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=7}{The many faces of the subspace theorem},
+Astérisque 317 (2008), 1--38, Theorem 2.5.
+\bibitem{dim} M.~Lenarciak,
+\emph{Two divisibilities at moving square divisors}, Research Note 39,
+Lemma 2, companion manuscript.
+\end{thebibliography}
+\end{document}

@@ -1442,4 +1442,23 @@ polygon profiles / lattice contacts PASS (800, 150877)
 repeated-fiber ideals / quotient dimensions PASS (23, 1254)
 interpolation / degree inequalities PASS (612, 1000)
 
-All 165 arithmetic checks passed.
+[two_scales_gini]
+PASS 236 ordered distribution pairs, 78 lattice arrays, 13230 divided derivative checks, 2352 Pell squareclass checks.
+
+[interior_residue]
+PASS 2592 scaled rows, 120 pressure checks, 9899 block congruences
+
+[interior_endpoint]
+k 2 (supports, max columns, exceptional, discarded) [(15, 11, 0, 0), (83, 11, 0, 0), (17, 7, 1, 0), (57, 21, 1, 1)]
+k 3 (supports, max columns, exceptional, discarded) [(13, 8, 0, 0), (36, 8, 0, 0), (7, 6, 0, 0), (29, 13, 0, 0)]
+k 4 (supports, max columns, exceptional, discarded) [(7, 6, 0, 0), (19, 7, 0, 0), (5, 4, 0, 0), (21, 10, 0, 0)]
+k 5 (supports, max columns, exceptional, discarded) [(5, 4, 0, 0), (10, 5, 0, 0), (3, 3, 0, 0), (18, 7, 0, 0)]
+k 6 (supports, max columns, exceptional, discarded) [(3, 3, 0, 0), (2, 3, 0, 0), (0, 0, 0, 0), (12, 8, 0, 0)]
+k 7 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (10, 7, 0, 0)]
+k 8 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (5, 5, 0, 0)]
+k 9 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (3, 4, 0, 0)]
+k 10 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (2, 2, 0, 0)]
+k 11 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0)]
+PASS 382 supports and every k >= 12 by endpoint bounds
+
+All 168 arithmetic checks passed.
