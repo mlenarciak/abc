@@ -1335,4 +1335,18 @@ PASS 24310 pairs of rational quotients
 PASS 46 square divisors including 4 composites and 125912 signed common divisor tests
 PASS 768 large square controls and 282 counterexamples after dropping the cofactor condition
 
-All 149 arithmetic checks passed.
+[order_covers]
+PASS 5418 composite prefixes including 197 steps with nontrivial lifting weights
+PASS 12000 partial summation prefixes
+PASS 19712 short relations for squarefree divisors
+PASS exact returns (n, q, order) [(227, 613, 153), (227, 794215501, 30546750), (483, 6358997, 227107), (739, 61, 6)]
+
+[prime_sumset]
+PASS 14040 AP incidences
+PASS 17390 signed row shifts
+PASS 32 full ranks (row counts 8 to 40 )
+PASS 1711 rational exponent comparisons
+PASS 188 quadratic hits including 74 split, 24 at depth two or more
+PASS 11740 finite local expansions from hits including 31 at depth two or more
+
+All 151 arithmetic checks passed.

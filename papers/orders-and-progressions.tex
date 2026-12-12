@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Orders and progressions for prime powers in shifted geometric sequences},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ORDERS AND PROGRESSIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 37 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Orders and progressions for prime powers\\[3pt]in shifted geometric sequences}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\ee}{\mathrm e}
+\begin{abstract}
+Let $M$ divide $1+169\cdot29^{2n}$ and write $H=\log M\ge n^\delta$
+with $\delta>0$ fixed. The primes for which
+$p\,\operatorname{ord}_p(841)^{2/3}\le\lambda H$ contribute
+$O_\delta(\lambda H+H^{3/4})$ to $H$, uniformly for $0<\lambda\le1$.
+We count the full powers of these primes in $M$. The proof groups
+them by the index of the residue subgroup. Two translates of a
+progression let the additive and multiplicative coordinates of an
+interpolation determinant advance by different steps. We also give
+bounds for primes in short progressions and for collections of orders
+dividing a common integer. An elementary argument at the end
+forces a second prime of growing order in the benchmark cofactor
+without the size hypothesis on $H$.
+\end{abstract}
+
+\section{Statements}
+
+Fix two multiplicatively independent numbers $\gamma,\eta$ in
+$F^\times$, where $F=\Q$ or $F$ is quadratic and both numbers have
+norm one. For $n\ge1$ put
+\[
+               Z=\gamma^n\eta,\qquad \ell(y)=\log(2y)\quad(y\ge1).
+\]
+Omit a fixed finite set $S$ of rational primes containing $2$, the
+ramified primes, and the primes where either generator fails to be
+a unit at any place. For $p\notin S$ and $\PP\mid p$ put
+\[
+ e_p=\ord_\PP(Z-1),\qquad
+ g_p=\text{order of }\gamma\bmod\PP,\qquad
+ h_p=(p-s_p)/g_p ,
+\]
+where $s_p=-1$ at inert primes and $s_p=1$ otherwise.
+We normalize $\ord_\PP p=1$. At split primes these quantities are
+independent of $\PP$ since the conjugates are reciprocals.
+The integer $h_p$ is positive by the action of Frobenius.
+When $e_p>0$, both generators together give a group of order $g_p$
+on reduction, since $\eta\equiv\gamma^{-n}$.
+Allow any integer
+\[
+              M=\prod_{p\notin S}p^{k_p},\qquad 0\le k_p\le e_p,
+                       \qquad H=\log M .
+\]
+Constants may depend on the fixed data.
+
+\begin{theorem}\label{joint}
+For each fixed $\delta>0$ and all $H\ge n^\delta$, uniformly for
+$0<\lambda\le1$,
+\[
+   \sum_{\substack{p\mid M\\p\,g_p^{2/3}\le\lambda H}}
+                      k_p\log p\ll_\delta \lambda H+H^{3/4}.       \tag{1}
+\]
+In particular $\max_{p\mid M}p\,g_p^{2/3}\gg_\delta H$ as
+$n\to\infty$.
+\end{theorem}
+
+For $g_p$ comparable with $p$, the product in (1) is comparable
+with $p^{5/3}$. In that case the prime cutoff of
+\cite[Theorem 1 and \S4]{Binary} is stronger for the full term
+and for large divisors in the benchmark. The gain from (1) is for
+small relative order. For example, primes $p\le H^{2/3}$ with
+$g_p\le H^{1/2-\eps}$ contribute $o(H)$ for each fixed $\eps>0$.
+
+\begin{theorem}\label{block}
+Let $Y\ge2$ and $R=1+\ell(n)/\ell(Y)$. For any $K\ge1$ we have
+\[
+  \sum_{\substack{Y<p\le2Y,\ p\notin S\\ h_p\ge K}}e_p\log p
+   \ll \frac{Y^{5/3}R^{2/3}}{K^{2/3}\ell(Y)}+YR^2.                 \tag{2}
+\]
+For a progression $\mathcal A$ of $N\ge1$ consecutive terms with
+arbitrary integral initial term and positive integral step,
+\[
+  \sum_{\substack{Y<p\le2Y,\ p\notin S\\ p\in\mathcal A}}e_p\log p
+   \ll \frac{Y^{4/3}N^{1/3}R^{2/3}+YR^2}{\ell(Y)}.                 \tag{3}
+\]
+\end{theorem}
+
+For the example in the abstract take $\gamma=841$, $\eta=-169$
+and $S=\{2,13,29\}$. The only omitted prime in $1+169\cdot29^{2n}$
+is $2$ with exponent one. Thus in (1) one may include it with
+$g_2=1$ and allow the full divisor $M$, adjusting constants.
+Indeed (1) before adding $2$ applies with $\delta/2$, and the
+cutoff can be enlarged by a factor at most two, using the trivial
+bound for $\lambda\ge1/2$. This includes the cofactor after
+dividing by a large prime square, with no restriction on
+its prime support. The lower bound $H\ge n^\delta$ remains a
+hypothesis in (1). We do not obtain it for such a cofactor or
+exclude a single large square.
+
+\section{An estimate using common multiples}
+
+We first record a composite modulus estimate. For any nonempty
+collection of primes with $e_p\ge1$ choose $1\le d_p\le e_p$,
+put $Q=\prod p^{d_p}$, $P=\log Q$, and let $G$ be the least
+common multiple of the orders of $\gamma$ modulo $\PP^{d_p}$.
+When $Z\equiv1\bmod Q^a$ at all primes over $Q$ for an integer
+$a\ge1$, we have
+\[
+                  a\ll \frac{G}{P^2}\left(1+\frac{\ell(n)}P\right).
+                                                                    \tag{4}
+\]
+For $F=\Q$ this is \cite[Theorem 1]{Jets} in rank two with column
+$(n,1)^{\mathsf T}$. The Chinese remainder theorem gives residue
+subgroup order $G$ since $\eta\equiv\gamma^{-n}\bmod Q$.
+
+Here are details of the extension to $F$ quadratic. Use the proof
+of that theorem with $h_j$ the maximum of $\log 2$ and the
+absolute logarithmic height of generator $j$, computed using
+$[F:\Q]^{-1}$ times the sum over places, absolute values squared
+at complex places and $|x|_\PP=(\Nm\PP)^{-\ord_\PP x}$.
+In its Section 3 take the kernel lattice of reduction of the two
+generators modulo every $\PP^{d_p}$ above $Q$. Its index is $G$
+since split orders agree. The lattice selection uses only the
+index, the flag and the positive side lengths. Its complex
+interpolation theorem applies in either embedding. The resulting
+nonzero minor is defined over $F$.
+
+At each $\PP$ above $Q$ use the same local row transformation as
+in Section 4 there. Every basis character is a principal unit at
+depth at least $d_p$. A basis vector of weight at least two must
+lie on the first flag line and is an integral multiple of $(n,1)$.
+Thus the logarithm of its character has order at least $ad_p$,
+giving the required weighted depth because the first weight, if
+above one, is $\lfloor a/m\rfloor$ with $m$ the parameter of
+\cite[Theorem 1]{Jets}. The local factorial and rank estimates
+are unchanged since $p$ is odd and unramified. All these places
+together have normalized logarithmic weight $P$, including the
+multiplicities $d_p$. At the other places the coefficient widths
+cost at most the same multiples of the heights by the product
+formula. The integral binomials and the permutation count have the
+same normalized cost. This proves the same bound as there.
+Since $m\ll1+\ell(n)/P$ and $\min(m,2^{27})$ is bounded, it
+implies (4).
+
+\begin{prop}\label{cover}
+For each $p\mid M$ choose $1\le d_p\le k_p$ and write $g'_p$
+for the order of $\gamma\bmod\PP^{d_p}$. Enumerate the primes
+in decreasing order of $\lfloor k_p/d_p\rfloor$. Write $P_i$
+for the sum of $d_p\log p$ and $G_i$ for the least common multiple
+of $g'_p$ over the first $i$ primes. Put $P_0=G_0=0$. Then
+\[
+  H\ll\sum_{i\ge1}\frac{G_i-G_{i-1}}{P_i}
+                    \left(1+\frac{\ell(n)}{P_i}\right).            \tag{5}
+\]
+For any finitely supported nonnegative weights $w_L$ on positive
+integers with $\sum_{L:g'_p\mid L}w_L\ge1$ for each $p\mid M$,
+\[
+   H\ll\sum_L w_L\frac L{\ell(L)}
+                    \left(1+\frac{\ell(n)}{\ell(L)}\right).        \tag{6}
+\]
+\end{prop}
+\begin{proof}
+Use (4) on each initial segment with $a$ the last floor in it.
+Since $k_p\le2d_p\lfloor k_p/d_p\rfloor$, we get
+\[
+ H\ll\sum_{i\ge1}(P_i-P_{i-1})
+           \frac{G_i}{P_i^2}\left(1+\frac{\ell(n)}{P_i}\right).
+\]
+Write $G_i$ as a sum of increments. For $s=2,3$,
+\[
+   \sum_{i\ge j}\frac{P_i-P_{i-1}}{P_i^s}
+     \le P_j^{1-s}+\int_{P_j}^\infty x^{-s}\,dx
+     \le 2P_j^{1-s}.
+\]
+This proves (5). For a single common multiple $L$, the indices
+with $G_i\le\sqrt L$ cost $O(\sqrt L(1+\ell(n)))$ as their
+increments telescope. At the others $P_i\gg\ell(L)$, since
+$G_i\le\exp(2P_i)$ by counting residue classes.
+The resulting bound is the term in (6) with weight one.
+Apply it to each subset with $g'_p\mid L$, multiply by $w_L$
+and sum.
+\end{proof}
+
+Take $d_p=1$ throughout. In particular for $G\ge1$,
+\[
+   \sum_{\substack{p\mid M\\g_p\le G}} k_p\log p
+    \ll \frac{G^2}{\ell(G)}\left(1+\frac{\ell(n)}{\ell(G)}\right).
+                                                                    \tag{7}
+\]
+Indeed use each occurring order once and note that
+$u/\ell(u)^s\ll G/\ell(G)^s$ on $1\le u\le G$ for $s=1,2$.
+When $H\ge n^\delta$, a single common multiple for all orders
+must be $\gg_\delta H\log H$. In fact (6) first forces
+$L\gg n^\delta/\ell(n)$, hence $\ell(L)\gg_\delta\ell(n)$,
+and $H\ll n$ by the height of $Z-1$.
+
+The same counting gives a restriction on smooth orders. Suppose
+$H\ge n^\delta$, $\kappa\ge1$ is fixed, $0<\beta<1/(2-1/\kappa)$.
+The primes with $g_p\le H^\beta$ and every prime factor of $g_p$
+at most $(\log n)^\kappa$ contribute $o(H)$. Choose $0<\sigma<1$
+with $\sigma>1-1/\kappa$ and $\beta(1+\sigma)<1$.
+Summing $(H^\beta/g)^\sigma$ over the allowed orders bounds their
+number by
+\[
+  H^{\beta\sigma}\prod_{q\le(\log n)^\kappa}(1-q^{-\sigma})^{-1}
+           \le H^{\beta\sigma+o(1)} ,
+\]
+where $q$ runs over primes. The logarithm of the product is
+$O_\sigma((\log n)^{\kappa(1-\sigma)})=o(\log H)$ by summing
+over all integers in the range from two. Use (6) with one term
+per allowed order.
+
+\section{Pairing rows with different steps}
+
+For nonempty $T\subset[0,2W]\cap\Z$, write $jT$ for the sum of
+$j$ copies of $T$, and put
+\[
+           w_T(g)=\frac{\#\{t\in T:t-g\in T\}}{|T|},\qquad J=|3T| .
+\]
+Thus $0\le w_T\le1$ and $\sum_g w_T(g)=|T|$.
+The integer $h$ below may be a proper divisor of $h_p$.
+
+\begin{lem}\label{weighted}
+Fix $Y\ge2$, $s\in\{1,-1\}$, $1\le h\le3Y$ integral,
+$W=3Y/h$ and $A\ge1$ integral. Sum over $Y<p\le2Y$ outside
+$S$ with $s_p=s$, $e_p\ge A$, and $g=(p-s)/h$ a positive integral
+multiple of $g_p$. Then
+\[
+         \sum_p w_T(g)\log p
+             \ll W^{2/3}(J\ell(Y)/A)^{1/3}+\ell(n).              \tag{8}
+\]
+\end{lem}
+
+\begin{proof}
+Assume the sum is nonempty, so $A\ll n$ by the height of $Z-1$.
+Write $S_0=\ell(Y)$ and $\rho=(JS_0/(WA))^{1/3}$.
+If $W\rho\ge JS_0$ the assertion follows from $\sum_g w_T(g)\le J$,
+since each $g$ determines $p$. In the remaining case
+\[
+          \rho^2 A=JS_0/(W\rho)>1.
+\]
+Use an additive coordinate ($e=1$) with $L=\lceil W\rho/S_0\rceil$
+if $W\rho/S_0>32$. Otherwise take $e=0$, $L=12$.
+In both cases $L^e\rho^2 A\ge J/32$.
+
+Set $z=(Z,\gamma)$ with weights $A,1$ respectively. For a sufficiently
+large fixed $C$, choose a rational $P$ between $C\rho$ and $2C\rho$.
+Use the parallelogram
+\[
+         \mathcal B=\{c:|c_1|\le P,\ |nc_1+c_2|\le P\}.
+\]
+It has area $4P^2$, so $L^e\operatorname{area}(\mathcal B)A\ge64^{2+e}J$.
+Check the projections in \cite[Lemma 2]{Mean} as follows. A lattice
+quotient of dimension one is given by a primitive integral form
+$u c_1+v c_2$ with projected width $2P(|u-nv|+|v|)$.
+If $u\ne0$, its weight is $A$, and $PA\ge C$.
+If $u=0$ the weight is one and the width is $2P(n+1)$, large
+enough since $A\ll n$ and $\rho^2 A>1$. The two-dimensional
+projection uses $4P^2 A\ge 4C^2$.
+
+Use the distinct centers
+\[
+           (z^t,ht-si),\quad t\in T,\quad i=0,1,                  \tag{9}
+\]
+omitting the last coordinate if $e=0$.
+We spell out the change to \cite[Lemma 2]{Mean}, which uses
+\cite[Theorem 2]{Jets}. For a curve containing at most two centers,
+its product count is unchanged as a bound. For at least three, two
+lie on the same translate with different $t$. No nontrivial
+character on the torus can be constant there by independence of
+$Z,\gamma$. The additive coordinate varies when present since $h>0$.
+Writing $b=2+e$, each $b$-fold product of centers is determined by
+the sum of the $t$'s and the sum of the $i$'s. Their number is at
+most $(b+1)|bT|\le(b+1)J$. This suffices for the multiplicity
+inequality since $(b+1)(2b)^b/b!<64^b$. In the finite cover use the
+distinct roots in each coordinate and apply Eisenstein at any one
+of them. This verifies the hypotheses used for jet separation
+in that proof.
+
+Consequently, for all large multiples $D$ of a fixed integer,
+we have a nonzero square minor using all rows
+\[
+ \binom c\mu\binom j\theta q^{j-\theta}(z^c)^t,\qquad
+ \begin{array}{ll}
+   \text{rows}&(z^t,q)\text{ in (9)},\quad\theta+A\mu_1+\mu_2<D,\\
+   \text{columns}&c\in D\mathcal B\cap\Z^2,\quad 0\le j\le eLD.
+ \end{array}
+\]
+Take $q=0$, $\theta=0$ when $e=0$ and use the usual polynomial
+convention at zero and if $j<\theta$. The binomial in $c$ is a
+product. Shift all columns by the same vector in $c$ to make the
+minimum of each coordinate zero. This preserves rank by triangular
+binomial translation and nonzero row scaling at each center.
+
+At every $\PP$ above a counted prime pair the rows at the centers
+\[
+        (z^{t-g},h(t-g)-s)\longrightarrow(z^t,ht),
+                         \qquad t,\ t-g\in T .
+\]
+The two additive coordinates differ by $hg+s=p$, while the
+toric ratios are $1+\lambda_1=Z^g$, $1+\lambda_2=\gamma^g$.
+Their differences from one have orders at least $A$ and one.
+The latter assertion uses $g_p\mid g$. All pairings run forward
+in $t$, and each target occurs once.
+
+For a target row put $u=D-\theta-A\mu_1-\mu_2$.
+Write $q'$ for the source additive coordinate. In the additive case
+expand
+\[
+ \binom j\theta(q'+p)^{j-\theta}
+   =\sum_{b\ge0}\binom{\theta+b}b p^b
+                \binom j{\theta+b}(q')^{j-\theta-b}.
+\]
+In the other case use only $b=0$. Expand the toric ratio by
+$\prod_{i=1}^2(1+\lambda_i)^{c_i}$ with indices $\nu_i$.
+Terms with $b+A\nu_1+\nu_2<u$ are integral linear combinations of
+source rows since $\binom{c_i}{\mu_i}\binom{c_i}{\nu_i}$ is an
+integral combination of binomial polynomials of indices at most
+$\mu_i+\nu_i$. Count pairs of subsets by the size of their union.
+The omitted terms have valuation at least $u$.
+Subtract the retained combinations of original source rows at all
+targets. This is a unit triangular operation. Targets account
+for at least $w_T(g)/2$ of the centers. The mean of $u$ at each
+target is asymptotic to $D/(3+e)$ by the centroid of the simplex.
+Hence the lower limit of the determinant order divided by $D$ times
+the row count is at least $w_T(g)/8$.
+
+At the remaining places the exponential cost per row, with the
+same normalization of heights as for (4), is $O(DWP)$.
+Indeed $c_1,n c_1+c_2$ have widths at most $2DP$ and $t\le2W$.
+Subtract each minimum using the product formula. The binomials
+in $c$ are integral, with shifted coordinates at most $2DP(n+1)$
+and $\mu_1+\mu_2\le D$. Their logarithmic cost is
+$O(D(\ell(n)+\log(1+P)))$ by the binomial bound.
+When $e=1$ the integral Taylor coefficients at $|q|\le6Y+1$
+cost $O(LD S_0)=O(DW\rho)$. The permutation cost is $o(D)$ per
+row as $D$ tends to infinity for fixed data. The normalized product
+formula now gives (8) since all $\PP$ above $p$ together carry
+weight $\log p$.
+\end{proof}
+
+\section{Summing the estimates}
+
+\begin{proof}[Proof of Theorem~\ref{block}]
+In the setting of Lemma~\ref{weighted} drop the condition $e_p\ge A$.
+For primes with $e_p>0$, (4) with $Q=p$ implies
+\[
+           e_p\ll \frac{g_p R}{\ell(Y)^2}
+                \le \frac{W R}{\ell(Y)^2}.
+\]
+Sum (8) up to this cutoff, using $\sum_{A\le x}A^{-1/3}\ll x^{2/3}$.
+This gives
+\[
+   \sum_p w_T(g)e_p\log p
+         \ll\frac{W^{4/3}J^{1/3}R^{2/3}+WR^2}{\ell(Y)}.          \tag{10}
+\]
+Take $T=[0,2W]\cap\Z$. For $1\le g\le W$ the weight is at least
+$1/2$ and $J\ll W$. Sum over both signs and $K\le h\le3Y$.
+Each prime with $h_p\ge K$ occurs at least for $h=h_p$.
+Using $\sum_{h\ge K}h^{-5/3}\ll K^{-2/3}$ and
+$\sum_{h\le3Y}h^{-1}\ll\ell(Y)$ gives (2).
+
+To prove (3) take $h=1$. For each sign truncate the progression
+to $Y<p\le2Y$ and translate by $-s$. Omit an empty result.
+Write the result as $a+qj$, $0\le j<N'\le N$, and choose
+\[
+   T=\{qi:0\le i<N'\}\cup\{a+qi:0\le i\le2N'-2\}.
+\]
+Then $T\subset[0,2W]$ and $w_T(a+qj)\ge1/3$, using differences
+$(a+q(i+j))-qi$ for $0\le i<N'$. The sum of three elements of
+$T$ has the form $ba+qk$ with $0\le b\le3$, $0\le k<6N'$.
+Thus $J\le24N'$ and (10) gives (3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Assume $H$ large. For $p\le H^{1/4}$, (4) gives the crude
+$e_p\ll p\ell(n)$, costing $O_\delta(H^{1/2}\log^2 H)$.
+For $p>H^{3/4}$ the product condition gives $g_p\le H^{3/8}$,
+so (7) bounds this part by $O_\delta(H^{3/4}/\log H)$.
+Cover the remaining range by $O(\log H)$ dyadic intervals
+$Y<p\le2Y$ with $H^{1/4}/2\le Y\le H^{3/4}$. Here $R\ll_\delta1$
+and $\ell(Y)\gg\log H$. Since $g_p\le(\lambda H/Y)^{3/2}$, we have
+\[
+      h_p\ge K=\max\left(1,\frac{Y^{5/2}}{2(\lambda H)^{3/2}}\right).
+\]
+Thus (2) costs $O_\delta(\lambda H/\log H+Y)$ per interval.
+Summing gives (1). For the maximum take $\lambda$ sufficiently
+small and fixed.
+\end{proof}
+
+For example, for $0\le\xi<1/15$, the primes up to $H^{3/5+\xi}$
+with $h_p\ge H^{5\xi/2+\eps}$ contribute $o(H)$ for each fixed
+$\eps>0$, since $g_p=(p-s_p)/h_p$. In this same range primes in
+any progression of length at most $H^{3/5-4\xi}$ also contribute
+$o(H)$. Indeed sum (3) geometrically above $H^{1/4}$ and use the
+same crude bound below. Consequently for any positive $D\le H^C$
+and any common integer $r$, the primes in that range with
+$\gcd(p-r,D)\ge H^{5\xi+\eps}$ contribute $o(H)$. Use one
+progression per qualifying divisor of $D$ with length at most
+$1+H^{3/5-4\xi-\eps}$. The bound for each saves a fixed power of
+$H$, and there are $H^{o(1)}$ divisors. For the latter assertion
+use $j+1\le q^{\tau j}$ for all $j\ge0$ at each prime $q\ge2^{1/\tau}$,
+and absorb the finite remaining primes in a constant, for each
+fixed $\tau>0$.
+
+\section{Removing small prime factors of the order}
+
+Write $U=\log H$ and suppose $H$ large. Define a completely
+multiplicative function $f$ by
+\[
+        f(q)=\max\{1,\min(q,U^{3/2}/\sqrt q)\}
+                       \quad(q\ \text{prime}).
+\]
+Thus $g/f(g)$ removes every prime power supported on primes up to $U$
+and discounts those between $U$ and $U^3$.
+
+\begin{theorem}\label{strip}
+If $H\ge n^\delta$ with $\delta>0$ fixed, then for every fixed
+$\eps>0$,
+\[
+   \sum_{\substack{p\mid M\\p(g_p/f(g_p))^{2/3}\le H^{1-\eps}}}
+                         k_p\log p=o(H).
+                                                                    \tag{11}
+\]
+\end{theorem}
+\begin{proof}
+Fix a sign $s$, $h=h_p$, and an integer $d\mid g_p$ for the
+primes counted in $Y<p\le2Y$. Write $W=3Y/h$ and $V=W/d$.
+We may suppose $V\ge1$. We claim that
+\[
+      \sum_{\substack{Y<p\le2Y,\ p\notin S\\ s_p=s,\ h_p=h,\ d\mid g_p}}
+                  e_p\log p\ll W^{5/3}d^{-2/3}R^2\ell(Y).         \tag{12}
+\]
+There are at most $V$ possible primes since $p=hdj+s$ with
+$1\le j\le V$. Thus the levels $1\le A<d$ together cost at most
+$W\ell(Y)$.
+
+For $A\ge d$ with $e_p\ge A$ at some such prime, the logarithmic
+weight at this level is
+\[
+                   \ll V(d\ell(Y)/A)^{1/3}+\ell(n).              \tag{13}
+\]
+Here are the changes in the proof of (8).
+Use $z=(Z,\gamma^d)$ and centers $(z^t,hdt-si)$ with
+$0\le t\le 2V$ integral and $i=0,1$, omitting the additive
+coordinate when $e=0$. Pair across $j=g_p/d$. The additive
+difference is $p$, and the toric ratios are $Z^j,\gamma^{g_p}$.
+At least half the indices $t$ have $t-j$ available as well.
+
+Use $\rho=(d\ell(Y)/A)^{1/3}$ and $P$ between $C\rho$ and $2C\rho$,
+with the same rule for $e,L$ using $V$ instead of $W$. Replace
+the second constraint of $\mathcal B$ by $|nc_1+d c_2|\le P$.
+The area is $4P^2/d$. We have
+\[
+    \rho^2 A/d\ge1,\qquad
+    L^e\rho^2 A/d\ge V/32,\qquad \rho A/d\ge1 .
+\]
+The projected width is $2P(|du-nv|+|v|)/d$. The weight $A$
+suffices when $u\ne0$, and otherwise use $A\ll n$ as before.
+Thus all projection and volume conditions hold for $C$ large,
+since here $|3T|\le 7V$. The coefficient widths now cost
+$O(DVP)$, and the shifted $c$-coordinates are still bounded
+by $2DP(n+1)$. The binomial cost involving $\log(1+P)$ is
+absorbed by $O(DV\rho)$. The same local argument proves (13).
+
+Use the cutoff $A\ll WR/\ell(Y)^2$ from (4). Summing (13) costs
+\[
+   \ll W^{5/3}d^{-2/3}R^{2/3}/\ell(Y)+WR^2/\ell(Y).
+\]
+This and the levels below $d$ give (12) since $d\le W$.
+
+In (11) it suffices to treat the dyadic intervals from
+$H^{1/4}/2$ to $H^{1-\eps}$, by the crude bound in the proof
+of (1) and $g_p/f(g_p)\ge1$. Here $R\ll_\delta1$.
+For each prime take $d$ to be the part of $g_p$ supported on
+primes up to $U^3$. Thus $f(g_p)=f(d)$ and
+\[
+    h_p\ge\max\left(1,\frac{Y^{5/2}}
+                    {2 f(d) H^{3(1-\eps)/2}}\right).
+\]
+Summing (12) over these $h_p$ and signs costs
+$O_\delta(H^{1-\eps}\ell(Y)(f(d)/d)^{2/3})$ for each $d$.
+
+It remains to sum over $d\le 2H$. For any fixed $0<\tau<1$ the
+sum of $(f(d)/d)^{2/3}$ is bounded by
+\[
+  (2H)^\tau\prod_{q\le U^3}
+          (1-q^{-\tau}(f(q)/q)^{2/3})^{-1}.
+\]
+The logarithm of the product is at most a constant depending on
+$\tau$ times
+\[
+       \sum_{q\le U}q^{-\tau}+U\sum_{q>U}q^{-1-\tau}
+                         \ll_\tau U^{1-\tau}.
+\]
+Take $\tau<\eps/2$ and sum over the $O(\log H)$ intervals.
+This proves (11).
+\end{proof}
+
+The same proof allows $f(g_p)$ in (11) to be replaced by any
+chosen divisor of $g_p$ from a common list of $H^{o(1)}$ integers.
+Use the chosen divisor as $d$ in (12), then sum with weight one.
+In particular one can remove $\gcd(g_p,B)$ for any one integer
+$1\le B\le H^C$ fixed across the primes.
+
+\section{A second prime after removing a large square}
+
+We finish with a separate elementary argument for
+$F_n=1+169\cdot841^n$. It does not require $H\ge n^\delta$ or
+the interpolation theorems. Put $D=\sfk(F_n)$, the squarefree
+part, so $F_n=D V^2$ for an integer $V$. Write $\Pi=\log D$.
+
+\begin{prop}\label{other}
+If $G,s$ are nonnegative integers with $G<(s+1)^2$, then
+\[
+           \prod_{\substack{q\mid D\\g_q\le G}}q
+                      \le \big(2(841\cdot169)^s\big)^G .          \tag{14}
+\]
+Here $q$ runs over primes and $g_2=1$. For large $\Pi$ some
+prime $q\mid D$ has both $q\gg\Pi$ and $g_q\gg\Pi^{2/3}$.
+\end{prop}
+\begin{proof}
+Fix $1\le L\le G$. Among the $(s+1)^2$ pairs $0\le i,j\le s$,
+two distinct pairs give the same $i+nj$ modulo $L$.
+Modulo every divisor $m$ of $F_n$ with $841^L\equiv1\bmod m$,
+\[
+   841^i(-169)^{s-j}\equiv841^{i+nj}(-169)^s\bmod m .
+\]
+Thus all such $m$ divide the difference of the two left sides.
+It is nonzero by unique factorization at $13$ and $29$ and has
+absolute value at most $2(841\cdot169)^s$. Multiply these bounds
+over $L$ to obtain (14). Take $s=\lfloor\sqrt G\rfloor$,
+$G=\lfloor c\Pi^{2/3}\rfloor$ for $c>0$ small enough. The logarithm
+in (14) is at most $\Pi/4$ for large $\Pi$. The primes below
+$c'\Pi$ also cost at most $\Pi/4$ for $c'$ small. Indeed
+$\sum_{q\le y}\log q\le 4y\log2$ for $y\ge1$ by summing
+$\prod_{j<q\le 2j}q\le\binom{2j}{j}\le 4^j$ for $j$ powers of two.
+This proves the claim.
+\end{proof}
+
+Suppose now that $p_0$ is a prime with $p_0^2\mid F_n$ and
+$p_0^4\ge29^{3n}$. Then $D\mid F_n/p_0^2\le170\cdot29^{n/2}<p_0$
+for large $n$. Thus the prime $q$ above is distinct from $p_0$
+and has odd exponent in the cofactor. For $r\ne n$, if $q\mid F_r$
+as well, then $g_q\mid |r-n|$ by division modulo $q$.
+By \cite[Theorem 1]{Kummer}, for any fixed $\nu<2\log2$ and large $n$,
+\[
+             \Pi\ge(\log n)\exp(\nu\log_3 n/\log_4 n),
+\]
+where $\log_i$ denotes the $i$-fold iterate. Thus both the prime
+and the distance to the next occurrence must grow, even for
+$n=227+256j$. This conclusion permits isolated exceptional primes.
+The lower bound for $\Pi$ is a written input to the growth claim.
+The finite inequality (14) is independent of it.
+
+\section*{Scope of verification}
+
+The Lean modules \texttt{OrderCovers} and \texttt{PrimeSumset} check
+partial summation, the size of the triple sumset, the paired steps,
+two local truncation bounds and the summation over $h$.
+The module \texttt{SquarefreeReturn} proves the common bound for
+one period and the prime existence consequence of (14) for any
+squarefree divisor exceeding its right side.
+The scripts \texttt{order\_covers.py} and \texttt{prime\_sumset.py}
+test integer examples, including lifted orders, split and inert
+primes, finite matrix ranks and exact local expansions.
+The interpolation, height estimates and asymptotic deductions are
+written proofs for review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Jets}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/7183c1ab5efb00383ee14d7bebef6fc62077e09c/papers/weighted-jets-and-orders.pdf}{\emph{Weighted jets and simultaneous orders of rational power products}},
+Research Note 30, 2026, Theorems 1 and 2, \S\S2--4.
+\bibitem{Mean}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/51cc142dd94e0786598f4344f11106d6b3f35c2a/papers/mean-power-products.pdf}{\emph{A mean bound for Fermat quotients of power products}},
+Research Note 32, 2026, Lemma 2 and \S4.
+\bibitem{Binary}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/f492f66e23c9ea09524c62dd683c050bfd36813b/papers/largest-prime-binary.pdf}{\emph{The contribution of large primes in binary recurrences}},
+Research Note 33, 2026, Theorem 1 and \S4.
+\bibitem{Kummer}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/3ad2a3e8db7a3692e9298a77fcbdef27684077c9/papers/kummer-roots-and-projective-congruences.pdf}{\emph{Kummer roots and projective congruences for squarefree parts}},
+Research Note 21, 2026, Theorem 1.
+\end{thebibliography}
+\end{document}
