@@ -1360,4 +1360,10 @@ PASS complementary divisibilities and nontrivial upper half cases 18374 6891
 PASS multiplicity triples and surviving equal indices 152525 8
 PASS full column rank tests 24 and one rank drop by one
 
-All 153 arithmetic checks passed.
+[sparse_congruences]
+PASS integer layer tests 147021
+PASS support translation averages 36
+PASS geometric expansions 1200
+PASS congruence tests 1008
+
+All 154 arithmetic checks passed.

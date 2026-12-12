@@ -192,6 +192,7 @@ globs = [
   "SquarefreeReturn",
   "MidpointIndex",
   "TwoDivisibilities",
+  "SparseCongruences",
   "FirstMirrorDigit",
   "MovingPrimeQuarter",
   "MovingQuarterBound",

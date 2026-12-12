@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Sparse congruences and approximation to square roots},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SPARSE CONGRUENCES AND SQUARE ROOTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 40 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Sparse congruences and approximation\\[3pt]to square roots}
+
+\begin{abstract}
+Let $mp^2=1+169\cdot29^{2n}$ and $p\ge29^{3n/4}$, allowing composite $p$. We bound products of common divisors of $A_i p-B_i$ and $C_i$, where all three entries are bounded sums of powers of $29$ with coefficients of small height. Under two coprimality hypotheses the product is at most $29^{n/2+o(n)}$ when $\prod_i |C_i|\le29^{n+o(n)}$. We also obtain a bound for rational approximation to $\sqrt m$. If $\sqrt m=29^{(\lambda+o(1))n}$ with $\lambda>0$, then every integer within $29^{(\lambda^2-\eps)n}$ of $\sqrt m$ needs a growing number of nonzero base-$29$ digits for each fixed $\eps>0$.
+\end{abstract}
+
+\section{Statement}
+
+Write $P=29^{n/8}$ and $u=\log P$ as $n\to\infty$ through any increasing sequence of positive integers. Let
+\[
+           F=1+169\cdot29^{2n},\qquad
+              p\in\Z,\qquad p^2\mid F,\qquad p\ge P^6.
+\]
+Put $x=29^n$, $U=13x$, $m=F/p^2$. Call an integer sequence sparse if it can be written as a sum of a bounded number of $c_j 29^{a_j}$ with $0\le a_j=O(n)$ integral and $c_j\in\Z$ of logarithmic height $o(n)$. All these data may vary.
+
+\begin{theorem}\label{main}
+Fix $h\ge1$. For $1\le i\le h$ take nonzero sparse integers $A_i,B_i,C_i$. Assume
+\[
+  \prod_i |C_i|\le P^{8+o(1)},\qquad
+  \gcd(A_i,B_i,C_i)\le P^{o(1)},\qquad
+  \gcd(C_i,C_j,A_i B_j-A_j B_i)\le P^{o(1)}\quad (i\ne j).
+\]
+
+Put $D_i=\gcd(A_i p-B_i,C_i)$, taken positive. Then
+\[
+             \prod_i D_i\le P^{4+o(1)}=29^{n/2+o(n)} .
+\]
+If $\log\sqrt m/\log x\to\lambda$ and $\lambda\notin\{0,1/5,1/4\}$ then the exponent $1/2$ can be replaced by $15/32$.
+\end{theorem}
+In particular the bound is $p^{2/3+o(1)}$. There is no smallness requirement on $A_i,B_i$ beyond the asserted sparse descriptions. For example $C_i=c29^j-d29^k+e$ is allowed with fixed integer coefficients and $0\le j,k\le n$ if $h=1$ and the other hypotheses hold. For fixed distinct nonzero rational shifts $B_i/A_i$ with fixed nonzero integer numerators and denominators, both gcd conditions are automatic. The proof uses the Subspace Theorem as in \cite[Lemmas 2--3]{Two} and gives no effective threshold.
+
+A sparse rational is a quotient of two sparse integers with nonzero denominator. For an absolute value $|\cdot|_v$ let
+\[
+  E_v(p,R)=\log^+\frac{|p|_v}{|p-R|_v},\qquad \log^+ z=\max(0,\log z),
+\]
+with value $+\infty$ when $p=R$. Take $|29|_{29}=1/29$.
+
+\begin{theorem}\label{edges}
+For any two sparse rationals $R_\infty,R_{29}$, write $\lambda_n=\log\sqrt m/\log x$. Then
+\[
+  E_\infty(p,R_\infty)+E_{29}(p,R_{29})
+               \le\big(\lambda_n(1-\lambda_n)+o(1)\big)\log x.
+\]
+For every sparse rational $R$ this implies
+\[
+        |\sqrt m-R|\ge x^{\lambda_n^2-o(1)} .
+\]
+\end{theorem}
+
+Consequently if $\lambda_n\to\lambda>0$, even the nearest integers on either side of $\sqrt m$ cannot have a bounded number of nonzero digits. This applies to the squarefree part $m$ when we take $p$ maximal and $p\ge x^{3/4}$. It also applies without a bound on the number of prime factors of $m$. For $\lambda_n\to0$ the displayed bound permits distances of order one. Both theorems leave open finiteness of the large square divisors.
+
+\section{Setup}
+
+We prove the two bounds together, allowing $h=0$ for the second alone. Pass to subsequences so every required limit exists. Include the data for $R_\infty,R_{29}$, using zero if no approximation is required. Put $\lambda=\lim\lambda_n$ and write
+\[
+ \frac{\log p}{u}\to s,\quad
+ \frac{\log |C_i|}{u}\to q_i,\quad
+ \frac{\log D_i}{u}\to w_i,\qquad
+ q=\sum_i q_i\le8,\quad w=\sum_i w_i .
+\]
+Thus $6\le s=8(1-\lambda)\le8$, $w_i\le q_i$. Separate the contributions at $29$ by writing
+\[
+ \ell_i=\lim v_{29}(C_i)\log(29)/u,\qquad \mu_i=\lim v_{29}(D_i)\log(29)/u.
+\]
+Put $q_i'=q_i-\ell_i$, $w_i'=w_i-\mu_i$.
+Whenever $q_i'=0$ also $w_i'=0$, and we use $0^2/0=0$.
+
+For all powers $29^a$ in the data, including $29^n$, take simultaneous limits of $\log(29^a)/u$. The additive group generated by these limits is free abelian of finite rank $t$. Choose a basis starting with $8/k$ for a positive integer $k$ by taking the primitive direction of $8$. For $n=km_0+n_0$ with $n_0$ fixed along a subsequence take $X_1=29^{m_0}$ and lift each remaining basis vector to a sequence $X_j$ of integral powers of $29$ by expressing the vector as an integer combination of the limits.
+
+Every original power is a Laurent monomial in $\mathbf X=(X_1,\ldots,X_t)$ times a rational of logarithmic height $o(u)$. Let $E$ be the field generated over $\Q$ by these small factors and the coefficients in the sparse descriptions. As in \cite[Section 2]{Two}, stabilize all polynomial identities among this finite list, $\mathbf X$, $p$, the $D_i$ and their $29$-parts by diagonal extraction. We may include the outside-$29$ denominators of the ratios used below, setting a denominator equal to one for a zero ratio. This gives a field of sequences modulo eventual equality, with all fixed elements of $E$ of logarithmic height $o(u)$. A monomial $\mathbf X^\nu$ has weight $\theta(\nu)=\lim\log|\mathbf X^\nu|/u$ and $29$-adic weight $-\theta(\nu)$. Distinct monomials have distinct weights, so they are independent over $E$ by the largest term at infinity.
+
+Let $R=E[\mathbf X^{\pm1}]$, $K=\operatorname{Frac} R$. For nonzero $f\in R$ write $\theta_+(f),\theta_-(f)$ for the maximum and minimum weight in its support and $W(f)=\theta_+(f)-\theta_-(f)$. Each is additive under multiplication. Distinct weights give
+\[
+  \log |f|/u\to\theta_+(f),\qquad
+                  -\log |f|_{29}/u\to\theta_-(f).
+\]
+In particular $W(C_i)=q_i'$ and $W(F)=16$. The only elements of width zero are units. Moreover $F$ is irreducible in $R$ by the reciprocal Eisenstein argument of \cite[Section 4]{Two}. Indeed $\Q$ is algebraically closed in $E$, since a sequence of rationals satisfying a nonzero polynomial over $\Q$ takes only finitely many values and stabilization forces a fixed value. Thus a monic polynomial over $\Q$ retains its irreducibility over $E$ whenever irreducible over $\Q$, since each coefficient of a monic factor is algebraic.
+
+Every formal common divisor of several nonzero Laurent polynomials contributes at least its width to the logarithm of the numerical gcd outside $29$, divided by $u$, up to $o(1)$, assuming the evaluated polynomials are integral. Indeed clear all coefficient denominators of the divisor and quotients by a common integer of logarithmic size $o(u)$. The resulting divisor is in $\Z[1/29]$ and has outside-$29$ part of logarithmic size $(W+o(1))u$ for its width $W$. Therefore the gcd conditions imply the corresponding formal coprimality in $R$, omitting any zero entry in a gcd.
+
+We recall the two facts we use from \cite{Two}, valid with any number of variables. For a finite-dimensional $E$-space of sequences of logarithmic heights $O(u)$, assume a fixed basis is divisible outside $29$ by the same positive integer of logarithmic size $(g+o(1))u$ prime to $29$, after common nonzero clearing of height $o(u)$. If, separately at infinity and $29$, we have bases of the space with upper bounds $(c_{vj}+o(1))u$ on local log absolute values, then
+\[
+           g\dim_E V\le\sum_{v,j} c_{vj}.                       \tag{1}
+\]
+For an algebraic sequence $y\ne0$ of degree $N$ over $K$ and logarithmic height $O(u)$, if its reduced denominator outside $29$ has logarithm $(\alpha+o(1))u$, the leading coefficient of its primitive minimal polynomial in $R[Z]$ has width at most $N\alpha$. When $y$ is integral the polynomial is monic after multiplication by a unit. If $\log |y|/u\le a+o(1)$ and $-\log |y|_{29}/u\ge b+o(1)$, its nonzero coefficients $f_j$ then satisfy
+\[
+               (N-j)b\le\theta_-(f_j)\le\theta_+(f_j)
+                                      \le(N-j)a.               \tag{2}
+\]
+The proofs in \cite{Two} count translations of fixed supports into boxes and use independent sequences over $\Q$. They require no restriction on the finite number of generators of $E$ or on $t$.
+
+Conversely, formal coprimality of two elements $f,g\in R$ evaluating to integers implies their numerical gcd outside $29$ is $P^{o(1)}$. Consider Laurent polynomials supported in the integer box $[0,M]^t$. In that box take the sum of the subspaces of multiples of $f$ and $g$. Their intersection consists of the multiples of $fg$. For $M$ large the dimension of the multiples of $f$ is $\prod_j(M+1-w_j(f))$, where $w_j$ denotes the difference of the extreme exponents in coordinate $j$. This follows by translation since coordinate extrema add on products. Inclusion-exclusion and $w_j(fg)=w_j(f)+w_j(g)$ give codimension $O(M^{t-2})$, zero for $t=1$. At both places separately reduce a basis in decreasing order of local weight. The sum of both weights for all monomials is zero. Omitting the nonpivot positions increases it by at most $O(M^{t-1})$. Apply (1) with the numerical gcd outside $29$, clearing small coefficient denominators. A positive limiting normalized logarithm along a subsequence would contribute order $M^t$ on the left, which is impossible for large $M$.
+
+\section{A count for arbitrary supports}
+
+Suppose first that $p$ is transcendental over $K$. Fix a positive integer $N$, and integers $L,J_i$ between zero and $N$. Put $\delta=8/k$ and $H=M^2$ for a large positive integer $M$. Use the exponent set
+\[
+  \mathcal A=\{\nu\in\Z^t:\ v\le\theta(\nu)<v+M,\quad
+                       0\le\nu_j<H\ (2\le j\le t)\}
+\]
+where $v\in[0,\delta)$ will be chosen. Write $V_M=|\mathcal A|=(M/\delta+O(1))H^{t-1}$ uniformly in $v$. Take the space with basis $\mathbf X^\nu Z^j$ for $\nu\in\mathcal A$, $0\le j<N$. It still has dimension $NV_M$ at $Z=p$.
+For a member $f(Z)$ of this space impose
+\begin{align*}
+ F^{\lceil(L-j)_+/2\rceil}&\mid[Z^j]f(Z),\\
+ C_i^{(J_i-j)_+}&\mid [Z^j]\big(A_i^{N-1}f((Z+B_i)/A_i)\big)
+                                      \qquad(1\le i\le h).
+\end{align*}
+These are divisibilities in $R$. Write $D_i'$ for the outside-$29$ part of $D_i$. At $Z=p$ they imply divisibility outside $29$ by
+\[
+                   p^L\prod_i (D_i')^{J_i}
+\]
+on a fixed basis, after nonzero clearing of logarithmic height $o(u)$. Indeed $p^2\mid F$, and $D_i'$ divides both $C_i$ and $A_i p-B_i$. A factor $A_i^{N-1}$ can be removed at cost $o(u)$ since $\gcd(A_i,D_i)\le P^{o(1)}$. Similarly $\gcd(D_i,D_j)\le P^{o(1)}$ for $i\ne j$. Finally $\gcd(p,D_i)$ is $P^{o(1)}$ because $F,C_i$ are formally coprime by their widths and the irreducibility of $F$, and $29\nmid p$.
+
+Let $r_M$ be the codimension imposed. One can choose $v$ for each $M$ so that
+\[
+  \limsup_{M\to\infty}\frac{M r_M}{V_M}
+     \le\sum_{j=0}^{N-1}\left(16\lceil(L-j)_+/2\rceil+
+                        \sum_i q_i'(J_i-j)_+\right).           \tag{3}
+\]
+To see this consider any one condition modulo $G\in R$, equal to one of the displayed powers. Its input has support in $\mathcal A$ enlarged on every side of each defining interval by a fixed constant, independent of $M,v$. This follows since only a finite number of fixed support translations are involved. Let the enlarged weight interval have length $M'$ and the other intervals length $H'$. The dimension lost is at most the dimension on this enlarged set minus the number of translations of the support of $G$ fitting inside, since the corresponding multiples are independent. Average over $v$ uniformly in $[0,\delta)$. For every fixed tuple of transverse exponents, the expected number of first exponents in any such translated weight interval equals its length divided by $\delta$. Hence the expected loss is at most
+\[
+ \frac{M'}{\delta}(H')^{t-1}
+  -\frac{M'-W(G)}{\delta}\prod_{j=2}^t(H'-w_j(G))
+  =\left(\frac{W(G)}{\delta}+o(1)\right)H^{t-1},
+\]
+using integer enlargements in the transverse directions and $M/H\to0$. Summing these bounds and choosing a translate no worse than the average proves (3).
+
+\section{Approximation at both places}
+
+Let $e_v=\lim E_v(p,R_v)/u$, allowing infinite limits initially. At most one $\mu_i$ is positive by the pairwise gcd condition. Put $\mu=\sum_i\mu_i$. If $\mu>0$, the corresponding $A_i$ satisfies $v_{29}(A_i)\log(29)=o(u)$ by $\gcd(A_i,D_i)\le P^{o(1)}$. Thus $B_i/A_i$ gives a second rational approximation to $p$ at $29$ of normalized depth at least $\mu$. At each place use the better target, passing to a subsequence if necessary. We may take any finite
+\[
+  0\le d_\infty\le e_\infty,\qquad
+  0\le d_{29}\le\max(e_{29},\mu).
+\]
+
+Each target with $d_v>0$ can be replaced by a fixed Laurent polynomial $T_v\in R$ so that
+\[
+     \log|p-T_v|_v\le(\sigma_v-d_v+o(1))u,
+          \qquad \sigma_\infty=s,\quad \sigma_{29}=0.
+\]
+Indeed, in a presentation $B/A$ the target has limiting local weight $\sigma_v$ because the relative error tends to zero. Divide $A$ and $B$ by the unique highest local weight term of $A$, using local weights $\theta$ at infinity and $-\theta$ at $29$. Now the denominator is $1+A_*$ with $A_*$ of strictly negative local weight or zero. Truncate the geometric series of its inverse at a fixed order giving relative saving greater than $d_v$. For $d_v=0$ take $T_v=0$.
+
+At each place use $\mathbf X^\nu(Z-T_v)^j$ whenever its expansion stays in the original set, leaving $\mathbf X^\nu Z^j$ elsewhere. This is a basis by triangularity in $j$. For each $j$ at most $O(H^{t-1}+MH^{t-2})=o(V_M)$ terms are left unchanged due to boundaries since $T_v,N$ are fixed. At $Z=p$ the shifted terms have upper weights
+\[
+    \theta(\nu)+j(s-d_\infty)\quad\text{or}\quad
+            -\theta(\nu)-jd_{29},
+\]
+respectively. The unchanged terms have the same bounds with $d_v=0$.
+
+At each place separately reduce a basis of the constrained space in decreasing order of these upper weights. The weights of its elements are bounded above by those of the corresponding pivot positions. The loss from the omitted positions is at most $(M+O(1))r_M$. Thus (1) gives
+\[
+  (NV_M-r_M)\left(sL+\sum_i w_i'J_i\right)
+  \le V_M(s-d_\infty-d_{29})N(N-1)/2+o(V_M)+(M+O(1))r_M .
+\]
+Divide by $V_M$ and use (3) as $M\to\infty$. Next take $L=\lfloor Ns/8\rfloor$ and $J_i=\lfloor N w_i'/q_i'\rfloor$, using zero for $0/0$. Divide by $N^2$ and let $N\to\infty$, obtaining
+\[
+         s^2/8+d_\infty+d_{29}+\sum_i (w_i')^2/q_i'\le s .
+\]
+In particular the limits $e_v$ are finite and
+\[
+ e_\infty+\max(e_{29},\mu)+\sum_i(w_i')^2/q_i'
+                                      \le s(1-s/8).             \tag{4}
+\]
+Since $\mu_i\le\ell_i$, Cauchy--Schwarz gives
+\[
+              \frac{w^2}{q}
+         \le\sum_i \left(\frac{(w_i')^2}{q_i'}+
+                           \frac{\mu_i^2}{\ell_i}\right)
+         \le s(1-s/8)\le 3/2.
+\]
+It follows that $w^2\le12$ and $w<15/4$. Also $s(1-s/8)=8\lambda(1-\lambda)$, giving the first assertion of Theorem~\ref{edges} in this case.
+
+\section{The algebraic case}
+
+Suppose instead $p$ has degree $N$ over $K$, and let $f(Z)=\sum_{j=0}^N f_j Z^j$ be its monic minimal polynomial with coefficients in $R$ by (2). Apply (2) also to $m=F/p^2$, which is integral over $R$. The norm widths with respect to $K(p)/K$ satisfy
+\[
+       W(\operatorname{Norm}p)\le Ns,\qquad
+       W(\operatorname{Norm}m)\le N(16-2s),
+\]
+using the constant terms and for $m$ raising the norm from $K(m)$ to the appropriate power. Both inequalities are equalities since $p^2m=F$. Hence $f_0$ is a unit times $F^r$, with $r=Ns/16$ a positive integer by irreducibility. In particular $N\ge2$.
+
+At each irreducible $G$ of $R$ extend $\ord_G$ to a splitting field, normalized by $\ord_G(G)=1$. All roots $y_\ell$ are integral at every such valuation. At $F$, their orders $a_\ell$ satisfy
+\[
+           0\le a_\ell\le 1/2,\qquad \sum_\ell a_\ell=r
+\]
+since $F/y_\ell^2$ is integral. Thus $f_1=0$. Otherwise $\ord_F f_1\ge r-1/2$, hence $\ord_F f_1\ge r$ by integrality, contradicting $W(f_1)\le(N-1)s$.
+Moreover
+\[
+  \ord_F(\operatorname{disc} f)\ge\sum_{\ell\ne j}\min(a_\ell,a_j)
+         \ge 2r^2-r,
+\]
+using $\min(a_\ell,a_j)\ge2a_\ell a_j$ and removing the diagonal.
+
+In this case there is no nonzero approximation exponent at either place. For any sparse rational $B/A\in K$ with $A,B\ne0$, assume $E_v(p,B/A)/u$ has a positive limit. At this place write $h_v=\theta_+$ for infinity or $h_v=-\theta_-$ at $29$. We must have $h_v(B)=h_v(A)+\sigma_v$. The integer sequence $z=A p-B$ has degree $N$ since $p$ does and $A,B\in K$. It is nonzero since $N\ge2$. Its local weight admits a strictly smaller upper bound than $h_v(B)$. Write $g$ for its monic minimal polynomial, so
+\[
+                     g(AZ-B)=A^N f(Z).
+\]
+By (2) each nonleading coefficient $g_i$ either vanishes or has $h_v(g_i)<(N-i)h_v(B)$. The coefficient of $Z$ on the left has a unique contribution of largest weight, $NA(-B)^{N-1}$, whereas on the right it is zero by $f_1=0$. This is impossible. A zero target always has zero saving. Thus $e_\infty=e_{29}=\mu=0$, using the ratios $B_i/A_i$ as well. In particular $w_i'=w_i$.
+
+Let $G^{e}\Vert C_i$ mean $G$ irreducible with $e=\ord_G(C_i)>0$, taking representatives up to units. Put
+\[
+   \beta_{i,G}=\sum_\ell
+           \min(1,\ord_G(A_i y_\ell-B_i)/e).
+\]
+We have
+\[
+             \sum_{G^e\Vert C_i} e W(G)\beta_{i,G}
+                      \ge N w_i.                              \tag{5}
+\]
+
+Indeed
+\[
+  A_i^N f((C_iZ+B_i)/A_i)=\prod_\ell(C_iZ+B_i-A_i y_\ell).
+\]
+Its content in $R$ divides $C_i^N$ and has order $e\beta_{i,G}$ at $G$, since minimum coefficient order is additive on products. Upon removing content we have the primitive minimal polynomial of $(A_i p-B_i)/C_i$. Its leading coefficient has width at most $N(q_i'-w_i)$ by the denominator estimate preceding (2), and before removing content this width is $Nq_i'$. This proves (5).
+
+Fix $G$ dividing at least one $C_i$. At this valuation all pairs of roots contributing to the following estimates for different $i$ are disjoint. Indeed a root with $\ord_G(A_i y_\ell-B_i)>0$ requires $G\nmid A_i$ by formal coprimality. If also $G\mid C_j$ and $\ord_G(A_j y_\ell-B_j)>0$, then $G$ divides $A_iB_j-A_jB_i$, excluded by the other gcd condition.
+
+For $0<x\le1$ let $n_{i,G}(x)$ count the roots with $\ord_G(A_i y_\ell-B_i)\ge ex$. Its integral over this interval is $\beta_{i,G}$. Two roots counted at $x$ have difference of order at least $ex$. Thus
+\[
+  \ord_G(\operatorname{disc} f)\ge
+       \sum_{i:G^e\Vert C_i} e \int_0^1 n_{i,G}(x)(n_{i,G}(x)-1)\,dx .
+\]
+Here the multiplicity $e$ depends on $i$. There is no overlap with $F$. As before $W(\operatorname{disc} f)\le sN(N-1)$ by homogeneity in coefficient weights $N-j$. Consequently
+\[
+ \sum_i\sum_{G^e\Vert C_i} e W(G)
+       \int_0^1 n_{i,G}(n_{i,G}-1)
+                   \le N^2 s(1-s/8),                           \tag{6}
+\]
+after subtracting $16(2r^2-r)$.
+
+Instead of treating small degrees separately, take the following lower bound at the integer $r$ from the norm identity. For every integer $b\ge0$,
+\[
+ b(b-1)\ge 2rb-r(r+1)
+\]
+because $(b-r)(b-r-1)\ge0$. Since $\sum_{i,G}e W(G)=\sum_i q_i'\le q$, (5) and (6) give
+\[
+  2rNw-qr(r+1)\le16r(N-2r),\qquad
+  w\le 4-4\,\frac{3r-N-1}{N}.                               \tag{7}
+\]
+Here we used $s=16r/N$ and $q\le8$. As $3r\ge9N/8>N$, the last fraction is nonnegative. This proves $w\le4$.
+
+If $w>15/4$, we have $0\le 3r-N-1<N/16$. The lower bound $3r\ge9N/8$ now gives $N<16$, forcing $3r=N+1$. Together with $3N/8\le r\le N/2$ this gives
+\[
+   (N,r)\in\{(2,1),(5,2),(8,3)\},
+   \qquad \lambda=1-2r/N\in\{0,1/5,1/4\}.
+\]
+In each such case $w=4$ also requires $q=8$. In the transcendental case $w<15/4$ already holds. The bounds apply to every subsequence of limits, proving Theorem~\ref{main} and the assertion about the two places in Theorem~\ref{edges}.
+
+\section{Distance from the square root}
+
+For a sparse rational $R$ we may restrict to $|R-\sqrt m|<\sqrt m/2$. Apply the bound at infinity to the sparse rational $U/R$. Since $\sqrt m=\sqrt{U^2+1}/p$ and $R\asymp\sqrt m$,
+\[
+ x^{-\lambda_n(1-\lambda_n)-o(1)}
+       \le\left|1-\frac{U}{pR}\right|
+       \le 2\,\frac{|\sqrt m-R|}{\sqrt m}+O(x^{-2}).
+\]
+The error is negligible since $0\le\lambda_n\le 1/4+o(1)$. Multiplying by $\sqrt m=x^{\lambda_n}$ proves the remaining bound in Theorem~\ref{edges}. Any bounded number of nonzero base-$29$ digits for integers of size $O(\sqrt m)$ would give a sparse sequence on a subsequence. This proves the assertion about all integers in the interval in the abstract. \qed
+
+\section*{Scope of verification}
+
+The file \texttt{SparseCongruences.lean} proves the integer layer inequality, the scalar bounds and the equality and near-equality cases in (7), along with the exponent comparison in the final step. The script \texttt{sparse\_congruences.py} tests the dimension counts, the local expansions and the multiplicity constraints by exact arithmetic. The two main theorems are written arguments and rely on the Subspace Theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Two}
+M.~Lenarciak, \href{https://github.com/mlenarciak/abc/blob/77659a201f0ec76f1d98ca8ef8a011bd4b41d3d1/papers/two-divisibilities.pdf}{Two divisibilities at moving square divisors}, Research Note 39, Sections 2--4.
+\end{thebibliography}
+\end{document}

@@ -86,7 +86,8 @@ def main():
                  "neighbor_orders",
                  "order_covers",
                  "prime_sumset",
-                 "midpoint_index", "two_divisibilities")
+                 "midpoint_index", "two_divisibilities",
+                 "sparse_congruences")
 
     def run_python(name):
         result = subprocess.run([sys.executable, "-B", str(directory / f"{name}.py")],
