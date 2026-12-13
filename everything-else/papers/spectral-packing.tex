@@ -1,0 +1,1952 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\definecolor{navy}{HTML}{143953}
+\definecolor{teal}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=navy,urlcolor=teal,citecolor=navy,
+pdftitle={Spectral projections for packing cross-polytopes},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{navy} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{navy} SPECTRAL PROJECTIONS AND PACKING}
+\fancyfoot[L]{\footnotesize\itshape\color{teal} stay kind, stay humble, stay curious. its a brave new world.}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{navy}\LARGE Spectral projections for packing cross-polytopes\par}
+\vspace{8pt}
+{\large Max Lenarciak\par}
+{\small 13 December 2026\quad\textperiodcentered\quad dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\end{center}
+\begin{abstract}
+Let $\Delta_n$ be the supremal upper density for translative
+packings of the unit ball of $\ell_1^n$.  We obtain
+$\limsup\Delta_n^{1/n}<0.6802167$.
+We project simultaneously onto subspaces controlling the colour
+counts and the operators changing one colour to another.
+This gives a finite code estimate with an entropy gain for mixed
+letters.
+We identify the optimal path gain with the sharp constant of a
+matrix Fourier entropy inequality on the line.  A trigonometric
+polynomial of degree $36$ with $64$ rows gives the stated
+packing estimate.  The Fourier constant strictly increases with
+matrix size and tensorizes exactly.  A scalar analytic multiplier
+on a strip places it strictly below $2/\pi$ in every dimension
+and gives $0.07849108<\Gamma_*<0.0787072$ for the path gain.
+The numerical certificates use exact arithmetic.
+Bright's lattice construction then gives infinitely
+many primitive triples $a+b=c$ with
+$\log(c/\operatorname{rad}(abc))>
+6.85885\sqrt{\log c}/\log\log c$.
+\end{abstract}
+
+\paragraph{Context.}
+The binary rate bound of
+\href{https://arxiv.org/pdf/2608.09347\#page=4}{Alrabiah and
+Guruswami, Theorem~1}, and the constant-composition extension by
+\href{https://arxiv.org/pdf/2611.10827\#page=8}{Akhiiarov,
+Boyvalenkov, Cherkashin and Raigorodskii, Theorem~3.2},
+motivate applying matrix states to packing. Here we prove
+the requisite code estimate directly, using collective colour
+operators and an additive distance. We include the state,
+packing and lattice calculations. The arithmetic result gives
+lower bounds on exceptionally large ratios of height to radical.
+The companion paper \emph{Counting exceptional abc triples} gives
+counts, distinct heights and variants with a prescribed divisor.
+For a dimension-uniform remainder and the arithmetic endpoint see
+\emph{Airy functions and exceptional abc triples}.
+We make no claim of optimality or bibliographic priority.
+
+\paragraph{Verification.}
+Both certificates and checkers are in
+\texttt{scripts/spectral-packing}. Section~\ref{circ:main} uses a
+$64$-row Fourier field for a lower bound on the path gain.
+Section~\ref{jump:main} uses $96$ scalar modes for an upper bound.
+These dimensions describe separate computations.
+
+
+
+\section{A spectral projection for mixed letters}
+\label{qproj:chapter}
+\begingroup
+This finite-dimensional argument controls off-diagonal changes
+of colour together with the ordinary colour counts.  A second
+projection, depending on the word, supplies many eigenvectors
+when the letters have positive entropy.  The Hilbert space of
+the original letters may be infinite-dimensional.
+
+\subsection{Data}
+Let $\Phi(v)$ be a vector in a real Hilbert space and
+$\rho(v)$ a real positive semidefinite $q\times q$ matrix with
+trace one, determined by the letter $v$.  Suppose $\mathbb E\rho(v)$
+is diagonal with strictly positive diagonal vector $p$.
+Write $H$ for Shannon entropy of a probability vector, or of
+the eigenvalues in the case of such a matrix, using $0\log0=0$.
+Put $h_*=\mathbb E H(\rho(v))$.
+
+Choose any symmetric array $B_{cd}=B_{dc}$ of Hilbert-space
+vectors.  Assume the functions $F_{cd}(v)=
+\langle B_{cd},\Phi(v)\rangle$ are bounded.  Write
+\[
+ U=\sum_{c,d}\mathbb E\,\rho_{cd}(v)F_{cd}(v),
+ \qquad
+ V=\sum_{c,d}\sqrt{p_cp_d}\|B_{cd}\|^2
+\]
+and suppose $U,V>0$.  A word $x$ of length $n$ is typical
+when the empirical versions of $U$, $h_*$ and every entry of
+$\mathbb E\rho(v)$ are within $n^{-1/4}$ of the indicated
+expectations.  Set
+\[
+ T(x,y)=\frac1n\sum_{i=1}^n\langle\Phi(x_i),\Phi(y_i)\rangle .
+\]
+
+\begin{theorem}\label{qproj:finite}
+Fix $D_0<\infty$ and $\delta>0$.  A finite collection $C$ of
+typical words satisfying $T(x,x)\le D_0$ and
+$T(x,y)\le U^2/V-\delta$ at distinct members has
+\[
+              |C|\le \exp\big(n(H(p)-h_*+o(1))\big).
+\]
+The bound is uniform over these collections.
+\end{theorem}
+
+For example, choose
+$B_{cd}=(p_cp_d)^{-1/2}\mathbb E[\rho_{cd}(v)\Phi(v)]$
+when these means exist and the resulting $F_{cd}$ are bounded.
+Then
+\[
+ U=V=\sum_{c,d}\frac{\|\mathbb E[\rho_{cd}(v)\Phi(v)]\|^2}
+                       {\sqrt{p_cp_d}} .
+\]
+Neither orthogonality between different $B_{cd}$ nor
+nonsingularity of any empirical density matrix is required.
+
+\subsection{The projection}
+Write $\mathcal V=(\mathbb R^q)^{\otimes n}$ with its orthonormal
+basis indexed by all colour words.  For a $q\times q$ matrix $A$
+write $A^{(i)}$ for its action on the $i$th factor.  With the
+usual matrix units set
+\[
+ J_{dc}=\frac1n\sum_i E_{dc}^{(i)},\quad
+ L_{dc}=J_{dc}-p_c{\bf1}_{c=d}I,\qquad
+ Q=\sum_{c,d}L_{dc}^{\mathsf T}L_{dc}.
+\]
+Choose $\eta=n^{-1/8}$ and let $P$ be the orthogonal spectral
+projection of $Q$ onto eigenvalues at most $\eta^2$.
+Each $L_{dc}^{\mathsf T}L_{dc}$ preserves the subspaces of
+fixed colour counts.  This holds for $c\ne d$ because changing
+$c$ to $d$ and then $d$ to $c$ preserves counts, even at
+different positions.  For $c=d$ the operator is diagonal.
+Hence $P$ preserves these subspaces and commutes with every
+diagonal operator constant on them.
+
+If the frequency of $c$ in a colour word is $a_c$, then
+$L_{cc}^{\mathsf T}L_{cc}$ acts by $(a_c-p_c)^2$ on the
+associated count subspace.  Thus the image of $P$ is supported
+on words with $|a_c-p_c|\le\eta$ for every $c$.  Under independent
+sampling with probabilities $p_c$ each such word has probability
+at least
+$\exp(-n(H(p)+\eta\sum_c|\log p_c|))$.  In particular
+\[
+ \operatorname{rank}P\le\exp(n(H(p)+o(1))),\qquad
+ \|L_{dc}P\|\le\eta.                                       \tag{Q1}
+\]
+The second inequality follows from
+$L_{dc}^{\mathsf T}L_{dc}\preceq Q$.
+
+For a typical word put $D_x=\bigotimes_i\rho(x_i)$.
+Factoring the trace on different sites gives
+\[
+ \operatorname{tr}(D_x L_{dc}^{\mathsf T}L_{dc})
+ =\left(\frac1n\sum_i \rho_{cd}(x_i)-p_c{\bf1}_{c=d}\right)^2
+ +\frac1{n^2}\sum_i
+      \big(\rho_{cc}(x_i)-\rho_{cd}(x_i)^2\big).
+\]
+Consequently
+\[
+ \operatorname{tr}(D_x(I-P))\le
+ \eta^{-2}\operatorname{tr}(D_x Q)
+ \le q^2\eta^{-2}(n^{-1/2}+n^{-1})=o(1).                   \tag{Q2}
+\]
+All error terms are uniform in the word.
+
+\section{A common contraction}
+Define an operator $C_0$ from $n$ copies of the letter Hilbert
+space tensored with $\mathcal V$ into $\mathcal V$ by
+\[
+ C_0(b)=\frac1{\sqrt n}\sum_{i,c,d}
+     (p_c/p_d)^{1/4} E_{dc}^{(i)}
+     \langle B_{cd},b_i\rangle ,
+\]
+where the inner product acts on the letter factor.
+Matrix multiplication, using
+$E_{dc}E_{c'd'}={\bf1}_{c=c'}E_{dd'}$, gives
+\[
+ C_0 C_0^{\mathsf T}
+ =\sum_{d,d'} G_{dd'}J_{dd'},\qquad
+ G_{dd'}=\sum_c
+     \frac{\sqrt{p_c}}{(p_dp_{d'})^{1/4}}
+               \langle B_{cd},B_{cd'}\rangle .
+\]
+In particular $\sum_d p_d G_{dd}=V$.  From (Q1),
+\[
+ \|P C_0\|^2\le V+\eta\sum_{d,d'}|G_{dd'}|=:V_n .
+\]
+Thus $C_*=P C_0/\sqrt{V_n}$ is a contraction common to all
+words.
+
+Let $\ell_x=(\Phi(x_i))_i/\sqrt n$ and
+$S_{zz}=\prod_i p_{z_i}^{-1/4}$.  The latter commutes with $P$.
+Multiplication by $S$ before applying $C_0$ cancels the colour
+factors upon multiplication by $S^{-1}$ afterwards.  Explicitly,
+\[
+ S^{-1} C_0(\ell_x\otimes S h)=A_x h,\qquad
+ A_x=\frac1n\sum_{i,c,d} F_{cd}(x_i)E_{dc}^{(i)}.
+\]
+The matrix $A_x$ is symmetric with operator norm bounded by $\sum_{c,d}\sup_v|F_{cd}(v)|$.
+By typicality $\operatorname{tr}(D_x A_x)=U+o(1)$.
+Also
+\[
+ |\operatorname{tr}(D_x(A_x-P A_x P))|
+     \le 2\|A_x\|\,\sqrt{\operatorname{tr}(D_x(I-P))}.
+\]
+This follows by applying Cauchy--Schwarz to
+$(I-P)A_x+P A_x(I-P)$ in the state $D_x$.
+Thus $\operatorname{tr}(D_x P A_x P)\ge U-o(1)$.
+
+\section{Counting useful eigenvectors}
+Fix $0<\epsilon<U$ small enough that
+$(U-\epsilon)^2/V>U^2/V-\delta/4$.
+Let $R_x$ be the orthogonal spectral projection of $P A_x P$
+onto eigenvalues at least $U-\epsilon$.
+The trace bound and the uniform upper bound for $\|A_x\|$ show
+that $\operatorname{tr}(D_x R_x)$ is bounded below by a strictly
+positive constant for all sufficiently large $n$.
+
+To convert this mass into dimension, sample one eigenvalue of
+each $\rho(x_i)$ independently, weighting it by the eigenvalue
+itself and counting multiplicities.  The negative log of the
+product has mean $\sum_i H(\rho(x_i))$ and variance at most
+$4qn/e^2$, since $a\log^2a\le 4/e^2$ for $0<a\le1$.
+Zero eigenvalues receive no weight.
+By Chebyshev and typicality, the sum of the eigenvalues of
+$D_x$ exceeding $\exp(-n(h_*-2n^{-1/4}))$ is $o(1)$.
+Therefore, with $r_x=\operatorname{rank}R_x$,
+\[
+  \operatorname{tr}(D_x R_x)
+     \le o(1)+r_x\exp(-n(h_*-2n^{-1/4})),\qquad
+  r_x\ge\exp(n(h_*-o(1))).                                \tag{Q3}
+\]
+This estimate uses no commutation between $R_x$ and $D_x$.
+
+Choose an orthonormal eigenbasis $(h_{x,a})_{a=1}^{r_x}$ of
+the range of $R_x$.  As its eigenvalues are positive, this range
+lies in the image of $P$.  The unit vectors
+$g_{x,a}=S h_{x,a}/\|S h_{x,a}\|$ also belong to the image of
+$P$ and satisfy
+\[
+ C_*(\ell_x\otimes g_{x,a})=\lambda_{x,a}g_{x,a},
+ \qquad\lambda_{x,a}\ge (U-\epsilon)/\sqrt{V_n}.
+\]
+They need not be orthogonal.  On the subspace supporting $P$
+the ratio of the largest to the smallest diagonal entries of
+$S$ is bounded by
+$\kappa=\exp((n\eta/2)\sum_c|\log p_c|)=\exp(o(n))$
+by the count constraint.  Hence the map sending standard basis
+vectors to $g_{x,a}$ has operator norm at most $\kappa$.
+Its Gram matrix has trace $r_x$ and operator norm at most
+$\kappa^2$, so
+\[
+       \sum_{a,b}|\langle g_{x,a},g_{x,b}\rangle|^2
+                                      \le \kappa^2 r_x .  \tag{Q4}
+\]
+
+Put $K_{xa,yb}=\langle g_{x,a},g_{y,b}\rangle$ and
+$M=\sum_x r_x$.  Apply $C_*\otimes I$ to
+$\sum_{x,a}\ell_x\otimes g_{x,a}\otimes g_{x,a}$ and compare
+squared norms.  For sufficiently large $n$,
+\[
+ \sum_{xa,yb}T(x,y)K_{xa,yb}^2
+      \ge\sum_{xa,yb}\lambda_{x,a}\lambda_{y,b}K_{xa,yb}^2
+      \ge (U^2/V-\delta/2)\sum_{xa,yb}K_{xa,yb}^2 .
+\]
+At distinct words the coefficient $T(x,y)$ is at most
+$U^2/V-\delta$.  At the same word it is at most $D_0$.
+By (Q4), $\sum K_{xa,yb}^2=O(\kappa^2 M)$.
+Since $M^2\le\operatorname{rank}(P)\sum K_{xa,yb}^2$,
+we obtain $M\le\exp(n(H(p)+o(1)))$ from (Q1).
+Now (Q3) proves Theorem~\ref{qproj:finite}.
+\endgroup
+\section{Matrix paths and the cost of a packing}
+\label{qproj:polynomials}
+\begingroup
+
+
+
+Let $M(v)$ be a continuous path of positive semidefinite real
+$q\times q$ matrices on $[0,1]$ satisfying
+\[
+ S(v)=\operatorname{tr}M(v)>0,\qquad
+ \int_0^1 M(v)\,dv=D=\operatorname{diag}(p),\qquad
+ p_c>0,\quad\sum_c p_c=1 .
+\]
+Assume the integral over every nondegenerate interval is positive
+definite.  Define
+\[
+ J(t)=\int_0^t M(v)\,dv,\qquad
+ F(t)=\operatorname{tr}J(t),\qquad
+ L(t)=F(t)-\operatorname{tr}
+       \big(J(t)D^{-1/2}J(t)D^{-1/2}\big).
+\]
+For $0<t<1$ put $A=D^{-1/2}J(t)D^{-1/2}$, so $0\prec A\prec I$.
+By symmetry and the arithmetic-geometric mean inequality,
+\[
+ F(t)-L(t)=\sum_{c,d}\sqrt{p_cp_d}A_{cd}^2
+       \le\operatorname{tr}(D A^2)<\operatorname{tr}(D A)=F(t).
+\]
+Thus $L(t)>0$ in the interior.  At the left endpoint
+$J(t)=O(t)$ and $L(t)\sim F(t)$.  Replacing $J$ by $D-J$ leaves
+$L$ unchanged, so $L(t)\sim 1-F(t)$ at the right endpoint.
+
+Sample $v$ with density $S$ and put $\rho(v)=M(v)/S(v)$.
+In the real Hilbert space with squared norm
+$\int_0^1 |f(t)|^2 w(t)\,dt$, use
+\[
+ w=S/L,\qquad
+ \Phi(v)(t)={\bf1}_{v\le t}-F(t),\qquad
+ B_{cd}(t)=\frac{J_{cd}(t)}{\sqrt{p_cp_d}}-F(t){\bf1}_{c=d}.
+\]
+Letters are in the open interval.  The endpoint estimates show
+that $\Phi(v)$ belongs to this space and
+$B_{cd}(t)=O(t(1-t))$.  In particular the projections
+$\langle B_{cd},\Phi(v)\rangle$ are uniformly bounded.
+Also
+\[
+ \mathbb E\|\Phi(v)\|^2=A_0=\int_0^1 wF(1-F)<\infty .
+\]
+The mean of $\rho$ is $D$ and
+$\mathbb E[\rho_{cd}(v)\Phi(v)]=\sqrt{p_cp_d}B_{cd}$.
+Theorem~\ref{qproj:finite} therefore uses
+$U=V=\Theta=\sum_{c,d}\sqrt{p_cp_d}\|B_{cd}\|^2$.
+Expanding the squares gives
+\[
+ \Theta=\int_0^1 w(F-F^2-L),\qquad
+                         A_0-\Theta=\int_0^1 wL=1.          \tag{Q5}
+\]
+When $\Theta=0$, a collection with $T(x,y)\le-\delta$ at
+distinct words and $T(x,x)\le D_0$ has size at most
+$1+D_0/\delta$ by nonnegativity of the sum of its Gram matrix.
+The bound of Theorem~\ref{qproj:finite} remains valid because
+$H(p)-h_*\ge0$.  This last inequality follows by averaging
+the concave entropy of the diagonals of $\rho(v)$, each of
+which is at least the entropy of its eigenvalues by Jensen's
+inequality for the squared entries of an orthogonal matrix.
+
+\begin{theorem}\label{qproj:path}
+Let $\Delta_n$ be the supremal upper density of translative
+packings of the $\ell_1$ unit ball in $\mathbb R^n$,
+measured in expanding cubes, and let
+$\mathcal D=\limsup_{n\to\infty}\Delta_n^{1/n}$.
+Then
+\[
+ \mathcal D\le 2\exp(-1-\Gamma),\qquad
+ \Gamma=-2-\int_0^1 S\log L-H(p)
+                   +\int_0^1 S(v)H(\rho(v))\,dv .
+\]
+\end{theorem}
+\begin{proof}
+Given $0<\tau<1$, put $\gamma=(1-\tau)/2$ and
+$x(v)=\gamma\int_{1/2}^v w(t)\,dt$.
+The endpoint behavior of $w$ makes $x$ an increasing bijection
+onto $\mathbb R$.  Moreover,
+\[
+ |x(v)-x(v')|=\gamma\|\Phi(v)-\Phi(v')\|^2,\qquad
+ \mathbb E\log\frac{x'(v)}{S(v)}
+        =\log\gamma-\int_0^1 S\log L=:h .
+\]
+Choose a small $\epsilon>0$.  For independent letters, impose
+the typicality tests of Theorem~\ref{qproj:finite}, the bound
+$T\le A_0+\epsilon$ on the diagonal, and that the empirical
+average of $\log(x'/S)$ lies within $\epsilon$ of $h$.
+These requirements have probability tending to one.
+Indeed the tests with tolerance $n^{-1/4}$ are bounded, so
+Chebyshev applies, and the other tests are integrable by the
+endpoint estimates.  By the change of variables, the image of
+this set in $\mathbb R^n$ has volume at least
+$(1-o(1))\exp(n(h-\epsilon))$.  It is bounded in each fixed
+dimension, since $\log(x'/S)=\log\gamma-\log L$ is bounded
+below and diverges at both endpoints.
+
+Two image points separated by $\ell_1$ distance at least $n$
+have
+\[
+ T\le A_0+\epsilon-\frac1{2\gamma}
+      =\Theta+\epsilon-\frac{\tau}{1-\tau}
+\]
+by (Q5).  Taking $\epsilon<\tau/(1-\tau)$ gives a strict
+gap for Theorem~\ref{qproj:finite}.  Consequently each translate
+of the image set contains at most
+$\exp(n(H(p)-h_*+o(1)))$ centres of a packing of radius $n/2$
+balls.  Integrating this count over translations in a cube
+enlarged by the diameter of the set bounds the upper density
+of centres by the count divided by the set's volume.
+The boundary enlargement disappears as the cube grows for
+fixed $n$.  Multiplication by the ball volume $n^n/n!$ also
+bounds the packing density.  Stirling's formula gives
+$\log\mathcal D\le1-h+\epsilon+H(p)-h_*$.
+Letting $\epsilon$ and then $\tau$ decrease to zero proves
+the assertion.
+\end{proof}
+
+\endgroup
+\section{Correlated blocks and the path bound}
+\label{qproj:tensor}
+\begingroup
+There is an exact limitation on a natural extension of the path
+method.  Allow letters with several real coordinates, an arbitrary
+joint state for each such letter, and a separate change of scale
+for each coordinate.  For the additive distance, only the joint
+entropy term can distinguish this construction from its separate
+marginals.  Its effect has a fixed sign.
+
+For a continuous matrix density $M(\mathbf v)\succeq 0$ on
+$[0,1]^m$ with $\operatorname{tr}\int M=1$, define
+\[
+  \mathfrak h(M)=
+    -\int\operatorname{tr}(M\log M)
+      +\operatorname{tr}(D\log D),\qquad D=\int M .
+\]
+This is the differential entropy of the real coordinates minus
+the entropy of the average state plus the average entropy of the
+individual states.  We use $0\log0=0$ throughout.
+Let $M_i$ denote the one-coordinate marginal obtained by
+integrating $M$ in the other variables.  Suppose each $M_i$
+satisfies the path hypotheses of Theorem~\ref{qproj:path} after
+one common orthogonal change of basis.  Write $S_i,L_i$ for the
+corresponding trace density and cut.
+
+\begin{theorem}\label{qproj:tensorization}
+Let $w_i$ be positive measurable functions such that
+\[
+ 0<\int_0^1 w_i L_i<\infty,\qquad \int_0^1 S_i|\log w_i|<\infty .
+\]
+Set
+\[
+ \Gamma_m(M,\mathbf w)=-2+
+    \frac{\mathfrak h(M)+\sum_i\int S_i\log w_i}{m}
+       -\log\left(\frac1m\sum_i\int w_i L_i\right).
+\]
+Then
+\[
+ \Gamma_m(M,\mathbf w)\le
+             \frac1m\sum_i\Gamma(M_i).
+\]
+Here $\Gamma(M_i)$ is the gain in Theorem~\ref{qproj:path}.
+For each fixed $m$ the supremum of $\Gamma_m$ over the stated
+data, allowing any finite state dimension, equals the supremum
+of the one-coordinate gain.
+\end{theorem}
+
+This is the functional obtained by applying the same calculation
+to a block.  In fact the squared Hilbert distance is the sum of
+the $m$ squared distances of the threshold functions, using
+the direct sum of their Hilbert spaces with measures $w_i(t)dt$.
+The difference $A_0-\Theta$ in (Q5) is then $\sum_i\int w_i L_i$
+because the matrix expectation against the $i$th component uses
+only $M_i$.  The entropy contribution of the Jacobian for separate
+increasing coordinate maps with derivatives $w_i$ is
+$\sum_i\int S_i\log w_i$.  Scaling all derivatives to give a
+mean cut cost of one accounts for the last term.  The inequality
+below concerns this functional directly, so it does not require
+any additional regularity for a block coding argument.
+
+\begin{proof}
+First, $\mathfrak h(M)\le\sum_i\mathfrak h(M_i)$.
+We give details to cover variable rank and continuous alphabets.
+For positive definite matrices put
+\[
+  \mathcal K(A,B)=\operatorname{tr}(A(\log A-\log B)).
+\]
+This is jointly convex.  Indeed, on real matrices with inner
+product $\langle X,Y\rangle=\operatorname{tr}(X^{\mathsf T}Y)$
+write $\mathsf L_B X=BX$, $\mathsf R_A X=XA$.
+One has
+\[
+ \mathcal K(A,B)=\int_0^\infty
+ \left(\langle A,(\mathsf L_B+t\mathsf R_A)^{-1}A\rangle
+              -\frac{\operatorname{tr}A}{1+t}\right)dt .
+\]
+To see this, take orthonormal eigenvectors $u_i$ for $A$ and
+$v_j$ for $B$, with eigenvalues $a_i,b_j$.  In the matrix basis
+$v_j u_i^{\mathsf T}$ the first term sums
+$a_i^2\langle u_i,v_j\rangle^2/(b_j+t a_i)$.
+Writing $\operatorname{tr}A$ as the sum of
+$a_i\langle u_i,v_j\rangle^2$ gives the identity by scalar
+integration.  The first term is a supremum over $X$ of the
+linear expressions
+\[
+  2\langle A,X\rangle
+      -\langle X,(\mathsf L_B+t\mathsf R_A)X\rangle,
+\]
+which proves joint convexity.
+
+Split the variables into two groups $x,y$ with marginals
+$M_X,M_Y$.  For positive definite $M$ apply the convexity in
+the $y$ variable, then integrate in $x$, obtaining
+\[
+ \int\mathcal K(M(x,y),M_Y(y))\,dx\,dy
+             \ge\int\mathcal K(M_X(x),D)\,dx .
+\]
+Expanding both sides gives
+$\mathfrak h(M)\le\mathfrak h(M_X)+\mathfrak h(M_Y)$.
+The identity with the trace entropies is valid without unit
+normalization.  Apply this inequality to $M+\varepsilon I$
+and pass to the limit by continuity on bounded spectra.
+Induction proves the assertion for all $m$.
+
+For each $i$, Jensen's inequality for the probability density
+$S_i$ gives
+\[
+   \int S_i\log w_i\le
+     \int S_i\log(S_i/L_i)+\log\int w_i L_i .
+\]
+The mean of these last logarithms is at most the logarithm of
+the mean.  Combining the two inequalities and expanding
+$\mathfrak h(M_i)$ proves the claimed bound.
+
+Conversely, from any admissible one-coordinate path $M_0$
+take $M(\mathbf v)=\bigotimes_i M_0(v_i)$ and each $w_i=S_0/L_0$.
+Here $D=D_0^{\otimes m}$, the $i$th marginal is $M_0$ in that
+factor and $D_0$ in the others, and its cut is $L_0$ because
+each other factor contributes $\operatorname{tr}D_0=1$.
+Tensor product eigenvalues give
+$\mathfrak h(M)=m\mathfrak h(M_0)$.
+All inequalities are equalities for this choice.  This proves
+the equality of suprema.
+\end{proof}
+\endgroup
+\section{An equivalent matrix Fourier inequality}
+\label{qproj:dual}
+\begingroup
+The one-coordinate supremum has an alternative description.
+It is the optimal constant of a dimension-independent
+matrix entropy inequality for a half derivative on the line.
+The proof below works in both directions.  It includes the
+reduction from the Fourier inequality to the packing
+functional, for which a boundary term in a periodic approximation
+requires care.
+
+Write $\varphi(z)=z\log z$ with $\varphi(0)=0$ and use the same
+notation for the corresponding matrix function on positive
+semidefinite matrices.  Take any smooth compactly supported
+Hermitian matrix function $W$ on $\mathbb R$, of any finite
+size, with
+\[
+  W(p)\succeq 0,\qquad A=\int_{\mathbb R}W(p)^2\,dp,\qquad
+  \operatorname{tr}A=1 .
+\]
+Define
+\[
+ \begin{split}
+ \widehat W(s)&=(2\pi)^{-1/2}\int_{\mathbb R} e^{ips}W(p)\,dp,\\
+ \mathcal S(W)&=\int_{\mathbb R}\operatorname{tr}\varphi(W(p)^2)\,dp
+                             -\operatorname{tr}\varphi(A),\\
+ \mathcal E(W)&=\int_{\mathbb R}|s|\,\|\widehat W(s)\|_{\rm F}^2\,ds .
+ \end{split}
+\]
+Here $\|B\|_{\rm F}^2=\operatorname{tr}(B^*B)$.
+Thus $\mathcal E$ is the squared $L^2$ norm of the half derivative
+for this Fourier convention.
+
+\begin{theorem}\label{qproj:equiv}
+Let $B_*$ be the least constant such that
+\[
+                   \exp(\mathcal S(W))\le B_*\,\mathcal E(W)
+\]
+for every admissible $W$.  Let $\Gamma_*$ be the supremum of
+the gains in Theorem~\ref{qproj:path} over all finite matrix
+dimensions.  Then
+\[
+ \boxed{\quad 4\pi B_*=\exp(2+\Gamma_*) \quad}
+ \qquad\text{and}\qquad
+ B_*\le\frac e\pi .
+\]
+In particular $\mathcal D\le e/(2\pi B_*)$.
+\end{theorem}
+
+\paragraph{Interval formulation.}
+Use continuous matrix densities $M(x)$ on a bounded closed
+interval $I$, with $S(x)=\operatorname{tr}M(x)>0$,
+$D=\int_I M(x)\,dx$, $\operatorname{tr}D=1$ and positive definite
+integral on every nondegenerate subinterval.
+As in Section~\ref{qproj:tensor}, set
+\[
+ \begin{split}
+ \mathfrak h(M)&=\operatorname{tr}\varphi(D)
+                        -\int_I\operatorname{tr}\varphi(M(x))\,dx,\\
+ R&=D^{-1/2},\qquad
+ c(x,y)=\operatorname{tr}(M(x)R M(y)R),\\
+ m(M)&=\tfrac12\int_{I^2}|x-y|c(x,y)\,dx\,dy .
+ \end{split}
+\]
+The function $c$ is symmetric and nonnegative, with both
+marginals $S$.  For $J(t)=\int_{x\le t}M(x)\,dx$ the cut
+$\int_{x\le t<y}c(x,y)\,dx\,dy$ equals
+$L(t)=\operatorname{tr}J(t)-\operatorname{tr}(J(t)R J(t)R)$,
+so $m(M)=\int_I L$ and $m(M)>0$.
+
+The interval form of the path optimum is
+\begin{equation}\label{qproj:interval}
+     2+\Gamma_*=\sup_M\{\mathfrak h(M)-\log m(M)\}.
+\end{equation}
+Indeed, carrying a path on $[0,1]$ to an interval by an increasing
+map of positive continuous derivative $w$ adds $\int S\log w$ to
+$\mathfrak h$ and replaces $m$ by $\int wL$.  The supremum over
+$w$ of the resulting increment
+$\int S\log w-\log\int wL$ equals $\int S\log(S/L)$ by Jensen's
+inequality, using the continuous truncations $w=\min(S/L,k)$
+with endpoint values $k$ and passing to the limit.
+The endpoint behavior of $L$ gives the required integrability.
+This proves~\eqref{qproj:interval}, since every interval may be
+rescaled affinely to $[0,1]$.
+
+We may also use complex Hermitian interval densities.  Replace a
+matrix $M$ by
+\[
+        \frac12\begin{pmatrix}
+              \Re M&-\Im M\\ \Im M&\Re M
+             \end{pmatrix}.
+\]
+Each eigenvalue is halved and appears twice, so the two
+$\log2$ terms in $\mathfrak h$ cancel.  Realification before
+multiplication by $1/2$ preserves products, and the trace becomes
+twice the real part.  Thus $c$ and $m$ are unchanged as well.
+
+\paragraph{From an interval density to Fourier data.}
+Partition $I$ into $n$ equal cells of length $\delta$, indexed
+by $j=1,\ldots,n$, and let $M_j$ be the integral on cell $j$.
+Stack the blocks $M_j^{1/2}R$ into an isometry $V$, so
+$V^*V=I_q$ for matrix size $q$.  Set $T=V D^{1/2} V^*$.
+Then $T\succeq0$, $\operatorname{tr}T^2=1$ and
+\[
+ (T^2)_{jj}=M_j,\qquad
+ \|T_{jk}\|_{\rm F}^2
+       =\operatorname{tr}(M_j R M_k R).
+\]
+Consequently
+\[
+ \begin{split}
+ \delta\sum_{j,k}|j-k|\,\|T_{jk}\|_{\rm F}^2&\longrightarrow 2m(M),\\
+ \operatorname{tr}\varphi(T^2)-\sum_j\operatorname{tr}\varphi(M_j)
+                    +\log\delta&\longrightarrow\mathfrak h(M).
+ \end{split}
+\]
+The first error is at most $\delta$ and the second convergence
+uses uniform convergence of the cell averages $M_j/\delta$ to
+the continuous density.
+
+Choose a nonnegative smooth compactly supported scalar function
+$u$ with
+$\sum_{\ell\in\mathbb Z}u(t+2\pi\ell)^2=1/(2\pi)$.
+One may take a smooth cutoff equal to one on $[-\pi,\pi]$,
+zero outside $[-\pi-\varepsilon,\pi+\varepsilon]$, and divide
+it by the square root of $2\pi$ times its periodized square.
+In particular $\int u^2=1$ and
+$\int\varphi(u^2)\to-\log(2\pi)$ as $\varepsilon\downarrow0$.
+With $U_p=\operatorname{diag}_j(e^{i\delta jp}I_q)$ take
+\[
+               W(p)=\sqrt\delta\,u(\delta p)\,U_p T U_p^* .
+\]
+Periodization gives $A=\operatorname{diag}_j M_j$.  Therefore
+\[
+  \mathcal S(W)=\operatorname{tr}\varphi(T^2)
+      -\sum_j\operatorname{tr}\varphi(M_j)+\log\delta+\int\varphi(u^2).
+\]
+The Fourier transform of block $jk$ is
+$\delta^{-1/2}\widehat u(s/\delta+j-k)T_{jk}$.  Plancherel and the
+triangle inequality imply
+\[
+ \left|\mathcal E(W)-\delta\sum_{j,k}|j-k|\|T_{jk}\|_{\rm F}^2\right|
+         \le\delta\int |s|\,|\widehat u(s)|^2\,ds .
+\]
+For each fixed $u$ let $n$ increase, then let $\varepsilon$
+decrease.  We obtain
+$\exp(\mathfrak h(M))/m(M)\le4\pi B_*$.
+\paragraph{From Fourier data to interval densities.}
+Fix an admissible $W$ and put $K(s)=(2\pi)^{-1/2}\widehat W(s)$.
+This smooth, rapidly decreasing kernel satisfies
+$K(-s)=K(s)^*$ and
+$\int K(s)K(s)^*\,ds=A/(2\pi)$ by Plancherel.
+For length $l>0$ put
+\[
+ K_l(s)=\sum_{b\in\mathbb Z} K(s+bl)
+       =\frac1l\sum_{j\in\mathbb Z}
+          e^{2\pi ijs/l}W(2\pi j/l).
+\]
+The right side is a finite sum.  The identity follows by computing
+the Fourier coefficients of the periodic sum.
+
+On the interval $[0,l]$ let $T_l$ be the integral operator with
+kernel $K_{2l}(x-y)$.  The period is deliberately twice the
+interval length.  The operator is positive semidefinite by
+the finite sum, has rank $O(l)$ for large $l$ and norm at most
+$\sup_p\|W(p)\|$ by compression from the doubled interval.
+Write its nonzero eigenvalues and corresponding orthonormal
+vector-valued eigenfunctions as $\lambda_i,\psi_i$.
+Use $Z_l=\operatorname{tr} T_l^2$ and set
+\[
+ (M_l(x))_{ij}= Z_l^{-1}\lambda_i\lambda_j
+                         \langle\psi_i(x),\psi_j(x)\rangle ,
+ \qquad D_l=\int M_l=\operatorname{diag}_i(\lambda_i^2/Z_l),
+\]
+taking the inner product conjugate linear in the first variable.
+This makes an admissible complex interval density for large $l$.
+Indeed $K_{2l}(0)$ is a nonzero positive semidefinite matrix
+because $W$ is continuous, nonzero and positive semidefinite.
+Since it equals the diagonal kernel at every point, the
+$\psi_i(x)$ cannot all vanish at a point.  Moreover each $\psi_i$
+is a trigonometric polynomial, and a linear combination vanishing
+on a nondegenerate interval vanishes everywhere.  Orthonormality
+then forces every coefficient to vanish.
+
+Define
+\[
+       B_l(x)=\int_0^l K_{2l}(x-y)K_{2l}(x-y)^*\,dy .
+\]
+This is the diagonal kernel of $T_l^2$ and its nonzero
+eigenvalues are those of $Z_lM_l(x)$, since the two matrices
+are the opposite Gram products of the columns
+$\lambda_i\psi_i(x)$.  Likewise the joint density
+$c_l(x,y)$ is $\|K_{2l}(x-y)\|_{\rm F}^2/Z_l$, by expanding
+the kernel in eigenfunctions.  Therefore
+\[
+ \begin{split}
+ \mathfrak h(M_l)&=\frac{\operatorname{tr}\varphi(T_l^2)
+                   -\int_0^l\operatorname{tr}\varphi(B_l(x))\,dx}
+                    {Z_l},\\
+ 2m(M_l)&=\frac1{Z_l}\int_{-l}^l(l-|s|)|s|\,
+                                   \|K_{2l}(s)\|_{\rm F}^2\,ds .
+ \end{split}
+\]
+
+On $[-l,l]$ one has $K_{2l}(s)=K(s)+O_N(l^{-N})$ for every
+fixed positive integer $N$, uniformly by rapid decrease.
+For $0<t<1$ this gives
+$B_l(lt)\to A/(2\pi)$, with $\|B_l(lt)\|$ uniformly bounded.
+Since $Z_l=\int_0^l\operatorname{tr}B_l(x)\,dx$, dominated
+convergence implies
+\[
+ \frac{Z_l}l\longrightarrow\frac1{2\pi},\quad
+ \frac1l\int_0^l\operatorname{tr}\varphi(B_l(x))\,dx
+                  \longrightarrow \operatorname{tr}\varphi(A/(2\pi)),
+ \qquad 2m(M_l)\longrightarrow\mathcal E(W).
+\]
+
+To handle the operator trace, compare $T_l$ with the periodic
+operator $P_l$ on the same interval having kernel $K_l(x-y)$.
+In this comparison
+\[
+ \|T_l-P_l\|_{\rm HS}^2
+  =\int_{-l}^l(l-|s|)\|K_{2l}(s)-K_l(s)\|_{\rm F}^2\,ds=O(1).
+\]
+In fact the difference consists of translates by odd multiples
+of $l$, bounded by $C_N(1+l-|s|)^{-N}$ on this interval.
+The factor $l-|s|$ makes the estimate uniform.
+Both operators have rank $O(l)$ and bounded operator norm.
+For every continuous function $g$ on the common spectral
+interval with $g(0)=0$ it follows that
+\[
+           \operatorname{tr}g(T_l)=\operatorname{tr}g(P_l)+o(l).
+\]
+For a monomial of positive degree this follows by telescoping
+powers and using $\|T_l-P_l\|_1=O(\sqrt l)$ for the trace
+norm, by Cauchy--Schwarz on the singular values.
+Approximation by polynomials vanishing at zero then gives the
+continuous case.  For $g(z)=\varphi(z^2)$, the Fourier basis for
+$P_l$ and a Riemann sum yield
+\[
+  \frac1l\operatorname{tr}\varphi(T_l^2)\longrightarrow
+       \frac1{2\pi}\int\operatorname{tr}\varphi(W(p)^2)\,dp .
+\]
+Consequently $\mathfrak h(M_l)\to \mathcal S(W)+\log(2\pi)$.
+Combining with the limit of $m(M_l)$ proves the reverse inequality
+in Theorem~\ref{qproj:equiv}.
+Use of $P_l$ itself for the distance calculation could introduce
+a nonvanishing error from the endpoints separated by almost $l$.
+The doubled period removes this contribution.
+
+\paragraph{A dimension-independent upper bound.}
+We give the entropy comparison explicitly.  For an interval
+density one has
+\begin{equation}\label{qproj:classical}
+        \mathfrak h(M)\le
+          -\int_{I^2} c(x,y)\log\frac{c(x,y)}{S(y)}\,dx\,dy .
+\end{equation}
+It suffices first to use positive definite densities.
+Set $E(y)=R M(y) R$, so $\int E(y)\,dy=I_q$.
+For any positive definite matrices $A,B$ of size $q$ write
+$a(y)=\operatorname{tr}(A E(y))$ and
+$b(y)=\operatorname{tr}(B E(y))$.
+The resolvent argument in Section~\ref{qproj:tensor} gives
+\[
+     \mathcal K(A,B)\ge\int_I a(y)\log\frac{a(y)}{b(y)}\,dy .
+\]
+Indeed, at parameter $t\ge0$ use
+$X=\int f(y) E(y)\,dy$ with $f=a/(b+ta)$
+in the supremum representing the quadratic resolvent term.
+Here $X^2\preceq\int f(y)^2 E(y)\,dy$ by integrating
+$(f(y)I_q-X) E(y) (f(y)I_q-X)$.
+Thus the supremum is at least
+$\int(2fa-f^2(b+ta))=\int a^2/(b+ta)$.
+Subtract $\operatorname{tr}A/(1+t)$ and integrate over $t$
+to obtain the bound.  For positive definite continuous data
+on a compact interval the scalar resolvent differences are
+uniformly $O((1+t)^{-2})$, justifying the interchange.
+Now take $A=M(x)$, $B=D$ and integrate in $x$ to
+obtain~\eqref{qproj:classical}.  Approximation by adding a
+positive scalar matrix and renormalizing proves the inequality
+for all admissible densities, by continuity and $S>0$.
+
+For fixed $y$ compare the conditional density $c(x,y)/S(y)$
+on $I$, extended by zero to the line, with the probability
+density
+\[
+             \frac1{4m(M)}
+                   \exp\left(-\frac{|x-y|}{2m(M)}\right).
+\]
+Nonnegativity of scalar relative entropy, averaged over $y$,
+gives $\mathfrak h(M)\le\log(4m(M))+1$.
+This proves $B_*\le e/\pi$ by~\eqref{qproj:interval}.
+The assertion on packing follows from Theorem~\ref{qproj:path}.
+\paragraph{A sharp product extension.}
+The same constant works for arbitrary smooth compactly supported
+positive semidefinite matrix fields $W$ on $\mathbb R^m$.
+Keep the definition of $\mathcal S$ and the normalization
+$\int\operatorname{tr} W^2=1$, and take the unitary Fourier
+transform in all variables.  Set
+\[
+  \mathcal E_i(W)=\int_{\mathbb R^m}|s_i|\,
+                   \|\widehat W(s)\|_{\rm F}^2\,ds .
+\]
+
+\begin{corollary}\label{qproj:fourier-products}
+For every $m\ge1$ one has
+\[
+ \exp\big(\mathcal S(W)/m\big)
+        \le B_*\left(\prod_i\mathcal E_i(W)\right)^{1/m}
+        \le \frac{B_*}{m}\sum_i\mathcal E_i(W) .
+\]
+The constant $B_*$ is sharp in both bounds.
+\end{corollary}
+\begin{proof}
+For a positive semidefinite field $G$ define
+$\mathcal H(G)=\int\operatorname{tr}\varphi(G)
+-\operatorname{tr}\varphi(\int G)$.
+Let $\mathcal H_i$ act on the $i$th variable only.
+The joint convexity used in Section~\ref{qproj:tensor} gives
+\[
+       \mathcal H(G)\le \sum_i\int\mathcal H_i(G)\,dp_{-i},
+\]
+where $dp_{-i}$ integrates the remaining variables.
+Indeed, for two groups of variables this follows by rearranging
+the inequality for $\mathfrak h$ in that section.
+This two-group argument applies to bounded boxes by rescaling,
+with the logarithms of the side lengths cancelling, and needs
+no unit normalization.  Apply it successively to each remaining
+slice to get the displayed assertion, taking a box containing
+the support.
+
+Take $G=W^2$.  For fixed remaining variables, let
+$b=\int\operatorname{tr}W^2\,dp_i$ and let $e_i$ be the
+one-variable Fourier energy of the slice.
+Apply the definition of $B_*$ to $W/\sqrt b$ when $b>0$.
+This gives $\mathcal H_i(G)\le b\log(B_* e_i/b)$ by
+homogeneity, interpreted as zero on zero slices.  Integration
+and Jensen's inequality for the probability density $b$ yield
+\[
+ \int\mathcal H_i(G)\,dp_{-i}
+       \le\log\left(B_*\int e_i\,dp_{-i}\right)
+       =\log\left(B_*\mathcal E_i(W)\right)
+\]
+by Plancherel in the other variables.  Summing and taking the
+geometric mean proves both bounds.  The tensor product of $m$
+copies of any one-variable field has $m$ times its entropy and
+the original energy in each direction.  This proves sharpness.
+\end{proof}
+\endgroup
+\section{A rational certificate from Fourier data}
+\label{circ:main}
+\begingroup
+We now test the matrix Fourier inequality of
+Theorem~\ref{qproj:equiv} with a trigonometric polynomial.
+By Theorems~\ref{qproj:path} and~\ref{qproj:equiv},
+\begin{equation}\label{circ:input}
+ \Gamma_*=\sup_W\{\mathcal S(W)-\log\mathcal E(W)\}
+               +\log(4\pi)-2,\qquad
+ \mathcal D\le2e^{-1-\Gamma_*}.
+\end{equation}
+The arithmetic consequence will follow from the transfer in
+Section~\ref{qproj:arith}.
+
+\begin{theorem}\label{circ:result}
+The trial family gives $\Gamma_*>0.07849108$, hence
+$\mathcal D<0.6802167$, and the constant $C=6.85885$
+is admissible.
+\end{theorem}
+
+\subsection{Trial fields on the circle}
+
+First we may test~\eqref{circ:input} with a smooth Hermitian
+field $W$ of either sign, normalized as before, provided
+$W(p)=O((1+|p|)^{-1})$ and $W'(p)=O((1+|p|)^{-2})$.
+Indeed, for every such field
+\begin{equation}\label{circ:kernel}
+  2\pi\mathcal E(W)=
+   \int_{\mathbb R^2}\frac{\|W(p)-W(q)\|_{\rm F}^2}{(p-q)^2}
+                     \,dp\,dq .
+\end{equation}
+To see this apply Plancherel to the difference under translation
+by $p-q$ and use $\int_{\mathbb R}|e^{it}-1|^2/t^2\,dt=2\pi$,
+itself Plancherel for the indicator of $[0,1]$.
+For Hermitian $A,B$ the map
+$f_\varepsilon(z)=\sqrt{z^2+\varepsilon^2}-\varepsilon$
+satisfies
+$\|f_\varepsilon(A)-f_\varepsilon(B)\|_{\rm F}
+ \le\|A-B\|_{\rm F}$.
+Expand both squared norms in the respective eigenbases with
+weights given by the squared overlaps and use the scalar
+Lipschitz bound.
+
+For compactly supported $W$, the field
+$f_\varepsilon(W)$ is smooth, compactly supported and positive
+semidefinite, with no greater energy. Its square tends to $W^2$
+uniformly. After normalization and passage to the limit this
+proves the trial assertion in that case.
+For a general field first multiply by $\chi(p/R)$ for a smooth
+cutoff $0\le\chi\le1$ of compact support, equal to one near zero.
+The energies converge by convergence in $H^1$, and the entropies
+by dominated convergence using the integrable majorant
+$O((1+\log(1+|p|))/(1+|p|)^2)$. The normalizations converge
+as well.
+
+Take real symmetric $r\times r$ matrices $C_j,D_j$
+for $1\le j\le K$, not all zero. With
+$p=\cot(\theta/2)$ on $0<\theta<2\pi$, set
+\[
+ W_0(p)=\sum_{j=1}^K\big(C_j(1-\cos j\theta)+D_j\sin j\theta\big),
+ \qquad
+ E=\sum_{j=1}^K j\big(\|C_j\|_{\rm F}^2+\|D_j\|_{\rm F}^2\big).
+\]
+This field has the required decay. In~\eqref{circ:kernel}
+the measure becomes
+$d\theta\,d\eta/(4\sin^2((\theta-\eta)/2))$.
+Integration over simultaneous rotations diagonalizes the
+quadratic form in Fourier modes. For the mode $e^{ij\theta}$
+the remaining integral is
+$\int_0^{2\pi}|(e^{ijt}-1)/(e^{it}-1)|^2\,dt=2\pi|j|$
+by geometric summation. Consequently
+\begin{equation}\label{circ:ener}
+                     \mathcal E(W_0)=\pi E .
+\end{equation}
+
+Write $\langle\cdot\rangle$ for the uniform angular average.
+Let $a_j=\sum_{l\ge j} C_l$ and $b_j=\sum_{l\ge j} D_l$
+with $1\le l\le K$. Telescoping gives
+\[
+\begin{split}
+ R(\theta)&=\frac{W_0(p)}{2\sin(\theta/2)}
+      =\sum_{j=1}^K
+       \big(a_j\sin((j-\tfrac12)\theta)
+           +b_j\cos((j-\tfrac12)\theta)\big),\\
+ G(\theta)&=2R(\theta)^2
+    =A+\sum_{j=1}^{2K-1}\big(P_j\cos j\theta+Q_j\sin j\theta\big),\\
+ A&=\langle G\rangle=\sum_{j=1}^K(a_j^2+b_j^2),\qquad
+ N=\operatorname{tr}A>0.
+\end{split}
+\]
+All these Fourier coefficients are integer matrices for
+integer input. Put $B=G/N$. We obtain the trial bound
+\begin{equation}\label{circ:score}
+ \Gamma_* \ge
+   \langle\operatorname{tr}\varphi(B)\rangle
+   -\operatorname{tr}\varphi(A/N)
+   -\sum_{j=1}^{2K-1}\frac{\operatorname{tr} P_j}{jN}
+   +\log(2N/E)-2 .
+\end{equation}
+Indeed, $W_0^2=(1-\cos\theta)G$ and
+$|dp|=d\theta/(1-\cos\theta)$. Thus the normalized trial is
+$W=W_0/\sqrt{2\pi N}$, with $\int W^2=A/N$ and energy $E/(2N)$.
+The integrated logarithmic term is
+\[
+ \big\langle \log(1-\cos\theta)\operatorname{tr}B\big\rangle
+   =-\log 2-\sum_{j=1}^{2K-1}\frac{\operatorname{tr}P_j}{jN}.
+\]
+To verify it expand $2\log|1-u e^{i\theta}|-\log 2$ for
+$0<u<1$ and let $u$ increase to one. Dominated convergence
+follows from
+$|1-u e^{i\theta}|^2=(1-u)^2+2u(1-\cos\theta)$ for
+$1/2\le u<1$. Substitution gives~\eqref{circ:score}.
+
+\begin{theorem}\label{circ:complete}
+The supremum of the right side of~\eqref{circ:score}
+over all $r,K$ and all nonzero systems of integer matrices
+$C_j,D_j$ is $\Gamma_*$. One may require $C_j$ to vanish
+on indices of opposite parity and $D_j$ to vanish on indices of
+the same parity.
+\end{theorem}
+\begin{proof}
+Take any field in~\eqref{circ:input}. First pass from Hermitian
+to real symmetric matrices by
+\[
+ W\longmapsto 2^{-1/2}
+       \begin{pmatrix}\Re W&-\Im W\\ \Im W&\Re W\end{pmatrix}.
+\]
+This preserves Frobenius distances, hence energy.
+The two matrices in the entropy each have their eigenvalues
+halved and doubled in multiplicity, so the two added terms
+$-\log2$ cancel.
+
+The angular function $W(\cot(\theta/2))$ is smooth and vanishes
+near the identified endpoints. Truncate its Fourier series,
+then subtract the value at zero. These real symmetric
+polynomials converge in $C^1$, since smoothness gives rapid
+decay of the Fourier coefficients by integration by parts.
+As they vanish at zero, they have the stated $W_0$ form.
+The functions $R$ converge uniformly on the open interval by
+dividing the differences by $2\sin(\theta/2)$ and using the
+derivative bound from the nearer endpoint. Thus $G$, $A$
+and $N$ converge. In particular the entropy converges by
+continuity of $\varphi$ and the integrability of
+$\log(1-\cos\theta)$. The energies converge directly from
+the angular double integral in~\eqref{circ:kernel}, as the
+difference quotients are uniformly controlled by the
+derivatives. Hence the trial values tend to that of $W$.
+
+Each finite trial can be replaced by the direct sum of its
+values at $p$ and $-p$, divided by $\sqrt2$, preserving
+the ratio by the same entropy calculation and the reflection
+invariance of energy. Conjugate by
+$2^{-1/2}\left(\begin{smallmatrix}I&I\\I&-I\end{smallmatrix}\right)$.
+The even part in $p$ lies on the two diagonal blocks and the
+odd part on the two other blocks. Interleaving the two bases
+gives the parity rule. For fixed $r,K$ the right side of
+\eqref{circ:score} is continuous in all the coefficients away
+from the all-zero system. Approximate by rational coefficients
+with the same symmetry and parity, and clear denominators.
+Overall scaling cancels, completing the proof.
+\end{proof}
+
+
+\subsection{A one-sided quadrature}
+
+The term $\langle\operatorname{tr}\varphi(B)\rangle$ is
+sensitive to arbitrarily small eigenvalues. We use positive
+averaging before sampling to get a lower bound with no smoothness
+requirement on their logarithms.
+
+\begin{lemma}\label{circ:average}
+Let $B$ be a continuous positive semidefinite matrix function
+on the circle. For real weights $w_0,\dots,w_{n-1}$, not all zero,
+put
+\[
+ b_j'=\sum_{h=0}^{n-1-j}w_hw_{h+j},\qquad
+   k(t)=\frac{\left|\sum_{h=0}^{n-1} w_h e^{iht}\right|^2}{b_0'},
+ \quad t_l=\frac{2\pi l}{n}.
+\]
+If $B_l=\langle k(t_l-\theta) B(\theta)\rangle$ then
+\[
+       \langle\operatorname{tr}\varphi(B)\rangle
+           \ge\frac1n\sum_{l=0}^{n-1}\operatorname{tr}\varphi(B_l).
+\]
+\end{lemma}
+\begin{proof}
+The kernel is nonnegative, has average one and has degree
+less than $n$. Thus $n^{-1}\sum_l k(t_l-\theta)=1$
+for every $\theta$. In an eigenbasis of $B_l$, apply scalar
+Jensen first to each diagonal element under averaging, then
+to the squared overlaps with an eigenbasis of $B(\theta)$.
+Summation over eigenvectors and nodes proves the assertion.
+\end{proof}
+We take $w_h=h(n-h)$ with $n=6144$. Consequently $B_l$
+is obtained from $B(t_l)$ by multiplying its cosine and sine
+coefficients of index $j$ by $b_j'/b_0'$.
+In our data $C_j$ is supported on entries with row and column of
+the same parity and $D_j$ on opposite parities. It follows
+that $P_j$ has the first support and $Q_j$ the second.
+Conjugation by the diagonal matrix of alternating signs
+relates $B_l$ to $B_{n-l}$. Thus only $0\le l\le n/2$
+need be evaluated.
+
+
+In fact this quadrature preserves the supremum if arbitrary
+integers $n>2K$ are allowed, even if restricted to numbers of the form $3\cdot 2^m$. For each fixed $j$, the ratio
+$b_j'/b_0'$ tends to one by Riemann sums for the polynomial
+$x^2(1-x)^2$ on $[0,1]$. For a fixed trial this gives uniform
+convergence of the averaged matrix to $B$ and thus convergence
+of the entropy averages by continuity and Riemann sums.
+By Theorem~\ref{circ:complete}, taking the supremum over all
+integer trials and these finite averages again gives $\Gamma_*$.
+
+\subsection{Integer verification}
+
+The data file \texttt{coefficients.txt} begins with $r=64$
+and $K=36$. Each successive line gives the upper triangle of
+$C_j+D_j$ in row order, including the diagonal.
+Symmetry and the parity rule determine both matrices.
+The file's SHA-256 digest begins with \texttt{71033291803902f7}.
+The verifier \texttt{verify\_fourier.py} expands $G$ by the
+product identities for pairs of sines and cosines, using
+integer arithmetic. We describe all its estimates.
+
+\paragraph{The marginal.}
+Let $\delta$ be the maximum absolute off-diagonal row sum of $A$.
+The eigenvalues of $A$ and its diagonal entries, both in
+increasing order, differ pairwise by at most $\delta$.
+This follows from the quadratic form bound
+$-\delta I\preceq A-\operatorname{diag}A\preceq\delta I$
+and the min-max principle.
+Each diagonal entry $a$ exceeds $\delta$. Since the eigenvalues
+are at most $N$, the matching term in
+$-\operatorname{tr}\varphi(A/N)$ is at least
+\[
+      \frac{a-\delta}{N}\log\frac{N}{\min(N,a+\delta)}.
+\]
+
+\paragraph{Grid arithmetic.}
+Put $H=2^{68}$ and $T=2^{192}$.
+We compute integer approximations to $H\cos t_l,H\sin t_l$
+with error at most two. Start with $c=T/2$ at angle $\pi/3$
+and repeatedly replace $c$ by
+$\lfloor\sqrt{T(T+c)/2}\rfloor$ to reach angle $2\pi/n$.
+The scaled cosine $c/T$ stays within $2/T$ of the true cosine
+by the half-angle formula and the Lipschitz bound $1/2$
+for $\sqrt{(1+x)/2}$ on $[0,1]$.
+Take $s=\lfloor\sqrt{T^2-c^2}\rfloor$.
+The sine error for $s/T$ is at most $2/\sqrt T+1/T$
+by $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$.
+Thus $z=(c+is)/T$ has modulus at most one and is within
+$4/\sqrt T$ of $e^{2\pi i/n}$.
+Starting at one, multiply repeatedly by $z$, rounding each
+component down to a multiple of $1/T$ after each product.
+The error through $n$ products is at most $6n/\sqrt T$.
+Multiplication by $H$ and flooring give the required integer
+table since $6nH<\sqrt T$.
+
+At each node, insert the integer trigonometric table in
+the formula for $B_l$, with the constant term multiplied
+by $H$. This gives an integer numerator $M$ and denominator
+$D=H b'_0 N$ satisfying the entrywise bound
+\[
+     \left|(DB_l-M)_{ij}\right|\le e_0,\qquad
+     e_0=2\sum_{j=1}^{2K-1}b'_j
+                      \max_{a,b}|(P_j+Q_j)_{ab}|.
+\]
+Here $b'_j\ge0$ and the disjoint supports of $P_j,Q_j$
+ensure that only one table error enters each coefficient.
+
+\paragraph{A verified local frame.}
+The numerical eigensolver in the verifier proposes an integer
+matrix $V$ of size $r$ approximating an orthogonal matrix
+multiplied by $v=2^{48}$. Only the resulting integers are used.
+Write $L$ for the maximum absolute row sum of $V^{\mathsf T}V-v^2I$.
+The verifier checks $L<v^2$. Put
+\[
+     d=v^2+L,\qquad F=V/\sqrt d .
+\]
+Then $(1-2L/d)I\preceq FF^{\mathsf T}\preceq I$ by the same
+quadratic form bound as for the marginal and equality of the
+two Gram spectra. For the columns $f_i$ of $F$, set
+$q_i=f_i^{\mathsf T}B_l f_i$. Then
+\begin{equation}\label{circ:frame}
+ \operatorname{tr}\varphi(B_l)
+        \ge\sum_i\varphi(q_i)-2rL/d .
+\end{equation}
+Indeed, writing $q_i$ as a weighted sum of eigenvalues with
+any missing weight assigned to zero, Jensen gives
+$\varphi(q_i)\le f_i^{\mathsf T}\varphi(B_l)f_i$.
+Summing and using $\varphi(z)\ge-1$ gives~\eqref{circ:frame}.
+
+For $a_i=(V^{\mathsf T}MV)_{ii}$ and $Z=Dd$, set
+\[
+  u_i=\max(0,a_i-re_0d),\qquad v_i=\max(1,a_i+re_0d).
+\]
+Since $\|DB_l-M\|\le re_0$ and $\|f_i\|\le1$,
+we have $u_i\le Zq_i\le v_i$.
+The supporting line of $\varphi$ at $v_i/Z$ gives
+\[
+     \varphi(q_i)\ge q_i(1+\log(v_i/Z))-v_i/Z .
+\]
+A lower bound on the slope is valid because $q_i\ge0$.
+Use $u_i/Z$ as the multiplier for a nonnegative lower slope
+and $v_i/Z$ otherwise. This procedure even allows vanishing
+eigenvalues at a sample point.
+
+\paragraph{Logarithms and final comparisons.}
+The scale for scalar log bounds is $U=10^{22}$. Write each
+positive argument as $2^a y$, $1\le y<2$. Put $z=(y-1)/(y+1)$.
+The identity and remainder estimate are
+\[
+    0\le \log y-2\sum_{j=0}^{24}\frac{z^{2j+1}}{2j+1}
+                   \le\frac{2z^{51}}{51(1-z^2)}.
+\]
+Use the same enclosures at $y=2$ for the term $a\log2$,
+taking the upper endpoint when $a$ is negative. All powers
+in the lower bound on $[1,2)$ can be rounded down at each
+multiplication because they are nonnegative.
+The verifier also rounds the lower bounds on the four terms
+of~\eqref{circ:score} down at scale $U$. The four lower bounds, rounded down further, are
+\[
+\begin{array}{lr}
+ \text{Averaged local term}&0.05399451054\\
+ \text{Marginal term}&0.91699425943\\
+ \text{Angular logarithm}&1.02451855738\\
+ \text{Energy and constant}&-1.91701623457
+\end{array}
+\]
+Their sum exceeds $0.07849108$.
+Summing the positive Taylor series of $\exp(1.07849108)$
+through degree $27$ exceeds $2.9402396$, $2/0.6802167$ and
+$(6.85885/4)^2$. This proves Theorem~\ref{circ:result}.
+\endgroup
+
+\section{A strict dimension hierarchy for the Fourier inequality}
+\label{qproj:fourier-hierarchy}
+\begingroup
+The dimension of the Fourier field controls a different
+restriction from the dimension of an interval state.
+The compression in the proof of Theorem~\ref{qproj:equiv}
+may produce arbitrarily large state dimension even from a scalar
+Fourier field.  The following strict hierarchy instead concerns
+the size of the matrices $W(p)$ themselves.
+
+\begin{theorem}\label{qproj:frank}
+Let $B_r$ be the optimal constant in Theorem~\ref{qproj:equiv}
+for smooth compactly supported positive semidefinite Hermitian
+fields of size $r$.  For every positive integer $r$,
+\[
+                 \log B_{r+1}\ge \log B_r+
+                               \frac{e^{-24r-7}}{r^4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Normalize $\mathcal E(W)=1$ by replacing $W(p)$ with
+$\sqrt\lambda W(\lambda p)$, since both $\exp(\mathcal S)$ and
+$\mathcal E$ scale by $\lambda$.  Choose a constant unitary
+basis making $A=\int W^2$ diagonal with entries $p_i$.
+In the Hilbert space $L^2(\mathbb R,\mathbb C^r)$ define
+\[
+  f_i(p)=W(p)e_i,\qquad
+  \sigma=\sum_i f_i f_i^*,\qquad
+  U_a f(p)=e^{iap}f(p).
+\]
+Here $f f^*$ denotes the rank-one operator $v\mapsto
+f\langle f,v\rangle$.  The columns are orthogonal with
+$\|f_i\|^2=p_i$, so $\sigma$ is a state with the same nonzero
+spectrum as $A$.  Write $P$ for the orthogonal projection
+onto its range and put
+\[
+                   t_i(a)=\|(I-P)U_a f_i\|^2 .
+\]
+
+\paragraph{A shift estimate.}
+For $T>0$ use the probability density
+$w(a)=(1-|a|/T)_+/T$.  Its mean absolute value is $T/3$ and
+$\int w^2=2/(3T)$.  We claim
+\[
+           \int w(a)\sum_i t_i(a)\,da\ge
+                          1-\sqrt{\frac{16r}{3T}} .          \tag{Q6}
+\]
+First let $u(s)=\|\widehat W(s)\|_{\rm F}$.
+The Fourier transform of $\operatorname{tr}W^2$ has modulus
+bounded by $(2\pi)^{-1/2}(u*u)$ by Cauchy--Schwarz.
+With $v(s)=(1+|s|)u(s)^2$,
+\[
+ (u*u)(s)^2\le(v*v)(s)
+      \int_{\mathbb R}\frac{dt}{(1+|t|)(1+|s-t|)}
+       \le 2(v*v)(s).
+\]
+The last step uses Cauchy--Schwarz again.
+As $\int v=2$, Plancherel gives
+\[
+       \int\operatorname{tr}W^4
+            \le\int(\operatorname{tr}W^2)^2\le 4/\pi .
+\]
+The averaged state
+$\bar\sigma=\int w(a)U_a\sigma U_a^*\,da$ satisfies
+\[
+ \begin{split}
+ \operatorname{tr}\bar\sigma^2
+   &=\int w(a)w(b)
+       \left\|\int e^{i(a-b)p} W(p)^2\,dp\right\|_{\rm F}^2
+                                                       da\,db\\
+   &\le \|w\|_2^2\,2\pi\int\operatorname{tr}W^4
+        \le \frac{16}{3T}.
+ \end{split}
+\]
+Indeed, the trace of the product of two shifted states is the
+sum of squared inner products of their shifted columns, and
+$\int w(b+s)w(b)db\le\|w\|_2^2$.
+Since $\operatorname{tr}(P\bar\sigma)\le
+\sqrt{r\,\operatorname{tr}\bar\sigma^2}$, this proves (Q6).
+All operator integrals here are integrals of continuous finite
+rank operators on a compact range of shifts, convergent in
+trace norm.
+
+\paragraph{Adding one column.}
+Fix an index $i$, a shift $a$ and $0<\epsilon<1$.
+Define the isometry $V(p):\mathbb C^r\to\mathbb C^{r+1}$ by
+fixing the other coordinate vectors and sending
+\[
+ e_i\longmapsto
+     \sqrt{1-\epsilon}\,e_i+\sqrt\epsilon\,e^{-iap}e_{r+1}.
+\]
+Use the new field $W'=V W V^*$, which has unchanged pointwise
+nonzero spectrum.  Entries of $W$ involving $i$ and another
+index each place a fraction $\epsilon$ of their Fourier mass
+in a translate by $a$ or $-a$.  The diagonal entry $ii$ places
+fractions $\epsilon(1-\epsilon)$ in the two translates.
+Since $\int\sum_j|W_{ij}|^2=p_i$, we have
+\[
+                 \log\mathcal E(W')\le 2\epsilon p_i |a| .
+\]
+The matrix $A'=\int (W')^2$ is the Gram matrix of the unchanged
+columns and $\sqrt{1-\epsilon}\,f_i,\sqrt\epsilon\,U_a f_i$.
+It has the same nonzero spectrum as
+\[
+  \sigma'=(1-\epsilon)\sigma+\epsilon\tau,\qquad
+  \tau=\sigma-f_i f_i^*+(U_a f_i)(U_a f_i)^*.
+\]
+Write $h(z)=-z\log z-(1-z)\log(1-z)$.
+By concavity of matrix entropy,
+$H(\tau)\ge H(\sigma)-h(p_i)$, since the unchanged
+columns form an orthogonal family of total mass $1-p_i$.
+Concavity follows by diagonalizing the mixture and applying
+scalar concavity to its diagonal entries, as in
+Section~\ref{qproj:polynomials}.
+
+The two-outcome measurement $P,I-P$ gives
+\[
+ H(\sigma')-(1-\epsilon)H(\sigma)-\epsilon H(\tau)
+     \ge h(\epsilon t_i(a))-\epsilon h(t_i(a)).
+\]
+Indeed, apply the relative entropy comparison preceding
+\eqref{qproj:classical} with a sum of two outcomes to the pairs
+$(\sigma,\sigma')$ and $(\tau,\sigma')$ and average with the
+mixture weights.  One can restrict to the finite-dimensional
+support of $\sigma'$ and take limits of positive definite
+matrices.  For complex Hermitian matrices the same resolvent
+proof uses the real part of the Hilbert--Schmidt inner product.
+The displayed lower bound is at least
+$\epsilon t_i(a)(\log(1/\epsilon)-1)$ by the elementary bounds
+$z\log(1/z)\le h(z)\le z\log(1/z)+z$.
+
+\paragraph{Summation.}
+Thus the increase in $\mathcal S-\log\mathcal E$ for the
+choice $(i,a)$ is at least
+\[
+       \epsilon\big(t_i(a)(\log(1/\epsilon)-1)
+                           -h(p_i)-2p_i|a|\big).
+\]
+Take $T=12r$ and $\epsilon=e^{-24r-7}/r^3$.
+Sum this lower bound over $i$ and average against $w$.
+Using (Q6), $\sum_i h(p_i)\le \log r+1$ and $\sum_i p_i=1$
+gives a result at least
+\[
+   \epsilon\left(\frac{\log(1/\epsilon)-1}3
+                             -\log r-1-8r\right)=\epsilon .
+\]
+Some choice therefore has increase at least $\epsilon/r$.
+Taking the supremum over $W$ proves the theorem.
+\end{proof}
+\paragraph{A scalar comparison and its limitation.}
+For a probability density $g$ on the line put
+$h_{\mathbb R}(g)=-\int g\log g$.
+The Hirschman--Beckner entropy inequality, in the normalization of
+\href{https://arxiv.org/pdf/1905.01406\#page=6}{Dias and Prata,
+equation~(2.4)}, gives for scalar $W$
+\[
+       \mathcal S(W)\le
+       h_{\mathbb R}(|\widehat W|^2)-\log(\pi e).
+\]
+Since the entropy at fixed first absolute moment is at most that
+of the corresponding Laplace law, this gives $B_1\le 2/\pi$.
+The matrix lower bound in Theorem~\ref{circ:result} is already
+more than $99.9\%$ of this scalar upper estimate.
+The exponential comparison follows from its positive Taylor sum
+through degree $27$.
+
+The inequality
+\[
+  \mathcal S(W)\le
+        h_{\mathbb R}(\|\widehat W\|_{\rm F}^2)-\log(\pi e)
+\]
+fails for matrices of size two.  To see this take
+$w(p)=(2\pi)^{-1/4} e^{-p^2/4}$, a unit column
+$v(p)=(\sqrt{1-\epsilon},\sqrt\epsilon\,e^{ip})^{\mathsf T}$,
+and $W=w v v^*$.  Then $\det A=\epsilon(1-\epsilon)(1-e^{-1})$.
+The smaller eigenvalue $\lambda$ of $A$ is asymptotic to
+$(1-e^{-1})\epsilon$ as $\epsilon\downarrow0$, and
+\[
+ \mathcal S(W)=-\tfrac12\log(2\pi e)+h(\lambda),\qquad
+ \int s^2\|\widehat W(s)\|_{\rm F}^2\,ds
+                 =\tfrac14+2\epsilon(1-\epsilon).
+\]
+The second formula follows by differentiating $W$ and applying
+Plancherel.  Comparing the Fourier density with a centered
+Gaussian with the same second moment would force
+$h(\lambda)\le\frac12\log(1+8\epsilon(1-\epsilon))$ if the
+matrix inequality held.  This contradicts
+$h(\lambda)\sim(1-e^{-1})\epsilon\log(1/\epsilon)$.
+For fixed sufficiently small $\epsilon$ one can cut off $w$
+smoothly outside $[-R,R]$ and renormalize.  As $R\to\infty$ the
+left side and second moment converge to their displayed values,
+by Gaussian decay and convergence in $H^1$ respectively.
+The strict contradiction therefore holds within the test class
+of compactly supported fields.  The next two sections compare
+$B_*$ with $2/\pi$ directly by a scalar analytic multiplier.
+\endgroup
+\section{A scalar analytic multiplier for the matrix inequality}
+\label{qproj:multiplier}
+\begingroup
+The following family turns an upper estimate on the matrix
+Fourier entropy constant in Theorem~\ref{qproj:equiv} into an
+optimization problem for a scalar Fourier transform.  The family
+is independent of matrix dimension.  The analytic parameter
+changes the multiplier on the second boundary of a strip while
+leaving its derivative fixed on the first boundary.
+
+\begin{theorem}\label{qproj:strip}
+Let $c_1,\ldots,c_m$ be bounded real measurable functions on
+$[0,\infty)$.  For $0\le\Re z\le1$ define
+\[
+  w(z)=\tan(\pi z/4),\qquad
+  b_z(s)=\exp\left(-z|s|+
+         \sum_{j=1}^m c_j(|s|) w(z)^{2j+1}\right).
+\]
+For $t\in\mathbb R$ put
+\[
+ \begin{split}
+ J(t)&=\sup_{\xi\in\mathbb R}
+      \left|2\int_0^\infty b_{1+it}(s)\cos(\xi s)\,ds\right|,\\
+ C&=\int_{\mathbb R}
+                \frac{\pi\log J(t)}{4\cosh^2(\pi t/2)}\,dt .
+ \end{split}
+\]
+Then the unrestricted Fourier constant and path gain obey
+\begin{equation}\label{qproj:strip-bound}
+   B_*\le\frac{\exp(1+C)}{2\pi},\qquad
+   \Gamma_*\le C+\log2-1 .
+\end{equation}
+In particular the bound $C\le\log 4-1$ would give
+$B_*\le 2/\pi$.
+\end{theorem}
+\begin{proof}
+Take $W$ as in Section~\ref{qproj:dual}.  By replacing $W(p)$ by
+$\sqrt\lambda W(\lambda p)$ we may suppose
+$\mathcal E(W)=1$, since this multiplies both $\exp(\mathcal S)$
+and $\mathcal E$ by $\lambda$.  The energy is positive, since
+otherwise Plancherel would give $W=0$.  Restrict to the support of
+$A=\int W^2$, so $A$ is invertible.  The common kernel omitted
+by this restriction is in the kernel of every $W(p)$ by
+continuity and positivity of $W(p)^2$.
+
+Put
+\[
+ V_z(p)=A^{-z/4} W(p)^{1+z} A^{-z/4},\qquad
+ F(z)=\int_{\mathbb R} b_z(s)
+          \operatorname{tr}\!\left(\widehat V_{\bar z}(s)^*
+                                     \widehat V_z(s)\right)ds.
+\]
+Use the unitary Fourier transform with phase $e^{ips}$, and
+set every power of zero occurring in $V_z$ equal to zero.
+The functions $V_z$ are uniformly bounded in $L^2$ on the
+strip, continuous in $z$ and holomorphic in its interior as
+$L^2$-valued functions.  This follows by the spectral theorem
+and compact support, since $x^{1+z}(\log x)^k$ is bounded near
+zero locally uniformly for $\Re z>-1$ at every fixed derivative
+order $k$.  Plancherel gives the same assertions for
+$\widehat V_z$.  Also $|w(z)|\le 1$ on the strip by the
+formula for the complex tangent.  Thus $b_z$ is uniformly
+bounded, and its derivatives in $z$ are bounded locally in the
+open strip by the exponential decay in $|s|$.  These facts
+give boundedness, continuity and interior holomorphy of $F$,
+using Cauchy--Schwarz and dominated convergence for boundary
+continuity.  The complex conjugation of the parameter in the
+first factor cancels the conjugation in the adjoint.
+
+At zero, $b_0(s)=1$ and $b'_0(s)=-|s|$.  Thus
+\[
+ F(0)=1,\qquad
+ F'(0)=2\int\operatorname{tr}(W V'_0)-\mathcal E(W)
+          =\mathcal S(W)-1 ,
+\]
+where the derivative at zero is taken from the right.
+Indeed $V'_0=W\log W-\tfrac14((\log A)W+W\log A)$.
+One may first take the $L^2$ derivative in the two factors
+containing $V_z$ and use Plancherel.  For the remaining term
+differentiate $b_z$ against $\|\widehat W\|_{\rm F}^2$ using
+a bound by a constant times $1+|s|$.
+
+On $\Re z=0$, $w(z)$ is purely imaginary, so $|b_z|=1$.
+Both Fourier factors have $L^2$ norm one.  Thus $|F(it)|\le1$.
+For $z=1+it$ one has $V_{\bar z}(p)^*=V_z(p)$.
+Expand both Fourier transforms and integrate first in $s$,
+permitted by compact support and integrability of $b_z$.
+The resulting kernel gives
+\[
+ |F(1+it)|\le\frac{J(t)}{2\pi}\iint_{\mathbb R^2}
+                 \left|\operatorname{tr}(V_z(p)V_z(q))\right|dp\,dq
+          \le\frac{J(t)}{2\pi}.
+\]
+For the last inequality put $U_p=W(p)^{it}$ with value zero
+on its kernel and $T(p,q)=W(p)A^{-z/2}W(q)$. The trace equals
+$\operatorname{tr}(U_p T(p,q)U_q T(q,p))$ by cyclicity.
+The $U_p$ are contractions, so its modulus is at most
+$\|T(p,q)\|_{\rm F}\|T(q,p)\|_{\rm F}$.  The square of each
+norm integrates to one, since
+\[
+    \iint\|T(p,q)\|_{\rm F}^2\,dp\,dq
+     =\operatorname{tr}(A^{-\bar z/2}A A^{-z/2} A)
+     =\operatorname{tr}A.
+\]
+Cauchy--Schwarz proves the assertion.
+
+Apply the scalar case of
+\href{https://arxiv.org/pdf/1604.03023\#page=6}{%
+Sutter, Berta and Tomamichel, Theorem~3.1, equations~(30)--(32)}
+on $\mathbb C$ with $p_0=p_1=2$ and $0<u<1$ small enough that
+$F(u)\ne0$.
+The first boundary contributes at most zero, hence
+\[
+ \frac{\log|F(u)|}{u}\le
+ \int_{\mathbb R}
+ \frac{\sin(\pi u)}{2u(\cosh(\pi t)+\cos(\pi u))}
+                 \log\!\left(\frac{J(t)}{2\pi}\right)dt .
+\]
+For a direct derivation, $z\mapsto e^{i\pi z}$ maps the open
+strip to the upper half-plane. At $e^{i\pi u}$ its Poisson density
+is $\sin(\pi u)/(\pi|x-e^{i\pi u}|^2)$. On the right edge put
+$x=-e^{-\pi t}$ to obtain the displayed kernel before division
+by $u$. This use of the submean inequality is valid first for
+$\max\{\log|F|,-L\}$ by mapping to a disk centered at the evaluation
+point, letting the radius tend to one and using bounded convergence.
+The two ends of the strip have harmonic measure zero. Let $L$ tend
+to infinity by monotone convergence after subtracting from an upper
+bound. The mass of the right edge before division by $u$ equals
+$u$ by the same formula applied to $\Re z$.
+
+The densities on the right integrate to one and tend pointwise
+to $\pi/(4\cosh^2(\pi t/2))$.  The logarithm is bounded above
+uniformly because $|b_{1+it}(s)|\le
+\exp(\sum_j\|c_j\|_\infty-|s|)$.
+Also $J$ is continuous in $t$ by continuity of $b_{1+it}$ in
+$L^1$, and $J(t)>0$ by injectivity of the Fourier transform.
+Subtracting the logarithm from an upper bound and using Fatou
+as $u\downarrow0$ gives
+$\mathcal S(W)-1\le C-\log(2\pi)$.
+This also proves that $C$ is finite.
+Theorem~\ref{qproj:equiv} now gives~\eqref{qproj:strip-bound}.
+\end{proof}
+
+\paragraph{A real interval for the outer integral.}
+Let $\theta=\arcsin(\tanh(\pi t/2))$. Then
+\[
+     w(1+it)=e^{i\theta},\qquad
+     C=\int_0^{\pi/2}\cos\theta\,\log J(t(\theta))\,d\theta,
+     \qquad t(\theta)=\frac{2}{\pi}\operatorname{arctanh}(\sin\theta).
+\]
+This follows by direct substitution and $J(-t)=J(t)$.
+Adding any real constant to an individual $c_j$ leaves $C$
+unchanged, since $\cos\theta$ is orthogonal on this interval
+to $\cos((2j+1)\theta)$ for $j\ge1$.
+\endgroup
+\section{Certifying a jump multiplier}
+\label{jump:main}
+\begingroup
+\setlength{\emergencystretch}{1.5em}
+A discontinuous multiplier makes the frequency integral particularly
+simple.  It has finitely many jumps and an exactly integrable tail.
+We give a computer-assisted bound and show how the finite calculation
+controls the full continuum of frequencies and strip parameters.
+
+\begin{theorem}\label{jump:result}
+The piecewise constant functions specified below satisfy
+\[
+  C\le \frac{6782828743808}{2^{44}}
+       <0.38556<\log4-1.
+\]
+Consequently Theorem~\ref{qproj:strip} gives
+\[
+  B_*<\frac{e^{1.38556}}{2\pi}<\frac2\pi,\qquad
+  \Gamma_*<0.38556+\log 2-1 .
+\]
+\end{theorem}
+
+\paragraph{Finite data.}
+Use the file \texttt{weights.txt} accompanying this proof.  The first
+line lists $96,64,11,27$. The remaining $704$ rows of $96$ signed
+integers $a_{\ell j}$ specify
+\[
+ c_j(s)=2^{-27}a_{\ell j}
+       \quad(\ell/64\le s<(\ell+1)/64,\quad 0\le\ell<704),
+       \qquad c_j(s)=0\quad(s\ge11),
+\]
+with $1\le j\le96$.  The SHA-256 digest of the file, split over two
+lines, is
+\begin{center}\small\ttfamily
+f5e4b735baa53cf5a00729def17b80d6\\
+677d36917a2080417ea986f4164d56dc
+\end{center}
+For $q_j=2j+1$, direct sums give the following bounds in every row.
+\begin{equation}\label{jump:rows}
+ \sum_j |c_j(s)|\le 12,\qquad
+ \sum_j |c_j(s)|\,e^{22 q_j/4096}\le19 .
+\end{equation}
+The proof uses these exact data.  Optimization plays no role in
+validating them.
+
+\paragraph{Turning jumps into a Fourier sum.}
+Write
+\[
+ t(\theta)=\frac{2}{\pi}\log\frac{1+\sin\theta}{\cos\theta},
+ \qquad z=1+it(\theta),\qquad h=\frac1{64}.
+\]
+On each interval $[\ell h,(\ell+1)h)$ put
+$K_\ell=\exp(\sum_j c_j(\ell h)e^{iq_j\theta})$.
+Also put $K_{-1}=0$ and $K_{704}=1$. Define
+\[
+ d_\ell=e^{-z\ell h}(K_\ell-K_{\ell-1}),
+ \qquad P_\theta(\xi)=\sum_{\ell=0}^{704}d_\ell e^{-i\ell h\xi}.
+\]
+Integrating on each interval and collecting the endpoint terms gives
+\begin{equation}\label{jump:transform}
+ \begin{split}
+ F(\theta,\xi)
+  &:=2\int_0^\infty b_{1+it(\theta)}(s)\cos(\xi s)\,ds\\
+  &=\frac{P_\theta(\xi)}{z+i\xi}+
+    \frac{P_\theta(-\xi)}{z-i\xi}.
+ \end{split}
+\end{equation}
+In particular $J(t(\theta))=\sup_{\xi\ge0}|F(\theta,\xi)|$.
+The term with $K_{704}=1$ accounts for the whole interval $[11,\infty)$.
+The transform is even, and at frequencies $\xi_k=k\pi/64$
+the two numerators are entries $k,-k$ modulo $8192$ of the
+ordinary, unnormalized, negative-sign discrete Fourier transform of
+the zero-padded vector $(d_\ell)$.
+
+
+\paragraph{Interpolation with rigorous remainders.}
+For a positive even integer $n$, use the indices
+$I_n=\{1-n/2,\ldots,n/2\}$ to interpolate on the unit cell $[0,1]$.
+For a grid of spacing $d$ the Lagrange error is bounded by
+\[
+ \frac{\sup|f^{(n)}|}{n!}d^n \Omega_n,\qquad
+ \Omega_n=\prod_{j=0}^{n/2-1}(j+1/2)^2.
+\]
+Indeed the paired factors of the nodal product have absolute value
+$(j+1/2)^2-(u-1/2)^2$ at $0\le u\le1$.  For a complex-valued
+function, project on the direction of the error at the point being
+estimated and apply the real remainder theorem.
+We use the Bernstein basis
+\[
+ B_{n-1,j}(u)=\binom{n-1}{j}(1-u)^{n-1-j}u^j,\qquad 0\le j<n.
+\]
+Its entries are nonnegative and sum to one.  Thus a bound on the
+modulus of every coefficient is a bound over the whole cell.
+There is no sign condition on the data or on the coefficients.
+
+\paragraph{Angular cells.}
+Write $b=6433/4096$. For $d=12,\ldots,20$ in order, use spacing
+$a=2^{-d}$ from the previous endpoint (initially $0$) up to
+$b-64a$. Interpolate with $n=24$ separately on each cell
+$[\theta_0,\theta_0+a]$. The full interpolation stencil spans
+$[\theta_0-11a,\theta_0+12a]$.  Every closed disk of radius $22a$
+centered anywhere on this larger interval satisfies
+\[
+ |\Re\theta|\le\frac\pi2-31a,\qquad |\Im\theta|\le22a .
+\]
+Indeed $\theta_0+a\le b-64a$ and $b<\pi/2$.
+On the strip $|\Re\theta|<\pi/2$, continue
+$t$ by $t(0)=0$ and $t'=2/(\pi\cos\theta)$. Since
+$|\cos(x+iy)|\ge\cos x\ge (2/\pi)(\pi/2-|x|)$ there, vertical
+integration gives $|\Im t|\le22/31<5/7$ on these disks.
+By~\eqref{jump:rows}, for each real $\xi$ the function in
+\eqref{jump:transform} is holomorphic there and bounded by
+$2e^{19}\int_0^\infty e^{-2s/7}\,ds=7e^{19}$.
+Cauchy's derivative estimate therefore bounds the angular
+interpolation error by
+\[
+ E_\theta=\frac{7e^{19}\Omega_{24}}{22^{24}}<10^{-6}.
+\]
+Write $w_{jk}$ for entry $j$ of the Bernstein expansion of the
+Lagrange basis polynomial at node $k\in I_{24}$. Then
+\[
+  J(t(\theta_0+au))
+    \le \sum_{j=0}^{23} B_{23,j}(u)\,(R_j+E_\theta)
+\]
+whenever
+\[
+ R_j\ge\sup_{\xi\ge0}|G_j(\xi)|,\qquad
+ G_j(\xi)=\sum_{k\in I_{24}}w_{jk}F(\theta_0+ka,\xi).
+\]
+This ordering of the steps interpolates the smooth transforms
+before taking a supremum.
+
+
+\paragraph{Frequency cells and the infinite tail.}
+For a fixed $j$, abbreviate $\theta_k=\theta_0+ka$,
+$V_k=\sum_\ell |d_\ell(\theta_k)|$ and
+$T=\max_k|t(\theta_k)|$.  At any grid cutoff $X>T$ the
+jump identity gives the tail bound
+\[
+ \sup_{\xi\ge X}|G_j(\xi)|
+ \le\frac{2\sum_k|w_{jk}|V_k}{X-T}.
+\]
+The cutoff is chosen separately for each row and cell.  Every
+cutoff is checked using this formula.  On $[0,X]$ we use the
+frequency spacing $d_\xi=\pi/64$.  The cheap test on each interval
+is linear interpolation of $G_j$, with error
+\[
+ \frac{d_\xi^2}8\sum_k |w_{jk}|M_k,\qquad
+ M_k=2\left(145e^{-11}+
+       \sum_{\ell=0}^{703} h^3(\ell+1)^2e^{-\ell h}
+                                  |K_\ell(\theta_k)|\right).
+\]
+This follows by integrating the second derivative in the definition
+of $F$, since $\int_{11}^\infty s^2e^{-s}\,ds=145e^{-11}$.
+If this estimate already lies below the current bound, we may skip
+a more expensive calculation. Otherwise we interpolate on the same
+interval with $n=14$, reflecting negative indices by evenness.
+From \eqref{jump:rows},
+$|\partial_\xi^{14}F(\theta_k,\xi)|\le2e^{12}\,14!$.
+Thus the error for $G_j$ is at most
+\[
+ E_\xi\sum_k|w_{jk}|,\qquad
+ E_\xi=2e^{12}\Omega_{14}d_\xi^{14}<10^{-6}.
+\]
+We take the largest modulus of the Bernstein coefficients on
+the four successive quarters of the interval and add this error.
+Taking the maximum over all tested intervals and the tail gives
+a valid $R_j$.
+
+\paragraph{Integrating the envelope.}
+Put $m=\sin(\theta_0+a)-\sin\theta_0$.  Jensen's inequality for
+the logarithm with weight $\cos\theta$, followed by the tangent
+bound $\cos(\theta_0+au)\le\cos\theta_0-au\sin\theta_0$, gives
+\[
+ \begin{split}
+ &\int_{\theta_0}^{\theta_0+a}
+          \cos\theta\,\log J(t(\theta))\,d\theta\\
+ &\quad\le m\log\left(
+       \frac{a}{24m}\sum_{j=0}^{23}
+       \left(\cos\theta_0-\frac{a(j+1)}{25}\sin\theta_0\right)
+                                   (R_j+E_\theta)\right).
+ \end{split}
+\]
+We used $\int_0^1B_{23,j}=1/24$ and
+$\int_0^1uB_{23,j}=(j+1)/(24\cdot25)$.
+The remaining interval from $\theta_{\rm end}=b-64/2^{20}$
+up to $\pi/2$ costs at most $13(1-\sin\theta_{\rm end})$, since
+$J\le2e^{12}$.
+
+
+\paragraph{Finite verification.}
+The accompanying \texttt{run.sh} runs \texttt{make.py} followed by
+the C++20 verifier \texttt{check.cpp}. The Python code uses rational
+arithmetic.  In particular, if $L_k$ is the Lagrange basis polynomial
+attached to a node $k$, the Bernstein coefficients on a subinterval
+$[u,v]$ are obtained by extracting the coefficients of
+\[
+  (1+x)^{n-1} L_k\!\left(\frac{u+vx}{1+x}\right)
+\]
+and dividing coefficient $j$ by $\binom{n-1}{j}$.
+This gives the angular and frequency tables. The same code bounds
+$\pi$ by the alternating series for
+$16\arctan(1/5)-4\arctan(1/239)$, and bounds the exponentials in
+$E_\theta,E_\xi$ by the Taylor sum through order $100$ plus twice the
+first omitted term.
+
+The verifier uses intervals with endpoints in $2^{-44}\mathbb Z$.
+It rounds ordinary interval products and quotients outward. Complex intervals
+are rectangles. It uses signed 128-bit intermediates, checks
+narrowing and runs with undefined-behavior checks that stop at
+overflow. For efficiency the interpolation
+sums use the following enclosure. Measure all real coordinates
+in grid units and write $D=2^{44}$. Suppose the $n$ inputs have integer
+centers of absolute value at most $M$ and errors at most $r$.
+Represent each exact weight $w_i$ by an integer $v_i$ such that
+$|Dw_i-v_i|\le1$. If $N\ge\sum_i |w_i|$, then
+\[
+  \left|\sum_i w_i x_i-
+    \left\lfloor D^{-1}\sum_i v_i\,\mathrm{center}(x_i)\right\rfloor\right|
+  \le 1+Nr+nM/D.
+\]
+This follows by first replacing each input by its center, then replacing
+the weights and rounding down. The code applies the bound separately to
+the real and imaginary parts and uses twice this error for the modulus.
+An integer square root gives upper bounds on absolute
+values. Only the decimal displays use floating point.
+The elementary-function error allowances are one grid unit in
+the following reduced series.
+\begin{itemize}
+\item Evaluate $\exp(x)$ at $x/32$ by its degree-$16$ Taylor
+polynomial, then square five times. Here $|x/32|\le1/2$.
+For phases, reduce the angle modulo $\pi/2$ to $|u|\le0.8$
+and evaluate $\exp(iu)$ through the same degree. In both series the
+error is bounded by $3(0.8)^{17}/17!<2^{-44}$ before reconstruction.
+\item Scale the argument of a logarithm by a power of two to
+$1\le y\le2$. Put $v=(y-1)/(y+1)$ and sum
+$2\sum_{j=0}^{15} v^{2j+1}/(2j+1)$.
+The error is at most $2(1/3)^{33}/(33(1-1/9))<2^{-44}$.
+\end{itemize}
+In \texttt{check.cpp}, \texttt{setup} checks \eqref{jump:rows},
+\texttt{Row} evaluates the exact transform formula and the derivative
+bounds, \texttt{supremum} checks every frequency cell up to its
+cutoff and bounds the tail, and \texttt{cell} evaluates the
+integrated envelope. The angular cells from the nine grid sizes
+number $6881$ in all. Adding the directed upper endpoints, including
+the last angular tail, gives the numerator in
+Theorem~\ref{jump:result}. The checker also compares the result
+directly with $9639/25000$ and $2\log 2-1$.
+\paragraph{Two thresholds for the method.}
+For a gain parameter $g$ set $d(g)=2e^{-1-g}$ and
+$a(g)=4e^{(1+g)/2}$. These are the expressions in the path bound
+for cross-polytope packing and the associated arithmetic construction.
+Theorem~\ref{jump:result} implies that, for every $g\le\Gamma_*$,
+\[
+ d(g)>0.680069>0.68,\qquad
+ a(g)<6.8596<6.86 .
+\]
+Indeed $d(g)\ge e^{-C}$ and $a(g)^2\le32 e^C$.
+For $x=9639/25000$,
+\[
+ e^x\le \sum_{j=0}^{16}\frac{x^j}{j!}
+               +2\frac{x^{17}}{17!}
+   <\min\left\{\frac{10^6}{680069},
+                     \frac{68596^2}{32\cdot 10^8}\right\},
+\]
+by rational arithmetic. These inequalities concern the two displayed
+expressions. They do not give a lower bound for packing density or
+an upper bound for the quality of integer triples.
+
+
+\endgroup
+\section{Primitive triples from a packing estimate}
+\label{qproj:arith}
+\begingroup
+We use the lattice of
+\href{https://arxiv.org/pdf/2301.11056\#page=5}{Curtis Bright,
+Section~2.4, Lemmas~2.5--2.7}, including his extra coordinate
+recording the logarithmic imbalance of two products of primes.
+See also
+\href{https://arxiv.org/pdf/2301.11056\#page=6}{Lemma~3.1} and
+\href{https://arxiv.org/pdf/2301.11056\#page=8}{Theorem~3.1}
+there. We give the argument in full to display the dependence on
+the packing estimate at every sufficiently large dimension.
+
+For positive primitive triples $a+b=c$ put $P=\operatorname{rad}(abc)$,
+the product of the distinct primes dividing $abc$.  Write
+$K(s)=\sup c/P^s$ and $s_m=\sup\log(c/m)/\log P$ over these triples.
+Only lower bounds on the suprema are used.
+
+\begin{theorem}\label{qproj:extreme}
+Suppose $\mathcal D\le 2/A$ for a positive constant $A$.
+Every $C<4\sqrt A$ satisfies
+\[
+  \log(c/P)> C\frac{\sqrt{\log c}}{\log\log c}
+\]
+on infinitely many positive primitive triples.  Moreover
+\[
+ \begin{split}
+ \liminf_{u\downarrow0}u(\log(1/u))^2 \log K(1+u)&\ge A,\\
+ \liminf_{m\to\infty}
+     (\log m)(\log\log m)^2 (s_m-1)&\ge A .
+ \end{split}
+\]
+In particular Theorem~\ref{circ:result} allows
+$A=\exp(1.07849108)>2.9402396$ and $C=6.85885$.
+\end{theorem}
+\begin{proof}
+Given $n$, take the first $n$ odd primes $p_i$ and the least
+integer $h$ with $h\log 2\ge 2n+\sum_i\log p_i$.
+The vectors $z\in\mathbb Z^n$ satisfying
+$\prod_i p_i^{z_i}\equiv1\bmod 2^h$ form the kernel of a group
+homomorphism into the units modulo $2^h$, hence have index at
+most $2^{h-1}$.  Use these $z$ and all $k\in\mathbb Z$ to form
+a lattice $\Lambda$ of dimension $d=n+1$ consisting of
+\[
+  \left((z_i\log p_i)_{i=1}^n,\quad
+          \sum_i z_i\log p_i + k n^3\right).
+\]
+Its determinant is at most $2^{h-1} n^3\prod_i\log p_i$.
+By the prime number theorem $p_i\sim i\log i$, so
+\[
+ \frac1n\sum_i\log p_i=\log n+\log\log n-1+o(1),\qquad
+ \frac1n\sum_i\log\log p_i=\log\log n+o(1).
+\]
+Indeed $\sum_i\log i$ is estimated by Stirling's formula and
+$\log\log i=\log\log n+o(1)$ uniformly for $i\ge n/(\log n)^2$.
+The remaining indices in this latter average contribute $o(1)$,
+omitting $i=1$.  Thus
+$(\det\Lambda)^{1/d}\le(e+o(1))n(\log n)^2$.
+
+Let $\lambda$ be the shortest nonzero $\ell_1$ length.
+Packing balls of radius $\lambda/2$ at lattice points gives
+$\lambda^d/(d!\det\Lambda)\le\Delta_d$.
+Stirling's formula and the assumed packing bound imply
+\[
+              \lambda\le(2/A+o(1))n^2(\log n)^2 .
+\]
+Since the length dominates $|k|n^3$, a shortest vector has
+$k=0$ for all large $n$.  Write the product $\prod_i p_i^{z_i}$
+as a reduced fraction.  Let $b<c$ be its numerator and denominator
+in increasing order, distinct by unique factorization, and take
+$a=c-b$.  The triple is primitive with $2^h\mid a$.
+Its two products use only the selected primes, while
+$\operatorname{rad}(a)\le 2a/2^h$.  The logarithmic length is
+$\lambda=\log b+\log c+|\log(b/c)|=2\log c$.  Consequently
+\[
+    E=\log(c/P)\ge 2n-\log2,\qquad
+    H=\log c\le (1/A+o(1))n^2(\log n)^2 .
+\]
+In particular $H\to\infty$.  Eventual monotonicity of
+$\sqrt t/\log t$ gives
+$\sqrt H/\log H\le (1/(2\sqrt A)+o(1))n$.
+This proves the assertion about infinitely many triples.
+
+For the first uniform bound take
+$n=\lfloor A/(u(\log(1/u))^2)\rfloor$ in
+$\log K(1+u)\ge (1+u)E-uH$.  Since
+$\log n\sim\log(1/u)$ the result follows.
+For the second take $n=\lceil\log m\rceil$ in
+$s_m-1\ge(E-\log m)/(H-E)$.  The numerator is at least
+$n-O(1)$ and the positive denominator is at most $H$, as needed.
+The numerical comparisons are verified at the end of
+Section~\ref{circ:main}.
+\end{proof}
+
+
+\paragraph{Scope of the estimate.}
+For the best path gain the resulting arithmetic threshold is
+\[
+      6.85885 < 4\exp((1+\Gamma_*)/2)<6.8596
+\]
+by Sections~\ref{circ:main} and~\ref{jump:main}.
+The lower comparison makes the displayed decimal admissible,
+and the upper comparison limits this particular formula.
+It does not bound the best possible quality of primitive triples.
+\endgroup
+\end{document}

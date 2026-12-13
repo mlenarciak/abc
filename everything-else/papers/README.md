@@ -4,9 +4,11 @@ These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments beh
 
 For the main result, see the [signed integer abc paper](../../integer-abc.pdf) and [Lean proof](../../lean/IntegerABC.lean). The upper bounds in the main derivation and its refinements use [OpenAI's proof](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1). Earlier drafts preserve the questions and limitations of each approach as written. [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) gives the benchmark and quartic consequences.
 
-[Papers 00T–00X](../proofs/00t-smaller-integer-abc-cutoffs.md) compare five smaller tower indices. [Paper 00X](filiform-masks.pdf) gives the index 14 at exponent 11/10.
+[Papers 00T–00X](../proofs/00t-smaller-integer-abc-cutoffs.md) compare five smaller tower indices. [Paper 00X](filiform-masks.pdf) gives the index 14 at exponent 11/10. [Paper 00Y](filiform-rigidity.pdf) explains when its coordinate count is forced.
 
 [Paper 00N](sharp-width-in-placewise-approximation.pdf) and [Papers 00R–00S](../proofs/00r-matrix-loss.md) give bounds for the tensor and matrix steps. [Papers 00O–00Q](../proofs/00o-clipped-count-and-square-divisors.md) cover the count, square divisors and Witt carries.
+
+[Papers 00Z.1–00Z.3](../proofs/00z-large-abc-ratios.md) give the coefficient 6.85885 for large abc ratios and count examples with specified divisors or distinct heights. The [Lean proof with coefficient 6.78891681](../upstream/packing/README.md) uses a separate quartic certificate.
 
 [Paper 00M](packing-and-extreme-abc-triples.pdf) bounds the density of translative packings of cross-polytopes. It uses this bound and Bright's lattice construction to give large ratios on the lower-bound side of abc. The [guide](../proofs/00m-packing-and-extreme-abc-triples.md) includes the arithmetic certificate and describes the scope of each check.
 
@@ -109,6 +111,10 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00V | [A multiplicative correction for effective abc](multiplicative-correction.pdf) | [TeX](multiplicative-correction.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/bezout/README.md) |
 | 00W | [From 19 to 18 in the effective abc index](interpolation-and-the-abc-index.pdf) | [TeX](interpolation-and-the-abc-index.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/widecap/README.md) |
 | 00X | [Filiform masks for effective abc](filiform-masks.pdf) | [TeX](filiform-masks.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/filiform/README.md) |
+| 00Y | [How many Witt coordinates does a mask need?](filiform-rigidity.pdf) | [TeX](filiform-rigidity.tex) | [Guide and verification](../upstream/rigidity/README.md) |
+| 00Z.1 | [Spectral projections for packing cross-polytopes](spectral-packing.pdf) | [TeX](spectral-packing.tex) | [Guide](../proofs/00z-large-abc-ratios.md) · [Checks](../scripts/spectral-packing/README.md) |
+| 00Z.2 | [Counting exceptional abc triples](counting-exceptional-abc.pdf) | [TeX](counting-exceptional-abc.tex) | [Guide](../proofs/00z-large-abc-ratios.md) · [Checks](../scripts/counting-exceptional-abc/README.md) |
+| 00Z.3 | [Airy functions and exceptional abc triples](airy-endpoint.pdf) | [TeX](airy-endpoint.tex) | [Guide](../proofs/00z-large-abc-ratios.md) · [Checks](../scripts/airy-endpoint/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
@@ -165,4 +171,4 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 
 ## Rebuild
 
-Each TeX file is self-contained. Run `python3 papers/build.py` from `everything-else/` with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.
+Each TeX file is self-contained. Run `python3 papers/build.py` from `everything-else/` with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two or three passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.

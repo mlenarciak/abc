@@ -1,0 +1,17 @@
+pi {55267482437722,55267482437723}
+theta rem 4.506573688264344e-08 xi rem 1.7110319260735132e-07
+ang 24 max row norm 1.892674848552495
+freq 53 max row norm 1.6745004653930664
+masses 11.928060785 18.773817455
+grid 2^-12 ends 1.5549316406 contribution through here 0.385690624242
+grid 2^-13 ends 1.5627441406 contribution through here 0.385581411729
+grid 2^-14 ends 1.5666503906 contribution through here 0.385562983765
+grid 2^-15 ends 1.5686035156 contribution through here 0.385559606651
+grid 2^-16 ends 1.5695800781 contribution through here 0.385558845319
+grid 2^-17 ends 1.5700683594 contribution through here 0.385558661400
+grid 2^-18 ends 1.5703125000 contribution through here 0.385558610501
+grid 2^-19 ends 1.5704345703 contribution through here 0.385558593912
+grid 2^-20 ends 1.5704956055 contribution through here 0.385558587528
+max interval width 2.88e-07 max index 5280 cells 85505360 refined 8811629
+C <= 6782828743808 / 17592186044416  (0.385559175345)
+PASS

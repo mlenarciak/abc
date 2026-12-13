@@ -1,0 +1,11 @@
+dimension 64 degree 36 nodes 6144
+angle, marginal, constant 10245185573899412351802 9169942594354944900476 -19170162345685108196456
+node 0 checked
+node 512 checked
+node 1024 checked
+node 1536 checked
+node 2048 checked
+node 2560 checked
+node 3072 checked
+local 539945105477218578730 gain 784910928046467634552 scale 10000000000000000000000
+PASS  D < 0.6802167 and arithmetic constant 6.85885

@@ -1,0 +1,7 @@
+Rational comparisons for A and 4 sqrt(A) passed.
+q=2    r=1     smooth=179   pairs=308    heights=130   reductions=797
+q=2    r=91    smooth=428   pairs=24     heights=24    reductions=24
+q=128  r=1     smooth=428   pairs=23     heights=23    reductions=23
+q=36   r=4     smooth=209   pairs=17     heights=17    reductions=17
+q=100  r=2     smooth=544   pairs=54     heights=52    reductions=56
+All finite checks passed.

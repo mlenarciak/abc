@@ -1,0 +1,6 @@
+Verified all 704 rows and both growth inequalities
+Verified Bernstein reproduction through degree 23 on 1 subcells
+Verified Bernstein reproduction through degree 13 on 4 subcells
+Verified interpolation error budgets and final rational comparisons
+Verified the derived upper estimate Gamma_* < 0.0787072
+Verified path thresholds d > 0.680069 and a < 6.8596

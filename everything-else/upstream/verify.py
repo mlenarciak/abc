@@ -21,10 +21,18 @@ LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
-# New digit schedules reuse modules of --advances. An identically named
+# The digit schedules reuse modules of --advances. An identically named
 # module can have different contents, so select a source by the exact
 # SHA-256 in the requested manifest. No patching of either checkout.
-SCHEDULES = {
+SUPPLEMENTS = {
+    "rigidity": (
+        "AuditRigidity", 24, 13, "ca0518c28ea61a30ebeca8cda3665c2178e4d2fd9338ebe28692e99d47bf6944",
+        ("rigidity", "filiform",),
+    ),
+    "packing": (
+        "AuditQuartic", 66, 0, "620d01e79b498d5a4141d19387b6b4edee7e201112a84ebf401396d052be3fc7",
+        ("packing",),
+    ),
     "jet": (
         "ABCJet", 666, 515, "f8c27d458e0c064a518b6a1e50abf1546a664083b619f12e91863ec342a21ac6",
         ("jet",),
@@ -46,7 +54,29 @@ SCHEDULES = {
         ("filiform", "widecap", "bezout", "mixed", "jet",),
     ),
 }
-SCHEDULE_CHECKS = {
+SUPPLEMENT_CHECKS = {
+    "AuditRigidity": {
+        "ABCHeight.Filiform.Rigidity.center_div",
+        "ABCHeight.Filiform.Rigidity.scalar_div",
+        "ABCHeight.Filiform.Rigidity.leading_div",
+        "ABCHeight.Filiform.Rigidity.forced",
+        "ABCHeight.Filiform.Rigidity.digit_count",
+        "ABCHeight.Filiform.Rigidity.transversal",
+        "ABCHeight.Filiform.Rigidity.orbit_bound",
+        "ABCHeight.Filiform.Rigidity.cover",
+        "ABCHeight.Filiform.Rigidity.orbit_exact",
+    },
+    "AuditQuartic": {
+        "BrightABC.Quantile.Quartic.covered",
+        "BrightABC.Quantile.Quartic.uniform_covered",
+        "BrightABC.Quantile.Quartic.sharp",
+        "BrightABC.Quantile.Quartic.packing",
+        "BrightABC.Quantile.Quartic.extreme",
+        "BrightABC.Quantile.Quartic.extreme_67889",
+        "BrightABC.Quantile.Quartic.extreme_678891681",
+        "BrightABC.Quantile.Quartic.forward",
+        "BrightABC.Quantile.Quartic.inverse",
+    },
     "ABCFiliform": {
         "ABCHeight.Certified.improved_bezout",
         "ABCHeight.Certified.improved_bezout_exact",
@@ -790,7 +820,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             switches: bool = False, advances: bool = False,
             width: bool = False, choice: bool = False, jet: bool = False,
             mixed: bool = False, bezout: bool = False,
-            widecap: bool = False, filiform: bool = False) -> dict[str, set[str]]:
+            widecap: bool = False, filiform: bool = False,
+            packing: bool = False, rigidity: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
@@ -799,17 +830,25 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
     # Resolve each supplemental proof before falling back to --advances.
     active = [k for k, yes in (("jet", jet), ("mixed", mixed),
                                ("bezout", bezout), ("widecap", widecap),
-                               ("filiform", filiform)) if yes]
+                               ("filiform", filiform), ("packing", packing),
+                               ("rigidity", rigidity)) if yes]
     if len(active) > 1:
-        raise ValueError("Select exactly one digit schedule")
+        raise ValueError("Select exactly one supplemental proof")
     extra = {}
     if active:
         option = active[0]
-        entry, total, unchanged, digest, layers = SCHEDULES[option]
+        entry, total, unchanged, digest, layers = SUPPLEMENTS[option]
         data = (HERE / option / "sources.json").read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise RuntimeError("Manifest mismatch")
+        if packing:
+            command(sys.executable, "-B", "generate.py", cwd=HERE / "packing")
+            patch = upstream / "patches" / "PrimeNumberTheoremAnd-lean4341.patch"
+            command(sys.executable, "-B", "extract_pnt.py", patch, build, cwd=HERE / "packing")
         for name, wanted in json.loads(data).items():
+            if packing and name.startswith("PrimeNumberTheoremAnd."):
+                extra[name] = (build / relative(name)).read_bytes()
+                continue
             if name.startswith("OAI."):
                 continue
             for folder in layers:
@@ -819,7 +858,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
                     if hashlib.sha256(body).hexdigest() == wanted:
                         extra[name] = body
                         break
-        advances = True
+        advances = not (packing or rigidity)
     width = width or choice
     switches = switches or advances
     optimal = optimal or switches
@@ -878,7 +917,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         "ABCComparison" if comparison else
         "ABCStandalone" if direct else "ABCCompact" if compact else
         "ABCRefined" if refined else "ABCChecked")
-    if width or direct:
+    if active or width or direct:
         layer_name, count, digest_pin = (
             (option, total, digest) if active else
             ("choice", 271, CHOICE_MANIFEST) if choice else
@@ -916,13 +955,13 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
     expected_count = (unchanged if active else 247 if width else 519 if optimal else
                       515 if direct else 585)
-    if len(oai) != expected_count or (not (width or direct) and digest != OAI_DIGEST):
+    if len(oai) != expected_count or (not (active or width or direct) and digest != OAI_DIGEST):
         raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
     for module, data in files.items():
         dest = build / relative(module)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-    if width or direct:
+    if active or width or direct:
         print("Source manifest SHA256", digest_pin)
         print(f"Verified {count} module sources. Neither upstream Main is imported.")
         return graph
@@ -971,10 +1010,10 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
                 schedule.done(module)
                 if len(finished) % 50 == 0:
                     print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
-    schedule_target = next((name for name in SCHEDULE_CHECKS if name in graph), None)
-    if schedule_target:
-        report = finished[schedule_target]
-        needed = SCHEDULE_CHECKS[schedule_target]
+    endpoint = next((name for name in SUPPLEMENT_CHECKS if name in graph), None)
+    if endpoint:
+        report = finished[endpoint]
+        needed = SUPPLEMENT_CHECKS[endpoint]
     elif "ABCWrittenChoice" in graph:
         report = finished["ABCWrittenChoice"]
         needed = WIDTH | CHOICE_EXTRA
@@ -1021,7 +1060,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in (*SCHEDULE_CHECKS, "ABCWrittenChoice", "ABCSharpWidth", "ABCAdvances", "ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in (*SUPPLEMENT_CHECKS, "ABCWrittenChoice", "ABCSharpWidth", "ABCAdvances", "ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -1038,6 +1077,8 @@ def main() -> None:
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
+    variant.add_argument("--packing", action="store_true", help="check the lower bounds from cross-polytope packing")
+    variant.add_argument("--rigidity", action="store_true", help="check the stabilizer and exact orbit count")
     variant.add_argument("--jet", action="store_true", help="check the derivative estimate")
     variant.add_argument("--mixed", action="store_true", help="check the shared interpolation estimate")
     variant.add_argument("--bezout", action="store_true", help="check the multiplicative correction")
@@ -1074,7 +1115,8 @@ def main() -> None:
                         switches=args.switches, advances=args.advances, width=args.width,
                         choice=args.choice, jet=args.jet, mixed=args.mixed,
                         bezout=args.bezout, widecap=args.widecap,
-                        filiform=args.filiform)
+                        filiform=args.filiform, packing=args.packing,
+                        rigidity=args.rigidity)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

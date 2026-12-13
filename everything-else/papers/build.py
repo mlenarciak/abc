@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 directory = Path(__file__).resolve().parent
+december_thirteen = {"airy-endpoint", "counting-exceptional-abc", "spectral-packing"}
 
 
 def render(tex):
@@ -15,9 +16,11 @@ def render(tex):
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / tex.name
         shutil.copyfile(tex, source)
-        env = dict(os.environ, SOURCE_DATE_EPOCH="1797033600",
+        recent = tex.stem in december_thirteen
+        epoch = "1797192000" if recent else "1797033600"
+        env = dict(os.environ, SOURCE_DATE_EPOCH=epoch,
                    FORCE_SOURCE_DATE="1", TZ="UTC")
-        for _ in range(2):
+        for _ in range(3 if recent else 2):
             proc = subprocess.run(
                 ["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
                  "-halt-on-error", tex.name],

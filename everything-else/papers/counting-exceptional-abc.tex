@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\definecolor{navy}{HTML}{143953}
+\definecolor{teal}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=navy,urlcolor=teal,citecolor=navy,
+pdftitle={Counting exceptional abc triples},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{navy} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{navy} COUNTING EXCEPTIONAL TRIPLES}
+\fancyfoot[L]{\footnotesize\itshape\color{teal} stay kind, stay humble, stay curious. its a brave new world.}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{navy}\LARGE Counting exceptional abc triples\par}
+\vspace{8pt}
+{\large Max Lenarciak\par}
+{\small 13 December 2026\quad\textperiodcentered\quad dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\end{center}
+\begin{abstract}
+Let $X$ be a cap on $\log c$ and $B=\sqrt X/\log X$.
+Assume the supremal translative packing densities of the
+cross-polytope satisfy $\limsup\Delta_n^{1/n}\le2/A$.
+For each fixed $0<C<4\sqrt A$ we obtain at least
+$\exp((4\sqrt A-C-o(1))B)$ positive primitive triples
+$a+b=c$ below the cap with $\log(c/\operatorname{rad}(abc))\ge CB$.
+Both $b$ and $c$ have all prime factors at most $\sqrt{AX}$.
+The same count holds with the required closeness divided arbitrarily
+between the real place and finitely many prescribed primes.
+The triples attain at least
+$\exp(((4\sqrt A-C)/3-o(1))B)$ distinct
+values of $c$. The even summands alone achieve the full count in
+multiplicative rank. For a prescribed divisor $m$ of the even summand the loss in
+the logarithmic count is at most $\log\operatorname{rad}m+o(B)$
+within explicit size limits. This gives many triples for every
+large prime at a power growing with the prime. The argument uses a greedy packing of a subset of a
+lattice, followed by a counting lemma for ordered words.
+\end{abstract}
+
+\section{Smooth pairs under a height cap}\label{abund:count}
+All logarithms are natural. Write $\Delta_d$ for the supremum of
+upper densities of translative packings in $\mathbb R^d$ of the unit
+ball of $\ell_1^d$. Upper densities here can be taken over growing
+centred cubes. Throughout, $A>0$ is any fixed number satisfying
+\begin{equation}\label{abund:density}
+                 \limsup_{d\to\infty}\Delta_d^{1/d}\le 2/A .
+\end{equation}
+The companion draft \emph{Spectral projections for packing
+cross-polytopes}, Sections~4--7 and 11, supplies the numerical input
+$A=\exp(1.07849108)>2.9402396$, so $4\sqrt A>6.85885$.
+We use no structural assumption on the packings in that estimate.
+In particular, the argument below needs a density bound for arbitrary
+translates, since the centres we select need not form a lattice.
+
+Let $X\to\infty$ and fix a finite set $S$ of primes containing $2$.
+Fix also $0<\lambda<e\sqrt A$, and put
+\[
+ B=\frac{\sqrt X}{\log X},\quad
+ y=\lambda\sqrt X,\quad
+ F=F_A(\lambda)=4\lambda(1+\log(\sqrt A/\lambda)),\quad
+ \mathcal P=\{p\le y:p\text{ prime},\ p\notin S\}.
+\]
+Write $n=|\mathcal P|$ and $\Theta=\sum_{p\in\mathcal P}\log p$.
+Thus $n\sim 2\lambda B$ and $\Theta\sim y$. Fix $0<\epsilon<F$.
+Choose an excess target $0\le Y\le(F-\epsilon)B$ and nonnegative
+real numbers $r_\infty,(r_p)_{p\in S}$ satisfying
+\begin{equation}\label{abund:budget}
+ r_\infty+\sum_{p\in S}r_p=\Theta+Y,\qquad
+ q=\prod_{p\in S}p^{1+\lceil r_p/\log p\rceil}.
+\end{equation}
+Call a pair of integers $1\le b<c\le e^X$ \emph{admissible} if
+$\gcd(b,c)=1$, every prime factor of $bc$ lies in $\mathcal P$, and
+\begin{equation}\label{abund:admissible}
+      q\mid c-b,\qquad 0<\log(c/b)\le\exp(-r_\infty).
+\end{equation}
+Here and below the size of the allowed prime set and the budget
+are computed once, before choosing any pair.
+
+\begin{theorem}\label{abund:main}
+The number $N$ of admissible pairs satisfies
+\[
+                        \log N\ge FB-Y-o(B),
+\]
+uniformly over the targets and allocations in \eqref{abund:budget}.
+Every pair gives a distinct positive primitive triple $a+b=c$ with
+$a=c-b$ and
+\begin{equation}\label{abund:excess}
+                 E=\log\frac{c}{\operatorname{rad}(abc)}\ge Y .
+\end{equation}
+This holds even if the two summands are considered unordered.
+\end{theorem}
+Taking $S=\{2\}$ allows $q=2$ and real precision
+$\exp(-\Theta-Y)$, or a power of $2$ with $\log q=\Theta+Y+O(1)$
+and the fixed ratio bound $c/b\le e$. The proof uses the lattice
+from \href{https://arxiv.org/pdf/2301.11056\#page=5}{Curtis Bright,
+Section~2.4, Lemmas~2.5--2.7}, with rescaled imbalance coordinate
+and general modulus. See also his
+\href{https://arxiv.org/pdf/2301.11056\#page=6}{Lemma~3.1} and
+\href{https://arxiv.org/pdf/2301.11056\#page=8}{Theorem~3.1}.
+
+\begin{lemma}\label{abund:greedy}
+For a full-rank lattice $\Lambda\subset\mathbb R^d$ and $L>0$,
+\[
+ K=\#\{v\in\Lambda:\|v\|_1\le L\}
+     \ \ge\ \frac{L^d}{d!\det(\Lambda)\Delta_d}.
+\]
+\end{lemma}
+\begin{proof}
+Enumerate the lattice, retaining a point exactly when it is at
+distance greater than $L$ from all points retained so far.
+Every point is within distance $L$ of a retained centre.
+The cube $[-R,R]^d$ contains $(2R)^d/\det(\Lambda)+o(R^d)$
+lattice points as $R\to\infty$ at fixed $d$, by comparison
+with translates of a bounded fundamental domain.
+The centres in $[-R-L,R+L]^d$ cover them, with at most $K$
+lattice points per centre. The disjoint balls of radius $L/2$
+about those centres have volume $L^d/d!$ each and fit inside
+$[-R-3L/2,R+3L/2]^d$. Passing to the density limit proves the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{abund:main}]
+Let $z\in\mathbb Z^{\mathcal P}$ vary over the kernel of the map
+$z\mapsto\prod_{p\in\mathcal P}p^{z_p}$ into $(\mathbb Z/q)^\times$.
+The kernel has index at most $q$. Put $\ell(z)=\sum_p z_p\log p$.
+For all such $z$ and all $k\in\mathbb Z$, form the lattice
+$\Lambda$ in dimension $d=n+1$ of vectors
+\[
+   \left((z_p\log p)_{p\in\mathcal P},
+           \quad 2X e^{r_\infty}(\ell(z)+kn^3)\right).
+\]
+Its determinant satisfies
+\[
+ \det(\Lambda)\le 2X e^{r_\infty} n^3 q\prod_{p\in\mathcal P}\log p,
+ \qquad
+ \log\det(\Lambda)\le
+  \Theta+Y+\sum_{p\in\mathcal P}\log\log p+O_S(\log X).
+\]
+
+Take $L=2X$. A vector of length at most $L$ must have $k=0$
+for large $X$, since its length dominates $|k|n^3$ and $n^3/X\to\infty$.
+For a nonzero such vector, choose its sign so that the reduced
+fraction $\prod_p p^{z_p}=c/b$ exceeds one. The congruence holds
+because the primes are units modulo $q$. The last coordinate
+bounds $\log(c/b)$ as in \eqref{abund:admissible}, and the total length
+is at least
+$\sum_p|z_p|\log p+|\ell(z)|=2\log c$.
+Unique factorization gives exactly two vectors per pair in the
+image, so $N\ge(K-1)/2$ for the count in Lemma~\ref{abund:greedy}.
+
+Write the allowed primes in increasing order as $p_i$.
+The prime number theorem $p_i\sim i\log i$ and Stirling's formula
+give
+\[
+ \Theta/n=\log n+\log\log n-1+o(1)=\log y-1+o(1),
+ \qquad
+ n^{-1}\sum_{p\in\mathcal P}\log\log p=\log\log y+o(1).
+\]
+Indeed $\log\log i=\log\log n+o(1)$ uniformly for
+$i\ge n/(\log n)^2$, and the terms $2\le i<n/(\log n)^2$ of
+this average contribute $o(1)$. Applying \eqref{abund:density},
+Lemma~\ref{abund:greedy} and Stirling's formula now gives
+\begin{align*}
+ \log K
+   &\ge n\big(\log(AX/n)+1\big)
+           -\Theta-\sum_{p\in\mathcal P}\log\log p-Y-o(n)\\
+   &= n\big(2+\log(AX/(ny\log y))\big)-Y-o(n)\\
+   &= n\big(2+\log(A/\lambda^2)\big)-Y-o(n)=FB-Y-o(B).
+\end{align*}
+All errors are uniform in the allocation, and $FB-Y\ge\epsilon B$.
+Thus subtracting the zero vector and identifying signs preserves
+the asserted bound.
+
+Finally $a/c\le\log(c/b)\le e^{-r_\infty}$, and
+$\log(q/\operatorname{rad}q)\ge\sum_{p\in S}r_p$. Hence
+\[
+ \operatorname{rad}(abc)\le
+ e^\Theta a\,\frac{\operatorname{rad}q}{q}
+       \le c e^{-Y}.
+\]
+Coprimality makes the triple primitive and parity distinguishes
+the even summand $a$ from the odd $b$.
+\end{proof}
+
+\section{How many different heights?}
+
+The count of pairs need not equal the count of distinct larger
+entries. The next estimate counts the larger entries themselves.
+
+\begin{theorem}\label{abund:heights}
+Let $M$ be the number of different integers $c$ appearing in
+admissible pairs. Then, uniformly in the budget,
+\[
+                 \log M\ge \tfrac13\log N-o(B)
+                         \ge (FB-Y)/3-o(B).
+\]
+\end{theorem}
+
+We prove a general estimate on differences in an ordered list.
+Section~2 of the companion paper \emph{Airy functions and exceptional
+abc triples} gives a quantitative alternative by a different argument.
+All entropies use natural logarithms. Write $w_+$ for the vector
+of coordinatewise positive parts of a real vector $w$.
+
+\begin{lemma}\label{abund:words}
+Let $x_1,\ldots,x_l$ be distinct words of length $d$ on the integer
+alphabet $\{0,\ldots,Q-1\}$. Put
+\[
+             V=\{(x_i-x_j)_+:i>j\}.
+\]
+Suppose $d\to\infty$ and $2\le Q\le d^{O(1)}$. If $l\ge2$ then
+\[
+                   2\log |V|\ge \log l-o(d)
+\]
+uniformly over the lists. No assumption on their order is needed.
+\end{lemma}
+
+\begin{proof}
+Put $G=\log Q$. Take the first $2^m$ words, where
+$m=\lfloor\log_2 l\rfloor$, and split them into left and right
+halves successively for $r=\lfloor\sqrt d\rfloor$ levels.
+If $m<r$ the conclusion is immediate since $V$ is nonempty.
+For a block $C$ let $X$ be uniform on its words, write $P_{C,k}$
+for the law of $X_k$, and $X_{<k}$ for its preceding coordinates.
+For each alphabet symbol $t$ put
+\[
+ f^+_{C,k}(t)=H((X_k-t)_+\mid X_{<k}),\qquad
+ f^-_{C,k}(t)=H((t-X_k)_+\mid X_{<k}).
+\]
+These functions lie in $[0,G]$. The two truncated symbols together
+determine $X_k$ at each fixed $t$. Thus
+\begin{equation}\label{abund:positive}
+ g_C^\pm=\frac1d\sum_k\mathbb E_{t\sim P_{C,k}} f^\pm_{C,k}(t),
+ \qquad
+ g_C^++g_C^-\ge\frac{\log|C|}{d}
+\end{equation}
+by the chain rule and subadditivity of conditional entropy.
+
+\paragraph{A split bounds the number of differences.}
+Write $L,R$ for the left and right children of $C$, and
+$v_C=d^{-1}\sum_k\operatorname{TV}(P_{L,k},P_{R,k})$ for the mean
+total variation distance. Sample $X$ from $L$ and $Z$ from $R$
+uniformly and independently. The random difference
+$D=(Z-X)_+$ is in $V$. We have
+\[
+  \log |V|\ge H(D\mid X)
+   =\sum_k H(D_k\mid X,D_{<k})
+   \ge\sum_k H(D_k\mid X,Z_{<k})
+   =\sum_k \mathbb E_{t\sim P_{L,k}} f^+_{R,k}(t).
+\]
+Here $D_{<k}$ is determined by $X,Z_{<k}$, and the last equality
+uses independence. Replacing $P_{L,k}$ by $P_{R,k}$ costs at most
+$dGv_C$ in the sum. Conditioning instead on $Z$ and reversing the
+roles gives $\log |V|\ge d g_L^--dGv_C$. With $g_C=g_C^+$,
+equation~\eqref{abund:positive} implies
+\begin{equation}\label{abund:local}
+   2\log |V|\ge\log |L| + d(g_R-g_L)-2dGv_C.
+\end{equation}
+
+\paragraph{The mean marginal discrepancy is small.}
+Average over a uniform level among $0,\ldots,r-1$ and a uniform
+block $C$ at that level. Denote this average by a bar.
+For any two finite probability laws $P,R$,
+\[
+ H((P+R)/2)-\tfrac12(H(P)+H(R))\ge
+                          \tfrac12\operatorname{TV}(P,R)^2 .
+\]
+Indeed, at probabilities $p,q$ with $p+q>0$ put
+$t=(p-q)/(p+q)$. The symbol contributes at least
+$(p+q)t^2/4$, since
+$(1+t)\log(1+t)+(1-t)\log(1-t)\ge t^2$ by two differentiations.
+Summing and applying Cauchy--Schwarz proves the inequality.
+Apply this at each coordinate to the two child laws, whose
+mixture is the parent law. The mean marginal entropy decreases by
+at least $v_C^2/2$ from parent to average child. Telescoping
+over the $r$ levels gives
+\begin{equation}\label{abund:tv}
+                \overline{v_C}\le\sqrt{\overline{v_C^2}}
+                                   \le\sqrt{2G/r}.
+\end{equation}
+
+\paragraph{A second telescoping bound controls the ordering.}
+For each fixed $k,t$, conditioning on the child of the random
+word can only reduce the conditional entropy, so
+$(f^+_{L,k}(t)+f^+_{R,k}(t))/2\le f^+_{C,k}(t)$.
+The total variation distance of either child law to the parent
+law is half the distance of the two child laws to each other.
+Computing both child averages first against the parent law gives
+\[
+           w_C=(g_L+g_R)/2\le g_C+Gv_C/2.
+\]
+Use the increasing concave quadratic $\phi(s)=s(2G-s)$ on
+$[0,G]$, with derivative at most $2G$. Its exact concavity gap
+gives
+\[
+  \frac{(g_L-g_R)^2}{4}
+   =\phi(w_C)-\frac{\phi(g_L)+\phi(g_R)}2
+   \le \phi(g_C)-\frac{\phi(g_L)+\phi(g_R)}2+G^2 v_C.
+\]
+Telescoping again and using $0\le\phi\le G^2$ yields
+\[
+ \overline{|g_L-g_R|}
+    \le 2G\sqrt{1/r+\overline{v_C}}=o(1),
+ \qquad G\overline{v_C}=o(1)
+\]
+by \eqref{abund:tv} and $G=O(\log d)$.
+Now average \eqref{abund:local}. At every level considered,
+$\log|L|\ge\log l-(r+1)\log 2$. Since $r=o(d)$ this proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{abund:heights}]
+Some $c$ has at least $N/M$ neighbours $b$. List them
+in increasing order and append $c$. All these integers are in a
+single residue class modulo $q$, are units there and have
+logarithms in an interval of length $e^{-r_\infty}$.
+Reducing the ratio of any two distinct entries to lowest terms
+gives an admissible pair, since their greatest common divisor
+is invertible modulo $q$. Write each integer as its exponent word
+over $\mathcal P$. The larger entry of a reduced pair has exponent
+word precisely $(x_i-x_j)_+$ for $i>j$. Consequently all
+vectors in $V$ of Lemma~\ref{abund:words} account for at most $M$
+different heights. Here $d=n\sim 2\lambda B$ and
+$Q=1+\lfloor X/\log 2\rfloor$ is polynomially bounded in $n$.
+Thus $2\log M\ge\log(N/M)-o(B)$, as required.
+\end{proof}
+
+\begin{corollary}\label{abund:iterated}
+Fix $0<\kappa<\lambda$ and a positive integer $j>2\kappa/(\lambda-\kappa)$.
+Let $N_\kappa$ count admissible pairs with $E\ge Y+\kappa\sqrt X$.
+Then
+\[
+           (j+1)\log M+\log(1+N_\kappa)\ge FB-Y-o(B).
+\]
+In particular, for $\kappa<\lambda/3$ and $N_\kappa=0$ we obtain
+$\log M\ge (FB-Y)/2-o(B)$.
+\end{corollary}
+\begin{proof}
+Choose $\rho\in(0,1)$ with $(1-\rho)\lambda>\kappa$ and
+$2(1-\rho)/\rho<j$. Put $\tau=(1-\rho)/j<\rho/2$.
+Any reduced pair using at most $\rho n$ primes contributes to
+$N_\kappa$, since the logarithms of the omitted primes save at
+least $\log(\lceil(1-\rho)n\rceil!)\sim(1-\rho)\lambda\sqrt X$
+in \eqref{abund:excess}.
+
+A cluster consists of distinct positive integers at most $e^X$
+supported on $\mathcal P$, in a common residue class modulo $q$
+and with logarithms in an interval of length $e^{-r_\infty}$.
+All its pairwise reductions are admissible. Write $L_d$ for the
+largest size of a cluster supported on at most $d$ allowed primes,
+with $d$ real in $[0,n]$. Thus $N\le ML_n$ and
+$L_{\rho n}\le 1+N_\kappa$ by reducing against a fixed smallest
+member.
+
+For $d>\rho n$ take a cluster of size $l=L_d$ and apply the
+splitting argument of Lemma~\ref{abund:words} to its ordered
+exponent words in all $n$ coordinates. If $\lfloor\log_2 l\rfloor\ge\lfloor\sqrt n\rfloor$,
+equation~\eqref{abund:tv} gives a split with $v_C=o(1)$ and child
+size $s\ge l\,2^{-1-\lfloor\sqrt n\rfloor}$.
+For independent uniform earlier and later members $u,v$ in those
+children, let $a$ be the number of exponents that increase from
+$u$ to $v$ and $b$ the number that decrease. Then
+$|\mathbb E(a-b)|\le 2n v_C$, since replacing the later law by the
+earlier law in each coordinate makes its expected sign zero.
+Thus the fraction of pairs satisfying $a+b\le \rho n$ or
+$a\ge\tau n$ is at least $(\rho-2\tau-2v_C)/(1+\rho-2\tau)$,
+which stays positive. Indeed all other pairs have
+$b-a>(\rho-2\tau)n$ while always $b-a\ge-n$.
+Fix a later $v$ attaining at least this fraction of earlier
+neighbours. In the first case there are at most $N_\kappa$
+neighbours, by reduction against $v$. In the second group them
+by $w=v/\gcd(u,v)$, with at most $M$ choices. Within each group
+$g=v/w$ is fixed, and the $u/g$ form a cluster avoiding every
+prime of $w$, at least $\tau n$ of them. Hence
+\[
+ L_d\le \exp(O_\rho(\sqrt n))\big(1+N_\kappa+M L_{d-\tau n}\big),
+\]
+where the factor also covers small $l$. Iterating $j$ times from
+$n$ gives $\log L_n\le j\log M+\log(1+N_\kappa)+o(B)$.
+Now use Theorem~\ref{abund:main}.
+\end{proof}
+
+\section{Moving primes and multiplicative independence}
+
+The congruence modulus can be varied across the family. It can
+also be enlarged at fixed budget. These two operations have
+different arithmetic consequences. Write $W=FB-Y\ge\epsilon B$.
+
+\begin{theorem}\label{abund:prime}
+There is a function $\xi(X)=o(B)$ tending to infinity such that
+the following hold uniformly in the budget of Theorem~\ref{abund:main}.
+\begin{enumerate}
+\item Every integer $1\le t\le e^{W-\xi(X)}$ coprime to all primes
+of $\mathcal P$ divides $a=c-b$ for an admissible pair. The number
+of such pairs is at least $\exp(W-\log t-o(B))$.
+\item The set of even summands $a$ of admissible pairs contains
+$\exp(W-o(B))$ multiplicatively independent integers. Independence
+holds even modulo the subgroup of positive rationals generated by
+$\mathcal P\cup S$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Replace $q$ by $tq$ in the lattice argument. The extra cost in
+$\log\det(\Lambda)$ is at most $\log t$, so $\log K\ge W-\log t-\zeta(X)$
+for some nonnegative $\zeta(X)=o(B)$ independent of $t$ and of the
+budget. Taking $\xi(X)=2\zeta(X)+\sqrt B$ ensures many nonzero
+vectors. Every resulting pair still satisfies the original budget,
+which proves the first assertion.
+
+Take as $t$ all primes in
+$[\frac12 e^{W-\xi(X)},e^{W-\xi(X)}]$, a set $\mathcal T$ of
+size $\exp(W-o(B))$ by the prime number theorem. They exceed $y$
+and all elements of $S$. For each prime choose one resulting $a$
+and form the matrix whose rows are their exponent vectors on
+$\mathcal T$. Every column is nonzero. Each row has at most
+$X/(W-\xi(X)-\log 2)=O(X/B)$ nonzero entries since $a\le e^X$.
+Any basis of the row space chosen from the rows must cover all
+columns. The rank over $\mathbb Q$ is therefore at least
+$|\mathcal T|/O(X/B)=\exp(W-o(B))$. A multiplicative relation
+modulo the indicated subgroup would give a linear dependence
+of the selected rows, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{abund:power}
+Fix $0<C<F$, set $Y=CB$, and let $0<\delta<F-C$ be fixed.
+For every prime $\ell$ in $[e^{\delta B},2e^{\delta B}]$ there
+are at least $\exp((F-C-\delta-o(1))B)$ positive primitive triples
+with $\log c\le X$, with $bc$ supported on $\mathcal P$, and with
+\[
+  E\ge CB,\qquad
+  \ell^k\mid a,\quad
+  k=1+\left\lfloor\frac{\Theta+CB}{\log\ell}\right\rfloor
+           \sim\frac{\lambda}{\delta}\log X .
+\]
+Thus $\ell^k>e^{\Theta+CB}$. Here the real and finite precisions
+may change with $\ell$.
+\end{corollary}
+\begin{proof}
+Use modulus $2\ell^k$ and real precision parameter
+$r_\infty=\Theta+CB-(k-1)\log\ell$. The determinant calculation
+now charges an additional $\log\ell+O(1)=\delta B+O(1)$ relative
+to Theorem~\ref{abund:main}. The radical saving from the modulus
+is $(k-1)\log\ell$ exactly, so the real precision supplies the
+balance. All error estimates are uniform in the indicated range.
+\end{proof}
+
+\begin{corollary}\label{abund:rank}
+Among the admissible ratios $c/b$ there are at least
+\[
+            \left(2(F-Y/B)-o(1)\right)\frac{B}{\log X}
+\]
+multiplicatively independent ones, uniformly in the allocation.
+\end{corollary}
+\begin{proof}
+Let $r$ be the rational rank of the prime exponent vectors of
+the ratios. Projection onto some $r$ coordinates is injective
+on their span. Each projection has sum of absolute values at
+most $W=\lfloor 2X/\log2\rfloor$. Counting sign choices and
+nonnegative integer compositions gives
+$N\le 2^r\binom{W+r}{r}$.
+If $r\le\alpha B/\log X$ for $\alpha$ in any fixed compact
+subinterval of $(0,\infty)$, enlarge $r$ in this bound to
+$R=\lceil\alpha B/\log X\rceil$. Then
+\[
+       \log N\le R\log(2e(W+R)/R)=(\alpha/2+o(1))B.
+\]
+Comparison with Theorem~\ref{abund:main} proves the assertion,
+since $\epsilon\le F-Y/B\le F$. Rational independence of the
+vectors gives the required multiplicative independence.
+\end{proof}
+\begin{theorem}\label{abund:allentries}
+Fix $0<C<4\sqrt A$ and set $\lambda=\sqrt A$. There exists
+$\beta>0$ such that at every sufficiently large $X$ one can
+select $\lfloor\beta B\rfloor$ positive primitive triples
+$a_i+b_i=c_i$ with
+\[
+  \log c_i\le X,\qquad E_i\ge CB,\qquad
+  b_ic_i\text{ supported on }\mathcal P
+\]
+for which \emph{all} $3\lfloor\beta B\rfloor$ entries together are
+multiplicatively independent. The congruence and precision budgets
+are chosen separately for the triples.
+\end{theorem}
+\begin{proof}
+For $0\le\alpha<1$ put
+\[
+  J(\alpha)=2\lambda\big(
+       2(1-\alpha)-(1-\alpha)\log(1-\alpha)
+                         +\alpha\log\alpha\big),
+\]
+with $0\log0=0$. Choose $\alpha_0\in(0,1)$ small enough that
+$\min_{[0,\alpha_0]}J>C$, possible since $J(0)=4\lambda$.
+We show that any $\beta<\alpha_0\lambda$ with $\beta>0$ works.
+
+First delete any $s\le\alpha_0 n$ of the allowed primes, writing
+$\alpha=s/n$ and $n'=n-s$. Use the construction with only the
+remaining primes and with their sum $\Theta'$ of logarithms in
+place of $\Theta$. Set $Y=CB$ and take $r_\infty=0$, allocating
+the entire reduced budget to $2$. Impose also divisibility of $a$
+by any one prime $\ell\in[X^2,2X^2]$. This costs $O(\log X)$
+in the logarithmic determinant. The lower bound on $\log K$
+is smallest if the smallest $s$ primes are deleted. For this
+worst choice
+\[
+ \Theta'=(n-s)(\log y-1)-n\alpha\log\alpha+o(n)
+\]
+uniformly. Indeed the sum of logarithms of the first $s$ primes
+of $\mathcal P$ is
+$s(\log n+\log\log n-1)+s\log(s/n)+o(n)$ by the calculation in
+Theorem~\ref{abund:main}. For $s<n/(\log n)^2$ both sides are
+$o(n)$, and for larger $s$ one has $\log\log s=\log\log n+o(1)$.
+Also the sum of $\log\log p$ over the remaining primes is at most
+$n'\log\log y$. Substitution gives
+\[
+ \log K\ge n'(\log(AX/n')+1)-\Theta'-n'\log\log y-CB-o(n)
+                   =(J(\alpha)-C)B-o(B).
+\]
+Thus a pair exists for every such deletion and extra prime.
+The excess estimate uses $\Theta'$ throughout. In each pair
+$b>1$, since $b=1$ would give an odd $c$ with $1<c\le e$.
+
+Suppose $i<\lfloor\beta B\rfloor$ triples have already been selected
+and the exponent vectors of their $2i$ entries $b_j,c_j$ are
+independent. Select $2i$ prime coordinates in $\mathcal P$ onto
+which projection is injective on their span. Delete those primes,
+allowed since $2i\le\alpha_0 n$ for large $X$. Choose a prime
+$\ell$ in $[X^2,2X^2]$ dividing none of the earlier $a_j$. The
+earlier entries exclude at most $iX/(2\log X)$ primes in this
+interval, fewer than the number supplied by the prime number
+theorem. The new $b,c$ are coprime, exceed one and have disjoint
+supports avoiding the $2i$ selected coordinates. This extends
+independence of the smooth entries. In any relation among all the
+entries, testing the extra primes in reverse selection order first
+eliminates every $a_j$. Independence of the smooth entries
+finishes the proof.
+\end{proof}
+
+
+\begin{theorem}\label{abund:prescribed}
+Fix $0<\sigma<\lambda$. Let $m\ge1$ be any integer and
+$R=\log\operatorname{rad}m$. Suppose
+\[
+  \log m\le(\lambda-\sigma)\sqrt X,\qquad
+  Y\ge0,\qquad Y+R\le (F-\epsilon)B .
+\]
+Then there exist at least $\exp(FB-Y-R-o(B))$ positive primitive
+triples satisfying
+\[
+ m\mid a,\quad \log c\le X,\quad E\ge Y,\quad
+  bc\text{ supported on }\mathcal P,\quad 0<\log(c/b)\le 1 .
+\]
+The even summands $a$ can all be taken multiplicatively independent.
+All errors are uniform in $m,Y$. The precision budget is adapted
+to the prescribed divisor.
+\end{theorem}
+\begin{proof}
+Delete the primes dividing $m$ from $\mathcal P$. If their
+number is $s$, then $\log(s!)\le R=O(B)$, whence $s=o(n)$
+uniformly. The remaining sum $\Theta'$ of logarithms is at least
+$\Theta-R\sim\lambda\sqrt X$. As in the proof of
+Theorem~\ref{abund:allentries}, deleting $s=o(n)$ primes
+changes the coefficient $F$ by $o(1)$. Indeed for general
+$\lambda$ the term $2(1-\alpha)$ in $J$ becomes
+$(2+\log(A/\lambda^2))(1-\alpha)$, with $\alpha=s/n$.
+Use
+\[
+       q'=2m,\qquad
+       r_\infty=\Theta'+Y-\log(q'/\operatorname{rad}q') .
+\]
+This is nonnegative for large $X$, since $\log q'$ is at most
+$(\lambda-\sigma)\sqrt X+\log2$. The loss in the determinant
+budget beyond $\Theta'+Y$ is exactly
+$\log\operatorname{rad}q'\le R+\log 2$. The radical saving
+from the modulus and real place together is exactly the required
+$\Theta'+Y$. The proof of Theorem~\ref{abund:main} now gives the
+count. For independence repeat Theorem~\ref{abund:prime} with
+$W=FB-Y-R$. The extra primes exceed $y$ and the $o(n)$ primes
+of $m$ can be excluded from this exponential-sized interval.
+\end{proof}
+
+\begin{corollary}\label{abund:everyprime}
+Fix $0<C<F$, $0<\delta<F-C$ and $0<\nu<2\lambda/\delta$.
+For every sufficiently large prime $\ell$ there are at least
+$\ell^{(F-C-\delta)/\delta-o(1)}$ positive primitive triples with
+multiplicatively independent even summands and
+\begin{gather*}
+    \ell^{\lfloor\nu\log\log\ell\rfloor}\mid a,\qquad
+    E\ge (C/\delta)\log\ell,\\
+    \log c\le (4/\delta^2+o(1))(\log\ell)^2(\log\log\ell)^2,\\
+    p\mid bc\ \Longrightarrow\
+    p\le(2\lambda/\delta+o(1))\log\ell\log\log\ell
+            \quad(p\text{ prime}).
+\end{gather*}
+\end{corollary}
+\begin{proof}
+Solve $B=\log\ell/\delta$ on the increasing branch.
+This gives $\log X\sim2\log\log\ell$ and
+$\sqrt X\sim(2/\delta)\log\ell\log\log\ell$.
+Use Theorem~\ref{abund:prescribed} with
+$m=\ell^{\lfloor\nu\log\log\ell\rfloor}$ and $Y=CB$.
+The ratio $\log m/\sqrt X\to\nu\delta/2<\lambda$ supplies the
+first margin, and $Y+R=(C+\delta)B$ the second.
+\end{proof}
+For example, $\lambda=\sqrt A$, $C=6$, $\delta=1/2$ and
+$\nu=6.8$ with the numerical input of Section~\ref{abund:count}
+give more than $\ell^{0.7177}$ triples with $E\ge12\log\ell$.
+For large $\ell$ their smooth entries have no prime factor
+above $6.86\log\ell\log\log\ell$, using $4\sqrt A<6.86$
+from the Taylor series through degree 27 with twice the next term
+as a bound on the remaining terms for $A=\exp(1.07849108)$. The statement gives divisibility
+and does not prescribe an exact valuation.
+
+\subsection{Height as a function of a prescribed divisor}
+The prime cutoff can be optimized in Theorem~\ref{abund:prescribed}.
+Here the asymptotic parameter is the divisor itself.
+
+\begin{corollary}\label{abund:optimized}
+Let $m\to\infty$ with $t=\log m$ and
+$\log\operatorname{rad}m\le(\alpha+o(1))t/\log t$ for a fixed
+$\alpha\ge0$. Fix $\tau,\kappa>0$, set $\gamma=\alpha+\tau+\kappa$
+and put
+\[
+ h_\gamma=\frac1A
+ \begin{cases}
+     e^{\gamma-2},&\gamma\le 2,\\
+     \gamma^2/4,&\gamma\ge2.
+ \end{cases}
+\]
+For every sufficiently large such $m$ one can find at least
+$\exp(\kappa t/\log t)$ positive primitive triples with
+multiplicatively independent even summands, satisfying
+\[
+ \begin{gathered}
+   m\mid a,\quad E\ge \tau t/\log t,\quad
+      \log c\le(h_\gamma+o(1))t^2,\\
+   p\mid bc\quad\Longrightarrow\quad
+      p\le\big(\max\{1,\gamma/2\}+o(1)\big)t
+                       \quad(p\text{ prime}).
+ \end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+Put $X=h t^2$ and $\lambda=z/\sqrt h$ for fixed $z>1$ and
+$h>0$. This gives the fixed margin on $\log m$ in
+Theorem~\ref{abund:prescribed}. The available budget obeys
+\[
+  \frac{F B}{t/\log t}\longrightarrow
+           2z(1+\log(\sqrt{Ah}/z)).
+\]
+If the limit exceeds $\gamma$, then $\lambda<e\sqrt A$,
+and taking $Y=\tau t/\log t$ in that theorem gives the conclusion
+with $h,z$ as the height and smoothness coefficients. Indeed
+the positive difference from $\gamma$ absorbs all $o(1)$ errors.
+For fixed $h$ the maximum on $z\ge1$ is at
+$z=\max\{1,\sqrt{Ah}\}$ by differentiation. The corresponding
+value is $2+\log(Ah)$ for $Ah\le1$ and $2\sqrt{Ah}$ otherwise.
+Solving for equality to $\gamma$ gives $h_\gamma$. Take $h$
+decreasing to $h_\gamma$, with $z>1$ chosen sufficiently close
+to the maximizer at each step. Passing through these choices at
+successively large thresholds gives the stated $o(1)$ terms.
+This optimizes the displayed budget, without asserting a lower
+bound on the height required by other constructions.
+\end{proof}
+For example, for every sufficiently large prime $\ell$ there
+are at least $\sqrt\ell$ such triples with
+\[
+  \ell^{\lfloor\log\log\ell\rfloor}\mid a,\qquad
+  \frac{c}{\operatorname{rad}(abc)}\ge\sqrt\ell,\qquad
+  \log c\le (1/A+o(1))(\log\ell\log\log\ell)^2.
+\]
+Every prime factor of $bc$ is at most
+$(1+o(1))\log\ell\log\log\ell$.
+Indeed choose $m=\ell^k$ with
+$k=\lceil\log\log\ell+2\log\log\log\ell\rceil$.
+Then $k\ge\log(k\log\ell)$ eventually, so $t/\log t\ge\log\ell$.
+Apply the corollary with $\alpha=1$ and $\tau=\kappa=1/2$.
+
+One can also prescribe a factorial. For every sufficiently large
+integer $N$ there are at least $e^{N/2}$ positive primitive triples
+with multiplicatively independent even summands, satisfying
+\[
+  N!\mid a,\quad E\ge N/2,\quad
+  \log c\le (1/A+o(1))(N\log N)^2,\quad
+  p\mid bc\ \Longrightarrow\ N<p\le(1+o(1))N\log N
+\]
+for primes $p$. Take $m=J!$ with
+$J=\lceil N(1+1/\sqrt{\log N})\rceil$. By Stirling's formula
+$t/\log t=J(1+O(\log\log J/\log J))\ge N$ eventually, and
+$\log\operatorname{rad}m\sim J$ by the prime number theorem.
+The same parameters apply. Coprimality excludes primes at most $J$
+from $bc$.
+
+\section{Order statistics}
+
+Maximizing $F_A$ gives $\lambda=\sqrt A$ and $F=4\sqrt A$.
+For any $0<C<4\sqrt A$, take $Y=CB$. All counted triples then
+satisfy
+\[
+        E\ge C\frac{\sqrt{\log c}}{\log\log c},
+\]
+since $\log c\ge E\ge Y\to\infty$ and $\sqrt t/\log t$ is
+eventually increasing. Their number is at least
+$\exp((4\sqrt A-C-o(1))B)$ for all sufficiently large $X$.
+In particular the numerical input stated at the start permits
+$C=6.85$ with more than $\exp(0.00885 B)$ triples, and permits
+$C=6.85885$ with some positive exponent in $B$.
+
+Write $P=\operatorname{rad}(abc)$ and consider Bright's
+quantities $K(s)=\sup c/P^s$ and $s_m=\sup\log(c/m)/\log P$,
+with suprema over positive primitive triples. The same calculation
+controls the number of triples above specified lower thresholds
+for the functions inside these suprema. All counts are up to a
+height cap. We give no matching upper estimates on either supremum.
+
+\begin{corollary}\label{abund:orders}
+Fix $0\le D<A$ and use $\lambda=\sqrt A$.
+\begin{enumerate}
+\item As $u\downarrow0$, put $T=1/(u\log^2(1/u))$.
+There are at least $\exp((A-D-o(1))T)$ triples satisfying
+\[
+          \log c\le AT/u,\qquad
+          \log(c/P^{1+u})\ge DT .
+\]
+\item As $m\to\infty$, put $L=\log m$.
+There are at least $m^{1-D/A-o(1)}$ triples satisfying
+\[
+    \log c\le L^2(\log L)^2/A,\qquad
+    \frac{\log(c/m)}{\log P}-1\ge \frac{D}{L(\log L)^2}.
+\]
+\end{enumerate}
+These statements hold at every sufficiently small $u$ and
+every sufficiently large $m$ respectively.
+\end{corollary}
+\begin{proof}
+For the first part take $X=AT/u$ and $Y=(A+D)T$.
+Then $B\sim\sqrt A\,T/2$, so $FB-Y=(A-D+o(1))T$.
+The asserted inequality follows from
+$(1+u)E-u\log c\ge Y-uX=DT$.
+For the second take $X=L^2(\log L)^2/A$ and $Y=(1+D/A)L$.
+Here $B\sim L/(2\sqrt A)$ and $FB-Y=(1-D/A+o(1))L$.
+Now $(E-L)/\log P\ge(Y-L)/X$ gives the result.
+Both choices have the fixed fractional slack needed in
+Theorem~\ref{abund:main}. The distinct-height and fixed-budget rank
+conclusions also apply at these choices of $X$ and $Y$.
+\end{proof}
+
+\begin{corollary}\label{abund:restricted}
+The same two order estimates admit prescribed divisibility.
+\begin{enumerate}
+\item In the first part of Corollary~\ref{abund:orders}, fix
+$0\le\eta<A-D$ and $0<\sigma<A$. Impose $m\mid a$ for any
+integer $m\ge1$ with
+\[
+  \log\operatorname{rad}m\le\eta T,\qquad
+  \log m\le (A-\sigma)/(u\log(1/u)).
+\]
+There are at least $\exp((A-D-\eta-o(1))T)$ such triples.
+\item In the second part impose $m\mid a$. With the new scale
+$L'=\log(m\operatorname{rad}m)$ there are at least
+$\exp((1-D/A-o(1))L')$ triples satisfying
+\[
+  \log c\le (L')^2(\log L')^2/A,\qquad
+  \frac{\log(c/m)}{\log P}-1\ge \frac{D}{L'(\log L')^2}.
+\]
+\end{enumerate}
+In both parts one may require multiplicative independence of all
+the even summands.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{abund:prescribed}. For the first part use
+the same $X,Y$ as before. Now
+$\sqrt X=\sqrt A/(u\log(1/u))$ so the upper bound on $\log m$
+leaves a fixed margin below $\lambda\sqrt X$, and $R$ costs
+at most $\eta T$. For the second part take the displayed height
+cap as $X$ and set $Y=\log m+(D/A)L'$. Then $\log m=o(\sqrt X)$
+and $Y+R=(1+D/A)L'$. Again $FB\sim 2L'$, and
+$(E-\log m)/\log P\ge(Y-\log m)/X$ gives the claim.
+\end{proof}
+
+\paragraph{A finite example.}
+The check \texttt{check\_divisors.py} takes $b,c$ odd and
+$19$-smooth with $b<c\le\min(2b,10^{12})$ and $\gcd(b,c)=1$.
+For each of the fourteen primes $\ell$ from $23$ through $79$
+it maximizes $c/P$ subject to $\ell^3\mid a=c-b$. The resulting
+fourteen $a$ have exponent matrix of rank fourteen on these
+primes. For $\ell=71$ the maximizer even has $71^4\mid a$,
+\[
+       2^4\cdot17\cdot71^4+5^8\cdot19^4
+            =3^7\cdot7^5\cdot11^2\cdot13,\qquad
+       c/P=19253619/229330 .
+\]
+Checks for this example and the entropy estimates are in
+\texttt{scripts/counting-exceptional-abc}.
+
+
+
+\end{document}

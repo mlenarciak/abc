@@ -22,6 +22,8 @@ Use `--advances` for [clipped counts, moving square divisors and Witt carries](a
 
 For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), choose one of [`--jet`](jet/README.md), [`--mixed`](mixed/README.md), [`--bezout`](bezout/README.md), [`--widecap`](widecap/README.md) or [`--filiform`](filiform/README.md). These variants use different parameters in some modules with the same name. The manifests select the appropriate version and the verifier builds each graph in a separate directory. [MomentThreshold](moments/README.md) is a standalone Mathlib proof.
 
+Use [`--rigidity`](rigidity/README.md) for the exact integer orbit size and [`--packing`](packing/README.md) for a separate construction of large abc ratios. The packing proof uses the prime number theorem from a pinned compatibility patch. Its arithmetic constant is 6.78891681. [Three later papers](../proofs/00z-large-abc-ratios.md) give written proofs with stronger estimates.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.

@@ -1,0 +1,5 @@
+PASS s=2 p=3: all 18 stable subgroups with central separation
+PASS s=2 p=3: 18 sets of parameters, one survivor for both lines
+PASS s=3 p=5: 293 sets of parameters, one survivor for both lines
+PASS s=4 p=5: 3426 sets of parameters, one survivor for both lines
+PASS s=4 p=7: 8490 sets of parameters, one survivor for both lines

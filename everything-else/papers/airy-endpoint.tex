@@ -1,0 +1,949 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage{mathtools,booktabs,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\definecolor{navy}{HTML}{143953}
+\definecolor{teal}{HTML}{006964}
+\usepackage[colorlinks,linkcolor=navy,urlcolor=teal,citecolor=navy,
+pdftitle={Airy functions and exceptional abc triples},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{navy} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{navy} PACKING AND ARITHMETIC}
+\fancyfoot[L]{\footnotesize\itshape\color{teal} stay kind, stay humble, stay curious. its a brave new world.}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{navy}\LARGE Airy functions and exceptional abc triples\par}\vspace{8pt}
+{\large Max Lenarciak\par}
+{\small 13 December 2026\quad\textperiodcentered\quad dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\end{center}
+\begin{abstract}
+Let $A$ be the full matrix path constant, normalized so the packing
+density base for the cross-polytope is at most $2/A$.
+We prove a uniform finite bound with logarithmic error
+$2\alpha n^{1/3}+O(\log n)$, where $-\alpha$ is the largest
+Airy zero.  The congruence lattice of Bright then reaches the
+coefficient $4\sqrt A$ itself.  For every sufficiently large $X$,
+at least $\exp((4\sqrt A(3-\log A)/3-o(1))\sqrt X/(\log X)^2)$
+distinct values $c\le e^X$ occur in positive primitive triples
+$a+b=c$ with $\log(c/\operatorname{rad}(abc))\ge4\sqrt{AX}/\log X$.
+The count uses an entropy comparison for ordered lists of words.
+This is a lower bound for the occurrence of exceptional triples.
+\end{abstract}
+
+\section{A finite bound at the path supremum}
+\label{thr:main}
+\begingroup
+\setlength{\emergencystretch}{1.2em}
+The mixed path method for packing cross-polytopes uses a matrix
+density of arbitrary size.  Here we integrate the measurement
+over translations and split the log likelihood with a family of
+one-sided functions.  Averaging these functions changes the expected
+distance by a relative $O(W^{-2})$ at scale $W$, while the bound
+on the log density costs $O(W)$.  The optimal choice in the resulting
+inequality is a rescaled Airy function.  The estimate holds uniformly
+over the entire family of matrix densities.
+
+Use continuous real positive semidefinite matrix densities $M(x)$ on
+compact intervals, extended by zero to the line, with
+$D=\int M(x)\,dx$, $\operatorname{tr}D=1$, and positive definite
+integral on each nondegenerate subinterval of the original interval.
+Suppose also $\operatorname{tr}M(x)>0$ there.  Use $0\log0=0$.
+Set
+\begin{align*}
+ \mathfrak h(M)&=\operatorname{tr}(D\log D)-
+                 \int\operatorname{tr}(M(x)\log M(x))\,dx,\\
+ c_M(x,y)&=\operatorname{tr}(M(x)D^{-1/2}M(y)D^{-1/2}),\qquad
+ m(M)=\frac12\iint |x-y|c_M(x,y)\,dx\,dy,\\
+ 1+\log A&=\sup_M\{\mathfrak h(M)-\log m(M)\}.
+\end{align*}
+Here $c_M$ is nonnegative with both marginals $\operatorname{tr}M$
+and $m(M)>0$.  A change of scale lets us restrict to $m(M)=1$.
+This is the interval normalization $A=\exp(1+\Gamma_*)$ of the
+path constant in our companion draft \emph{Spectral projections for
+packing cross-polytopes}, Section~6.
+We give all arguments for the symbolic bounds here.
+For two finite examples we also use the numerical certificate
+$\Gamma_*>0.07849108$ there, Section~7.  It gives
+$A>2.9402396$ and $4\sqrt A>6.85885$ by the exponential series.
+The distinction between the finite examples and the asymptotic
+coefficient is important.
+
+\begin{theorem}\label{thr:rate}
+Let $\Delta_n$ be the supremal upper density of translative packings
+of the $\ell_1$ unit ball of $\mathbb R^n$ measured in expanding cubes.
+Let $-\alpha$ be the largest zero of the Airy function $\operatorname{Ai}$.
+Then
+\[
+    \log\Delta_n\le n\log(2/A)+2\alpha\,n^{1/3}+O(\log n),
+                         \qquad 2\alpha<4.67623 .
+\]
+More precisely, take any real $f\in H^1(\mathbb R)$ supported
+in $[0,\infty)$ with
+$\int f^2=1$, $\mu=\int t f(t)^2\,dt<\infty$ and
+$D_f=\int |f'|^2$.  Then for every $n\ge1$ and $W>0$,
+\begin{equation}\label{thr:formula}
+ \Delta_n\le
+ \frac{(n+1)(2(n+1))^n}{n!(eA)^n}
+ \left(1+\frac{8D_f}{W^2}\right)^n
+          \frac{2e\sqrt{D_f}(32n+\mu W)}{W} e^{\mu W}.
+\end{equation}
+\end{theorem}
+
+We use the pretty good measurement of
+\href{https://arxiv.org/pdf/2608.09347\#page=20}{Alrabiah and
+Guruswami, Definition~2.7}, also used in
+\href{https://arxiv.org/pdf/2611.10827\#page=8}{Akhiiarov,
+Boyvalenkov, Cherkashin and Raigorodskii, Theorem~3.2}.
+We prove the needed facts for continuous matrix densities directly.
+
+\subsection{The cost of a matrix density}
+For an integrable compactly supported positive semidefinite
+matrix function $F$ on $\mathbb R^n$, write $R=\int F$ and
+$z=\operatorname{tr}R$.  Define $c_F$ as above with inverse powers
+on the range of $R$, zero on the kernel.  Its marginals are
+$\operatorname{tr}F$.  Write
+\[
+ m(F)=\tfrac12\iint\|x-y\|_1 c_F(x,y)\,dx\,dy,
+ \qquad
+ Q(R,J)=\operatorname{tr}(JR^{-1/2}JR^{-1/2}).
+\]
+This extension of $m$ is homogeneous of degree one.
+It can also be used for a finite set of matrix masses, by replacing
+integrals by sums.  Counting the separating thresholds gives
+\begin{equation}\label{thr:cut}
+ m(F)=\sum_{i=1}^n\int_{\mathbb R}
+      (\operatorname{tr}J_i(t)-Q(R,J_i(t)))\,dt,\qquad
+   J_i(t)=\int_{x_i\le t} F(x)\,dx .
+\end{equation}
+
+The function $m$ is concave.  Indeed for $0\preceq J\preceq R$,
+\[
+ Q(R,J)=\frac1\pi\int_0^\infty
+   \sup_X\{2\langle J,X\rangle-\langle X,RX+uXR\rangle\}
+                                            \frac{du}{\sqrt u}
+\]
+with the Frobenius inner product.  In a basis diagonalizing $R$
+the supremum gives the sum of $|J_{ab}|^2/(p_a+up_b)$ over the
+positive eigenvalues $p_a,p_b$ of $R$.  Integrating gives
+$|J_{ab}|^2/\sqrt{p_ap_b}$ for each entry.
+The formula exhibits convexity in $(R,J)$ and gives concavity
+in \eqref{thr:cut}.  We will also use
+$m(\int F_s\,ds)\ge\int m(F_s)\,ds$ for integrable mixtures
+with common compact support.  This follows directly by moving the
+integral inside the displayed supremum and bounding the supremum
+of the integral by the integral of the supremum.
+
+\begin{lemma}\label{thr:pointwise}
+Suppose $z>0$ and $F(x)\preceq L\sigma$ almost everywhere, for
+a fixed matrix $\sigma\succeq0$ of trace one.  Then
+\[
+      \Delta_n\le
+           \frac{(n+1)(2(n+1))^n}{n!}
+                \frac{L}{z^{n+1}}\left(\frac{m(F)}n\right)^n .
+\]
+\end{lemma}
+\begin{proof}
+Since $c_F$ has positive mass and is absolutely continuous,
+$m(F)>0$. Take $r=(1+1/n)m(F)/z$.  For a finite set of $N$
+packing centers $a_j$ separated by at least $2r$, vary the
+translation $v\in\mathbb R^n$ and use the matrices
+\[
+ F_j=F(a_j+v),\qquad R_v=\sum_j F_j,\qquad
+ E_j=R_v^{-1/2}F_jR_v^{-1/2}.
+\]
+The $E_j$ sum to the range projection of $R_v$.  The pair masses
+$\operatorname{tr}(F_i E_j)$ are nonnegative and have marginals
+$\operatorname{tr} F_j$.  The total of the diagonal masses is at most
+$L\operatorname{tr}(\sigma\sum E_j)\le L$.
+For the discrete measure of masses $F_j$ at $a_j+v$ the cost
+$m_v$ is thus at least $r(\operatorname{tr}R_v-\sum_j
+\operatorname{tr}(F_jE_j))$.
+Integration over all translations gives $\int m_v\,dv\le N m(F)$.
+Indeed, for each threshold in \eqref{thr:cut}, integrating its
+two matrix arguments gives $NR$ and $NJ_i(t)$, so the concavity
+argument applies threshold by threshold.
+
+If the centers lie in a cube of side $T$, the translations giving
+any nonzero mass lie in a cube of side $T+O_F(1)$.  Therefore
+\[
+         L(T+O_F(1))^n\ge Nz-Nm(F)/r=Nz/(n+1).
+\]
+Letting $T\to\infty$ at fixed $n$ bounds the upper density of
+centers.  Multiplying by the ball volume $(2r)^n/n!$ proves the
+lemma by scale invariance.
+\end{proof}
+
+\subsection{The range of the constant}
+We record the elementary bounds $e\le A\le4$.
+For the lower bound use a scalar density obtained by carrying the
+uniform distribution on $[0,1]$ to the line by a map of derivative
+$w_k(t)=\min(k,1/(t(1-t)))$.  Its entropy is $\int\log w_k\to2$
+and its cost is $\int_0^1 w_k(t)t(1-t)\,dt\to1$ by
+\eqref{thr:cut}.  For the upper bound we use a measurement inequality.
+For positive definite
+matrices $B,C$ and a family $E_j\succeq0$ with $\sum E_j=I$ put
+$b_j=\operatorname{tr}(BE_j)$ and $c_j=\operatorname{tr}(CE_j)$.
+Then
+\begin{equation}\label{thr:measurement}
+ \operatorname{tr}(B(\log B-\log C))\ge
+                  \sum_j b_j\log(b_j/c_j).
+\end{equation}
+Discard any zero $E_j$.  For the Frobenius inner product, the left
+side is
+\[
+ \int_0^\infty \left[
+   \sup_X\{2\langle B,X\rangle-\langle X,CX+tXB\rangle\}
+                  -\frac{\operatorname{tr} B}{1+t}\right]dt .
+\]
+Indeed in the basis of outer products of eigenvectors of $C$ and
+$B$ the supremum is a sum of $\beta^2/(\gamma+t\beta)$ times squared
+overlaps, with $\gamma,\beta$ the two eigenvalues.  Scalar integration
+gives the identity.  In this supremum take
+$X=\sum f_j E_j$, $f_j=b_j/(c_j+tb_j)$.
+Since $\sum_j(f_jI-X)E_j(f_jI-X)\succeq0$, we have
+$X^2\preceq\sum_j f_j^2E_j$.  This gives a lower bound
+$\sum_j b_j^2/(c_j+tb_j)$ and proves \eqref{thr:measurement}.
+Approximation allows singular $B$ as well.
+
+Put $S(y)=\operatorname{tr}M(y)$. Applying \eqref{thr:measurement} with $B=M(x)$, $C=D$ and
+$E(dy)=D^{-1/2}M(y)D^{-1/2}\,dy$ gives
+\[
+   \mathfrak h\le -\iint c_M(x,y)\log\frac{c_M(x,y)}{S(y)}\,dx\,dy .
+\]
+The same proof uses integrals in place of sums.  Alternatively pass
+to interval partitions using continuity and $S>0$.
+Compare the conditional density at each $y$ to
+$(4m)^{-1}\exp(-|x-y|/(2m))$ on the real line.  Nonnegativity of
+scalar relative entropy gives $\mathfrak h\le\log(4em)$.
+This proves $A\le4$.
+
+\subsection{The negative tail of a spectral log likelihood}
+Take a single-letter density $M$ with $m(M)=1$.
+At $x$, let $\lambda_i,u_i$ be the eigenvalues and an orthonormal
+eigenbasis of $M(x)$, and $p_j,v_j$ those of $D$.
+Use the probability law
+\[
+      \lambda_i|\langle u_i,v_j\rangle|^2\,dx,\qquad
+                   Y=\log(\lambda_i/p_j),
+\]
+omitting zero eigenvalues of $M(x)$ from the law.
+These weights are the continuous version of the
+Nussbaum--Szko\l a distributions, as in
+\href{https://arxiv.org/pdf/1208.1478\#page=14}{Tomamichel and
+Hayashi, p.~14, before (16)}.
+The law is basis independent, since repeated eigenvalues can
+be grouped by their spectral projections.
+Direct summation gives $\mathbb E Y=-\mathfrak h(M)$.
+
+For $u\ge0$ and $l>0$ put
+$B_x=D^{-1/2}\int_{|y-x|\le l} M(y)\,dy\,D^{-1/2}$.
+This lies between zero and the identity.  Insert
+$I=B_x+(I-B_x)$ in the overlap $\langle u_i,v_j\rangle$.
+On $\lambda_i\le e^{-u}p_j$, bound the first squared term with
+$e^{-u}p_j$ and the second with $\lambda_i$.  Summing even over
+all indices on the right gives
+\[
+ \begin{split}
+ \mathbb P(Y\le-u)&\le
+     2e^{-u}\int\operatorname{tr}(D B_x^2)\,dx
+       +2\int\operatorname{tr}(M(x)(I-B_x)^2)\,dx\\
+ &\le 4le^{-u}+4/l .
+ \end{split}
+\]
+Indeed $\int\operatorname{tr}(D B_x)\,dx=2l$ and the integral
+involving $I-B_x$ to the first power is the probability of
+$|x-y|>l$ under $c_M$, at most $2/l$.
+Taking $l=e^{u/2}$ gives $\mathbb E Y_-\le16$.
+We can restrict to $\mathfrak h(M)\ge0$, since the scalar uniform
+density on an interval of length six has $m=1$ and positive entropy.
+Thus
+\begin{equation}\label{thr:first}
+                         \mathbb E|Y|\le32 .
+\end{equation}
+
+\subsection{A continuous family of matrix cutoffs}
+Use the product $F(x)=\bigotimes_{i=1}^n M(x_i)$ on $\mathbb R^n$,
+whose integral is $\sigma=D^{\otimes n}$.  The pair density also
+factors, so $m(F)=n$.
+Use $\lambda_i,u_i$ now for eigenvalues and eigenvectors of $F(x)$,
+and $p_j,v_j$ for those of $\sigma$.  The same spectral law gives
+the sum $Y_n$ of $n$ independent copies of $Y$, by taking product
+eigenbases.
+
+Put $f_W(t)=W^{-1/2}f(t/W)$, so $\int f_W^2=1$.
+For $s\in\mathbb R$ define the matrix $T_s(x)$ by its entries
+between the two orthonormal bases,
+\[
+ \langle u_i,T_s(x)v_j\rangle=
+      \sqrt{\lambda_i}\langle u_i,v_j\rangle
+                f_W(s-\log(\lambda_i/p_j)).
+\]
+Use zero rows at $\lambda_i=0$.  The resulting matrix is measurable,
+since the expression is a sum over the distinct eigenvalues of
+scalar multiples of products of spectral projections.
+Define
+\[
+      F_s(x)=T_s(x)^{\mathsf T}T_s(x),\qquad
+      z_s=\int\operatorname{tr}F_s(x)\,dx .
+\]
+Then $z_s=\mathbb E f_W(s-Y_n)^2$ is a probability density.
+Writing $H(z)=-\int z_s\log z_s\,ds$, we have
+\begin{equation}\label{thr:entropy}
+ \int s z_s\,ds=-n\mathfrak h(M)+\mu W,\qquad
+ H(z)\le \log(2e(32n+\mu W)).
+\end{equation}
+The first identity uses the mean $\mu W$ of the noise density $f_W^2$.  By \eqref{thr:first},
+the first absolute moment is at most $32n+\mu W$.  Comparison with
+the centered two-sided exponential density of this absolute mean
+gives the entropy bound.  Also $z_s\le\|f_W\|_\infty^2<\infty$, giving a finite
+lower entropy bound.
+
+The pointwise estimate needed for Lemma~\ref{thr:pointwise} is
+\begin{equation}\label{thr:schur}
+                      F_s(x)\preceq \frac{\sqrt{D_f}}{W}e^s\sigma .
+\end{equation}
+Indeed, use the unitary Fourier transform of $f$.  Cauchy--Schwarz
+and Plancherel with $a=\sqrt{D_f}>0$ give
+\[
+ \frac{\|\widehat f\|_1}{\sqrt{2\pi}}\le
+   \left(\frac1{2\pi}\int\frac{d\xi}{a^2+\xi^2}\right)^{1/2}
+          (a^2+D_f)^{1/2}=D_f^{1/4}.
+\]
+We can take the continuous representative given by Fourier inversion.
+The entries of $e^{-s/2}T_s(x)\sigma^{-1/2}$ in the two bases are
+the overlaps $\langle u_i,v_j\rangle$ multiplied by
+\[
+    e^{-|v|/2} f_W(v),\qquad v=s-\log\lambda_i+\log p_j ,
+\]
+using the support of $f_W$.
+The factor $e^{-|v|/2}$ is itself an overlap of the two unit
+vectors $e^{(t-c)/2}{\bf1}_{t\le c}$ in $L^2(dt)$ at
+$c=\log\lambda_i$ and $c=s+\log p_j$.  Tensoring each original
+basis vector with its unit vector therefore gives a contraction
+as the overlap matrix.  Zero rows may be omitted.
+For every Fourier frequency $\xi$, multiplying entries by
+$e^{i\xi v/W}$ preserves this norm bound by diagonal unitaries
+on the two sides.  Integration against
+$\widehat f(\xi)\,d\xi/\sqrt{2\pi W}$ gives a norm bound
+$D_f^{1/4}/\sqrt W$.  Squaring proves \eqref{thr:schur}.
+
+\subsection{The price of averaging the cutoffs}
+In the basis diagonalizing $\sigma$, the matrix
+$\widetilde F=\int F_s\,ds$ has entries
+\[
+     \widetilde F_{jk}(x)=\gamma(\log p_j-\log p_k) F_{jk}(x),
+       \qquad
+     \gamma(v)=\int f_W(t) f_W(t+v)\,dt .
+\]
+Indeed the integration removes $\log\lambda_i$ from every product
+of the two cutoff factors. In particular $\int\widetilde F(x)\,dx
+=\sigma$. We have
+\[
+  1-\gamma(v)^2\le2(1-\gamma(v))
+   =\|f_W(\cdot+v)-f_W\|_2^2
+   \le v^2\|f_W'\|_2^2=D_f v^2/W^2.
+\]
+
+For each threshold in \eqref{thr:cut} put
+$B=\sigma^{-1/2}J_i(t)\sigma^{-1/2}$, so $0\preceq B\preceq I$.
+Its cost for $F$ is
+\[
+ \begin{split}
+ L&=\operatorname{tr}(\sigma B)-\sum_{j,k}
+                         \sqrt{p_jp_k}|B_{jk}|^2\\
+  &=\operatorname{tr}(\sigma(B-B^2))
+       +\tfrac12\sum_{j,k}(\sqrt{p_j}-\sqrt{p_k})^2|B_{jk}|^2 .
+ \end{split}
+\]
+For $\widetilde F$ each squared term in the first line is multiplied
+by $\gamma(\log p_j-\log p_k)^2$.
+Since $(\log a-\log b)^2\sqrt{ab}\le4(\sqrt a-\sqrt b)^2$
+for $a,b>0$ by $|\sinh t|\ge|t|$, the cost increases by at most
+$8D_f L/W^2$.  Thus concavity and integration give
+\begin{equation}\label{thr:cost}
+                 \int m(F_s)\,ds\le m(\widetilde F)
+                                      \le (1+8D_f/W^2)n .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thr:rate}}
+Put $C_n=(n+1)(2(n+1))^n/n!$.
+Apply Lemma~\ref{thr:pointwise} to each $F_s$ with $z_s>0$.
+Using \eqref{thr:schur} and rearranging gives
+\[
+ z_s\exp((\log z_s-s)/n)
+ \le\left(\frac{\sqrt{D_f} C_n}{W\Delta_n}\right)^{1/n}
+                                     \frac{m(F_s)}n .
+\]
+Integrate.  Jensen's inequality for the probability density $z$
+bounds the left integral below by
+$\exp(\mathfrak h(M)-(H(z)+\mu W)/n)$.
+By \eqref{thr:cost} and \eqref{thr:entropy},
+\[
+      \Delta_n\le C_n e^{-n\mathfrak h(M)}
+                  (1+8D_f/W^2)^n\frac{2e\sqrt{D_f}(32n+\mu W)}W e^{\mu W} .
+\]
+Taking the supremum of $\mathfrak h(M)$ at $m=1$ proves
+\eqref{thr:formula}.
+
+\subsection{The optimal shape in this inequality}
+Set $W=n^{1/3}$.  Stirling's formula bounds the right side of
+\eqref{thr:formula} in logarithms by
+\[
+             n\log(2/A)+n^{1/3}(8D_f+\mu)+O_f(\log n).
+\]
+Changing $W$ by a fixed factor can be absorbed into the dilation
+of $f$.  On the positive half-line put
+$u(t)=\operatorname{Ai}(t/2-\alpha)$.
+The Airy equation, the location of the first zero, and decay of
+$u,u'$ at infinity are given by
+\href{https://dlmf.nist.gov/9.2\#E1}{DLMF (9.2.1)},
+\href{https://dlmf.nist.gov/9.9\#i}{\S9.9(i)} and
+\href{https://dlmf.nist.gov/9.7\#E5}{(9.7.5)--(9.7.6)}.
+In particular $u(0)=0$, $u>0$ on $(0,\infty)$ and
+$-8u''+tu=2\alpha u$.
+For any smooth $f$ compactly supported in $(0,\infty)$, integration
+by parts gives
+\[
+ \int_0^\infty(8|f'|^2+(t-2\alpha)f^2)\,dt
+           =8\int_0^\infty u^2 |(f/u)'|^2\,dt\ge0 .
+\]
+This inequality extends to the stated class by density in the
+norm squared $\int(|f'|^2+(1+t)f^2)$.  Indeed truncate at infinity,
+translate a short distance to the right, and convolve with a smooth
+kernel of smaller support.  These operations approximate in $H^1$,
+and after truncation the weight is bounded on the relevant support.
+The normalized $u$ extended by zero to the left is admissible and
+gives equality, by multiplying its equation by $u$ and integrating.
+Thus the infimum of $8D_f+\mu$ is $2\alpha$.  This establishes the
+asymptotic bound.  Optimality here concerns only the displayed
+variational problem.
+
+For a rational comparison take
+\[
+ P(x)=10^6 x+1007857x^2+415931x^3+123876x^4+
+                   6387x^5+3521x^6-239x^7.
+\]
+Use the normalized function proportional to $P(t/a)e^{-t/a}$
+on $t\ge0$, zero on $t<0$, with $a=83/100$.
+From $\int_0^\infty x^j e^{-2x}dx=j!/2^{j+1}$ one obtains
+\[
+    2\alpha\le 8D_f+\mu
+       =\frac{289884696638981674383}{61991227476470643880}
+       < 4.67623 .
+\]
+This completes the proof of Theorem~\ref{thr:rate}.
+\endgroup
+
+\section{How many oriented differences occur?}
+\label{ord:main}
+\begingroup
+\setlength{\emergencystretch}{1.1em}
+
+A large number of primitive triples may reuse a single height
+$c$ many times.  We bound this multiplicity by studying the prime
+exponent words of the smaller entries.
+
+Here and throughout, $\log$ denotes the natural logarithm.
+Use the ordered alphabet $\{1,\ldots,Q\}$ with $Q\ge2$.
+For two words $x,y$ of length $n$ put
+$D(x,y)=((x_i-y_i)_+)_{i=1}^n$ where $a_+=\max(a,0)$.
+The orientation of a pair will always be specified by its order
+in a given list.  The list need not be lexicographically ordered.
+
+\begin{theorem}\label{ord:combin}
+Let $x^{(1)},\ldots,x^{(L)}$ be distinct words, $L\ge2$, and write
+\[
+        M=\#\{D(x^{(j)},x^{(k)}): j>k\}.
+\]
+Put
+\[
+  \nu_Q=\frac12+
+       \frac1{2Q}\sum_{\substack{1\le k<2Q\\k\ {\rm odd}}}
+                          \frac1{\sin(\pi k/(2Q))}.
+\]
+Then
+\[
+             \log L\le 2\log M+2\sqrt{\pi \nu_Q\,n\log Q}+3 .
+\]
+In particular the error is $O(\sqrt n\log Q)$ uniformly in $Q$,
+and $2\sqrt{\pi \nu_Q/\log Q}\to2$ as $Q\to\infty$.
+For $Q=2$ one also has $L\le(n+1)(M+1)$.
+\end{theorem}
+
+The conditional entropy comparison below is related to that in
+our companion draft \emph{Counting exceptional abc triples}.
+Here we use all pairs of blocks in a single ordered partition.
+The key is to represent the entropy of a truncated symbol by
+a decreasing function of its threshold.  A Fourier expansion of
+the order relation and the discrete Hilbert inequality then
+bound the contribution of the ordering.  We give both estimates
+directly.
+
+\subsection{Conditional entropy and the order relation}
+For a block $B$ of words sample a uniform word $X$ in $B$.
+For $1\le a\le Q$ put
+\[
+ \begin{split}
+ f_{B,i}(a)&=H((X_i-a)_+\mid X_{<i}),\\
+ g_{B,i}(a)&=H((a-X_i)_+\mid X_{<i}),
+ \qquad h_{B,i}=H(X_i\mid X_{<i}),
+ \end{split}
+\]
+where $H$ denotes Shannon entropy, and $X_{<i}$ is the prefix.
+The two truncated symbols together determine $X_i$, so
+$f_{B,i}(a)+g_{B,i}(a)\ge h_{B,i}$.
+Raising $a$ applies a deterministic map to the first symbol.
+Thus $f_{B,i}$ is nonincreasing from $h_{B,i}$ to zero.
+There is a nonnegative measure $\rho_{B,i}$ on the alphabet
+of total mass $h_{B,i}$ with
+\[
+        f_{B,i}(a)=\sum_{b>a}\rho_{B,i}(b).
+\]
+Indeed use $\rho_{B,i}(1)=0$ and
+$\rho_{B,i}(b)=f_{B,i}(b-1)-f_{B,i}(b)$ for $b\ge2$.
+Write $\mu_{B,i}$ for the law of $X_i$.
+
+Take any $m\ge2$ successive disjoint blocks of the same size $l$,
+and let subscripts $j,k$ indicate these blocks.
+For $j>k$ choose uniform independent words $X$ in $j$, $Y$ in $k$.
+Then
+\[
+ \begin{split}
+ \log M&\ge H(D(X,Y)\mid Y)\ge
+                     \sum_i\mathbb E f_{j,i}(Y_i),\\
+ \log M&\ge H(D(X,Y)\mid X)\ge
+                     \sum_i\mathbb E g_{k,i}(X_i).
+ \end{split}
+\]
+In the first entropy chain rule, condition the $i$th difference on
+$X_{<i}$ in addition to $Y$.  These data determine all earlier
+differences, so the extra conditioning can only reduce each term.
+The second inequality uses $Y_{<i}$ instead.
+Define
+\[
+         U_{jk}=\sum_i\sum_{b>a}\rho_{j,i}(b)\mu_{k,i}(a).
+\]
+The two inequalities and $\sum_i h_{k,i}=\log l$ imply
+\begin{equation}\label{ord:split}
+               2\log M\ge \log l+U_{jk}-U_{kj}\qquad(j>k).
+\end{equation}
+
+\subsection{Summing the ordered comparisons}
+Let $T$ on $\mathbb Z/(2Q)$ be the indicator of
+$\{1,\ldots,Q\}$.  Thus $\mathbf 1_{b>a}=T(b-a)$ on the alphabet.
+With normalized Fourier coefficients,
+\[
+ T(t)=\sum_{s=0}^{2Q-1}\widehat T(s)e^{\pi ist/Q},\qquad
+                      \sum_s|\widehat T(s)|=\nu_Q ,
+\]
+by summing the geometric series.  In particular
+$\nu_Q=\pi^{-1}\log Q+O(1)$.
+Indeed $0\le\csc x-1/x\le1$ on $0<x\le\pi/2$ since
+$\sin x\ge x-x^3/6\ge x/(1+x)$.
+Pairing the frequencies $s,2Q-s$ then gives twice the sum of
+$1/(\pi s)$ over positive odd $s\le Q$ up to $O(1)$.
+Explicitly, $\nu_Q\le1+(2/\pi)(1+\tfrac12\log Q)$ by bounding
+the odd harmonic sum after its first term by an integral.
+Thus $\pi\nu_Q\le\log Q+6$.
+
+For any complex scalars $a_j,b_k$ we use
+\begin{equation}\label{ord:hilbert}
+ \left|\sum_{j\ne k}\frac{a_j b_k}{j-k}\right|
+                \le\pi\left(\sum|a_j|^2\sum|b_k|^2\right)^{1/2}.
+\end{equation}
+In fact the integral of $i(\pi-t)e^{-iht}$ over $[0,2\pi]$ with
+measure $dt/(2\pi)$ equals $1/h$ for nonzero integers $h$ and
+zero for $h=0$.  Inserting this integral proves the inequality by
+Cauchy--Schwarz and orthogonality.
+
+For each coordinate and Fourier frequency the transforms of
+$\rho_{j,i}$ and $\mu_{k,i}$, taken as sums against the two phases,
+have modulus bounded by $\log Q$ and $1$, respectively.
+Consequently \eqref{ord:hilbert} bounds
+\[
+   \left|\sum_{j>k}\frac{U_{jk}-U_{kj}}{j-k}\right|
+    =\left|\sum_{j\ne k}\frac{U_{jk}}{j-k}\right|
+    \le \pi m n(\log Q)\nu_Q .
+\]
+Also $\sum_{j>k}1/(j-k)=m\sum_{h=1}^{m-1}1/h-(m-1)
+\ge m(\log m-1)$.
+Summing \eqref{ord:split} with these weights gives, for $m\ge3$,
+\[
+           \log l\le 2\log M+\frac{\pi n(\log Q)\nu_Q}{\log m-1}.
+\]
+Choose $m=\lceil\exp(1+\sqrt{\pi n(\log Q)\nu_Q})\rceil$.
+If $L<m$, the theorem follows at once.  Otherwise choose
+$l=\lfloor L/m\rfloor\ge L/(2m)$, discarding the remaining
+words.  Since $\log(2m)\le1+\sqrt{\pi n(\log Q)\nu_Q}+\log4$,
+the stated bound follows.
+
+\subsection{The binary case}
+Represent each word by the set of its larger symbols and keep a
+sublist of fixed set size with at least $L/(n+1)$ words.
+Write $\mathcal F$ for the sets $X\setminus Y$ for later $X$
+and earlier $Y$ in this sublist.  None is empty and
+$|\mathcal F|\le M$.
+Choose scalars $c_T$ on $\mathcal F\cup\{\varnothing\}$ by
+$c_\varnothing=1$ and $\sum_{T\subseteq S}c_T=0$ for
+$S\in\mathcal F$, successively in increasing size, with unlisted
+coefficients zero.  The matrix
+\[
+   K_{XY}=\sum_{T\in\mathcal F\cup\{\varnothing\}}
+           c_T\,{\bf1}_{T\subseteq X}\,{\bf1}_{T\cap Y=\varnothing}
+\]
+has diagonal entries one and vanishes below the diagonal.
+Each summand has rank at most one.  This proves the binary bound.
+The factor $n+1$ can be omitted if no oriented difference is zero.
+\endgroup
+
+\section{A finite count for primitive triples}
+\label{sum:finite}
+\begingroup
+\setlength{\emergencystretch}{1.2em}
+
+For positive integers $a+b=c$ with $\gcd(a,b)=1$ write
+\[
+ P=\operatorname{rad}(abc),\qquad H=\log c,\qquad E=\log(c/P).
+\]
+Here the radical is the product of the distinct prime divisors.
+We use the lattice of
+\href{https://arxiv.org/pdf/2301.11056\#page=5}{Bright,
+\emph{A new lower bound in the abc conjecture}, Section~2.4}
+and the rescaled last coordinate and greedy counting argument of
+our companion draft \emph{Counting exceptional abc triples},
+Section~1.  We include the arguments to give the full constants.
+
+Let $X\ge1$ be a budget for $H$ and $S$ a finite set of primes
+containing $2$.  Write $p_i$ for the $i$th prime outside $S$ and put
+\[
+ \Theta=\sum_{i=1}^n\log p_i,\qquad
+ G_n=\frac1n\sum_{i=1}^n\log(p_i\log p_i),\qquad d=n+1.
+\]
+Use any $A_0\le A$ with $A_0>0$, any admissible function $f$ of
+Theorem~\ref{thr:rate} and any $W>0$.  Define
+\begin{align}
+ C_d&=\left(1+\frac{8D_f}{W^2}\right)^d
+          \frac{2e\sqrt{D_f}(32d+\mu W)}{W} e^{\mu W},\nonumber\\
+ B_n(X)&= d\log(e A_0 X)-(d+1)\log(d+1)-\log(2Xn^3)
+               -nG_n-2\sum_{p\in S}\log p-\log C_d . \label{sum:B}
+\end{align}
+
+\begin{theorem}\label{sum:count}
+Suppose $n^3>2X$.  For every $Y\ge0$ there is a family of $N$
+distinct primitive triples with $H\le X$ and $E\ge Y$, with
+$b,c$ supported on $p_1,\ldots,p_n$, such that
+\[
+                 N\ge\tfrac12(\exp(B_n(X)-Y)-1).
+\]
+When $N\ge1$, the number $M$ of distinct heights $c$ in the family
+satisfies
+\[
+        3\log M\ge \log N-2\sqrt{\pi \nu_Q\, n\log Q}-3,\qquad
+              Q=1+\lfloor X/\log 2\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Split $\Theta+Y$ arbitrarily into a sum of nonnegative real numbers
+$r_\infty+\sum_{p\in S}r_p$, and take
+$q=\prod_{p\in S}p^{1+\lceil r_p/\log p\rceil}$.
+We use all coprime pairs $1\le b<c\le e^X$ supported on
+the selected primes with
+\begin{equation}\label{sum:pair}
+              q\mid c-b,\qquad
+             0<\log(c/b)\le e^{-r_\infty}.
+\end{equation}
+Then $a=c-b$ is even, $b$ is odd and $a/c\le\log(c/b)$.
+Thus
+\[
+ \operatorname{rad}(abc)\le e^\Theta
+        a\operatorname{rad}(q)/q
+      \le e^\Theta c e^{-r_\infty-\sum_{p\in S}r_p}=ce^{-Y}.
+\]
+The bounds therefore hold for each allocation of precision between
+the real place and $S$.
+
+Take the lattice of vectors
+\[
+       \left((z_i\log p_i)_i,\quad
+          2Xe^{r_\infty}\left(\sum_i z_i\log p_i+kn^3\right)\right)
+\]
+where $k\in\mathbb Z$ and $z\in\mathbb Z^n$ satisfies
+$\prod_i p_i^{z_i}\equiv1\bmod q$, using inverses for negative powers.
+The exponent kernel has index at most $q$, so the lattice
+$\Lambda$ has dimension $d$ and
+\[
+  \log\det\Lambda
+       \le\log(2Xn^3)+r_\infty+\log q+\sum_i\log\log p_i
+       \le\log(2Xn^3)+nG_n+Y+2\sum_{p\in S}\log p .
+\]
+A vector of $\ell_1$ length at most $2X$ has $k=0$ since
+the length dominates $|k|n^3$.  For each such nonzero vector
+choose its sign so the reduced fraction $\prod p_i^{z_i}=c/b$
+exceeds one.  The last coordinate gives \eqref{sum:pair} and
+the total length is at least $\log b+\log c+|\log(b/c)|=2\log c$.
+By unique factorization at most two vectors give each pair.
+
+Let $K$ count the short vectors including zero.
+The greedy packing bound is
+\[
+               K\ge\frac{(2X)^d}{d!\det\Lambda\,\Delta_d}.
+\]
+Indeed enumerate the lattice, retaining a center if it is farther
+than $2X$ from all retained centers.  Every lattice point is then
+within $2X$ of a center.  Each center covers at most $K$ lattice
+points and the balls of radius $X$ about the centers have disjoint
+interiors.  Counting in a cube and then enlarging its side by $6X$
+to hold these balls gives the inequality after letting the side
+tend to infinity at fixed $X,d$, using lattice point density
+$1/\det\Lambda$.
+Substitute \eqref{thr:formula} to get $\log K\ge B_n(X)-Y$.
+Since $N\ge(K-1)/2$ this proves the first assertion.
+
+For fixed $c$, sort all matching $b$ in increasing order and use
+their exponent words shifted by one, of length $n$ on $Q$ symbols.
+Any two of these values have the same residue modulo $q$ and
+their logarithms differ by at most $e^{-r_\infty}$.
+Dividing by their greatest common divisor preserves the residue
+equality since this divisor is a unit modulo $q$.
+The ordered reduced pair therefore qualifies as well.
+Its larger entry has precisely the exponent vector $D(x,y)$
+from Section~\ref{ord:main}.  There are at most $M$ such vectors.
+By Theorem~\ref{ord:combin} there are at most
+$M^2\exp(2\sqrt{\pi\nu_Q n\log Q}+3)$ partners of any one
+height $c$.  This also holds for a single partner.
+Multiplication by $M$ gives the second assertion.
+\end{proof}
+
+\subsection{Finite examples}
+Choose $S=\{2\}$ and the rational trial in Section~\ref{thr:main}
+for $f$.  The table gives strict lower bounds on $B_n(X)$,
+$\log N$ and $E\log H/\sqrt H$.  The first row uses the scalar
+choice $A_0=e$.  Only the last two rows invoke the companion
+$64$-dimensional Fourier certificate cited in Section~\ref{thr:main}.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$X$ & $n$ & $W$ & $\log A_0$ & $Y$ & $B_n(X)$ & $\log N$
+                                    & $E\log H/\sqrt H$\\
+\midrule
+$10^8$ & $2000$ & $13$ & $1$ & $4000$ & $4009$ & $8$ & $7.36$\\
+$10^8$ & $2000$ & $13$ & $1.07849108$ & $4100$ & $4166$ & $65$ & $7.55$\\
+$10^{13}$ & $375000$ & $72$ & $1.07849108$ & $730000$ &
+     $783289$ & $53200$ & $6.91$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row gives $\log M>4000$.  Indeed $Q\le2X$ and
+$\pi\nu_Q\le \log Q+6$ by Section~\ref{ord:main}, so the error
+in the bound on $3\log M$ is below $41100$.
+The last column uses $Y\le E\le H\le X$ and monotonicity of
+$\sqrt t/\log t$ for $t>e^2$.  These finite counts do not give
+the last column as an asymptotic coefficient.
+
+The exact calculation is in \texttt{scripts/airy-endpoint/finite.py}.
+It sieves the primes, beginning with $3$, and bounds
+$\sum\log(p_i\log p_i)$ above by concavity of
+$\log(x\log x)$, replacing groups of consecutive primes by their
+arithmetic means.  After $j$ primes it groups the next
+$1+\lfloor j/16\rfloor$ up to the end of the list.
+For logarithms it reduces to $1\le x\le2$ by powers of two.
+With $u=(x-1)/(x+1)$ the sum
+$2\sum_{k=0}^{19}u^{2k+1}/(2k+1)$ misses at most
+$2u^{41}/(41(1-u^2))$.  The code rounds these rational bounds
+outward to multiples of $2^{-72}$.
+\endgroup
+
+\section{Attaining the endpoint}
+\label{sum:endpoint}
+\begingroup
+\setlength{\emergencystretch}{1.2em}
+Take $A_0=A$ and any fixed $S$ as in Section~\ref{sum:finite}.
+For $Z=\log(AX)$ define
+\[
+ R(X)=\frac{4\sqrt{AX}}{Z-3-17/(2Z)+C_0(\log Z)^3/Z^2}.
+\]
+\begin{theorem}\label{end:budget}
+Fix a sufficiently large $C_0>0$.  As $X\to\infty$,
+uniformly for $0\le Y\le R(X)-2$, the construction gives at least
+$\tfrac12(e^{R(X)-Y}-1)$ triples with $H\le X$, $E\ge Y$,
+with $b,c$ supported on primes at most $(1+o(1))\sqrt{AX}$.
+The number $M$ of distinct heights among them satisfies
+\[
+        \log M\ge\tfrac13(R(X)-Y)-O(X^{1/4}\sqrt{\log X}).
+\]
+In particular at $Y=4\sqrt{AX}/\log X$ we have
+\begin{equation}\label{sum:critical}
+       \log M\ge
+          \left(\frac{4\sqrt A}3(3-\log A)-o(1)\right)
+                          \frac{\sqrt X}{(\log X)^2}.
+\end{equation}
+Infinitely many triples satisfy
+$E>4\sqrt A\,\sqrt H/\log H$.
+\end{theorem}
+
+For our choice $A\le4$ the correction is positive.
+There is no assertion of optimality over all primitive triples.
+
+\subsection{The geometric mean of the prime weights}
+For the primes of Section~\ref{sum:finite} put
+\[
+ G_n=\frac1n\sum_{i=1}^n\log(p_i\log p_i),\qquad
+ L_n=\exp\big((G_n-\log n+1)/2\big).
+\]
+For $y=\log n$ and $t=\log y$ one has
+\begin{equation}\label{end:L}
+ L_n=y+t-\frac32+\frac{t-25/8}{y}+O(t^3/y^2).
+\end{equation}
+Indeed, Cipolla's expansion as given by
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL22/Axler/axler17.pdf\#page=1}
+{Axler, \emph{New estimates for the $n$th prime number},
+(1.2), pp.~1--2}, with $T_1(t)=t-2$, gives
+\[
+ p_n=n\big(y+t-1+(t-2)/y+O(t^2/y^2)\big).
+\]
+The fixed shift of index to omit $S$ is absorbed by the error.
+Expanding $\log(p_n\log p_n)$ gives $g(y)+O(t^3/y^3)$ where
+\[
+       g(y)=y+2t+\frac{2t-1}y+\frac{-t^2+3t-7/2}{y^2}.
+\]
+For $i\ge\sqrt n$ expand $g(\log i)$ at $y$.  The averages of
+$\log(i/n)$ and $\log^2(i/n)$ over all indices are $-1$ and $2$
+up to $O(y^2/n)$, by the integral comparison for decreasing
+powers of $-\log x$ on $(0,1]$.  The average absolute third power
+is bounded.  Removing $i<\sqrt n$ costs $O(y^3/\sqrt n)$ in
+these moments and $O(y/\sqrt n)$ in the original average.
+Since $g'''=O(y^{-3})$ on the relevant range, we get
+\[
+ \begin{split}
+ G_n&=g(y)-g'(y)+g''(y)+O(t^3/y^3)\\
+    &=y+2t-1+\frac{2t-3}y+
+                   \frac{-t^2+5t-17/2}{y^2}+O(t^3/y^3).
+ \end{split}
+\]
+Exponentiating proves \eqref{end:L}.
+
+
+
+\subsection{The choice of dimension}
+Take $W=(n+1)^{1/3}$ and the normalized Airy function from
+Section~\ref{thr:main}.  For $n\asymp\sqrt X/\log X$,
+\eqref{sum:B} gives
+\begin{equation}\label{sum:asymB}
+        B_n(X)= n(\log(AX/n)+1-G_n)
+                     -2\alpha n^{1/3}+O_S(\log X).
+\end{equation}
+For a large real parameter $T$, set $y=\log T$ and $t=\log y$.
+For any fixed $\beta$ the choice $n=\lfloor T e^{-\beta/y}\rfloor$
+gives
+\[
+ \frac nT e^{T/n-1} L_n
+   =y+t-\frac32+\frac{t-25/8-\beta+\beta^2/2}{y}
+                       +O(t^3/y^2)
+\]
+by \eqref{end:L}.  Indeed $\log n=y-\beta/y+O(1/T)$ and the
+multiplier of $L_n$ is $1+\beta^2/(2y^2)+O(1/y^3)$.
+Thus $\beta=1$ minimizes this coefficient.
+
+Choose $\beta=1$ and fix a constant $K_0$ large enough that
+\[
+ B(y)=y+t-\frac32+\frac{t-29/8}{y}+K_0\frac{t^3}{y^2}
+\]
+exceeds $B_0=(n/T)e^{T/n-1}L_n$ by at least $t^3/y^2$.
+Put $X_T=T^2 B(y)^2/A$.
+For $X\asymp X_T$ with $X\ge X_T$ we have $n^3>2X$ and
+\begin{align*}
+ n(\log(AX/n)+1-G_n)-2T
+   &=2n\log(\sqrt{AX}/(TB_0))\\
+   &\ge2n\log(B(y)/B_0)\gg nt^3/y^3 .
+\end{align*}
+The right side dominates the error and the $n^{1/3}$ term
+in \eqref{sum:asymB}.  Hence $B_n(X)\ge2T$.
+
+To prove Theorem~\ref{end:budget}, take $T=R(X)/2$.
+Writing $V_T=\log(AX_T)$ gives
+\[
+ \begin{split}
+ V_T/2&=y+\log B(y)=y+t+(t-3/2)/y+O(t^2/y^2),\\
+ 2B(y)&=V_T-3-17/(4y)+O(t^3/y^2)\\
+       &=V_T-3-17/(2V_T)+O((\log V_T)^3/V_T^2).
+ \end{split}
+\]
+Choose $C_0$ larger than the implicit constant in the last line.
+Then $R(X_T)\le2T=R(X)$ and $X_T\sim X$ by the leading terms.
+Since $R$ is eventually increasing, $X_T\le X$.
+Theorem~\ref{sum:count} now applies with $B_n(X)\ge R(X)$ and
+$n\sim2\sqrt{AX}/\log X$, and $p_n\sim\sqrt{AX}$ by the prime
+number theorem.  This gives both counts.
+Expanding $R(X)-4\sqrt{AX}/\log X$ to its leading term gives
+\eqref{sum:critical}.
+Finally, the target $Y=4\sqrt{AX}/\log X+1$ is also admissible
+for large $X$.  The produced heights have $H\ge Y\to\infty$.
+Monotonicity of $\sqrt H/\log H$ proves the strict assertion.
+
+\subsection{Two other normalizations}
+Write $K(s)=\sup c/P^s$ and $s_m=\sup\log(c/m)/\log P$ over the
+primitive triples.  Put $V=\log(A/u)$ and $Y=\log\log m$.
+Then, respectively as $u\downarrow0$ and $m\to\infty$,
+\begin{align}
+ \log K(1+u)&\ge
+    \frac{A}{u\big(V-\log V-3/2+
+                   (\log V-9/8)/V+O((\log V)^3/V^2)\big)^2},
+        \label{end:K}\\
+ s_m-1&\ge
+   \frac{A}{(\log m)\big(Y+\log Y-3/2+
+                    (\log Y-33/8)/Y+O((\log Y)^3/Y^2)\big)^2}.
+       \label{end:sm}
+\end{align}
+The errors in the denominators may be taken nonnegative.
+We use only that for every large $T$ some triple has
+\[
+             E\ge 2T,\qquad H\le T^2 B(\log T)^2/A.
+\]
+Indeed the proof above gives $B_n(X_T)-2T\to\infty$, so
+Theorem~\ref{sum:count} supplies such a triple.
+
+For \eqref{end:K}, let $a_0=V-\log V-1$ and
+$T=e^V/a_0^2$.  Then
+\[
+  \log K(1+u)\ge (1+u)E-uH\ge
+             e^V\,\frac{2a_0^2-B(y)^2}{a_0^4}.
+\]
+Here $y=\log T=V-2\log V+2(\log V+1)/V+O((\log V)^2/V^2)$, so
+\[
+      B(y)=V-\log V-\frac32+
+                 \frac{\log V-13/8}{V}+O((\log V)^3/V^2).
+\]
+Since $B(y)-a_0=-1/2+O(\log V/V)$, we have
+\[
+  \frac{a_0^2}{\sqrt{2a_0^2-B(y)^2}}
+    = B(y)+\frac{2(B(y)-a_0)^2}{a_0}+O(a_0^{-2})
+    = B(y)+\frac1{2V}+O((\log V)/V^2).
+\]
+This proves \eqref{end:K}.
+
+For \eqref{end:sm}, let $L=\log m$, $Y=\log L$ and
+$T=L e^{-1/Y}$.  The numerator $E-L$ is positive, so
+\[
+  s_m-1\ge\frac{E-L}{H-E}\ge
+     \frac{A}{L}\left(
+         B(Y-1/Y)\frac{e^{-1/Y}}{\sqrt{2e^{-1/Y}-1}}
+                 \right)^{-2}.
+\]
+The product in parentheses equals
+$B(Y)-1/(2Y)+O((\log Y)/Y^2)$, proving the last bound.
+\endgroup
+
+\end{document}

@@ -1,0 +1,70 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 620d01e79b498d5a4141d19387b6b4edee7e201112a84ebf401396d052be3fc7
+Verified 66 module sources. Neither upstream Main is imported.
+Compiled 66 modules with -DwarningAsError=true
+structure BrightABC.Triple : Type
+number of parameters: 0
+fields:
+  BrightABC.Triple.a : ℕ
+  BrightABC.Triple.b : ℕ
+  BrightABC.Triple.c : ℕ
+  BrightABC.Triple.ha : 0 < self.a
+  BrightABC.Triple.hb : 0 < self.b
+  BrightABC.Triple.sum : self.a + self.b = self.c
+  BrightABC.Triple.prim : self.a.Coprime self.b
+constructor:
+  BrightABC.Triple.mk (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (sum : a + b = c) (prim : a.Coprime b) : BrightABC.Triple
+def BrightABC.Translate.Occupied : ℕ → ℝ → Prop :=
+fun N D =>
+  ∀ (I : Type) [inst : Fintype I] [DecidableEq I],
+    Fintype.card I = N →
+      ∀ (r : ℝ),
+        0 < r →
+          ∀ᶠ (T : ℝ) in Filter.atTop,
+            ∀ (c : I → ℝ) (J : Type) (x : J → I → ℝ),
+              (∀ (i j : J), i ≠ j → r ≤ BrightABC.taxi (x i) (x j)) →
+                MeasureTheory.volume.real (BrightABC.Translate.box c T ∩ ⋃ j, BrightABC.Translate.body (x j) r) ≤
+                  D ^ N * MeasureTheory.volume.real (BrightABC.Translate.box c T)
+BrightABC.Quantile.Quartic.covered : BrightABC.Translate.Covered (2 / Real.exp 1.057994084)
+BrightABC.Quantile.Quartic.uniform_covered : ∀ᶠ (n : ℕ) in Filter.atTop, BrightABC.Translate.Occupied n 0.694302939
+BrightABC.Quantile.Quartic.sharp : BrightABC.DensityInput (2 / Real.exp 1.057994084)
+BrightABC.Quantile.Quartic.packing : BrightABC.DensityInput BrightABC.packingBase
+BrightABC.Quantile.Quartic.exponential_lower : 2.880586974 < Real.exp 1.057994084
+BrightABC.Quantile.Quartic.numerical_packing : 2 / Real.exp 1.057994084 < 0.694302939
+BrightABC.Quantile.Quartic.extreme {A : ℝ} (hA : 0 < A) (ha : A < 4 * √(Real.exp 1.057994084)) (B : ℝ) :
+  ∃ t,
+    B < Real.log ↑t.c ∧
+      ↑(UniqueFactorizationMonoid.radical (t.a * t.b * t.c)) *
+          Real.exp (A * √(Real.log ↑t.c) / Real.log (Real.log ↑t.c)) <
+        ↑t.c
+BrightABC.Quantile.Quartic.extreme_67889 (B : ℝ) :
+  ∃ t,
+    B < Real.log ↑t.c ∧
+      ↑(UniqueFactorizationMonoid.radical (t.a * t.b * t.c)) *
+          Real.exp (6.7889 * √(Real.log ↑t.c) / Real.log (Real.log ↑t.c)) <
+        ↑t.c
+BrightABC.Quantile.Quartic.extreme_678891681 (B : ℝ) :
+  ∃ t,
+    B < Real.log ↑t.c ∧
+      ↑(UniqueFactorizationMonoid.radical (t.a * t.b * t.c)) *
+          Real.exp (6.78891681 * √(Real.log ↑t.c) / Real.log (Real.log ↑t.c)) <
+        ↑t.c
+BrightABC.Quantile.Quartic.forward (K : ℝ → ℝ) (hK : ∀ (s : ℝ), 1 < s → ∀ (t : BrightABC.Triple), t.ratio s ≤ K s) :
+  ↑(Real.exp 1.057994084) ≤
+    Filter.liminf (fun u => ↑(u * Real.log (1 / u) ^ 2 * Real.log (K (1 + u)))) (nhdsWithin 0 (Set.Ioi 0))
+BrightABC.Quantile.Quartic.inverse (s : ℝ → ℝ)
+  (hs : ∀ (m : ℝ), 0 < m → ∀ (t : BrightABC.Triple), (t.H - Real.log m) / t.R ≤ s m) :
+  ↑(Real.exp 1.057994084) ≤ Filter.liminf (fun m => ↑(Real.log m * Real.log (Real.log m) ^ 2 * (s m - 1))) Filter.atTop
+'BrightABC.Quantile.Quartic.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.uniform_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.extreme_67889' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.extreme_678891681' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrightABC.Quantile.Quartic.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 66 modules against their imports
+leanchecker --fresh replayed AuditQuartic and all imported declarations

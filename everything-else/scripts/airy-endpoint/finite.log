@@ -1,0 +1,9 @@
+Exact trial value 289884696638981674383/61991227476470643880 < 4.67623
+n 2000 X 100000000 p_n 17393 Y 4000 log A >= 1
+  B > 4009 log pairs > 8 E log H / sqrt(H) > 7.36
+n 2000 X 100000000 p_n 17393 Y 4100 log A >= 26962277/25000000
+  B > 4166 log pairs > 65 E log H / sqrt(H) > 7.55
+n 375000 X 10000000000000 p_n 5410127 Y 730000 log A >= 26962277/25000000
+  B > 783289 log pairs > 53288 E log H / sqrt(H) > 6.91
+  log distinct heights > 4000
+PASS  All rational inequalities

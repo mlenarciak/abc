@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={How many Witt coordinates does a mask need?},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RIGIDITY OF WITT COORDINATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00Y \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{How many Witt coordinates does a mask need?}
+\begin{abstract}
+A length-$s$ Witt decoder built from a filiform group uses
+$d_s=1+s(s+1)/2$ coordinates. For the integer construction,
+the two nodes $0,p$ and central separation force the entire
+stabilizer and an orbit of size $p^{d_s}$.
+For homogeneous quotient cells we obtain the same dimension
+bound using only distinct residue classes. The proof counts
+zeros of a derivative in two Witt slots. Requiring interpolation
+along both generators determines the stabilizer even for
+inseparable quotient maps. With no line condition the sharp
+geometric bound is $2s$.
+\end{abstract}
+
+\section{Two nodes at the same residue force the whole stabilizer}
+\label{slot:integer}
+
+There is a shorter argument for the full integer line condition.
+It works before passing to the Witt ring, for every prime $p$.
+Write $A_0=\mathbb Z[X]/(X^s)$, with $s\ge2$, and use the mask group
+\[
+  \Gamma=A_0\rtimes\mathbb Z,\qquad
+  (v,z)(w,t)=(v+(1+X)^z w,z+t).
+\]
+Its two generators are $A(1),B(1)$ where
+$A(t)=(t,0)$ and $B(t)=(0,t)$. Put $C(t)=(tX^{s-1},0)$.
+
+\begin{theorem}\label{slot:rigid}
+Let $\Gamma$ act on a set and let $o$ be a point with
+\[
+      A(p)o=B(p)o=o,\qquad C(p^{s-1})o\ne o .
+\]
+Then its stabilizer is exactly $H_0=\langle A(p),B(p)\rangle$
+and its orbit has size
+\[
+          [\Gamma:H_0]=p^{d_s},\qquad d_s=1+s(s+1)/2.
+\]
+In particular a realization of this orbit inside $\mathbb F_p^D$
+requires $D\ge d_s$.
+\end{theorem}
+
+\begin{proof}
+Put $Q=(1+X)^p-1$ and let $L$ be the lattice in $A_0$ with basis
+$pQ^j$ for $0\le j<s$. The basis is triangular, with diagonal
+$p^{j+1}$. Multiplication by $1+Q$ and its inverse preserves $L$,
+so $H_0\subseteq L\rtimes p\mathbb Z$. Conversely the group
+commutator $B(p)(v,0)B(-p)(-v,0)$ has vector part $Qv$.
+Iteration starting from $A(p)$ gives every basis element of $L$.
+This proves equality and the index formula. In particular
+$C(p^s)\in H_0$.
+
+Let $H$ be the stabilizer and take $g=(v,z)\in H$.
+Repeatedly commuting $A(p)$ with $g$ a total of $s-1$ times
+gives $C(pz^{s-1})$, since the leading term of
+$(1+X)^z-1$ is $zX$. If $p\nmid z$, this and $C(p^s)$ generate
+$C(p)$ and therefore $C(p^{s-1})$, a contradiction.
+Hence $p\mid z$ and $H$ contains $(v,0)$.
+
+Successively subtract multiples of the basis elements of $L$
+to reduce $v$ to $w$ with $0\le w_j<p^{j+1}$. If $w$ is nonzero
+let $j$ be the least index with $w_j\ne0$. Taking $s-1-j$
+commutators with $B(p)$ gives
+$C(p^{s-1-j}w_j)\in H$. As $v_p(w_j)\le j$, its parameter has
+valuation at most $s-1$. Combining this element with $C(p^s)$
+gives $C(p^{s-1})$, again a contradiction. Thus $v\in L$ and
+$H=H_0$.
+\end{proof}
+
+The action on $\Gamma/H_0$ realizes the hypotheses, since a
+constant multiple of $X^{s-1}$ in $L$ must be a multiple of
+$p^s X^{s-1}$. No filtration, polynomial section or degree
+estimate is required. The argument even applies to infinite
+ambient sets, and proves that this particular orbit is finite.
+
+\paragraph{How to recognize the hypotheses.}
+The integer line estimate in the Witt decoder evaluates an
+anchored path at $\bar x+v$ for each integer $x$. Its change of
+variables has strictly positive order once the starting cell
+variables are zero. Setting $v=0$ therefore makes
+$\Lambda(x)o$ depend only on $x\bmod p$ for each elementary
+line $\Lambda=A,B$. In particular the nodes $0,p$ give the
+two stabilizer conditions above. A center reader which recovers
+every parameter modulo $p^s$ separates $C(p^{s-1})o$ from $o$.
+The theorem applies when mask translations are a group action,
+or equivalently when equality of orbit labels is preserved
+by left multiplication. It does not impose equivariance on
+an arbitrary family of polynomial readers.
+
+\paragraph{Relation to the exponential coordinates.}
+For $p>s$ and $R_p=\mathbb Z/p^s\mathbb Z$, substitution
+$X=e^T-1$ identifies $A_0/p^s A_0$ with $R_p[T]/(T^s)$ by
+a triangular change with diagonal one. The lattice $L$ maps
+onto $\prod_{j=0}^{s-1}p^{j+1}R_p T^j$. Indeed
+$p(e^{pT}-1)^j$ has leading coefficient $p^{j+1}$ and its
+degree-$i$ coefficient is divisible by $p^{i+1}$. Triangular
+elimination gives the reverse inclusion. Thus the usual
+rule of one slot per unit of weight is forced for the stabilizer in
+these coordinates.
+
+\section{A lower bound for the number of Witt coordinates}
+\label{slot:question}
+
+The filiform construction has
+\[
+             d_s=1+\frac{s(s+1)}2
+\]
+independent coordinates on its normalized cell. The usual count
+keeps one slot per unit of weight. One might instead quotient by
+a less symmetric subgroup. In particular a subgroup which almost
+fixes the scalar coordinate could hide most entries of the column.
+We show that preserving the elementary line estimate already
+rules this out. The result uses one line, two Witt slots and
+the ability to distinguish a single central translation.
+
+\subsection{The geometric hypotheses}
+Let $s\ge2$ and let $k$ be an algebraic closure of $\mathbb F_p$
+for a prime $p>s$. Write $R=W_s(k)$ for the $p$-typical Witt ring
+of length $s$ and $[u]$ for a Teichm\"uller lift.
+The ideal $I_j=p^jR$ consists of vectors whose first $j$ slots
+are zero, for $0\le j\le s$. Indeed multiplication by $p$ shifts
+the slots one place and raises the entries to the $p$th power.
+Since $k$ is perfect this gives the stated equality of sets.
+Every vector of valuation $j<s$ is $p^j$ times a unit. Thus
+the ideals of $R$ are exactly the $I_j$, with $I_s=0$.
+These slot identities follow by truncating the Witt polynomials.
+In particular, for multiplication by $p$ see
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/WittVector/Identities.html\#WittVector.mul_charP_coeff_succ}{\texttt{WittVector.mul\_charP\_coeff\_succ}}
+and its zero-slot counterpart, lines 109--115 in
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/RingTheory/WittVector/Identities.lean\#L109-L115}{the pinned Mathlib source}.
+For truncation see
+\href{https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/RingTheory/WittVector/Truncated.lean\#L293-L305}{\texttt{Truncated.lean}, lines 293--305}.
+Every element is a sum of powers of $p$ times Teichm\"uller
+lifts, by subtracting a lift of the first slot and iterating
+in $pR$. Also $W_s(\mathbb F_p)=\mathbb Z/p^s\mathbb Z$,
+since the identity has additive order $p^s$ and the two rings
+have the same cardinality.
+
+Use affine Witt coordinates on the group
+\[
+ G=R[T]/(T^s)\rtimes R,\qquad
+ (v,z)(w,t)=(v+e^{zT}w,z+t),\qquad
+ e^{zT}=\sum_{i=0}^{s-1}z^i T^i/i!.
+\]
+The factorials are units. Write $A=R[T]/(T^s)$ for the normal
+additive subgroup, $B(t)=(0,t)$ and $C(y)=(T^{s-1}y,0)$.
+The dilation $\delta_u$ multiplies $z$ by $[u]$ and $v_j$ by
+$[u]^{j+1}$ for $u\in k^\times$.
+
+Consider a closed subgroup $H$ stable under all $\delta_u$.
+Suppose a polynomial map $\pi:G\to X=\mathbb A^D_k$ is
+surjective on $k$-points and its fibers are precisely the left
+cosets $gH$. We allow inseparable quotient maps. Require $\pi(1)=0$ and let $\delta_u$ act on the cell
+coordinates with positive integer weights $c_i$. Thus
+$\pi(\delta_u g)_i=u^{c_i}\pi(g)_i$. Put
+$P_g(\pi(a))=\pi(ga)$ on $k$-points.
+
+\begin{theorem}\label{slot:bound}
+Assume that $C(p^{s-1})\notin H$. Suppose there are a polynomial
+path $Q:\mathbb A^1\to X$, a set $E\subset\mathbb F_p$ and
+polynomial maps $V_x(v)$ in $X$ for $x\in E$ such that
+\begin{align*}
+ \deg Q_i &\le c_i,\\
+ Q(x+v)&=P_{B(\widetilde x)}(V_x(v)),\\
+ \operatorname{ord}_{v=0} (V_x)_i &\ge c_i/s.
+\end{align*}
+Here $\widetilde x\in R$ is any fixed lift of $x$. If
+\[
+        |E|\left\lfloor\frac{p-1}{s}\right\rfloor>p-1 ,
+\]
+then $D\ge d_s$. In particular the assertion applies to all
+$p$ nodes and, for $p>s^2$, to any $s+1$ distinct nodes.
+\end{theorem}
+
+The change of variables in the decoder line estimate has precisely
+the required orders after the original cell variables are set to
+zero. A slot in coordinate weight $j\le s$ and depth $a$ has
+$c_i=jp^a$ and minimum weight $p^a\ge c_i/s$. The hypothesis
+only uses the line with the incoming mask set to the identity.
+An exact reader for the center separates $1$ from $C(p^{s-1})$.
+
+\subsection{The two-slot argument}
+
+\begin{lem}\label{slot:descent}
+Let $\pi:\mathbb A^N_k\to\mathbb A^D_k$ be polynomial and
+surjective on $k$-points. If $f$ is a polynomial constant on
+each fiber, then $f^{p^r}=F\circ\pi$ for some polynomial $F$
+and some integer $r\ge0$.
+\end{lem}
+
+\begin{proof}
+Let $B=k[X_1,\ldots,X_D]$ act on
+$A=k[Y_1,\ldots,Y_N]$ by $\pi^*$. Surjectivity makes the map
+$B\to A$ injective. The element
+$f\otimes1-1\otimes f$ in $A\otimes_B A$ vanishes at every
+$k$-point. Hence it is nilpotent by Hilbert's Nullstellensatz.
+For a direct justification, localize the finitely generated
+$k$-algebra at this element. If it is nonzero, a maximal ideal
+has residue field finitely generated as a $k$-algebra and therefore
+equal to $k$. Indeed, take a transcendence basis from the generators.
+After inverting one nonzero polynomial in this basis, the remaining
+generators are integral over the resulting polynomial localization,
+by clearing the denominators of their monic equations. The
+localization must be a field since it has an integral extension
+which is a field. In positive transcendence degree a linear
+factor in the first variable not dividing the inverted polynomial
+cannot be a unit, a contradiction. Thus the residue field is
+algebraic over $k$, as claimed. This would give a $k$-point
+where the element is nonzero.
+
+Choose a $p$-power $d$ large enough to kill the difference.
+Then $f^d\otimes1=1\otimes f^d$ also in
+$\operatorname{Frac}(A)\otimes_{\operatorname{Frac}(B)}
+\operatorname{Frac}(A)$. Applying a linear functional over
+$\operatorname{Frac}(B)$ sending $1$ to $1$ to the first factor
+shows $f^d\in\operatorname{Frac}(B)$. Write $f^d=P/Q$ in
+lowest terms. The polynomial identity
+$(Q\circ\pi)f^d=P\circ\pi$ and surjectivity imply that $P$
+vanishes at each zero of $Q$. The same nilpotence argument in
+$B/(Q)$ gives $Q\mid P^n$ for some $n$, hence $Q$ is constant.
+\end{proof}
+
+\begin{lem}\label{slot:multiple}
+Let $m=|E|$ satisfy the numerical hypothesis of
+Theorem~\ref{slot:bound}, and let $d=p^r$ with $r\ge1$.
+If $\deg f\le d$ and at each $x\in E$
+\[
+ f(x+v)\equiv a_x(v^p)\pmod{v^{\lceil d/s\rceil}}
+\]
+for some polynomial $a_x$, then $f$ is a $p$th power.
+\end{lem}
+
+\begin{proof}
+The derivative $f'$ vanishes at each $x$ to order at least
+$\lfloor(d-1)/s\rfloor$. The sum of these orders is at least
+\[
+ m p^{r-1}\left\lfloor\frac{p-1}s\right\rfloor\ge p^r.
+\]
+Thus $f'=0$ and $k$ is perfect.
+\end{proof}
+
+\begin{lem}\label{slot:scalar}
+Under the hypotheses of Theorem~\ref{slot:bound}, the scalar
+projection of $H$ contains an element outside $I_2$.
+\end{lem}
+
+\begin{proof}
+Suppose every scalar component in $H$ lies in $I_2$. Taking
+either of the first two slots $z_0,z_1$ is constant on each
+fiber of $\pi$. By Lemma~\ref{slot:descent} there is a common
+power $d=p^r$ such that these slots raised to $d$ descend
+to polynomials $F_i$ on $X$. Equivariance gives
+\[
+          F_i(\delta_u x)=u^{d p^i}F_i(x),\qquad i=0,1 .
+\]
+Since $k$ is infinite, every monomial of $F_i$ has weighted
+degree exactly $d p^i$, allowing the zero polynomial. Consequently
+$f_i=F_i\circ Q$ has ordinary degree at most $d p^i$ and
+$F_i(V_x(v))$ vanishes to order at least $\lceil d p^i/s\rceil$.
+
+The zero-th slot gives
+$f_0(x+v)=x^d+O(v^{\lceil d/s\rceil})$.
+When $r>0$, Lemma~\ref{slot:multiple} gives a polynomial $p$th
+root of $f_0$. The root satisfies the same congruences with
+$d/p$ in place of $d$, by taking valuations at the nodes.
+Repeating leaves a polynomial of degree at most one with value
+$x$ at two or more nodes, necessarily the identity. Thus
+$f_0(t)=t^d$ and $F_0(V_x(v))=v^d$.
+
+Let $a_x$ denote the second slot of $\widetilde x$.
+The Witt addition law now gives
+\[
+ f_1(x+v)=a_x^d+F_1(V_x(v))-
+       \sum_{j=1}^{p-1}\frac{\binom p j}{p}\,x^{d(p-j)}v^{dj}.
+\]
+The coefficients here are integers reduced modulo $p$.
+When $r>0$, all terms except $F_1(V_x(v))$ on the right
+are polynomials in $v^p$. Apply Lemma~\ref{slot:multiple}
+with $pd$ and again take $p$th roots of the congruences
+until obtaining a polynomial $f$ of degree at most $p$ with
+\[
+ f(x+v)\equiv a_x-\sum_{j=1}^{p-1}\frac{\binom p j}p
+     \,x^{p-j}v^j\pmod{v^{\lceil p/s\rceil}} .
+\]
+Differentiate, using $j\binom p j/p=\binom{p-1}{j-1}$. With
+$h=\lceil p/s\rceil-1=\lfloor(p-1)/s\rfloor$ one obtains
+\[
+            f'(x+v)+(x+v)^{p-1}\equiv0 \pmod{v^h}.
+\]
+Indeed the omitted term $v^{p-1}$ has order at least $h$.
+The polynomial $f'(t)+t^{p-1}$ is monic of degree $p-1$,
+since the derivative of $t^p$ vanishes in $k$. The nodes would
+give $|E|h>p-1$ zeros counted with multiplicity.
+\end{proof}
+
+\paragraph{Sharpness of the derivative test.}
+For the two-slot congruences alone, allowing a free second
+slot $a_x$ for each node, the cutoff is exact.
+If $m=|E|$ and $mh\le p-1$, put
+\[
+ R(t)=t^{p-1-mh}\prod_{x\in E}(t-x)^h .
+\]
+Then $R(t)-t^{p-1}$ has degree at most $p-2$, so it has a
+polynomial antiderivative $f$ in characteristic $p$. At every
+node the derivative of the required difference vanishes to
+order at least $h$. As $h<p$, its coefficients in degrees
+$1,\ldots,h$ all vanish. Taking $a_x=f(x)$ gives the required
+congruences. This proves sharpness for the scalar equations
+with free lifts. A full interpolation path must satisfy other
+conditions as well.
+
+\subsection{The exact index calculation}
+
+\begin{lem}\label{slot:index}
+Assume only that $H$ is stable under dilations and that
+$C(p^{s-1})\notin H$. Then, on $k$-points, its scalar image
+is $I_b$ and its intersection with $A$ is a product of ideals
+$\prod_{j=0}^{s-1} I_{h_j}T^j$. The exponents satisfy
+\[
+ h_j\ge \max\{0,s-b(s-1-j)\},\qquad
+ D= b+\sum_{j=0}^{s-1} h_j .
+\]
+\end{lem}
+
+\begin{proof}
+The scalar image is additive and stable under multiplication by
+every $[u]$, hence an ideal by the Teichm\"uller expansion in
+$R$. For $a\in H\cap A$, its pure degree-$j$ component also
+belongs to $H\cap A$, by the projector
+\[
+       a_jT^j=\frac1{p-1}
+            \sum_{u\in\mathbb F_p^\times}[u]^{-j-1}\delta_u a .
+\]
+Indeed all coefficients in this linear combination belong to
+$W_s(\mathbb F_p)=\mathbb Z/p^s$, so the subgroup is closed under
+them. The characters with exponents $1,\ldots,s$ are distinct on
+$\mathbb F_p^\times$. For unequal exponents the character sum
+is zero in the Witt ring, by multiplying it by a character value
+whose difference from one is a unit. On the isolated component,
+$[u]^{j+1}$ ranges over all nonzero Teichm\"uller lifts, since $k$
+is algebraically closed. This proves the product assertion.
+In particular $h_{s-1}=s$.
+
+For $b<s$, choose $(w,z)\in H$ with $z$ of valuation $b$.
+Commuting any pure component $a_jT^j$ of $H\cap A$ with this
+element multiplies that component by $e^{zT}-1$. Repeating
+$s-1-j$ times produces $z^{s-1-j}a_j T^{s-1}$, which must be
+zero. This gives the bound on $h_j$. For $b=s$ only the
+already proved center condition is needed.
+
+For the dimension formula, call a vector normalized when its
+degree-$j$ coefficient has zeros in all slots from $h_j$ onwards.
+Call a scalar normalized when it has zeros from slot $b$ onwards.
+Every coset has exactly one representative $(w,t)$ with both
+parts normalized.
+
+Indeed write $(v,z)=(w,t)(a,\eta)$ with $(a,\eta)\in H$.
+We must take $t$ to consist of the first $b$ slots of $z$ with
+the rest zero. Thus $\eta=z-t\in I_b$. Choose any
+$(a^*,\eta)\in H$. All possible $a$ are exactly the elements
+of $a^*+K$, where $K=H\cap A$. In increasing order of $j$, let
+\[
+  r_j=v_j-\sum_{i<j}\frac{t^{j-i}}{(j-i)!}a_i,\qquad
+  w_j=(r_j-a_j^*)_{<h_j},\qquad a_j=r_j-w_j .
+\]
+Here the subscript truncates the slots and pads with zeros.
+This works because the truncation map to $h_j$ slots is
+additive with kernel $I_{h_j}$. Each choice is forced and $w_j$
+is independent of the chosen $a^*$. This proves the assertion.
+
+The restriction of $\pi$ to the normalized coordinates is a
+polynomial bijection on $k$-points. Take a finite subfield
+$\mathbb F_q$ containing the coefficients of $\pi$. The bijection
+commutes with $q$-power Frobenius, so it induces a bijection on
+fixed points. Hence $q^{b+\sum h_j}=q^D$. This argument works
+even if the inverse on points is inseparable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{slot:bound}]
+Lemma~\ref{slot:scalar} leaves $b=0$ or $b=1$. At $b=0$,
+Lemma~\ref{slot:index} gives $D\ge s^2$, and at $b=1$ it
+gives $D\ge 1+\sum_{j=0}^{s-1}(j+1)=d_s$. The first bound is
+at least $d_s$ for $s\ge2$.
+\end{proof}
+
+\subsection{All homogeneous stabilizers}
+
+We first determine what is possible without using interpolation. For $b,h_j$ as in Lemma~\ref{slot:index},
+put $K=\prod_j I_{h_j}T^j$ and
+\[
+  U(t)=\sum_{j=0}^{s-1}\frac{p^{bj}t^{j+1}}{(j+1)!}T^j .
+\]
+This polynomial is defined even when $b=s$. Here $p>s$ is
+used for the final factorial.
+
+\begin{prop}\label{slot:classification}
+On $k$-points every dilation-stable stabilizer separating the
+stated central element has the form
+\[
+       H=\{(a+\alpha U(t),p^b t):a\in K,\ t\in R\}.
+\]
+The complete restrictions on $b,h_j\in\{0,\ldots,s\}$ and
+$\alpha\in R$ are
+\[
+    h_{s-1}=s,\qquad h_{j+1}\le h_j+b\quad(0\le j<s-1),
+          \qquad p^{s-b}\alpha\in I_{h_0}.
+\]
+The data are unique up to changing $\alpha$ modulo $I_{h_0}$.
+\end{prop}
+
+\begin{proof}
+The scalar image and the kernel are determined by
+Lemma~\ref{slot:index}. Conjugation by an element above $p^b$
+preserves $K$ and acts by $e^{p^b T}$, giving the consecutive
+inequalities. Conversely these inequalities give stability of
+$K$ under $e^{p^bt T}$ for every $t$. They also imply that
+$\alpha U(t)\bmod K$ depends only on $\alpha\bmod I_{h_0}$.
+
+Project $H$ to the additive coordinates $(v_0,z)$. Its image
+is stable under multiplication by every Teichm\"uller lift,
+hence is an $R$-module. Choose $(\alpha,p^b)$ in the image.
+Subtracting $t(\alpha,p^b)$ from any $(v_0,p^bt)$ in this module
+and using $H\cap A$ gives $v_0\equiv\alpha t\bmod I_{h_0}$.
+Testing the identity with $t=p^{s-b}$ gives the last condition.
+Fix $g=(v,p^bt)\in H$. Put $w=v-\alpha U(t)$.
+We have $w_0\in I_{h_0}$. Binomial expansion gives
+\[
+      U(t+t')=U(t)+e^{p^bt T}U(t'),\qquad
+      U([u]t)_j=[u]^{j+1} U(t)_j.
+\]
+
+Suppose $1\le j<s$ and $w_i\in I_{h_i}$ for $i<j$.
+Choose $u\in\mathbb F_p^\times$ with $u^j\ne1$, which exists
+since $j<p-1$. Take an integer $n\ge1$ representing $[u]$ in
+$\mathbb Z/p^s\mathbb Z$. The elements $\delta_u g$ and $g^n$
+have the same scalar component. Their vector difference lies
+in $K$. In the identity
+\[
+      g^n=\left(\alpha U(nt)+\sum_{a=0}^{n-1}e^{a p^bt T}w,\,
+                   np^bt\right)
+\]
+the contribution from $w_i$ to degree $j$ for $i<j$ lies in
+$I_{h_j}$ since $h_j\le h_i+b(j-i)$. The terms involving
+$\alpha$ cancel in the comparison by the dilation formula.
+Thus $([u]^{j+1}-[u])w_j\in I_{h_j}$. The factor is a unit.
+This proves by induction that $w\in K$. Every scalar in $I_b$
+occurs and each fiber is a translate of $K$, giving the formula.
+
+Conversely the displayed identities for $U$ and stability of $K$
+give a subgroup preserved by dilation, since $[u]$ is a unit.
+For $p^bt=0$ the condition on $\alpha$ gives $\alpha t\in I_{h_0}$
+and $\alpha U(t)\in K$. Thus its intersection with $A$ is
+exactly $K$, and it separates $C(p^{s-1})$. The fiber over
+$p^b$ determines $\alpha\bmod I_{h_0}$.
+\end{proof}
+
+Every subgroup in the proposition admits a homogeneous
+polynomial quotient of the required dimension. In the normalization
+in Lemma~\ref{slot:index}, choose $a^*=\alpha U(y)$ where
+$p^b y=\eta$ and the last $b$ slots of $y$ vanish. The first
+$s-b$ slots of $y$ are obtained by taking $p^b$th roots of the
+last $s-b$ slots of $\eta$. Therefore raising every output slot
+of the normalization to its $p^b$th power gives a polynomial map.
+It is surjective on points since $k$ is perfect and the normalized
+coordinates are free. Its fibers are the original cosets since
+Frobenius is injective. Normalization commutes with dilation
+by uniqueness of the normalized representative and stability of
+the truncation conditions. The output weights are multiplied by
+$p^b$. In particular the subgroup itself is a closed set, as the
+fiber over zero.
+
+\subsection{When the stabilizer is unique}
+
+Write $A_0(t)=(t,0)$ for the line in the constant coefficient
+of the vector. The scalar and vector projections used below are
+the additive homomorphisms $z$ and $v_0$.
+
+\begin{theorem}\label{slot:unique}
+Under Theorem~\ref{slot:bound}, suppose in addition that a path
+with the same degree, order and node count conditions exists
+for $A_0$ in place of $B$. The paths may have different node
+sets and different lifts. Then
+\[
+       H=\{(v,z):z\in I_1,\ v_j\in I_{j+1}\text{ for each }j\}.
+\]
+In particular $D=d_s$. For $s\ge3$ the same conclusion follows
+from the $B$ path alone if $D=d_s$.
+\end{theorem}
+
+\begin{proof}
+We first record a consequence of Lemma~\ref{slot:scalar}.
+Let $\lambda(v,z)=a v_0+c z$ for $a,c\in R$.
+If $\lambda(H)\subseteq I_2$, then the first two slots of
+$\lambda$ are constant on the fibers of $\pi$, and the two
+slots have weights $1,p$ under dilation. If $c$ is a unit we can
+replace $\lambda$ by $c^{-1}\lambda$. The proof of
+Lemma~\ref{slot:scalar} applies verbatim because translation by
+$B(\widetilde x)$ then adds $\widetilde x$ to $\lambda$.
+This is impossible. With the $A_0$ path the same argument
+excludes a unit $a$.
+
+By Lemmas~\ref{slot:scalar} and~\ref{slot:index},
+$b\in\{0,1\}$ and $h_0\ge1$. Proposition~\ref{slot:classification}
+gives $v_0\equiv\alpha u\bmod I_{h_0}$ for $(v,p^b u)\in H$.
+If $b=0$, then $h_0=s$, and $v_0-\alpha z$ vanishes on $H$,
+contradicting the $A_0$ path. In the case $s\ge3$, $D=d_s$
+the alternative $b=0$ is already impossible since $s^2>d_s$.
+
+Now $b=1$. If $\alpha$ were a unit,
+$z-p\alpha^{-1}v_0$ would send $H$ into $I_2$, contradicting
+the $B$ path. Write $\alpha=p\beta$. Then $v_0-\beta z$
+sends $H$ into $I_{h_0}$, so the $A_0$ path implies $h_0=1$.
+Since $K=H\cap A$ is preserved by $e^{pT}$, applying this
+operator to a pure component gives $h_{j+1}\le h_j+1$.
+Combined with $h_j\ge j+1$, this gives equality for every $j$.
+In the equality case of the theorem without the $A_0$ path,
+the same conclusion follows from $1+\sum h_j=d_s$.
+Since $\alpha\in I_1$ and $h_0=1$, the parameter in
+Proposition~\ref{slot:classification} can be replaced by zero.
+This proves the claim.
+\end{proof}
+
+\subsection{Which hypothesis enforces the quadratic bound?}
+
+Take $h_j=\max(0,s-b(s-1-j))$ and $\alpha=0$ for each
+$0\le b\le s$. Proposition~\ref{slot:classification} then
+gives the product subgroup with scalar ideal $I_b$ and vector
+ideals $I_{h_j}$. Here the normalized quotient in
+Lemma~\ref{slot:index} is polynomial even before taking powers,
+since we can choose $a^*=0$. It has a polynomial section given by
+the normalized representatives. The weights are $p^i$ in scalar
+slot $i$ and $(j+1)p^i$ in vector slot $i$ of degree $j$.
+
+For $b=1$ the scalar line at the origin has path
+$Q(u)=\pi(B([u]))$ and $V_x(v)=\pi(B([v]))$, since
+$[x+v]-\widetilde x-[v]$ has zero base slot. The same formulas
+work with $A_0$ in place of $B$ because $h_0=1$. Each path uses
+just the corresponding base slot of weight one. Thus both
+line conditions hold with dimension $d_s$.
+
+Without the scalar line condition the minimum dimension is
+\[
+  \min_{0\le b\le s}\left\{b+\sum_{j=0}^{s-1}
+           \max(0,s-b(s-1-j))\right\}=2s .
+\]
+The last two summands alone contribute $s+(s-b)$ and equality
+holds precisely when $s=2$ or $2b\ge s$. Thus linear-size quotient cells
+are possible even with trivial intersection with the center.
+It is the combination of polynomiality, the weight budget and
+sufficiently many anchored translations which excludes them.
+The result makes no assertion for a representation lacking
+a homogeneous quotient cell.
+
+\paragraph{Verification.}
+The integer stabilizer and exact orbit count in
+Theorem~\ref{slot:rigid} are formalized as
+\path{ABCHeight.Filiform.Rigidity.orbit_exact} in
+\path{FilRigidExact.lean}, using the integer group from
+the companion paper \emph{Filiform masks for effective $abc$}.
+The geometric results of Section~\ref{slot:question} are written proofs. The script \path{check_rigidity.py}
+checks the integer reductions, the two-slot threshold on both
+sides, the character projectors and the dimension formulas
+on finite examples. A second script, \path{check_stabilizers.py},
+tests the classification and normal form in small prime rings.
+The underlying integer group development uses modules from
+\href{https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI's proof}. AI systems assisted with proofs,
+implementation, review and writing.
+\end{document}

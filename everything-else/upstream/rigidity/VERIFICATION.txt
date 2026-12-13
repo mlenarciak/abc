@@ -1,0 +1,26 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 ca0518c28ea61a30ebeca8cda3665c2178e4d2fd9338ebe28692e99d47bf6944
+Verified 24 module sources. Neither upstream Main is imported.
+Compiled 24 modules with -DwarningAsError=true
+ABCHeight.Filiform.Rigidity.forced {s p : ℕ} [NeZero s] {H : Subgroup (ABCHeight.Filiform.Mask s)} (hs : 2 ≤ s)
+  (hp : Nat.Prime p) (ha : ABCHeight.Filiform.A s ↑p ∈ H) (hb : ABCHeight.Filiform.B s ↑p ∈ H)
+  (hn : ABCHeight.Filiform.center s (↑p ^ (s - 1)) ∉ H) : H = core s p
+ABCHeight.Filiform.Rigidity.orbit_exact.{u_1} {s p : ℕ} [NeZero s] {X : Type u_1}
+  [MulAction (ABCHeight.Filiform.Mask s) X] (o : X) (hs : 2 ≤ s) (hp : Nat.Prime p)
+  (ha : ABCHeight.Filiform.A s ↑p • o = o) (hb : ABCHeight.Filiform.B s ↑p • o = o)
+  (hn : ABCHeight.Filiform.center s (↑p ^ (s - 1)) • o ≠ o) :
+  MulAction.stabilizer (ABCHeight.Filiform.Mask s) o = core s p ∧
+    Nat.card ↑(MulAction.orbit (ABCHeight.Filiform.Mask s) o) = p ^ (1 + s * (s + 1) / 2)
+'ABCHeight.Filiform.Rigidity.center_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.scalar_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.leading_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.digit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Filiform.Rigidity.orbit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 24 modules against their imports
+leanchecker --fresh replayed AuditRigidity and all imported declarations
