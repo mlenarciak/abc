@@ -4,6 +4,8 @@ These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments beh
 
 For the main result, see the [signed integer abc paper](../../integer-abc.pdf) and [Lean proof](../../lean/IntegerABC.lean). The upper bounds in the main derivation and its refinements use [OpenAI's proof](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1). Earlier drafts preserve the questions and limitations of each approach as written. [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) gives the benchmark and quartic consequences.
 
+[Papers 00T–00W](../proofs/00t-smaller-integer-abc-cutoffs.md) compare four smaller tower indices. [Paper 00W](interpolation-and-the-abc-index.pdf) gives the index 18 at exponent 11/10.
+
 [Paper 00N](sharp-width-in-placewise-approximation.pdf) and [Papers 00R–00S](../proofs/00r-matrix-loss.md) give bounds for the tensor and matrix steps. [Papers 00O–00Q](../proofs/00o-clipped-count-and-square-divisors.md) cover the count, square divisors and Witt carries.
 
 [Paper 00M](packing-and-extreme-abc-triples.pdf) bounds the density of translative packings of cross-polytopes. It uses this bound and Bright's lattice construction to give large ratios on the lower-bound side of abc. The [guide](../proofs/00m-packing-and-extreme-abc-triples.md) includes the arithmetic certificate and describes the scope of each check.
@@ -102,6 +104,10 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00Q | [A commutator of Witt carries and the Legendre supersingular polynomial](witt-carries.pdf) | [TeX](witt-carries.tex) | [Guide](../proofs/00o-clipped-count-and-square-divisors.md) · [Verification](../upstream/advances/README.md) |
 | 00R | [The exact matrix loss in placewise approximation](exact-matrix-loss.pdf) | [TeX](exact-matrix-loss.tex) | [Guide](../proofs/00r-matrix-loss.md) · [Verification](../upstream/choice/README.md) |
 | 00S | [Rational exceptions in placewise approximation](rational-matrix-exceptions.pdf) | [TeX](rational-matrix-exceptions.tex) | [Guide](../proofs/00r-matrix-loss.md) · [Verification](../upstream/choice/README.md) |
+| 00T | [A smaller search for the integer abc multiplier](a-smaller-integer-abc-search.pdf) | [TeX](a-smaller-integer-abc-search.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/jet/README.md) |
+| 00U | [A shared interpolation budget for the effective radical inequality](shared-interpolation.pdf) | [TeX](shared-interpolation.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/mixed/README.md) |
+| 00V | [A multiplicative correction for effective abc](multiplicative-correction.pdf) | [TeX](multiplicative-correction.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/bezout/README.md) |
+| 00W | [From 19 to 18 in the effective abc index](interpolation-and-the-abc-index.pdf) | [TeX](interpolation-and-the-abc-index.tex) | [Guide](../proofs/00t-smaller-integer-abc-cutoffs.md) · [Verification](../upstream/widecap/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |

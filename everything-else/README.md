@@ -4,6 +4,7 @@
 
 | Topic | Where to start |
 | --- | --- |
+| Smaller cutoffs for integer abc | [Compare four estimates](proofs/00t-smaller-integer-abc-cutoffs.md) · [Index 18](papers/interpolation-and-the-abc-index.pdf) |
 | The Mordell benchmark | [Effective abc](proofs/00-effective-abc.md) · [Moving square divisors](proofs/00o-clipped-count-and-square-divisors.md) |
 | The optimal multiplier and its ties | [Finite search](proofs/00i-optimal-multiplier.md) · [Records](proofs/00l-quality-and-switches.md) |
 | Determinants, ranks and the tensor argument | [Determinants](proofs/00h-comparison-and-rank.md) · [Sharp width](proofs/00n-sharp-width.md) · [Matrix loss](proofs/00r-matrix-loss.md) |

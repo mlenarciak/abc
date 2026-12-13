@@ -1,0 +1,47 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 de110ea302e60bdc460a8273a9fd34a700f68353ee11a24101f8610e991ae306
+Verified 669 module sources. Neither upstream Main is imported.
+Reuse 632 strictly compiled modules matching byte for byte with every project import.
+Rebuild 37 modules including the entry file and every changed dependency.
+Rebuild list ABCCap CapBasis CapCommon CapCut CapIndex CapSearch CapSigned CapSlope CapWindow DigitTransport.Cost.Main DigitTransport.Cost.TailResult DigitTransport.Cost.TiltRate DigitTransport.OneTarget DigitTransport.Price.RepeatedTarget JointABC MaximumTransfer MixedABC MixedCertified MixedCodes MixedCombine MixedCost MixedCross MixedEnergy MixedExamples MixedFinite MixedForm MixedHarmonic MixedHigh MixedLap MixedLayers MixedLinear MixedPositive MixedResolve MixedRoot MixedTower MixedUniform MixedWitt
+Compiled 37 modules with -DwarningAsError=true
+'ABCHeight.Mixed.Row.large_potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Mixed.linear_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Mixed.shared_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Mixed.shared_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Digits.mixed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.improved_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.every_mixed_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.mixed_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.mixed_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.mixed_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.mixed_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.quartic_221_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Certified.quartic_221' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.index_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_tenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.affine_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.global_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.sharp_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.sharp_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.ratio_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.search_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.compare_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.sharp_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.mem_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.bestPower_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Cap.signed_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 669 modules against their imports
+leanchecker --fresh replayed ABCCap and all imported declarations

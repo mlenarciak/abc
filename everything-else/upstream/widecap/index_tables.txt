@@ -1,0 +1,29 @@
+Jet
+  Search indices for d = 11, 16, 64, 101, 128, 1001
+  38 53 203 318 402 3111
+  Cost between consecutive towers for the listed d and index
+  (11, 38) (16, 53) (64, 203) (128, 402)
+  Sharp factors with first witness above the floor at d = 96251/10000
+  3878 18117 20000
+Cap
+  Search indices for d = 11, 16, 64, 101, 128, 1001
+  22 30 112 175 221 1705
+  Cost between consecutive towers for the listed d and index
+  (11, 22) (16, 30) (64, 112) (128, 221)
+  Sharp factors with first witness above the floor at d = 30458/3125
+  6736 31188 34388
+Patch
+  Search indices for d = 11, 16, 64, 101, 128, 1001
+  19 26 94 146 184 1409
+  Cost between consecutive towers for the listed d and index
+  (10, 17) (11, 19) (16, 26) (64, 94) (101, 146) (128, 184)
+  Sharp factors with first witness above the floor at d = 203117/20000
+  7529 36109 39665
+WideCap
+  Search indices for d = 11, 16, 64, 101, 128, 1001
+  18 25 93 145 183 1409
+  Cost between consecutive towers for the listed d and index
+  (8, 16) (10, 17) (11, 18) (16, 25) (64, 93) (101, 145) (128, 183)
+  Sharp factors with first witness above the floor at d = 61497/6250
+  8000 37042 40807
+All rational interval checks passed.

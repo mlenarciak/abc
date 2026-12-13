@@ -6,6 +6,7 @@
 
 ## Quantitative and structural results
 
+* [Smaller cutoffs](proofs/00t-smaller-integer-abc-cutoffs.md). Four refinements of the signed bound and the search for all optimal multipliers. Includes a [two-point extremal example](upstream/moments/README.md).
 * [Clipped counts, moving square divisors and Witt carries](proofs/00o-clipped-count-and-square-divisors.md). Includes a bound uniform in every square divisor of $169\cdot 29^{2b}+1$.
 * [Sharp width](proofs/00n-sharp-width.md). A logarithmic loss for tensor approximation with a matching example at leading order.
 * [Exact matrix loss](proofs/00r-matrix-loss.md). The rank ratio, two exceptional intervals and the rational endpoints.

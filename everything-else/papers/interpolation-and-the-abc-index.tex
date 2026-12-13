@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={From 19 to 18 in the effective abc index},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} THE EFFECTIVE ABC INDEX}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00W \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{0.977}\selectfont
+\heading{From 19 to 18 in the effective $abc$ index}
+\begin{abstract}
+A degree bound in the polarization step of the effective $abc$
+argument leaves room for more derivatives. We use this room to
+separate the precision of the approximation from the size of the
+auxiliary construction. For the exponent $11/10$ the resulting
+tower index falls from $19$ to $18$. The bound for the optimal
+multiplier retains every maximizing pair. We include sharp comparisons
+between sufficient indices and a separate calculation of the exact
+limit of a two-moment argument.
+\end{abstract}
+
+\section{The signed bound}
+
+Write $\rad(n)$ for the product of the distinct primes dividing
+$|n|$. For $j\ge1$ put
+\[
+  T_j=2^{(2^{2^{50j}})^3}.
+\]
+This is the function applied to $\log c$ in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean\#L31-L48}{OpenAI's effective estimate}.
+For $\delta>0$ define
+\[
+ d=1+1/\delta,\qquad
+ f(d)=1.403454d+0.259686\log d+1.597,\qquad
+ J(d)=\max\{16,\lceil f(d)\rceil\}.
+\]
+All logarithms without an indicated base are natural and decimal
+coefficients are exact rationals.
+
+\begin{theorem}\label{w:main}
+Let $z_1,z_2,z_3$ be nonzero integers with sum zero and no common
+prime divisor. Set $Z=\max_i|z_i|$ and $P_0=\rad(z_1z_2z_3)$.
+Then
+\[
+ Z<3^{T_{J(d)}}P_0^{1+\delta},\qquad
+ \log Z\ge T_{J(d)}\quad\Longrightarrow\quad Z<P_0^{1+\delta}.
+\]
+\end{theorem}
+
+This note refines the parameter choices in
+\emph{A multiplicative correction for effective $abc$} (Paper~00V).
+We use its polarization construction, correction by units, transport
+and height estimates, which build on
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI's proof of $abc$}.
+We describe all changes to those estimates here. The proof in
+Lean carries the argument through to the signed theorem.
+
+\section{How to spend the extra degree}
+
+Let $A$ be an $n\times m$ integer matrix satisfying the two moment
+conditions of Paper~00V. Explicitly, with $b=\|v\|^2$ and $z_i=A_i v$,
+\begin{equation}\label{w:mom}
+      \sum_i z_i^2=nb,\qquad \sum_i z_i^4\le 3nb^2
+                  \qquad(v\in\mathbb R^m).
+\end{equation}
+The first equality implies $m\le n$. For integers $s\ge100$,
+$q\ge s^3$ and a sufficiently large prime $p$, set $P=p^{s-1}$.
+The shared degree bound for the interpolation map can be taken to be
+\[
+             D=\lfloor nqP/102\rfloor
+\]
+with the same degree limit $qP$ on each row of the input monomial.
+
+\begin{proof}
+For the row occupation limit use $r=q-s-1$. There are two
+conditions on $r$ in the passage from the ordinary grading to
+the Witt grading in Paper~00V. First, $r+s<q$ ensures that combining
+the row's high digits with the residual powers leaves its degree
+below $qP$. Second, the potentials must be available up through
+degree $\lfloor(D+msP)/P\rfloor$. The shared interpolation theorem
+gives them up to $\lfloor nr/100\rfloor$.
+Since $10000s\le q$, we have $999q\le1000r$ and
+\[
+  \frac{D+msP}{P}\le nq\left(\frac1{102}+\frac1{10000}\right)
+                < \frac{999nq}{100000}\le\frac{nr}{100}.
+\]
+The mixed row argument therefore applies. The final change of
+generators and the dual map use $D<p^s$, which follows on taking
+$p>nq$. The Lean lemmas \path{Mixed.scalar_cost},
+\path{Mixed.linear_large} and \path{Mixed.shared_polar} implement
+these steps in the namespace \path{ABCHeight}.
+\end{proof}
+
+Put $s\ge 10^{10}$ and $100\le W\le s$. Keep $W$ in the cost
+of the transport. For the polynomial approximation choose instead
+\[
+ U=\min\{115W,s\},\qquad \tau=1/U,\qquad
+ \rho=1/(4U),\qquad \gamma=1/(104s).
+\]
+Here $U$ is the accuracy parameter in \path{ShiftScale}. In the
+digit construction take $q$ divisible by $104s$ so that $\gamma nq$
+is integral. This is possible in the same interval
+$H^3\le q\le H^4$ used in Paper~00V, since $104s\le H^4-H^3$ there.
+The degree and support constraints now read
+\[
+  (s+3)\gamma\le 1/102,\qquad
+  \frac1{10^6s^3}+\frac1{50000Ws}\le\rho\gamma.
+\]
+For the latter, multiply by $Ws$ and use
+\[
+ \frac{W}{10^6s^2}\le10^{-8}
+      <\frac1{416\cdot115}-\frac1{50000}.
+\]
+The remaining uses of the inverse accuracy only require
+$100\le U\le s$. In particular the derivative radius is at
+least $1/s^2$ and $\lceil3U\rceil\le3s$. The correction in
+Paper~00V thus has error at most $2/s+56/U\le58/U$.
+
+For a positive primitive sum $a+b=c$ write
+$H=\log c$, $R=\log\rad(abc)$ and $L=\log s+2.7868$.
+Combining the clipped count and the corrected estimate gives
+\begin{equation}\label{w:joint}
+ H\ge C(s,W)\quad\Longrightarrow\quad
+     (1-1.28/L)(H-R)<(2.56/L+58/U)H .
+\end{equation}
+This is \path{ABCHeight.Certified.improved_bezout}. The construction
+uses the same cost as Paper~00V, with the bounds
+\begin{equation}\label{w:bounds}
+ 21\cdot10^{30}s^{19} W^4\log s
+ \le\log\log C(s,W)\le 22\cdot10^{30}s^{19} W^4\log s .
+\end{equation}
+
+\section{Inverting the cost}
+
+\begin{proof}[Proof of Theorem~\ref{w:main}]
+Permute the three integers and change all signs when necessary to
+obtain $a,b,-c$ with $a,b,c>0$ and $Z=c$. Any common divisor of
+$a,b$ also divides $c$. Set $\eta=1/d$. We first suppose
+$0<\eta\le1/8$ and choose
+\[
+ t=\max\{23.026,2.56d-1.299\},\qquad
+ s=\lceil e^t\rceil,\qquad W=(20/3)d^2 .
+\]
+Then $s\ge10^{10}$, $100\le W$ and $115W\le s$. For the last
+inequality, $d\le(t+1.299)/2.56$ and $e^t/(t+1.299)^2$ is
+increasing for $t\ge23$. Thus $U=(2300/3)d^2$.
+Since $L\ge 2.56d+1.4878$ and
+\[
+ (2300/3)(1.5068-1.299)
+      >58\left(2.56+\frac{1.4878}{8}\right),
+\]
+we have $(2.56+1.28\eta)/L+58/U\le\eta$. Inserting this
+in~\eqref{w:joint} gives $(1-\eta)H<R$.
+
+To ensure $H\ge C(s,W)$ it suffices to have $H\ge T_j$ and
+\begin{equation}\label{w:price}
+   19t+4\log W+\log(t+10^{-4})+71.50\le50j\log2 .
+\end{equation}
+Indeed, use $\log s\le t+10^{-4}$ in~\eqref{w:bounds} and
+$2.05\cdot2^{50j}\le\log\log T_j$ for $j\ge1$.
+If $t=23.026$, then $d<10$, and $j=16$ suffices. Otherwise
+$t+10^{-4}\le2.56d$, and the left side of~\eqref{w:price}
+divided by $50\log2$ is at most
+\[
+ \frac{48.64d+9\log d+
+  4\log(20/3)+\log2.56+71.50-19\cdot1.299}{50\log 2}
+ < f(d).
+\]
+Here one compares the three coefficients separately. The bounds
+$0.6931471803<\log 2<0.6931471808$,
+$\log 3>1.0986122884$ and $2.30258<\log10<2.30259$ suffice.
+Use $\log2.56=8\log2-2\log10$.
+For $\eta>1/8$ apply the result at $\eta=1/8$, where $J(8)=16$.
+As $H\ge0$, decreasing $1-\eta$ preserves the strict inequality.
+Finally $1-\eta=1/(1+\delta)$. If $H<T_{J(d)}$, then
+$Z<e^{T_{J(d)}}<3^{T_{J(d)}}$ and $P_0\ge1$.
+\end{proof}
+
+For the seven choices of $d$ below, the index $j$ is the least
+integer for the indicated height cost, with $s=\lceil e^t\rceil$.
+The inequalities being compared are $T_{j-1}<C(s,W)\le T_j$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$d$ & $t$ & $3W$ & $j$ & Paper 00T & Paper 00U & Paper 00V\\
+\midrule
+8&23.026&1280&16&33&19&17\\
+10&24.301&2000&17&35&20&17\\
+11&26.861&2420&18&38&22&19\\
+16&39.661&5120&25&53&30&26\\
+64&162.541&81920&93&203&112&94\\
+101&257.261&204020&145&318&175&146\\
+128&326.381&327680&183&402&221&184\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns evaluate the earlier real index formulas
+at the same $d$. For the strict lower comparisons in the fourth
+column use $\log\log T_{j-1}<3\cdot 2^{50(j-1)}$ and the left
+side of~\eqref{w:bounds}. These comparisons give no necessary
+height for the underlying radical inequality.
+
+\section{A finite maximum including ties}
+
+Consider $B(\delta)=\sup c/\rad(abc)^{1+\delta}$ over positive
+primitive sums. Set $x=d+10^{-6}$. For $c\ge3^{T_{J(x)}}$ the
+logarithmic inequality at defect $1/x$ gives
+\[
+ H-(1+\delta)R<-\delta H/(10^6 x)<-\delta\log2.
+\]
+Indeed $J(x)\ge x$, and $T_j\ge10^6(j+1)$ for $j\ge1$.
+Thus every sum at or above this cutoff loses strictly to
+$1+1=2$. This proves the supremum is attained and places every
+maximizer below the cutoff.
+
+For $\delta=p/q$ with $p,q$ positive integers define $k$ as
+the least integer with $2^kp\ge p+q$. Set
+\[
+\begin{aligned}
+ A(d)&=1.429423d+1.93527,\\
+ L(d,k)&=1.403454d+0.180002k+1.597,\\
+ I(p,q)&=\max\{16,\lceil\min\{A(d),L(d,k)\}\rceil\}.
+\end{aligned}
+\]
+Then $J(d)\le J(x)\le I(p,q)$. For the affine part use
+$\log x\le\log10+(x-10)/10$ and $\log10<2.30259$.
+If $d\le8$, this bound already gives $J(x)=16$. Otherwise
+$k\ge4$ and
+\[
+ \log x\le k\log2+10^{-6}/8,\qquad
+ 10^{-6}(1.403454+0.259686/8)
+ <4(0.180002-0.259686\log2).
+\]
+This gives the binary part. The index $I$ can be computed by integer
+arithmetic. Comparing $c^q/\rad(abc)^{p+q}$ by cross multiplication
+then recovers $B(\delta)^q$ and all ties. At $\delta=1/10$ we get
+$I=18$. Even after this reduction the exhaustive search is impractical.
+
+\begin{prop}\label{w:factors}
+Put $O(v)=\lceil64000v\rceil$. For $m=J(d),J(x)$ or,
+at rational increments, $I(p,q)$ one has
+\[
+\begin{array}{ll}
+ d>2:& 8000m<O(d),\\
+ d>1:& 8000m<O(d+1),\\
+ m>16:&37042m<O(d),\qquad 40807m<O(d+1).
+\end{array}
+\]
+None of the four integer factors can be increased.
+\end{prop}
+\begin{proof}
+At the minimum $m=16$ the first two claims follow from
+$8000\cdot16=128000$. For $m\ge17$, $m<A(d)+1$, whence
+\[
+ \frac{64000d}{m}>
+ \frac{64000}{1.429423}\left(1-\frac{2.93527}{m}\right),
+\quad
+ \frac{64000(d+1)}m>
+ \frac{64000}{1.429423}\left(1-\frac{1.505847}{m}\right).
+\]
+Evaluate the increasing right sides at $17$.
+For sharpness take $d=2.00001$ in the first case and
+$d=1.00001$ in the second. Both give $m=16$ and a comparison
+index of $128001$. In the last two cases take $d=9.83952$.
+Here $\log d\ge\log10+1-10/d$ gives $f(d)>16$. The affine
+bound gives $m=17$, while $O(d)=629730$ and $O(d+1)=693730$.
+Each increase by one fails.
+\end{proof}
+
+\section{How far can two moments go?}
+
+Here we isolate a potential improvement. In the positivity argument
+of Paper~00V, let $X_i=z_i^2/b$ for $v\ne0$, and let $U_i$ be
+the fraction of the $i$-th row occupied. Use uniform probability
+on the rows. The target becomes $2\mathbb E[UX]<1$.
+By~\eqref{w:mom} we know $\mathbb E X=1$, $\mathbb E X^2\le3$,
+$0\le U\le1$ and $\mathbb E U\le\theta$. The argument in the
+first three sections only uses $\theta=1/100$.
+
+\begin{prop}
+For finite probability laws subject to these moment and occupancy
+bounds, with $0<\theta\le1/2$, the strict conclusion holds
+universally if and only if $12\theta(1-\theta)<1$.
+\end{prop}
+\begin{proof}
+Put $p=\theta$, $q=1-p$. If $2\mathbb E[UX]\ge1$ then
+\[
+\begin{aligned}
+0&\le\mathbb E\big[(1-U)(2pqX-p)^2+U(2pqX-q)^2\big]\\
+ &\le12p^2q^2-4p^2q-2pq(q-p)+p^2+(q^2-p^2)p\\
+ &=pq(12pq-1).
+\end{aligned}
+\]
+Conversely take $(U,X)=(1,1/(2p))$ with probability $p$ and
+$(0,1/(2q))$ with probability $q$. Then $\mathbb E X=1$,
+$\mathbb E X^2=1/(4pq)$ and $2\mathbb E[UX]=1$.
+\end{proof}
+
+Thus one can take $\theta=11/120$ since
+$12\cdot11\cdot109<120^2$. The limiting example is a
+two-point probability law. It need not occur as the row distribution
+of any particular integer matrix satisfying~\eqref{w:mom} in all
+directions. The new threshold concerns just the positivity step.
+
+\paragraph{Formal record.}
+The signed and optimization proofs are in \path{ABCHeight.WideCap},
+with \path{ABCWideCap.lean} as entry point. The proof of the height
+bound uses \path{MixedCodes}, \path{MixedLinear}, \path{ShiftScale},
+\path{MaximumTransfer}, \path{ExpandedABC} and \path{ExpandedUniform},
+among other files. The thresholds at the seven specified costs are
+in \path{ExpandedExamples}. The two-moment calculation has its own
+short proof in \path{MomentThreshold.lean}. In fact
+\path{ABCHeight.RowMoment.belowHalf_iff} gives $4Mp(1-p)<1$ for an
+arbitrary second moment bound $M$. The total degree in the signed
+theorem is still the conservative value $\lfloor nqP/102\rfloor$.
+
+The proof and its statement in Lean use OpenAI's construction
+throughout. The checks concern the formal declarations. The
+identification of those declarations with this exposition requires
+independent review. AI systems assisted with proofs, implementation,
+testing and writing.
+\end{document}

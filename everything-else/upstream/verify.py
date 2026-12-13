@@ -21,6 +21,281 @@ LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
+# New digit schedules reuse modules of --advances. An identically named
+# module can have different contents, so select a source by the exact
+# SHA-256 in the requested manifest. No patching of either checkout.
+SCHEDULES = {
+    "jet": (
+        "ABCJet", 666, 515, "f8c27d458e0c064a518b6a1e50abf1546a664083b619f12e91863ec342a21ac6",
+        ("jet",),
+    ),
+    "mixed": (
+        "ABCCap", 669, 514, "de110ea302e60bdc460a8273a9fd34a700f68353ee11a24101f8610e991ae306",
+        ("mixed", "jet",),
+    ),
+    "bezout": (
+        "ABCBezout", 680, 514, "bded6d4f5f2468147a9df963d2d80a8088b9d05040d355efb493949bed8b1b7b",
+        ("bezout", "mixed", "jet",),
+    ),
+    "widecap": (
+        "ABCWideCap", 680, 514, "ee8bc6a273b6fafc89ae103bf28712aca1c71dfb02613ecc89ca59e7cbab68db",
+        ("widecap", "bezout", "mixed", "jet",),
+    ),
+}
+SCHEDULE_CHECKS = {
+    "ABCJet": {
+        "ABCHeight.Direct.positive",
+        "ABCHeight.Direct.signed",
+        "ABCHeight.Direct.signed_power",
+        "ABCHeight.Direct.signed_uniform",
+        "ABCHeight.Direct.power_bound",
+        "ABCHeight.Direct.finite_moving",
+        "ABCHeight.Direct.benchmark_kernel",
+        "ABCHeight.Asym.divisor_38",
+        "ABCHeight.Digits.logarithmic_cost",
+        "ABCHeight.Shift.delayed_master",
+        "ABCHeight.Shift.delayed_below",
+        "ABCHeight.Shift.eighth_35",
+        "ABCHeight.Shift.sixteenth_60",
+        "ABCHeight.Shift.quartic_474",
+        "ABCHeight.Joint.delayed",
+        "ABCHeight.Joint.delayed_11",
+        "ABCHeight.Joint.delayed_16",
+        "ABCHeight.Joint.delayed_64",
+        "ABCHeight.Joint.delayed_128",
+        "ABCHeight.Joint.quartic_455",
+        "ABCHeight.Joint.delayed_gt_39",
+        "ABCHeight.Joint.delayed_gt_57",
+        "ABCHeight.Joint.delayed_gt_227",
+        "ABCHeight.Joint.delayed_gt_454",
+        "ABCHeight.Joint.every_defect",
+        "ABCHeight.Joint.mem_maximizers",
+        "ABCHeight.Joint.bestPower_spec",
+        "ABCHeight.Digits.tuned_range",
+        "ABCHeight.Shift.tuned_master",
+        "ABCHeight.Shift.tuned_below",
+        "ABCHeight.Shift.from_tuned",
+        "ABCHeight.Joint.every_jet_defect",
+        "ABCHeight.Joint.every_jet_index",
+        "ABCHeight.Joint.jet_limits",
+        "ABCHeight.Joint.jet_budget",
+        "ABCHeight.Joint.improved_tuned",
+        "ABCHeight.Joint.jet_11",
+        "ABCHeight.Joint.jet_128",
+        "ABCHeight.Joint.jet_16",
+        "ABCHeight.Joint.jet_64",
+        "ABCHeight.Joint.jet_main",
+        "ABCHeight.Joint.jet_tower",
+        "ABCHeight.Joint.quartic_402",
+        "ABCHeight.Joint.quartic_402_odd",
+        "ABCHeight.Joint.jet_gt_37",
+        "ABCHeight.Joint.jet_gt_52",
+        "ABCHeight.Joint.jet_gt_202",
+        "ABCHeight.Joint.jet_gt_401",
+        "ABCHeight.Jet.bits_spec",
+        "ABCHeight.Jet.index_ok",
+        "ABCHeight.Jet.shifted",
+        "ABCHeight.Jet.positive",
+        "ABCHeight.Jet.signed",
+        "ABCHeight.Jet.signed_power",
+        "ABCHeight.Jet.signed_uniform",
+        "ABCHeight.Jet.signed_strict",
+        "ABCHeight.Jet.signed_tenths",
+        "ABCHeight.Jet.score_le",
+        "ABCHeight.Jet.affine_comparison",
+        "ABCHeight.Jet.global_comparison",
+        "ABCHeight.Jet.sharp_floor",
+        "ABCHeight.Jet.sharp_comparison",
+        "ABCHeight.Jet.ratio_strict",
+        "ABCHeight.Jet.localize",
+        "ABCHeight.Jet.greatest",
+        "ABCHeight.Jet.comparison",
+        "ABCHeight.Jet.search_ok",
+        "ABCHeight.Jet.compare_search",
+        "ABCHeight.Jet.sharp_search",
+        "ABCHeight.Jet.mem_maximizers",
+        "ABCHeight.Jet.bestPower_spec",
+        "ABCHeight.Jet.signed_above",
+        "ABCHeight.Jet.signed_search",
+    },
+    "ABCCap": {
+        "ABCHeight.Mixed.Row.large_potentials",
+        "ABCHeight.Mixed.linear_large",
+        "ABCHeight.Mixed.shared_input",
+        "ABCHeight.Mixed.shared_polar",
+        "ABCHeight.Digits.mixed_range",
+        "ABCHeight.Certified.improved_mixed",
+        "ABCHeight.Certified.every_mixed_defect",
+        "ABCHeight.Certified.mixed_11",
+        "ABCHeight.Certified.mixed_16",
+        "ABCHeight.Certified.mixed_64",
+        "ABCHeight.Certified.mixed_128",
+        "ABCHeight.Certified.quartic_221_odd",
+        "ABCHeight.Certified.quartic_221",
+        "ABCHeight.Cap.index_ok",
+        "ABCHeight.Cap.shifted",
+        "ABCHeight.Cap.signed_uniform",
+        "ABCHeight.Cap.signed_strict",
+        "ABCHeight.Cap.signed_power",
+        "ABCHeight.Cap.signed_tenths",
+        "ABCHeight.Cap.positive",
+        "ABCHeight.Cap.signed",
+        "ABCHeight.Cap.affine_comparison",
+        "ABCHeight.Cap.global_comparison",
+        "ABCHeight.Cap.sharp_floor",
+        "ABCHeight.Cap.sharp_comparison",
+        "ABCHeight.Cap.ratio_strict",
+        "ABCHeight.Cap.localize",
+        "ABCHeight.Cap.greatest",
+        "ABCHeight.Cap.comparison",
+        "ABCHeight.Cap.search_ok",
+        "ABCHeight.Cap.compare_search",
+        "ABCHeight.Cap.sharp_search",
+        "ABCHeight.Cap.mem_maximizers",
+        "ABCHeight.Cap.bestPower_spec",
+        "ABCHeight.Cap.signed_above",
+        "ABCHeight.Cap.signed_search",
+    },
+    "ABCBezout": {
+        "ABCHeight.Certified.improved_bezout",
+        "ABCHeight.Digits.bezout_range",
+        "ABCHeight.Digits.feasible_iff",
+        "ABCHeight.Digits.logarithmic_cost",
+        "ABCHeight.Joint.improved_bezout",
+        "ABCHeight.Shift.Setup.bezout_labels",
+        "ABCHeight.Shift.from_bezout",
+        "ABCHeight.Units.certify",
+        "ABCHeight.Units.deg_residual_cheaper",
+        "ABCHeight.Units.extract",
+        "ABCHeight.Units.jet_substitute",
+        "ABCHeight.Units.jets",
+        "OAI.NumberTheory.ABC.DigitTransport.Cost.TiltRate.budget",
+        "OAI.NumberTheory.ABC.DigitTransport.Fold.expand",
+        "OAI.NumberTheory.ABC.Transport.Delayed.delayed_schedule",
+        "ABCHeight.Mixed.Row.large_potentials",
+        "ABCHeight.Mixed.linear_large",
+        "ABCHeight.Mixed.shared_input",
+        "ABCHeight.Mixed.shared_polar",
+        "ABCHeight.Shift.bezout_master",
+        "ABCHeight.Shift.bezout_below",
+        "ABCHeight.Joint.every_bezout_defect",
+        "ABCHeight.Joint.bezout_10",
+        "ABCHeight.Joint.bezout_gt_16",
+        "ABCHeight.Joint.bezout_cost_17",
+        "ABCHeight.Joint.bezout_11",
+        "ABCHeight.Joint.bezout_gt_18",
+        "ABCHeight.Joint.bezout_cost_19",
+        "ABCHeight.Joint.bezout_16",
+        "ABCHeight.Joint.bezout_gt_25",
+        "ABCHeight.Joint.bezout_cost_26",
+        "ABCHeight.Joint.bezout_64",
+        "ABCHeight.Joint.bezout_gt_93",
+        "ABCHeight.Joint.bezout_cost_94",
+        "ABCHeight.Joint.bezout_101",
+        "ABCHeight.Joint.bezout_gt_145",
+        "ABCHeight.Joint.bezout_cost_146",
+        "ABCHeight.Joint.bezout_128",
+        "ABCHeight.Joint.bezout_gt_183",
+        "ABCHeight.Joint.bezout_cost_184",
+        "ABCHeight.Joint.quartic_184_odd",
+        "ABCHeight.Joint.quartic_184",
+        "ABCHeight.Patch.index_ok",
+        "ABCHeight.Patch.shifted",
+        "ABCHeight.Patch.signed_uniform",
+        "ABCHeight.Patch.signed_strict",
+        "ABCHeight.Patch.signed_power",
+        "ABCHeight.Patch.signed_tenths",
+        "ABCHeight.Patch.positive",
+        "ABCHeight.Patch.signed",
+        "ABCHeight.Patch.affine_comparison",
+        "ABCHeight.Patch.global_comparison",
+        "ABCHeight.Patch.sharp_floor",
+        "ABCHeight.Patch.sharp_comparison",
+        "ABCHeight.Patch.ratio_strict",
+        "ABCHeight.Patch.localize",
+        "ABCHeight.Patch.greatest",
+        "ABCHeight.Patch.comparison",
+        "ABCHeight.Patch.search_ok",
+        "ABCHeight.Patch.compare_search",
+        "ABCHeight.Patch.sharp_search",
+        "ABCHeight.Patch.mem_maximizers",
+        "ABCHeight.Patch.bestPower_spec",
+        "ABCHeight.Patch.signed_above",
+        "ABCHeight.Patch.signed_search",
+    },
+    "ABCWideCap": {
+        "ABCHeight.Certified.improved_bezout",
+        "ABCHeight.Digits.bezout_range",
+        "ABCHeight.Digits.feasible_iff",
+        "ABCHeight.Digits.logarithmic_cost",
+        "ABCHeight.Joint.improved_bezout",
+        "ABCHeight.Shift.Setup.bezout_labels",
+        "ABCHeight.Shift.from_bezout",
+        "ABCHeight.Units.certify",
+        "ABCHeight.Units.deg_residual_cheaper",
+        "ABCHeight.Units.extract",
+        "ABCHeight.Units.jet_substitute",
+        "ABCHeight.Units.jets",
+        "OAI.NumberTheory.ABC.DigitTransport.Cost.TiltRate.budget",
+        "OAI.NumberTheory.ABC.DigitTransport.Fold.expand",
+        "OAI.NumberTheory.ABC.Transport.Delayed.delayed_schedule",
+        "ABCHeight.Mixed.Row.large_potentials",
+        "ABCHeight.Mixed.linear_large",
+        "ABCHeight.Mixed.shared_input",
+        "ABCHeight.Mixed.shared_polar",
+        "ABCHeight.Shift.bezout_master",
+        "ABCHeight.Shift.bezout_below",
+        "ABCHeight.Mixed.scalar_cost",
+        "ABCHeight.Joint.every_expanded_defect",
+        "ABCHeight.Joint.expanded_8",
+        "ABCHeight.Joint.expanded_gt_15",
+        "ABCHeight.Joint.expanded_cost_16",
+        "ABCHeight.Joint.expanded_10",
+        "ABCHeight.Joint.expanded_gt_16",
+        "ABCHeight.Joint.expanded_cost_17",
+        "ABCHeight.Joint.expanded_11",
+        "ABCHeight.Joint.expanded_gt_17",
+        "ABCHeight.Joint.expanded_cost_18",
+        "ABCHeight.Joint.expanded_16",
+        "ABCHeight.Joint.expanded_gt_24",
+        "ABCHeight.Joint.expanded_cost_25",
+        "ABCHeight.Joint.expanded_64",
+        "ABCHeight.Joint.expanded_gt_92",
+        "ABCHeight.Joint.expanded_cost_93",
+        "ABCHeight.Joint.expanded_101",
+        "ABCHeight.Joint.expanded_gt_144",
+        "ABCHeight.Joint.expanded_cost_145",
+        "ABCHeight.Joint.expanded_128",
+        "ABCHeight.Joint.expanded_gt_182",
+        "ABCHeight.Joint.expanded_cost_183",
+        "ABCHeight.Joint.quartic_183_odd",
+        "ABCHeight.Joint.quartic_183",
+        "ABCHeight.WideCap.index_ok",
+        "ABCHeight.WideCap.shifted",
+        "ABCHeight.WideCap.signed_uniform",
+        "ABCHeight.WideCap.signed_strict",
+        "ABCHeight.WideCap.signed_power",
+        "ABCHeight.WideCap.signed_tenths",
+        "ABCHeight.WideCap.positive",
+        "ABCHeight.WideCap.signed",
+        "ABCHeight.WideCap.affine_comparison",
+        "ABCHeight.WideCap.global_comparison",
+        "ABCHeight.WideCap.sharp_floor",
+        "ABCHeight.WideCap.sharp_comparison",
+        "ABCHeight.WideCap.ratio_strict",
+        "ABCHeight.WideCap.localize",
+        "ABCHeight.WideCap.greatest",
+        "ABCHeight.WideCap.comparison",
+        "ABCHeight.WideCap.search_ok",
+        "ABCHeight.WideCap.compare_search",
+        "ABCHeight.WideCap.sharp_search",
+        "ABCHeight.WideCap.mem_maximizers",
+        "ABCHeight.WideCap.bestPower_spec",
+        "ABCHeight.WideCap.signed_above",
+        "ABCHeight.WideCap.signed_search",
+    },
+}
+
 CHOICE_MANIFEST = "1433035f3619fbd77fba0c788937f1a6624ef8b188d19ee039514007feda7ad8"
 CHOICE_EXTRA = {
     "ABCHeight.Tilt.Collect.separate_norm",
@@ -422,12 +697,37 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             compact: bool = False, direct: bool = False,
             comparison: bool = False, optimal: bool = False,
             switches: bool = False, advances: bool = False,
-            width: bool = False, choice: bool = False) -> dict[str, set[str]]:
+            width: bool = False, choice: bool = False, jet: bool = False,
+            mixed: bool = False, bezout: bool = False,
+            widecap: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
+    # Resolve each supplemental proof before falling back to --advances.
+    active = [k for k, yes in (("jet", jet), ("mixed", mixed),
+                               ("bezout", bezout), ("widecap", widecap)) if yes]
+    if len(active) > 1:
+        raise ValueError("Select exactly one digit schedule")
+    extra = {}
+    if active:
+        option = active[0]
+        entry, total, unchanged, digest, layers = SCHEDULES[option]
+        data = (HERE / option / "sources.json").read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise RuntimeError("Manifest mismatch")
+        for name, wanted in json.loads(data).items():
+            if name.startswith("OAI."):
+                continue
+            for folder in layers:
+                file = HERE / folder / relative(name)
+                if file.is_file():
+                    body = file.read_bytes()
+                    if hashlib.sha256(body).hexdigest() == wanted:
+                        extra[name] = body
+                        break
+        advances = True
     width = width or choice
     switches = switches or advances
     optimal = optimal or switches
@@ -445,7 +745,9 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         if module in graph:
             return
         path = relative(module)
-        if module in generated:
+        if module in extra:
+            data = extra[module]
+        elif module in generated:
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
@@ -479,13 +781,14 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCWrittenChoice" if choice else "ABCSharpWidth" if width else "ABCAdvances" if advances else
+    add(entry if active else "ABCWrittenChoice" if choice else "ABCSharpWidth" if width else "ABCAdvances" if advances else
         "ABCChanges" if switches else "ABCOptimal" if optimal else
         "ABCComparison" if comparison else
         "ABCStandalone" if direct else "ABCCompact" if compact else
         "ABCRefined" if refined else "ABCChecked")
     if width or direct:
         layer_name, count, digest_pin = (
+            (option, total, digest) if active else
             ("choice", 271, CHOICE_MANIFEST) if choice else
             ("width", 267, WIDTH_MANIFEST) if width else
             ("advances", 719, ADVANCES_MANIFEST) if advances else
@@ -519,7 +822,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             raise RuntimeError(f"Unverified local modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
-    expected_count = 247 if width else 519 if optimal else 515 if direct else 585
+    expected_count = (unchanged if active else 247 if width else 519 if optimal else
+                      515 if direct else 585)
     if len(oai) != expected_count or (not (width or direct) and digest != OAI_DIGEST):
         raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
     for module, data in files.items():
@@ -575,7 +879,11 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
                 schedule.done(module)
                 if len(finished) % 50 == 0:
                     print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
-    if "ABCWrittenChoice" in graph:
+    schedule_target = next((name for name in SCHEDULE_CHECKS if name in graph), None)
+    if schedule_target:
+        report = finished[schedule_target]
+        needed = SCHEDULE_CHECKS[schedule_target]
+    elif "ABCWrittenChoice" in graph:
         report = finished["ABCWrittenChoice"]
         needed = WIDTH | CHOICE_EXTRA
     elif "ABCSharpWidth" in graph:
@@ -621,7 +929,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCWrittenChoice", "ABCSharpWidth", "ABCAdvances", "ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in (*SCHEDULE_CHECKS, "ABCWrittenChoice", "ABCSharpWidth", "ABCAdvances", "ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -638,6 +946,10 @@ def main() -> None:
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
+    variant.add_argument("--jet", action="store_true", help="check the derivative estimate")
+    variant.add_argument("--mixed", action="store_true", help="check the shared interpolation estimate")
+    variant.add_argument("--bezout", action="store_true", help="check the multiplicative correction")
+    variant.add_argument("--widecap", action="store_true", help="check the enlarged interpolation budget")
     variant.add_argument("--choice", action="store_true", help="check the 271-module finite-list criterion")
     variant.add_argument("--width", action="store_true", help="check the 267-module sharp width proof")
     variant.add_argument("--advances", action="store_true", help="check the smaller thresholds and sharp width")
@@ -667,7 +979,8 @@ def main() -> None:
         graph = sources(upstream, build, args.refined, compact=args.compact,
                         direct=args.direct, comparison=args.comparison, optimal=args.optimal,
                         switches=args.switches, advances=args.advances, width=args.width,
-                        choice=args.choice)
+                        choice=args.choice, jet=args.jet, mixed=args.mixed,
+                        bezout=args.bezout, widecap=args.widecap)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

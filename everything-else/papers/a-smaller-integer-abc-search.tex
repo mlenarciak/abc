@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A smaller search for the integer abc multiplier},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} THE INTEGER SEARCH}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00T \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.045}\selectfont
+\heading{A smaller search for the\\integer \(abc\) multiplier}
+
+\begin{abstract}
+We improve the effective integer \(abc\) threshold of OpenAI
+by postponing a match of finite sets and varying the size of the
+jet used for interpolation. Together with a clipped count of
+polynomial constraints this gives a uniform index for the height
+bound. For the exponent \(1.1\), the index is 38 in the same tower
+for which the published Lean bound gives \(704\,000\).
+A single integer rule bounds the signed exceptions and retains all
+maximizers of the optimal multiplier. We determine three sharp
+integer factors comparing sufficient indices, including a factor of
+\(20\,000\) for the search above its minimum index.
+\end{abstract}
+
+\begingroup
+\newcommand{\jetj}{\mathfrak j}
+\newcommand{\jetf}{\mathfrak f}
+\newcommand{\jetref}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/#1.lean\#L#2}{#3}}
+
+\section{One cutoff for two questions}\label{jwin:main}
+
+A primitive sum means \(a+b=c\) with \(a,b\) positive coprime
+integers. Write
+\[
+  H=\log c,\quad R=\log\rad(abc),\quad
+  T_j=2^{(2^{2^{50j}})^3},\quad
+  \jetf(d)=3.102372d+0.375101\log d+2.29015 .
+\]
+Here \(\rad\) takes the product of the distinct primes of the
+absolute value. All logarithms are natural unless a base is
+indicated. For real \(d>0\) put
+\[
+    \jetj(d)=\max\{33,\lceil\jetf(d)\rceil\}.
+\]
+
+
+Given an exponent increment \(\delta>0\), consider the maximum
+\[
+  B(\delta)=\max_{a+b=c}\frac{c}{\rad(abc)^{1+\delta}}
+\]
+over primitive sums. The existence of this maximum is part of the
+result. For \(\delta=p/q\), with \(p,q\) positive integers, define
+\begin{equation}\label{jwin:rule}
+\begin{aligned}
+ d&=(p+q)/p,& k&=\lceil\log_2 d\rceil,\\
+ I(p,q)&=\max\{33,\lceil\min\{A(d),L(d,k)\}\rceil\},\\
+ A(d)&=3.2d+2.2,&
+ L(d,k)&=3.102372d+0.260001k+2.29015 .
+\end{aligned}
+\end{equation}
+The number \(k\) is the smallest integer with \(2^kp\ge p+q\).
+All decimals in formulas are exact rationals.
+
+\begin{theorem}\label{jwin:signed}
+Let \(z_1,z_2,z_3\) be nonzero integers with sum zero and no
+common prime divisor. Put \(Z=\max_i|z_i|\) and
+\(P_0=\rad(z_1z_2z_3)\). For real \(\delta>0\), set
+\(d=1+1/\delta\) and \(j=\jetj(d)\). Then
+\[
+ Z<3^{T_j}P_0^{1+\delta},\qquad
+ \log Z\ge T_j\quad\Longrightarrow\quad Z<P_0^{1+\delta}.
+\]
+All maximizers of \(B(\delta)\) have
+\(c<3^{T_{\jetj(d+10^{-6})}}\).
+
+
+For rational \(\delta=p/q\), one can use \(I=I(p,q)\)
+in all three conclusions. In particular
+\[
+  \log Z\ge T_I\quad\Longrightarrow\quad Z^q<P_0^{p+q}.
+\]
+\end{theorem}
+
+To compare like with like, the
+\jetref{Statement}{31}{OpenAI formal height definition}
+and the \jetref{Main}{24}{effective theorem}
+use index \(\lceil64000/\eta\rceil\) for the defect \(\eta\).
+The \jetref{Statement}{29}{search definition} uses
+\(\eta=\delta/(1+2\delta)\). Thus the first two numerical rows
+below use different defects. The entries are the arguments \(j\) in
+the same function \(T_j\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(p/q\)&\(1/10\)&\(1/15\)&\(1/63\)&\(1/100\)&\(1/127\)&\(1/1000\)\\
+\midrule
+\(\lceil64000d\rceil\)&704000&1024000&4096000&6464000&8192000&64064000\\
+\(\lceil64000(d+1)\rceil\)&768000&1088000&4160000&6528000&8256000&64128000\\
+\(I(p,q)\)&38&53&203&318&402&3111\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the signed statement at \(p/q=1/10\) gives
+\(Z^{10}<P_0^{11}\) once \(Z\ge3^{T_{38}}\).
+The indices measure sufficient heights. Even the smallest of these
+heights is beyond direct enumeration.
+
+
+\paragraph{Inputs.}
+We use the polynomial, transport and tensor comparison theorems
+of \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026}{OpenAI's \emph{The \(abc\) conjecture}}.
+Our companions \emph{The height cost of a compact digit schedule}
+and \emph{A clipped count for the uniform radical estimate}
+give the baseline schedule and the improved supply of polynomial
+coefficients. The next section explains the changes needed in the
+transport and parameter choices. Readers interested solely in the
+arithmetic implications may begin with Theorem~\ref{delay:any}.
+
+
+\section{Delayed box matching and a variable jet radius}\label{delay:sec}
+We change the order of two operations in the box transport.
+It applies to the integer construction with master length $s\ge 10^{10}$.
+We keep the packet, the polynomial certificate, the Hermite interpolation,
+the tail rank lemma and the activation argument.  We use $H=\log c$ for
+the height of a positive primitive sum.  The cost function bounds $H$.
+All logarithms are natural.  The source of the box and shuttle lemmas is
+OpenAI, \texttt{openai/math}, revision \texttt{0a7d702},
+\texttt{OAI/NumberTheory/ABC/Transport}.  We refer to the local Lean
+files by their module names.
+
+\subsection{Local stability with a fixed final box}
+
+Write $B_X$ for the finite mask box at logarithmic scale $X$, as in
+\texttt{Transport.BoxSpec}.  Use multiplication in the integral upper
+unitriangular group.  The box estimate used below is
+$\log\# B_X\le 4s^3X/23$ in the range of \texttt{MaskBudget}.
+A match of lists over one index set at error $\delta$ is a permutation
+making them equal except on at most a $\delta$ proportion.  The shuttle
+calculus permits such a match at zero height charge, left translation
+of a whole shuttle, and uniform batching.  Its finite copies have equal
+fiber sizes.  In particular the left and right box sizes divide the
+shuttle length.  The calculus is used with the same routing and cost
+order as in the underlying transport theorem.
+
+\begin{lem}\label{delay:match}
+Suppose $s\ge1000$, $X\ge s^4$ and $Y=(1+1/(8s))X$.
+Each $u\in B_Y$ has a word of the prescribed length $N\le e^{s^2}$
+in simple generators with entries bounded by $e^{2X}$.
+For every prefix $g$ of this word and simple generator $e_i(j)$ with
+$|j|\le e^{X/4}$, the lists $xg$ and $xg e_i(j)$ for uniform $x\in B_X$
+match at error $e^{-X/16}$.  For $Z\ge Y$ with $Z/2\ge s^4$, and
+any fixed $x\in B_X$, the lists $xz$ and $z$ for uniform $z\in B_Z$
+match at error $e^{-Z/(32s)}$.
+\end{lem}
+
+\begin{proof}
+Use the word decomposition and prefix bounds of
+\texttt{BoxMain} at gap $X/(8s)$.  In the dilation by $X$, each of $g$
+and $g^{-1}$ has log bound $X/4$. The elementary difference
+$e_i(j)-1$ has log bound $-X+X/4$.  Two products, each allowing
+the full log overhead $s$, therefore bound the dilated
+$g e_i(j)g^{-1}-1$ by log size $2s-X/4\le-X/8$.
+For the boundary lemma \texttt{Box.match\_right} use the auxiliary
+scales $(sX,X/8)$.  These obey the gap condition, and the actual
+box being matched is still $B_X$.  The conclusion has error
+$e^{-(X/8)/2}$.  Right multiplication by $g$ gives the claim.
+
+For the other orientation, the gap $Z-X$ is at least $Z/(8s+1)$
+and hence at least $Z/(16s)$.  The dilation at $Z$ gives this much
+margin for $x-1$. Apply \texttt{Box.match\_left} with auxiliary
+scales $(Z/2,Z/(16s))$.
+The two distinct uses of auxiliary scales are in
+\texttt{DelayedBoxes.exists\_word} and \texttt{DelayedBoxes.far\_match}.
+\end{proof}
+
+\begin{prop}\label{delay:prepend}
+Let the terminal box $B_Z$ be fixed. Suppose a shuttle from $B_Y$ to
+$B_Z$ has height charge $c$, error $b$ and length $D$. Suppose the
+available Hermite lines for a simple letter have node set $J$, charge
+$h$ and error $\ell$, with the offsets in Lemma~\ref{delay:match}.
+There is a shuttle from $B_X$ to $B_Z$ of length $D\,\#B_X\,\#J$
+with charge $Nh+c$ and error at most
+\[
+ b+N(2e^{-X/16}+\ell)+e^{-Z/(32s)}.
+\]
+\end{prop}
+
+\begin{proof}
+Represent the two lists of the given shuttle by $u(k)\in B_Y$ and
+$v(k)\in B_Z$, $1\le k\le D$, with equal fibers on each side.
+For each $k$ use the word of $u(k)$ to go from $x$ to $xu(k)$,
+over $(x,j)\in B_X\times J$.  At each letter the two node matches
+use the first part of the lemma.  Batch over $k$.
+For each $(x,j)$ now run the given shuttle translated on the left by
+$x$, from $xu(k)$ to $xv(k)$.  The parametrizations are
+legitimate by the equal-fiber transport rule, and both batches have
+the same product size.  Only at this point remove the factor $x$,
+against the terminal box, by the second part of the lemma.  Summing
+the charges and errors gives the display.  The proof of
+\texttt{DelayedRoute.prepend} includes the necessary finite
+reindexings. This is the step that avoids paying a box match
+with exponent proportional to $X/s$ at each adjacent pair.
+\end{proof}
+
+\subsection{The accumulated cost}
+
+Let $a=s^{-4}$ and $X_i=L(1+1/(8s))^i$, with $L\ge s^{32}$.
+Suppose $Z=X_j\ge4sL$. Set
+\[
+ d=e^{-L/16},\qquad w_i=\sqrt{X_i/Z},\qquad
+ \sigma_i=e^{-X_i/16}+d w_i .
+\]
+For $i<j$ one has
+\[
+ e^{-Z/(32s)}\le d w_i.
+\]
+Indeed $Z\le e^{Z/(64s)}$ by the quadratic term of the exponential,
+and $Z^{-1}\le\sqrt{X_i/Z}$. The other factor $e^{-Z/(64s)}$
+is at most $d$.  Thus the terminal match in every invocation can be
+summed even when $j$ is large.
+
+For clarity, let $O=\exp(s^{32}/(128s))$ denote the factor in
+\texttt{ExpansionScheduleProof}. The imported geometric sum bounds give
+\[
+ \sum_{i<j} w_i+2\le O,\quad
+ \sum_{i<j} e^{-X_i/16}\le2d,\qquad O^3\le e^{s^{32}}.
+\]
+For the middle bound apply the original strip estimate to the grid
+with initial value $sL$.  The new $\sigma_i$ are smaller than the old
+upper bounds for admissible spacing.  Also
+$12s^2/\sigma_i^2\le12s^2e^{X_i/8}\le e^{X_i/4}$, as required
+by the first part of Lemma~\ref{delay:match}.
+
+The Hermite bounds and Proposition~\ref{delay:prepend} give per-step
+height charge, in units of the multiplicity $q$, at most
+$O^2(Z/d)w_i$, and error at most $O^2\sigma_i$.
+The height estimate uses $X_i/\sigma_i\le (Z/d)w_i$.
+For the error, use
+$N(2e^{-X_i/16}+10s^3\sigma_i/a)+d w_i\le O^2\sigma_i$.
+These estimates, including the node and sample constraints, are in
+\texttt{DelayedFunding} and \texttt{DelayedSchedule}.
+Backward induction from the identity on the terminal box now gives
+\[
+ \text{height charge}\le qZ e^{L/16+s^{32}},\qquad
+ \text{error}\le e^{-L/16+s^{32}} .
+\]
+The implementation \texttt{DigitTransport.Fold.BoxExpansion.expand}
+also verifies the integral multiplicities and the bound on the log of
+the common shuttle length. All three required paths satisfy $Z\ge4sL$,
+as checked in \texttt{Fold.NetworkConstruction}.
+
+\subsection{Choosing the jet radius}
+
+For $100\le W\le s$ put
+\[
+  \tau=1/W,\quad \rho=1/(sW),\quad
+  P=\max(1,250000000\log s)=250000000\log s .
+\]
+We use $W$ for a real parameter. Below, the two-argument function $W(r,s)$ denotes
+$\rad(rs(r-s)(r+s))\sqrt{\sfk(r^4+s^4)}$, where $\sfk$ is the
+squarefree part modulo squares.  The important constraint for
+the polynomial loss is $s\rho=\tau$. In particular the radius can
+grow when the polynomial transfer is allowed a little more loss.
+The estimates in \texttt{ShiftScale} and \texttt{SharpScale} now use
+$1/s\le\tau\le1/100$ and $\rho\ge1/s^2$. The local price saving is
+still $1/s$. The grouping count is $\lceil3W\rceil\le3s$, which
+keeps the previous upper bound on the number of input coordinates.
+
+The degree constant remains $s+3$ and the polarization factor is
+$\gamma=1/(12000s)$. For the aperture $\alpha=s^{-4}$ take
+$\beta=1/(50000Ws^4)$.  The decoder radius constraint reduces to
+\[
+ \alpha+4s^2\beta\le\rho\gamma
+ \quad\Longleftrightarrow\quad 300000W\le s^2 .
+\]
+This follows from $W\le s$.  The aspect estimate from
+\texttt{Assembly.Decode} is $s^3P/25000000$ per channel, since
+$\log(8s^2/\alpha)\le10\log s$.
+We use the following values for the transport constants, writing
+$b_0$ for the vertical scene displacement to distinguish it from
+a log-length parameter below.
+\[
+\begin{aligned}
+ \lambda&=1/(3s^3), & \kappa&=4500000Ws^4,\\
+ g&=13000000Ws^7,  & b_0&=1/(4\cdot10^{12}W^2s^{14}),\\
+ B&=1.6\cdot10^{25}W^5s^{38}P,&
+ V&=\kappa B=7.2\cdot10^{31}W^6s^{42}P.
+\end{aligned}
+\]
+The starting scale is $8.8\cdot10^{25}W^5s^{35}P$.
+Its box fits the budget $B$, and its error fits $e^{-\lambda B}$.
+The hub grid point lies between $16V+V/s$ and $16V+4V/s$.
+With $k=\lceil e^{V+V/s}\rceil$, the hub charge multiplier is at
+most $k/s^8$, and twice its error is at most $e^{-V}/7$.
+These are the two parts of \texttt{DigitSchedule.hub\_bounds}.
+
+Here $\Delta=nb_0^2 B=nWs^{10}P$, where $n$ counts the channels.
+The stack charge is at most $3\Delta$, the activation bonus at
+least $4\Delta$, and the packet budget after the factor $g$ equals
+$0.52\Delta$. With the full factor $g+2$ it is at most $0.60\Delta$.
+In the tail bound $\beta\kappa/2=45$ covers the label exponent $43$.
+The negative contribution per channel is
+$-1.6\cdot10^{25}W^4s^{31}P/300000$.
+The vertical costs per channel are
+$1.76\cdot10^{14}W^3s^{24}P+5.2\cdot10^{19}W^4s^{31}P$.
+After the packet cost and the additive fees, the saving is at least
+$ns^{31}$.  These exact comparisons are proved in
+\texttt{Cost.StackBoundApply}, \texttt{Cost.TailResult}
+and \texttt{Cost.FinalNumbers}.
+
+\subsection{The height function and the clipped estimate}
+
+Let $n$ be the square of the least power of two covering
+$1+9s(k+1)$. Put $B_*=1.6\cdot10^{25}s^{43}P$ and
+\[
+ C(s,W)=\bigl(1+64s\lceil e^{40 nB_*}\rceil\bigr)^{200}.
+\]
+The price construction uses $\lceil e^{40nB}\rceil$ tests.
+The height formula retains $B_*\ge B$ as a convenient common
+allowance.  The dependence on $W$ enters $n$ through $k$.
+Since $\log\log C$ is governed by $2\log k$, the allowance makes no
+change to the leading term.  Quantitatively,
+\texttt{TunedCost.tuned\_range} gives
+\[
+  3.6\cdot10^{40}s^{42}W^6\log s
+  \le \log\log C(s,W)
+  \le 3.625\cdot10^{40}s^{42}W^6\log s .
+\]
+Indeed the lower side follows already from $\log C\ge k^2$.
+For the upper side use $\log C\le10^{32}s^{51}k^2$,
+$10^{32}s^{51}\le e^{s^2}$ and $k\le e^{1+V+V/s}$.
+The exact ceiling of the dyadic width and the test count is retained
+in these inequalities. With $W=s$ this construction recovers the
+$s^{48}\log s$ scale and the previous asymmetric clause.
+
+Let $R=\log\operatorname{rad}(abc)$ and $L=\log s+2.7868$.
+We use the finite clipped count supplied by
+\texttt{JointABC.joint\_supply}. It supplies the nominal fraction
+$1-1.28/L$ in the line criterion. Combining that count with
+\texttt{MaximumTransfer.from\_tuned} gives
+\begin{equation}\label{delay:joint}
+ H\ge C(s,W)\quad\Longrightarrow\quad
+ (1-1.28/L)(H-R)<(2.56/L+58/W)H .
+\end{equation}
+By $W\le s$, the additive loss $2/s+56/W$ is at most $58/W$.
+The theorem \texttt{improved\_tuned} in \texttt{JointABC} uses the
+coefficient $2.56$ from the finite Lean count.
+
+\begin{theorem}\label{delay:any}
+For $\eta>0$ define
+\[
+ J(\eta)=\max\!\left(33,\left\lceil
+ 3.102372/\eta+0.375101\log(1/\eta)+2.29015\right\rceil\right),
+ \qquad T_j=2^{(2^{(2^j)^{50}})^3}.
+\]
+Then every positive primitive sum with $H\ge T_{J(\eta)}$ satisfies
+$(1-\eta)H<R$.
+\end{theorem}
+
+\begin{proof}
+First suppose $0<\eta\le1/8$ and let $d=1/\eta$. Use
+\[
+ t=\max(23.026,2.56d-1.36),\qquad s=\max(10^{10},\lceil e^t\rceil),
+ \qquad W=1200d^2 .
+\]
+Then $100\le W\le s$. For instance,
+$s\ge326250(t+2.7868)^2$, by the degree-$17$ term of $e^t$ and
+$t\ge23$, while $\eta(t+2.7868)\ge2.56$.
+The inequality required by \eqref{delay:joint} is
+\[
+   \frac{2.56+1.28\eta}{L}+\frac{58}{W}\le\eta .
+\]
+It suffices to substitute $L=t+2.7868$. The result follows from
+$\eta(t+1.36)\ge2.56$ by multiplying by the positive
+$1200-58\eta$ and using $\eta^2\le\eta/8$. Thus it remains to pay for
+$C(s,W)$.
+
+For an integer $j\ge1$ one has
+\[
+ \log\log T_j=3\cdot2^{50j}\log 2+\log\log 2
+      \ge2.05\cdot2^{50j}.
+\]
+The bound $\log s\le t+10^{-4}$ and the displayed cost estimate
+show that the sufficient condition is
+\begin{equation}\label{delay:tower}
+  42t+6\log W+\log(t+10^{-4})+93.01\le50j\log 2 .
+\end{equation}
+At $t=23.026$ we have $d\le10$, $W\le120000$ and $j=33$
+suffices. Otherwise the left side is at most
+\[
+  107.52d+13\log d+35.89+20\log 2+6\log 3+10\log 10 ,
+\]
+using $t+10^{-4}\le2.56d$.
+Division by $50\log 2$ gives the bounds on the coefficients in the
+theorem. The only required numerical logarithm bounds are
+$0.6931471803<\log 2<0.6931471808$,
+$\log 3<1.0986122888$ and $\log10<2.30259$.
+Finally, for $\eta\ge1/8$ use the estimate for $1/8$, whose index
+is $33$, and $H\ge0$.  This argument is formalized in
+\texttt{TunedTower}, \texttt{TunedABC} and \texttt{TunedUniform}.
+\end{proof}
+
+The four costs below have exact adjacent comparisons
+$T_{j-1}< C(s,W)\le T_j$, proved in \texttt{TunedExamples}.
+The lower comparisons establish minimal indices only for these costs.
+\[
+\begin{array}{c|r|r|r|c}
+\eta&t&W&j&\text{conclusion}\\ \hline
+1/11 & 26.80 &145200&38&10H/11<R\\
+1/16 & 39.60 &307200&53&15H/16<R\\
+1/64 &162.48 &4915200&203&63H/64<R\\
+1/128&326.32 &19660800&402&127H/128<R
+\end{array}
+\]
+In particular, applying the last row to
+$s^8+(r^8-s^8)=r^8$ and the odd radical estimate gives
+$8\log r<T_{402}$ for a weighted quartic exception
+$W(r,s)\le r^{4-1/16}$ with $0<s<r$ coprime and both odd.
+This is \texttt{ABCHeight.Joint.quartic\_402\_odd}.
+
+
+
+\section{Paying for a strict comparison}\label{jwin:seed}
+
+We prove Theorem~\ref{jwin:signed}.
+Theorem~\ref{delay:any} with \(\eta=1/d=\delta/(1+\delta)\)
+gives \(H<(1+\delta)R\). A signed triple can be permuted and,
+if necessary, negated to take the form \(a,b,-c\) with \(a,b>0\).
+The common-divisor condition then says \((a,b)=1\) and \(c=Z\).
+In the complementary range \(H<T_j\), use \(c<3^{T_j}\)
+and \(P_0\ge1\). This proves the two real inequalities.
+
+For the maximum we must beat a specific positive value. Put
+\[
+  x=d+10^{-6},\qquad \eta'=1/x,\qquad m=\jetj(x).
+\]
+If \(c\ge3^{T_m}\), we have \(H\ge T_m\), so
+Theorem~\ref{delay:any} yields
+\begin{align*}
+ \log\frac{c}{\rad(abc)^{1+\delta}}
+ &< H-(1+\delta)(1-\eta')H\\
+ &=-\delta\frac{\eta' H}{10^6}<-\delta\log2.
+\end{align*}
+For the last inequality, \(x>1\) implies \(x\le\jetf(x)\le m\),
+and \(T_m\ge10^6(m+1)\). The latter follows already from
+\((2^m)^{50}\ge2^{49}(m+1)\) for \(m\ge1\).
+Thus the seed \((1,1,2)\) beats every triple in the tail.
+It lies in the finite interval that remains, so the maximum
+exists and every tie is retained.
+
+
+\begin{lem}\label{jwin:binary}
+For \(d>1,\ k=\lceil\log_2d\rceil\) we have
+\[
+  \jetj(d)\le\jetj(d+10^{-6})\le
+       \max\{33,\lceil\min\{A(d),L(d,k)\}\rceil\}.
+\]
+\end{lem}
+\begin{proof}
+The first inequality follows from monotonicity.
+For the affine bound we prove, even for \(0<x\le d+10^{-6}\),
+\begin{equation}\label{jwin:aff}
+     \jetf(x)<\max\{33,3.2d+2.2\}.
+\end{equation}
+Set \(h=77/8=9.625\). The right side switches lines exactly at
+\(d=h\). Use
+\[
+  \log x\le\log h+\frac{x-h}{h},
+   \qquad 2.2643<\log h<2.2644 .
+\]
+For the log bounds use
+\(h=2^5(3/10)(385/384)\), together with
+\(1/385<\log(385/384)<1/384\) and the bounds on the
+logs of 2, 3 and 10. After substitution the upper line in \(d\) has slope
+\(3.102372+0.375101/h\) strictly between 0 and 3.2.
+Its value at \(d=h\) is below \(32.99987\), proving
+\eqref{jwin:aff}.
+
+For \(d\le8\) this suffices. For \(d>8\) we have \(k\ge4\) and
+\[
+ \log(d+10^{-6})\le k\log2+\frac{1}{8\cdot10^6}.
+\]
+Using \(\log2<0.6931471808\) gives
+\[
+ \frac{3.102372+0.375101/8}{10^6}
+    <4(0.260001-0.375101\log2).
+\]
+
+
+Hence \(\jetf(d+10^{-6})<L(d,k)\), as needed.
+\end{proof}
+Raising the positive strict inequality to the power \(q\)
+completes Theorem~\ref{jwin:signed}.
+
+For each primitive triple in the resulting window, compute
+\[
+  (U,V)=(c^q,\rad(abc)^{p+q}).
+\]
+Retain all triples whose \(U/V\) is greatest by cross multiplication.
+If \((U,V)\) is any winning code then \(B(p/q)^q=U/V\).
+For a requested precision \(n\), the largest integer \(r\) with
+\(r^q V\le2^{nq}U\) is exactly \(\lfloor2^nB(p/q)\rfloor\).
+This is a finite integer algorithm, with no practical claim about
+its running time.
+
+\section{Three sharp factors between indices}\label{jwin:factors}
+
+Put \(O(d)=\lceil64000d\rceil\).
+The old defect cutoff uses \(O(d)\) at \(d=1/\eta>2\);
+the old multiplier search uses \(O(d+1)\) at
+\(d=1+1/\delta>1\).
+\begin{theorem}\label{jwin:sharp}
+For either \(m=\jetj(d)\) or, when \(d=1+q/p\), \(m=I(p,q)\),
+\[
+\begin{array}{lll}
+ d>2 &: & 3878m<O(d),\\
+ d>2,\ m>33 &: &18117m<O(d),\\
+ d>1,\ m>33 &: &20000m<O(d+1).
+\end{array}
+\]
+Also \(3878m<O(d+1)\) for \(d>1\).
+Each integer factor is best possible for the indicated comparison.
+The same assertions hold with \(m=\jetj(d+10^{-6})\).
+\end{theorem}
+
+\begin{proof}
+At the minimum \(m=33\), use \(3878\cdot33=127974<128000\).
+Otherwise \eqref{jwin:aff} and \eqref{jwin:rule} give
+\[
+ m<3.2(d+1),\qquad 20000m<64000(d+1).
+\]
+Since \((20000-18117)\cdot34=64022\), subtracting
+\(64000\) gives the second line.
+For sharpness take \(d=2.00001\), so \(m=33\) and \(O(d)=128001\).
+The search analogue uses \(d=1.00001\).
+Finally, one witness suffices for both larger factors. At
+\(d=9.6251=1+86251/10000\) the lower bound on
+\(\log(77/8)\) gives \(\jetf(d)>33\). The affine upper bound
+gives \(m=34\). Then \(O(d)=616007\) and \(O(d+1)=680007\).
+Increasing either factor by one fails.
+\end{proof}
+
+\paragraph{Formal record.}
+In addition to the files cited above,
+\texttt{JetIndex} and \texttt{JetSigned} contain the signed
+bounds, including the tenth-power example. \texttt{JetSlope}
+contains the comparison and sharp witnesses. \texttt{JetWindow}
+proves strict comparison with the seed. \texttt{JetCut},
+\texttt{JetSearch} and \texttt{JetCommon} implement the arithmetic
+rule and prove the search, decoding and signed conclusions.
+These sources depend on OpenAI's underlying theorems.
+No optimality is asserted for the height needed by \(abc\) itself.
+AI systems assisted with proofs, implementation, review and writing.
+\endgroup
+\end{document}

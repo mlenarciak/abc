@@ -1,0 +1,1514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A multiplicative correction for effective abc},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} A MULTIPLICATIVE CORRECTION}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00V \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.065}\selectfont
+
+\heading{A multiplicative correction for effective $abc$}
+\begin{abstract}
+Let $a+b=c$ be a positive primitive sum. We construct auxiliary
+polynomials that preserve the addition relation and keep all
+multiplicative divisors needed in a simultaneous jet estimate.
+This permits a radius $1/(4W)$ in place of $1/(sW)$ for Witt
+length $s$. We give the resulting explicit height bound, including
+the constants in the transport estimate. The arithmetic conclusion
+and the correction are formalized in Lean~4.34.1.
+At exponent $11/10$ the resulting bound has index $19$ in
+the tower used by OpenAI. We also obtain a finite search at
+the same index retaining every optimal multiplier tie.
+\end{abstract}
+
+\begin{theorem}\label{bez:main}
+Let $s\ge10^{10}$ be an integer and $100\le W\le s$ real.
+Put $H=\log c$, $R=\log\operatorname{rad}(abc)$ and
+$L=\log s+2.7868$. For every positive primitive sum $a+b=c$,
+\begin{align*}
+ H\ge\exp\exp\big(22\cdot10^{30}s^{19}W^4\log s\big)
+ \quad\Longrightarrow\quad
+ \left(1-\frac{1.28}{L}\right)(H-R)
+  <\left(\frac{2.56}{L}+\frac{58}{W}\right)H .
+\end{align*}
+\end{theorem}
+
+The right side as a proportion of $H$ tends to zero when
+$s,W\to\infty$ in this range. The improvement concerns the
+scale of $\log\log H$, two logarithms of the logarithmic height.
+The previous radius gave an exponent of $23$ in place of $19$
+at the same $W$ and with the same bound on $(H-R)/H$.
+The new threshold remains far beyond numerical searches.
+
+\paragraph{Inputs.}
+We take the Witt distribution presentation, decoding framework,
+network and tensor price estimates used in OpenAI's proof from
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{\texttt{openai/math}, revision \texttt{0a7d702}}.
+The line estimate comes from the companion
+clipped count, specifically \path{JointCount.lean} and
+\path{JointABC.lean}. We take these lower-level theorems as inputs
+and develop the shared interpolation bound, the transport estimate
+and the explicit constants. The supplied Lean sources include the
+transitive project imports of the arithmetic conclusions. We use no upstream main theorem of $abc$.
+
+\section{A multiplicative correction for the line certificate}
+\label{bez:section}
+
+The digit polynomials $A_0,A_1,A_2$ satisfy $A_0+A_1=A_2$ on the finite
+set of distinguished labels. The equation need not be a polynomial
+identity. A direct correction of one entry by a translate of
+$A_0+A_1-A_2$ spends up to $e s\rho D$ in the required base power
+of an exponent-$e$ factor at jet radius $\rho D$. We construct
+simultaneous multiplicative corrections of all three entries. This
+removes that term from the base-power estimate and incurs a degree
+cost of $D+(K+k)\rho D$ instead.
+
+\subsection{Polynomial identity and simultaneous labels}
+
+Let $\mathcal A$ be the digit axes and use the polynomial ring
+$\mathbb Z[\mathcal A]$. For any $u,v,l$ in this ring put
+\[
+  S=uA_0+vA_1,\qquad \Delta=A_0+A_1-A_2,\qquad
+  (u_0,u_1,u_2)=(u,v,0),
+\]
+\[
+  E_i=S-l-u_i\Delta,\qquad A'_i=A_i(l+E_i).
+\]
+Then
+\[
+ A'_0+A'_1-A'_2=S\Delta-(uA_0+vA_1)\Delta=0 .
+\]
+This identity is the polynomial version of the multipliers in
+OpenAI's \texttt{lift\_sum}, \path{Effective/Rational/Replacement.lean},
+lines 28--49. We use a single pair of multiplier polynomials for
+all labels and keep the deviations from a degree-one scale
+as separate formal inputs to the line certificate.
+
+At a label $z$ with $\Delta(z)=0$ and $l(z)=S(z)$ we have
+$E_i(z)=0$ and $A'_i(z)=l(z)A_i(z)$. Thus $l$ can vary between
+labels. Only its nonvanishing and its small polynomial degree matter.
+
+Here $s\ge10^{10}$, $100\le W\le s$, $\tau=1/W$, $H=\log c$,
+and the ordered primitive sum has $1\le a\le b$, $a+b=c$.
+Use the digit record of \path{ShiftScale.lean} with $k$ digits in
+the height budget and $E=\lceil 3W\rceil$ factor rows. For $0\le i<3$ write
+\[
+ A_i=\prod_{e=1}^{E} G_{ie}^{\,e},\qquad
+ k_i=\sum_e e n_{ie}\le K ,
+\]
+where $n_{ie}$ bounds the degree of $G_{ie}$ and also counts the
+occupied positions of this digit polynomial in its row.
+The record has base axis and row axes $(i,e,j)$, $0\le j\le k$.
+For the row axes, the exponents here are numbered from one and the
+positions from zero. The digit step is $h=H/k$. We use the
+record facts $K\le2k$, $h\ge2$ and $\tau k\ge100$. The first
+follows by dividing the global digit cost by $h$, and the last two
+are part of the parameter bounds.
+
+\begin{lem}\label{bez:labels}
+The target $z_*$ and the cheap replacements $z_\ell$ can be chosen
+in the original axis set, with the original factor values at the
+target, and with
+\[
+  z_\ell\equiv z_*\pmod{\ell^s},\qquad
+  \|z_*\|_\infty\le e^h+1,\qquad
+  \|z_\ell\|_\infty\le e^{X^5},
+\]
+where $X$ is the auxiliary height in the transport parameters.
+There exist $u,v,l$ of degrees at most $k+1,k+1,1$ respectively
+such that $l(z_*)=1$ and every label $z$ satisfies
+\[
+ A_0(z)+A_1(z)=A_2(z),\qquad
+ l(z)=S(z)\ne0,\qquad \prod_i A_i(z)\ne0 .
+\]
+\end{lem}
+
+\begin{proof}
+Choose nonnegative $m,n\le c$ with $ma-nb=1$. If $b>1$, take
+$m<b$ inverse to $a$ modulo $b$, and $n=\lfloor ma/b\rfloor$.
+For $b=1$ take $(m,n)=(1,0)$. For rows with $e\ge8$,
+$8n_{ie}\le2k$. Hence the following distinct positions for each $i$
+are unused by every digit polynomial:
+\[
+      (i,8+(j\bmod2),k-\lfloor j/2\rfloor),\qquad 0\le j\le k.
+\]
+Write $Z_{ij}$ for their coordinate variables. Both rows exist
+because $E\ge9$. Set
+\[
+ u=\sum_{j=0}^k Z_{0j}Z_{20}^j,\qquad
+ v=-\sum_{j=0}^k Z_{1j}Z_{20}^j,\qquad l=Z_{21}.
+\]
+At the target take $Z_{20}$ equal to the integer digit base,
+$Z_{21}=1$, and the first two strings equal to the digit strings of
+$m,n$. They fit because $c=e^{kh}<e^{(k+1)h}$. This extra base
+leaves the record's base coordinate untouched. The resulting target
+is a valid record with the original height bound.
+
+
+Apply \path{Effective/Rational/Replacement.lean}'s
+\texttt{replace\_label} to this record. For each $\ell$ it produces
+a label $y$ with $\|y\|_\infty\le \exp(k^3X^4)$ congruent to
+$z_*$ modulo $\ell^s$. Change only $Z_{21}$ at $y$, setting it
+to $S(y)$. This leaves the entries, the addition relation and $S$
+unchanged. The congruence persists since
+$S(y)\equiv S(z_*)=1\pmod{\ell^s}$, which also gives
+$S(y)\ne0$. For the height bound put $L'=k^3X^4+1$.
+The digit bounds give $\max_i|A_i(y)|\le e^{k^2 L'}$, and
+the two auxiliary polynomials have coefficient norm at most
+$k+1$ and degree at most $k+1$, giving the same estimate.
+Thus
+\[
+  |S(y)|\le \exp(2k^2L'+1)\le \exp(X^5)
+\]
+by $10\le k$ and $k^6\le X$. This proves all assertions.
+The five files \path{BezoutSlots.lean}, \path{BezoutRecord.lean},
+\path{BezoutPatch.lean}, \path{BezoutBound.lean} and
+\path{BezoutLabels.lean} implement the construction.
+\end{proof}
+
+\subsection{Base powers before truncation}
+
+Fix an auxiliary prime $p>E$ and put $P_0=p^{s-1}$, $D=TP_0$.
+Write $\mathrm W_s$ for the truncated $p$-typical Witt functor.
+A Witt polynomial is an ordinary polynomial in the $s$ slots of
+each input over $\mathbb F_p$. The slot $j$ has weight $p^j$ and
+energy $jp^j$. A jet through $r$ at a Witt point records the terms
+of weight at most $r$ after Witt translation to that point.
+
+Let $\nu$ be the nominal fraction supplied by the line estimate,
+$5/6\le\nu\le1$, and $U=\lfloor\nu T\rfloor$. We use the line
+witness of \path{ShiftCert.lean}, with nominal fraction $\nu$,
+loss $6$, and the three usual directions. In direction $i$ its
+pullback $f_i$ has weighted degree at most $D$, minimum first-input
+weight at least $\nu D/2-6P_0$, and the power pullback
+$f_i(X^e,Y)$ has minimum exponent of $X_0$ at least
+\[
+ h_e=\frac{e-1}{2}\nu D-6esP_0,\qquad 1\le e\le E.
+\]
+Powers and products in these arguments are Witt operations.
+
+Fix $i$ and use new independent Witt variables
+$X_e,Y,Z,W_0,W_1$. Put
+\[
+ \mathcal F_i=f_i\left(
+       \left(\prod_e X_e^e\right)(Z+W_0),\,Y(Z+W_1)\right).
+\]
+The two $W$'s are formal correction variables, distinct from the
+real parameter $W$.
+
+\begin{lem}\label{bez:factor}
+Let $d\ge0$, $6s\le2dU$, and define
+\[
+ q_e=\left\lfloor U\left(\frac{e-1}{2}-2de\right)\right\rfloor_+,
+\]
+with $\lfloor x\rfloor_+=\max(0,\lfloor x\rfloor)$.
+The product $\prod_e X_{e,0}^{P_0q_e}$ divides
+$\mathcal F_i$, and divides the result of keeping any subset of its
+monomials.
+\end{lem}
+
+\begin{proof}
+Fix $e$. The multiplier of $X_e^e$ in the first input is a
+Witt vector with nonzero base independent of $X_e$. Over the
+algebraic closure of the fraction field in all other variables, this
+multiplier has an $e$-th root. Indeed take an $e$-th root of its
+base, then lift through the nilpotent ideal of zero-base vectors,
+since $p\nmid e$. Substitute $X_e$ times this root into
+$f_i(X^e,Y)$, and substitute $Y(Z+W_1)$ into its second input.
+The base coordinate of $X_e$ is multiplied by a unit. Divisibility
+by any fixed power of $X_{e,0}$ descends to the original polynomial
+ring by injectivity on coefficients. This gives minimum exponent at
+least $h_e$ and is the content of
+\texttt{Stability.on\_product} in \path{Vanishing/Stability.lean}.
+The inequalities $U\le\nu T$ and $6s\le2dU$ give
+$P_0q_e\le\max(0,h_e)$. The base coordinates are distinct, so the
+product divides each monomial individually. This proves the assertion
+even after terms have been discarded.
+\end{proof}
+
+
+\subsection{The common jet and its degree}
+
+\begin{prop}\label{bez:jet}
+Suppose $U>0$, $6s\le2dU$, $6\le dU$, $0\le d\le w\le1/2$ and
+$0\le\rho\le1$. Assume further
+\begin{equation}\label{bez:cost}
+ K(T-U)+T+(K+k)\rho T\le K(w-d)U .
+\end{equation}
+Set $x_0=k_0$ and $x_1=x_2=K$, and define
+\[
+  \mu_i=K-(K-x_i)(1/2-d),\qquad
+  K'=K+\left\lceil\frac{K(w-d)}{1/2+d}\right\rceil .
+\]
+Let $\mu'_i$ be the corresponding value after padding, using $K'$
+in place of $K$ and $x'_0=k_0$, $x'_1=x'_2=K'$. There is a common
+polynomial $\Phi$ and a polynomial $R_i$ for each direction such that
+\[
+ \deg_{\rm wt}R_i\le
+ P_0\left(\mu'_iU-\sum_e q_en_{ie}\right),\qquad
+ \deg_{\rm energy}R_i\le(s-1)D .
+\]
+At every label, through weight $\rho D$, the jet of $\Phi$ agrees
+with that of
+$\bigl(\prod_e (G_{ie}^{\rm W})_0^{P_0q_e}\bigr)R_i$, where the
+superscript denotes evaluation on formal Witt variables. For every
+sufficiently large auxiliary prime, $\Phi$ can be chosen to be nonzero
+at any one prescribed label.
+\end{prop}
+
+\begin{proof}
+Put $r=\rho D$. In $\mathcal F_i$ keep all monomials of combined
+weight at most $r$ in the two correction variables $W_0,W_1$ alone.
+By Lemma~\ref{bez:factor}, divide this retained polynomial by
+$\prod_e X_{e,0}^{P_0q_e}$. Substitute
+\[
+ (X_e,Y,Z,W_0,W_1)
+  =(G_{ie}^{\rm W},A_{j}^{\rm W},l^{\rm W},
+                E_i^{\rm W},E_{j}^{\rm W}),
+ \qquad j=(1,0,1)_i .
+\]
+Call the result $R_i$. The uncut expression before division gives
+\[
+             \Phi=f\big((A'_0)^{\rm W},(A'_1)^{\rm W}\big)
+\]
+for all three $i$. Indeed the coordinate changes defining $f_i$ send
+$(x,y)$ to $(x,y)$, $(y,x)$ and $(x-y,y)$, respectively, and
+$A'_0+A'_1=A'_2$ identically. After translating at a label, every
+$h$-th slot of either correction has minimum weight $p^h$ because
+the underlying integer polynomial vanishes there. This is
+\texttt{WLow.expandW\_shift} used in \path{BezoutIdentity.lean}.
+The other substituted slots have nonnegative minimum weight.
+Consequently all discarded monomials vanish through the required
+jet radius. This argument truncates the two correction variables
+before evaluating them.
+
+For the degree estimate give $X_e,Y,Z,W_0,W_1$ the respective
+costs $n_{ie},K,1,1,1$, meaning cost times $p^h$ in slot $h$.
+The two inputs to $f_i$ then cost at most $x_i+1$ and $K+1$
+since $\sum_e en_{ie}\le x_i$. The minimum first-input weight
+is at least $(1/2-d)UP_0$. Thus the cost of the formal expression
+is bounded by
+\[
+       (K+1)D-(K-x_i)(1/2-d)UP_0.
+\]
+Raise both correction costs to $K+k+1$. The retained terms cost
+at most an additional $(K+k)r$, by the definition of the cut.
+This pays for the actual polynomial degrees of $E_i,E_j$.
+Dividing by the base powers releases $P_0\sum_e q_e n_{ie}$.
+The resulting degree bound is therefore at most
+\[
+ P_0\left(\mu_iU+K(T-U)+T+(K+k)\rho T-\sum_e q_en_{ie}\right).
+\]
+Use \eqref{bez:cost} and $\mu'_i\ge\mu_i+K(w-d)$, the latter
+by the definition of $K'$. For the energy, $f_i$ has energy at most
+$(s-1)D$. Witt substitution by integral polynomials preserves
+this upper bound, since terms in each slot $h$ have energy at most
+$hp^h$. Retaining terms can only decrease the bound, and the base
+powers have energy zero. See \path{BezoutBudget.lean} and
+\path{BezoutJunction.lean}.
+
+Finally each $A'_i(z)=l(z)A_i(z)$ is a nonzero integer at every
+label. There are finitely many labels, so for sufficiently large
+$p$ these values have nonzero bases. The directions are admissible
+at the prescribed pair and the witness can be chosen nonvanishing
+there. Common evaluation gives the last assertion.
+\end{proof}
+
+
+\subsection{Padding and the arithmetic loss}
+
+Take
+\[
+  \rho=\tau/4,\qquad d=2\tau,\qquad
+  w=d+(T-U)/U+\tau,\qquad J=\lfloor\rho T\rfloor .
+\]
+The transport parameters give $\tau T\ge6s$, $|\mathcal A|\le T$.
+Thus $U\ge4T/5$, $w\le3\tau+1/4\le1/2$, $J\le U$ and
+$3J+1\le\tau T$. Both inequalities $6s\le2dU$ and $6\le dU$
+hold. To verify \eqref{bez:cost}, the degree of the digit record
+also has a lower bound. Indeed
+\[
+    c=|A_2(z_*)|\le \exp\big(K(h+2)\big)
+\]
+by the target digit bound and the coefficient norms of the digit
+polynomials. Hence $k\le2K$ and $K\tau\ge50$. In particular
+\[
+ T+(K+k)\rho T\le (1/50+3/4)K\tau T
+            \le K\tau U ,
+\]
+which proves \eqref{bez:cost}. This is
+\texttt{cover\_unit} in \path{BezoutPadding.lean}.
+
+The ordinary and Witt separation theorem
+\texttt{shiftedSplit} in \path{ShiftedSplit.lean} applies to
+Proposition~\ref{bez:jet}. It uses
+$\rho D<P_0(J+1)$ and
+\[
+ (s-1)D+|\mathcal A|P_0+2JP_0\le(s+2)D .
+\]
+The inverse jet at the prescribed label costs at most $\rho D$.
+The resulting certificate has degree bound $(s+3)D$ and radius
+$\rho D$ for the original probe matrices of the padded form.
+The formal statement is \texttt{ABCHeight.Units.certify}
+in \path{BezoutCert.lean}.
+
+Write $R=\log\operatorname{rad}(abc)$ and
+$\Sigma=\log a+\log b+H$. The digit and divisor estimates used in
+\path{ShiftProbe.lean} need the inequality
+\[
+  U\left(\frac{H+\log a}{2}+(w-d)H+7\tau H\right)
+     +\frac{TH}{s}
+  \le U\left(\frac{\Sigma-R}{2}
+            -\left(2d+\frac{7}{3}\tau\right)\Sigma\right).
+\]
+Since $\Sigma\le3H$, $\log b\ge H-\tau H$ and
+$(w-d)U=T-U+\tau U$, it suffices to have
+\[
+       2(T-U)H+(55\tau+2/s)TH\le U(H-R).
+\]
+Suppose $\nu(H-R)\ge(2(1-\nu)+56\tau+2/s)H$. Multiplication by
+$T$ proves the preceding inequality because
+$0\le\nu T-U\le1\le\tau T/3$ and $R\ge0$. This last use of the
+floor error pays for the enlarged padding without changing the
+coefficient $56$. The verified steps are \texttt{exactGain},
+\texttt{wideGain} and \texttt{wideGood}. They feed
+\texttt{wideBuild} in \path{ShiftTarget.lean} together with the
+label, size and certificate bounds.
+
+
+\section{Equivariant polarization with one degree budget per channel}
+\label{mcap:sec}
+
+We give the coefficient argument at the constants used by the
+integer estimate. Let $A\in\mathbb Z^{n\times m}$, $n\ge1$.
+Assume the two conditions of \texttt{Polar.Moments} in the
+Lean sources of OpenAI's \texttt{openai/math}, revision
+\texttt{0a7d702}. For every $v\in\mathbb R^m$ they read
+\begin{equation}\label{mcap:mom}
+  \sum_i(A_iv)^2=n\|v\|^2,\qquad
+  \sum_i(A_iv)^4\le3n\|v\|^4 .
+\end{equation}
+The first identity implies $m\le n$ by injectivity.
+Fix integers $s\ge100$ and $q\ge s^3$ before choosing a prime $p$.
+Write
+\[
+ P=p^{s-1},\qquad D=\lfloor nqP/10000\rfloor,\qquad
+ t_h=p^{s-1-h}\quad (0\le h<s).
+\]
+On both polynomial rings below, the variables in slot $h$ have
+weight $p^h$.
+
+\begin{theorem}\label{mcap:main}
+For every sufficiently large prime $p$, let $E_{jh}$ be the images
+in $\mathbb F_p[x_{ih}]$ of the Witt distribution generators
+for $A$, in the notation of \path{Polar/DualPush.lean}.
+There exists a graded linear map
+$L:\mathbb F_p[x_{ih}]\to\mathbb F_p[y_{jh}]$ with $L(1)=1$ such that
+\begin{align*}
+ L(E_{jh}f)&=y_{jh}L(f) &&\text{if }\deg f+p^h\le D,\\
+ L(x^d)&=0 &&\text{if }\sum_h d_{ih}p^h>qP
+                    \text{ for some }i .
+\end{align*}
+It also kills every multiple of $x_{ih}^{qt_h}$.
+The prime threshold can depend on $A,s,q$.
+\end{theorem}
+
+The only facts needed about these generators are
+\[
+ E_{jh}=X_{jh}+F_{jh},\qquad
+ X_{jh}=\sum_i A_{ij}x_{ih},
+\]
+where $F_{jh}$ is homogeneous of weight $p^h$ in slots strictly below
+$h$, possibly zero. See \path{image_isWeightedHomogeneous}
+in \path{Polar/DualTransfer.lean} for homogeneity and
+\texttt{image\_coeff} in \path{Polar/DualPush.lean} for the stated
+linear coefficients. Any monomial reaching slot $h$ at weight $p^h$
+is a single variable in that slot.
+
+\subsection{Coefficient functionals and simultaneous integration}
+\label{mcap:dual}
+
+Take a polynomial ring in finitely many variables of positive integral
+weights and a down-set $S$ of monomial exponents containing zero.
+Here down-set means closed under decreasing any exponent.
+Write $V_d$ for the functions on exponent vectors supported on
+$S$ in weight $d$, extended by zero everywhere else.
+For $d<0$ take $V_d=0$. Each function acts on polynomials by the
+dot product with their coefficients. For $f=\sum_m f_m x^m$ put
+\[
+              (D_f v)(b)=\sum_m f_m v(b+m).
+\]
+This action is dual to multiplication. In particular
+$D_{fg}=D_fD_g$ and a homogeneous $f$ of weight $a$ acts from
+$V_d$ to $V_{d-a}$. The support assertion follows from the down-set
+condition.
+
+For a list $f_a$ of weights $w_a>0$, say it admits potentials through
+weight $N$ if the following implication holds for all $0\le d\le N$.
+Given an array $z_a\in V_{d-w_a}$ with
+\[
+             D_{f_a}z_b=D_{f_b}z_a \quad\text{for all }a,b,
+\]
+there exists $v\in V_d$ with $D_{f_a}v=z_a$ for all $a$.
+We call such arrays compatible.
+
+\begin{lem}\label{mcap:dual-peel}
+Let $f'$ be obtained by replacing $f_b$ by $f_b^{k+1}$, with new
+weight $(k+1)w_b$. If $f'$ admits potentials through $N+kw_b$,
+then $f$ admits potentials through $N$.
+\end{lem}
+\begin{proof}
+Given a compatible array $z$ for $f$ in degree $d\le N$, replace its
+$b$-entry by $D_{f_b}^k z_b$. The new array is compatible for $f'$
+by commutation of the operators. Integrate it in degree $d$ to $v$.
+The error $e=z_b-D_{f_b}v$ is killed by all $D_{f_a}$ with $a\ne b$.
+Thus the array supported at $b$ with entry $e$ is compatible for $f'$
+in degree $d+kw_b$. Integrate it to $u$. Then $v+D_{f_b}^ku$ is
+the desired potential. This argument also covers $d<(k+1)w_b$.
+\end{proof}
+
+\subsection{The square matrix on bounded rows}
+
+Set $r=\lfloor q/2\rfloor$ and temporarily use ordinary degree in
+variables $z_{ih}$. Take the down-set of exponents $d$ with
+$b_i(d)=\sum_h d_{ih}\le r$ for every $i$. Put
+\[
+           Y_{jh}=\sum_i A_{ij}z_{ih}.
+\]
+
+\begin{lem}\label{mcap:high}
+For all sufficiently large primes $p$, the forms $Y_{jh}$ over
+$\mathbb F_p$ admit potentials through $\lfloor nr/100\rfloor$.
+\end{lem}
+
+\begin{proof}
+For $G^0_{ih}=D_{z_{ih}}$ define a raising operator by
+\[
+ (U^0_{ih} v)(d)=d_{ih}(r-b_i(d)+1)v(d-e_{ih})
+\]
+on the down-set, taking the expression as zero if $d_{ih}=0$.
+Here $e_{ih}$ is the corresponding unit exponent.
+Over $\mathbb R$ use the diagonal scalar product with squared basis norms
+\[
+                  M(d)=\frac{\prod_i(r-b_i(d))!}{\prod_{i,h}d_{ih}!}.
+\]
+The ratio of weights at adjacent exponents gives $(G^0_{ih})^*=U^0_{ih}$.
+For a generator index $a=(j,h)$ denote the linear combinations with
+coefficients $A_{ij}$ by $G_a=D_{Y_{jh}}$ and $U_a=G_a^*$.
+Thus all these operators have integral matrix entries.
+
+For $1\le l\le\lfloor nr/100\rfloor$ consider the square matrix
+on arrays $v_a\in V_{l-1}$ given by
+\[
+ (\mathcal L v)_a=
+    G_a\sum_b U_b v_b + \sum_b U_b(G_b v_a-G_a v_b).
+\]
+The entries are integers independent of $p$. Expanding and using
+adjointness gives
+\[
+ \sum_a\langle v_a,(\mathcal L v)_a\rangle
+   = \sum_{a,b}\langle v_a,[G_a,U_b]v_b\rangle+
+       \sum_{a,b}\|G_b v_a\|^2 .
+\]
+Operators at different rows commute. On the same row one has
+\[
+ ([G^0_{ih},U^0_{ik}]v)(d)
+   =\mathbf1_{h=k}(r-b_i(d))v(d)-d_{ik}v(d+e_{ih}-e_{ik}).
+\]
+The negative term is zero when $d_{ik}=0$. This computation is
+valid at $b_i(d)=r$ as well, since the first composition then
+vanishes on the down-set.
+
+For each row $i$ write $u_h(d)=\sum_j A_{ij}v_{(j,h)}(d)$.
+The contribution subtracted from the diagonal term for this row is
+\[
+ \sum_{d,h,k}M(d)d_{ik}u_h(d)u_k(d+e_{ih}-e_{ik})
+ \ \le\ \sum_{d,h}M(d)b_i(d)u_h(d)^2 .
+\]
+Indeed, over indices with $d_{ik}>0$ the involution sending
+$(d,h,k)$ to $(d',k,h)$ for $d'=d+e_{ih}-e_{ik}$ preserves the
+coefficient, since $M(d')d'_{ih}=M(d)d_{ik}$.
+Apply $2xy\le x^2+y^2$ and sum. It follows that the commutator
+term is at least
+\[
+ \sum_{d,h}M(d)\sum_i(r-2b_i(d))
+          \left(\sum_j A_{ij}v_{(j,h)}(d)\right)^2 .
+\]
+For each fixed $d,h$ take the coefficient vector
+$w=(v_{(j,h)}(d))_j$, put $B=\|w\|^2$, $z_i=A_i w$, and abbreviate
+$b_i=b_i(d)$. The local inequality
+\[
+     20B b_i z_i^2\le r z_i^4+100 b_i B^2
+\]
+follows by expanding $b_i(z_i^2-10B)^2+(r-b_i)z_i^4\ge0$.
+Summing and using \eqref{mcap:mom} and $\sum b_i=l-1\le nr/100$
+gives
+\[
+    10B \sum_i(r-2b_i) z_i^2 \ge (10-3-1)nrB^2.
+\]
+Thus every nonzero $w$ contributes strictly positively, and
+$\mathcal L$ is injective over the reals.
+
+Exclude primes dividing the nonzero integer determinants of these
+finitely many square matrices. Over each remaining prime field the
+matrix acts injectively on the compatible arrays. On this subspace
+the second sum in its definition vanishes, and the first is the
+gradient of the divergence $\sum_b U_b v_b$. It is itself compatible
+by commutation of the $G_a$. Hence the restriction maps a finite set
+injectively to itself and so is surjective. A preimage's divergence
+is a potential. Degree zero needs only the zero array.
+\end{proof}
+
+\subsection{High exponents, removal of powers and the energy filtration}
+
+\begin{proof}[Proof of Theorem~\ref{mcap:main}]
+Return to the weighted variables $x_{ih}$. Take the down-set
+\begin{equation}\label{mcap:mixed}
+ S=\left\{d:\ \sum_h\lfloor d_{ih}/t_h\rfloor\le r
+                                  \text{ for every }i\right\}.
+\end{equation}
+A monomial in $S$ has weight in each row strictly below
+$(r+s)P<qP$, by division with remainder and $q\ge10000s$.
+In particular, no multiple of $x_{ih}^{qt_h}$ survives.
+
+The linear forms $X_{jh}$ satisfy
+\[
+ X_{jh}^{t_h}=\sum_i A_{ij}x_{ih}^{t_h}
+\]
+over $\mathbb F_p$, by Frobenius. Each power has weight $P$.
+When operators dual to these powers act on an array, exponents in
+each coordinate retain their residue modulo $t_h$. Fix all the
+residues $e_{ih}$, $0\le e_{ih}<t_h$, and write an exponent as
+$d_{ih}=t_h b_{ih}+e_{ih}$. On this part the operators are exactly
+$D_{Y_{jh}}$ on the ordinary exponents $b$ of the preceding lemma.
+An array in total weight $l$, with entries in $V_{l-P}$, is thereby
+an array of ordinary total degree
+$(l-\sum_{i,h}e_{ih}p^h)/P$. Any residue choice giving a nonintegral
+degree or a degree below one contributes only zero entries.
+Compatibility holds separately at each residue. The solutions
+provided by Lemma~\ref{mcap:high} therefore combine into a potential
+through weight $D+msP$, since
+\[
+ \left\lfloor\frac{D+msP}P\right\rfloor\le\lfloor nr/100\rfloor .
+\]
+Indeed $q\le50r$, $200s\le r$ and $m\le n$ bound each of
+$D/P$ and $ms$ by $nr/200$.
+Apply Lemma~\ref{mcap:dual-peel} once per generator. The cost
+$\sum_{j,h}(t_h-1)p^h\le msP$ leaves potentials for the linear
+forms $X_{jh}$ through $D$.
+
+To pass to $E_{jh}$, give variable $x_{ih}$ the additional energy
+$hp^h$. Write $\lambda_a=hp^h$ for $a=(j,h)$. Each term in
+$E_a-X_a$ has energy strictly less than $\lambda_a$ because it has
+weight $p^h$ in lower slots. Given a nonzero compatible array $z_a$
+for $E_a$ in weight $l\le D$, let $H$ be the minimum over its
+nonzero entries of the energy of the exponent plus $\lambda_a$.
+The parts of $z_a$ in energy $H-\lambda_a$ form a compatible
+array for $X_a$. Indeed the component of
+$D_{E_a}z_b=D_{E_b}z_a$ in energy $H-\lambda_a-\lambda_b$
+sees only the linear terms. When this energy is negative both
+selected images for $X$ vanish.
+Integrate the selected array using the result for $X$, and keep
+only the energy $H$ component of the solution. Subtract its
+gradient for $E$ from the original array. The lowest parts cancel
+and the other terms have strictly higher shifted energy.
+The array stays compatible by commutation. Since shifted energies
+are at most $sD$, repetition terminates. Adding the successive
+solutions proves the potential assertion for $E$.
+
+For an output exponent $m'$ of weight at most $D$, construct the
+coefficient functional $u_{m'}\in V_{\deg m'}$ in increasing weight.
+Take $u_0$ to be evaluation on the constant monomial. For each
+positive weight impose
+\[
+ D_{E_a}u_{m'}=
+ \begin{cases}
+  u_{m'-e_a}&m'_a>0,\\
+  0&m'_a=0 .
+ \end{cases}
+\]
+The right sides are compatible since deleting two entries in either
+order gives the same answer, including at the boundary. The potential
+assertion supplies $u_{m'}$. The map
+$L(f)=\sum_{\deg m'\le D}u_{m'}(f)y^{m'}$ is graded, sends $1$ to $1$,
+and kills every polynomial supported off $S$. The displayed formula
+and duality to multiplication give the stated rule in every allowed
+degree.
+\end{proof}
+
+\subsection{Consequence for jets}
+
+\begin{cor}\label{mcap:polar}
+Under the hypotheses of Theorem~\ref{mcap:main}, for all sufficiently
+large primes $p$, there is an equivariant
+$\mathrm{Polarization}(A,p,s,nqP/10000,qP)$ in the sense of
+\path{Polar/Statement.lean}.
+\end{cor}
+
+\begin{proof}
+Increase the prime threshold so $p>nq$ and therefore $D<p^s$.
+The theorem supplies a \texttt{TriRetraction} as in
+\path{Polar/Retraction.lean}. Use the dual transfer of
+\path{Polar/DualTransfer.lean}. Its results \texttt{transfer\_one}
+and \texttt{jet\_transfer} preserve $1$ and transfer the
+vanishing conditions on jets through $D$ along $A$. The input
+degree cutoff $nqP/10000$ is equivalent to $D$ by integrality.
+
+For the output degree in row $i$ use the detection step of
+\texttt{SharedPolar.shared\_axis}. For any monomial in the transfer's
+support the perfect graded pairing detects a test monomial of weight
+at most $D$ with the same row weight and nonzero pairing. Here the
+grading used for detection assigns weight $p^h$ in row $i$ and zero
+elsewhere. By \texttt{pair\_transfer} the test monomial has nonzero
+$L$-image, so its row weight is at most $qP$.
+\end{proof}
+
+The main checked steps are listed below. File stems are Lean module
+names. Their formal statements are deliberately specialized to the
+constants used here.
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}p{0.45\linewidth}@{}}
+\toprule
+Step & Module and declaration \\
+\midrule
+Real bound on low layers & \path{MixedHarmonic.real_harmonic}\\
+Transfer by determinant & \path{MixedFinite.square_large}\\
+Potentials on a shared row cap & \path{MixedHigh.large_potentials}\\
+High and low digits & \path{MixedDigits.lift_digits}\\
+Extraction of all roots & \path{MixedRoot.extract_all}\\
+Linear operators in every slot & \path{MixedLinear.linear_large}\\
+Energy filtration & \path{MixedEnergy.perturb}\\
+Leading Witt term & \path{MixedWitt.witt_low}\\
+Assembly by coefficient functionals & \path{MixedRetract.retract}\\
+Witt retraction and polarization & \raggedright\path{MixedResolve.shared_input}, \path{MixedResolve.shared_polar}\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+The resulting declarations used below are \path{ABCHeight.Mixed.shared_input}
+and \path{ABCHeight.Mixed.shared_polar} in \path{MixedResolve.lean}.
+
+\section{The slanted cut on the discrepancy set}\label{delay:sec}
+
+We refine the decoder and the order of the operations in the box transport.
+The application uses a master length $s\ge 10^{10}$.
+We retain the original packet, polynomial certificate, Hermite interpolation,
+horizontal rank lemma and activation argument.  For a positive primitive sum
+$a+b=c$ write $H=\log c$. All logarithms are natural. We refer to the
+external Lean sources by paths below \texttt{OAI/NumberTheory/ABC}
+in OpenAI's \texttt{openai/math}, revision \texttt{0a7d702}.
+The remaining Lean file names refer to the local proof package.
+
+\subsection{Charging the translated residual in exceptional channels}\label{cap:decoder}
+
+Fix a prime $p$, Witt length $s\ge1$, channel count $n$ and integer
+$q\ge s^3$. Write $P_0=p^{s-1}$. The variables of one normal-form
+cell have indices $(r,j)$, where $r$ runs over the strictly upper
+triangular positions of an $(s+1)$-by-$(s+1)$ matrix, and
+$0\le j<\operatorname{step}(r)$, the superdiagonal of $r$.
+Their small weights are $p^j$, and their Carnot weights are
+$\operatorname{step}(r)p^j$. We use the original orbit and frame
+of \texttt{Decoder.OrbitProof} and \texttt{Decoder.PacketRealize}.
+In particular the ambient monomials have Carnot weight at most
+$4s^2qP_0$, the aperture monomials have small weight at most
+$\alpha qP_0$, and $0<\alpha\le1/4$. The frame $F_g$ is a right
+inverse to the projection $\pi$ onto the aperture coordinates, for
+each integral unitriangular mask $g$.
+
+\begin{prop}\label{cap:read}
+Let $0\le u\le s$. Assume a polarization $T$ in the sense of
+\texttt{Polar.Statement} up to total input degree $D\ge0$ whose
+total weighted degree across all slots in any one output channel is at most $uqP_0$.
+Let $z_i$ be integer label vectors and $S_{i,a}$ a family of matrices
+over $\mathbb F_p$ with distinguished alternative $a_0$. Suppose each
+target has a polynomial matrix certificate in the sense of
+\texttt{ABC.HasCert}, of degree at most $D$ and jet radius
+$r_0$. For any $\beta\ge0$ satisfying
+\[
+             (\alpha+u\beta)nqP_0\le r_0 ,
+\]
+the frame admits robust decoding at fraction $\beta$.
+\end{prop}
+
+Here is the precise decoding statement. Fix a target $i_0$ and masks
+$g_1,\ldots,g_n$. Let $y_{ij}=\sum_x A_{jx}z_{ix}$ with $A$ the
+polarization matrix, and put $h_{ij}=g_j Z(y_{ij})$, using the central
+translation $Z$. There is one decoder $\mathcal D$, valid for every
+label $i$ and matrices $U_j$ of the shape of the frame with
+$U_j=F_{h_{ij}}$ except on a set $J$ of at most $\beta n$ channels.
+Writing $U=\bigotimes_j U_j$, its identities are
+\begin{align*}
+ \mathcal D\bigl(U\otimes(S_{i,a_0}-S_{i,a})\bigr)&=0
+           &&\text{for all }a,\\
+ \mathcal D\bigl(U\otimes S_{i,a_0}\bigr)
+   &=\Bigl(\bigotimes_j\pi U_j\Bigr)\otimes I
+           &&\text{when }i=i_0 .
+\end{align*}
+There is no bound on the entries in the exceptional channels.
+
+\begin{proof}
+Use the same linear substitution as in \texttt{Decoder.Transfer}.
+For a certificate matrix $G$ at $i_0$, the input residuals are entries
+of $G(S_{i,a_0}-S_{i,a})$ and, at the target, of $G S_{i_0,a_0}-I$.
+Each such polynomial $f$ has degree at most $D$ and has vanishing jet
+through $r_0$ at the corresponding Witt point $z_i$.
+Apply $T$, then in the $j$th channel substitute the Witt vector
+$\theta_j$ given by the orbit center property for mask $g_j$.
+This gives a linear map $\Phi$ preserving $1$. Thus $\Phi f$ is the
+corresponding residual for the matrix $\Phi G$.
+The Carnot degree of $\theta_j$ is at most $s$ in Witt units,
+so that $\Phi f$ has channel Carnot degree at most
+$suqP_0\le s^2qP_0$. Multiplying by any aperture test monomial
+(one aperture address in each channel) still fits the ambient support,
+by \texttt{support\_tested} in \texttt{Decoder.JetDecode}.
+
+Now translate by the orbit substitutions for $h_{ij}$ in all blocks.
+The center identity gives exactly
+\[
+                  (\Phi f)^{h_i}=(Tf)(y_i+X_{\rm cent})
+\]
+with Witt addition, where $X_{\rm cent}$ consists of the central
+slots in the respective blocks. Equivariance of polarization gives
+vanishing of every coefficient of total small weight $\le r_0$.
+There is also a separate upper bound in each channel. Translation by a
+constant Witt vector preserves the weighted degree upper bound, since
+coordinate $j$ of a Witt sum has weight at most $p^j$ with each
+summand in its own Witt grading. The center variables have exactly
+these small weights. Hence every supported monomial $m$ of
+$(\Phi f)^{h_i}$ satisfies
+\[
+               \mathrm{wt}_{\mathrm{small}}(m_j)\le uqP_0
+                      \qquad(1\le j\le n).
+\]
+This is the additional estimate in \texttt{CappedTransfer}.
+
+To see which coefficients enter the decoder, write each $U_j=M_{h_{ij}}Q_j$,
+where $M_h$ records the coefficients of the orbit translation of each
+ambient test monomial. The frame lifting property
+\texttt{FrameData.liftAmbient} permits $Q_j$ to be supported on the
+aperture rows when $j\notin J$. The decoder uses, in each row indexed by
+an aperture product test $b$, the coefficients of $b\,\Phi G$ in the
+joint ambient basis. This is the matrix \texttt{Decoder.inflate}.
+Multiplication by $\bigotimes_j M_{h_{ij}}$ translates the coefficient
+row, by \texttt{Decoder.coeffRow\_translate}. To obtain either desired
+identity it therefore suffices that every joint coefficient $v$ of
+$b^{h_i}(\Phi f)^{h_i}$ vanish whenever
+$\bigotimes_j Q_j$ has a nonzero entry in row $v$.
+The constant target term then yields the projection onto the aperture,
+as in \texttt{Decoder.inflate\_correct}.
+
+For each such $v$ and each decomposition $v=l+m$ in the product
+coefficient, take $m$ to be the index of the residual factor. On
+$j\notin J$, its small weight is at most that of $v_j$, hence at most
+$\alpha qP_0$. On $j\in J$, if the residual coefficient is nonzero
+its weight is at most $uqP_0$ by the separate bound above. Consequently
+\[
+    \mathrm{wt}_{\mathrm{small}}(m)
+       \le n\alpha qP_0+|J|u qP_0
+       \le(\alpha+u\beta)nqP_0\le r_0 .
+\]
+This contradicts jet vanishing. Every summand is zero. This argument
+retains the ambient size in the support test, and charges only the
+residual in the coefficient test. It is formalized in
+\texttt{CappedJets} and \texttt{CappedDecoder}.
+\end{proof}
+
+The slotwise polarization used previously has $u=s$. Applying
+Corollary~\ref{mcap:polar} in the range $s\ge100$ instead gives $u=1$.
+Thus the factor multiplying the exceptional fraction is now one.
+The statement \path{SharedPolar.polar_of_shared} takes the retraction
+as an explicit hypothesis, subsequently discharged by
+\path{MixedResolve.shared_input}.
+
+
+\subsection{Local stability with a fixed final box}
+
+Write $B_X$ for the finite mask box at logarithmic scale $X$, as in
+\texttt{Transport.BoxSpec}.  Use multiplication in the integral upper
+unitriangular group.  The box estimate used below is
+$\log\# B_X\le 4s^3X/23$ in the range of \texttt{MaskBudget}.
+A match of lists over one index set at error $\delta$ is a permutation
+making them equal except on at most a $\delta$ proportion.  The shuttle
+calculus permits such a match at zero height charge, left translation
+of a whole shuttle, and uniform batching.  Its finite copies have equal
+fiber sizes.  In particular the left and right box sizes divide the
+shuttle length.  The calculus is used with the same routing and cost
+order as in the underlying transport theorem.
+
+\begin{lem}\label{delay:match}
+Suppose $s\ge1000$, $X\ge s^4$ and $Y=(1+1/(8s))X$.
+Each $u\in B_Y$ has a word of the prescribed length $N\le e^{s^2}$
+in simple generators with entries bounded by $e^{2X}$.
+For every prefix $g$ of this word and simple generator $e_i(j)$ with
+$|j|\le e^{X/4}$, the lists $xg$ and $xg e_i(j)$ for uniform $x\in B_X$
+match at error $e^{-X/16}$.  For $Z\ge Y$ with $Z/2\ge s^4$, and
+any fixed $x\in B_X$, the lists $xz$ and $z$ for uniform $z\in B_Z$
+match at error $e^{-Z/(32s)}$.
+\end{lem}
+
+\begin{proof}
+Use the word decomposition and prefix bounds of
+\texttt{BoxMain} at gap $X/(8s)$.  In the dilation by $X$, each of $g$
+and $g^{-1}$ has log bound $X/4$. The elementary difference
+$e_i(j)-1$ has log bound $-X+X/4$.  Two products, each allowing
+the full log overhead $s$, therefore bound the dilated
+$g e_i(j)g^{-1}-1$ by log size $2s-X/4\le-X/8$.
+For the boundary lemma \texttt{Box.match\_right} use the auxiliary
+scales $(sX,X/8)$.  These obey the gap condition, and the actual
+box being matched is still $B_X$.  The conclusion has error
+$e^{-(X/8)/2}$.  Right multiplication by $g$ gives the claim.
+
+For the other orientation, the gap $Z-X$ is at least $Z/(8s+1)$
+and hence at least $Z/(16s)$.  The dilation at $Z$ gives this much
+margin for $x-1$. Apply \texttt{Box.match\_left} with auxiliary
+scales $(Z/2,Z/(16s))$.
+The two distinct uses of auxiliary scales are in
+\texttt{DelayedBoxes.exists\_word} and \texttt{DelayedBoxes.far\_match}.
+\end{proof}
+
+\begin{prop}\label{delay:prepend}
+Let the terminal box $B_Z$ be fixed. Suppose a shuttle from $B_Y$ to
+$B_Z$ has height charge $c$, error $b$ and length $D$. Suppose the
+available Hermite lines for a simple letter have node set $J$, charge
+$h$ and error $\ell$, with the offsets in Lemma~\ref{delay:match}.
+There is a shuttle from $B_X$ to $B_Z$ of length $D\,\#B_X\,\#J$
+with charge $Nh+c$ and error at most
+\[
+ b+N(2e^{-X/16}+\ell)+e^{-Z/(32s)}.
+\]
+\end{prop}
+
+\begin{proof}
+Represent the two lists of the given shuttle by $u(k)\in B_Y$ and
+$v(k)\in B_Z$, $1\le k\le D$, with equal fibers on each side.
+For each $k$ use the word of $u(k)$ to go from $x$ to $xu(k)$,
+over $(x,j)\in B_X\times J$.  At each letter the two node matches
+use the first part of the lemma.  Batch over $k$.
+For each $(x,j)$ now run the given shuttle translated on the left by
+$x$, from $xu(k)$ to $xv(k)$.  The parametrizations are
+legitimate by the equal-fiber transport rule, and both batches have
+the same product size.  Only at this point remove the factor $x$,
+against the terminal box, by the second part of the lemma.  Summing
+the charges and errors gives the display.  The proof of
+\texttt{DelayedRoute.prepend} includes the necessary finite
+reindexings. This is the step that avoids paying a box match
+with exponent proportional to $X/s$ at each adjacent pair.
+\end{proof}
+
+\subsection{The accumulated cost}
+
+Let $a=\alpha=1/(10^6s^3)$ and $X_i=L(1+1/(8s))^i$, with $L\ge s^{14}$.
+Suppose $Z=X_j\ge4sL$. Set
+\[
+ d=e^{-L/16},\qquad w_i=\sqrt{X_i/Z},\qquad
+ \sigma_i=e^{-X_i/16}+d w_i .
+\]
+For $i<j$ one has
+\[
+ e^{-Z/(32s)}\le d w_i.
+\]
+Indeed $Z\le e^{Z/(64s)}$ by the quadratic term of the exponential,
+and $Z^{-1}\le\sqrt{X_i/Z}$. The other factor $e^{-Z/(64s)}$
+is at most $d$.  Thus the terminal match in every invocation can be
+summed even when $j$ is large.
+
+For the schedule put $R_0=32s\sqrt s$. We have
+$s^3/a=10^6s^6\le R_0^4=2^{20}s^6$ and
+$R_0^8=2^{40}s^{12}\le s^{14}$.
+Let $O=\exp(s^{14}/(128s))$ be the overhead in
+\texttt{ExpansionScheduleProof}. With auxiliary parameter $R_0$
+that proof gives $1000R_0^4\le O$. The imported geometric sum bounds give
+\[
+ \sum_{i<j} w_i+2\le O,\quad
+ \sum_{i<j} e^{-X_i/16}\le2d,\qquad O^3\le e^{s^{14}}.
+\]
+For the middle bound apply the original strip estimate to the grid
+with initial value $sL$.  The spacing constraints follow from
+$\sigma_i\le2e^{-L/16}\le2/O\le\min(1,a/(2s^3))$. Also
+$12s^2/\sigma_i^2\le12s^2e^{X_i/8}\le e^{X_i/4}$, as required
+by the first part of Lemma~\ref{delay:match}.
+
+The Hermite bounds and Proposition~\ref{delay:prepend} give per-step
+height charge, in units of the multiplicity $q$, at most
+$O^2(Z/d)w_i$, and error at most $O^2\sigma_i$.
+The height estimate uses $X_i/\sigma_i\le (Z/d)w_i$.
+For the error, use
+$N(2e^{-X_i/16}+10s^3\sigma_i/a)+d w_i\le O^2\sigma_i$.
+These estimates, including the node and sample constraints, are in
+\texttt{DelayedFunding} and \texttt{DelayedSchedule}.
+Backward induction from the identity on the terminal box now gives
+\[
+ \text{height charge}\le qZ e^{L/16+s^{14}},\qquad
+ \text{error}\le e^{-L/16+s^{14}} .
+\]
+The implementation \texttt{DigitTransport.Fold.BoxExpansion.expand}
+also verifies the integral multiplicities and the bound on the log of
+the common shuttle length. All three required paths satisfy $Z\ge4sL$,
+as checked in \texttt{Fold.NetworkConstruction}.
+
+\subsection{Re-expanding around the input packet}
+\label{delay:recenter}
+
+Write $f_j$ for the input packet operator, $g_j$ for the output and
+$D_j=f_j-g_j$. The factors of a tensor product are ordered by channel.
+With $\pi$ denoting that tensor product and $J$ a subset of the
+$n$ channels, set
+\[
+  U_J=\pi\left(\begin{cases}
+           D_j& j\in J,\\ f_j&j\notin J.
+            \end{cases}\right)
+\]
+The corresponding matrices are over the residue field and the label
+and mask parameters are suppressed. In the high-discrepancy tail
+from \path{Cost/Tail.lean}, the terms for $K$ use $D_j$ on $K$
+and $g_j$ outside $K$, with $|K|>\beta n$. Expand
+$g_j=f_j-D_j$ off $K$. Multilinearity gives
+\[
+  \operatorname{tail}_{\beta}(f,g)=
+   \sum_{\substack{K\subseteq J\\ |K|>\beta n}}
+          (-1)^{|J|-|K|}U_J .
+\]
+Equivalently, if $k=\lfloor\beta n\rfloor$ then the coefficient of
+$U_J$ is zero for $|J|\le k$ and otherwise equals
+$(-1)^{|J|-k-1}\binom{|J|-1}{k}$ by Pascal's identity.
+The implementation \path{SupportExpand.lean} uses all $4^n$ pairs,
+assigning zero to the inadmissible ones. There is no need to divide
+by a coefficient or to assume it remains nonzero modulo the prime.
+
+For fixed $J$ of cardinality $j>\beta n$, multiply $U_J$ by
+$\prod_h R_{i,h}(y_h,x_h)$, the same transport coefficients as in
+the original tail. In the horizontal flattening one groups the input
+packet and the transport column on each channel. The corresponding
+discrepancies are exactly the local differences of the two matrices
+\[
+  R_{i,h}(y_h,x_h) f_h,\qquad R_{i,h}(y_h,x_h) g_h .
+\]
+
+Use the common-kernel decomposition \texttt{HasSplit} of
+\path{Cost/TailSplit.lean}, with parameters $\lambda,\kappa,B$.
+Each such discrepancy is $E+E'$, where $E$ has relative rank
+at most $e^{-\lambda B}$ after stacking all the labels vertically,
+and $E'$ has relative rank at most $e^{-\kappa B}$ at each label.
+Relative rank here means rank divided by the input dimension.
+For each of the $2^j$ summands after expanding on $J$, either at
+least $j/2$ of the factors are of the first type, or at least
+$j/2$ are of the second type. In the first case the total row
+space lies in a tensor product containing the fixed stacked row
+spaces on those factors. In the second case sum the per-label
+rank bounds. Consequently under
+\[
+  \log |I|-(j/2)\kappa B\le-(j/2)\lambda B
+\]
+the horizontal relative rank is at most
+$2^j e^{-j\lambda B/2}\le e^{2n-j\lambda B/2}$.
+The next subsection uses this elementary consequence in the precise
+form of \texttt{horizontal} from \path{SupportRanks.lean}.
+The numerical hypothesis holds since $\log|I|\le43nB$,
+$j\ge\beta n$ and $\beta(\kappa-\lambda)\ge86$.
+
+
+\subsection{The output mask and the slanted parallelogram}
+\label{delay:slanted}
+
+Here is the geometric comparison used below. Write the four sites as
+\[
+  A=(-1,0),\quad L=(0,b_0),\quad M=(1,b_0),\quad T=(1+g,0),
+\]
+with $g\ge1$ and $0<b_0\le1$. In this subsection $L$ is a site.
+We use the upper price rules of \path{Cost/UpperDefs.lean}.
+The two inputs to the midpoint rule must be placements of the same
+tensor. The horizontal input must have width at most the allowed
+width $w$ and the number of entries must fit the recovered price.
+In our application $w\ge2$.
+
+Let $\mathcal B$ and $\mathcal V$ be the products over all $n$ channels
+of the input and ambient packet sets. Write $b=\log|\mathcal B|$,
+$v=\log|\mathcal V|$, $x_0=\log|D^n|$ for the log size of the
+channel input, and $m=\log|M^+_J|$ for the log size of the restricted
+output mask on $J$. Let $M^+$ be the full output mask set.
+Let $I$ be the set of labels and let $M^-$ be the
+input mask set. Thus
+\[
+  \log |I|\le43nB,\qquad \log |M^-|\le nB,\qquad
+  0\le m\le jgB,\qquad v\le b+\mathcal P
+\]
+where $\mathcal P=ns^3P/25000000$ is the packet allowance, with $P$ as specified below.
+
+\begin{lem}\label{delay:tag}
+For a fixed $J$ as above use its recentered block, with
+transport coefficients included. Denote the block by
+$U(p,x,i,y,v')$, with $p\in\mathcal B$ and $v'\in\mathcal V$.
+The input mask is $\alpha(x)$ and the output mask on $J$ is
+$\delta_J(y)$. Define a tensor on the four sites by
+\[
+   Z(p,x,(i,y),(v',e))=\mathbf1_{e=\delta_J(y)}U(p,x,i,y,v').
+\]
+If the $AL\mid MT$ rank of $U$ is at most $e^h$, that rank of
+$Z$ is at most $e^h$. Its $AT\mid LM$ rank is at most
+$\exp(44nB+m)$.
+\end{lem}
+
+\begin{proof}
+On the first cut the extra index $e$ and its determining datum
+$y$ belong to the same side, so tagging inserts only zero rows and
+copies of rows. On the second cut a row is proportional to a vector
+determined by $(i,\alpha(x),\delta_J(y))$. Every channel off $J$
+uses only the input operator, so no additional output coordinates
+are needed. The number of possible triples is $|I||M^-||M^+_J|$.
+These are \texttt{rank\_hcut\_tagged} in \path{SlantedMask.lean}
+and \texttt{vertical} in \path{SupportRanks.lean}.
+\end{proof}
+
+\begin{lem}\label{delay:tilt}
+Suppose the recovered upper price admits the midpoint rule at width
+$w\ge2$ through at least as many entries as $Z$ has. For $0\le u\le g$
+set $c=\sqrt{u^2+b_0^2}$. The price of $Z$ on $(A,L,M,T)$ is at most
+\[
+  h+c(44nB+m)+\log 2+(1+u)b+(g-u)(v+m).
+\]
+\end{lem}
+
+\begin{proof}
+Use the two placements, in the order $A,L,M,T$,
+\begin{align*}
+ &((0,0),(0,0),(2,0),(2,0)),\\
+ &((2u,0),(0,2b_0),(0,2b_0),(2u,0)).
+\end{align*}
+Matrix rank prices on the two cuts are at most $2h$ and
+$2c(44nB+m)$. The first placement has width exactly $2$.
+The midpoint rule, including its additive $\log2$, puts the two
+upper sites in the required positions and the two lower sites at
+$(u,0)$ and $(1+u,0)$. Move the lower indices by wires of lengths
+$1+u$ and $g-u$. This proves the claimed price
+(\texttt{cheap\_slanted} in \path{SlantedRectangle.lean}).
+\end{proof}
+
+Take $h=x_0+b+2n-j\lambda B/2$ and subtract the charges
+$x_0+(g+2)b+\operatorname{dist}(M,T)m$.
+Using $\operatorname{dist}(M,T)\ge g$ and $c\ge u$, the excess is at most
+\begin{align*}
+ &2n+\log2+(g-u)(v-b)-j\lambda B/2+44ncB+(c-u)m\\
+ &\qquad\le
+  2n+\log2+g\mathcal P+nB\left(44c+\frac jn
+       \bigl(g(c-u)-\lambda/2\bigr)\right).
+\end{align*}
+It matters here that we have retained the actual $m$ until after
+subtracting the output wire cost. Bounding $m$ by $jgB$ earlier
+would lose the cancellation of $um$.
+
+A wire from $M$ to $T$ now supplies exactly the missing complementary
+mask. Its cost is
+$\operatorname{dist}(M,T)(\log|M^+|-m)$, completing the same
+baseline charge for every pair of subsets.
+The equality tests on $J$ and its complement together are the
+full tag equality by restriction and gluing
+(\path{SupportWire.lean}). Multiply each block by the signed scalar
+from the second expansion and sum. There are $4^n$ terms, including
+the zero coefficients. The upper price sum rule charges at most
+$2n\,\mathrm{width}$ in addition to the common bound, since
+$\log 4\le2$. This uses the width of the four-site set, with
+no further label cost (\path{SupportSum.lean}).
+
+The tag already records the output mask at $T$. To restore the test
+we need only an input-mask wire from $L$ to $A$ and a probe-row wire
+from $M$ to $T$. The old decoder is applied locally at $T$, imposing
+the tag equality, and the remaining extra indices are contracted.
+The precise restriction identity is \texttt{tagged\_route\_res} in
+\path{SlantedRoute.lean}. The dimension bound for the recovered price
+must include the tags. This is the bound on
+$|\mathcal B||D^n|^2|I||\mathcal V||M^+|$ in
+\texttt{select\_residue}, \path{FinalSelect.lean}.
+Here $I,D,M^+$ are fixed before the prime is chosen, while
+$|\mathcal B|$ and $|\mathcal V|$ have the required polynomial growth
+in that prime by the packet bounds.
+
+
+\subsection{Choosing the jet radius}
+
+For $100\le W\le s$ put
+\[
+  \tau=1/W,\quad \rho=1/(4W),\quad
+  P=\max(1,250000000\log s)=250000000\log s .
+\]
+By Section~\ref{bez:section} we may use the enlarged radius with
+the same $1/s$ local price saving. We have $1/s\le\tau\le1/100$,
+$\rho\ge1/s^2$ and $\lceil3W\rceil\le3s$, retaining the bound on
+the number of input coordinates.
+
+The degree constant remains $s+3$ and the polarization factor is
+$\gamma=1/(12000s)$. The number of channels $n$ and the integer $q$
+are arranged so that the degree parameter before multiplying by $P_0$
+is $\gamma nq$. Thus the input degree is bounded by the range of
+Corollary~\ref{mcap:polar}, since
+$(s+3)\gamma\le 1/10000$. For the aperture $\alpha=1/(10^6s^3)$ take
+$\beta=1/(50000Ws)$. By Proposition~\ref{cap:read}, it suffices to check
+\[
+  \alpha+\beta\le\rho\gamma
+    \quad\Longleftrightarrow\quad 6W\le5s^2 .
+\]
+This follows from $W\le s$.  The aspect estimate from
+\texttt{Assembly.Decode} is $s^3P/25000000$ per channel, since
+$\log(8s^2/\alpha)\le10\log s$.
+We use the following values for the transport constants, writing
+$b_0$ for the vertical scene displacement to distinguish it from
+a log-length parameter below.
+\[
+\begin{aligned}
+ \lambda&=1/(3s^3), & \kappa&=4608000Ws,\\
+ g&=13000000Ws^4,  & b_0&=1/(96000000Ws^5\sqrt s),\\
+ B&=9.216\cdot10^{15}W^3s^{18}P,&
+ V&=\kappa B=4.2467328\cdot10^{22}W^4s^{19}P .
+\end{aligned}
+\]
+The starting scale is $5.5B/s^3=5.0688\cdot10^{16}W^3s^{15}P$.
+Its box fits the budget $B$, and its error fits $e^{-\lambda B}$.
+The hub grid point lies between $16V+V/s$ and $16V+4V/s$.
+With $k=\lceil e^{V+V/s}\rceil$, the hub charge multiplier is at
+most $k/s^8$, and twice its error is at most $e^{-V}/7$.
+These are the two parts of \texttt{DigitSchedule.hub\_bounds}.
+
+Here $\Delta=nb_0^2 B=nWs^7P$, where $n$ counts the channels.
+The stack charge is at most $3\Delta$, the activation bonus at
+least $4\Delta$, and the packet budget after the factor $g$ equals
+$0.52\Delta$. With the full factor $g+2$ it is at most $0.60\Delta$.
+In the tail bound $\beta\kappa/2=46.08$ covers the label exponent $43$.
+For a common slant on all the supports, take $r=s\sqrt s$ and
+$u=2rb_0$. Then $0<u\le g$. The identity $g\beta=260s^3=260r^2$,
+together with $c=\sqrt{u^2+b_0^2}$ and
+$c-u\le b_0^2/(2u)=b_0/(4r)$, gives
+\[
+ 44c+\beta g(c-u)
+ \le b_0\left(88r+\frac{44+260r^2}{4r}\right)
+ \le154rb_0 ,
+\]
+using $r^2\ge11$. Since $\beta\lambda/2=1/(300000Ws^4)$, this yields
+\[
+ 44c+\beta\bigl(g(c-u)-\lambda/2\bigr)
+          \le-\frac{83}{48000000Ws^4}.
+\]
+In particular $g(c-u)-\lambda/2<0$, so replacing $\beta$ by $j/n$
+on the left preserves the inequality for every relevant support.
+The resulting saving per channel before fees is at least
+\[
+   \frac{83B}{48000000Ws^4}=15936000000 W^2s^{14}P .
+\]
+This covers $3+0.52Ws^7P+2s^6+s^{14}$, using width at most $s^6$
+from \path{FinalNumbers.lean}. The term $2s^6$ pays for summation.
+The net saving is at least $ns^{14}$ for the entire tagged tail.
+The scalar comparisons are in \texttt{Cost.StackBoundApply},
+\texttt{Cost.TiltRate} and \texttt{Cost.FinalNumbers}.
+
+\subsection{The height function and the clipped estimate}
+
+Let $n$ be the square of the least power of two covering
+$1+9s(k+1)$. Put $B_*=1.6\cdot10^{25}s^{43}P$ and
+\[
+ C(s,W)=\bigl(1+64s\lceil e^{40 nB_*}\rceil\bigr)^{200}.
+\]
+The price construction uses $\lceil e^{40nB}\rceil$ tests.
+The height formula retains $B_*\ge B$ as a convenient common
+allowance.  The dependence on $W$ enters $n$ through $k$.
+Since $\log\log C$ is governed by $2\log k$, the allowance makes no
+change to the leading term.  Quantitatively,
+\texttt{BezoutCost.bezout\_range} gives
+\[
+  21\cdot10^{30}s^{19}W^4\log s
+  \le \log\log C(s,W)
+  \le 22\cdot10^{30}s^{19}W^4\log s .
+\]
+Indeed the lower side follows already from $\log C\ge k^2$.
+For the upper side use $\log C\le10^{32}s^{51}k^2$,
+$10^{32}s^{51}\le e^{s^2}$ and $k\le e^{1+V+V/s}$.
+The ceilings for the dyadic width and the test count are retained
+in these inequalities. At $W=s$ the height scale here is $s^{23}\log s$.
+With $\rho=1/(sW)$ the previous bound was
+$s^{23}W^4\log s$, or $s^{27}\log s$ at $W=s$. The reduction
+by four powers comes from one power in each of $\beta^{-1}$ and $g$,
+followed by the common-slant and activation estimates.
+
+Let $R=\log\operatorname{rad}(abc)$ and $L=\log s+2.7868$.
+We use the finite clipped count supplied by
+\texttt{JointABC.joint\_supply}. It supplies the nominal fraction
+$1-1.28/L$ in the line criterion. Combining that count with
+\texttt{MaximumTransfer.from\_bezout} gives
+\begin{equation}\label{delay:joint}
+ H\ge C(s,W)\quad\Longrightarrow\quad
+ (1-1.28/L)(H-R)<(2.56/L+58/W)H .
+\end{equation}
+Here the actual additive loss $2/s+56/W$ was rounded up, using
+$W\le s$. See \path{BezoutCertified.improved_bezout}.
+The constant $2.56$ is the one proved by the finite Lean count.
+
+Combining \eqref{delay:joint} with the upper estimate for
+$\log\log C$ proves Theorem~\ref{bez:main}.
+
+\section{How far the new estimate reaches}
+\label{bez:consequence}
+
+All decimals in formulas are rational numbers. Put
+\[
+  T_j=2^{(2^{2^{50j}})^3},\qquad
+  f(d)=1.403454d+0.259686\log d+2.14484,\qquad
+  J(d)=\max\{17,\lceil f(d)\rceil\}.
+\]
+Thus $J$ is the index of a bound on $\log c$. This choice of
+tower is precisely the one in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean\#L31-L48}{OpenAI's effective statement}.
+
+\begin{theorem}\label{bez:index}
+For every $\eta>0$ and every positive primitive sum,
+\[
+            H\ge T_{J(1/\eta)}\quad\Longrightarrow\quad
+                    (1-\eta)H<R.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first $0<\eta\le1/8$ and let $d=1/\eta$. Use
+\[
+ t=\max\{23.026,2.56d-1.299\},\qquad
+ s=\lceil e^t\rceil,\qquad W=768d^2.
+\]
+Then $s\ge10^{10}$, $t\le\log s\le t+10^{-4}$ and $100\le W\le s$.
+Indeed $d\le(t+1.299)/2.56$, and $e^t/(t+1.299)^2$ increases on
+this interval. To check the inequality for the error, use
+\[
+ 768(1.5068-1.299)=159.5904
+   >58\left(2.56+\frac{2.7868-1.299}{8}\right).
+\]
+Since $t+2.7868\ge 2.56/\eta+1.4878$, this gives
+\[
+       \frac{2.56+1.28\eta}{\log s+2.7868}
+                         +\frac{58}{W}\le\eta .
+\]
+Consequently \eqref{delay:joint} gives the result as soon as
+$H\ge C(s,W)$.
+
+For all $j\ge1$ the definition gives
+\[
+  2.05\cdot 2^{50j}\le\log\log T_j
+   =3(\log 2)\,2^{50j}+\log\log2<3\cdot 2^{50j}.
+\]
+It follows from the cost comparison in \path{BezoutCost} that
+$C(s,W)\le T_j$ when
+\begin{equation}\label{bez:suff}
+  19t+4\log W+\log(t+10^{-4})+71.50\le 50j\log2 .
+\end{equation}
+Here $2.05\cdot 11>22$ and $\log(11\cdot10^{30})+19\cdot10^{-4}<71.50$.
+At $t=23.026$ we have $d<10$, and $j=17$ suffices.
+Otherwise $\log(t+10^{-4})\le\log2.56+\log d$. Dividing the left
+side of~\eqref{bez:suff} by $50\log2$ therefore gives at most
+\[
+ \frac{48.64d+9\log d+
+   4\log768+\log2.56+71.50-19\cdot1.299}{50\log2}<f(d).
+\]
+The three coefficients are bounded separately using
+$768=3\cdot 2^8$, $2.56=2^8/10^2$ and the elementary log
+estimates in \path{BezoutUniform}. For $\eta>1/8$ use
+$\eta=1/8$, $J(8)=17$, $J(1/\eta)\ge17$ and $H\ge0$.
+\end{proof}
+
+\paragraph{Exact comparisons for specific costs.}
+For each row of the table, $s=\lceil e^t\rceil$ and
+\[
+                           T_{j-1}<C(s,W)\le T_j .
+\]
+These strict lower bounds concern this particular cost function and
+these parameter choices. They give no lower bound for $abc$ itself.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$&$t$&$W$&$j$\\
+\midrule
+10&24.301&76800&17\\
+11&26.861&92928&19\\
+16&39.661&196608&26\\
+64&162.541&3145728&94\\
+101&257.261&7834368&146\\
+128&326.381&12582912&184\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the upper bounds substitute in~\eqref{bez:suff}. For the lower
+bounds one can check directly that
+\[
+ 50(j-1)\log 2\le19t+4\log W+
+ \begin{cases}
+    74.15,&t<160,\\
+    75.98,&t\ge160.
+ \end{cases}
+\]
+Indeed $\log(21\cdot10^{30}\cdot23/3)>74.15$, and with $160$
+in place of $23$ this is greater than $75.98$. Apply the lower
+bound on $\log\log C$ and the strict upper bound on $\log\log T_{j-1}$.
+The six comparisons are in \path{BezoutExamples}.
+
+\section{Signed triples and every maximizing pair}
+\label{bez:final}
+
+For nonzero integers $z_i$ of sum zero and with no common
+prime divisor put $Z=\max_i|z_i|$ and $P_0=\rad(|z_1z_2z_3|)$.
+For $\delta>0$ put $d=1+1/\delta$. Then
+\begin{equation}\label{bez:signed}
+  Z<3^{T_{J(d)}}P_0^{1+\delta},\qquad
+  \log Z\ge T_{J(d)}\quad\Longrightarrow\quad Z<P_0^{1+\delta}.
+\end{equation}
+Indeed, after reordering and possibly changing all signs, write
+the triple as $a,b,-c$ with $a,b>0$ and $c=Z$. Any common prime
+divisor of $a,b$ also divides $c$. Theorem~\ref{bez:index} with
+$\eta=1/d$ gives the second assertion. Below the threshold,
+$Z<e^{T_{J(d)}}<3^{T_{J(d)}}$ and $P_0\ge1$.
+
+Consider the best multiplier
+\[
+                 B(\delta)=\sup_{a+b=c}
+                       \frac{c}{\rad(abc)^{1+\delta}}
+\]
+over positive primitive sums. Write $x=d+10^{-6}$ and $m=J(x)$.
+If $c\ge3^{T_m}$ then $H\ge T_m$. By Theorem~\ref{bez:index},
+\[
+  H-(1+\delta)R<-\delta H/(10^6 x)<-\delta\log2.
+\]
+For the last inequality use $x\le f(x)\le m$ and
+$T_m\ge10^6(m+1)$, which follows from
+$(2^m)^{50}\ge2^{49}(m+1)$ for $m\ge1$. Thus $(1,1,2)$ gives a
+larger value than any triple in the tail. The supremum is attained,
+and every maximizing triple satisfies $c<3^{T_m}$.
+
+\paragraph{A common integer rule.}
+When $\delta=p/q$ with $p,q$ positive integers define
+\[
+\begin{aligned}
+ k&=\min\{i\ge0:2^ip\ge p+q\},\qquad d=(p+q)/p,\\
+ A(d)&=1.429102d+2.486331,\\
+ L(d,k)&=1.403454d+0.180002k+2.14484,\\
+ I(p,q)&=\max\{17,\lceil\min\{A(d),L(d,k)\}\rceil\}.
+\end{aligned}
+\]
+Then $J(d)\le J(x)\le I(p,q)$.
+For the affine bound take the tangent to $\log$ at $h=81/8$.
+The inequalities
+\[
+ \log x\le\log h+(x-h)/h,\qquad
+ 2.31500760<\log h<2.31500763
+\]
+give $f(x)<A(d)$. These log bounds follow by writing
+$\log h=4\log3-3\log2$.
+When $d\le8$ the affine bound is below 17. Otherwise $k\ge4$,
+and
+\[
+   \log x\le k\log 2+10^{-6}/8,\qquad
+   10^{-6}(1.403454+0.259686/8)
+    <4(0.180002-0.259686\log 2).
+\]
+This proves the binary bound in the remaining range.
+
+Consequently $I=I(p,q)$ works simultaneously in~\eqref{bez:signed}
+and for the search. In particular
+\[
+              \log Z\ge T_I\quad\Longrightarrow\quad
+                    Z^q<P_0^{p+q}.
+\]
+Here is the comparison at six rational exponents. The top line
+uses the defect for a strict radical inequality. The middle line
+uses the smaller defect in OpenAI's original search.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$\delta$&$1/10$&$1/15$&$1/63$&$1/100$&$1/127$&$1/1000$\\
+\midrule
+$\lceil64000d\rceil$&704000&1024000&4096000&6464000&8192000&64064000\\
+$\lceil64000(d+1)\rceil$&768000&1088000&4160000&6528000&8256000&64128000\\
+$I(p,q)$&19&26&94&146&184&1409\\
+\bottomrule
+\end{tabular}
+\end{center}
+We can evaluate the rule using integers. In the finite interval $c<3^{T_I}$,
+compare the ratios $c^q/\rad(abc)^{p+q}$ by cross multiplication.
+This returns the $q$-th power of $B(\delta)$ and every maximizing
+pair, with no numerical tie breaking. Even $T_{17}$ is too
+large for direct enumeration.
+
+\paragraph{Sharp integer comparisons.}
+Write $O(d)=\lceil64000d\rceil$ for the original index at defect
+$1/d$. OpenAI's original search uses $O(d+1)$.
+For $m=J(d)$, $m=J(x)$ or $m=I(p,q)$ in the rational case, one has
+\[
+\begin{array}{ll}
+ d>2: & 7529m<O(d),\\
+ d>1: & 7529m<O(d+1),\\
+ m>17: & 36109m<O(d),\qquad 39665m<O(d+1).
+\end{array}
+\]
+To prove the first two when $m=17$, use $7529\cdot17=127993$.
+When $m\ge18$ we have $m<A(d)+1$, so
+\[
+ \frac{64000d}{m}>
+ \frac{64000}{1.429102}\left(1-\frac{3.486331}{m}\right),
+\quad
+ \frac{64000(d+1)}m>
+ \frac{64000}{1.429102}\left(1-\frac{2.057229}{m}\right).
+\]
+Each right side is increasing, and substitution of $18$ gives the
+claims. For sharpness use $d=2.00001$ in the first case and
+$d=1.00001$ in the second. Both give $m=17$ and original index
+$128001$. For the last two factors take $d=10.15585$.
+The bound $\log d\ge\log h+1-h/d$ gives $f(d)>17$.
+The affine estimate gives $m=18$, while $O(d)=649975$ and
+$O(d+1)=713975$. Increasing any one of the four factors by one
+fails in the corresponding example.
+
+\paragraph{Formal record.}
+The cost inversion uses \path{BezoutTower}, \path{BezoutABC}
+and \path{BezoutUniform}. The signed statements use \path{PatchIndex}
+and \path{PatchSigned}. The exact search and comparison proofs run
+from \path{PatchSlope} to \path{PatchCommon}. The entry file
+\path{ABCBezout.lean} reports dependencies for the correction,
+the comparison and the signed inequalities. Some earlier steps
+retain explicit hypotheses that are discharged in the final
+arithmetic theorems. Lean checks the formal statements. The
+identification of those statements with this account is subject to
+independent review. AI systems assisted with proofs, implementation
+and writing.
+\end{document}
