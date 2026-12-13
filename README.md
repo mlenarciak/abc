@@ -2,6 +2,10 @@
 
 > *stay kind, stay humble, stay curious. its a brave new world.*
 
+**[The optimal abc multiplier](proofs/00i-optimal-multiplier.md)** · [Paper](papers/the-optimal-abc-multiplier.pdf) · [Lean](upstream/optimal/README.md)
+
+The extra margin in the shifted estimate retains every maximizing triple. The smaller finite search has the same optimal multiplier as the original effective specification.
+
 **[A determinant comparison and its limits](proofs/00h-comparison-and-rank.md)** · [One determinant](papers/one-determinant-and-many-primes.pdf) · [Sharp rank bound](papers/entropy-and-placewise-rank.pdf) · [Rational examples](papers/integer-matrices-near-the-entropy-bound.pdf) · [Lean and tests](upstream/comparison/README.md)
 
 A single matrix can approach the entropy bound even over the rationals. A further improvement by this route would need to use extra structure. These companion results are separate from the signed derivation.

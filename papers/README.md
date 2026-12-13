@@ -8,6 +8,8 @@ Start with [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) and the [comb
 
 Papers 00H, 00J and 00K study [ordinary determinants and placewise low-rank approximation](../proofs/00h-comparison-and-rank.md). Paper 00H combines two kinds of divisibility. Paper 00J gives a sharp limiting constant. Paper 00K constructs rational examples at fixed rank ratio, proves exact sign equations near equality and solves an integral extremal problem for infinitely many dimensions.
 
+[Paper 00I](the-optimal-abc-multiplier.pdf) uses a strict margin to bound the height of every maximizer for the best uniform multiplier. The [Lean proof](../upstream/optimal/README.md) compares the indices in the same tower.
+
 [Paper 00G](from-local-savings-to-integer-abc.pdf) isolates the comparison that converts local savings into a contradiction. See the [Lean derivation](../upstream/direct/README.md) for a separate, smaller graph using OpenAI's proof machinery.
 
 Papers 00D, 00E and 00F give the [strongest cutoffs in this collection](../proofs/00d-asymmetric-radical-bounds.md). Read 00D for the moving square divisors, 00E for general triples and quartic weights, and 00F for the numerical schedule. Their [Lean entrypoint](../upstream/compact/ABCCompact.lean) includes Paper 00.
@@ -85,6 +87,7 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00F | [The height cost of a compact digit schedule](compact-height-schedule.pdf) | [TeX](compact-height-schedule.tex) | [00D](../proofs/00d-asymmetric-radical-bounds.md) · [Verification](../upstream/compact/README.md) |
 | 00G | [From local savings to integer abc](from-local-savings-to-integer-abc.pdf) | [TeX](from-local-savings-to-integer-abc.tex) | [00G](../proofs/00g-from-local-savings-to-integer-abc.md) · [Verification](../upstream/direct/README.md) |
 | 00H | [One determinant, many local choices](one-determinant-and-many-primes.pdf) | [TeX](one-determinant-and-many-primes.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
+| 00I | [The optimal abc multiplier](the-optimal-abc-multiplier.pdf) | [TeX](the-optimal-abc-multiplier.tex) | [00I](../proofs/00i-optimal-multiplier.md) · [Verification](../upstream/optimal/README.md) |
 | 00J | [Entropy and placewise rank approximation](entropy-and-placewise-rank.pdf) | [TeX](entropy-and-placewise-rank.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
 | 00K | [Integer matrices near the entropy bound](integer-matrices-near-the-entropy-bound.pdf) | [TeX](integer-matrices-near-the-entropy-bound.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
 | 00M | [Packing cross-polytopes and constructing large abc ratios](packing-and-extreme-abc-triples.pdf) | [TeX](packing-and-extreme-abc-triples.tex) | [00M](../proofs/00m-packing-and-extreme-abc-triples.md) · [Certificate](../proofs/checks/check_polynomial_packing.py) |

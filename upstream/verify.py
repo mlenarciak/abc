@@ -21,6 +21,35 @@ LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
+OPTIMAL_MANIFEST = "c5c95edb6fffffffadf311212f505bd86c7ea2968f20605442588f633f342591"
+OPTIMAL = {
+    "ABCHeight.Direct.same_tower",
+    "ABCHeight.Direct.least",
+    "ABCHeight.Direct.rational_index",
+    "ABCHeight.Direct.all_indices",
+    "ABCHeight.Direct.beyond_floor",
+    "ABCHeight.Direct.sharp_indices",
+    "ABCHeight.Direct.improved_log",
+    "ABCHeight.Direct.witness_dominates",
+    "ABCHeight.Direct.spare",
+    "ABCHeight.Direct.strict_tail",
+    "ABCHeight.Direct.global_iff_local",
+    "ABCHeight.Direct.best_exists",
+    "ABCHeight.Direct.reduced_iff",
+    "ABCHeight.Direct.reduced_nonempty",
+    "ABCHeight.Direct.least_multiplier",
+    "ABCHeight.Direct.unique_support",
+    "ABCHeight.Direct.same_record",
+    "ABCHeight.Direct.one_list",
+    "ABCHeight.Direct.best_between",
+    "ABCHeight.Direct.record_order",
+    "ABCHeight.Direct.recover_log",
+    "ABCHeight.Direct.recover_spec",
+    "ABCHeight.Direct.all_ties",
+    "ABCHeight.Direct.identical_codes",
+    "ABCHeight.Direct.smallPower_exact",
+    "ABCHeight.Direct.small_computable",
+}
 DIRECT = {
     "ABCHeight.Direct.positive", "ABCHeight.Direct.signed",
     "ABCHeight.Direct.signed_power", "ABCHeight.Direct.signed_uniform",
@@ -268,12 +297,13 @@ def relative(module: str) -> Path:
 
 def sources(upstream: Path, build: Path, refined: bool = False, *,
             compact: bool = False, direct: bool = False,
-            comparison: bool = False) -> dict[str, set[str]]:
+            comparison: bool = False, optimal: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
+    direct = direct or optimal
     compact = compact or direct or comparison
     if compact and refined:
         raise ValueError("The two digit schedules use different source graphs")
@@ -291,6 +321,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
+        elif optimal and (HERE / "optimal" / path).is_file():
+            data = (HERE / "optimal" / path).read_bytes()
         elif comparison and (HERE / "comparison" / path).is_file():
             data = (HERE / "comparison" / path).read_bytes()
         elif (direct or comparison) and (HERE / "direct" / path).is_file():
@@ -311,14 +343,16 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCComparison" if comparison else
+    add("ABCOptimal" if optimal else "ABCComparison" if comparison else
         "ABCStandalone" if direct else "ABCCompact" if compact else
         "ABCRefined" if refined else "ABCChecked")
     if direct:
-        manifest = (HERE / "direct" / "sources.json").read_bytes()
-        if hashlib.sha256(manifest).hexdigest() != MANIFEST:
+        layer_name = "optimal" if optimal else "direct"
+        count, digest_pin = (637, OPTIMAL_MANIFEST) if optimal else (624, MANIFEST)
+        manifest = (HERE / layer_name / "sources.json").read_bytes()
+        if hashlib.sha256(manifest).hexdigest() != digest_pin:
             raise RuntimeError("Manifest mismatch")
-        if len(graph) != 624 or json.loads(manifest) != {
+        if len(graph) != count or json.loads(manifest) != {
             m: hashlib.sha256(v).hexdigest() for m, v in files.items()
         }:
             raise RuntimeError("Incorrect import closure or source change")
@@ -341,7 +375,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             raise RuntimeError(f"Unverified local modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
-    expected_count = 515 if direct else 585
+    expected_count = 519 if optimal else 515 if direct else 585
     if len(oai) != expected_count or (not direct and digest != OAI_DIGEST):
         raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
     for module, data in files.items():
@@ -349,8 +383,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
     if direct:
-        print("Source manifest SHA256", MANIFEST)
-        print("Verified 624 module sources. Neither upstream Main is imported.")
+        print("Source manifest SHA256", digest_pin)
+        print(f"Verified {count} module sources. Neither upstream Main is imported.")
         return graph
     local = sorted(set(files) - set(oai))
     local_hash = hashlib.sha256()
@@ -400,6 +434,9 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
     if "ABCStandalone" in graph:
         report = finished["ABCStandalone"]
         needed = DIRECT
+        if "ABCOptimal" in graph:
+            report += finished["ABCOptimal"]
+            needed = needed | OPTIMAL
     else:
         report = finished["ABCChecked"]
         needed = REQUIRED
@@ -428,7 +465,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in ("ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -444,6 +481,7 @@ def main() -> None:
     variant.add_argument("--refined", action="store_true", help="check the first quantitative refinements")
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
+    variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
     variant.add_argument("--comparison", action="store_true", help="check the price and rank comparisons")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
@@ -467,7 +505,7 @@ def main() -> None:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
         graph = sources(upstream, build, args.refined, compact=args.compact,
-                        direct=args.direct, comparison=args.comparison)
+                        direct=args.direct, comparison=args.comparison, optimal=args.optimal)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))
