@@ -8,3 +8,5 @@ Compiled 602 modules with -DwarningAsError=true
 'IntegerABC.classicalABCInt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntegerABC.integer_abc_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ABCHeight.Direct.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 602 modules against their imports
+leanchecker --fresh replayed IntegerABC and all imported declarations
