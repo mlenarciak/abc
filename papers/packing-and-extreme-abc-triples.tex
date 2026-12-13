@@ -50,8 +50,8 @@ of translative packings of the unit ball of \(\ell_1^n\).
 We obtain \(\limsup\Delta_n^{1/n}<0.694306\).
 The proof uses a distribution on the real line, several polynomial
 functions of a single coordinate, and the spherical code method.
-Counting monomials jointly gives a smaller rank than multiplying
-the dimensions of the individual spherical polynomial spaces.
+For our parameters the joint count of scalar monomials gives a smaller
+rank bound than separate counts on the spherical polynomial spaces.
 Bright's lattice construction then gives infinitely many primitive
 triples \(a+b=c\) with
 \(\log(c/\rad(abc))>6.7889\sqrt{\log c}/\log\log c\).
@@ -174,14 +174,19 @@ most \(\exp(-n(h(X)-o(1)))\), taking the information tolerance to
 zero slowly. Intersecting with sufficiently large finite cubes
 makes the sets bounded without affecting this estimate.
 
+\begin{prop}\label{pk:twoe}
+The logistic law alone gives \(D\le2/e\). Thus in the arithmetic
+estimate one can use every constant below \(4\sqrt e=6.59488\ldots\).
+\end{prop}
+\begin{proof}
 Apply this to \(X_t=tX\), with \(X\) logistic as above and
 \(0<t<1\). Since \(\psi\) is even and strictly increasing on the
 positive axis, \(\pkE\psi(X_t)<1\). Fix
 \(0<\epsilon<1-\pkE\psi(X_t)\). The preceding local bound and
 \eqref{pk:vol} give \(D\le2/(et)\), hence \(D\le 2/e\)
-as \(t\uparrow1\). The next sections improve this by allowing
-exponentially many words in the averaging region and bounding
-their number with polynomial kernels.
+as \(t\uparrow1\). For the second assertion use the lattice
+argument in Section~\ref{pk:abc} with \(2/e\) in place of the sharper base.
+\end{proof}
 
 \section{A positive polynomial on the sphere}\label{pk:poly}
 
@@ -305,13 +310,15 @@ assuming these vectors are nonzero. Put
 
 \begin{lem}\label{pk:multi}
 Let \(B\) be a positive semidefinite kernel on the finite code
-with diagonal bounded independently of \(n\). Suppose for fixed
+with diagonal bounded uniformly. Suppose for fixed
 \(\epsilon>0,\lambda_j\ge0\) that
 \begin{equation}\label{pk:off}
  \epsilon+B(x,y)+\sum_{j=1}^k\lambda_j(t_j(x,y)-\rho_j)
  \le0\qquad(x\ne y).
 \end{equation}
-Then the size \(M\) of the code satisfies
+For fixed \(k\) and fixed parameters, the bound on code size \(M\)
+below is uniform in the code and in \(B\) for a fixed diagonal bound.
+In particular
 \(\limsup n^{-1}\log M\le R_*\).
 \end{lem}
 
@@ -358,15 +365,18 @@ The weights over all monomials sum to \(Z_*^n\). Therefore the
 number of possible monomials is at most
 \(Z_*^n\prod_j r_j^{-d_j}\).
 Their evaluation vectors span the columns of the scaled product.
-Add the ranks over parities and use \(d_j\le (a_j+\zeta)n\).
+Add the ranks over parities. Use \(r_j\le1\) and \(d_j\le (a_j+\zeta)n\).
 Substitution in \eqref{pk:rankbound}, followed by
 \(\zeta\downarrow0\), proves the lemma.
 \end{proof}
 
-A separate count of spherical polynomial dimensions would give
-the exponent \(\sum_j\pkL(\rho_j)\). The saving here uses the
-fact that all \(k\) entries at one position are polynomials of
-the same number. For example, a degree-two monomial at that
+Separately one can use \(\sum_j\pkL(\rho_j)\). Indeed the rank of
+each factor is bounded by the dimension of polynomials of the given
+degree on its sphere. Tensoring column bases gives the product bound.
+Equivalently the \(K^2-1\) conclusion in Lemma~\ref{sch:packing-kl}
+gives this bound by summing entries after Schur multiplication.
+Use the smaller of the two exponents. The joint count can save
+because all \(k\) entries at one position depend on the same number. For example, a degree-two monomial at that
 position can arise either from two linear factors or from one
 quadratic factor. The count above charges for it once.
 
@@ -433,8 +443,8 @@ and \(A,\lambda_j\) are multiplied by \(b\).
 For words from this law restrict to a bounded typical set where
 the squared norm of the concatenated embedding divided by \(n\)
 is within \(\eta\) of \(bA\), and the corresponding normalized
-energies \(L_j(x)\) are within \(\eta\) of \(b\lambda_j\).
-Here \(L_j(x)=b\sum_iY_j(z_i(x))^2/(nM_j)\),
+energies \(\mathcal E_j(x)\) are within \(\eta\) of \(b\lambda_j\).
+Here \(\mathcal E_j(x)=b\sum_iY_j(z_i(x))^2/(nM_j)\),
 with \(x_i=bQ(z_i(x))\).
 Use the volume estimate from Section~\ref{pk:logistic}.
 
@@ -443,7 +453,7 @@ products by \(n\), the part from the orthogonal complement gives a
 positive semidefinite kernel \(B\) with diagonal at most \(bA+\eta\).
 For different words, the distance identity gives
 \[
- B(x,y)+\sum_j\sqrt{L_j(x)L_j(y)}\,t_j(x,y)
+ B(x,y)+\sum_j\sqrt{\mathcal E_j(x)\mathcal E_j(y)}\,t_j(x,y)
                 \le bA+\eta-\tfrac12 .
 \]
 Take \(\eta\) smaller than all \(b\lambda_j\).
@@ -478,11 +488,11 @@ We perturb it by even polynomials. Set
 Both perturbations have absolute value below \(1/4\).
 Indeed \(|L_j|\le1\) follows since the derivative of
 \((1-z^2)(L_j')^2+j(j+1)L_j^2\) is \(2z(L_j')^2\).
-Use \(k=16\), with parameters \(t_j\) specified by the following
+Use \(k=16\), with parameters \(u_j\) specified by the following
 array, read across the rows.
 \[
  \begin{array}{c|rrrr}
-  j &\multicolumn{4}{c}{10^7t_j}\\\hline
+  j &\multicolumn{4}{c}{10^7u_j}\\\hline
   1\text{--}4&1435820&266810&105317&55104\\
   5\text{--}8&33448&22277&15808&11750\\
   9\text{--}12&9046&7161&5797&4781\\
@@ -491,8 +501,8 @@ array, read across the rows.
 \]
 The following choices make the degree ratio rational as well.
 \[
- \rho_j=\frac{2t_j}{1+t_j^2},\qquad
- a_j=\frac{t_j^2}{1-t_j^2},\qquad
+ \rho_j=\frac{2u_j}{1+u_j^2},\qquad
+ a_j=\frac{u_j^2}{1-u_j^2},\qquad
  r_j=\frac{a_j}{1-\sum_{i=1}^{16}a_i}
                    \quad (1\le j\le16).
 \]
@@ -509,6 +519,7 @@ The rational bounds used in Theorem~\ref{pk:transfer} are
  h-(2-\log 2)&>0.0573650818\\
  A&<0.5308055170\\
  C_*&<0.8955240772\\
+ \sum_j\pkL(\rho_j)&>0.1101781570\\
  R_*&<0.1097157445\\
  \Gamma&>0.0579955084\\
 \bottomrule
@@ -559,7 +570,7 @@ first assertion of Theorem~\ref{sch:packing-main}.
 In particular the rational bound \(\Gamma>0.05799\)
 suffices for all our stated headline constants.
 
-\section{From the packing base to primitive triples}
+\section{From the packing base to primitive triples}\label{pk:abc}
 
 We give a direct version of Bright's lattice argument.
 For a full-rank lattice $\Lambda$ in dimension $d$ with shortest
@@ -629,6 +640,7 @@ admissible. The certified logarithmic inequalities allow a
 choice of $D'>D$ with $4\sqrt{2/D'}>6.7889$.
 This completes the proof of Theorem~\ref{sch:packing-main}.
 
+\clearpage
 \section{Uniform lower bounds for the optimal constants}\label{pk:uniform}
 
 For \(s>1\) and \(m>0\) put \(P=\rad(abc)\),

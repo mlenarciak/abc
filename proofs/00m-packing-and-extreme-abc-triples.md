@@ -1,6 +1,6 @@
 # 00M. Packing cross-polytopes and constructing large abc ratios
 
-[Eight-page paper](../papers/packing-and-extreme-abc-triples.pdf) · [LaTeX](../papers/packing-and-extreme-abc-triples.tex) · [Rational certificate](checks/check_polynomial_packing.py) · [Output](checks/packing-results.txt)
+[Nine-page paper](../papers/packing-and-extreme-abc-triples.pdf) · [LaTeX](../papers/packing-and-extreme-abc-triples.tex) · [Rational certificate](checks/check_polynomial_packing.py) · [Output](checks/packing-results.txt)
 
 ## What the proof gives
 
@@ -33,7 +33,7 @@ The scale can be selected for each $u$ or $m$. No assumption about the spacing o
 
 1. **The logistic distribution.** Its entropy and mean absolute difference give a first packing bound $D\le 2/e$. Restrict attention to words with prescribed empirical averages. Averaging the number of centers in translates converts a bound on local code size into a bound on packing density.
 2. **Weighted spherical codes.** Embed the distance $|x-y|$ as a squared Hilbert distance using indicators of half-lines. Use sixteen orthogonal directions, keeping the remaining positive semidefinite kernel in the estimate. Section 3 gives the degree calculation underlying the [Kabatiansky–Levenshtein bound](https://arxiv.org/pdf/1212.5966#page=5).
-3. **A common variable.** At each position, the sixteen entries are polynomials of a single scalar. Split into parity classes before clearing the normalizations. The same monomial may come from different spherical blocks. Counting it once bounds the rank by a weighted generating series. The trace inequality in Section 4 converts this rank bound into a bound on the number of words.
+3. **A common variable.** At each position, the sixteen entries are polynomials of a single scalar. Split into parity classes before clearing the normalizations. The same monomial may come from different spherical blocks. Counting it once bounds the rank by a weighted generating series. Section 4 uses the trace inequality to convert the rank bound into a bound on the number of words. One can take the smaller of the joint and separate exponents. For the sixteen functions in the certificate the joint exponent is below $0.1097157445$ and the separate exponent is above $0.1101781570$. Other parameters can favor the separate count.
 4. **An explicit certificate.** The input density and change of variable are specified by eight rational coefficients. The remaining sixteen numbers fix the degrees. The certificate checks orthogonality, weight inequalities, series errors and the final logarithmic comparisons with exact rational arithmetic.
 
 ## Reproduction and limits
