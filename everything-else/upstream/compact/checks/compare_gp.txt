@@ -1,0 +1,9 @@
+Counts for losses 1/8, 1/4, 1/3, 1/2, 1 [1628, 551, 280, 66, 0]
+Unique largest ratio at (14337, 14336, 71051694, 31071430177, 1649) strictly between 1854.810 and 1854.811
+W < r^(16/5) at [(43, 38), (81, 49), (1029, 29), (1331, 113), (14337, 14336)]
+Row digest c0d50d89371f9974332d42757205be2ffcd04c0e18e496317a948e8f262cb7d2
+Original GP 54397479 pairs 830 hits
+Extra GP 2 18919 90670868 pairs 1443 hits
+Extra GP 18920 26755 90655211 pairs 230 hits
+Extra GP 26756 32768 90663825 pairs 231 hits
+Exact match 326387383 pairs 2734 hits

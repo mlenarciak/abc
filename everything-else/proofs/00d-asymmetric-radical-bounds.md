@@ -69,4 +69,4 @@ $$
    (r,v)=(14337,14336),\qquad (J,D,h)=(71051694,31071430177,1649).
 $$
 
-Here $r=3^5\cdot59,\ v=2^{11}\cdot7,\ r-v=1,\ h=17\cdot97$. All 2,734 rows were checked independently in PARI/GP, with an exhaustive comparison through 1024. The finite computation is separate from the proof of finiteness. [Files, checks and output hash](../upstream/compact/README.md)
+Here $r=3^5\cdot59,\ v=2^{11}\cdot7,\ r-v=1,\ h=17\cdot97$. Independent PARI/GP scans covered all 326,387,383 inputs. The [sorted output](../upstream/compact/checks/compare_gp.txt) matched all 2,734 C++ rows byte for byte. The finite computation is separate from the proof of finiteness. [Files, checks and output hash](../upstream/compact/README.md)

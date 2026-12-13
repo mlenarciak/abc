@@ -36,13 +36,25 @@ gp -fq -s 256M all_pairs.gp </dev/null
 
 The first three programs use only Python 3.11 or newer. [The fourth](checks/all_pairs.py) compiles [a C++20 program](checks/all_pairs.cpp) with g++ and unsigned 128-bit arithmetic. It checks the count independently using Möbius inversion, the digest of the complete output and its restriction to [the original family](../refinements/README.md). [PARI/GP](checks/all_pairs.gp) factors all reported hits and enumerates all 318,963 coprime pairs through 1024 from scratch. The final line should report 318,963 short pairs, 301 short hits and 2,734 full hit rows checked.
 
-For a second, exhaustive implementation, [the complementary PARI program](checks/extra_pairs.gp) visits exactly the coprime pairs with $\gcd(rv,6)>1$. Use it together with the [original family](../refinements/checks/quartic_box.gp). The complementary run can take many hours. Split its inclusive row range if desired.
+### Independent enumeration
+
+PARI/GP and C++ agree on all **326,387,383** coprime pairs. The [original family](../refinements/checks/quartic_box.gp) accounts for 54,397,479 pairs and 830 hits. The [complement](checks/extra_pairs.gp), with $\gcd(rv,6)>1$, adds 271,989,904 pairs and 1,904 hits. The [comparison](checks/compare_gp.py) uses Möbius inversion for the number of inputs in each range and matches the sorted output byte for byte. See the [run record](checks/compare_gp.txt).
+
+To repeat the full cross-check, start from the compiled CSV above. Use fresh output filenames. The PARI runs can take many hours. The first run here writes CSV directly. For the recorded check we ran that search in blocks and converted its hit lists to the same CSV format.
 
 ```sh
-printf '%s\n' 'iferr(scan(2,32768),E,print(E);quit(1));' 'quit(0);' | gp -fq -s 256M extra_pairs.gp
+set -eu
+gp -fq -s 256M ../../refinements/checks/quartic_box.gp </dev/null > odd.csv
+for span in 2-18919 18920-26755 26756-32768
+do
+  lo=${span%-*}
+  hi=${span#*-}
+  printf '%s\n' "iferr(scan($lo,$hi),E,print(E);quit(1));" 'quit(0);' |
+    gp -fq -s 256M extra_pairs.gp > "extra-$span.log"
+done
+python3 -B compare_gp.py all-32768.csv odd.csv \
+  extra-2-18919.log extra-18920-26755.log extra-26756-32768.log
 ```
-
-The expected counts from the compiled enumeration for the complementary rows are 271,989,904 pairs and 1,904 hits. The smaller check `scan(2,1024)` gives 265,940 pairs and 219 hits.
 
 The output of the compiled enumeration consists of 2,734 ASCII rows `r,v,J,D,h` in order with one LF per row. The SHA-256 digest is `c0d50d89371f9974332d42757205be2ffcd04c0e18e496317a948e8f262cb7d2`. This is a finite computation outside the Lean proof.
 
