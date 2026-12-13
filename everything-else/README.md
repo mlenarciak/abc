@@ -1,6 +1,6 @@
 # Everything else
 
-[Back to integer abc](../README.md) · [Catalogue](CATALOGUE.md) · [All papers](papers/README.md)
+[Back to integer abc](../README.md) · [Proof index](proof-index/README.md) · [Catalogue](CATALOGUE.md) · [All papers](papers/README.md)
 
 | Topic | Where to start |
 | --- | --- |

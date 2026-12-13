@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Integer abc · Proof dependencies</title>
+<style>
+:root{
+ --paper:#f6f5f0; --surface:#fffefa; --text:#192932; --muted:#516369; --rule:#d3d9d4;
+ --accent:#00665f; --active:#e0efea; --amber:#8b4e1c; --soft:#efede7;
+ --ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --code:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --serif:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+ :root{ --paper:#10181a; --surface:#182427; --text:#ecede7; --muted:#b6c4c6;
+  --rule:#36494b; --accent:#86ddca; --active:#254744; --amber:#efb37a; --soft:#243133 }
+}
+*{box-sizing:border-box}
+body{margin:0; color:var(--text); background:var(--paper); font:15px/1.53 var(--ui)}
+main{max-width:1580px; margin:auto; padding:24px clamp(16px,3.8vw,58px) 36px}
+a{color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere}
+button,input,select{font:inherit; color:inherit; background:var(--surface); border:1px solid var(--rule); border-radius:5px}
+button,input,select,summary{min-height:40px}
+button,summary,select{cursor:pointer}
+button:disabled{opacity:.42; cursor:default}
+button:hover:enabled,summary:hover{color:var(--accent)}
+button{padding:.35rem .85rem}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--accent); outline-offset:3px}
+::selection{background:#ffdfa8; color:#192932}
+code,pre,.mono{font-family:var(--code)}
+code{font-size:.92em; overflow-wrap:anywhere}
+.mast{display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--text); padding-bottom:12px}
+.brand,.smallcap,.lbl{font-size:.73rem; font-weight:690; letter-spacing:.11em; text-transform:uppercase; color:var(--muted)}
+.brand{color:var(--accent)}
+#how{font-size:.85rem}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif); font-weight:400}
+h1{font-size:clamp(2rem,4vw,3.5rem); line-height:1.04; letter-spacing:-.046em}
+h1 em{font-weight:400; color:var(--accent)}
+h2{font-size:1.52rem; line-height:1.25}
+h3{font-weight:650; font-size:1rem}
+.hero{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px; padding:28px 0 24px}
+.guide{display:flex;flex-flow:row wrap;gap:6px;margin-bottom:12px}
+.guide a{color:var(--accent);background:var(--active);font-weight:600;font-size:.86rem;padding:6px 11px;text-decoration:none;border:1px solid transparent;border-radius:4px}
+.guide a:hover,.guide a:focus-visible{border-color:var(--accent)}
+.intro{border-left:3px solid var(--accent);padding:3px 0 3px 12px;line-height:1.55}
+.sub{margin-top:11px; color:var(--muted); font-size:.94rem; max-width:620px}
+.stats{display:grid; grid-template-columns:repeat(3,auto); column-gap:clamp(.8rem,2.1vw,2rem); margin:0}
+.stats dt{font-size:.77rem; color:var(--muted)}
+.stats dd{margin:0; font-size:2rem; font-family:var(--serif); line-height:1.14; font-variant-numeric:tabular-nums}
+.stats div:nth-child(2) dd{color:var(--accent)}
+.stats div:nth-child(3) dd{color:var(--amber)}
+.controls{display:grid; grid-template-columns:minmax(200px,1.27fr) minmax(210px,1fr) minmax(190px,.72fr) auto; align-items:end; gap:14px; padding:15px 0 18px; border-block:1px solid var(--rule)}
+.lbl{display:block; padding:0 0 5px 1px}
+label,article,aside,header,section,.col{min-width:0}
+input,select{width:100%; padding:0 .7rem; font-size:.91rem}
+input::placeholder{color:var(--muted)}
+#q{font-family:var(--code)}
+.reset{padding-inline:1.1rem; font-size:.9rem}
+.legend{padding:10px 0; min-height:46px; color:var(--muted); font-size:.85rem}
+.grid{display:grid; gap:20px; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:start}
+.panel{background:var(--surface); border:1px solid var(--rule); border-radius:8px; overflow:hidden}
+.inspector{position:sticky; top:10px; max-height:calc(100vh - 20px); overflow:auto; scroll-padding-top:12px}
+.bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:9px; padding:11px 16px}
+#counts{font-size:.86rem; font-variant-numeric:tabular-nums}
+.navbuttons{display:flex; gap:5px}
+.navbuttons button{min-height:34px; font-size:.8rem; padding:.2rem .65rem}
+#hits{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
+#hits li{border-bottom:1px solid var(--rule)}
+.hit{display:block; width:100%; text-align:left; border:none; border-radius:0; position:relative; padding:12px 16px}
+.hit:hover,.hit.active{background:var(--active); color:var(--accent)}
+.hit.active::before{content:""; width:4px; background:var(--accent); position:absolute; inset:0 auto 0 0}
+.title{display:block; font-size:.9rem; font-weight:600; overflow-wrap:anywhere; line-height:1.35}
+.meta{display:block; margin-top:5px; font-size:.75rem; color:var(--muted); overflow-wrap:anywhere; line-height:1.4}
+.bottom{padding:12px 16px; font-size:.83rem; color:var(--muted)}
+#detail{padding:20px 21px}
+#detail .name{display:block; font-size:clamp(.96rem,1.25vw,1.18rem); color:var(--text); letter-spacing:-.015em; overflow-wrap:anywhere; line-height:1.4; margin-top:7px; font-family:var(--code); font-weight:600}
+.panel p{margin:7px 0; color:var(--muted); font-size:.87rem}
+#detail a{font-size:.85rem}
+#detail .location{font-family:var(--code); font-size:.83rem; overflow-wrap:anywhere}
+#detail .refs{display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin:.6rem 0 1rem}
+#detail h3{margin:.8rem 0 .4rem}
+details{border-top:1px solid var(--rule); margin-top:8px}
+summary{padding:10px 2px; font-weight:620; font-size:.9rem}
+details ol,details ul{padding:0 0 0 1.38rem; margin:.25rem 0 .7rem}
+details li{font-size:.82rem; padding:3px 0; color:var(--muted)}
+li a{font-size:.835rem; font-family:var(--code)}
+small{font-size:.8rem}
+pre{margin:4px 0 12px; font-size:.82rem; line-height:1.55; background:var(--soft); border-radius:5px; padding:12px; overflow:auto; tab-size:2; max-height:340px}
+pre span{color:var(--muted); user-select:none}
+pre .markline{display:block; color:var(--text); background:var(--active); user-select:text; min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:4ch;text-indent:-4ch}
+#method{scroll-margin-top:12px; margin-top:28px; margin-bottom:18px}
+#method summary{font-family:var(--serif); font-size:1.35rem; font-weight:400}
+#method .notes{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); margin:12px 0}
+.notes h3{margin-bottom:5px}
+.notes p,footer{font-size:.87rem; color:var(--muted)}
+.empty{padding:20px; color:var(--muted)}
+.pagerline{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+.flag{color:var(--amber)}
+#skip{display:none}
+footer{padding-top:16px; border-top:1px solid var(--rule)}
+#notice{white-space:pre-wrap; overflow-wrap:anywhere}
+@media(max-width:980px){
+ .controls{grid-template-columns:1fr 1fr auto}
+ .controls label:first-child{grid-column:1/-1}
+ .grid{grid-template-columns:minmax(0,4fr) minmax(0,5fr); gap:12px}
+ #detail{padding:16px}
+ main{padding-inline:16px}
+}
+@media(max-width:720px){
+ main{padding:16px 13px 22px}
+ .grid{display:flex; flex-direction:column; gap:14px; align-items:stretch}
+ .inspector{position:static; top:auto; max-height:none; order:-1; scroll-margin-top:6px}
+ .controls{grid-template-columns:1fr auto; gap:8px}
+ .controls label:nth-child(2){grid-column:1/-1}
+ .controls label:nth-child(3){grid-column:1}
+ .mast{gap:7px}
+ .brand{font-size:.67rem}
+ .hero{padding-block:20px}
+ .stats{justify-content:space-between; width:100%}
+ #skip{display:inline}
+ .sub{font-size:.9rem}
+ .hit{padding:11px 13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mast"><div class="brand">Integer <i>abc</i> &nbsp; / &nbsp; Lean 4.34.1</div><a id="how" href="#method">How to read this</a></div>
+ <div class="hero">
+   <div><h1>Integer <em>abc</em> in Lean</h1>
+   <p class="sub">Explore the signed inequality and three related results. Select a Lean declaration to read its source and see how the proof uses it. <a href="https://github.com/mlenarciak/abc/blob/a7dac10c433cac0fc93f686d18d68382ac0fea0b/integer-abc.pdf" target="_blank" rel="noopener noreferrer">Read the paper ↗</a></p></div>
+   <dl class="stats"><div><dt>Project files</dt><dd>602</dd></div><div><dt>Reached</dt><dd>540</dd></div><div><dt>Imports only</dt><dd>62</dd></div></dl>
+ </div>
+</header>
+<noscript><p class="empty">The offline explorer uses JavaScript. The proof itself can be read on GitHub without this index.</p></noscript>
+<section class="controls" aria-label="Search and filter">
+ <label><span class="lbl">Search name or module</span><input id="q" type="search" placeholder="e.g. ShiftTarget or wideBuild" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+ <label><span class="lbl">Endpoint</span><select id="target"><option value="0">All four combined</option></select></label>
+ <label><span class="lbl">Show</span><select id="scope">
+   <option value="pt">Project theorems</option>
+   <option value="pa">All project declarations</option>
+   <option value="mt">Library theorems</option>
+   <option value="ma">All library references</option>
+   <option value="all">All declarations</option>
+   <option value="mods">Project modules</option>
+   <option value="skip">Imports only</option>
+ </select></label>
+ <button class="reset" id="reset">Reset</button>
+</section>
+<div class="legend"><span id="summary"></span> <a href="#results" id="skip">Jump to results</a></div>
+<div class="grid">
+ <section id="results" class="panel" aria-label="Results">
+  <div class="bar"><strong id="counts" aria-live="polite"></strong><div class="navbuttons">
+   <button id="prev" aria-label="Previous results">Previous</button>
+   <button id="next" aria-label="Next results">Next</button></div>
+  </div>
+  <ul id="hits"></ul><div class="bar"><div id="page" class="bottom"></div><div class="navbuttons">
+    <button id="prev2" aria-label="Previous results">Previous</button>
+    <button id="next2" aria-label="Next results">Next</button></div></div>
+ </section>
+ <aside class="panel inspector" id="info" aria-label="Selection"><div id="detail"></div></aside>
+</div>
+<details id="method">
+ <summary>How to read this index</summary>
+ <div class="notes">
+  <div><h3>Four fixed endpoints</h3><p>The search covers the four declarations checked in <code>IntegerABC.lean</code>. Each endpoint filter follows its own proof. The counts at the top refer to the union of the four. The first 26 results in the unfiltered theorem list have short explanations. Their colored links follow direct references, starting with the signed theorem. Use a space between terms to require all of them. A slash or dot separates parts of a module name.</p></div>
+  <div><h3>What a link means</h3><p>Each step points from a Lean declaration to a name used in its type or body, including implicit arguments, instances and compiler-generated helpers. The traversal also follows Lean’s constructor and recursor references. One shortest path is shown from a selected endpoint. Multiple paths are possible.</p></div>
+  <div><h3>Imported and reached files</h3><p>The full build imports 602 project modules. The four statements reach 540 of them. “Imports only” lists the 62 other modules. A module can still provide notation, tactics or additional results. An absent edge gives no permission to delete a source file from a working build.</p></div>
+  <div><h3>What counts as a theorem</h3><p>The theorem view uses Lean’s <code>thmInfo</code> classification, including private proofs, generated helpers and projections. A <code>def</code> can also have propositional type. The union contains 13,658 project declarations, of which 9,989 are recorded as theorems. Generated declarations sometimes have no recorded source range.</p></div>
+  <div><h3>Library boundary</h3><p>Project declarations are followed recursively. At the first reference into Mathlib, Init or Batteries, expansion stops. This gives 8,227 direct library references, 5,324 recorded as theorems. The library entries do not give a complete list of library prerequisites.</p></div>
+  <div><h3>Verification</h3><p>This derivation uses OpenAI’s proof of <i>abc</i>. The index follows references in Lean declarations. The <a href="https://github.com/mlenarciak/abc/blob/a7dac10c433cac0fc93f686d18d68382ac0fea0b/lean/VERIFICATION.txt" target="_blank" rel="noopener noreferrer">verification report ↗</a> records the separate axiom checks and kernel replay. The graph and filtering work offline. All 602 project sources are embedded. The links open the corresponding files at pinned revisions on GitHub.</p></div>
+ </div>
+ <p class="location">OpenAI source revision <code id="pin"></code><br>Project manifest SHA-256 <code id="manifest"></code></p>
+ <details><summary>Sources and license</summary>
+ <p>Source notices remain in the project files. OpenAI, the LANA Project and the authors of the local adaptations retain their respective attribution. The source snapshot is distributed under the Apache License, version 2.0.</p>
+ <pre id="notice"></pre></details>
+</details>
+<footer>Max Lenarciak · dltviaggi.it · AI-assisted research draft<br><i>stay kind, stay humble, stay curious. its a brave new world.</i></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const db=JSON.parse(get("data").textContent);
+get("data").remove();
+const D=db.decls, M=db.modules, roots=db.roots, project=new Set(db.project);
+const guide=[
+ [
+  "IntegerABC.integer_abc",
+  "Signed integer abc",
+  "For every ε > 0, the largest absolute value Z satisfies Z < C · rad(abc)^(1+ε). The same C works for all primitive signed triples."
+ ],
+ [
+  "IntegerABC.classicalABCInt",
+  "Classical form",
+  "The strict inequality implies the original non-strict signed statement from the LANA Project."
+ ],
+ [
+  "IntegerABC.integer_abc_power",
+  "Integer powers",
+  "For positive integers p and q, at or above the cutoff the largest absolute value Z satisfies Z^q < rad(abc)^(p+q)."
+ ],
+ [
+  "ABCHeight.Direct.positive",
+  "Positive triples",
+  "For positive coprime a and b with a + b = c, this gives the classical bound for c. It shares the uniform estimate with the signed proof."
+ ],
+ [
+  "ABCHeight.Direct.signed_uniform",
+  "Remove signs",
+  "Reorder the three integers and take absolute values. A positive sum has the same radical and height as the signed triple."
+ ],
+ [
+  "ABCHeight.Direct.uniform",
+  "Separate large and small sums",
+  "For log c above the threshold, the strict bound suffices. For smaller sums the explicit constant 3 raised to the tower already exceeds c."
+ ],
+ [
+  "ABCHeight.Direct.strict",
+  "Exponentiate",
+  "Turn the inequality for logarithms into a strict inequality for c with multiplier one."
+ ],
+ [
+  "ABCHeight.Direct.shifted",
+  "Choose the parameters",
+  "Set η = ε/(1+ε) and choose t before inspecting the primes. The estimate for the radical then gives log c < (1+ε) log rad(abc)."
+ ],
+ [
+  "ABCHeight.Direct.enough",
+  "Choose a cutoff",
+  "Only ε enters the choice of j. A sufficiently large natural number makes the required linear inequality true."
+ ],
+ [
+  "ABCHeight.Direct.signed_power",
+  "Use integer powers",
+  "Transfer the bound on integer powers from a triple of positive natural numbers to arbitrary signed inputs."
+ ],
+ [
+  "ABCHeight.Direct.power_bound",
+  "Clear the denominator",
+  "For positive triples, multiply the logarithmic inequality by q. Exponentiating gives an inequality of natural numbers."
+ ],
+ [
+  "ABCHeight.Direct.index_ok",
+  "Check the integer formula",
+  "For a positive rational exponent increment p/q, the explicit index satisfies both numerical conditions."
+ ],
+ [
+  "ABCHeight.Shift.main",
+  "Bound the radical",
+  "Reorder a positive primitive sum. The cost inequality supplies parameters with which to compare its logarithmic height and radical."
+ ],
+ [
+  "ABCHeight.Shift.general_unconditional",
+  "Supply the polynomial theorem",
+  "Insert the proved signed line estimate into the implication from a numerical budget. The two references show where the arithmetic and polynomial arguments meet."
+ ],
+ [
+  "ABCHeight.Shift.general",
+  "Apply the budget",
+  "Use the bound on the deficit between height and radical to obtain the desired multiple of the height."
+ ],
+ [
+  "ABCHeight.Shift.affine_radical",
+  "Find the contradiction",
+  "If the logarithmic radical were too small, the first link below would build an example. The second rules out any such example."
+ ],
+ [
+  "ABCHeight.Shift.Setup.wide_signed_build",
+  "Construct the example",
+  "Use the signed line estimate to produce the witness required by the matrix construction."
+ ],
+ [
+  "ABCHeight.Shift.Setup.wideBuild",
+  "Build the matrices",
+  "Use a polynomial and a family of labels to build matrices with one distinguished saving. The dimension bounds and congruences enter here."
+ ],
+ [
+  "ABCHeight.Shift.signedLine",
+  "Prove the line estimate",
+  "For all sufficiently large primes, a derivative estimate gives the span identity used in the polynomial construction."
+ ],
+ [
+  "ABCHeight.Shift.master_fits",
+  "Compare the costs",
+  "An explicit inequality in t and the tower index suffices to fit the construction within the height budget."
+ ],
+ [
+  "OAI.NumberTheory.ABC.DigitTransport.one_target",
+  "Rule out the example",
+  "The argument combines simultaneous transport and a tensor obstruction. The three links below isolate the deduction and its two inputs."
+ ],
+ [
+  "OAI.NumberTheory.ABC.DigitTransport.Assembly.criterion_of_transport",
+  "Combine both inputs",
+  "Apply a decoder to a putative example, transport the data, then invoke the obstruction."
+ ],
+ [
+  "OAI.NumberTheory.ABC.DigitTransport.Fold.simultaneous_transport",
+  "Transport the data",
+  "Produce the simultaneous transport needed by the previous argument."
+ ],
+ [
+  "OAI.NumberTheory.ABC.DigitTransport.Price.obstruction",
+  "Apply the tensor obstruction",
+  "Comparing restrictions of the transported data rules out the saving required of an example."
+ ],
+ [
+  "OAI.NumberTheory.ABC.Effective.Line.derivativeBound",
+  "OpenAI’s derivative bound",
+  "This result from OpenAI's original sources bounds derivatives at all sufficiently large primes. The signed line estimate applies it to two variables."
+ ],
+ [
+  "_private.IntegerPowers.0.ABCHeight.Direct.normalize",
+  "Check coprimality",
+  "The sum-zero equation transfers coprimality to every pair. One absolute value is the sum of the other two."
+ ]
+];
+const labels=guide.slice(0,roots.length).map(x=>x[1]);
+const $q=get("q"), $scope=get("scope"), $target=get("target"), $detail=get("detail");
+const fmt=n=>n.toLocaleString("en-US");
+const pageSize=30;
+let page=0, selected=null, matches=[], enabled=new Set(), parents=null;
+const searchKey=s=>s.toLowerCase().replaceAll("/",".").replace(/\.lean\b/g,"");
+const modKey=M.map(searchKey), keys=D.map(row=>searchKey(row[0])+" "+modKey[row[1]]);
+const lookup=new Map(D.map((v,i)=>[v[0],i]));
+const featured=guide.map(v=>lookup.get(v[0]));
+const notes=new Map(guide.map(v=>[lookup.get(v[0]),v]));
+const rows=[...featured,...D.map((_,i)=>i).filter(i=>!notes.has(i))];
+const records=M.map(()=>[]), reverse=D.map(()=>[]);
+for(let i=0;i<D.length;i++){
+ records[D[i][1]].push(i);
+ for(const d of D[i][5]) if(d!==i) reverse[d].push(i);
+}
+const endpoints=[...Array(roots.length+1).keys()].map(n=>{
+ let ps=0,ls=0,ms=new Set();
+ for(const r of D) if(!n||r[4].includes(String(n))){
+  if(project.has(r[1])){ ps++; ms.add(r[1]); } else ls++;
+ }
+ return {ps,ls,ms:ms.size};
+});
+function add(parent,tag,text="",cls=""){
+ const el=document.createElement(tag); if(text!=="")el.textContent=text;
+ if(cls)el.className=cls;
+ parent.appendChild(el);
+ return el;
+}
+function sourceLink(p,label,href){
+ const a=add(p,"a",label); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; return a;
+}
+function endpoint(){return Number($target.value);}
+function applicable(i){return !endpoint()||D[i][4].includes($target.value);}
+function proj(i){return project.has(D[i][1]);}
+function kind(i){
+ const t=D[i][2];
+ return t==="other"?"declaration":t;
+}
+function modMode(){return ["mods","skip"].includes($scope.value);}
+function idtext(i){return i<0?M[-1-i]:D[i][0];}
+function hash(i){return i<0?"#m="+(-1-i):"#d="+i;}
+function go(i,scroll=true,record=true){
+ if(!Number.isInteger(i)||i>=D.length||i < -M.length||i<0&&!project.has(-1-i)) return;
+ if(!applicableSafe(i)){
+  $target.value="0"; parents=null;
+ }
+ if(!enabled.has(i)){
+  $q.value="";
+  $scope.value=i<0?"mods":(proj(i)?"pa":"ma");
+  filter(i);
+ } else {
+  selected=i;
+  page=Math.floor(matches.indexOf(i)/pageSize);
+  refresh();
+ }
+ if(record && location.hash!==hash(i)) history.pushState(null,"",hash(i));
+ if(scroll && (innerWidth<=720||get("info").getBoundingClientRect().top>=innerHeight)){
+   get("info").scrollIntoView({block:"start"});
+ }
+}
+function applicableSafe(i){return i<0?(!endpoint()||records[-i-1].some(applicable)):applicable(i);}
+function declLink(parent,i,title){
+ const a=add(parent,"a",title||idtext(i));a.href=hash(i);
+ a.addEventListener("click",ev=>{
+  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+  ev.preventDefault();go(i);
+ });return a;
+}
+function parseHash(){
+ const h=location.hash.match(/^#([dm])=(\d+)$/);
+ return h?(h[1]==="d"?Number(h[2]):-1-Number(h[2])):null;
+}
+function pathTo(i){
+ if(!parents){
+  parents=new Int32Array(D.length); parents.fill(-2);
+  const wait=endpoint()?[roots[endpoint()-1]]:[...roots];
+  for(const z of wait) parents[z]=-1;
+  for(let k=0;k<wait.length;k++){
+   let x=wait[k];
+   for(const y of D[x][5]) if(parents[y]===-2){ parents[y]=x;wait.push(y); }
+  }
+ }
+ if(parents[i]===-2)return [];
+ const path=[]; for(let z=i;z!==-1;z=parents[z]) path.push(z);
+ return path.reverse();
+}
+function filter(force=null){
+ if($scope.value==="skip"){$target.value="0";parents=null;}
+ $target.disabled=$scope.value==="skip";
+ const n=endpoint(), terms=searchKey($q.value.trim()).split(/\s+/).filter(Boolean);
+ const scope=$scope.value;
+ const info=endpoints[n];
+ get("summary").textContent=scope==="skip"?
+  "All four endpoints · 62 imported modules with no reached declaration.":
+  fmt(info.ms)+" project modules · "+fmt(info.ps)+" project declarations · "+fmt(info.ls)+" direct library references.";
+ if(modMode()){
+  matches=db.project.filter(m=>{
+   if(scope==="skip" && records[m].length) return false;
+   if(n && !records[m].some(applicable)) return false;
+   return terms.every(t=>modKey[m].includes(t));
+  }).map(m=>-1-m);
+ } else {
+  matches=rows.filter(i=>{
+   if(!applicable(i)) return false;
+   if(scope[0]==="p"&&!proj(i)||scope[0]==="m"&&proj(i)) return false;
+   if(scope[1]==="t"&&D[i][2]!=="theorem")return false;
+   return terms.every(t=>keys[i].includes(t));
+  });
+ }
+ if(!modMode()&&n){
+  const pos=matches.indexOf(roots[n-1]);
+  if(pos>0)matches.unshift(...matches.splice(pos,1));
+ }
+ enabled=new Set(matches);
+ selected=enabled.has(force)?force:(matches[0]??null);
+ page=selected===null?0:Math.floor(matches.indexOf(selected)/pageSize);
+ refresh();
+}
+function refresh(){
+ const summary=get("counts"), list=get("hits"), lo=page*pageSize, hi=Math.min(matches.length,lo+pageSize);
+ summary.textContent=matches.length?fmt(lo+1)+"–"+fmt(hi)+" of "+fmt(matches.length):"No matches";
+ list.replaceChildren();
+ if(!matches.length)add(list,"li","Try a shorter name or choose a wider filter.","empty");
+ for(const i of matches.slice(lo,hi)){
+  const li=add(list,"li"), b=add(li,"button","","hit"+(i===selected?" active":""));
+  b.setAttribute("aria-current",String(i===selected));
+  add(b,"span",idtext(i),"title mono");
+  let txt;
+  if(i<0){
+   const rr=records[-1-i].filter(applicable);
+   txt=!rr.length?"Imports only":fmt(rr.length)+" declarations · "+fmt(rr.filter(d=>D[d][2]==="theorem").length)+" theorems";
+  } else {
+   const r=D[i],range=r[3]==="-"?"":", lines "+r[3].replace("-","–");
+   txt=M[r[1]]+range+" · "+kind(i);
+  }
+  add(b,"span",txt,"meta");
+  b.onclick=()=>go(i);
+ }
+ for(const s of ["","2"]){
+  get("prev"+s).disabled=page===0;
+  get("next"+s).disabled=hi===matches.length;
+ }
+ get("page").textContent=matches.length?"Page "+fmt(page+1)+" of "+fmt(Math.ceil(matches.length/pageSize)):"";
+ detail(selected);
+}
+function changePage(by){
+ if(page+by<0||(page+by)*pageSize>=matches.length)return;
+ page+=by; selected=matches[page*pageSize];refresh();get("results").scrollIntoView({block:"start"});
+}
+function fold(parent,label,open=false){
+ const el=add(parent,"details"); add(el,"summary",label); el.open=open;return el;
+}
+function lazyList(parent,label,items,showDetails=false,open=false){
+ const ds=fold(parent,label+" · "+fmt(items.length),open);
+ let at=0;
+ const more=()=>{
+  const existing=ds.querySelector("button");
+  if(existing)existing.remove();
+  const ol=add(ds,"ol");ol.start=at+1;
+  const limit=Math.min(items.length,at+50);
+  while(at<limit){
+   const d=items[at++], li=add(ol,"li");
+   declLink(li,d);
+   if(showDetails)add(li,"span",M[D[d][1]]+" · "+kind(d),"meta");
+  }
+  if(at<items.length){
+   const b=add(ds,"button","Show next "+Math.min(50,items.length-at));
+   b.onclick=more;
+  }
+ };
+ if(open)more();
+ ds.ontoggle=()=>{if(ds.open && !at)more();};
+ return ds;
+}
+function source(m,lines){
+ const path=M[m].split(".").map(encodeURIComponent).join("/")+".lean";
+ const bar=add($detail,"div","","refs");
+ const anchor=lines==="-"?"":"#L"+lines.replace("-","-L");
+ const rel=(M[m]==="IntegerABC"?"":"Proof/")+path+anchor;
+ sourceLink(bar,"Source on GitHub ↗",db.prefix+rel);
+ if(M[m].startsWith("OAI.")){
+  sourceLink(bar,"Pinned OpenAI file ↗","https://github.com/openai/math/blob/"+db.revision+"/lean/"+path+anchor);
+ }
+ if(!db.source) return;
+ const code=db.source[m].split("\n"), loc=lines==="-"?null:lines.split("-").map(Number);
+ const ds=fold($detail,loc?"Source · lines "+lines.replace("-","–"):"Source · full module",!!loc);
+ let built=false;
+ function draw(){
+  if(built)return;built=true;
+  const pre=add(ds,"pre");
+  pre.tabIndex=0;
+  let start=loc?Math.max(1,loc[0]-1):1, stop=loc?Math.min(code.length,loc[1]+1):code.length;
+  const pad=String(stop).length;
+  for(let j=start;j<=stop;j++){
+    const line=add(pre,"span","","markline");
+    if(!loc||j<loc[0]||j>loc[1])line.style.background="transparent";
+    add(line,"span",String(j).padStart(pad)+"  ");
+    line.append(document.createTextNode(code[j-1]||" "));
+  }
+  if(loc){
+   const p=add(ds,"p");
+   const a=declLink(p,-1-m,"View full source module");
+   a.addEventListener("click",ev=>{
+    if(!ev.defaultPrevented)return;
+    const full=$detail.querySelector("details");
+    if(full)full.open=true;
+   });
+  }
+ }
+ if(ds.open)draw();
+ ds.ontoggle=()=>{if(ds.open)draw();};
+}
+function detail(i){
+ $detail.replaceChildren(); get("info").scrollTop=0;
+ if(i===null){
+  add($detail,"h2","No selection");
+  add($detail,"p","Results appear as soon as the filters match a declaration or module.");
+  return;
+ }
+ if(i<0){
+  const m=-1-i, ids=records[m].filter(applicable);
+  add($detail,"div",ids.length?"Project module":"Imports only","smallcap"+(!ids.length?" flag":""));
+  add($detail,"h2",M[m],"name");
+  if(ids.length){
+   add($detail,"p",fmt(ids.length)+" declarations reached by this selection, including "+fmt(ids.filter(j=>D[j][2]==="theorem").length)+" labelled as theorems.");
+  }else{
+   add($detail,"p","This module belongs to the build. None of the four selected proof terms reference its declarations in this trace.");
+  }
+  source(m,"-");
+  if(ids.length)lazyList($detail,"Reached declarations",ids,false,true);
+  return;
+ }
+ const r=D[i],m=r[1],lines=r[3],isProject=proj(i);
+ add($detail,"div",(isProject?"Project":"Library boundary")+" · "+kind(i),"smallcap");
+ add($detail,"h2",r[0],"name");
+ const p=add($detail,"p","","location");
+ if(isProject)declLink(p,-1-m,M[m]);
+ else p.textContent=M[m];
+ p.append(document.createTextNode(lines==="-"?" · no recorded range":" · lines "+lines.replace("-","–")));
+ if(!isProject)add($detail,"p","The trace stops at this library declaration. Its own dependencies are outside the index.");
+ if(r[3]==="-")add($detail,"p","Generated helpers often have no source range. Follow an incoming reference to find the enclosing proof.");
+ if(notes.has(i)){
+  add($detail,"p",notes.get(i)[2],"intro");
+  const next=featured.filter(k=>r[5].includes(k));
+  if(next.length){
+    const steps=add($detail,"div","","guide");
+    for(const k of next){
+      const a=declLink(steps,k,notes.get(k)[1]+" →");
+      a.title=idtext(k);
+    }
+  }
+ }
+ if(isProject)source(m,lines);
+ const via=pathTo(i);
+ if(via.length===1){
+  add($detail,"p","One of the four statements checked for axioms.","location");
+ } else if(via.length){
+  lazyList($detail,"Shortest path from an endpoint",via,false,via.length<=6);
+ }
+ lazyList($detail,"Reached from these endpoints",roots.filter((_,k)=>r[4].includes(String(k+1))));
+ const incoming=reverse[i].filter(applicable);
+ const outgoing=r[5].filter(x=>x!==i);
+ if(isProject){
+  lazyList($detail,"Uses project declarations",outgoing.filter(proj),true);
+  lazyList($detail,"Uses library declarations",outgoing.filter(x=>!proj(x)),true);
+ }
+ lazyList($detail,"Used directly by",incoming,true);
+}
+function requery(){
+ parents=null;
+ if($scope.value==="skip")$target.value="0";
+ filter();
+ if(parseHash()!==null&&selected!==null)history.replaceState(null,"",hash(selected));
+}
+for(const s of ["","2"]){
+ get("prev"+s).onclick=()=>changePage(-1);
+ get("next"+s).onclick=()=>changePage(1);
+}
+for(let j=0;j<roots.length;j++){
+ const o=add($target,"option",labels[j]);
+ o.value=String(j+1); o.title=idtext(roots[j]);
+}
+get("pin").textContent=db.revision;get("manifest").textContent=db.manifest;
+get("notice").textContent=db.license;
+$q.oninput=requery;
+$scope.onchange=requery;
+$target.onchange=()=>{
+ parents=null;
+ if($target.value!=="0" && $scope.value==="skip") $scope.value="mods";
+ requery();
+};
+get("reset").onclick=()=>{$q.value="";$target.value="0";$scope.value="pt";requery();};
+function navigate(){
+ const j=parseHash();
+ if(j!==null){go(j,false,false);return;}
+ if(location.hash==="#method")get("method").open=true;
+}
+window.addEventListener("hashchange",navigate);
+get("how").onclick=()=>{get("method").open=true;};
+filter();navigate();
+</script>
+</body>
+</html>

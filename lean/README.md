@@ -19,6 +19,8 @@ For an incremental editor build use `lake build`. To inspect just the file hashe
 
 ## Follow the argument
 
+The [offline proof index](../everything-else/proof-index/README.md) lets you follow the references in a proof and read the Lean source at each step.
+
 | Step | File |
 | --- | --- |
 | Quantifiers and positive constant | [IntegerABC](IntegerABC.lean) |
