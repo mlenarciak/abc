@@ -14,7 +14,7 @@ $$
  q>y,\qquad q\equiv 2,3\pmod 5,\qquad v_q(F_j)\text{ odd}
 $$
 
-is odd. The error is uniform in the starting point and step. All such primes are $1\bmod4$, hence $13$ or $17\bmod20$. The parity is unchanged on dividing by any square divisor of $F_j$. Thus a qualifying square prime on one of these rows leaves a prime of the indicated kind in its unrestricted cofactor. This measures all rows in the interval. The proportion of qualifying square hits among them remains open.
+is odd. The error is uniform in the starting point and step. All such primes are $1\bmod4$, hence $13$ or $17\bmod20$. The parity is unchanged on dividing by any square divisor of $F_j$. Thus a qualifying square prime on one of these rows leaves a prime of the indicated kind in its unrestricted cofactor. This measures all rows in the interval. By [Note 00](00-effective-abc.md), the total number of qualifying rows is finite, so their proportion tends to zero as the interval length grows.
 
 ## Removing a finite set of complete prime powers
 
@@ -131,7 +131,7 @@ Let $U=13\cdot29^b$, $b=227+256j$, and let $p^2\mid U^2+1$ with $29^{3b}\le p^4$
 $$
  U^{p-1}\bmod p^4=1+s p^2+(p-s)p^3.
 $$
-Indeed $(p-1)/2$ is even, so $U^{p-1}=(1-2sp^2)^{(p-1)/2}\equiv1+s p^2-s p^3\pmod{p^4}$. The digits at $p^2$ and $p^3$ determine the entire cofactor $2s$. In particular $p^3\nmid U^{p-1}-1$. It is impossible for both $13^{p-1}$ and $29^{p-1}$ to be $1\bmod p^3$ at a qualifying prime. If both are $1\bmod p^2$, at least one of the two differences from one has valuation exactly two. This yields a pointwise test even with arbitrarily moving cofactor primes. A uniform estimate for primes attaining these digits in the first-hit window remains open. [First occurrence and the size window](18-first-square-hit.md) · [Lean binomial congruence](../lean/BenchmarkSquareHit.lean) · [Exact digit checks](../scripts/benchmark_exterior_units.py)
+Indeed $(p-1)/2$ is even, so $U^{p-1}=(1-2sp^2)^{(p-1)/2}\equiv1+s p^2-s p^3\pmod{p^4}$. The digits at $p^2$ and $p^3$ determine the entire cofactor $2s$. In particular $p^3\nmid U^{p-1}-1$. It is impossible for both $13^{p-1}$ and $29^{p-1}$ to be $1\bmod p^3$ at a qualifying prime. If both are $1\bmod p^2$, at least one of the two differences from one has valuation exactly two. This yields a pointwise test even with arbitrarily moving cofactor primes. [Note 00](00-effective-abc.md) gives a uniform bound when the size inequality holds. [First occurrence and the size window](18-first-square-hit.md) · [Lean binomial congruence](../lean/BenchmarkSquareHit.lean) · [Exact digit checks](../scripts/benchmark_exterior_units.py)
 
 In the complementary case $q_p(29)\ne0$, put $q_p(a)=(a^{p-1}-1)/p\bmod p$. Note 18 gives $q_p(13)=-bq_p(29)$. For any integers $u,v$, interpreting negative powers as modular inverses, $(13^u29^v)^{p-1}\equiv1\pmod{p^2}$ holds precisely when $v-bu\equiv0\pmod p$. Thus the exponent lattice is $\mathbf Z(1,b)+\mathbf Z(0,p)$. A vector independent of $(1,b)$ satisfies $p\le|v-bu|\le\sqrt{1+b^2}\sqrt{u^2+v^2}$. Since $p\ge29^{3b/4}>1+b^2$ in this family, its only shortest vectors are $\pm(1,b)$. This identifies the size and direction of the single short relation at a putative exceptional prime.
 

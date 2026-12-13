@@ -1,6 +1,6 @@
 # Interpolation and the mean exponents of large primes in abc triples
 
-The [eight-page paper](../papers/interpolation-and-mean-exponents.pdf) and [TeX source](../papers/interpolation-and-mean-exponents.tex) refine [Note 114](114-small-radicals-large-exponents.md). They study the conditions for a sequence to approach the constant in an upper bound. Existence of such sequences is unknown.
+The [eight-page paper](../papers/interpolation-and-mean-exponents.pdf) and [TeX source](../papers/interpolation-and-mean-exponents.tex) refine [Note 114](114-small-radicals-large-exponents.md). They study the conditions for a sequence to approach the constant in an upper bound. [Note 119](119-two-interpolation-scales.md) later excludes the limiting constant.
 
 ## 1. A continuous family of prime bounds
 

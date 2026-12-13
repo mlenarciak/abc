@@ -58,6 +58,6 @@ u^{p-1}=(13^{p-1})^2(29^{p-1})^{454+512j_0}.
 $$
 The second factor is 1 modulo $p^h$, and the first differs from 1 to order $t$. Raising $u$ to the exponent $p-1$ preserves $s$, so $s=t$ if $t<h$ and $s\ge h$ if $t\ge h$.
 
-When $s<h$, each $1-ug^k$ has valuation $s$. When $s\ge h$, $g$ generates all units congruent to 1 modulo $p^h$ in $(\mathbf Z/p^r)^\times$ for $r\ge h$, since its order is $p^{r-h}$. Exactly one class of $k$ modulo $p^{r-h}$ gives valuation at least $r$. Thus every $r\ge h$ occurs with frequency $(p-1)/p^{r+1-h}$ among the hits, proving the assertion. This describes the union over indices. A uniform height estimate for an individual exceptional index is still open.
+When $s<h$, each $1-ug^k$ has valuation $s$. When $s\ge h$, $g$ generates all units congruent to 1 modulo $p^h$ in $(\mathbf Z/p^r)^\times$ for $r\ge h$, since its order is $p^{r-h}$. Exactly one class of $k$ modulo $p^{r-h}$ gives valuation at least $r$. Thus every $r\ge h$ occurs with frequency $(p-1)/p^{r+1-h}$ among the hits, proving the assertion. This describes the union over indices. [Note 00](00-effective-abc.md) gives a uniform height bound on each exceptional index.
 
 An exhaustive computation through $10^6$ found 10,571 incident primes among 78,495 eligible primes. All have $h=1$. Three separate examples at $p=5$ exercise constant odd, constant even, and variable valuations. [Reproducible checks](../scripts/benchmark_orders.py) · [Arithmetic output](../ARITHMETIC.txt)

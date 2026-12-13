@@ -31,6 +31,6 @@ $$
   \log_{29} M\le (s(1-s)+o(1))n,\qquad
   \log_{29}\left|\frac{p-C}{M}\right|\ge(s^2-o(1))n.
 $$
-At the benchmark threshold, the first exponent is at most $3/16$ and the second is at least $9/16$. The prime factors of $M$ can vary. For example $M=2^a+3^b$ is allowed for nonnegative $a,b=O(n)$ with $2,3\in S$. The unrestricted divisor problem remains open.
+At the benchmark threshold, the first exponent is at most $3/16$ and the second is at least $9/16$. The prime factors of $M$ can vary. For example $M=2^a+3^b$ is allowed for nonnegative $a,b=O(n)$ with $2,3\in S$. [Note 00](00-effective-abc.md) gives an unconditional cutoff in the benchmark range without a representation hypothesis.
 
 The Lean and Python files check specific steps involving exponent boxes, local degrees, Taylor determinants, divisibility and scalar bounds. The sequence field, use of the Subspace Theorem and asymptotic statements are written arguments.

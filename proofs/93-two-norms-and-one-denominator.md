@@ -104,6 +104,6 @@ $$
 $$
 Indeed $x^{3/2}\le p^2\ll A^\alpha\ll x^{4\alpha}$ bounds $b$. The same calculation gives no contradiction at equality. Equivalently a bound $p\ll F^\alpha$ with $\alpha<3/8$ works directly. The [Lean threshold](../lean/TwoNormsBenchmark.lean) treats all nonnegative $b$. The [elliptic specialization](../lean/DenominatorBenchmark.lean) deduces finiteness assuming (3) for the chart with $\operatorname{rad}(t)\le377$.
 
-For example, $b=3$ gives $u=317057$, $F=100525141250=160840226\cdot25^2$. This exercises the calculation with a nontrivial square divisor below the size cutoff and outside the benchmark progression. The strict comparison in (3) is a requirement on an **upper bound**. All of the preceding equivalences leave this bound and the benchmark open.
+For example, $b=3$ gives $u=317057$, $F=100525141250=160840226\cdot25^2$. This exercises the calculation with a nontrivial square divisor below the size cutoff and outside the benchmark progression. The strict comparison in (3) is a requirement on an **upper bound**. The [integer abc proof](00-effective-abc.md) now supplies (1) and therefore (3) for every positive $\alpha$ in this interval, using $\operatorname{rad}(t)\le377$. The case $\alpha=0$ does not follow from this argument.
 
 The [integer replay](../scripts/two_norms.py) checks 3,931 coprime pairs, 1,965 primitive sums, 1,429 outer charts including nonsquare $G$, and the identities at $b=227,483,739,995$. The finite controls check arithmetic only.

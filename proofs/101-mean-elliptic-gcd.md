@@ -304,4 +304,4 @@ The saving in (2) comes from using one nonzero evaluation for many possible indi
 
 [Exact controls](../scripts/mean_elliptic_gcd.py) check 62,410 instances of strong divisibility and 27,360 projective congruences, including bad primes 2 and 3 on integral nonminimal equations. They build integral polynomials from 132 evaluation rows. Of 3,700 evaluations on translated orbits, 549 vanish. At 2,374 nonzero evaluations the product of contributions from levels past the cutoff is greater than one and divides the evaluation. The 24,288 local tests include 893 cases where one abscissa is infinite. There are also 61,440 finite tests of the block count and 128 exact quartic denominator checks. These are checks of finite identities and divisibilities.
 
-The quartic criterion for integer $abc$ is in [Note 15](15-integer-abc-and-finite-exceptions.md). Its open inequality concerns individual orbits. Equation (18) compares two orbits.
+The quartic criterion for integer $abc$ is in [Note 15](15-integer-abc-and-finite-exceptions.md). Its inequality concerns individual orbits and now follows from [Note 00](00-effective-abc.md). Equation (18) compares two orbits.

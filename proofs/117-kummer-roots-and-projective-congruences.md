@@ -48,4 +48,4 @@ Each divisor of $g$ supplies a branch with a disjoint set of possible moving ram
 - [TrinomialKummerDiscriminant.lean](../lean/TrinomialKummerDiscriminant.lean) proves the coprime binomial resultant and the trinomial discriminant. [TrinomialKummerRamification.lean](../lean/TrinomialKummerRamification.lean) checks the contact and critical-root calculations in the good characteristics.
 - [Exact integer tests](../scripts/projective_kummer.py) check 3,120 samples in rank two, 23 signed exponent examples including the benchmark indices 483 and 739, and the margin in the Fan–Pollack constant using rational bounds for logarithms. [PARI/GP](../scripts/trinomial_kummer.gp) tests 30 covers, 48 branches and 30 fields, including repeated prime powers and cases where $g,m$ share a prime.
 
-The full geometric selection, prime distribution, local ramification and height arguments remain written proofs. Benchmark and integer abc remain open.
+The full geometric selection, prime distribution, local ramification and height arguments remain written proofs. [Note 00](00-effective-abc.md) gives the later result for integer abc and the benchmark.

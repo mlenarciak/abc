@@ -34,7 +34,7 @@ $$
                   \ll_\delta\lambda H+H^{3/4}.
 $$
 
-In particular the primes $p\le H^{2/3}$ with $g_p\le H^{1/2-\varepsilon}$ contribute $o(H)$ for every fixed $\varepsilon>0$. Theorem 5 permits removing all powers of primes up to $\log H$ from the order at a cutoff $H^{1-\varepsilon}$, and part of the powers at primes up to $(\log H)^3$. The full statements include rational and quadratic generators. For the cofactor after removing a large square the necessary lower bound $H\ge n^\delta$ remains open. Neither argument rules out isolated exceptional primes.
+In particular the primes $p\le H^{2/3}$ with $g_p\le H^{1/2-\varepsilon}$ contribute $o(H)$ for every fixed $\varepsilon>0$. Theorem 5 permits removing all powers of primes up to $\log H$ from the order at a cutoff $H^{1-\varepsilon}$, and part of the powers at primes up to $(\log H)^3$. The full statements include rational and quadratic generators. For the cofactor after removing a large square this argument gives no lower bound $H\ge n^\delta$. [Note 00](00-effective-abc.md) gives a global cutoff for benchmark hits. Neither argument rules out isolated exceptional primes.
 
 For odd $p$ fix $h=(p-1)/g_p$. Section 3 uses two sets of interpolation points. Their torus exponents differ by $g_p$ and their additive coordinates by $hg_p+1=p$. The resulting determinant estimate uses the shorter step for the exponential cost. Section 4 sums the resulting bounds over $h$. In Section 5 a further divisor $d\mid g_p$ shortens the step to $g_p/d$ at a cost in the volume. The estimates use the interpolation and valuation arguments of [Paper 30](../papers/weighted-jets-and-orders.pdf) and [Paper 32](../papers/mean-power-products.pdf).
 

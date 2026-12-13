@@ -1,0 +1,24 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Upstream modules 585, SHA-256 b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab
+Local modules 28, SHA-256 4cd760c2009b657ea4d8d968aa3174a27bd638ea9174493fcd632d0b1569e56d
+Local imports ABCChecked BenchmarkEffective BenchmarkHeight BenchmarkKernelEffective BenchmarkSearch BenchmarkTransfer FreshFactor Iut.Abc.Classical OAIClassicalBridge OAIHeightBridge PrimeFactorABC Pythagorean Triangle TriangleForward TriangleKernel TwoNorms TwoNormsBenchmark WeightedCountingGap WeightedDefs WeightedEffective WeightedEndpoint WeightedExample WeightedFinite WeightedForward WeightedOddRadical WeightedReverse WeightedReverseHeight WeightedSearch
+Compiled 613 modules with -DwarningAsError=true
+'CheckedABC.exact_quartic_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.exact_benchmark_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.large_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.finite_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ABC.abc.variants.lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ABC.Effective.log_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFactorABC.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFactorABC.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeFactorABC.finite_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoNorms.Benchmark.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoNorms.Benchmark.effective_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedABC.example_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.weighted_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedABC.benchmark_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 613 modules against their imports

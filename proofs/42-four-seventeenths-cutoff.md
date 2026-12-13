@@ -7,7 +7,7 @@ $$
  t^{17}<170^{17}x^4,\qquad 17k\le 4b+25.
 $$
 
-In particular both $v_{29}(p-1)$ and $v_{29}(p+1)$ are at most $\lfloor(4b+25)/17\rfloor$ for an exceptional prime $p$. On the progression $b=227+256j$, the earlier theorem gives $4k\le b+1$. At $b=227$ the upper bound drops from $57$ to $54$. Finiteness of the benchmark indices admitting an exceptional prime remains open. [Previous bound, Note 41](41-moving-prime-ring-class.md) · [`MovingPrimeQuarter.moving_prime_quarter_cutoff`](../lean/MovingQuarterBound.lean)
+In particular both $v_{29}(p-1)$ and $v_{29}(p+1)$ are at most $\lfloor(4b+25)/17\rfloor$ for an exceptional prime $p$. On the progression $b=227+256j$, the earlier theorem gives $4k\le b+1$. At $b=227$ the upper bound drops from $57$ to $54$. [Note 00](00-effective-abc.md) proves finiteness of the benchmark indices admitting an exceptional prime. [Previous bound, Note 41](41-moving-prime-ring-class.md) · [`MovingPrimeQuarter.moving_prime_quarter_cutoff`](../lean/MovingQuarterBound.lean)
 
 ## Proof of the power bound
 

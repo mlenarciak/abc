@@ -14,7 +14,7 @@ The [paper](../papers/bases-of-generalized-fermat-equations.pdf) and [TeX source
 $$
   \max(\log x,\log y,\log z)> H^{1/100},\qquad \min(A,B,C)<H^{99/100}.
 $$
-There is no hypothesis on the radical. The estimate is compatible with three exponents greater than two. The general integer abc conjecture remains open here.
+There is no hypothesis on the radical. The estimate is compatible with three exponents greater than two. The application here is independent of the later [integer abc proof](00-effective-abc.md).
 
 ## Why two estimates suffice
 

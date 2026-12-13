@@ -40,7 +40,7 @@ $$
 $$
 Here $P^+$ is the largest prime divisor. Every prime of this product occurs to odd valuation in the cofactor $F_b/p^2$ when $p^2\mid F_b$.
 
-A benchmark exception would satisfy $p^4\ge29^{3b}$, leaving a cofactor at most $170\cdot29^{b/2}$, smaller than $p$ for large $b$. The lower bound above can still fit under that exponential ceiling. The benchmark and integer abc remain open.
+A benchmark exception would satisfy $p^4\ge29^{3b}$, leaving a cofactor at most $170\cdot29^{b/2}$, smaller than $p$ for large $b$. The lower bound above can still fit under that exponential ceiling. [Note 00](00-effective-abc.md) gives the later result for integer abc and the benchmark.
 
 ## 3. Why the degree can buy more independent functions
 

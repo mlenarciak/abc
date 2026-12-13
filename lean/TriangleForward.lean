@@ -75,7 +75,7 @@ theorem identity {u v : ℕ} (h : u≤v) :
 theorem coprime {u v : ℕ} (h : u.Coprime v) : (Q u v).Coprime (G u v) := by
   apply Nat.coprime_of_dvd
   intro p hp hQ hG
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have H := (ZMod.natCast_eq_zero_iff ..).2 hQ
   have H' := (ZMod.natCast_eq_zero_iff ..).2 hG
   simp only [Q,G,Nat.cast_mul,Nat.cast_pow,Nat.cast_add] at H H'

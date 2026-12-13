@@ -53,4 +53,4 @@ For the general pair $u,v$, take $t=(u+Y\sqrt D)/v$. The three numbers $t,1+t,1-
 - [Exact integer and rational checks](../scripts/benchmark_log_lattice.py) test the Fourier coefficients, polynomial and joint ranks on sample grids, and local binomial expansions. At $k=r=2,\ q=3$ the grid has 7,280 points, the polynomial rank is 156, and the joint rank with the translated grid is 171.
 - [PARI/GP checks](../scripts/benchmark_class_order.gp) test norms and valuations through $n=12$ for $a=13,p=29$. The first six observed class orders are $4,218,1144,361712,840866,84371122$. Only the first three class group calculations use **bnfcertify**.
 
-The asymptotic statements are written arguments. The benchmark and integer abc remain open.
+The asymptotic statements are written arguments. [Note 00](00-effective-abc.md) gives the later result for integer abc and the benchmark.

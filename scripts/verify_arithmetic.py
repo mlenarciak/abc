@@ -31,7 +31,7 @@ def main():
                  "benchmark_pell_torus_orders", "pell_quartic", "pell_supported",
                  "pell_descending", "pell_conductor", "exterior_norm", "trace_conductor",
                  "benchmark_class_order", "trinomial_cover", "trinomial_moving", "trinomial_precision",
-                 "trinomial_kummer", "frobenius_power_products")
+                 "trinomial_kummer", "weighted_endpoint", "frobenius_power_products")
 
     def run_gp(name):
         # GP may continue after an error and return status 0. Check stderr and the final sentinel.
@@ -97,7 +97,7 @@ def main():
                  "contact_polygon",
                  "two_scales_gini",
                  "interior_residue", "interior_endpoint",
-                 "shifted_powers",
+                 "weighted_endpoint", "shifted_powers",
                  "floor_gcd")
 
     def run_python(name):

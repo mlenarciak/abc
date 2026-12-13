@@ -22,7 +22,7 @@ Write $j_0$ for the least nonnegative discrete logarithm of $-C^{-2}$ to base $a
 $$
 q_p(13)+b_0q_p(29)=0\pmod p,\qquad 29^{3b_0}\le p^4.
 $$
-Indeed $u=-13^2 29^{2b_0}$ is 1 modulo $p$. Raising $u$ to the exponent $p-1$ preserves the valuation of $u-1$. Modulo $p^2$, binomial expansion gives $u^{p-1}=1+2p(q_p(13)+b_0q_p(29))$. This proves the equivalence with a square hit at $j_0$. If both Fermat quotients are zero, every ordinary hit of this prime lifts. For $q_p(29)\ne0$ the condition prescribes $b_0\equiv-q_p(13)/q_p(29)\pmod p$. The unresolved step is to bound the primes for which this particular early hit also satisfies the size inequality. [Prime-field and prime-square controls](../scripts/benchmark_orders.py)
+Indeed $u=-13^2 29^{2b_0}$ is 1 modulo $p$. Raising $u$ to the exponent $p-1$ preserves the valuation of $u-1$. Modulo $p^2$, binomial expansion gives $u^{p-1}=1+2p(q_p(13)+b_0q_p(29))$. This proves the equivalence with a square hit at $j_0$. If both Fermat quotients are zero, every ordinary hit of this prime lifts. For $q_p(29)\ne0$ the condition prescribes $b_0\equiv-q_p(13)/q_p(29)\pmod p$. [Note 00](00-effective-abc.md) bounds the index of every size-qualified hit. Since $p^2$ divides the corresponding positive integer, it also bounds the prime. [Prime-field and prime-square controls](../scripts/benchmark_orders.py)
 
 ## An equivalent window modulo the prime square
 
@@ -35,7 +35,7 @@ $$
 $$
 The lower inequality follows from divisibility. The upper one is the exceptional size condition. For example $p=5$ first hits at $j=1$ with period 5, and $p=61$ first hits at $j=176$ with period 183. Neither first hit is exceptional. [Direct enumeration modulo prime squares](../scripts/benchmark_orders.py)
 
-For ordinary primes in the sense $v_p(29^{p-1}-1)=1$, write $m=\operatorname{ord}_p(a)$. Then $m_p=pm$ by lifting, and $29^{256m}\equiv\pm1\pmod p$ gives $29^{256m}\ge p-1$. Consequently there are $O(m_p/p)$ eligible indices even if one keeps the whole interval from zero to the upper cutoff. The location of the particular first hit inside its period is the unresolved part. [Prime-power lifting argument](16-benchmark-prime-orders.md)
+For ordinary primes in the sense $v_p(29^{p-1}-1)=1$, write $m=\operatorname{ord}_p(a)$. Then $m_p=pm$ by lifting, and $29^{256m}\equiv\pm1\pmod p$ gives $29^{256m}\ge p-1$. Consequently there are $O(m_p/p)$ eligible indices even if one keeps the whole interval from zero to the upper cutoff. This argument by itself does not locate the first hit inside its period. [Prime-power lifting argument](16-benchmark-prime-orders.md)
 
 ## The next digit of a square hit
 

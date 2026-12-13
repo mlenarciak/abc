@@ -6,7 +6,7 @@ open Triangle (S T)
 open FreshFactor (sf)
 
 theorem representation (m : ℕ) : ∃ z, z^2 * sf m = m ∧ Squarefree (sf m) :=
-  Classical.choose_spec (Nat.sq_mul_squarefree m)
+  FreshFactor.repr m
 
 noncomputable def root (m : ℕ) := Classical.choose (representation m)
 theorem decompose (m : ℕ) : root m ^ 2 * sf m = m :=

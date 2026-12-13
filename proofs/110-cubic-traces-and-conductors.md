@@ -17,7 +17,7 @@ using a global minimal equation. The exponents in the table are for $H\ll_\epsil
 | $1/2+1/(2+2\sqrt e)=0.68877\ldots$ | All curves | Theorem 5 and Lemma 6, adding Burgess's character-sum bound |
 | $9/14$ | All curves, with the Riemann hypothesis for real primitive Dirichlet characters as an explicit input | Corollary 7 and §6 |
 
-For comparison [Pasten, Corollary 1.2 and (1.1)](https://arxiv.org/pdf/2609.17390#page=2) give $\log|\Delta_E|\ll N\log\log N$. The bounds in the paper still allow $|\Delta_E|$ to grow faster than every power of $N$. The full Szpiro and integer abc targets remain open here.
+For comparison [Pasten, Corollary 1.2 and (1.1)](https://arxiv.org/pdf/2609.17390#page=2) give $\log|\Delta_E|\ll N\log\log N$. The bounds in the paper still allow $|\Delta_E|$ to grow faster than every power of $N$. This method alone does not give the full Szpiro or integer abc estimates. See [Note 00](00-effective-abc.md) for the subsequent proof of integer abc.
 
 ## 2. Why the two discriminants differ
 

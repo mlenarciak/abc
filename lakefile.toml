@@ -237,4 +237,13 @@ globs = [
   "WeightedForward",
   "WeightedReverse",
   "WeightedReverseHeight",
+  "PrimeFactorABC",
+  "BenchmarkTransfer",
+  "BenchmarkHeight",
+  "BenchmarkEffective",
+  "BenchmarkKernelEffective",
+  "BenchmarkSearch",
+  "WeightedOddRadical",
+  "WeightedEffective",
+  "WeightedSearch",
 ]

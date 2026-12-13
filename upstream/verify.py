@@ -1,0 +1,222 @@
+"""Check all endpoints on one toolchain, offline after installing the dependencies."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OAI = "0a7d702ba75db81ba09de7600adeefcd637588c1"
+MATHLIB = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
+OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+REQUIRED = {
+    "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+    "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+    "PrimeFactorABC.positive",
+    "PrimeFactorABC.signed",
+    "PrimeFactorABC.finite_benchmark",
+    "TwoNorms.Benchmark.index_bound",
+    "TwoNorms.Benchmark.effective_finite",
+    "CheckedABC.pointwise",
+    "CheckedABC.quartic",
+    "CheckedABC.weighted_region",
+    "CheckedABC.large_kernel",
+    "CheckedABC.benchmark_row",
+    "CheckedABC.finite_progression",
+    "CheckedABC.exact_benchmark_search",
+    "CheckedABC.exact_quartic_search",
+    "WeightedABC.example_exception",
+}
+IMPORT = re.compile(
+    r"^[ \t]*(?:(?:public|private|meta|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)",
+    re.MULTILINE,
+)
+AXIOMS = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]")
+
+
+def command(*args: str | Path, cwd: Path, env=None) -> str:
+    proc = subprocess.run(
+        args, cwd=cwd, env=env, stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT, text=True, check=False,
+    )
+    if proc.returncode:
+        raise RuntimeError(f"{args[0]} exited with {proc.returncode}\n{proc.stdout}")
+    return proc.stdout
+
+
+def revision(root: Path, pin: str) -> None:
+    actual = command("git", "rev-parse", "HEAD", cwd=root).strip()
+    if actual != pin:
+        raise RuntimeError(f"{root} is at {actual}, expected {pin}")
+
+
+def math_paths(mathlib: Path, upstream: Path) -> list[Path]:
+    revision(mathlib, MATHLIB)
+    manifest = json.loads((upstream / "lake-manifest.json").read_text())
+    pins = {p["name"]: p["rev"] for p in manifest["packages"]}
+    if pins["mathlib"] != MATHLIB:
+        raise RuntimeError("The upstream Mathlib pin changed")
+    deps = json.loads((mathlib / "lake-manifest.json").read_text())["packages"]
+    out = [mathlib / ".lake/build/lib/lean"]
+    if not (out[0] / "Mathlib.olean").is_file():
+        raise RuntimeError("Run lake exe cache get in the Mathlib checkout first")
+    for package in deps:
+        name = package["name"]
+        if package["rev"] != pins[name]:
+            raise RuntimeError(f"Inconsistent dependency {name}")
+        root = mathlib / ".lake/packages" / name
+        revision(root, pins[name])
+        out.append(root / ".lake/build/lib/lean")
+    return out
+
+
+def relative(module: str) -> Path:
+    return Path(*module.split(".")).with_suffix(".lean")
+
+
+def sources(upstream: Path, build: Path) -> dict[str, set[str]]:
+    """Copy the upstream implementation files and our own transitive imports."""
+    graph: dict[str, set[str]] = {}
+    files: dict[str, bytes] = {}
+
+    def add(module: str) -> None:
+        if module in graph:
+            return
+        path = relative(module)
+        if module.startswith("OAI."):
+            file = upstream / path
+        elif (HERE / path).is_file():
+            file = HERE / path
+        else:
+            file = HERE.parent / "lean" / path
+        data = file.read_bytes()
+        files[module] = data
+        imports = set(IMPORT.findall(data.decode()))
+        graph[module] = {
+            m for m in imports if m.split(".")[0] not in {"Lean", "Mathlib", "Init", "Std"}
+        }
+        for dep in sorted(graph[module]):
+            add(dep)
+
+    add("ABCChecked")
+    oai = sorted(m for m in graph if m.startswith("OAI."))
+    digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
+    if len(oai) != 585 or digest != OAI_DIGEST:
+        raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
+    for module, data in files.items():
+        dest = build / relative(module)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+    local = sorted(set(files) - set(oai))
+    local_hash = hashlib.sha256()
+    for module in local:
+        local_hash.update(module.encode() + b"\0" + files[module] + b"\0")
+    print(f"Upstream modules {len(oai)}, SHA-256 {digest}")
+    print(f"Local modules {len(local)}, SHA-256 {local_hash.hexdigest()}")
+    print("Local imports " + " ".join(local))
+    return graph
+
+
+def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) -> None:
+    def compile_one(module: str) -> str:
+        src = relative(module)
+        flags = ["-DautoImplicit=false"] if module.startswith("OAI.") else []
+        report = command(
+            "lean", "-DwarningAsError=true", *flags, "-R", ".",
+            "-o", src.with_suffix(".olean"), src, cwd=build, env=env,
+        )
+        for name, ax in AXIOMS.findall(report):
+            extra = {s.strip() for s in ax.split(",") if s.strip()} - STANDARD
+            if extra:
+                raise RuntimeError(f"{name} uses nonstandard axioms {extra}")
+        return report
+
+    levels = dict.fromkeys(graph, 0)
+    for m in reversed(list(TopologicalSorter(graph).static_order())):
+        for dep in graph[m]:
+            levels[dep] = max(levels[dep], levels[m] + 1)
+    schedule = TopologicalSorter(graph)
+    schedule.prepare()
+    ready, active, finished = [], {}, {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while schedule.is_active():
+            ready.extend(schedule.get_ready())
+            ready.sort(key=lambda m: (levels[m], m))
+            while ready and len(active) < workers:
+                module = ready.pop()
+                active[pool.submit(compile_one, module)] = module
+            done, _ = wait(active, return_when=FIRST_COMPLETED)
+            for future in done:
+                module = active.pop(future)
+                finished[module] = future.result()
+                schedule.done(module)
+                if len(finished) % 50 == 0:
+                    print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
+    report = finished["ABCChecked"]
+    missing = REQUIRED - {name for name, _ in AXIOMS.findall(report)}
+    if missing:
+        raise RuntimeError(f"Missing axiom checks {sorted(missing)}")
+    print(f"Compiled {len(finished)} modules with -DwarningAsError=true")
+    print(report.rstrip(), flush=True)
+
+
+def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> None:
+    targets = sorted({m.split(".")[0] for m in graph})
+    output = command("leanchecker", "--verbose", *targets, cwd=build, env=env)
+    actual = set(re.findall(r"^replaying (\S+)$", output, re.MULTILINE))
+    if actual != set(graph):
+        raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
+    print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
+    if fresh:
+        output = command("leanchecker", "--verbose", "--fresh", "ABCChecked", cwd=build, env=env)
+        if "replaying ABCChecked with --fresh" not in output:
+            raise RuntimeError(f"Missing full replay confirmation\n{output}")
+        print("leanchecker --fresh replayed ABCChecked and all imported declarations", flush=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--openai", type=Path, required=True, help="root of openai/math")
+    parser.add_argument("--mathlib", type=Path, required=True, help="built mathlib4 checkout")
+    parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
+    args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
+    external = args.openai.resolve()
+    revision(external, OAI)
+    upstream = external / "lean"
+    toolchain = (HERE / "lean-toolchain").read_text().strip()
+    if (upstream / "lean-toolchain").read_text().strip() != toolchain:
+        raise RuntimeError("Lean toolchain mismatch")
+    env = dict(os.environ, ELAN_TOOLCHAIN=toolchain, LEAN_NUM_THREADS="2")
+    version = command("lean", "--version", cwd=HERE, env=env).strip()
+    if LEAN not in version or "version 4.34.1," not in version:
+        raise RuntimeError(f"Incorrect Lean build {version}")
+    libraries = math_paths(args.mathlib.resolve(), upstream)
+    print(version)
+    print(f"openai/math {OAI}")
+    print(f"mathlib4 {MATHLIB}")
+    with tempfile.TemporaryDirectory(prefix="abc-verify-") as tmp:
+        build = Path(tmp)
+        env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
+        graph = sources(upstream, build)
+        sys.stdout.flush()
+        build_all(graph, build, args.workers, env)
+        env["LEAN_NUM_THREADS"] = str(min(3, args.workers))
+        replay(graph, build, env, args.fresh)
+
+
+if __name__ == "__main__":
+    main()

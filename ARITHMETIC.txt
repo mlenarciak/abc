@@ -441,6 +441,9 @@ PASS [root fields, finite places, cyclotomic norms, arch roots, contact orders] 
 [trinomial_kummer]
 PASS 30 covers, 48 Kummer branches, 72 contact supports, 30 fields, 2 repeated primes, 4 mixed branches, 3 cases gcd(m,g)>1
 
+[weighted_endpoint]
+PARI/GP checked 202930 pairs, 127 exceptions and 12 benchmark exponents.
+
 [frobenius_power_products]
 Field x^6 + 3*x^5 + 6*x^4 + 11*x^3 + 12*x^2 - 3*x + 1, split base 31, cumulative 93
 Field x^8 + 4*x^6 + 2*x^4 + 28*x^2 + 1, split base 73, cumulative 221
@@ -1461,6 +1464,10 @@ k 10 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0)
 k 11 (supports, max columns, exceptional, discarded) [(0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 0)]
 PASS 382 supports and every k >= 12 by endpoint bounds
 
+[weighted_endpoint]
+Checked 202930 pairs, 127 exceptions. Maximum at (1331, 113).
+SHA-256 of rows 98939994224bc63fdbebec144328a135d5bbeee5193e2c21701ca5b49f840cc5
+
 [shifted_powers]
 Checked 1900 translated pivots and four trace examples through n=150.
 
@@ -1468,4 +1475,4 @@ Checked 1900 translated pivots and four trace examples through n=150.
 Checked 5022 mixed boundaries and 240 translated ideals.
 Maximum sample gcds through n=600, in the order of the paper: [685, 466]
 
-All 170 arithmetic checks passed.
+All 172 arithmetic checks passed.

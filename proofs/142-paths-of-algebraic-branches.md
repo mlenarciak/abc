@@ -20,7 +20,7 @@ For $D=p$ this forces $\log p=o(n)$, ruling out $p^4\ge29^{3n}$ for sufficiently
 * If $c,\Delta,G_0$ each have a greatest exponent and $G(\mathbf U,H)=0$ for $H$ a nonzero integer with $F_nH$ square, then $F_n\mid c(\mathbf U)H$ eventually. If $29\notin\mathcal P$, the solutions stop.
 * In particular, if $G(\mathbf U,m)=0$ under the second set of hypotheses, then $p^2\mid c(\mathbf U)$ eventually and $\log p=o(n)$. For example, $P(m)=A(\mathbf U)$ with $P$ a fixed nonconstant integer polynomial and $A$ a nonconstant integer polynomial having a greatest exponent forces $p^2$ to divide the fixed leading coefficient of $P$.
 
-Neither this argument nor the general specialization theorem below gives an effective threshold. Unrestricted benchmark abc remains open.
+Neither this argument nor the general specialization theorem below gives an effective threshold. [Note 00](00-effective-abc.md) gives an effective benchmark threshold by another method.
 
 ## Why the hypotheses differ
 

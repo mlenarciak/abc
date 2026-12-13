@@ -1,6 +1,6 @@
 # Small radicals and large exponents in integer abc triples
 
-The [nine-page paper](../papers/small-radicals-large-exponents.pdf) and [TeX source](../papers/small-radicals-large-exponents.tex) present a proposed improvement for independent review. This is a bound on the **double logarithm** of the height. The integer abc conjecture remains open.
+The [nine-page paper](../papers/small-radicals-large-exponents.pdf) and [TeX source](../papers/small-radicals-large-exponents.tex) present a proposed improvement for independent review. This is a bound on the **double logarithm** of the height. For the subsequent proof of integer abc see [Note 00](00-effective-abc.md).
 
 ## 1. Leading constant and a choice of summand
 
