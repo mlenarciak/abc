@@ -20,6 +20,13 @@ MATHLIB = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
+DIRECT = {
+    "ABCHeight.Direct.positive", "ABCHeight.Direct.signed",
+    "ABCHeight.Direct.signed_power", "ABCHeight.Direct.signed_uniform",
+    "ABCHeight.Direct.power_bound", "ABCHeight.Direct.finite_moving",
+    "ABCHeight.Direct.benchmark_kernel", "ABCHeight.Asym.divisor_38",
+}
 REQUIRED = {
     "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
     "OAI.NumberTheory.ABC.Effective.log_radical_bound",
@@ -175,12 +182,14 @@ def relative(module: str) -> Path:
     return Path(*module.split(".")).with_suffix(".lean")
 
 
-def sources(upstream: Path, build: Path, refined: bool = False, *, compact: bool = False) -> dict[str, set[str]]:
+def sources(upstream: Path, build: Path, refined: bool = False, *,
+            compact: bool = False, direct: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
+    compact = compact or direct
     if compact and refined:
         raise ValueError("The two digit schedules use different source graphs")
     layer = HERE / ("compact" if compact else "refinements")
@@ -197,6 +206,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *, compact: bool
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
+        elif direct and (HERE / "direct" / path).is_file():
+            data = (HERE / "direct" / path).read_bytes()
         elif (HERE / path).is_file():
             data = (HERE / path).read_bytes()
         elif (refined or compact) and (layer / path).is_file():
@@ -213,20 +224,37 @@ def sources(upstream: Path, build: Path, refined: bool = False, *, compact: bool
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCCompact" if compact else "ABCRefined" if refined else "ABCChecked")
-    if refined or compact:
+    add("ABCStandalone" if direct else "ABCCompact" if compact else "ABCRefined" if refined else "ABCChecked")
+    if direct:
+        manifest = (HERE / "direct" / "sources.json").read_bytes()
+        if hashlib.sha256(manifest).hexdigest() != MANIFEST:
+            raise RuntimeError("Manifest mismatch")
+        if len(graph) != 624 or json.loads(manifest) != {
+            m: hashlib.sha256(v).hexdigest() for m, v in files.items()
+        }:
+            raise RuntimeError("Incorrect import closure or source change")
+        for excluded in ("OAI.NumberTheory.ABC.Main", "OAI.NumberTheory.ABC.Effective.Main",
+                         "ABCChecked", "OAIHeightBridge", "OAIClassicalBridge"):
+            if excluded in graph:
+                raise RuntimeError("Unexpected dependency " + excluded)
+    elif refined or compact:
         expected = set(generated) | {p.stem for p in layer.glob("*.lean")}
         missing = expected - graph.keys()
         if missing:
             raise RuntimeError(f"Unverified local modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
-    if len(oai) != 585 or digest != OAI_DIGEST:
+    expected_count = 515 if direct else 585
+    if len(oai) != expected_count or (not direct and digest != OAI_DIGEST):
         raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
     for module, data in files.items():
         dest = build / relative(module)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
+    if direct:
+        print("Source manifest SHA256", MANIFEST)
+        print("Verified 624 module sources. Neither upstream Main is imported.")
+        return graph
     local = sorted(set(files) - set(oai))
     local_hash = hashlib.sha256()
     for module in local:
@@ -272,8 +300,12 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
                 schedule.done(module)
                 if len(finished) % 50 == 0:
                     print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
-    report = finished["ABCChecked"]
-    needed = REQUIRED
+    if "ABCStandalone" in graph:
+        report = finished["ABCStandalone"]
+        needed = DIRECT
+    else:
+        report = finished["ABCChecked"]
+        needed = REQUIRED
     if "ABCRefined" in graph:
         report += finished["ABCRefined"]
         needed = REQUIRED | REFINED
@@ -295,7 +327,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in ("ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -310,6 +342,7 @@ def main() -> None:
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument("--refined", action="store_true", help="check the first quantitative refinements")
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
+    variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
     if args.workers < 1:
@@ -331,7 +364,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="abc-verify-") as tmp:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
-        graph = sources(upstream, build, args.refined, compact=args.compact)
+        graph = sources(upstream, build, args.refined, compact=args.compact, direct=args.direct)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

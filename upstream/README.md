@@ -8,6 +8,8 @@ Add `--refined` to include the [smaller cutoffs](refinements/README.md), their [
 
 Use `--compact` for the [asymmetric count and two-degree method](compact/README.md), their [endpoint theorems](compact/ABCCompact.lean) and [verification record](compact/VERIFICATION.txt). This includes the direct transfers. Run the two parameter variants separately.
 
+Use `--direct` for the [624-module derivation](direct/README.md) of signed integer abc from the shifted estimate. This graph omits both upstream main theorem modules and derives its results using the underlying polynomial and tensor theorems. See [the comparison step](../proofs/00g-from-local-savings-to-integer-abc.md).
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.

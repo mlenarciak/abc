@@ -69,3 +69,4 @@ Compiled 715 modules with -DwarningAsError=true
 'ABCHeight.Asym.kernel_38' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ABCHeight.Asym.kernel_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker replayed 715 modules against their imports
+leanchecker --fresh replayed ABCCompact and all imported declarations

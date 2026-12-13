@@ -4,6 +4,8 @@ These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments beh
 
 Start with [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) and the [combined Lean build](../upstream/README.md). OpenAI's December 12 proof of abc supplies the inputs to our application. Paper 00 gives the benchmark and quartic consequences, explicit cutoffs, and a guide to the proof it invokes. The earlier drafts preserve the questions and limitations of each approach as written. Consult [Note 00](../proofs/00-effective-abc.md) for the current status.
 
+[Paper 00G](from-local-savings-to-integer-abc.pdf) isolates the comparison that converts local savings into a contradiction. See the [Lean derivation](../upstream/direct/README.md) for a separate, smaller graph using OpenAI's proof machinery.
+
 Papers 00D, 00E and 00F give the [strongest cutoffs in this collection](../proofs/00d-asymmetric-radical-bounds.md). Read 00D for the moving square divisors, 00E for general triples and quartic weights, and 00F for the numerical schedule. Their [Lean entrypoint](../upstream/compact/ABCCompact.lean) includes Paper 00.
 
 Papers 00A, 00B and 00C give the first improvements. Read 00A for the main statements, 00B for the directional count and 00C for the digit schedule. Their [Lean entrypoint](../upstream/refinements/ABCRefined.lean) includes the direct application from Paper 00.
@@ -77,6 +79,7 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00D | [Asymmetric radical bounds for sums with small support](asymmetric-radical-bounds.pdf) | [TeX](asymmetric-radical-bounds.tex) | [00D](../proofs/00d-asymmetric-radical-bounds.md) · [Verification](../upstream/compact/README.md) |
 | 00E | [Two degrees in the effective radical inequality](two-degrees.pdf) | [TeX](two-degrees.tex) | [00D](../proofs/00d-asymmetric-radical-bounds.md) · [Verification](../upstream/compact/README.md) |
 | 00F | [The height cost of a compact digit schedule](compact-height-schedule.pdf) | [TeX](compact-height-schedule.tex) | [00D](../proofs/00d-asymmetric-radical-bounds.md) · [Verification](../upstream/compact/README.md) |
+| 00G | [From local savings to integer abc](from-local-savings-to-integer-abc.pdf) | [TeX](from-local-savings-to-integer-abc.tex) | [00G](../proofs/00g-from-local-savings-to-integer-abc.md) · [Verification](../upstream/direct/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |

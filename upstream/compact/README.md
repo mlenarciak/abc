@@ -14,7 +14,7 @@ The compact and [earlier refined](../refinements/README.md) schedules define dif
 
 This build has 130 local modules, including the 28 direct modules, [GeometricBox](../refinements/GeometricBox.lean), 54 files in this directory and 47 generated units. The [generator](../refinements/digit_sources.py) redirects the affected imports and declarations, applies [the compact changes](digits.patch) in a temporary directory, then checks the result against the expected SHA-256 digest. The two patch sets are alternatives. The [source tree](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) is left unchanged. This work adapts OpenAI's count, certificate, height and transport arguments under the [Apache License 2.0](../refinements/LICENSE-openai).
 
-The verifier checks 16 endpoint reports in [ABCChecked](../ABCChecked.lean) and 47 in [ABCCompact](ABCCompact.lean). It checks the complete module list against Lean's kernel replay output. The optional `--fresh` command also replays from an empty environment, including Mathlib, with the same Lean kernel. The [verification record](VERIFICATION.txt) identifies the steps completed.
+The verifier checks 16 endpoint reports in [ABCChecked](../ABCChecked.lean) and 47 in [ABCCompact](ABCCompact.lean). It checks the complete module list against Lean's kernel replay output. The optional `--fresh` command also replays from an empty environment, including Mathlib, with the same Lean kernel. The [verification record](VERIFICATION.txt) includes both successful replays of the 715-module build.
 
 ## Reading the proofs
 

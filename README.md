@@ -1,5 +1,9 @@
 # Integer abc, the Mordell benchmark and moving squarefree kernels
 
+**[From local savings to integer abc](papers/from-local-savings-to-integer-abc.pdf)** · [TeX](papers/from-local-savings-to-integer-abc.tex) · [The comparison step](proofs/00g-from-local-savings-to-integer-abc.md) · [Lean derivation](upstream/direct/README.md)
+
+A 624-module check derives the signed integer inequality and the moving-square result starting below OpenAI's two final abc theorems. It uses their comparison theorem for tensors. The paper explains how a different local choice at each prime yields one global bound.
+
 **[Asymmetric radical bounds for sums with small support](papers/asymmetric-radical-bounds.pdf)** · [TeX](papers/asymmetric-radical-bounds.tex) · [Results and scope](proofs/00d-asymmetric-radical-bounds.md) · [Verify the Lean proofs](upstream/compact/README.md)
 
 For $F_j=169\cdot29^{2j}+1$ we prove that **every** $h^2\mid F_j$ satisfies $h^{446}<F_j$ when $6j\ge T(38)$, with $T(n)=2^{(2^{2^{50n}})^3}$. Both the prime factors of $h$ and the cofactor can change with $j$. For $c=1+b$ with $\log\operatorname{rad}(b)\le100$, the [relative radical deficit](upstream/compact/AsymDefect.lean) is bounded by $445/(\log\log\log c)^{1/108}$ once $(\log\log\log c)^{1/108}\ge198600$. [Two degrees](papers/two-degrees.pdf) treats unrestricted triples and all coprime quartic pairs. [The digit schedule](papers/compact-height-schedule.pdf) gives the height cost. These results refine OpenAI's construction.
