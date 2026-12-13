@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={From local savings to integer abc},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FROM LOCAL SAVINGS TO INTEGER ABC}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00G \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.08}\selectfont
+\heading{From local savings to integer \(\boldsymbol{abc}\)}
+\newcommand{\Tw}{\mathcal T}
+\newcommand{\dc}[1]{\texttt{#1}}
+\newcommand{\oai}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\ms}{m_*}
+\newcommand{\noteoa}{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026}{OpenAI's proof of \(abc\)}}
+\begin{abstract}
+A sum \(a+b=c\) with unusually small radical gives three integral matrices. Their smallest norm at each place has product less than one. The choice of matrix may change with the place, so there is no immediate contradiction. We follow the comparison argument in \noteoa{} through the single-target version used in its effective proof. We give the explicit signed integer inequality obtained with the count and parameters of Notes 00D--00F. The accompanying Lean derivation starts below the two published \(abc\) theorems. It depends on OpenAI's construction, including the comparison theorem for tensors.
+\end{abstract}
+
+\section{The conclusion and its size}
+
+Let \(z_1,z_2,z_3\) be nonzero integers with sum zero and
+\(\gcd(z_1,z_2)=1\). Write
+\[
+  Z=\max_i|z_i|,\qquad P=\prod_{\ell\mid z_1z_2z_3}\ell,
+  \qquad \Tw(j)=2^{\left(2^{(2^j)^{50}}\right)^3}.
+\]
+All prime products use positive primes. All logarithms are natural.
+
+\begin{theorem}\label{signed}
+Given \(\eps>0\), take any integer \(j\ge38\) such that
+\[
+  1440000+1235716\,\eps\ \le\ 346573\,j\,\eps .
+\]
+Then \(Z<3^{\Tw(j)}P^{1+\eps}\). Moreover, if \(\eps=p/q\)
+for positive integers \(p,q\), then
+\[
+ Z\ge3^{\Tw(j)}\quad\Longrightarrow\quad Z^q<P^{q+p}.
+\]
+\end{theorem}
+
+For example, the following sufficient indices come from integer division alone.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(\eps\)& \(1/4\)&\(1/10\)&\(1/100\)&\(1/1000\)\\
+\midrule
+\(j\)&38&46&420&4159\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cutoffs make a finite search possible in principle. Even the smallest one here makes direct enumeration impractical.
+
+\paragraph{Scope.}
+Theorem~\ref{signed} is a quantitative application of OpenAI's method. The proof below cites the polynomial and tensor theorems where they enter. It explains the construction for readers who want to identify which input to replace. Note 00H treats a related problem for ordinary determinants.
+
+\newpage
+\section{Where a direct product formula stops}
+
+Negating all three entries if necessary leaves two positive entries \(a,b\), say \(a\le b\), and \(-c\) with \(a+b=c\). Every pair is coprime. Thus \(Z=c\) and \(P=\rad(abc)\). Put \(H=\log c\) and \(R=\log P\).
+
+Suppose, as a first model, that we could manufacture one nonzero integer \(u\) with
+\[
+  \log |u|\le \tfrac T2(H+\log a),\qquad
+  (x/\rad(x))^{T/2}\mid u\qquad(x=a,b,c)
+\]
+for a positive even integer \(T\). The three divisors are pairwise coprime. Consequently
+\[
+  0\le \log|u|-\tfrac T2(\log a+\log b+H-R)
+  \le \tfrac T2(R-\log b)\le\tfrac T2(R-H+\log 2).
+\]
+The term \(\log a\) cancels. In particular this calculation still works at \(a=1\).
+
+The actual local bounds apply to several integer matrices, called probes. For a nonzero matrix \(S_i\) write \(c_i\) for the gcd of its entries, and \(\|S_i\|_v\) for their maximum absolute value at the place \(v\). Put \(M=\min_i\|S_i\|_\infty\), \(C=\lcm_i c_i\). Then
+\begin{equation}\label{lcm}
+ \sum_v\min_i\log\|S_i\|_v=\log(M/C).
+\end{equation}
+Indeed, the smallest norm at a prime \(\ell\) is
+\(\ell^{-\max_i\ord_\ell c_i}\). This equality explains why the valuation at an as yet unknown prime counts in full.
+
+For \(m\ge2\) take the columns
+\[
+ S_1=\binom m0,\qquad S_2=\binom0{m+1}.
+\]
+The product of the local minima over all places is \(1/(m+1)\), which can be arbitrarily small. Both columns satisfy the usual product formula inequality individually. For every prime avoiding \(m(m+1)\), the constant row
+\((m^{-1},(m+1)^{-1})\) over the residue field sends both columns to \(1\). That even gives equality of all Taylor coefficients at one point. Yet an integral row that sends both to the same nonzero integer sends them to a multiple of \(m(m+1)\). A cheap common integral evaluation needs additional structure.
+
+\paragraph{The moving square.}
+Take \(c=1+169\cdot29^{2b}\). If \(h^2\mid c\) then \(h\rad(c)\mid c\). This follows prime by prime, including exponent one. Hence
+\[
+ R\le \log(13\cdot29)+H-\log h .
+\]
+The problem is therefore to control \(H-R\) for the triple at hand, with no factorization restriction on \(h\) or \(c/h^2\). The arithmetic never requires a bound on the number of primes in that quotient.
+
+\newpage
+\section{Producing the simultaneous tests}
+
+Here are the parameters used in the accompanying derivation. Fix an integer \(s\ge10^{10}\), and set
+\begin{align*}
+ k&=\left\lceil\exp(72\cdot10^{30}(s^{54}+s^{53}))\right\rceil,\qquad
+ Q=2^{\left\lceil\log_2(1+9s(k+1))\right\rceil},\\
+ n&=Q^2,\qquad B=16\cdot10^{24}s^{49},\qquad
+ \ms=\left\lceil\exp(40nB)\right\rceil,\\
+ H_0(s)&=(1+64s\ms)^{200},\qquad
+ N=\left\lceil\exp(42nB)\right\rceil .
+\end{align*}
+Assume \(H\ge H_0(s)\), \(0<u\le1/8\) and \(u(\log s+3.073)\ge1\). The shifted construction of Notes 00E and 00F gives
+\begin{equation}\label{shift}
+ (1-4u/3)(H-R)<(8u/3+58/s)H .
+\end{equation}
+We explain which part of this implication is arithmetic and which part is the tensor comparison.
+
+\paragraph{First input.}
+Failure of \eqref{shift} gives an instance of the data in
+\dc{DigitTransport.Criterion}. See \dc{ShiftSigned.lean}, lines 27--57, and \dc{ShiftSpecialize.lean} for the unconditional polynomial input. This uses the following three properties, along with dimension and size bounds.
+\begin{enumerate}
+\item There is a target label \(*\). Its alternatives \(S_{*,i}\) obey
+\(\sum_v\min_i\log\|S_{*,i}\|_v\le-TH/s\)
+for a positive degree parameter \(T\). Integral matrices and digit coordinates are fixed before selecting any residue characteristic.
+\item Put \(X=H^{1/1000}\). For each auxiliary prime
+\(H^{50}\le\ell\le H^{100}\) there is a replacement label. Its probe entries agree with those of the target modulo \(\ell\), and its digit vector agrees modulo \(\ell^s\). Its height allowance is \(TX^{995}\), compared with \(TH\) for the target. Their ratio \(X^5\) is at least \(1+64s\ms\).
+\item For arbitrarily large prime characteristics \(p\), every prescribed label \(i_0\) can be singled out. There is a polynomial matrix \(G\) over \(\F_p\) of weighted degree at most \((s+3)Tp^{s-1}\). At every label \(i\), the jets of all products \(G S_{i,j}\) agree. At \(i_0\) the common jet is that of the identity. The jets use Witt addition at the digit vector and include every weight through \(Tp^{s-1}/s^2\). Both \(p\) and \(i_0\) may affect \(G\).
+\end{enumerate}
+
+The polynomial construction imposes vanishing along three directions at once. The repeated-prime divisibility comes from imposing conditions after power substitutions. Controlling the small summand at the infinite place gives the cancellation in Section 2. The replacements need no saving of their own. The auxiliary primes \(\ell\), the residue characteristics \(p\), and the primes of \(abc\) play three different roles.
+
+\newpage
+\section{The step that turns local choices into a contradiction}
+
+\paragraph{Second input.}
+The one-target comparison excludes exactly the preceding type of data with its full size hypotheses. The proof of \oai{Effective/OneTarget}{11}{one\_target} calls two results. One transports the data. The other proves a price inequality. Our parameter changes are implemented in the \dc{DigitTransport} modules. At the top level, \dc{OneTarget.lean} combines the same two steps.
+
+\paragraph{Transport.}
+The same polynomial test works at several points of the digit space. The proof polarizes the variables, transports spaces of Taylor coefficients by rational interpolation, and reduces the resulting matrices modulo \(p\). This allows the decoder derived from \(G\) to act on a common input. The error estimates use a common kernel for one part and small separate ranks for the other. The construction also preserves the required congruences to the replacements. The integral data used for the height comparison are independent of \(p\). See Sections 5--8 of \noteoa{} for the original list construction and the module \dc{DigitTransport.Fold.SimultaneousTransport} for the congruence requirement.
+
+\paragraph{The price increment.}
+Keep the differences \(S_{i,1}-S_{i,j}\) together with their transports in a tensor \(U\), recording the choice of block at just one of four sites. Write \(P(U)\) for its geometric tensor functional. The precise result at this step is the implication \oai{Cost/FinalAssembly}{45}{PriceJump}. In our version append the target after a nonempty prefix of cheap labels to obtain \(U'\). Then
+\begin{equation}\label{jump}
+                         P(U')>P(U)+1/\ms .
+\end{equation}
+This conclusion uses decoding, separation, the saving at the appended label and the size bounds. It is the only increment we need to force directly.
+
+To see the role of the local minimum, form \(X_m\) from \(m-1\) copies of \(U\) and a single transported first probe \(C_*\) of the target. Insert \(C_*\) at each possible position, retaining the position at just one site. For example, the three blocks at \(m=3\) are
+\[
+  C_*\otimes U\otimes U,\quad U\otimes C_*\otimes U,
+  \quad U\otimes U\otimes C_* .
+\]
+At each place write the first probe as the smallest alternative there plus its difference from that alternative. The blocks with the difference are obtained together by one linear operation on \((U')^{\otimes m}\). The blocks with the small alternative have a negative total local log allowance. The older factors have low enough height that this remains true for \(m\le\ms\).
+
+\newpage
+\paragraph{Why recording the position once matters.}
+If \eqref{jump} failed, the difference terms together would have value at most \(mP(U')\le mP(U)+1\). The adelic comparison
+\oai{HeightPrice/Spec}{22}{Menu} bounds \(P(X_m)\) by \(mP(U)\) plus a fee independent of \(m\). The comparison allows a different approximating tensor at each place. The alternative of estimating each insertion separately would incur a further charge proportional to \(\log m\).
+
+The residue-field test selects a position \(j\). In the ideal calculation a mismatch vanishes because the decoder kills a difference in \(U\). A match returns the original input on the packet coordinates. Thus the same index is now visible at three sites. The price of a shared index on a triangle is its log cardinality times half the perimeter. The cost of the original two-site test is its log cardinality times a single side. The excess is positive.
+
+In the actual calculation the comparison includes transport error and the cost of the extra indices. The horizontal and vertical rank estimates use the \emph{same} error array. The rank across one cut is small by the common-kernel estimate and the individual rank estimates. Across the other cut one can use the unsplit expression regardless of the growing packet dimension. All wrong insertions at a fixed test position are grouped using \(X_{m-1}\). At \(m=\ms\) the resulting lower bound contradicts the upper bound. See Sections 9--12 of \noteoa{}, especially the final comparison in Section 12, and \dc{DigitTransport/Cost/FinalAssembly.lean} together with \dc{FinalNumbers.lean} for the constants here. These are substantive inputs. The determinant argument in Note 00H captures one part of the saving under separate rank hypotheses.
+
+\paragraph{Reusing a single target.}
+Let \(U_\ell\) denote the stack with the last target replaced by its cheaper label at \(\ell\). By the transfer theorem, some \(\ell\) preserves the price up to \(1/(2\ms)\). This is where the supply of congruences matters. Write \(p_j\) for the largest price of any length-\(j\) stack of cheap labels. The possibilities form a finite nonempty set. Apply \eqref{jump} to a maximizing stack and then make the replacement. This gives
+\[
+                        p_{j+1}>p_j+1/(2\ms),\qquad 1\le j<N .
+\]
+The entire range for nonempty stacks has length at most \(3ns^{13}\). But \(N-1>6ns^{13}\ms\) by the displayed choices in Section 3. This proves the contradiction. The exact argument is in \dc{DigitTransport/Price/RepeatedTarget.lean}, lines 24--34 and 120 onward. The original form is \oai{Effective/Price/RepeatedTarget}{111}{obstruction}. Thus \eqref{shift} follows without assuming any previous bound for the radical.
+
+\newpage
+\section{From the shifted estimate to the signed theorem}
+
+Here is the arithmetic with all rounding in the final step. For \(t\ge23\) choose
+\[
+ s=\max(10^{10},\lceil e^t\rceil),\qquad u=1/(t+3.073).
+\]
+The hypotheses on \(u\) hold. Two numerical consequences of Notes 00E and 00F are
+\begin{align}
+ 8/3\le\eta(t+1.7396),\ \eta>0
+   &\quad\Longrightarrow\quad (8/3+4\eta/3)u+58/s\le\eta,\label{charge}\\
+ 54\max(23.026,t)+73.51\le 50j\log 2,\ j\ge1
+   &\quad\Longrightarrow\quad H_0(s)\le\Tw(j).\label{clock}
+\end{align}
+These are \dc{Shift.budget} and \dc{Shift.master\_fits} in the namespace \dc{ABCHeight}. The small margin in \eqref{charge} pays for \(58/s\). Indeed
+\(s\ge326250(t+3.073)^2\) by the exponential estimate in \dc{ShiftABC.lean}. Thus \(58/s\le\eta/(15000(t+3.073))\), and \(3.073-4/3-1/15000=1.7396\).
+
+\begin{proof}[Proof of Theorem~\ref{signed}]
+Take
+\[
+  \eta=\frac{\eps}{1+\eps},\qquad
+  t=\max\left(23.026,\frac{8}{3\eta}-1.7396\right).
+\]
+The condition on \(j\) gives
+\[
+  54t+73.51=\max(1316.914,144/\eps+123.5716)
+  \le34.6573j<50j\log2.
+\]
+At \(H\ge\Tw(j)\), combine \eqref{shift}--\eqref{clock} and divide by \(1-4u/3>0\). This gives \(H-R<\eta H\), or \(H<(1+\eps)R\), hence \(Z<P^{1+\eps}\). At \(H<\Tw(j)\) we have \(Z<3^{\Tw(j)}\). Since \(P\ge1\), the first assertion follows in either case. Under the lower bound on \(Z\) in the second assertion, \(\log3>1\) places us in the first case. Raising to the power \(q\) finishes the proof.
+\end{proof}
+
+For \(\eps=p/q\) the integer
+\[
+ j=\max\left(38,1+\left\lfloor
+ \frac{1440000q+1235716p-1}{346573p}\right\rfloor\right)
+\]
+satisfies the hypothesis by division with remainder. The subtraction of one also handles exact divisibility.
+
+\newpage
+\section{Benchmark and verification}
+
+Write \(F_b=1+169\cdot29^{2b}\). The bound on a moving square already follows qualitatively by taking a fixed small \(\eps\) in Theorem~\ref{signed} and using \(\rad(F_b)\le F_b/h\) for \(h^2\mid F_b\). For example \(h^4\ge29^{3b}\) would imply
+\[
+  \log h\ge\tfrac38(\log F_b-\log170),\qquad
+  R\le\tfrac58\log F_b+\log377+\tfrac38\log170 .
+\]
+This violates \(H<(5/4)R\) for all sufficiently large \(b\).
+
+The asymmetric argument of Note 00D gives a much stronger result at an explicit height. The accompanying code proves all three assertions
+\begin{align*}
+ 6b\ge\Tw(38),\quad h^2\mid F_b &\ \Longrightarrow\ h^{446}<F_b,\\
+ 6b\ge\Tw(38),\quad F_b=DY^2 &\ \Longrightarrow\
+           F_b^{222}<D^{223}\quad\text{and}\quad 170^2\,29^b<D^2,\\
+ h^2\mid F_b,\quad 29^{3b}\le h^4 &\ \Longrightarrow\ 6b<\Tw(38).
+\end{align*}
+No condition on the prime decomposition of \(h\) or \(D\) occurs. This gives finiteness over all \(b\), hence also on the progression \(227+256j\). It does not settle any particular row far below the cutoff.
+
+\paragraph{How to inspect the proof.}
+Start at \dc{ABCStandalone.lean}. Its two direct imports lead to the integer application and the asymmetric benchmark. The following names are in \dc{ABCHeight.Direct}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Conclusion & Lean theorem\\ \midrule
+Real exponent and fixed constant & \dc{signed\_uniform}\\
+Integer powers, no multiplier above cutoff & \dc{signed\_power}\\
+Positive and signed LANA statements & \dc{positive}, \dc{signed}\\
+All moving divisors & \dc{finite\_moving}, \dc{benchmark\_kernel}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 624 project modules comprise 515 unmodified modules from \href{https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI's release}, 47 adapted transport modules and 62 further modules including the LANA definitions. Mathlib and its dependencies are additional. Neither \oai{Main}{46}{ABC.Main} nor \oai{Effective/Main}{24}{ABC.Effective.Main} is imported. The checked endpoints use propositional extensionality, classical choice and quotient soundness. No input from Corollary 3.12 is used. These are formal derivations within OpenAI's method. A new proof of the underlying adelic comparison would be a separate result.
+
+\end{document}

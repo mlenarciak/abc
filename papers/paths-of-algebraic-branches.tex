@@ -1,0 +1,965 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Algebraic equations at a common place},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ALGEBRAIC EQUATIONS AT A COMMON PLACE}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 46 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\KK}{\overline K}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\pp}[2]{\partial_{#1}^{[#2]}}
+\newcommand{\HH}{\mathcal H}
+\heading{Algebraic equations at a common place}
+
+\begin{abstract}
+Let several almost $S$-units tend to zero at a common place at rates
+comparable to their individual heights. The rates relative to one
+another may be arbitrary. Under separation of every fixed character
+in height, we show that an irreducible equation of degree at least
+two whose roots are formal power series at zero has rational solutions
+on only finitely many terms of the sequence.
+The possible Galois permutations of roots at successive partial
+specializations leave out at least one tuple of branches. This and
+a concentration estimate for monomials allow distinct bases in the
+interpolation argument of \cite{grid}. For example, if $a,b>1$
+are multiplicatively independent integers and $P,Q$ are rational
+polynomials, each with a nonzero root of odd multiplicity, then
+$P(a^m)Q(b^n)$ is a nonzero rational square for only finitely many
+positive pairs $(m,n)$. We also study divisors of $1+169\cdot29^{2n}$
+represented using powers of several primes.
+\end{abstract}
+
+\section{One common place}
+
+Fix a number field $K$. Write $L_v(x)=[K_v:\Q_v]\log|x|_v/[K:\Q]$
+with the usual normalization, so $\sum_v L_v(x)=0$ and
+$h(x)=\sum_v L_v(x)^+$, where $u^+=\max(u,0)$.
+Let $S$ be a fixed finite set of places containing the archimedean
+ones, and fix $w\in S$. Consider a sequence $\mathbf x\in(K^\times)^r$
+satisfying, for each $i$,
+\begin{equation}\label{rates}
+ s_i=-L_w(x_i)\longrightarrow\infty,\qquad
+ h(x_i)\le C s_i,\qquad
+ \sum_{v\notin S}|L_v(x_i)|=o(s_i).
+\end{equation}
+We also suppose that for every fixed $\mathbf a\in\Z^r\setminus\{0\}$,
+\begin{equation}\label{sep}
+ \liminf \frac{h(\mathbf x^{\mathbf a})}
+                  {\max_{i:a_i\ne0}s_i}>0,\qquad
+ \mathbf x^{\mathbf a}=\prod_i x_i^{a_i}.
+\end{equation}
+
+\begin{theorem}\label{main}
+Assume \eqref{rates} and \eqref{sep}. Let
+$G(\mathbf X,Y)\in K[\mathbf X,Y]$ be monic in $Y$ and irreducible
+over $K(\mathbf X)$, of degree $d\ge2$ in $Y$. Suppose all its roots
+belong to $\KK[[\mathbf X]]$. Then $G(\mathbf x,Y)$ has a root in
+$K$ at only finitely many terms.
+\end{theorem}
+
+\begin{cor}\label{powers}
+Under the same assumptions on the points, let $m\ge2$ and
+$A\in K[\mathbf X]$ with $A(0)\ne0$. If $A(\mathbf x)$ is
+an $m$-th power in $K$ infinitely often then $A$ is an $m$-th
+power in $K[\mathbf X]$.
+\end{cor}
+\begin{proof}
+All roots of $Y^m-A$ are formal power series by binomial expansion.
+A monic irreducible factor giving infinitely many selected roots has
+degree one by the theorem. Its coefficients are polynomial by
+integral closure, proving the assertion.
+\end{proof}
+For example, one can take $x_i=q_i^{-n_i}$, with multiplicatively
+independent integers $q_i>1$ and arbitrary $n_i\to\infty$.
+Indeed the prime valuation columns of the $q_i$ are linearly independent
+over $\mathbb R$, by rationality. The height of the product is therefore
+bounded below by a positive constant times the largest active $n_i$.
+Perturbations by factors of log height $o(n_i)$ are allowed.
+A second example is given by arbitrary fixed integer bases $q_i>1$
+when the $n_i$ are on pairwise separated scales, meaning that each
+ratio tends to zero or infinity. In this example the proof uses
+no Subspace Theorem if every $x_i=q_i^{-n_i}$, since distinct
+bounded monomials then have archimedean log sizes separated by a
+fixed fraction of the largest differing scale.
+
+Corvaja and Zannier \cite[Theorem 1]{CZ} treat general convergent
+series with algebraic coefficients. Their condition (2) bounds the
+height of the tuple in terms of the \emph{slowest} decay at $w$.
+In the comparable case the conclusion needed here follows from
+their theorem, since monicity gives the required height and
+almost-integrality bounds on the selected root, and \eqref{sep}
+excludes proper translates on a tail. Our theorem permits arbitrarily
+different rates under the formal splitting and separation hypotheses.
+It is ineffective.
+
+We give the proof as a companion to \cite{grid}, using its index
+estimate and combining several solutions at once.
+Controlling the height of each input monomial separately does not
+bound the common denominator of a sum. We keep most monomials by
+concentrating the \emph{signed} sizes simultaneously at every other
+place in $S$. To prevent derivatives in one scale from acquiring
+denominators of a larger scale, we use a separate equation for
+each block of comparable heights. The intermediate values can lie
+in varying number fields. The key counting step is in Section 3.
+
+\section{Polynomial avoidance and the index estimate}
+
+We first prove avoidance of any nonzero fixed polynomial over $\KK$
+at late terms. We need also the following stronger assertion for
+coordinates with $s_i\asymp B\to\infty$. No nonzero polynomial in
+these coordinates of bounded degrees with integer coefficients of log
+size $o(B)$ can vanish at the point, for late terms.
+
+Allow coefficients in $K$ of height $o(B)$. If the stronger
+assertion fails, fix a relation with the smallest
+number of terms possible infinitely often, allowing coefficients to vary
+under the stated bounds. Freeze its exponent set. Its nonzero terms
+$z_j=a_j\mathbf x^{\alpha_j}$ have heights $O(B)$ and
+$\sum_{v\notin S}|L_v(z_j)|=o(B)$.
+Every ratio of two terms has height $\gg B$ by \eqref{sep}. Thus two
+terms cannot suffice. Write $z_1+\cdots+z_{n+1}=0$ with $n\ge2$ and
+$\mathbf z=(z_1,\ldots,z_n)$. Pass to fixed choices of a largest
+coordinate of $\mathbf z$ at each $v\in S$. Use the $n$ coordinate
+forms with that coordinate replaced by the sum of all $n$ coordinates.
+The log of the product of their absolute values over $S$, with local
+weights, equals
+\[
+ \sum_{v\in S}\Big(\sum_{j=1}^{n+1}L_v(z_j)
+                  -\max_{j\le n}L_v(z_j)\Big)
+ =-h_{\rm proj}(\mathbf z)+o(B),
+\]
+where $h_{\rm proj}=\sum_v\max_{j\le n}L_v(z_j)\gg B$.
+After dividing by the local maxima as in \cite[(1.1)]{EF}, the
+Subspace Theorem gives a fixed nonzero linear relation on $\mathbf z$
+over $K$ infinitely often. Multiplication by fixed
+coefficients still allows height $o(B)$ in the coefficients. This
+shorter relation contradicts minimality.
+
+For a fixed polynomial, first take a product over conjugates to work
+over $K$. Pass to subsequences so the variables fall into ordered
+blocks, comparable within blocks, with each successive scale negligible
+relative to the preceding one. Group by monomials in the fastest block.
+Some coefficient evaluates to a nonzero element by induction on the
+other blocks, and every such coefficient has height little-oh of the
+fastest scale. The stronger assertion gives the contradiction.
+
+For a Taylor polynomial at $\mathbf x$ let $\nu$ be the least weight of
+a nonzero term with weights $s_i$ for $X_i-x_i$.
+For any $W\to\infty$ and nonzero integer polynomials $P$,
+\begin{equation}\label{index}
+ \sum_i s_i\deg_i P=O(W),\quad\log\|P\|_1=o(W)
+                \quad\Longrightarrow\quad \nu(P)=o(W),
+\end{equation}
+where $\|\cdot\|_1$ is the coefficient sum norm.
+Indeed the proof in \cite[\S2]{grid} works with these
+positive real weights except for its bounded-degree case. There
+the active weights are all comparable to its factor scale $B$ and
+the stronger assertion above gives nonvanishing. The remaining
+steps use the Mahler measure, the weighted Sylvester determinant
+estimate and induction on subtuples, which inherit both hypotheses.
+Rounding every $s_i$ up would also preserve \eqref{index}, since
+the relative errors are uniformly $o(1)$.
+
+\section{The labels at successive blocks}
+
+Suppose there are infinitely many roots $y\in K$ on our sequence.
+The polynomial $G$ is then absolutely irreducible. Indeed one
+of its monic irreducible factors over $\KK(\mathbf X)$ vanishes
+at infinitely many selected points. Each conjugate of it does also.
+These factors have polynomial coefficients by integral closure,
+and distinct ones cannot share a root infinitely often by avoidance
+for their resultant. Hence this factor is defined over $K$ and is $G$.
+
+We may arrange that the discriminant of $G$ is nonzero at zero.
+All formal roots $\Phi_i$ have coefficients in a fixed number field,
+since automorphisms over $K$ permute the finite set of roots.
+Choose finitely many multi-indices $\beta$ distinguishing every
+pair of roots by at least one Taylor coefficient. Then
+\[
+        g=\sum_\beta c_\beta\pp{\mathbf X}\beta\Phi_1
+\]
+with generic rational constants $c_\beta$ has $d$ conjugates with
+distinct constant terms. Here the brackets denote divided derivatives.
+The derivations of $K(\mathbf X)$ extend uniquely to algebraic
+extensions in characteristic zero. In particular $g\in K(\mathbf X,\Phi_1)$
+and the embeddings act compatibly with the displayed formula.
+The minimal equation of $g$ is monic with coefficients in
+$K(\mathbf X)\cap\KK[[\mathbf X]]=K[\mathbf X]_{(\mathbf X)}$.
+Indeed a rational function with a series at zero has coefficients in
+$K$ by invariance. Writing it as $a/b$, every truncation shows that
+the class of $a$ modulo $b$ belongs to arbitrarily high powers of
+the maximal ideal in the local quotient. Apply Krull's intersection
+theorem \cite[Tag 00IP]{Stacks}.
+Multiplying $g$ by a common polynomial denominator nonzero at zero
+now gives a monic polynomial equation of degree $d$ with the
+required discriminant. Its selected specialization belongs to $K$,
+since the expression for $g$ as a polynomial in $\Phi_1$ with
+coefficients in $K(\mathbf X)$ has denominators avoiding the points
+eventually. All statements about expressions in the root transfer
+upon specialization by their identities modulo $G$.
+
+Keep $G$ for the resulting equation. It is still absolutely irreducible
+by its $d$ distinct conjugates over $\KK(\mathbf X)$. Enlarge $K$
+once to contain the constant terms of all its roots and choose an
+extension of $w$ to this field. Conditions \eqref{rates} and
+\eqref{sep} persist, with $S$ enlarged to all places over $S$,
+since the $s_i$ change by a common fixed factor. The simple roots
+at zero give convergent series $\Phi_1,\ldots,\Phi_d$ over this $K$
+in a neighborhood of zero at $w$, by implicit expansion. Work with
+one extension of the absolute value to $\KK$ and its completion.
+After a subsequence and relabeling, $\Phi_1(\mathbf x)=y\in K$
+at every point.
+
+Group the variables into $b$ blocks $X_j$, fastest first. Their
+points are $x_j$ in this block notation. Use the same symbols for
+tuples of coordinates, specifying individual indices when needed.
+At a given point use the monic polynomials and branches defined by
+\[
+ \begin{split}
+ G_j(X_j,Y)&=G(0_{<j},X_j,x_{>j},Y),\\
+ \psi_{j,i}(X_j)&=\Phi_i(0_{<j},X_j,x_{>j}),\\
+ \alpha_{j,i}&=\psi_{j,i}(x_j),\qquad
+ \alpha_{b+1,i}=\Phi_i(0).
+ \end{split}
+\]
+The two ends of block $j$ have values $\psi_{j,i}(0)=\alpha_{j+1,i}$
+and $\psi_{j,i}(x_j)=\alpha_{j,i}$.
+All these tuples of roots have distinct entries for late points.
+All values lie in $\KK$ since they satisfy specialized equations.
+Let $I_j$ be the set of labels of the roots of the monic irreducible
+factor of $G_j$ over $\KK(X_j)$ containing $\psi_{j,1}$.
+These are the same labels at either end of the block. Indeed each
+factor has polynomial coefficients by monicity and integral closure.
+Its factorization into the selected formal branches at zero continues
+to the other end by convergence, and the endpoints are simple.
+Put $e_j=|I_j|$ and pass to fixed label sets along the sequence.
+
+\begin{lem}\label{degree}
+The integer $D=\prod_{j=1}^b e_j$ is at least two.
+\end{lem}
+\begin{proof}
+If all $e_j=1$, every $\psi_{j,1}$ is a polynomial of degree at most
+the total degree of $G$, since its monic linear factor divides $G_j$
+in the polynomial ring. Consequently
+$\Phi_1(0_{<j},X_j,X_{>j})$ is itself polynomial in $X_j$ over the
+ring of series in $X_{>j}$. Indeed each higher coefficient is an
+algebraic series in the later variables. It is obtained recursively
+by implicit expansion from $\Phi_1(0_{\le j},X_{>j})$ and the
+coefficients of $G$, dividing by the simple derivative.
+A nonzero such coefficient cannot vanish infinitely often at
+$x_{>j}$, by taking a polynomial equation with nonzero constant
+coefficient and applying polynomial avoidance. Starting at the
+last block and moving backwards, the same recursion makes all the
+polynomial coefficients rational functions over $K$ in the later
+variables. Thus $\Phi_1$ is rational over $K$, a contradiction.
+\end{proof}
+Let $E/K$ be a finite Galois extension containing all $\alpha_{j,i}$.
+For $\sigma\in\operatorname{Gal}(E/K)$ denote its permutation on
+the $j$-th tuple by $\sigma_j$, so
+$\sigma(\alpha_{j,i})=\alpha_{j,\sigma_j(i)}$.
+In particular $\sigma_1(1)=1$ since $y\in K$, and
+$\sigma_{b+1}$ fixes all labels.
+
+\begin{lem}\label{path}
+The tuples
+\[
+           h_j=\sigma_{j+1}^{-1}\sigma_j(1)
+                 \quad(1\le j\le b)
+\]
+lie in $\prod_j I_j$ and take at most $D-1$ distinct values as
+tuples. Coefficientwise on the formal series at zero one has
+\[
+              \sigma^{-1}\big(\psi_{j,\sigma_j(1)}\big)
+                             =\psi_{j,h_j}.
+\]
+\end{lem}
+\begin{proof}
+Extend $\sigma$ algebraically to $\KK$ and apply it to the
+polynomial factor defining $I_j$. At $X_j=0$ the label set of this
+new factor is $\sigma_{j+1}(I_j)$ and at $X_j=x_j$ it is
+$\sigma_j(I_j)$. These sets coincide by the endpoint observation,
+which applies to every factor. Since $1\in I_j$, this proves
+$h_j\in I_j$. Now $h_j=1$ exactly when
+$\sigma_j(1)=\sigma_{j+1}(1)$. The label starts and ends at 1, so a
+tuple differing from the all-ones tuple at exactly one position
+is impossible. At least one such tuple in the product exists by
+Lemma~\ref{degree}. Finally every coefficient of $\psi_{j,i}$ is
+in $K(\alpha_{j+1,i})$ by implicit expansion for $G_j$ at zero.
+Acting on its constant term determines the action on the whole
+series by uniqueness there. This is purely a statement about
+coefficients. No continuity of $\sigma$ at $w$ is assumed.
+\end{proof}
+
+\section{Simultaneous control of denominators}
+Choose $k$ terms of the sequence, with the smallest scale of each
+successive term divided by the largest of the preceding one tending
+to infinity. Let these $k$-tuples tend to infinity. In the combined
+$l=kr$ coordinates, \eqref{rates} and \eqref{sep} persist. For the
+latter use the fastest contributing copy and the height triangle
+inequality. Put
+\[
+ W=(\max_i s_i)^2,\quad D_i=W/s_i,\quad
+ t(\alpha)=\sum_i\alpha_i/D_i,\quad
+ c_{vi}=L_v(x_i)/s_i\quad(v\in S\setminus\{w\}).
+\]
+In particular $|c_{vi}|\le C$, $\sum_{v\in S\setminus\{w\}}c_{vi}
+=1+o(1)$ and $\max_i D_i=o(W)$.
+The simplex $t(a)\le1$ in nonnegative indices
+has $(1/l!+o(1))\prod D_i$ lattice points.
+Choose $\delta>0$ so small that
+\[
+                   (D-1)(1+\delta)^r<D .
+\]
+Fix $\epsilon>0$ with $|S|\epsilon<\delta/4$.
+Retain the indices satisfying
+\begin{equation}\label{slabs}
+ t(a)\le1,\qquad
+ \sum_i c_{vi}a_i/D_i\le\mu_v+\epsilon,\qquad
+ \mu_v=\frac{\sum_i c_{vi}}{l+1},
+\end{equation}
+at every indicated $v$. For all sufficiently large fixed $k$,
+at least half the simplex remains at late tuples.
+To see this take a uniform real point $(u_i)$ on $\sum u_i\le1$,
+$u_i\ge0$. Integrating monomials of degrees one and two gives
+\[
+ \mathbb E\sum_i c_{vi}u_i=\mu_v,\qquad
+ {\rm Var}\Big(\sum_i c_{vi}u_i\Big)
+ =\frac{(l+1)\sum_i c_{vi}^2-(\sum_i c_{vi})^2}{(l+1)^2(l+2)}
+ \le \frac{C^2}{l+2}.
+\]
+Chebyshev's inequality gives a discarded proportion below one
+quarter by choosing $k$ large. For lattice points apply the same
+estimate to the first two moments, which converge uniformly in the
+bounded coefficients by Riemann sums under $u_i=a_i/D_i$.
+This avoids any regularity assumption on a moving face.
+Fix $k$ large enough also that
+\begin{equation}\label{surplus}
+             (D-1)^k(1+\delta)^l<D^k/4 .
+\end{equation}
+
+\section{An auxiliary polynomial over a varying field}
+
+Take $E$ to be the normal closure over $\Q$ of the field generated
+over $K$ by the endpoint roots in all $k$ copies. It has degree
+bounded independently of the points, since the number of roots
+and their degrees are bounded in terms of the fixed data and $k$.
+Each generator and each conjugate has height $O(\max_i s_i)=o(W)$
+by the monic equations. The field may vary with the tuple.
+
+\paragraph{Sizes.}
+Say that a finite list in $E$ has size at most $H$ if one positive
+integer at most $\exp H$ makes all elements algebraic integers
+whose conjugate absolute values at infinity are at most $\exp H$.
+A bounded list of elements of height $O(H)$ has size $O(1+H)$ by
+the degree bound and the defining primitive polynomials. Choose
+a rational basis of $E$ among monomials of bounded degrees in
+the generators and their conjugates, including fixed generators
+of $K$. Such monomials span by the bounded degrees.
+The basis has size $O(\max_i s_i)$.
+For a list of size $H$, its coordinates in this basis have common
+rational denominator and numerators of log size
+$O(H+\max_i s_i)$. Indeed solve the trace system with matrix
+$(\operatorname{Tr}_{E/\Q}(b_i b_j))$ in basis elements $b_i$.
+It is nonsingular by separability. The common denominators and
+bounds for the entries, right hand sides and the single inverse
+matrix give the assertion. This argument also bounds the matrices
+for multiplication by all members of the list.
+
+We record the local series estimates. Write $s(j)$ for the largest
+$s_i$ in a block and $s(>j)$ for the largest strictly slower scale
+\emph{in that copy}, zero if there is none. For each fixed power
+$0\le a<d$, the Taylor coefficients of $\psi_{j,i}^a$ through
+total order $p$ have size
+\begin{equation}\label{sizes}
+ O((p+1)(1+s(>j)))\quad\text{at zero},\qquad
+ O((p+1)(1+s(j)))\quad\text{at }x_j.
+\end{equation}
+In fact the translated polynomial equations at each center have
+bounded degree and coefficients of size $O(1+s(>j))$ or
+$O(1+s(j))$ respectively. The same holds for the root there and
+the reciprocal of the nonzero derivative. After subtracting the
+constant root and dividing by the derivative, the unknown $f$
+with zero constant term satisfies a polynomial recursion in which
+every term either contains a positive degree in the translated
+variables or has degree at least two in $f$. An expanded term
+through order $p$ uses $O(p+1)$ coefficients. Indeed in its rooted
+tree at most $p$ vertices consume positive degree, and branching
+vertices without such a cost are fewer than the leaves.
+The ordered trees of this size with bounded labels number at most
+exponentially many, by encoding a depth-first traversal. This gives
+both the common denominator and the conjugate bounds in
+\eqref{sizes}. At the chosen absolute value over $w$, the
+coefficients at zero are in fact bounded by $\exp(O(p+1))$,
+uniformly, since the specialized coefficients and inverse derivatives
+are bounded there. This recursion also justifies convergence and
+evaluation on fixed sufficiently small polydisks.
+
+\paragraph{Counting the equations.}
+Use a polynomial $Q(\mathbf X,\mathbf Y)$ over $E$, with
+$\mathbf X$ supported on \eqref{slabs}, and one variable $Y_j$
+for each block of each copy, of degree less than $e_j$.
+For brevity the index $j$ in products now runs over all blocks
+of the $k$ copies with their labels and scales taken separately.
+There are at least
+\[
+             \Big(\frac{D^k}{2l!}+o(1)\Big)\prod_i D_i
+\]
+unknowns over $E$. For each tuple of labels $h$ produced by a
+single $\sigma\in\operatorname{Gal}(E/K)$ as in Lemma~\ref{path}
+on these copies, require
+\begin{equation}\label{contacts}
+ Q\big(\mathbf X,(\psi_{j,h_j}(X_j))_j\big)
+           \ \text{to have zero Taylor coefficients of weight }
+                            t\le1+\delta .
+\end{equation}
+There are at most $(D-1)^k$ possible tuples, without assuming
+independence between the splitting fields. Thus we impose at most
+\[
+             \Big(\frac{(D-1)^k(1+\delta)^l}{l!}
+                           +o(1)\Big)\prod_i D_i
+\]
+linear conditions over $E$. Their coefficient list has size $o(W)$
+by the first estimate in \eqref{sizes}, since only orders
+$O(W/s(j))$ are required in each block and $s(>j)=o(s(j))$.
+
+By \eqref{surplus} a nonzero solution $Q$ exists with coefficient
+list of size $o(W)$. Indeed on converting to rational coordinates,
+both counts are multiplied by $[E:\Q]$, and the rational equations
+can be cleared with entry bound $H_0=\exp(o(W))$. For $a$ scalar
+unknowns and $c$ scalar equations, the inputs from
+$\{0,\ldots,M\}^a$ give at most $(1+2aH_0M)^c$ outputs.
+For $M$ a sufficiently large fixed power of $2aH_0$, the fixed
+positive proportion of excess unknowns gives a collision.
+Here $\log a=O(\log W)$, and returning to $E$ costs $o(W)$ more.
+
+\section{Evaluation at all places over the selected place}
+
+Put
+\[
+                  F(\mathbf X)=Q\big(\mathbf X,
+                                  (\psi_{j,1}(X_j))_j\big).
+\]
+This series is nonzero. The powers used in each block are
+independent over rational functions in its variables over $\KK$
+by the definition of $e_j$. This persists after adjoining variables
+and algebraic functions in the other blocks, by absolute
+irreducibility. Apply independence one block at a time.
+The germ at $\mathbf x$ is nonzero as well. Translation on a
+polydisk of convergence strictly containing $\mathbf x$ is
+invertible by the binomial theorem, including at a finite place.
+
+For small fixed $\eta>0$ take any multi-index with
+$0\le\beta_i\le\eta D_i$. The divided derivative
+$z_\beta=(\pp{\mathbf X}\beta F)(\mathbf x)$ lies in $E$.
+For any $\sigma\in\operatorname{Gal}(E/K)$ one has
+\[
+ \sigma(z_\beta)=
+ \left.\pp{\mathbf X}\beta\left[
+         Q^\sigma\big(\mathbf X,(\psi_{j,\sigma_j(1)}(X_j))_j\big)
+                         \right]\right|_{\mathbf X=\mathbf x}.
+\]
+Indeed the derivatives at the point are computed algebraically
+from the chosen values $\alpha_{j,1}$ and $G_j$ at $x_j$.
+By Lemma~\ref{path} the Taylor coefficients at \emph{zero}
+of the series inside brackets are the coefficientwise
+$\sigma$-images of those in \eqref{contacts} for the corresponding
+tuple. Hence all terms through weight $1+\delta$ vanish.
+This use at zero and the preceding use at the point are separate
+algebraic applications of the group action.
+
+If $z_\beta\ne0$, this gives
+\begin{equation}\label{small}
+       \sum_{\xi\mid w}L_\xi(z_\beta)
+           \le -(1+\delta-l\eta)W+o(W)
+\end{equation}
+with normalized logarithms in $E$.
+Indeed all places over $w$ arise by conjugation. At the fixed
+absolute value over $w$ the coefficient of $\mathbf X^a$ in
+the bracketed series is bounded by $\exp(o(W)+O(|a|))$,
+using the uniform bounds for the formal branches, all conjugates
+of the coefficient list of $Q$, and at most polynomially many
+summands. The binomial coefficients in differentiation cost
+at most $\exp(O(|a|))$. Every term remaining has weight at least
+$1+\delta-l\eta$. Reserve a fraction $(\min_i s_i)^{-1/2}$ of the
+decay to absorb the exponential factors and leave a summable
+geometric majorant. This gives the bound on each conjugate using
+the normalization in $K$, and summing the normalized bounds over
+$E$ gives \eqref{small} since the relative local weights add to one.
+
+At other places expand the product rule to obtain
+\[
+           z_\beta=\sum_{a,\beta'} b_{a,\beta'}\mathbf x^{a-\beta'},
+          \qquad 0\le\beta'\le\beta,\qquad \beta'\le a ,
+\]
+where $a$ satisfies \eqref{slabs}, and $\beta'$ describes the
+differentiations on the monomial. The coefficients in $E$ have
+size $O(\eta W)+o(W)$, with the implied constant independent of
+$0<\eta\le1$. This follows from the second bound of \eqref{sizes}
+with $p=O(\eta W/s(j))$, the fixed number of factors, polynomially
+many terms, and integer binomial coefficients of log size
+$O(\max_i D_i)=o(W)$. For $v\in S\setminus\{w\}$ our monomial bound is
+\[
+      L_v(\mathbf x^{a-\beta'})
+        \le W(\mu_v+\epsilon+C l\eta).
+\]
+This holds even if the right hand side is negative.
+At each $\xi$ over $v$ multiply this bound by its relative local
+weight and add the maximum positive log contribution of the
+coefficient list. The total additional cost over all places is
+$O(\eta W)+o(W)$ by the common denominator and conjugate bounds,
+including the number of summands at infinity. For $v\notin S$ use
+$a_i\le D_i$ and \eqref{rates}. As
+$\sum_{v\in S\setminus\{w\}}\mu_v=l/(l+1)+o(1)$ we get
+\[
+ \sum_{\xi\nmid w} L_\xi(z_\beta)
+ \le (1+\delta/4)W+O(\eta W)+o(W).
+\]
+For sufficiently small fixed $\eta$ this contradicts the product
+formula and \eqref{small} unless every $z_\beta$ is zero.
+
+The nonzero germ of $F$ at $\mathbf x$ therefore has index at least
+$\eta W$. Eliminate the variables $Y_j$ from $Z_0-Q$ for a new
+indeterminate $Z_0$ by taking successive resultants with the monic
+equations $G_j$ over $E[\mathbf X]$. Since these equations have
+simple roots at the point, in the local power series ring over an
+algebraic closure the result is, up to sign, the product of the
+linear factors for all choices of root germs. The coefficient of
+the lowest nonzero power of $Z_0$ is the product up to sign of
+the nonzero evaluations as germs, including $F$. It has index at
+least $\eta W$. All Sylvester matrices have bounded size and their
+entries have degrees $O(D_i)$ in each coordinate and size $o(W)$.
+The same is true of this nonzero coefficient polynomial, since
+each product has bounded length and at most polynomially many
+summands per coefficient. Take its product over all embeddings of
+$E$ and clear rational denominators. Every conjugate polynomial
+has nonnegative index. As $[E:\Q]$ is bounded, the resulting nonzero
+integer polynomial has degrees $O(D_i)$, log norm $o(W)$ and
+index at least $\eta W$. This contradicts \eqref{index} and proves
+Theorem~\ref{main}. \qed
+
+\section{Positive integers supported on finitely many primes}
+
+For a finite set $\mathcal P$ of rational primes let
+$\mathcal U$ be the positive integers supported on $\mathcal P$.
+We first describe a change of variables to be used twice.
+
+\begin{lem}\label{charts}
+On a subsequence of any sequence $\mathbf U\in\mathcal U^r$ we can
+write
+\begin{equation}\label{chart}
+ U_i=c_i\prod_{\ell,j} V_{\ell j}^{b_{i\ell j}},\qquad
+ c_i\in\mathcal U,\quad b_{i\ell j}\in\N,\qquad
+ V_{\ell j}=\ell^{t_{\ell j}},\quad\ell\in\mathcal P,
+ \quad t_{\ell j}\in\N .
+\end{equation}
+The number of parameters, exponents $b_{i\ell j}$ and coefficients
+$c_i$ are fixed. Every $t_{\ell j}$ tends to infinity. The tuple
+$(1/V_{\ell j})$ satisfies \eqref{rates} and \eqref{sep} over $\Q$
+at infinity, with $S=\mathcal P\cup\{\infty\}$.
+\end{lem}
+\begin{proof}
+For each fixed $\ell$ take the vector $n_i=\ord_\ell U_i$.
+By diagonal extraction every fixed integer linear form on this vector
+is eventually constant or tends to infinity in absolute value.
+Resolve the eventual affine equalities in a lattice basis, leaving
+free integer parameters avoiding every proper rational affine
+hyperplane eventually. Apply the chart construction of
+\cite[\S3]{grid} to those parameters, including each unbounded
+$n_i$ among the forms to make nonnegative in the new coordinates.
+Explicitly, on each scale choose a rational simplicial cone around
+the limiting ray on which the finitely many nonzero leading forms
+stay positive. They then have nonnegative coefficients in the
+corresponding positive coordinates. Subtract large multiples of
+slower coordinates from every faster one to absorb negative lower
+coefficients. The faster coordinates stay positive on a tail.
+Clearing denominators and passing to fixed residues gives
+$n_i=c_{i\ell}+\sum_j b_{i\ell j}t_{\ell j}$ with $b_{i\ell j}\in\N$,
+$t_{\ell j}\to\infty$ in separated blocks, and limiting ratios within
+each block linearly independent over $\Q$. Subtracting fixed
+nonnegative integers from the $t_{\ell j}$ and incorporating them into
+the constants makes all $c_{i\ell}\ge0$. This gives \eqref{chart}.
+
+For $x_{\ell j}=\ell^{-t_{\ell j}}$, every fixed nonzero character has height
+at least the absolute value of its log size at any prime $\ell$.
+Choose a prime with the largest active scale. At this prime,
+independence of the limiting ratios in its largest contributing block
+and separation from smaller blocks give \eqref{sep}. Condition
+\eqref{rates} holds at infinity.
+\end{proof}
+
+\begin{cor}\label{families}
+Suppose $A(\mathbf X,Y)\in\Q[\mathbf X,Y]$ is monic of positive
+degree in $Y$ with all its roots in $\overline{\Q}[[\mathbf X]]$.
+There are a constant $C_0$ and finitely many substitutions
+\eqref{chart} with polynomials $D$ over $\Q$ covering every pair
+\[
+  \mathbf U\in\mathcal U^r,\quad \min_i U_i>C_0,\quad
+  y\in\Q,\qquad A(1/\mathbf U,y)=0 .
+\]
+On each substitution $y=D(1/\mathbf V)$ gives a polynomial identity
+$A(1/\mathbf U,D(1/\mathbf V))=0$. Reciprocals are coordinatewise.
+\end{cor}
+\begin{proof}
+Otherwise enumerate the countably many substitutions and polynomials
+giving such identities. Choose successive solutions with $\min_i U_i>j$
+escaping the first $j$ families, or all the families if fewer.
+Apply Lemma~\ref{charts}. Each $U_i$ now involves a nonconstant monomial.
+The substitution in $\mathbf X$ therefore sends each coordinate to
+a monomial of positive total degree in $1/\mathbf V$ times a constant,
+preserving the splitting into formal series. Factor the resulting
+monic polynomial over $\Q(1/\mathbf V)$, with polynomial coefficients
+by integral closure. One factor gives the selected values $y$
+infinitely often and has degree one by Theorem~\ref{main}. This
+gives a fixed family the sequence was chosen to escape.
+\end{proof}
+
+\begin{cor}\label{products}
+Let $q_1,\ldots,q_r>1$ be multiplicatively independent integers and
+$P_i\in\Q[X]$ nonzero. Fix $m\ge2$. If some $P_i$ has a nonzero root
+of multiplicity
+not divisible by $m$, then $\prod_i P_i(q_i^{n_i})$ is not a rational
+$m$-th power once $\min n_i$ is sufficiently large.
+If every $P_i$ has such a root, there are only finitely many tuples
+of positive exponents giving a nonzero rational $m$-th power.
+\end{cor}
+\begin{proof}
+Write $n_i=mt_i+e_i$ on fixed residues, and divide by the $m$-th
+power $\prod_i q_i^{mt_i\deg P_i}$. The normalized polynomial in
+$x_i=q_i^{-t_i}$ has nonzero constant term. Substituting
+$q_i^{e_i}X_i^{-m}$ preserves all nonzero root multiplicities.
+Hence the normalized polynomial cannot be an $m$-th power, and the
+first assertion follows from Corollary~\ref{powers}. For the second,
+otherwise pass to an infinite sequence along which each exponent
+is constant or tends to infinity and at least one tends to infinity.
+Apply the same argument to the growing coordinates, keeping the
+fixed nonzero multiplier.
+\end{proof}
+
+In particular the square classes of $2^m-1$ and $3^n-1$ agree for
+only finitely many positive pairs, without requiring the exponents
+to be proportional or comparable.
+
+\section{Divisors represented by sums of units}
+
+Put $F_n=1+169\cdot29^{2n}$. A rational $\mathcal P$-unit
+is a nonzero rational number with all prime factors of its numerator
+and denominator in $\mathcal P$. Both signs are allowed.
+
+\begin{theorem}\label{divisor}
+Fix $\mathcal P$ and a positive integer $L$. If $D$ is a positive
+divisor of $F_n$ represented by a quotient of two sums of at most
+$L$ rational $\mathcal P$-units each, then
+\[
+                       \log\min(D,F_n/D)=o(n).
+\]
+The estimate is uniform over all such divisors and representations.
+In particular, if $mp^2=F_n$ with $m,p$ positive integers and $p$
+has such a representation, then $\log p=o(n)$.
+\end{theorem}
+
+For $\mathcal P=\{29\}$ an effective form is available in
+\cite[Theorem 1]{div}. The argument below permits any fixed finite
+set and needs no assumption on the relative sizes of the terms.
+It uses only Section 2's polynomial avoidance, Lemma~\ref{charts}
+and a known gcd estimate.
+
+\begin{proof}
+Suppose both factors have logarithms at least $\delta n$ along
+a sequence with $n\to\infty$ and fixed $\delta>0$.
+Pass to fixed signs and numbers of terms. Multiply the numerator and
+denominator by a common element of $\mathcal U$ to clear fractions.
+Use Lemma~\ref{charts} on their unsigned terms together with $29^n$,
+including $29$ in the prime set. Write the resulting representation as
+\[
+     D=P(\mathbf V)/Q(\mathbf V),\qquad
+     29^n=29^a\mathbf V^\gamma,\qquad
+     F(\mathbf V)=1+169\cdot29^{2a}\mathbf V^{2\gamma}.
+\]
+Here $a\ge0$ is fixed, $\gamma\ne0$ has nonnegative entries and
+$F$ evaluates to $F_n$. The representation of $29^n$ uses only
+parameters with base $29$ by nonnegativity in \eqref{chart}.
+
+We can assume every $\log V_i=O(n)$, using a single index for
+the parameters. Pass to limits for all ratios of scales and $n$.
+If the largest scale $B$ has $B/n\to\infty$, group $P-DQ$ by
+monomials in the variables on that scale. Each coefficient evaluated
+in the slower variables has height $o(B)$ since $\log D=O(n)$.
+Section 2's stronger avoidance assertion applies to the variables
+$V_i$ as well, by clearing a common monomial in their reciprocals.
+Thus all grouped coefficients vanish at these values. Some coefficient
+of $Q$ is nonzero there, giving the same ratio for $D$ using only
+slower variables. Repeat. No variable appearing in $\mathbf V^\gamma$
+is removed. Cancel the polynomial gcd and clear fixed rational
+denominators to take $P,Q$ coprime over $\Q$ with integer coefficients.
+The cancellation preserves the ratio on a tail by polynomial avoidance.
+
+The polynomial $F$ is irreducible over $\Q$. In the Laurent ring
+a unimodular monomial change of variables sends $\mathbf V^\gamma$
+to $T^h$ where $h$ is the gcd of the entries. The reciprocal
+polynomial in $T$ factors over $\Q(\sqrt{-1})$ as
+\[
+     (T^h+13\cdot29^a\sqrt{-1})(T^h-13\cdot29^a\sqrt{-1}).
+\]
+Both factors are Eisenstein at either Gaussian prime over 13
+and are exchanged by conjugation. This proves irreducibility,
+which descends from the Laurent ring since $F$ has constant term one.
+
+Let $S$ contain infinity and all parameter primes. For any fixed
+coprime nonzero $A,B\in\Z[\mathbf V]$ the gcd estimate of
+\cite[Theorem 1.13(a)]{LW} yields
+\begin{equation}\label{gcd}
+ \sum_{\ell\notin S}\min\big(\ord_\ell A(\mathbf V),
+                  \ord_\ell B(\mathbf V)\big)\log\ell=o(n).
+\end{equation}
+Indeed the heights are $O(n)$ and each exceptional translate of a
+proper subgroup imposes a fixed character value excluded by
+\eqref{sep}. With a single variable one can also use the resultant.
+For each fixed finite prime $\ell$ we have $\ord_\ell F_n=o(n)$.
+To see this apply the Subspace Theorem to $(1,169\cdot29^{2n})$,
+taking coordinate forms everywhere in a finite set containing
+$\ell,13,29,\infty$ except that the first form at $\ell$ is
+replaced by the sum. The product before normalization is
+$|F_n|_\ell$. An exponential saving gives a fixed line containing
+infinitely many distinct projective points, which is impossible.
+
+If $F\nmid P$, then $P$ and $FQ$ are coprime. At the given points
+$D$ divides both values, so \eqref{gcd} and the fixed-prime estimate
+give $\log D=o(n)$. If $F\mid P$, write $P=FR$ over $\Z$ by
+primitivity. Then $Q=(F_n/D)R$ at the points and $Q$ divides $P$
+there. Thus $F_n/D$ divides both $Q$ and $P$ at these points and
+the same argument applies. Both alternatives contradict the assumed
+lower bounds. Finally $p\le F_n/p$ in the last assertion.
+\end{proof}
+
+\section{Algebraic constraints on a divisor or cofactor}
+
+Say a polynomial in $\mathbf U$ has a \emph{greatest exponent} if its
+support contains an exponent coordinatewise at least every other one.
+In particular it is nonzero. Let
+$G(\mathbf U,Y)\in\Z[\mathbf U,Y]$ have degree $d\ge1$ in $Y$,
+leading coefficient $c(\mathbf U)$ and discriminant $\Delta(\mathbf U)$
+in $Y$, with the convention $\Delta=1$ for degree one.
+
+\begin{lem}\label{leading}
+Suppose $\Delta$ has a greatest exponent.
+For $\mathbf U\in\mathcal U^r$ with $\min_i U_i$ sufficiently large,
+$c(\mathbf U)\ne0$, and $y\in\Q$ satisfying $G(\mathbf U,y)=0$,
+the pairs $(\mathbf U,y)$ lie in finitely many substitutions
+\eqref{chart} with $c(\mathbf U)y$ given by a polynomial in $\mathbf V$
+over $\Z$. Each gives an identity after substitution.
+\end{lem}
+\begin{proof}
+Write $G=\sum_{i=0}^d c_iY^i$ with $c_d=c$.
+For $d=1$ the result follows from $cy=-c_0$ and the elementary
+substitution writing each $U_i$ as a product of its prime powers.
+Suppose $d\ge2$. Normalize to the monic equation $c^{d-1}G(\mathbf U,Z/c)$
+for $Z=cy$. In reciprocal coordinates $\mathbf X=1/\mathbf U$,
+multiply $Z$ by a monomial in $\mathbf X$ of sufficiently large
+exponents so that the transformed monic equation has polynomial
+coefficients.
+
+We need no assumption on the leading term of $c$ here. On a product
+of small punctured disks in $\mathbf X$, the \emph{original}
+discriminant $\Delta(1/\mathbf X)$ is nonzero by dominance.
+The homogenization of $G$ in its last variable therefore has $d$
+distinct projective roots, including at the zeros of $c$.
+Indeed the binary discriminant is the product of squared determinants
+of pairs of linear factors, with any scalar absorbed in a factor.
+The formula agrees with $\Delta$ when $c\ne0$, hence throughout
+by polynomial identity. By implicit solution in the two affine
+charts these roots give an unramified covering of the punctured
+product. After $X_i=a_i^{-1}T_i^{d!}$ with fixed positive rational
+$a_i$, all coordinate loops act trivially and the branches are
+single-valued, as in \cite[\S3]{grid}. Each $Z=cy$ extends across
+a root at infinity. Indeed in the chart $u=1/y$ we have
+\[
+                       c/u=-\sum_{i=0}^{d-1}c_i u^{d-1-i}.
+\]
+After the monomial scaling the branches are bounded by the monic
+equation. They extend across the coordinate divisors by their
+Laurent expansions and split the transformed equation by continuity.
+Their series coefficients are algebraic, since automorphisms of
+$\CC$ over $\Q$ permute the finite set of formal roots.
+
+Write $U_i=a_i W_i^{d!}$ on finitely many residue classes of the
+prime valuations with $a_i,W_i\in\mathcal U$ and $a_i$ fixed.
+Apply Corollary~\ref{families} to the transformed equation at
+$T_i=1/W_i$. The resulting substitutions also express the original
+$U_i$ as in \eqref{chart}. Undoing the monomial scaling expresses
+$Z$ as a Laurent polynomial over $\Q$. Since $Z$ is integral over
+$\Z[\mathbf V]$ by its monic equation, it belongs to this integrally
+closed ring. We can discard substitutions on which $c$ vanishes
+identically and restrict to the points with $c\ne0$.
+\end{proof}
+
+\begin{theorem}\label{benchmark}
+Let $n$ and $\min_i U_i$ tend to infinity with $\mathbf U\in\mathcal U^r$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\Delta$ has a greatest exponent,
+$c(\mathbf U)\ne0$, $D\mid F_n$ is positive and $G(\mathbf U,D)=0$,
+then $\log\min(D,F_n/D)=o(n)$.
+\item Suppose $c$, $\Delta$ and $G(\mathbf U,0)$ each have a greatest
+exponent. For nonzero integers $H$ such that $G(\mathbf U,H)=0$
+and $F_nH$ is a square, we have
+\[
+                            F_n\mid c(\mathbf U)H
+\]
+eventually. If $29\notin\mathcal P$, no such pairs persist.
+\item Under the hypotheses of (ii), if $H=m$ and $mp^2=F_n$
+for positive integers $m,p$, then $p^2\mid c(\mathbf U)$ eventually
+and $\log p=o(n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), Lemma~\ref{leading} supplies a quotient of polynomials in
+fixed prime powers, the denominator being the substituted $c$.
+There are finitely many formulas, so enlarging the fixed prime set to
+include all nonzero coefficient primes gives Theorem~\ref{divisor}.
+
+For (ii) introduce $U_0=29^n$ and $F=1+169U_0^2$. The polynomial
+\[
+                 R(T)=F^dG(\mathbf U,T^2/F)
+\]
+has degree $2d$ with leading coefficient $c$ and satisfies
+\begin{equation}\label{disc}
+      \operatorname{disc}_T R
+        =(-4)^d c F^{d(2d-1)}G(\mathbf U,0)\Delta^2 .
+\end{equation}
+Indeed, for the roots $y_i$ of $G$ take the pairs
+$\pm\sqrt{F y_i}$. The squared difference within each pair is
+$4F y_i$ and two pairs contribute $F^4(y_i-y_j)^4$ between them.
+Use $\prod_i y_i=(-1)^dG(\mathbf U,0)/c$ and the leading
+coefficient factor $c^{4d-2}$ for $R$.
+Thus Lemma~\ref{leading} applies to $R$ with prime set enlarged
+by 29, since products preserve the greatest exponent condition.
+The coefficient $c$ does not vanish once $\min U_i$ is large, by
+dominance of its greatest term.
+
+Select the root $T=\sqrt{F_nH}>0$. If there are arbitrarily large
+counterexamples, fix one of the resulting substitutions along a
+sequence with all inputs tending to infinity. In this substitution
+$U_0=29^a\mathbf V^\gamma$ with $\gamma\ne0$ supported only on
+parameters of base 29. This follows from nonnegativity in
+\eqref{chart}, fixing parameters forced to have exponent zero.
+The expression $T$ is now a rational function. Put $Y_*=T^2/F$,
+so that $G(\mathbf U,Y_*)=0$ identically and $Y_*$ specializes to
+$H$. The normalized equation for $cY_*$ gives
+$B=cY_*\in\Z[\mathbf V]$ by integral closure. In particular
+\[
+                             (cT)^2=F c B.
+\]
+The polynomial $F$ is irreducible by the argument of
+Theorem~\ref{divisor}, and $cT$ is polynomial. Hence $F\mid cT$
+and then $F\mid cB$. Thus $F$ divides $c$ or $B$ in $\Q[\mathbf V]$
+and the divisibility holds over $\Z$ by primitivity. In either
+case evaluation gives $F_n\mid c(\mathbf U)H$ since $H$ is integral.
+If $29\notin\mathcal P$, the coefficients of $G$ are independent
+of the base-29 parameters. So is $B$, since it is polynomial and
+integral over the polynomial ring in the other parameters. Indeed
+its degree in any additional parameter must be zero by the monic
+equation. Neither nonzero factor $c,B$ can then be divisible by $F$.
+
+For (iii), cancel $m$ in $mp^2\mid c(\mathbf U)m$.
+Also $p=F_n/T$ is a quotient of polynomial values in prime powers
+on each of the finitely many substitutions. Apply
+Theorem~\ref{divisor} to $p$, using $p\le F_n/p$.
+\end{proof}
+
+For example, consider $P(H)=A(\mathbf U)$ with $P\in\Z[Y]$
+nonconstant, leading coefficient $b$, and $A$ nonconstant with
+a greatest exponent. Both $P(0)-A$ and the discriminant of $P-A$
+have greatest exponents. The latter is a nonzero polynomial in $A$
+since the critical values of $P$ form a finite set. Thus if
+$mp^2=F_n$ and $P(m)=A(\mathbf U)$, we get $p^2\mid b$ eventually.
+For univariate $A$ we may omit the growth condition on $U$.
+Bounded inputs give only finitely many $m$, each excluded for large
+$n$ by Corollary~\ref{powers} applied to $m(169+X^2)$ at $29^{-n}$.
+
+\paragraph{Limits.}
+These results leave the unrestricted benchmark open. The common
+place in \eqref{rates} matters. For example, divide $1+2^m+3^n$ by
+its largest term at infinity when $m\log2\sim n\log3$.
+The ratio of the two larger terms has archimedean log size $o(m)$
+and height of order $m$. At either finite prime the two locally
+largest terms are tied. The special equation $y^2=1+2^m+3^n$
+over $\Q$ can be solved separately \cite{squares}. The general
+question for $y^2=1+u+v$ in $S$-units remains outside this argument.
+
+\paragraph{Verification.}
+The companion Lean file \texttt{CornerPaths.lean} proves the strict
+path count, the algebraic variance bound, the sum of the centers,
+the signed local budget and the two divisor alternatives in
+Theorem~\ref{divisor}. The script \texttt{corner\_paths.py} checks
+finite permutations, mixed derivatives of a cubic at both centers,
+signed moments, \eqref{disc} and examples of the two alternatives.
+The main Diophantine theorems are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{CZ} P.~Corvaja and U.~Zannier,
+\href{https://www.numdam.org/article/ASENS_2005_4_38_1_76_0.pdf\#page=3}{$S$-unit
+points on analytic hypersurfaces},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{38} (2005), 76--92, Theorem 1.
+\bibitem{LW} A.~Levin and J.~T.-Y.~Wang,
+\href{https://www.degruyterbrill.com/document/doi/10.1515/crelle-2019-0033/pdf\#page=6}{Greatest
+common divisors of analytic functions and Nevanlinna theory on algebraic tori},
+J. Reine Angew. Math. \textbf{767} (2020), 77--107, Theorem 1.13(a),
+attributed there to Corvaja--Zannier and Levin.
+\bibitem{div} M.~Lenarciak,
+\emph{Divisors with sparse numerators and denominators},
+Research Note 44, Theorem 1.
+\bibitem{squares} M.~Lenarciak,
+\emph{Rational squares from powers of two and three},
+Research Note 45.
+\bibitem{grid} M. Lenarciak,
+\emph{Algebraic equations on a grid of powers}, Research Note 43,
+especially \S\S2--7, companion manuscript.
+\bibitem{EF} J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+\href{https://math.leidenuniv.nl/reports/files/2010-17.pdf}{2010
+preprint}, \S1.1, equation (1.1).
+\bibitem{Stacks} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/00IP}{Tag 00IP},
+Krull's intersection theorem.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Algebraic equations on a grid of powers},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ALGEBRAIC EQUATIONS ON A GRID OF POWERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 43 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\KK}{\overline K}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\pp}[2]{\partial_{#1}^{[#2]}}
+\newcommand{\HH}{\mathcal H}
+\heading{Algebraic equations on a grid of powers}
+
+\begin{abstract}
+Let $q$ have infinite multiplicative order in a number field $K$.
+For a monic polynomial in $Y$ with Laurent polynomial coefficients
+in $r$ variables over $K$, we describe all $K$-valued roots at
+$(q^{n_1},\ldots,q^{n_r})$. They form a finite union of graphs of
+Laurent polynomials on cosets in the exponent lattice.
+In particular we treat polynomial values that are sums of a fixed
+number of powers of one integer with fixed coefficients.
+The argument combines several solutions in a single auxiliary
+polynomial. We change the basis of powers of a root one group of
+variables at a time, retaining gaps in the resulting expansions.
+This controls the denominators of derivatives even when the ratios
+between consecutive groups of exponents are unbounded.
+For fixed base and degree, bounded signed digit counts of the coefficients
+of a monic integer polynomial imply a bounded signed digit count for
+every integer root. The finiteness argument is ineffective.
+\end{abstract}
+
+\section{Statement}
+
+Write $q^{\mathbf n}=(q^{n_i})_i$, and for an integral matrix $M$
+write $(\mathbf T^M)_i=\prod_j T_j^{M_{ij}}$. Products of tuples
+are coordinatewise. We use $K$ for a number field and
+$q\in K^\times$ for an element of infinite order.
+
+\begin{theorem}\label{main}
+Let $F(\mathbf X,Y)\in K[X_1^{\pm1},\ldots,X_r^{\pm1}][Y]$
+be monic of positive degree in $Y$. All pairs
+\[
+  \mathbf n\in\Z^r,\quad y\in K,\quad F(q^{\mathbf n},y)=0
+\]
+form a finite union of families
+\begin{equation}\label{graphs}
+   \mathbf n=\mathbf c+M\mathbf u,\qquad
+   y=A(q^{\mathbf u}),\qquad \mathbf u\in\Z^s ,
+\end{equation}
+where $\mathbf c\in\Z^r$, $M$ is an integral $r$ by $s$ matrix
+of rank $s$ and $A\in K[T_1^{\pm1},\ldots,T_s^{\pm1}]$.
+Every family satisfies the identity
+$F(q^{\mathbf c}\mathbf T^M,A(\mathbf T))=0$.
+The case $s=0$ denotes a single pair.
+\end{theorem}
+
+For example, the equation
+\[
+            P(y)=c_1q^{n_1}+\cdots+c_rq^{n_r}
+\]
+with $P\in K[Y]$ nonconstant and $c_i\in K$ has this description
+after division by the leading coefficient. In Section~\ref{applications}
+we also impose nonnegative exponents and integrality of $y$ over $\Z$
+in the rational case. For prime $q$ this concerns the question of
+Ghioca and Scanlon discussed in \cite[p.~3]{FMZ}.
+Zannier \cite[p.~432]{Zan} formulates a broader expectation for
+finite projections to tori. Here the multiplicative group containing
+the inputs is cyclic. We make no assertion for general groups of
+$S$-units.
+
+Two difficulties already occur in two variables. A branch of the
+equation can have irrational Taylor coefficients even when selected
+values are rational. Taking a fixed number of solutions together
+increases the number of powers of roots available for interpolation
+without enlarging the coefficient field. Also, differentiation in
+a variable of small height can introduce denominators involving
+a much larger variable. We expand changes of basis in the larger
+variables and impose exact zero coefficients in narrow intervals.
+This makes the evaluation cost of each derivative proportional to
+the height of its own group of variables.
+
+\section{An index estimate}\label{indexsection}
+
+Use absolute values extending the usual ones on $\Q$, with local
+degree weights $\lambda_v=[K_v:\Q_v]/[K:\Q]$ in the product formula
+and absolute logarithmic heights $h$. In particular
+\[
+  \HH=\sum_{v:\,|q|_v>1}\lambda_v\log |q|_v=h(q)>0.
+\]
+Indeed an algebraic integer with all conjugates of absolute value
+at most one has only finitely many distinct powers, by bounding
+the coefficients of their monic equations.
+
+Consider positive integers $s_i\to\infty$ in a fixed number $l$ of
+coordinates. We require that for every fixed $\mathbf a\in\Z^l
+\setminus\{0\}$,
+\begin{equation}\label{separation}
+   \liminf\frac{|\sum a_i s_i|}{\max_{i:a_i\ne0}s_i}>0.
+\end{equation}
+Set $x_i=q^{-s_i}$. Give the Taylor monomial
+$\prod(X_i-x_i)^{a_i}$ weight $\sum s_i a_i$. Denote the minimum
+weight in the expansion of a nonzero polynomial or analytic germ
+at $\mathbf x$ by $\nu$. It is additive on products, by multiplying
+the first weighted parts. For a polynomial over $\Z$ let $\|P\|$
+be its coefficient sum norm.
+
+\begin{lem}\label{index}
+Let $W\to\infty$. Under \eqref{separation}, nonzero integer polynomials
+$P$, allowed to vary, satisfy
+\[
+   \sum s_i\deg_i P=O(W),\qquad \log\|P\|=o(W)
+                   \quad\Longrightarrow\quad \nu(P)=o(W).
+\]
+\end{lem}
+
+We record the elimination estimate used in the proof. Separate out a
+variable of weight $\lambda$. Write $\rho$ for the index in the
+remaining variables, and $c_f,c_g$ for the minima of $\rho$ on the
+nonzero coefficients of $f,g$ viewed as polynomials in that variable.
+Translation in that variable does not change these minima. For degrees
+$a,b$ in the chosen variable and nonzero resultant,
+\begin{equation}\label{res}
+ \rho(\Res(f,g))\ge b c_f+a c_g+
+   \frac{(\nu(f)-c_f)(\nu(g)-c_g)}{\lambda}.
+\end{equation}
+Indeed, put $U=\nu(f)-c_f\in[0,a\lambda]$ and
+$V=\nu(g)-c_g\in[0,b\lambda]$. Use the translated variable and
+ascending powers in the Sylvester determinant. In a row for $f$
+shifted by $j$ and choosing column $i$, the contribution in excess
+of $c_f$ is at least $d=(U-\lambda(i-j))_+$, with indices from zero.
+For the increasing $2\lambda$-Lipschitz function
+$R(t)=t_+^2-(t-\lambda)_+^2$,
+\[
+           R(U+V-\lambda i)\le R(V-\lambda j)+2\lambda d .
+\]
+Interchange $U,V$ for the other rows. Summing uses every column once
+and telescopes to $(U+V)^2\le U^2+V^2+2\lambda\sum d$.
+This proves \eqref{res} since cancellation cannot lower the index.
+
+\begin{proof}[Proof of Lemma~\ref{index}]
+Induct on $l$, with the constant case immediate. If the conclusion
+fails, take a subsequence with $\nu(P)\gg W$. The nonconstant
+irreducible factors $f\in\Z[\mathbf X]$, counted with multiplicity,
+satisfy $\sum_f\log\|f\|=o(W)$. For clarity, write $m(f)$ for the
+mean of $\log|f|$ on the unit torus. Then $m$ is additive,
+$m(P)\le\log\|P\|$, and
+\[
+           \log\|f\|\le m(f)+(\log2)\sum_i\deg_i f .
+\]
+In one variable this follows by factoring into linear terms and
+using the circle mean $\log\max(1,|a|)$ of $\log|z-a|$, obtained
+by expanding the logarithm and taking limits. In several variables
+bound each coefficient in a chosen variable by the corresponding
+binomial coefficient times the exponential of its circle mean
+for fixed remaining coordinates. Integrate the logarithm and iterate,
+then sum the products of binomial coefficients. The means are finite
+by the one-variable formula and induction on the leading coefficient.
+Now $\sum\deg_i P=o(W)$ as all $s_i$ tend to infinity.
+
+Set $B_f=\sum s_i\deg_i f$. The sums of $B_f$ and $\nu(f)$ are
+$O(W)$ and $\gg W$ respectively, with $\nu(f)\le B_f$. Discard
+factors with $\nu(f)<c B_f$ for sufficiently small fixed $c>0$.
+Among the rest choose one minimizing $\log\|f\|/B_f$. Writing $B=B_f$,
+we have
+\[
+          B\to\infty,\qquad \nu(f)\ge c B,\qquad \log\|f\|=o(B).
+\]
+Pass to a fixed set of active variables. If their weights are all
+$\gg B$, the degrees are bounded. The weights of any two monomials
+in this bounded box differ by $\gg B$ by \eqref{separation}.
+At any place with $|q|_v>1$ the term of least weight dominates
+at $\mathbf x$, since nonzero integral coefficients of log size
+$o(B)$ have absolute values between $\exp(-o(B))$ and $\exp(o(B))$
+there. This contradicts positive index.
+
+Thus some active weight $\lambda=s_i$ satisfies $\lambda=o(B)$
+on a subsequence. Put $g=X_i\partial_{X_i}f$. The two polynomials
+are coprime since $f$ is irreducible and does not divide $X_i$.
+They have the same degree $a\le B/\lambda$ in $X_i$, with
+$\nu(g)\ge\nu(f)-\lambda$. By induction on the coefficient polynomials,
+$c_f,c_g=o(B)$. Consequently \eqref{res} gives index $\gg B^2/\lambda$
+for the nonzero integer resultant. Its weighted sum of degrees is
+at most $2a B$, while its log norm is bounded by
+\[
+      \log((2a)!)+a\log\|f\|+a\log\|g\|=o(B^2/\lambda).
+\]
+Induction with scale $B^2/\lambda$ gives the contradiction.
+\end{proof}
+
+\section{Choosing the coordinates}\label{charts}
+
+We prove Theorem~\ref{main} by induction on $r$. The assertion for
+$r=0$ is immediate. Suppose it fails. The possible families satisfying
+the prescribed identity are countable. On each proper rational affine
+hyperplane of exponents all solutions are already covered by finitely
+many such families, by parametrizing its lattice of integer points
+and applying induction to the restriction. We can therefore choose
+solutions avoiding successively the first $j$ families and the first
+$j$ hyperplanes in enumerations. In particular every fixed nonzero
+integral linear form in $\mathbf n$ tends to infinity in absolute value.
+We are free to pass to subsequences throughout.
+
+\begin{lem}\label{chart}
+For a prescribed nonzero Laurent polynomial $D(\mathbf X)$ one can
+write $\mathbf n=\mathbf c-M\mathbf s$ on a subsequence, with
+$\mathbf c\in\Z^r$ and an integral matrix $M$ of nonzero determinant,
+so that the following hold.
+\begin{enumerate}
+\item All $s_i$ are positive integers tending to infinity. They split
+into ordered blocks of comparable sizes. The ratio of any size in a
+later block to any size in an earlier one tends to zero. Within each
+block the limiting ratios to its largest size are linearly independent
+over $\Q$. In particular \eqref{separation} holds.
+\item $D(q^{\mathbf c}\mathbf T^M)$ is a Laurent monomial times
+a polynomial with nonzero constant coefficient.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Work in the vector space of rational linear forms evaluated on the
+chosen sequence. In a basis divide the values by their maximum absolute
+value and pass to a limiting nonzero linear functional over $\Q$
+with values in $\mathbb R$. Its rational kernel comprises the forms
+of smaller order. Repeat on this kernel until reaching zero.
+Each step has strictly lower dimension and unbounded normalizing
+factor unless its space is already zero. Every nonzero form now has
+a definite leading sign at its first nonzero level.
+
+We choose a rational basis of eventually positive forms, adapted
+to the resulting flag. We want each of the finitely many positive
+differences of monomial weights $-\mathbf a\cdot\mathbf n$ from
+$D$ to be a nonnegative rational combination of the basis forms.
+Work up from the smallest level. In the current quotient choose
+a rational basis with positive limiting values, whose positive
+cone contains all designated projections at that level in its
+interior. Indeed in the real affine section of limiting value one,
+the finitely many normalized projections lie inside a large simplex,
+whose vertices can be perturbed to normalized rational directions.
+Lift this basis by subtracting sufficiently large positive multiples
+of the sum of the already chosen slower basis vectors. This makes
+the slower coordinates of all the designated forms nonnegative.
+Independence of limiting values on each block follows from injectivity
+of the limiting functional on the rational quotient.
+
+Scale the basis forms to be integral, obtaining a tuple $\mathbf v$.
+Take $D_0\ge1$ clearing denominators of the inverse matrix.
+Fix residues and write $\mathbf v=D_0\mathbf s+\mathbf b$.
+This gives the required integral parametrization, with the sign
+of $M$ accounting for $q^{-s_i}$. The monomial of least weight
+in $D$ now has all other exponents componentwise above it.
+The two properties persist when further splitting into residue
+classes and dividing all the new parameters by a fixed positive
+integer after subtracting their residues.
+\end{proof}
+
+In particular every nonzero fixed polynomial in any subtuple of
+$\mathbf x=q^{-\mathbf s}$ is eventually nonzero there, also for
+algebraic coefficients. This follows by dominance of a unique
+monomial at a place with $|q|_v>1$, using \eqref{separation}.
+
+\subsection{Analytic roots}
+
+We may first take the product of the distinct monic irreducible
+factors of $F$. The Laurent ring is integrally closed, so these
+factors have Laurent coefficients. For this squarefree equation
+apply Lemma~\ref{chart} to the discriminant. Multiply the unknown
+by a suitable monomial in $\mathbf T$ so the transformed equation
+is monic over $K[\mathbf T]$. Its discriminant is a monomial
+times a unit near zero.
+
+After one more power substitution all the roots are convergent
+power series over a fixed number field, and their pairwise differences
+are monomials times units. Here are details. Over $\CC$ the equation
+gives a finite unramified covering of a product of small punctured
+disks. A power substitution in each variable kills the permutations
+of the roots around the coordinate circles, for instance by using
+the factorial of the degree. Hence the roots become single-valued
+holomorphic functions there. They are bounded by the monic equation,
+so their Laurent expansions have no negative powers. Factoring
+the discriminant shows that every difference is a monomial times
+a unit, since the coordinate variables are prime in the power series
+ring. To use the substitution on the sequence, write
+$s_i=e s'_i+b_i$ with fixed residues for this power $e$ and scale
+the new coordinates by chosen $e$-th roots of $q^{-b_i}$. The
+equation itself still has coefficients in $K$. Its formal roots
+have coefficients in a finite extension of $K$. Indeed automorphisms
+of $\CC$ over $K$ permute the finite set of formal roots. This
+excludes transcendental coefficients and uniformly bounds the
+degrees of all fields generated by finite lists of coefficients.
+Section~\ref{coeff} verifies convergence at the other places needed
+below.
+
+Use $\mathbf X,\mathbf s,\mathbf x$ anew for these coordinates.
+Pass to an irreducible monic factor $G(\mathbf X,Y)$ over $K(\mathbf X)$
+containing the selected values on a subsequence. It is polynomial
+by integral closure. Keep $y$ for the scaled values and $d=\deg_Y G$.
+If $d=1$, the solution is a polynomial in the chart variables.
+Undoing the scaling gives a Laurent polynomial family of full rank
+containing our subsequence, a contradiction. Thus $d\ge2$.
+Fix the analytic roots $\Phi_1,\ldots,\Phi_d$ of $G$. At each
+place $v$ with $|q|_v>1$, choose an extension of the absolute value
+to a common coefficient field. Passing to a subsequence, one fixed
+root $\Phi_{i(v)}$ evaluates to $y$ there. The index may depend on $v$.
+
+\subsection{The fastest block}\label{fast}
+
+Write $\mathbf X=(T,S)$ for the fastest block and all the slower
+ones. For late specializations $S=\mathbf x_S$ the polynomial
+$G(T,\mathbf x_S,Y)$ is irreducible over $\KK(T)$.
+
+To prove this, first $E=K(S)$ is algebraically closed in
+$E(T,\Phi_1)$. Take an element $g$ algebraic over $E$, and multiply
+by a nonzero polynomial in $K[S]$ to give it a monic minimal
+equation over $K[S]$. Write $g$ as a polynomial of degree less than
+$d$ in $\Phi_1$ with rational function coefficients over $K$.
+For each conjugate $\Phi_i$ the same expression represents a root of
+this equation. At our points the denominators are eventually nonzero.
+Hence the equation over $K[S]$ has a $K$-valued solution at every
+late $\mathbf x_S$, by substituting the selected $y$.
+
+By induction in fewer variables one of the families giving these
+solutions has full rank in $S$. Indeed the parameters $-\mathbf s_S$
+eventually avoid every proper rational affine hyperplane. This also
+covers empty $S$. Inverting its exponent matrix over $\Q$ shows that
+the equation of $g$ has a root in $\KK(S^{1/a})$ for some integer
+$a\ge1$. This field is normal over $K(S)$, so it contains every root.
+
+On the other hand $g$, represented by the analytic root $\Phi_1$,
+lies in the fraction field of $\KK[[T,S]]$. It is constant in $T$
+by separability and formal differentiation. Embedding into iterated
+Laurent series in $T$ over the fraction field of $\KK[[S]]$ shows
+that $g$ lies in this latter fraction field. Its intersection with
+$\KK(S^{1/a})$ is $\KK(S)$, as is seen by replacing each formal
+$a$-th root independently by a root-of-unity multiple in the field
+of series with fractional exponents. Thus all roots of the equation
+of $g$ are rational functions over $\KK$. One of these functions
+takes values in $K$ infinitely often on the sequence. Comparing
+with each of its finitely many conjugates and using polynomial
+avoidance shows that it belongs to $K(S)$. Irreducibility gives
+$g\in E$.
+
+Consequently $G$ is irreducible over $\overline E(T)$.
+Indeed finite Galois extensions of $E$ are linearly disjoint from
+$E(T,\Phi_1)$ over $E$ by the trivial intersection, so the degree
+over $E(T)$ persists after extension of constants.
+By monicity this gives absolute irreducibility as a polynomial
+in $T,Y$ over $E$. Outside a proper closed subset of the $S$-space
+this persists on specialization. To see it, keep the total degree
+fixed and homogenize. The reducible forms of that degree constitute
+a closed set, the finite union of the images of projective
+multiplication maps for two positive degrees. Polynomial avoidance
+now proves the assertion.
+
+\section{Series coefficients and evaluation}\label{coeff}
+
+All constants below can depend on the fixed equation and chart.
+For estimates with a fixed set of algebraic constants we take
+coordinates in a fixed rational basis, clearing common denominators.
+A list of rational numbers has \emph{log size at most $L$} if
+one positive integer at most $\exp L$ clears them all, leaving
+integers of absolute value at most $\exp L$. For polynomials we
+apply the same convention to the full coefficient list. Multiplying
+a bounded number of lists of log size $o(W)$ and adding polynomially
+many entries costs $o(W)$ when common denominators are used.
+
+\begin{lem}\label{eis}
+Suppose an algebraic series in a tuple $R$ has coefficients in a
+finite extension $L$ of $\Q(Z)$, with $Z$ another tuple. Through
+total order $A$ its coefficients in a fixed basis have a common
+denominator $\Delta(Z)^{O(A+1)}$ for a fixed nonzero
+$\Delta\in\Z[Z]$. Numerator degrees and log norms are $O(A+1)$.
+The assertion includes empty $Z$.
+\end{lem}
+\begin{proof}
+For one series variable $R$ write $f$ for the series and take a
+polynomial equation $P(R,f)=0$ with $P_Y(R,f)$ of finite order $b$.
+Substitute the Taylor polynomial through $b$ plus $R^{b+1}g$.
+After dividing by $R^{2b+1}$ we have a polynomial equation whose
+constant part in $R$ is affine linear in $g$ of nonzero slope.
+Thus $w=g-g(0)$ satisfies $w=R B(R,w)$ for a fixed polynomial $B$
+over $L$. At order $a$ the recursion uses products of at most
+$a$ fixed coefficients, with at most exponentially many summands.
+For the count replace the coefficients of $B$ by ones on its support
+and apply the analytic implicit function theorem at zero.
+Using a fixed multiplication table in $L$ increases costs at most
+exponentially. This proves the claimed bounds.
+
+For a tuple use one new variable $t$ and substitute $tR$ for $R$.
+Apply the result over $L(R)$ with the same basis. The denominator
+may now involve $R$ but the coordinates of the homogeneous parts
+are polynomials in $R$. By Gauss's lemma the primitive part in
+$R$ of the common denominator cancels over $\Z[Z]$. Division
+preserves the stated degree bounds. For log norms one can use the
+coefficient bound by the torus mean in the proof of Lemma~\ref{index},
+since any nonzero integral polynomial has nonnegative mean by the
+one-variable formula and induction. This gives the result.
+\end{proof}
+
+After multiplying by a fixed monomial the lemma applies to algebraic
+Laurent series with bounded negative exponents. We use it also when
+grouping some formal variables into $R$ and leaving the rest as $Z$.
+To see that the coefficient field then has finite degree, extract
+the coefficients in $t$ after the substitution $tR$.
+Successive subtraction and division by $t$ show they are algebraic
+over $\Q(R,Z)$, by clearing denominators and removing common
+powers of $t$ in each equation before specializing at zero.
+A polynomial in $R$ algebraic over $\Q(R,Z)$ has coefficients
+algebraic over $\Q(Z)$, by interpolation on rational tuples avoiding
+the vanishing of the equation. Finally the embeddings of the field
+generated by all these coefficients give distinct series roots
+of a single polynomial over $\Q(R,Z)$. The degrees of finite
+initial coefficient fields are therefore bounded.
+
+With no $Z$, Lemma~\ref{eis} gives convergence in some polydisk at
+each fixed place, including the finite places. For example, a common
+integer denominator of log size $O(a+1)$ and conjugate bounds of
+the same log size give a geometric majorant there.
+We use this for the analytic roots and for all fixed Laurent series
+after their negative powers have been removed.
+
+\subsection{One change of basis}\label{transport}
+
+Let $H(\mathbf X)$ be the $d$ by $d$ matrix with rows
+$(1,\Phi_i,\ldots,\Phi_i^{d-1})$. Both $H$ and $H^{-1}$ are
+algebraic Laurent series with bounded negative exponents since
+the Vandermonde determinant is a monomial times a unit.
+At a block other than the fastest, split the variables into $(R,Z,B)$,
+the strictly faster blocks, the present block, and the slower blocks.
+Write $z,b$ for the actual coordinates of $Z,B$. At every place
+with $|q|_v>1$ use the same formal series to define
+\[
+           C(R,Z)=H(R,z,b)^{-1}H(R,Z,b).
+\]
+In this expression $R,Z$ are variables and $z,b$ are constants.
+This matrix and its inverse are Laurent series in $R,Z$ with
+uniformly bounded negative exponents. The identity
+$H(R,z,b)C(R,Z)=H(R,Z,b)$ allows us to freeze $Z$ in the row
+of powers of a root by applying $C$ to the coefficient column.
+
+Use divided derivatives $\pp Z\beta$ given by coefficient extraction
+after translation by indeterminates. Let $s_Z=\max_{i\in Z}s_i$.
+Below $|\alpha|$ for a Laurent index is the sum of absolute values.
+
+\begin{lem}\label{change}
+Consider the coefficients $[R^\alpha]C(R,Z)$ for $|\alpha|\le A$.
+\begin{enumerate}
+\item As functions of $Z$ they are combinations of a bounded list
+of algebraic elements, with coefficients in $K(Z)$. The list consists
+of products of fixed basis elements evaluated at $(z,b)$ and $(Z,b)$.
+Each has a polynomial equation of bounded degrees and log size
+$O(s_Z)$. The rational function coefficients have common denominator
+and numerators of degrees $O(A+1)$ and log size $O((A+1)s_Z)$.
+One may keep the products separately at each place.
+\item Their divided derivatives at $Z=z$ through total order $p$
+belong to $K$ with log size $O((A+p+1)s_Z)$. They are the same
+elements of $K$ at all the indicated places.
+\item At a fixed such place the coefficients of $R^\alpha Z^\gamma$
+in $C$ are bounded in absolute value by
+$\exp(O_v(1+|\alpha|+|\gamma|+s_Z))$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{eis} to the two matrices over a common finite
+extension of $K(Z,B)$, after removing bounded monomial poles.
+Use a basis containing $1$. It can be chosen among products of
+the coefficient functions, so the basis elements have Laurent
+germs with bounded negative powers. Multiplying the expansions
+uses only orders through $A+O(1)$. Specialize the parameters as
+indicated, keeping the basis elements apart. All fixed nonzero
+denominators remain nonzero by polynomial avoidance, also as
+polynomials in any remaining variables.
+
+Here and subsequently, substituting coordinates of height $O(s_Z)$
+in lists of polynomials of degree and log size $O(a)$ costs
+$O(a s_Z)$ in log size for $a\ge1$. This follows by using common
+denominators for the coordinates, taking their powers and summing
+the monomials. The reciprocal of any one nonzero scalar denominator
+has the same type of bound by the norm in the fixed field $K$.
+Specializing fixed equations for the basis elements gives the first
+assertion. Separate lists can be used for different places.
+
+Before specialization the matrix
+$H(R,Z,B)^{-1}\pp Z\beta H(R,Z,B)$ is rational over $K$ in
+all its arguments. Indeed each automorphism of the splitting field
+over the rational functions permutes the rows compatibly with
+differentiation. Each of its Laurent coefficients in $R$ is in
+$K(Z,B)$, as is seen by embedding the Laurent expansion into the
+iterated Laurent series field in $R$ over the coefficient field.
+There it agrees with the expansion of a rational function over
+$K(Z,B)$. These coefficients evaluated at $z,b$ give the derivatives
+in part 2. To track the common denominator, apply
+Lemma~\ref{eis} also to the expansions of the fixed basis
+elements under $Z\mapsto Z+Z'$ in the variables $Z'$.
+Their coefficients lie in the same field by separability.
+Differentiating a denominator $\Delta^{-a}$ by divided derivatives
+through order $p$ costs at most $p$ further powers of $\Delta$,
+by the negative binomial formula. Degrees and log sizes before
+specialization are $O(A+p+1)$, including the fixed multiplication
+table. In the rational result only the coordinate of $1$ survives.
+The common denominator may thus be taken to be a fixed polynomial
+to power $O(A+p+1)$ before evaluation. This proves part 2.
+
+For part 3 multiply by the fixed monomials removing the poles in
+$H,H^{-1}$. The coefficients have exponential bounds in total order
+by Lemma~\ref{eis}. Substitution of small coordinates in convergent
+series preserves these bounds. Removing the fixed monomials costs
+at most $\exp(O_v(s_Z))$ for the evaluated coordinates.
+\end{proof}
+
+For the fastest block $T$ we keep the actual row of $H(T,\mathbf x_S)$.
+At the point its divided derivatives through order $p$ have entries
+in $K$ of log size $O((p+1)s_T)$ if the row is selected by
+$\Phi_{i(v)}(\mathbf x)=y$. They too are common to all these places.
+Indeed the root $y$ has height $O(s_T)$ by its fixed monic equation
+and is simple by polynomial avoidance. The row with the derivatives
+is given by multiplying $(1,y,\ldots,y^{d-1})$ by the specialized
+rational matrices $H^{-1}\pp T\beta H$.
+The common denominator and size bound follow exactly as in part 2,
+now with no $R$ and all variables specialized. For a fixed number
+field, elements of height $O(s_T)$ have log size $O(s_T)$ individually
+in a fixed rational basis, by clearing the denominator ideal and
+bounding all embeddings.
+
+\section{Interpolation with several solutions}\label{aux}
+
+Write $\mathcal V=\{v:|q|_v>1\}$.
+Choose a number field $L$ containing $K$ and the coefficients of
+all roots. Fix an integer $k$ so large that
+\[
+                        d^k>|\mathcal V|[L:\Q].
+\]
+Form tuples of $k$ solutions on the subsequence, tending to infinity
+in all the exponents $s_i$, chosen successively so that the smallest
+exponent in each next solution divided by the largest in the previous
+one tends to infinity. This is possible since every $s_i\to\infty$.
+The resulting list of $l=kr$ exponents still satisfies
+\eqref{separation}, since its leading nonzero block has independent
+limiting ratios. Use $\mathbf X,\mathbf s,\mathbf x$ for the
+combined variables, exponents and values, with superscripts in
+parentheses to specify one of the $k$ copies.
+
+Take the scale and weights
+\[
+     W=(\max_i s_i)^2,\qquad D_i=W/s_i,\qquad
+     \wt(\mathbf X^\alpha)=\sum_i\alpha_i/D_i .
+\]
+Thus $\min D_i\to\infty$, $\max D_i=o(W)$.
+Fix an integer $J>l+2$ and then a sufficiently large integer $N$.
+First let the tuple index tend to infinity for fixed $J,N$.
+All counting constants in $O_J$ below are independent of $N$,
+but can depend on the fixed data including $k$.
+
+Use a column $Q$ of $d^k$ polynomials over $\Z$, indexed by
+tuples of powers $0,\ldots,d-1$, supported on nonnegative exponents
+of weight at most $N$. The number of unknowns is
+\[
+            \left(\frac{d^k N^l}{l!}+o_N(1)\right)\prod_i D_i
+\]
+by the volume of a simplex, with all mesh sizes tending to zero.
+For each $v\in\mathcal V$ use the tensor product of the selected
+rows of $H$ in the $k$ copies. Require that the scalar product
+of this row with $Q$ vanish in its Taylor coefficients of weight
+at most $N+J$. There are at most
+\begin{equation}\label{cost1}
+          \left(\frac{|\mathcal V|[L:\Q](N+J)^l}{l!}
+                          +o_N(1)\right)\prod_i D_i
+\end{equation}
+rational conditions. The products still have coefficients in $L$.
+Their log sizes are $O_N(\max_i D_i)=o_N(W)$ by Lemma~\ref{eis}.
+
+\subsection{Truncating each change of basis}
+
+For each copy process its blocks from slowest to second fastest,
+leaving its own fastest block free. Apply the matrix $C$ of
+Section~\ref{transport} to this copy and the identity on the others.
+The earlier substitutions in this copy are exactly the constants
+$b$ there. We maintain separately at each place a column written
+as a sum of labeled columns. Each is a Laurent polynomial in the
+unprocessed variables with coefficients algebraic in the processed
+ones. Negative powers in the Laurent polynomials have a fixed
+lower bound, since only a fixed number of changes are made.
+Initially the sum is just $Q$ with an empty label.
+
+At the step for block $Z$ split the terms further by their present
+monomial powers $a_i$ for $i\in Z$, adjoining to the labels
+\[
+        b_i=\max(0,\lfloor a_i/D_i\rfloor),\qquad
+        b_iD_i-O(1)\le a_i<(b_i+1)D_i .
+\]
+Keep all earlier labels. Let $I$ be the set of indices still unprocessed
+after this step. It contains the strictly faster variables $R$ in the
+present copy, so is nonempty. For each labeled column multiply by
+$C$ expanded in $R$. For every exponent $\alpha$ in the variables
+indexed by $I$, put
+\[
+               u(\alpha)=\sum_{i\notin I}b_i+
+                                 \sum_{i\in I}\alpha_i/D_i.
+\]
+Impose that the coefficient of $\mathbf X_I^\alpha$ vanish
+identically in the other variables whenever
+\begin{equation}\label{strip}
+                           N<u(\alpha)\le N+J.
+\end{equation}
+Keep only terms with $u(\alpha)\le N$. This is a linear procedure
+on the initial coefficients of $Q$. At any stage the retained
+label sums plus weights of the free monomials are at most $N$.
+Every new label sum is at most $N+O(1)$, by the bounded negative
+allowance. To impose \eqref{strip} and perform the truncation,
+only coefficients of $C$ through total Laurent order
+\[
+                   A=O_N(\max_{i\in R}D_i)
+\]
+are needed. In particular $A=o_N(D_i)$ for all $i\in Z$ and
+$(A+1)s_Z=o_N(W)$.
+
+\begin{lem}\label{cost2}
+All the strip conditions together can be imposed by at most
+$O_J(N^{l-1}\prod_i D_i)$ rational linear equations with log size
+$o_N(W)$.
+\end{lem}
+\begin{proof}
+At one step there are $O_J(N^{l-|I|})$ labels. For each, the number
+of free monomials in \eqref{strip} is
+$O_J(N^{|I|-1}\prod_{i\in I}D_i)$ by slicing in any one free
+coordinate, where the strip restricts that coordinate to an interval
+of length $JD_i$. In each coordinate already labeled, including the
+current ones, factor out the common monomial power
+$\lceil b_iD_i\rceil-O(1)$. The remaining input powers have range
+of length at most $D_i+O(1)$. Subsequent changes never use that
+coordinate as a faster variable. The coefficient functions added
+at its own step use the list in Lemma~\ref{change}(1) and, after
+common clearing, add degrees $o_N(D_i)$ and log size $o_N(W)$.
+Consequently every identity is enforced by taking all the products
+of the bounded basis lists separately, and for each requiring the
+vanishing of every polynomial coefficient after clearing.
+No independence upon specialization is required. This costs
+$O(\prod_{i\notin I}D_i)$ equations, since for fixed $N$ the
+additional degrees are eventually at most $D_i$.
+The constants here are independent of $N$. Taking rational
+coordinates over $K$ costs a fixed factor. Across the fixed number
+of steps, one uses products of the common denominators and sums of
+only polynomially many terms in $W$. Their log size remains
+$o_N(W)$. Multiplying the counts proves the lemma.
+\end{proof}
+
+\subsection{The surviving column}
+
+By \eqref{cost1}, Lemma~\ref{cost2} and the choice of $k$, the
+number of conditions is smaller than the number of unknowns by
+a fixed positive proportion for sufficiently large fixed $N$.
+We obtain a nonzero integral $Q$ of log size $o_N(W)$. Indeed
+clear the equations and use input vectors with entries from zero
+to $B_0$. With $a$ unknowns, $b$ equations and entry bound $H_0$,
+there are at most $(1+2aH_0B_0)^b$ outputs. A sufficiently large
+fixed power of $2aH_0$ for $B_0$ suffices for a collision and
+$\log B_0=o_N(W)$.
+
+At each place the sum of the retained columns stays nonzero.
+To check this, take the least weight of nonzero terms of the whole
+column in the formal Laurent expansions at zero, including the
+processed variables. It starts at most $N$. The full multiplication
+at each step can increase it by at most $o(1)$, since the inverse
+matrix has only bounded negative exponents in all variables.
+Every discarded part has least weight at least $N+J-o(1)$.
+Indeed \eqref{strip} is empty of nonzero coefficients, and the
+labeled powers persist up to bounded negative shifts from the
+Laurent expansions. This remains true for the sum of the discarded
+parts. Thus truncating cannot cancel a first term of the multiplied
+sum. After the fixed number of steps the least weight is still
+at most $N+o(1)$. This argument allows cancellation between labels.
+
+\section{Vanishing at the selected points}\label{jets}
+
+Write $P_v$ for the final summed column at $v\in\mathcal V$.
+With one fastest block $T$ in each copy, let $W_v$ be its scalar
+product with the tensor of the selected rows of
+$H(T,\mathbf x_S)$, keeping all fastest blocks variable.
+Here $W_v$ is an algebraic function of all $l$ variables.
+We prove that for some fixed $\eta>0$ its divided derivatives
+at $\mathbf x$ vanish for
+\begin{equation}\label{jetsizes}
+                 0\le \beta_i\le\eta D_i\qquad (1\le i\le l).
+\end{equation}
+
+\subsection{Small values}
+
+The Laurent expansion of $W_v$ has bounded negative exponents.
+Every nonzero term has weight at least $N+J-o(1)$.
+In fact the scalar evaluation before the changes has this property
+by the original Taylor conditions. At each step without truncation
+it is unchanged, by $H(R,z,b)C=H(R,Z,b)$. At that step the difference
+due to truncation is the discarded column evaluated with the newly
+frozen rows, which have no negative powers. Summing these differences
+proves the assertion.
+
+The coefficient of $\mathbf X^\alpha$ in this Laurent expansion has
+$v$-absolute value at most
+$\exp(o_N(W)+O_v(|\alpha|))$. This follows from
+Lemma~\ref{change}(3), the analogous bound for the final rows,
+and the size of $Q$. More explicitly, each multiplication has only
+a bounded negative shift. The sum of the absolute orders of input
+monomials contributing to a fixed output exponent is at most
+$|\alpha|+O(1)$, and there are at most polynomially many decompositions
+in $2+|\alpha|$ across the fixed number of factors. Truncation and
+labeling only select terms. The specialized parameters contribute
+$O_v(\max s_i)=o(W)$ to the logarithm.
+
+For every $\beta$ as in \eqref{jetsizes},
+termwise differentiation now gives
+\begin{equation}\label{value}
+  |(\pp{\mathbf X}\beta W_v)(\mathbf x)|_v
+   \le \exp(o_N(W))\,|q|_v^{-(N+J-l\eta)W}.
+\end{equation}
+Indeed the binomial factors cost at most $\exp(O(|\alpha|+|\beta|+1))$
+also for bounded negative exponents. We have $|\beta|=o_N(W)$ and the
+derivatives lower weight by at most $l\eta$. In the series sum
+one may remove a fraction $(\min_i s_i)^{-1/2}$ of the decay
+of each nonnegative power to absorb the exponential in $|\alpha|$
+and leave a summable geometric majorant. This costs $o_N(W)$ in
+the exponent at the lower end of the weight range. The fixed
+negative powers cost $o_N(W)$ as well.
+
+\subsection{Heights at the other places}
+
+For each $\beta$ the values on the left of \eqref{value}, before
+taking absolute values, are one and the same element $z_\beta\in K$
+at every $v\in\mathcal V$. To see this, expand the product rule
+before collecting terms. Every matrix is used by Laurent coefficient
+extraction in its faster variables. Derivatives in the current block
+act on its extracted coefficient at the diagonal or on the monomial
+in that block that entered at its step. Slower variables in this
+matrix have already been replaced by constants. Thus the matrix
+factors in each term are precisely the diagonal derivatives of
+Lemma~\ref{change}(2). The projections onto Laurent monomials and
+labels do not depend on $v$, and we keep even terms that might
+specialize to zero. The fastest rows use their common derivatives
+from Section~\ref{transport}.
+
+In fact the resulting element is a sum
+\[
+                            z_\beta=\sum_a c_a q^{-a},
+                       \qquad a\in\Z,\quad c_a\in K ,
+\]
+where the $c_a$ have common log size at most
+$O_N(\eta W)+o_N(W)$, with the implied constant independent of
+$0<\eta\le1$. For each block $Z$ the matrix coefficients require
+$O((A+1+|\beta_Z|)s_Z)$ by Lemma~\ref{change}. Here $A s_Z=o_N(W)$
+and $|\beta_Z|s_Z=O(\eta W)$ by comparability within the block.
+The fastest row costs the same with $A=0$.
+There are polynomially many products of fixed length, with common
+denominators for each factor. The integer monomial binomials and
+the input coefficients cost $o_N(W)$.
+
+The remaining exponents satisfy
+\begin{equation}\label{common}
+                -l\eta W-o_N(W)\le a\le(N+l)W .
+\end{equation}
+Indeed the last retained free monomial has weight at most $N$
+minus the sum of all labels. Each processed monomial, as it
+entered its own step, contributes less than $b_i+1$ per coordinate.
+These are exactly the powers left outside the extracted matrix
+coefficients. The lower bound allows the bounded Laurent poles
+and differentiation of these monomials.
+At places outside $\mathcal V$ the upper bound in \eqref{common}
+therefore gives
+\[
+    \sum_{v\notin\mathcal V}\lambda_v\log^+|z_\beta|_v
+       \le (N+l)W\HH+O_N(\eta W)+o_N(W).
+\]
+Here the joint height of the coefficient list is bounded by its
+common log size up to field constants, and the number of summands
+costs $O_N(\log W)$ at infinity. We used the largest single
+exponent of $q$, since all coordinates are powers of the same element.
+
+If $z_\beta\ne0$, summing \eqref{value} over $\mathcal V$ and
+using the product formula gives
+\[
+                0\le -(J-l-l\eta)W\HH+O_N(\eta W)+o_N(W).
+\]
+As $J>l+2$ and $\HH>0$, fix $\eta>0$ small enough to contradict this
+for all late tuples. Thus all the asserted derivatives vanish.
+
+\section{Returning to a polynomial}\label{finish}
+
+Fix one place $v\in\mathcal V$. The function $W_v$ is nonzero.
+The coefficients of $P_v$ are Laurent polynomials in the fastest
+blocks with coefficients algebraic in the other variables.
+Over an algebraic closure of this latter coefficient field, each
+fastest row consists of $d$ independent powers over the rational
+functions in its own block, by Section~\ref{fast}.
+This independence persists after adjoining variables and algebraic
+functions of the other fastest blocks, since absolute irreducibility
+persists under extension of the constant field. Applying independence
+one block at a time gives independence of all $d^k$ products over
+the rational functions in the fastest blocks with these slower
+coefficients. The nonzero column from Section~\ref{aux} therefore
+cannot give an identity. Its nonzero expansion at zero also gives
+a nonzero germ at $\mathbf x$. After removing the monomial poles
+it converges on a polydisk strictly containing $\mathbf x$, and
+translation there by $\mathbf x$ is inverted by translation back
+on smaller polydisks containing both points. This holds at finite
+places as well, by the convergent binomial expansion.
+
+We detail the passage to an integer polynomial because the
+coefficients after the changes need not be rational. At the point
+$\mathbf x$ the index of $W_v$ in the weights $s_i$ is at least
+$\eta W$ by Section~\ref{jets}. Multiply $W_v$ by the common
+polynomial denominators from Lemma~\ref{change}(1), by monomials
+removing negative exponents and by an integer to clear the
+rational coordinates. The result is a polynomial expression
+\[
+           B(\mathbf X,\theta_1,\ldots,\theta_t)
+\]
+of degrees $O_N(D_i)$ in $X_i$, with integer coordinate polynomials
+of log norm $o_N(W)$. Its number $t$ of additional elements and
+its degrees in them are bounded independently of $W$.
+We work over $K$ and include among the $\theta_j$ the listed algebraic
+functions of the processed blocks and the specialized fastest roots.
+These bounds follow from the same common clearings as in
+Lemma~\ref{cost2}, since each monomial uses one matrix per step
+and the degrees added in a processed coordinate are $o_N(D_i)$.
+Summing the polynomially many terms preserves the bounds.
+Each $\theta_j$ satisfies a nonzero polynomial equation over
+$K[\mathbf X]$ of bounded degrees and log size $o_N(W)$,
+by the fixed equations and their specializations. For the basis
+products one may keep their individual factors as separate
+$\theta_j$. Choose fixed separable equations before specialization,
+clearing denominators. By polynomial avoidance the leading coefficients
+and discriminants do not vanish at $\mathbf x$ for late tuples.
+Hence all roots are regular as formal germs there, by implicit
+expansion. This also applies to the fastest equations.
+
+Eliminate the additional variables successively by resultants from
+$Z_0-B$, where $Z_0$ is a new scalar variable, using their separate
+equations. The resulting polynomial over $K$ in $\mathbf X,Z_0$ is
+a product of leading coefficient powers and factors
+$Z_0-B(\mathbf X,\theta'_1,\ldots,\theta'_t)$ over every choice
+of roots, including the actual ones. It is nonzero. Its degrees
+in $X_i$ are $O_N(D_i)$ and the log size is $o_N(W)$ since all
+Sylvester matrices have bounded size. Take the coefficient of
+the lowest nonzero power of $Z_0$. This takes the product of all
+nonzero evaluations up to sign and leading coefficient factors,
+even when some other choices give identically zero evaluations.
+Every factor is regular at $\mathbf x$ and the selected one has
+index at least $\eta W$. Finally take the product of the polynomial
+coefficient over the embeddings of $K$ and clear rational denominators.
+The other polynomial factors have nonnegative index. The resulting
+nonzero integer polynomial still has degrees $O_N(D_i)$ and log
+norm $o_N(W)$ since $K$ is fixed. This contradicts Lemma~\ref{index}.
+Theorem~\ref{main} follows. \qed
+
+\section{Consequences}\label{applications}
+
+\subsection{Polynomial values and integral solutions}
+
+Take $K=\Q$, $q\ge2$ an integer, $c_i\in\Q$ and $P\in\Q[Y]$
+nonconstant. For
+\[
+           P(y)=\sum_{i=1}^r c_i q^{n_i},\qquad
+                   y\in\Z,\quad \mathbf n\in\N^r ,
+\]
+the families of Theorem~\ref{main} can be restricted by finite
+unions of systems of linear inequalities and congruences in
+$\mathbf u$. Here are details of integrality. First impose
+$\mathbf c+M\mathbf u\ge0$. Every exponent $\alpha$ in a nonzero
+$A$ has $\alpha\cdot\mathbf u$ bounded below on this region by
+a constant independent of $\mathbf u$. Indeed put $k=\deg P$.
+For any direction with $\min_\alpha\alpha\cdot\mathbf u<0$,
+the minimum weight in $P(A)$ is $k\min_\alpha\alpha\cdot\mathbf u$
+since the lowest weighted part of $A$ has nonzero $k$-th power.
+On the other side the minimum is at least $\min_i(M\mathbf u)_i$,
+which is bounded below. Thus a fixed shift of every exponent makes
+all exponents nonnegative. Clearing the resulting constant denominator
+reduces integrality to a congruence of a fixed sum of integer multiples
+of nonnegative powers of $q$. The residues of these powers modulo
+a fixed integer are eventually periodic, proving the description.
+The zero polynomial needs no integrality test. This applies to
+polynomial sequences in the setting of \cite[Theorem 1.4]{CGSZ}.
+It does not treat arbitrary linear recurrences.
+
+\subsection{Integer roots of sparse monic polynomials}
+
+For $q\ge2$ an integer, write $w_q(a)$ for the least number of signed
+nonnegative powers of $q$ summing to an integer $a$. Repetitions
+are allowed and $w_q(0)=0$.
+
+\begin{cor}\label{monic}
+Fix $q,k,L$. There is a constant $C(q,k,L)$ such that every integer
+root $y$ of every polynomial
+\[
+             Y^k+\sum_{j=0}^{k-1} c_jY^j,\qquad
+                   c_j\in\Z,\quad w_q(c_j)\le L ,
+\]
+satisfies $w_q(y)\le C(q,k,L)$.
+\end{cor}
+\begin{proof}
+There are finitely many signed patterns for the coefficients.
+Use a grid variable for each digit. In each family of
+Theorem~\ref{main} meeting the nonnegative exponent region,
+shift the parameter origin to one such member. Then every entry
+of $\mathbf c$ is nonnegative, so the specialized monic identity
+has coefficients in the integer Laurent ring. By integral closure
+the Laurent polynomial giving the root has integer coefficients.
+Each term specializing to a nonnegative power costs at most
+its absolute coefficient in signed digits. The other terms sum to
+an integer since the root is integral. Its absolute value is at
+most the sum of their absolute coefficients, so it costs at most
+that many copies of $\pm1$. Take the maximum of the coefficient
+sum norm over the finitely many families.
+\end{proof}
+
+For the related bound on the number of terms in polynomial roots
+of monic fewnomial equations over $\CC$, see
+\cite[Theorem 1.1]{FMZ}. Here monicity matters. The equation $2Y-(3^n-1)=0$ has
+coefficients of signed ternary count at most two and integer root
+$1+3+\cdots+3^{n-1}$ of signed count $n$. Indeed in a shortest
+signed ternary expansion opposite signs at a position cancel and
+two equal signs there can be replaced by one opposite sign and
+one carry, without increasing the count. Working upwards terminates
+since this operation reduces the number of terms left at or above
+the next position when the current position had at least two terms.
+The resulting digits in $\{-1,0,1\}$ are unique by reduction
+modulo three.
+
+There is also a consequence for a convergent algebraic series
+$\Phi\in\CC[[\mathbf T]]$ over $K(\mathbf T)$ at a complex
+embedding with $|q|>1$. Suppose $\Phi(q^{-\mathbf n})\in K$ along
+a sequence with all indices tending to infinity and eventually
+avoiding every fixed rational affine hyperplane. Then
+$\Phi\in K(\mathbf T)$. Indeed multiply by the leading coefficient
+of a polynomial equation to get a monic equation.
+Theorem~\ref{main} gives a full-rank family, so the irreducible
+equation has a root in $\KK(\mathbf T^{1/a})$ for some $a$.
+As in Section~\ref{fast}, invariance of the formal series under
+roots of unity puts it in $\KK(\mathbf T)$. Comparison with
+conjugates gives rationality over $K$, since the monomials of any
+fixed nonzero polynomial have pairwise divergent exponent gaps
+along this sequence.
+
+\clearpage
+\subsection{An algebraic constraint on a square cofactor}
+
+Put $F_n=1+169\cdot29^{2n}$ and $R=\Z[1/29]$.
+
+\begin{cor}\label{cofactor}
+Fix a monic polynomial $P(\mathbf X,Y)$ of positive degree in $Y$
+with Laurent coefficients over $R$, and a positive integer $b$.
+For all sufficiently large $n$, if $H$ is an integer and
+\[
+          P(29^{\mathbf u},bH)=0\quad\text{for some }\mathbf u\in\Z^r,
+              \qquad F_n H\ \text{is a square},
+\]
+then $F_n\mid bH$. In particular, if $mp^2=F_n$ with $m,p$ positive
+integers and $P(29^{\mathbf u},bm)=0$, then $p^2\mid b$ eventually.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{main}, $bH$ belongs to a finite list
+$A(29^{\mathbf v})$ where $A$ has Laurent coefficients over $\Q$.
+In fact they lie in $R$ by the polynomial identity and integral
+closure of the Laurent ring over $R$. Apply the theorem again to
+\[
+           Y^2=(1+169 X^2)A(\mathbf T)/b
+\]
+with exponent tuple $(n,\mathbf v)$. On any resulting family with
+$n$ nonconstant the first factor becomes
+$D=1+169\cdot29^{2c}\mathbf Z^{2\gamma}$ with $\gamma\ne0$.
+This is squarefree in the rational Laurent ring, since
+$Z_i\partial_{Z_i}D$ is a unit whenever $\gamma_i\ne0$.
+Thus $D$ divides the substituted $A$ there. Its constant coefficient
+is one, so it is primitive over $R$ and the division holds over $R$
+by Gauss's lemma. Evaluating gives $bH/F_n\in R$, hence the stated
+divisibility since $29\nmid F_n$. The remaining families have only
+finitely many fixed first indices. Take $H=m$ for the last assertion.
+\end{proof}
+
+The auxiliary exponents in this corollary can vary without any
+restriction on their size or their ratios. For instance, for fixed
+$P$ over $R$ as above and $b=1$, no proper quotient $F_n/p^2$
+can be one of its values as a root on this grid for large $n$.
+
+\subsection{Polynomial relations with sparse coefficients}
+
+There is a stronger exclusion for large removed squares. The
+polynomial here can vary, including its leading coefficient.
+We use $w=w_{29}$ as defined above.
+
+\begin{cor}\label{sparserels}
+Fix $\delta>0$ and positive integers $k,L$. For all sufficiently
+large $n$, if $mp^2=F_n$ with $m,p$ positive integers and
+$p\ge29^{\delta n}$, neither $p$ nor $m$ is a root of a nonzero
+integer polynomial of degree at most $k$ whose coefficients $c$
+all satisfy $w(c)\le L$. There is no bound on the exponents in
+the signed representations.
+\end{cor}
+
+\begin{proof}
+A relation $P(m)=0$ gives a nonzero relation on $p$ by
+$Z^{2k}P(F_n/Z^2)$, with degree and signed counts still bounded
+in terms of the fixed data. Suppose we have relations on $p$ along
+a sequence with $n\to\infty$. Fix the degree, the signed patterns
+of the coefficients and one variable for each digit position on a
+subsequence. Thus $p$ satisfies a fixed polynomial equation over
+the grid with leading coefficient $B$ nonzero at the points in
+question. Multiplying $p$ by the specialized $B$ gives a root of
+a monic equation over the grid, by multiplying an equation of
+degree $d$ by $B^{d-1}$. On one family of Theorem~\ref{main},
+$p$ is therefore a quotient of two Laurent polynomial values over
+$\Q$. It follows that
+\[
+             p=\frac{\sum_i a_i29^{u_i}}{\sum_j b_j29^{v_j}}
+\]
+with fixed nonzero integers $a_i,b_j$, variable integral exponents
+and nonzero denominator.
+
+First reduce to nonnegative exponents of size $O(n)$.
+Order all exponents in the cross-multiplied identity and cut at
+every gap exceeding $2n$. At any such cut divide by the lowest
+power. The sum below the cut is divisible by the first power above
+it, and has smaller absolute value, since $p\le14\cdot29^n$ and
+there are boundedly many fixed coefficients. Thus each group sums
+to zero separately. Take a group in which the denominator part
+is nonzero and subtract the least exponent in this group.
+Its total width is $O(n)$.
+
+Pass to limits of the exponents divided by $n$, and take a
+$\Z$-basis $\lambda_1,\ldots,\lambda_t$ of the additive subgroup
+of $\mathbb R$ generated by all these limits and $1$. Put
+$X_i=29^{\lfloor n\lambda_i\rfloor}$. Each original power, and
+$29^n$, is now a fixed Laurent monomial in $\mathbf X$ times a
+rational of log height $o(n)$. Give the monomial of exponent
+$\alpha$ weight $\alpha\cdot\lambda$. Distinct monomials have
+distinct weights. We use Laurent polynomials of fixed finite support
+with varying rational coefficients of height $o(n)$, passing to
+subsequences to stabilize zero coefficients. Nonzero evaluations
+of single terms have absolute value $29^{n\alpha\cdot\lambda+o(n)}$.
+Consequently any nonzero polynomial of this kind evaluates to a
+nonzero value, by its greatest weight.
+
+Both $p$ and $m=F_n/p^2$ are quotients of such polynomials.
+In fact each is a Laurent polynomial value of this same kind.
+Divide the denominator by its leading term, writing the normalized
+denominator as $1+E$, with all weights of $E$ strictly negative.
+Expand the reciprocal geometrically to a fixed order high enough
+that after multiplication by the normalized numerator the error
+is $O(29^{-cn})$ for some $c>0$. Discard all negative-weight terms
+as well, decreasing $c$ if necessary. The remaining terms have
+common denominator $\exp(o(n))$ since a positive-weight monomial
+is eventually an integral power of $29$, and the only weight-zero
+monomial is $1$. The approximated number is an integer. The error
+must therefore be zero.
+
+Denote the two resulting Laurent polynomials by $P_*,M_*$.
+By dominance of the greatest weight their evaluated identity is a
+formal identity for all late indices,
+\[
+            P_*^2 M_*=1+169\,a_n^2\mathbf X^{2\gamma},
+         \qquad 29^n=a_n\mathbf X^\gamma,\quad \gamma\cdot\lambda=1 .
+\]
+The right side is squarefree in the rational Laurent ring. Hence
+$P_*$ is a single monomial times a rational coefficient of height
+$o(n)$. Since $29\nmid p$, the monomial must have weight zero.
+This gives $\log p=o(n)$, contrary to the hypothesis.
+\end{proof}
+
+The corollary applies also to the squarefree part of $F_n$ when
+a square of the stated size divides $F_n$, by removing its full
+square factor. It does not show that the required sparse relations
+exist. In particular it leaves the benchmark finiteness problem open.
+
+\paragraph{Verification.}
+The accompanying Lean file \texttt{MultiscaleTransport.lean}
+checks the diagonal matrix cancellation, a divisibility model
+of nonvanishing after successive projections, two bounds for the
+monomial weights, the squarefree criterion, the divisibility step,
+the cost of clearing negative powers and splitting a signed sum at a gap.
+The Sylvester permutation estimate in Section~\ref{indexsection}
+is checked by \texttt{PowerGrid.sylvester}. The scripts
+\texttt{multiscale\_transport.py} and \texttt{algebraic\_transport\_jets.py}
+check examples of truncated cubic changes of basis and their derivatives.
+The proof of Theorem~\ref{main} is written. These checks cover only
+selected steps.
+
+\begin{thebibliography}{9}
+\bibitem{CGSZ} P.~Corvaja, D.~Ghioca, T.~Scanlon and U.~Zannier,
+\href{https://math.berkeley.edu/~scanlon/papers/full-DML_p.pdf\#page=4}{The
+dynamical Mordell--Lang conjecture for endomorphisms of semiabelian
+varieties defined over fields of positive characteristic},
+Theorem 1.4, p.~4 of the linked version.
+\bibitem{FMZ} C.~Fuchs, V.~Mantova and U.~Zannier,
+\href{https://arxiv.org/pdf/1412.4548\#page=3}{On fewnomials,
+integral points and a toric version of Bertini's theorem},
+arXiv:1412.4548v3, p.~3.
+\bibitem{Zan} U.~Zannier,
+\href{https://www.numdam.org/article/JTNB_2005__17_1_423_0.pdf\#page=10}{Diophantine
+equations with linear recurrences. An overview of some recent progress},
+J. Th\'eor. Nombres Bordeaux \textbf{17} (2005), 423--435,
+p.~432 after Theorem F.
+\end{thebibliography}
+\end{document}

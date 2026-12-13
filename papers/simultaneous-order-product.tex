@@ -1,0 +1,590 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Simultaneous high orders of rational power products},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SIMULTANEOUS HIGH ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 28 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\heading{Simultaneous high orders\\[3pt]of rational power products}
+
+\begin{abstract}
+Consider multiplicatively independent rationals that are units modulo an integer.
+We give an elementary interpolation determinant bounding the product
+of the orders to which several independent power products equal one.
+For a single power product the exponent of the logarithmic coefficient
+factor is two in every rank. The argument retains the actual residue
+subgroup order and works for composite moduli. It uses a weighted
+zero estimate on the graph of a character and expands all low-order
+coordinates at a prime through a single local linear form. The last section gives a joint bound in terms
+of the prime supports and the logarithms of the exponents.
+\end{abstract}
+
+\section{Statement}
+
+Write $h(r/s)=\log\max(|r|,|s|)$ for a nonzero reduced rational.
+For $\alpha=(\alpha_1,\ldots,\alpha_k)$ and $x\in\Z^k$, put
+$\alpha^x=\prod_j\alpha_j^{x_j}$. Congruences at prime powers
+are evaluated using denominators prime to the modulus.
+
+\begin{theorem}\label{main}
+Let $k\ge1$ and let $\alpha_1,\ldots,\alpha_k\in\Q^\times$ be
+multiplicatively independent and units at every prime of an integer
+$Q\ge2$. Set
+\[
+  h_j=h(\alpha_j),\qquad P=\log Q,\qquad
+  g=\#\langle \bar\alpha_1,\ldots,\bar\alpha_k\rangle
+          \quad\text{in }(\Z/Q\Z)^\times.
+\]
+Let $b_1,\ldots,b_s\in\Z^k$ be linearly independent,
+$1\le s\le k$, and suppose for positive integers $A_i$ that
+\[
+                     \alpha^{b_i}\equiv1\pmod{Q^{A_i}}
+                           \qquad(1\le i\le s).
+\]
+Put
+\[
+ B=\max(1,\max_{i,j}|b_{i,j}|),\quad
+ J=\log\big(\ee\, k\,2^{k+6}(kB)^k(P+1)\big),\quad
+ m=16+\left\lceil\frac{1024 k J}{P}\right\rceil .
+\]
+Then
+\[
+ \boxed{\quad \prod_{i=1}^s A_i\ \le\
+         2g\,m(2m)^s\left(\frac{2^{16} k^3}{P}\right)^k
+                            \prod_{j=1}^k h_j .\quad}              \tag{1}
+\]
+\end{theorem}
+
+For example, for one power product, $Q=p$ prime and
+$\alpha^b\equiv1\bmod p$, this gives
+\[
+ v_p(\alpha^b-1)\le 4g m^2
+             \left(\frac{2^{16} k^3}{\log p}\right)^k\prod h_j.
+\]
+For fixed $k$ one has $m\ll_k 1+(\log B)/P$ and no restrictions
+on the heights. The factor $g$ can be one for principal units or as
+large as $\varphi(Q)$. This distinction matters when trying to use
+(1) to control the exponents of an abc triple.
+
+The constants are chosen for ease of verification. For related
+bounds for linear forms in three $p$-adic logarithms see
+Niedbala Giraudin~\cite[Theorem 1]{NG}. Our aim is the joint
+estimate (1), with a proof based on polynomial interpolation.
+No priority claim or bound for the full abc problem is intended.
+
+\section{The flag and the residue lattice}
+
+Reorder the given columns so $A_1\ge\cdots\ge A_s$.
+Extend them by standard coordinate vectors to a rational basis of
+$\Q^k$, with $A_i=1$ at the extra indices. Let $M$ be the matrix
+of these columns, $d_M=|\det M|$, and
+$V_i=\operatorname{span}_{\R}(b_1,\ldots,b_i)$ with $V_0=0$.
+Put
+\[
+   \Gamma=\{x\in\Z^k:\alpha^x\equiv1\bmod Q,\
+                \alpha^x\equiv1\bmod4\text{ if }2\mid Q\}.
+\]
+It has index at most $2g$ in $\Z^k$, as the extra condition
+has index at most two on the kernel of reduction modulo $Q$.
+
+Define integer weights $w_i=\max(1,\lfloor A_i/m\rfloor)$.
+For a rational subspace $T\subset\R^k$, let $I(T)$ be the set
+of indices $i$ where $\dim(T\cap V_i)$ increases.
+If $T'\subseteq T$ then $I(T')\subseteq I(T)$ since each
+increase for $T'$ yields a vector in $T\cap V_i$ with nonzero
+$i$-th coordinate in the basis $M$.
+
+Call $p\mid Q$ good if, writing $e_p=v_p(Q)$,
+\[
+                    v_p(d_M)\le 2e_p\log d_M/P .
+\]
+Then
+\[
+                    \sum_{p\ \mathrm{good}}e_p\log p\ge P/2.      \tag{2}
+\]
+This follows by summing $v_p(d_M)\log p$ over the remaining primes,
+and is immediate when $d_M=1$.
+
+For a prime $p\mid Q$ and $Z=\alpha^x$ with $x\in\Gamma$, use
+the $p$-adic logarithm $L_p(Z)$. On this group
+\[
+ v_p(L_p(Z))=v_p(Z-1)\ge e_p,\qquad
+               v_2(L_2(Z))\ge2\quad\text{when }p=2,
+                                                                    \tag{3}
+\]
+with $v_p(0)=+\infty$. These are the usual series identities.
+For $v_p(u)\ge1$ at odd $p$, or $\ge2$ at two, the first term of
+$\log(1+u)$ has strictly smaller valuation than all higher terms.
+The exponential converges on the same ideal by
+$v_p(r!)\le r/(p-1)$. The formal power series identities for
+addition and inversion apply there by convergence.
+
+If $p$ is good, $x\in\Gamma\cap V_i$ and $w_i\ge2$, then
+\[
+              v_p(L_p(\alpha^x))\ge e_p m w_i/2 .                \tag{4}
+\]
+Indeed $i\le s$, and $d_M x$ is an integral combination of
+$b_1,\ldots,b_i$ by Cramer's rule. Thus
+$(\alpha^x)^{d_M}\equiv1\bmod Q^{A_i}$, whence the left side is
+at least $e_p A_i-v_p(d_M)$. This proves (4) since
+$d_M\le(kB)^k$, $2\log d_M/P\le m/2$ and $A_i\ge m w_i$.
+
+\begin{lem}\label{coordinates}
+Let $\dim T=n$ and $I(T)=\{i_1<\cdots<i_n\}$.
+There is an integral basis $u_1,\ldots,u_n$ of $\Gamma\cap T$ with
+\[
+ u_j\in V_{i_j}\setminus V_{i_j-1},\qquad
+ x=\sum_j c_j u_j\ \Longrightarrow\
+       \|c\|_\infty\le 2^k(kB)^k\|x\|_\infty .
+\]
+\end{lem}
+
+\begin{proof}
+Map $x$ to the coordinates $i_1,\ldots,i_n$ of
+$\operatorname{adj}(M)x$. This is injective on $T$ because
+the last nonzero coordinate of $\operatorname{adj}(M)x$ lies in
+$I(T)$. Its row sums of absolute values are at most $(kB)^k$
+by the minor formula.
+
+On the image lattice use an upper triangular integral basis with
+positive diagonal, reducing entries above the diagonal to lie
+between zero inclusive and the diagonal of their row exclusive.
+This follows by taking a generator of the last coordinate projection,
+recursing on the kernel, then subtracting earlier columns from the
+last column to reduce entries from bottom to top.
+The preimages give the asserted order. Back substitution gives each
+$|c_j|$ bounded by the largest image coordinate in absolute value
+plus the sum of the later $|c_i|$, proving the estimate.
+\end{proof}
+
+\section{A zero estimate on a graph}
+
+For positive integer weights $a_1,\ldots,a_n$ define
+$\deg_a X^\mu=\sum a_j\mu_j$. Use $I_0$ for the index set of
+increases in dimension with respect to the standard coordinate flag
+in $\R^n$. For a finite set $S$, write $rS$ for the $r$-fold sumset.
+
+\begin{lem}\label{graph}
+Let $0\in S\subset\Z^n$ be finite, and let
+$\chi:\Z^n\to\Q^\times$ be a multiplicative character such that
+$\chi(c)$ is not a root of unity for $c\ne0$.
+Let $D\ge m$ be integers. Suppose there is a nonzero polynomial
+$F(X,Y)$ over $\CC$, of $Y$-degree $<m$ and with each coefficient
+of weighted $X$-degree $<D$, such that
+\[
+             F(c,\chi(c))=0\qquad(c\in(n+1)S).
+\]
+Then at least one of the following holds.
+\begin{enumerate}
+\item Some proper rational subspace $T'\subset\R^n$ of codimension
+$t$ has at most $D^t/\prod_{j\notin I_0(T')}a_j$ cosets meeting $S$.
+\item For some $0\le b\le n$ and $J_0\subseteq\{1,\ldots,n\}$
+of size $b$,
+\[
+           |S|\le
+   \frac{(2D)^{n-b+1}}{\lfloor D/m\rfloor\prod_{j\notin J_0}a_j}.
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+In $\CC^n\times\CC^\times$ write $\tau_s(X,Y)=(X+s,\chi(s)Y)$.
+Let $X_i$ be the common zero set of $F\circ\tau_s$ for $s\in iS$,
+with $0S=\{0\}$. These sets decrease, start in dimension at most
+$n$, and $X_{n+1}$ is nonempty. Some $X_i$ and $X_{i+1}$ have equal
+dimension $b$. Choose an irreducible component $W$ of $X_{i+1}$ of
+dimension $b$. All $\tau_s W$, $s\in S$, are irreducible components
+of $X_i$.
+
+First suppose $W$ is invariant under every multiplication of $Y$
+by a nonzero scalar. Then $W=W'\times\CC^\times$ with
+$\dim W'=b-1$. Use the tangent space $L$ of $W'$ at a smooth point,
+translated to zero, and let $J_0=I_0(L)$ with the flag over $\CC$.
+If two translates agree then the difference of the shifts belongs
+to $L$. In fact $W'$ is invariant under all integer multiples of
+this difference and hence under the full line.
+
+Choose a rational subspace $T'$ containing all rational vectors of
+$L$ with $I_0(T')=J_0$. To do so take the rational span of those
+vectors. Its flag indices are a subset of $J_0$. Add the missing
+standard coordinate vectors of $J_0$ to a basis with distinct last
+nonzero indices. Each coset meeting $S$ therefore gives a distinct
+translate component. Projection to $X_{J_0}$ and $Y$ has differential
+of rank $b$ on each of them at the corresponding smooth point.
+A generic fiber of this projection on $X_i$ is finite, meets each
+of these components, and avoids their pairwise intersections by
+dimension. The fiber has $t=n-b+1$ remaining $X$ coordinates.
+Substitute $X_j=Z_j^{a_j}+\theta_j$ on these coordinates, choosing
+$\theta_j$ away from the finitely many coordinate values of the
+points. Each point lifts $\prod_{j\notin J_0}a_j$ times and the
+equations have ordinary degree $<D$. The affine B\'ezout bound
+gives the first alternative.
+
+Now suppose $W$ is not invariant under these multiplications.
+Then the translates $\tau_s W$ are pairwise distinct. Indeed a
+repeat gives invariance under some $\tau_v$ with $v\ne0$.
+The points $(jv,\chi(v)^j)$ for nonnegative integers $j$ are
+Zariski dense in $\CC v\times\CC^\times$. To see this, a vanishing
+Laurent polynomial there would give a relation
+$\sum_r P_r(j)\chi(v)^{rj}=0$ at all $j$, with distinct exponential
+bases. Such sequences are independent, as one can kill each unwanted
+term by a sufficiently high power of the shift operator minus its
+base without killing a chosen term. Density applied at each point
+of $W$ would imply invariance under all multiplications.
+
+The projection of $W$ to the additive coordinates has dimension $b$.
+Otherwise a generic nonempty fiber has positive dimension in the
+one-dimensional torus and is the whole torus. Taking closures gives
+the excluded invariance. Choose $b$ additive coordinates $J_0$
+giving a dominant projection to $\CC^b$, also dominant on every
+translate. Again a generic fiber in $X_i$ is finite, meets each
+translate and avoids pairwise intersections. This time the remaining
+variables are $n-b$ additive coordinates and $Y$. Substitute as
+above and also put $Y=Z_0^{\lfloor D/m\rfloor}+\theta_0$, avoiding
+all the indicated coordinate values. Each point lifts
+$\lfloor D/m\rfloor\prod_{j\notin J_0}a_j$ times, and the total
+degrees are less than $2D$. The bound for isolated solutions gives
+the second alternative. Any additional component above $Y=0$ does
+not meet the open set in which these solutions are isolated.
+
+In both uses the affine bound for isolated points in $r$ variables
+and degree at most $L_0$ is $L_0^r$. One may successively take $r$
+generic combinations of the equations, retaining components
+contained in the full common zero set and cutting every other
+component of positive dimension. Projective B\'ezout bounds the
+sum of the resulting degrees at each stage by $L_0$ times the
+preceding sum. Every isolated common zero is retained.
+\end{proof}
+
+\section{Choosing the subspace and the columns}
+
+Let \(D_h=\operatorname{diag}(h_1,\ldots,h_k)\).
+Write \(\Delta(T)\) for the Euclidean covolume of
+\(D_h(\Gamma\cap T)\) in its span, with \(\Delta(0)=1\).
+To compare sections of a box use the weight
+\[
+  f(x)=\prod_{j=1}^k(1-|x_j|)_+,\qquad
+  V(T)=\int_{D_h T} f(x)\,dx .
+\]
+Thus \(V(0)=V(\R^k)=1\). On any translate of \(D_h T\) the
+corresponding integral is at most \(V(T)\). Indeed write \(f\)
+as the convolution of two indicators of the cube
+\([-\tfrac12,\tfrac12]^k\). Integrating along \(D_h T\)
+gives the convolution on its orthogonal complement of two copies
+of the even, bounded and compactly supported function giving the
+volumes of parallel sections of this cube. By Cauchy--Schwarz
+this convolution takes its maximum at zero.
+
+Set
+\[
+  \Theta=\frac{P}{2^{16}k^3},\qquad
+  R(T)=\frac{\Delta(T)}{V(T)\Theta^{\dim T}\prod_{i\in I(T)}w_i}.
+\]
+Suppose (1) fails. Then \(R(\R^k)<1/m\) since
+\(\Delta(\R^k)\le2g\prod h_j\) and \(A_i\le 2m w_i\) for \(i\le s\).
+Choose a rational subspace \(T\) minimizing \(R(T)\). A minimum exists
+because the nonzero exterior products from a fixed lattice form a
+discrete set in each dimension and the denominators are bounded above
+for fixed data. We have \(R(T)<1/m\) and \(n=\dim T\ge1\).
+
+Use the coordinates of Lemma~\ref{coordinates} and assign them the
+weights $a_j=w_{i_j}$. The standard coordinate flag in this basis
+restricts to indices corresponding to $I(T')$ on every rational
+subspace $T'\subseteq T$, since the span of the first $j$ basis
+vectors equals $T\cap V_{i_j}$. Write
+\[
+ Z_j=\alpha^{u_j},\qquad
+ \chi(c)=Z^c=\alpha^{\sum c_j u_j}.
+\]
+This character satisfies the condition of Lemma~\ref{graph} by
+multiplicative independence.
+
+All data so far are fixed. Let \(D\to\infty\) through integers and set
+\[
+ W=\frac{DP}{4096 k^3},\qquad
+ S=\{x\in\Gamma\cap T:\|D_h x\|_\infty\le W\}
+\]
+in the chosen coordinates. We claim that for sufficiently large
+\(D\) the graph over \((n+1)S\) interpolates all the polynomials of
+Lemma~\ref{graph}.
+
+To count points assign \(x\) mass \(f(D_h x/W)\).
+Riemann sums over the lattice give
+\[
+ |S|\ge\sum_{x\in S} f(D_h x/W)\sim\frac{V(T) W^n}{\Delta(T)},
+ \qquad
+ \frac{V(T) W^n}{\Delta(T)}>
+        \frac{m(16D)^n}{\prod_j a_j}.
+\]
+Indeed \(W/\Theta=16D\).
+This rules out the second alternative of Lemma~\ref{graph}.
+For \(b>0\) its right side is \(O(D^{n-b})\). For \(b=0\) it is
+asymptotic to \(2^{n+1}mD^n/\prod_j a_j\).
+
+Suppose the first alternative occurs infinitely often, with proper
+rational subspaces $T'\subset T$ of fixed codimension $t$ in $T$
+on a subsequence. Some coset contains $\gg D^{n-t}$ points of
+$S$, so only finitely many $T'$ are possible. Indeed for
+$b=n-t>0$ the scaled points in such a fiber lie in a $b$-ball of
+radius $O(D)$ and are separated by a fixed positive distance.
+Cover the ball by $O((D/C)^b)$ balls of radius $C$ for a large
+fixed $C$. If the points in each smaller ball spanned affine
+dimension at most $b-1$, packing gives only $O(C^{b-1})$ in each
+and $O(D^b/C)$ overall, a contradiction for $C$ large.
+Thus $b$ independent lattice differences of bounded length span
+$D_h T'$. For $b=0$ the claim is immediate.
+
+Fix \(T'\) on a further subsequence. The mass in any coset of
+\(\Gamma\cap T'\) is at most
+\[
+           (1+o(1))\frac{V(T') W^{n-t}}{\Delta(T')}.
+\]
+Indeed the Riemann sum estimate is uniform over translates because
+\(f\) is Lipschitz with bounded support. Each fundamental cell after
+rescaling has diameter \(O(1/W)\), and the section integral is bounded
+by its value at the origin. Minimality of \(R(T)\) gives
+\[
+ \frac{\Delta(T')V(T)}{\Delta(T)V(T')}
+   \ge\frac{\Theta^{-t}}{\prod_{i\in I(T)\setminus I(T')}w_i}.
+\]
+The number of cosets is therefore at least
+\[
+     (1-o(1))\frac{(16D)^t}{\prod_{i\in I(T)\setminus I(T')}w_i}.
+\]
+This contradicts the first alternative of Lemma~\ref{graph},
+proving the claim.
+
+\section{One local linear form for all coordinates of weight one}
+
+Shift all points of $(n+1)S$ by one common integral vector so their
+coordinates $c$ are nonnegative. This preserves the graph
+interpolation property by translation in the additive variables and
+multiplication by a constant in the final variable. Use the rows
+\[
+  \binom c\mu (Z^c)^t,\qquad
+          \sum_j a_j\mu_j<D,\quad 0\le t<m .                      \tag{5}
+\]
+Here $\mu$ is a tuple of nonnegative integers and the binomial is
+a product. The binomials form a basis for the indicated weighted
+polynomial space by their leading monomials. Thus there is a nonzero
+square minor $\mathcal M$ using all these rows. Put
+\[
+    N(X)=\#\{\mu\in\Z_{\ge0}^n:\sum_j a_j\mu_j<X\},\qquad
+                  N_*=mN(D).
+\]
+
+Fix a good prime $p$. Set $\lambda_j=L_p(Z_j)$,
+$\mathcal H=\{j:a_j\ge2\}$, and
+\[
+            L(c)=\sum_{j\notin\mathcal H}\lambda_j c_j,\qquad
+                            R=\frac{mD}{32k}.
+\]
+In each row (5) expand
+\[
+      (Z^c)^t
+        =\exp(t L(c))\prod_{j\in\mathcal H}\exp(t\lambda_j c_j).
+\]
+Write $r$ for the index of the first series and $\nu_j$ for those
+of the other series. The corresponding terms, including
+$\binom c\mu$, have valuation at least
+\[
+              \frac{e_p}{4}
+                     \left(r+m\sum_{j\in\mathcal H}a_j\nu_j\right).
+                                                                    \tag{6}
+\]
+For the first series use (3) and $v_p(r!)\le r/(p-1)$.
+At $p=2$ the bound $\max(2,e_p)-1\ge e_p/2$ suffices.
+For the other series use (4) and $m a_j\ge 4$.
+Every binomial is integral at the chosen columns.
+
+Truncate to indices with the expression in parentheses in (6)
+strictly below $R$. The resulting matrix over $\Q_p$ has rank
+at most $N_*/2$ for all large $D$. To see this put $D'=D+R/m$.
+The truncated rows are evaluations of polynomials of weighted degree
+$<D'$ multiplied by powers $L^r$, $0\le r<R$, and sums of these.
+If $L\ne0$, replace a variable of weight one having nonzero
+coefficient by $L$. This invertible linear change preserves
+weighted degrees because it uses only the variables of weight one.
+In the new coordinates only the exponent of $L$ needs extra room.
+Thus the dimension is at most
+\[
+           N(D')+\lceil R\rceil N_{\widehat j}(D'),
+\]
+where the second count omits that weight-one coordinate altogether.
+If $L=0$ only the first term is needed. By the volume asymptotic
+for a fixed weighted simplex,
+\[
+ N(D')\sim\frac{(D')^n}{n!\prod a_i},\qquad
+ N_{\widehat j}(D')\sim\frac{(D')^{n-1}}{(n-1)!\prod a_i}.
+\]
+The ratio of the dimension bound to $N_*$ has upper limit at most
+\[
+     \frac{\exp(1/32)}m\left(1+\frac{m}{32}\right)<\frac12
+\]
+since $n\le k$ and $m\ge16$. The same bound applies if all weights
+are larger than one, because then $L=0$.
+
+All truncated entries are $p$-integral and each omitted tail has
+valuation at least $e_p R/4$. By multilinearity in the rows a
+nonzero determinant term using truncated rows and tails must use
+at least $N_*/2$ tails. Consequently
+\[
+       v_p(\det\mathcal M)\ge \frac{N_*e_p mD}{256 k}.
+\]
+By (2) the total logarithmic gain at the good primes is at least
+\[
+                           \frac{N_*mDP}{512 k}.                   \tag{7}
+\]
+
+\section{The remaining places}
+
+Write $\ell_v$ for the logarithm of the ordinary absolute value
+at infinity and of $|p|_p=p^{-1}$ at a prime. At every remaining
+place use the original rows. For a fixed $i$, the coefficient
+of $\ell_v(\alpha_i)$ in $\ell_v(Z^c)$ has width at most
+$2(n+1)W/h_i$ as $c$ varies, by the definition of $S$.
+Subtract the minimum such coefficient for each $i$, since
+$\sum_v\ell_v(\alpha_i)=0$ and all the omitted primes have
+$\ell_p(\alpha_i)=0$. Using $\sum_v\max(0,\ell_v(\alpha_i))=h_i$,
+the sum over places of the local maximum for the exponential part
+of a row is at most $2k(n+1)tW$. Averaging over $t$ gives at most
+\[
+           k(n+1)(m-1)W\le\frac{mDP}{2048 k}
+\]
+per row.
+
+The binomial part costs nothing finite. At infinity choose the
+common shift by subtracting each minimum coordinate. Since
+$h_i\ge\log2$, Lemma~\ref{coordinates} bounds each shifted
+coordinate by $2^{k+6}(kB)^k D(P+1)$.
+The product of the binomials is at most
+$\binom{\sum_j c_j}{\sum_j\mu_j}$. The usual inequality
+$\binom Nj\le(\ee N/j)^j$ for $1\le j\le N$ and
+$\sum\mu_j\le D$ give a cost at most $DJ$ per row, which is at
+most $mDP/(1024k)$. The permutation cost is at most
+$\log N_*=O(\log D)$ per row. Applying the product formula to the
+nonzero determinant, dividing by $N_*mDP/k$, and letting
+$D\to\infty$ would give
+\[
+                        \frac1{512}\le\frac1{2048}+\frac1{1024}.
+\]
+This contradiction proves Theorem~\ref{main}. \qed
+
+\section{Selecting the primes in a power product}
+
+Write \(e_l(\gamma)=|v_l(\gamma)|\) for positive rationals.
+One may keep a chosen set of primes and combine the rest into
+one extra generator per rational.
+
+\begin{cor}\label{compressed}
+Let \(\gamma_1,\ldots,\gamma_s\) be multiplicatively independent
+positive rationals, with
+\(\gamma_i\equiv1\bmod Q^{A_i}\) for integers \(Q\ge2,\ A_i\ge1\).
+Set
+\[
+  M_i=1+\sum_{l:\,e_l(\gamma_i)>0}\log(l\,e_l(\gamma_i)),\qquad
+  M=2+s+\max_i M_i .
+\]
+For any subset \(E\) of the union of their prime supports, let
+\(g_E\) be the order of the subgroup generated by \(E\) modulo \(Q\)
+and \(Y_i=\log\max(\{1\}\cup\{e_l(\gamma_i):l\notin E\})\).
+With an absolute constant,
+\[
+   \sum_i(\log A_i-Y_i)\le \log g_E+
+            O\big((s+\#E)\log M\big).                            \tag{8}
+\]
+In particular, take \(E\) to consist of the primes with
+\(e_l(\gamma_i)\ge\exp(\sqrt{M_i\log M})\) for at least one \(i\).
+Then
+\[
+   \sum_i\log A_i\le \log g_E+
+            O\left(s\log M+\sum_i\sqrt{M_i\log M}\right).          \tag{9}
+\]
+\end{cor}
+
+\begin{proof}
+Use the primes of \(E\) as generators. For each \(i\) include
+the rational remaining after removing all those primes from
+\(\gamma_i\), omitting ones. Each remaining rational has logarithmic
+height at most \(M_i\exp(Y_i)\), by summing \(e_l(\gamma_i)\log l\).
+Its residue modulo \(Q\) lies in the subgroup generated by \(E\)
+since \(\gamma_i\equiv1\bmod Q\).
+Keep a maximal independent subset \(\alpha_1,\ldots,\alpha_k\).
+Then \(k\le s+\#E\) and
+\(\sum_{j=1}^k\log h_j\le k\log M+\sum_i Y_i\).
+
+Take a nonzero \(k\)-row minor of the valuation matrix of these
+generators and let \(d\) be its absolute determinant. Cramer's rule
+expresses each \(\gamma_i^d\) as \(\alpha^{b_i}\), since the columns
+span all original valuation vectors over \(\Q\) and all numbers are
+positive. The \(b_i\) are independent and their entries are at most
+\(k!\exp(kM)\) in absolute value. Raising to \(d\) preserves the
+congruences. In Theorem~\ref{main} we have \(g\le g_E\) and
+\(\log m=O(\log M)\) uniformly since \(P\ge\log2\),
+\(\log(P+1)\le P\), and \(k,\log B\) are polynomially bounded in
+\(M\). Taking logarithms of (1) gives (8). For (9) use
+\(Y_i\le\sqrt{M_i\log M}\) and
+\(\#E\le\sum_i\sqrt{M_i/\log M}\).
+\end{proof}
+
+\section*{Scope of verification}
+This paper was prepared with AI assistance.
+\texttt{CentralSection.lean} proves the autocorrelation inequality in
+Section 4. \texttt{GraphOrderProduct.lean} verifies the scalar rank
+estimate by matrix factorization, together with the arithmetic
+inequalities for the local estimates and final comparison.
+\texttt{DeterminantApproximation.lean} proves divisibility of a
+determinant from the rank of an approximation over a field.
+The script \texttt{simultaneous\_order\_product.py} tests finite
+cases of the local power series, the scalar rank bound and exact
+determinant valuations. The graph argument, choice of lattice and
+limiting estimates are written proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{NG}
+D.~Niedbala Giraudin,
+\href{https://hexagonmath.org/pdf/2610.00708v2\#page=1}
+{\emph{A closed-form bound for linear forms in three $p$-adic
+logarithms of rational numbers}}, 2026, Theorem 1.
+\end{thebibliography}
+\end{document}

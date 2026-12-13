@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A stop-loss estimate for effective radical bounds},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} EFFECTIVE RADICAL BOUNDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00B \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tbl}[1]{\texttt{#1}}
+\newcommand{\src}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\heading{A stop-loss estimate for effective radical bounds}
+
+\begin{abstract}
+We separate two directional losses in the rational digit probes of OpenAI's proof of \(abc\). Increasing a single degree allowance leaves all labels and factors unchanged. A finite recursion for the expected excess of a geometric sum above a threshold gives a logarithmic radical deficit of \(3.27/(\log s+2.568)+42/s\) for Witt length \(s\). The corresponding infimum for the leading coefficient in the continuous quadratic model is \(3.94001753\ldots\). Keeping track of repeated factors gives a further gain for a summand of bounded radical opposite \(1\).
+\end{abstract}
+
+\section{An effective inequality}
+
+All logarithms are natural. Let \(a+b=c\) with \(1\le a\le b\) coprime integers. Put \(A=\log a\), \(H=\log c\), \(R=\log\rad(abc)\), and let
+\[
+  U=\sum_{n\in(a,b,c)}\bigl(2\log\rad(n)-\log n\bigr)_+,
+  \qquad x_+=\max(0,x).
+\]
+Here \(\rad\) takes the product of distinct prime divisors. Each summand defining \(U\) is at most the log mass of the primes occurring to the first power in \(n\), since \(2-e\le0\) for \(e\ge2\).
+
+We use the revised digit parameters from companion note 00C, which adapts the
+\src{Effective/Params}{10}{Params} in OpenAI's proof.
+With \(s\ge 10^{10}\), a power of two \(k\), and positive integers \(q,T\), assume
+\begin{equation}\label{parameters}
+\begin{aligned}
+ \log k&\ge110000000(s^{59}+s^{58}), & X&=H^{1/1000}\ge\exp(k^7),\\
+ H^3&\le q\le H^4, & T&=k^6q/(12000s).
+\end{aligned}
+\end{equation}
+One may take \(q=12000s\lceil H^3\rceil\). The digit and transport estimates of 00C are independent of the counting argument here.
+
+\begin{theorem}\label{main}
+Suppose \eqref{parameters} holds and \(0<\eps\le1/8\), \(\eps(\log s+2.568)\ge1\). Then
+\begin{equation}\label{weighted}
+ R>
+ \left(1-3.182\eps-\frac{42}s\right)H
+   -0.088\eps A+1.09\eps U .
+\end{equation}
+In particular \(R>(1-3.27\eps-42/s)H\).
+\end{theorem}
+
+All finite decimal coefficients in the proof denote exact rational numbers. The specialization \(\eps=1/(\log s+2.568)\) is admissible. For instance \(50\le\log s\) suffices for deficit \(1/16\) uniformly. The leading coefficient changes when the large summand has a small radical.
+
+\newpage
+\begin{cor}\label{smooth}
+If \(a=1\), \(\log\rad(b)\le100\), then \(R>(1-\eta)H\) whenever
+\[
+  (2.092+2.18\eta)\eps+43/s\le\eta .
+\]
+In particular \(33.4\le\log s\) suffices for \(\eta=1/16\). This applies to
+\(b=169\cdot 841^j\) for every nonnegative integer \(j\) meeting the height requirement.
+\end{cor}
+\begin{proof}
+Write \(B_0=\log\rad(b)\). The last summand in \(U\) gives \(U\ge2R-2B_0-H\). Substituting it into \eqref{weighted} gives
+\[
+ (1-2.18\eps)R>(1-4.272\eps-42/s)H-2.18\eps B_0.
+\]
+Use \(2.18\eps B_0\le100\le H/s\), and divide by \(1-2.18\eps>0\).
+For the numerical assertion take \(\eps=1/35.968\). The leading part consumes
+\((2.092+2.18/16)/35.968=2.22825/35.968\) of the available \(1/16\).
+Finally \(\rad(169\cdot841^j)\) divides \(13\cdot29=377\).
+\end{proof}
+
+\section{The directional count}
+
+Here and below we use the Witt-vector and probe constructions in
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC}{OpenAI's formalization, revision \texttt{0a7d702}}.
+The linked statements specify the inputs we use. We give the changes to the estimates explicitly.
+
+Let \(p\) be prime and \(P=p^{s-1}\). Give the slots \(j=0,\dots,s-1\) of
+each of two Witt vectors \(\mathsf X,\mathsf Y\) weight \(p^j\) and energy \(jp^j\).
+Fix a field of characteristic \(p\) and three Witt-linear changes of coordinates.
+Set \(\theta=\eps/2\), \(D=(T-2)P\), \(E=\theta D\). In this section it suffices to have \(s\ge10^4\), \(T\ge s^3+2\), \(0<\theta\le1/16\) and \(\theta(\log s+2.568)\ge1/2\).
+
+\begin{lem}\label{count}
+There exists a nonzero polynomial homogeneous of weight \(D\) with the following properties in each of the three coordinate systems. Every monomial has \(\mathsf X\)-weight at least
+\((1/2-1.001\theta)D\). After putting \(\mathsf X=G^e\), every monomial has exponent of \(G_0\) at least
+\(\bigl((e-1)/2-1.09\theta e\bigr)D\) for each integer \(e\ge1\).
+\end{lem}
+
+\begin{proof}
+Fix an energy cutoff and consider all weight-\(D\) monomials below it.
+The two base slots have energy zero. A choice of exponents for the positive slots, called the tail, of total weight \(W\) thus gives at least \(D-W\) monomials. Negative terms on this lower bound are harmless. Energy is preserved as an upper bound by the substitutions, and \(\mathsf X\)-weight lower bounds multiply by \(e\) after taking \(e\)-th powers. These are the filtration facts in
+\src{Count/Recipe}{24}{Count.Recipe}.
+
+\newpage
+Let \(W_X\) be the first-vector weight of a tail after substitution and set
+\(x=W_X-D/2\). For \(e=1\) kill all terms below the first-vector threshold.
+For \(e\ge2\) it suffices to kill terms passing that threshold after scaling by \(e\), but failing the bound on \(G_0\). For each fixed tail the two base exponents \(i,j\) satisfy
+\(i+ej=\mathrm{constant}\), by the reweighted homogeneity of the substitution.
+Thus the admissible \(i\) are spaced by at least \(e\). The interval of bad \(i\) has length at most \((x-0.089eE)_+\).
+Since \(E\ge10^4\), the number of tests in one direction is bounded by
+\begin{equation}\label{tests}
+ (-x-E)_+
+       +\sum_{e\ge2}(x/e-0.088E)_+.
+\end{equation}
+The change in constants absorbs the integer endpoints, including the first-vector tests. The proof of this spacing in \tbl{StrideCodes.lean} uses the ticket
+\(1+\lfloor(\lfloor b_e\rfloor-i)/e\rfloor\) for the threshold
+\(b_e=((e-1)/2-1.09\theta e)D\).
+
+We choose the energy cutoff using a geometric tilt. Give each tail mass
+\(\exp(-\mathrm{energy}/Z)\) on the box where each positive exponent is at most \(sD\), with
+\[
+  h=\sum_{j=1}^{s-1}1/j,\qquad
+  Z=\frac{D/2-2E}{h},\qquad
+  M=\sum_{j=1}^{s-1}\frac{p^j}{\exp(jp^j/Z)-1}.
+\]
+Write \(\ang{\cdot}\) for the normalized weighted average. There are finitely many nonzero summands of \eqref{tests} across this box. We have
+\[
+ Z\le E,\qquad D/2-2E-E/10^4\le M\le D/2-2E .
+\]
+Indeed \(h\ge\log s+0.568\) as proved below, so \(\theta(h+2)\ge1/2\), giving \(Z\le E\). Use \(z^{-1}-1\le(e^z-1)^{-1}\le z^{-1}\), and
+\(\sum_{j=1}^{s-1}p^j\le sP\le E/10^4\).
+The last comparison uses \(T-2\ge s^3\) and \(\theta s\ge100\), since \(s/(\log s+2.568)\) is at least \(200\) and increases for \(s\ge10^4\). It also gives \(E\ge10^4\) as used above.
+
+The key estimate is a bound for the mean excess of \(W_X\) above a threshold \(B\), sometimes called a stop loss. For every real \(B\) we claim
+\begin{equation}\label{call}
+   \ang{(W_X-B)_+}\le(s-1) Z\exp(-B/Z).
+\end{equation}
+It depends on the consecutive energy-to-weight ratios \(1,2,\ldots,s-1\).
+We prove it directly on the finite box.
+
+Condition on all coordinates except the exponent in slot \(j\) in the first vector. Its unnormalized masses are \(q^n\) for \(0\le n\le sD\), with \(w=p^j\) and \(q=\exp(-jw/Z)\).
+If \(F\) is nondecreasing and
+\[
+   (1-q) f(u)+q F(u+w)\le F(u) \qquad(u\in\mathbb R),
+\]
+the average of \(f(u+nw)\) under these masses is at most \(F(u)\). Indeed the sum after multiplication by \(1-q\) telescopes to at most
+\(F(u)-q^{sD+1} F(u+(sD+1)w)\le(1-q^{sD+1})F(u)\).
+\newpage
+For slot \(1\), start with \(f(u)=u_+\) and use
+\[
+  F(u)=u_+ + Z\exp(\min(u,0)/Z)\le Z\exp(u/Z).
+\]
+For \(u<0\) the displayed upper bound on \(F(u+w)\) proves the recursion, while for \(u\ge0\) the required inequality is \(q(Z+w)\le Z\).
+Both follow from \(\exp(v)\ge1+v\).
+
+For slot \(j\ge2\) take \(f(u)=(j-1)Z\exp(u/Z)\) and \(F(u)=jZ\exp(u/Z)\).
+Writing \(z=w/Z\), the recursion reduces to
+\[
+    j-(j-1)e^{-z}\le \exp\bigl((j-1)z\bigr),
+\]
+again immediate by the tangent bound, now on both exponentials.
+Eliminating the coordinates in order, starting with the argument \(W_X-B\) and ending at \(-B\), proves \eqref{call}.
+
+We also need the mean to be close to the unbounded geometric mean. Write \(V=W_X\), let \(N\) be one positive exponent on that side and
+\(\mu=(\exp(jp^j/Z)-1)^{-1}\).
+Shifting the truncated geometric sum by one index gives
+\[
+  \ang{(N-\mu)f(V)}
+  \le \mu\,\ang{(N+1)(f(V+w)-f(V))}
+\]
+whenever the omitted upper endpoint has \(f(V+w)\ge0\).
+Use \(f=1\) for the upper mean bound, then \(f(V)=V-sD\).
+The endpoint condition follows from \(w\ge1\). Multiplying by \(w\) and summing gives
+\[
+ \ang{V}\le M,\qquad
+ \ang{(V-M)(V-sD)}
+   \le \sum w^2\mu(1+\mu)\le 6Z^2.
+\]
+For the last estimate, \(2\sinh(y/2)\ge y\) gives the upper bound
+\(Z^2\sum j^{-2}\le2Z^2\), more than sufficient. The formal proof uses
+\src{Count/Tilt}{178}{Tilt.stein} and
+\src{Count/Concentration}{164}{variance\_upper}.
+Discarding \(\ang{(V-M)^2}\) and using \(sD-M\ge9999D\) now gives
+\[
+  \ang{V}\ge M-\frac{6Z^2}{sD-M}\ge D/2-2E-E/1000 .
+\]
+
+To evaluate \eqref{call}, the elementary margin \(h\ge\log s+0.568\) suffices.
+The sequence \(H_n-\log(n+1)\), with \(H_n=\sum_{j=1}^n1/j\), increases by \(\log(1+t)\le t\).
+At \(n=63\) the claim follows from the exact sum and \(\log2<0.693147181\).
+Hence \(s e^{-h}\le0.568\).
+\newpage
+Use \((-u)_+=u_+-u\) at \(u=x+E\). Since \(D/2-E=Zh+E\), \(Z\le E\) and \(0.568e^{-1}\le0.210\), the first term of \eqref{tests} costs
+\[
+ \ang{(-x-E)_+}\le 0.210 E+1.001E=1.211E.
+\]
+For \(e\ge2\), use \(B=Zh+2E+0.088 e E\) in \eqref{call}. Thus
+\[
+ \ang{(x/e-0.088 E)_+}\le
+        \frac{0.077 E}e\left(\frac{229}{250}\right)^e,
+\]
+because \(0.568\exp(-2)\le0.077\) and \(\exp(-0.088)\le229/250\).
+At \(r=229/250\) the convergent sum is
+\(\sum_{e\ge2}r^e/e=-\log(1-r)-r\le1.564\).
+For instance \(\exp(2.48)\ge 2.718^2(1+0.12+0.12^2/2)^4\ge(1-r)^{-1}\).
+Thus the cost in each direction is at most \(1.332 E\), and
+\[
+   3\cdot1.332 E<4E\le D-2M\le D-\ang{W}.
+\]
+The two vectors have identical mean weight in the box. A decreasing exponential is a positive combination of initial-segment indicators on a finite set. Thus some energy cutoff has positive total margin.
+One may cap the cutoff at \(sD\) since higher energies force \(W>D\).
+The resulting tails all lie in the box. Exact homogeneity and linear algebra give the required nonzero polynomial by
+\src{Count/Main}{89}{Count.solve}.
+\end{proof}
+
+\section{From the auxiliary polynomial to the rational probe}
+
+The line argument prescribes a pair of Witt vectors as target. Its second base slot must be nonzero, and the base ratio must avoid the three distinguished directions. We use invertible changes of coordinates, as in
+\src{Effective/Line/Statement}{11}{Line.Nonvanishing}.
+
+\begin{lem}\label{signed}
+For all sufficiently large \(p\), over a perfect field of characteristic \(p\), there is a polynomial of weight at most \(TP\) nonzero at the target. In each direction the first-vector weight and the \(G_0\)-exponent after the power substitution are bounded below respectively by
+\[
+ (1/2-\alpha/4)TP-LP,\qquad
+ ((e-1)/2-\alpha e)TP-esLP\quad(1\le e<p),
+\]
+where \(\alpha=4.008\theta\) and \(L=6-2.918\theta(T-2)/s\).
+\end{lem}
+
+\newpage
+\begin{proof}
+Use the signed order loss in
+\src{Vanishing/Bounds}{137}{WithLoss} at nominal degree \(D\).
+Lemma~\ref{count} permits the initial loss \(-2.918\theta D/s\), as
+\(4.008-2.918=1.09\) and \(1.002-2.918/s\ge1.001\).
+Raising the nominal degree to \(TP\) costs \(P\).
+The homogeneous span construction and specialization at a nonzero base
+cost a further \(P\) before scaling by \(p^n\).
+The loss appears linearly in the product and differentiation rules, so its initial sign is immaterial.
+The local \tbl{SignedSpecialize.lean} proves this version of
+\src{Effective/Line/Specialization}{103}{exists\_base} and
+\src{Effective/Line/Specialization}{133}{nonvanishing\_of\_base}.
+Restoring the degree via
+\src{Effective/Line/DegreeRestoration}{100}{descend}
+adds at most \(4P\). This gives \(LP\).
+\end{proof}
+
+Set
+\[
+  \rho=s^{-2},\quad \tau=s^{-1},\quad J=\lfloor\rho T\rfloor,\quad
+  w=0.501\eps+2\tau,\qquad d=0.2725\eps+2\tau .
+\]
+The two inequalities required in the residual substitution are
+\begin{equation}\label{basewt}
+ \alpha T+s(L+\rho T)\le 2dT,\qquad \alpha T/4+L\le wT.
+\end{equation}
+Indeed, the left side of the first is \(1.09\theta T+5.836\theta+6s+\tau T\), and \(6s\le\tau T\).
+In particular \(d<w\). The first inequality reserves enough copies of each factor to achieve multiplicity
+\[
+ Q_e=\left\lfloor T\left(\frac{e-1}{2}-2de\right)\right\rfloor_+,
+\]
+where the floor is truncated at zero. Translation through a jet of order \(\rho TP\) incurs the loss \(es\rho TP\) in the \(e\)-th direction. This is precisely the extraction condition of
+\src{Residual/Extract}{70}{Residual.extract}.
+The second inequality governs the degree of the residual polynomial after substitution. We explain how to use \(w\) for that degree while retaining the smaller \(d\) in \(Q_e\).
+
+Represent each \(n=a,b,c\) as \(\prod_{e\le M_0} g_{n,e}^e\) by grouping prime powers with cutoff \(M_0=\lceil 3/\tau\rceil\).
+The grouping of \src{Rational/ProbesGrouping}{18}{ProbesGrouping} gives
+\[
+  \sum_e\log g_{n,e}\le\log\rad(n)+\tfrac{\tau}3\log n .
+\]
+Apply the digit encoding of
+\src{Rational/ProbesRecord}{70}{exists\_record} with step \(h=H/k\).
+The grouped bases are evaluations of integral polynomials \(g_{n,e}(z)\)
+of degrees at most \(n_e\) at a digit vector \(z\). Write \(k_n=\sum_e e n_e\), using the degrees for the specified entry, and \(K=\max_n k_n\). Then
+\(k_n h\le\log n+\tau H\) and \(Kh\le(1+\tau)H\).
+
+\newpage
+For the digit encoder alone one may take its auxiliary scale
+\(\lceil\exp(40s^2)\rceil\). Its tenth power is at most \(\exp(410s^2)\le k\),
+so the digit overhead and axis bounds hold without increasing the actual Witt length.
+
+\begin{lem}\label{pad}
+For a first entry of degree \(k_a\) define
+\(\mu(K,x)=(1/2+x)K+(1/2-x)k_a\).
+Put
+\[
+ K'=K+\left\lceil\frac{(K-k_a)(w-d)}{1/2+d}\right\rceil .
+\]
+Then \(K\le K'\le2K\) and
+\(\mu(K,w)\le\mu(K',d)\le\mu(K,w)+1\).
+\end{lem}
+\begin{proof}
+The fraction lies in \([0,K]\) since \(0\le d\le w\le1/2\).
+Multiplication of the rounding error by \(1/2+d\) costs at most one.
+\end{proof}
+
+The digit factors and individual degree bounds are unchanged.
+In particular the correction to the global allowance does not affect \(Q_e\).
+In \src{Rational/ResidualBounds}{91}{deg\_rep}, the first-block degree bound before multiplication by \(P\) is
+\(\mu(K,w)T-\sum_e Q_e n_e\), while the other blocks have \(K\) in place of \(\mu(K,w)\).
+Lemma~\ref{pad} makes both bounds fit the probe with parameters \(K',d\).
+The agreement and energy arguments concern the same polynomials. Thus
+\src{Rational/Split}{126}{splitLemma} supplies the certificates at the target and its cheap replacements. This transfer, with the two budgets in \eqref{basewt}, is \tbl{Wide.certify}.
+
+\section{Divisibility and saving}
+
+For the first block, the logarithm of each nonzero matrix entry divided by \(T\), taking absolute values, is at most
+\begin{equation}\label{first}
+  \frac{H+A}{2}+w(H-A)+4\tau H .
+\end{equation}
+Indeed, \src{Rational/ProbesBounds}{101}{abs\_S\_le} gives
+\((h+3)(\mu(K',d)+2)\).
+The contribution \(\mu(K,w)h\) is bounded by the first two terms of \eqref{first} plus \(\tau H\).
+The remaining \(3h+3\mu(K',d)+6\) is at most \(3\tau H\) since
+\(100\le\tau k,\tau h\) and \(K'h\le2(1+\tau)H\).
+The latter bound also gives the uniform cost \(3H\) in the other blocks.
+
+Write \(r_n=\log\rad(n)\), \(\ell_n=\log n\), and \(b_0=0.545\eps\).
+After paying \(2J\) copies for separation of Taylor coordinates and another \(J\) for the derivatives, a common divisor in block \(n\) is
+\[
+  D_n=\prod_e g_{n,e}^{(Q_e-3J)_+}.
+\]
+\newpage
+\begin{lem}\label{div}
+Each block satisfies
+\[
+  \frac{\log D_n}T
+  \ge \frac{\ell_n-r_n}{2}
+        -\left(b_0+\frac{31}6\tau\right)\ell_n
+        +b_0(2r_n-\ell_n)_+ .
+\]
+\end{lem}
+\begin{proof}
+Since \(3J+1\le\tau T\), the multiplicity divided by \(T\) is at least
+\((e-1)/2-(b_0+5\tau)e\).
+Multiplying by the log bases and summing proves the bound without its final term.
+For \(e\ge2\) use \(e\le2(e-1)\) to obtain the alternate lower bound
+\((1/2-2b_0)(e-1)-5\tau e\).
+It also holds at \(e=1\) by nonnegativity. The grouping estimate, now with coefficient \(0\le1/2-2b_0\le1/2\), gives the previous bound plus \(b_0(2r_n-\ell_n)\).
+Taking the better bound proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose \eqref{weighted} fails. The three divisors are pairwise coprime. Summing Lemma~\ref{div} and inserting the bound on \(R\) gives
+\[
+ \sum_n\frac{\log D_n}{T}
+ \ge \frac{H+A}{2}+w(H-A)+4\tau H+\frac Hs.
+\]
+For the algebra, write \(B=\log b\) and use \(H-B\le\log 2\le\tau H\), \(B\le H\), \(A\le H\).
+The leading \(\eps\)-loss in the doubled inequality is
+\[
+  1.002\eps(H-A)+1.09\eps(A+2H)
+      =3.182\eps H+0.088\eps A .
+\]
+The remaining terms are bounded by \(40\tau H\), obtained from
+\(1+8+4(1-x)+(31/3)(2+x)\le40\) at \(x=A/H\).
+Together with \eqref{first} this is the required saving \(TH/s\).
+
+For clarity, the one-target argument uses the digit vector at the target, together with a cheap label congruent to it modulo \(\ell^s\) for each auxiliary prime
+\(H^{50}\le\ell\le H^{100}\). Use
+\src{Effective/Rational/Replacement}{171}{replace\_label}
+and \src{Effective/Rational/Replacement}{218}{probe\_mod}.
+The coordinate bounds are \(\exp(2H/k)\) and \(\exp(X^5)\), respectively.
+The changed allowance still satisfies \(K'+3\le k^2\) by
+\src{Rational/ProbesCodes}{49}{rough\_product}. Hence the row and column logarithms are at most \(X^5\), the log aspect ratio is at most \(k^6\), and the cheap matrix cost is at most \(3TX^{995}\).
+These estimates and disjoint row supports are verified in \tbl{WideTarget.lean}.
+The construction is therefore an input to
+the revised form of \src{Effective/Rational/Deduction}{31}{from\_integers}
+in \texttt{DigitTransport.Rational.Deduction}. The resulting example contradicts
+the revised \texttt{one\_target} of note 00C, corresponding to
+\src{Effective/OneTarget}{11}{one\_target}.
+\end{proof}
+
+\newpage
+\section{The limit of the quadratic counting argument}
+
+We isolate the optimization problem responsible for the leading coefficient.
+Normalize the count by \(E=D/(2\log s)\), and put \(x=(W_X-D/2)/E\).
+For a first-vector loss \(a_0E\) and a base-exponent loss \(b_0'eE\), \(b_0'>a_0\),
+the continuous upper bound on the test count divided by \(E\) is
+\[
+  \Phi(x)=(-x-a_0)_++\sum_{e\ge2}\bigl(x/e-(b_0'-a_0)\bigr)_+.
+\]
+We take \(a_0>0\). The function is the maximum of \(0\), \(-x-a_0\) and
+the lines \(h_j x-(j-1)(b_0'-a_0)\), \(j\ge2\), where \(h_j=\sum_{e=2}^j 1/e\).
+A single quadratic
+\(Q(x)=(x-z)^2/(4u)+v\), \(u>0\), majorizes it exactly when
+\begin{equation}\label{pieces}
+ v\ge0,\quad a_0\ge u-z-v,\quad
+ (j-1)(b_0'-a_0)\ge u h_j^2+z h_j-v\quad(j\ge2).
+\end{equation}
+This follows by completing the square against each line.
+
+For a centered displacement of \(-m\) and variance allowance \(V\) on this scale,
+three times the mean of \(Q\) must fit within \(2m\) in the closure of the counting criterion. Equivalently
+\begin{equation}\label{margin}
+ 3\bigl(4uv+V+(m+z)^2\bigr)\le8um .
+\end{equation}
+The linear energy profile in the untruncated geometric model has \(V\to\pi^2/6\).
+Indeed \(Z/E\to1\) when the mean is \(D/2-O(E)\),
+and the \(j\)-th summand of the variance divided by \(Z^2\)
+tends to \(1/j^2\) and is bounded above by it. This uses
+\(D\ge s^3p^{s-1}\), which makes \(jp^j/Z\) uniformly small.
+At \(A/H=1\) and \(U=0\) the leading loss in the arithmetic transfer, in units of \(1/\log s\), is \(3b_0'\).
+
+\begin{theorem}\label{opt}
+For \(V=\pi^2/6\) the exact minimum of \(3b_0'\) subject to
+\eqref{pieces} and \eqref{margin} lies strictly between
+\(3.94001753\) and \(3.94001754\).
+The same lower bound holds for a single quadratic controlling the mean of three test profiles with different pairs of losses, with \(3b_0'\) replaced by the sum of the three base losses.
+\end{theorem}
+\begin{proof}
+Put \(B_j=3(1-h_j/(j-1))/8\) and
+\(A_j=1/3+(h_j^2+2h_j/3)/(j-1)\).
+Completing the square in \(m\) in \eqref{margin} yields
+\[
+ z\le2u/3-3V/(8u)-3v/2 .
+\]
+\newpage
+Substitution into \eqref{pieces} gives, for every \(j\ge2\),
+\[
+ b_0'\ge A_j u+B_j V/u
+          +\left(\frac12-\frac{1+3h_j/2}{j-1}\right)v .
+\]
+At \(j=10,11\) the coefficient of \(v\) is positive. Write
+\[
+  t=\sqrt{\frac{B_{11}-B_{10}}{A_{10}-A_{11}}\,V}
+    =\sqrt{\frac{320072445}{945567361}\,V}.
+\]
+The two functions \(A_j u+B_j V/u\) coincide at \(u=t\).
+Their derivatives there have opposite signs, positive for \(j=10\) and negative for \(j=11\), by direct substitution of
+\(h_{10}=4861/2520\), \(h_{11}=55991/27720\).
+Convexity proves the lower bound \(b_0'\ge A_{10}t+B_{10}V/t\).
+
+For equality take
+\[
+  r=\frac{376549681}{853526520},\qquad
+  g=\frac{272172251}{853526520},\qquad
+  u=t,\quad z=-rt,\quad m=(4/3+r)t,\quad v=0.
+\]
+Set \(a_0=(1+r)t\), \(b_0'=(1+r+g)t\). Equation \eqref{margin} holds with equality.
+It remains to show
+\(h_j^2\le r h_j+g(j-1)\) for every \(j\ge2\).
+Check \(2\le j\le10\) directly. At \(j=10\) there is equality here and in
+\(2h_j-r+1/(j+1)\le g(j+1)\).
+The latter inequality persists since its left side increases by
+\(1/(j+1)+1/(j+2)<g\).
+Dividing by \(j+1\) proves the step for the former inequality. Hence both \(10\) and \(11\) are active.
+The exact coefficient is
+\[
+    3\,\frac{125187371}{71127210}
+       \sqrt{\frac{320072445}{945567361}\,\frac{\pi^2}{6}} .
+\]
+For different directional losses, convexity of \(\Phi\) in its two parameters bounds the profile at their arithmetic mean by the mean profile. Thus the same lower bound applies.
+\end{proof}
+
+\paragraph{Scope.}
+Theorem~\ref{opt} concerns the continuous upper estimate on tests and its quadratic majorants. Theorem~\ref{main} escapes this bound by controlling the individual positive parts.
+No assertion is made that the maximizing distribution of entry sizes and prime valuations is realized by a sequence of integer triples.
+
+\paragraph{Verification.}
+\begingroup\raggedright\small
+AI assistants contributed to the proofs, experiments and writing. The finite proof uses \tbl{GeometricBox}, \tbl{GeometricRates}, \tbl{GeometricBudget}, \tbl{StrideCodes}, \tbl{SignedCount}, \tbl{SignedLine} and \tbl{SignedSpecialize}, followed by \tbl{SharpScale}, \tbl{WideForm}, \tbl{WideCert}, \tbl{WideProbe}, \tbl{WideTarget}, \tbl{WideSigned} and \tbl{Confirmed}. The numerical optimization of \eqref{pieces}--\eqref{margin}, including the rational certificate and the interval for the minimum, is \tbl{QuadraticEnvelope.lean}. The limiting geometric calculation and the extension by convexity are given here on paper.
+\par\endgroup
+\end{document}

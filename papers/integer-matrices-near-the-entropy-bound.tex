@@ -1,0 +1,1267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Integer matrices near the entropy bound},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RANK APPROXIMATION OVER THE RATIONALS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00K \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\heading{Integer matrices near the entropy bound}
+\begin{abstract}
+How closely can an integer matrix of determinant one be approximated,
+entry by entry, by a rational matrix of smaller rank?
+We approach the logarithmic determinant bound with total error
+\(O_{a,b}(N^{-3/2})\) along sequences of dimensions \(N\) with
+any fixed rational ratio \(N/d=b/a>112/5\). The construction combines
+two flat orthogonal bases, paths of two consecutive lengths and
+integer shears that redistribute their contributions.
+Conversely, an error \(o(N^{-1})\) forces exact orthogonality
+equations for the signs. At rank \(N/2\) and entry error \(N^{-8}\)
+we determine the minimum possible largest entry of a nonsingular
+integer matrix for infinitely many dimensions. It is
+\(N^7/2+1\) for \(N=2,18\) and \(2q^4\) with \(q\) any odd prime power.
+\end{abstract}
+
+\section{Sharpness over the rationals at every rational ratio}
+\label{sch:frac}
+\begingroup
+\newcommand{\schT}{^{\mathsf T}}
+\newcommand{\schE}{\mathcal E}
+\newcommand{\schop}{\mathrm{op}}
+\newcommand{\schI}{\mathbf 1}
+\newcommand{\schU}{\mathcal U}
+
+\begin{theorem}\label{sch:frac-main}
+Let $k=b/a>112/5$ be rational with $a,b$ positive integers.
+For a sequence of positive integers $d\to\infty$ with $N=kd$
+integral there are $X\in\mathrm{SL}_N(\mathbb Z)$ and
+$Y\in\operatorname{Mat}_N(\mathbb Q)$ of rank $d$, together with
+$H>0$ and $0<\zeta\le1$, satisfying
+\[
+  \zeta H=16\log N,\qquad
+  \|X\|_{\max}\le e^{10H},\qquad \|X-Y\|_{\max}\le N^{-8}.
+\]
+For $\schE(N,d)=N\log N-d\log d-(N-d)\log(N-d)$ the total slack is
+\begin{equation}\label{sch:frac-slack}
+ 0\le d(10+\zeta/2)H+\tfrac12\schE(N,d)
+                    -\tfrac{15}{32}N\zeta H=O_{a,b}(d^{-3/2}).
+\end{equation}
+Along this sequence $\zeta\to320/(15k-16)$ and, after discarding
+finitely many terms,
+\[
+                 k>\frac{16}{15}\left(1+\frac{20}{\zeta}\right).
+\]
+At every finite place one can approximate $X$ by zero with error at
+most one.
+\end{theorem}
+
+The ratio $N/d$ is exact at each dimension in the sequence. A path
+with $q$ matrix factors typically has a leading block of size $Z^q$
+and an approximation error of size $1/Z$. If we mix lengths $q$
+and $q+1$ without changing the factors, one type of leading block
+is too large by a power of $Z$. We construct integral shears that
+redistribute this power between adjacent paths while changing the
+inverse of each factor by a small relative error. A second use of
+shears controls which matrix entries receive the leading terms.
+
+\subsection{Dimensions and two scales}
+
+Set $c=b-a=qa+r$ with $0\le r<a$. Thus $q\ge21$ and
+$\theta=r/a$ satisfies $q+\theta=c/a$. Choose a power of two
+$m\ge4$ with a real Hadamard matrix of order $M=mb$, then take
+$h\to\infty$ through powers of two with real Hadamard matrices of
+orders $ah^2$ and $ch^2$. These choices follow from
+\href{https://documents.uow.edu.au/~jennie/WEB/WEBSUNDRY/51_On_the_existence_of_Hadamard_matrices.pdf}{J.~Seberry Wallis,
+\emph{On the Existence of Hadamard Matrices} (1976), Theorem~11}, applied separately to the three fixed odd
+parts. We call an orthogonal matrix of order $n$ flat if every
+entry has modulus $1/\sqrt n$. Dividing a Hadamard matrix by
+$\sqrt n$ gives such a matrix.
+
+Define
+\[
+ D=mac h^2,\qquad N=MD,\qquad d=maD,\qquad
+ \sigma=\sqrt a\,h,\qquad \lambda=\sqrt c\,h .
+\]
+Then $M\sigma=\sqrt{Nb/c}$ and $M\lambda=\sqrt{Nb/a}$. Take
+\begin{align*}
+ Z_0&=\frac{N^8}{M\sigma},&
+ S_0&=\frac{Z_0}{M\sigma}=mcM^6D^7,\\
+ S_0&\le S\le 2S_0,\quad S\in\mathbb Z,&
+ Z&=M\sigma S .
+\end{align*}
+In particular $Z\asymp D^{15/2}$ and $S\asymp D^7$. All implied
+constants may depend on $a,b$ and the single fixed choice of $m$,
+uniformly for integers $S$ in this interval. We will choose $S$
+at the end. We work throughout at sufficiently
+large $D$. For matrices we write $O(v)$ for an operator norm bound
+$O(v)$ with the Euclidean norms. Put
+\[
+                         \Delta=D^{-41/16}.
+\]
+
+We use $m$ chains, each made up of $a$ paths. Set
+\[
+ n_i=\lfloor i\theta+1/2\rfloor,\quad p_i=i\theta-n_i\quad(0\le i\le a),
+ \qquad
+ \beta_i=n_i-n_{i-1},\quad q_i=q+\beta_i\quad(1\le i\le a).
+\]
+Exactly $r$ paths are long, meaning $\beta_i=1$. The rest have
+$\beta_i=0$. In particular
+\begin{equation}\label{sch:frac-prefix}
+ p_0=p_a=0,\qquad |p_i|\le\tfrac12,\qquad
+ p_i-p_{i-1}=\theta-\beta_i,\qquad \sum_{i=1}^a q_i=c.
+\end{equation}
+The small prefix discrepancies $p_i$ will keep the sizes of the
+integral shears within reach.
+
+\subsection{A rational completion with a shorter last layer}
+
+For a single chain take layers $0,\ldots,q$ of dimension $aD$ and
+a final layer $f$ of dimension $rD$ for the long paths. Omit $f$
+when $r=0$. The total dimension is $bD$. Let
+$\Gamma_j$ be integral matrices of determinant one, set
+$C_j=\Gamma_j^{-1}$ and take invertible integral matrices
+$A_1,\ldots,A_q$, all of order $aD$. Let $B$ be an integral
+$aD$-by-$rD$ matrix with $B\schT B=Z^2 I$. We impose
+\[
+   \Gamma_j\equiv I\bmod M,\qquad A_j\equiv0\bmod M,\qquad
+   B\equiv0\bmod M .
+\]
+Let $X^0$ be the inverse of the upper block bidiagonal matrix with
+diagonal $C_0,\ldots,C_q,I$ and superdiagonal $-A_1,\ldots,-A_q,-B$.
+It is integral of determinant one and congruent to $I$ modulo $M$.
+For $0\le l\le j\le q$ we have
+\[
+ X^0_{lj}=\Gamma_l A_{l+1}\Gamma_{l+1}\cdots A_j\Gamma_j,\qquad
+ X^0_{lf}=X^0_{lq}B,\qquad X^0_{ff}=I.
+\]
+At $l=j$ the first product is just $\Gamma_l$.
+
+\begin{lem}\label{sch:frac-complete}
+There is a rational matrix $Y^0$ of rank $aD$ agreeing with $X^0$
+on and above the block diagonal. Its first lower diagonal is
+$A_1^{-1},\ldots,A_q^{-1},B^+$, where $B^+=B\schT/Z^2$. Every
+block $t$ steps below the diagonal is a product of $t$ successive
+such inverse blocks, in descending order of layer, with the
+$t-1$ intermediate matrices $C_j$ inserted.
+\end{lem}
+\begin{proof}
+Put $R_0=I$, $R_j=A_1\Gamma_1\cdots A_j\Gamma_j$ and take
+$Y^0_{lj}=\Gamma_lR_l^{-1}R_j$ for all $0\le l,j\le q$. This has
+rank $aD$ by factorization and the invertibility of its $(0,0)$
+block. In the factorization append the column factor $R_qB$ and
+the row factor $B^+ R_q^{-1}$. These give $I$ at $(f,f)$ since
+$B^+ B=I$. They are rational since $Z^2=M^2ah^2S^2$ is integral.
+Cancelling adjacent factors proves all formulas, including
+$Y^0_{fj}=B^+C_qY^0_{qj}$.
+\end{proof}
+
+After taking the direct sum over the $m$ chains, view the matrices
+as $M$-by-$M$ arrays of blocks of order $D$. Conjugate both by
+$(H_M/\sqrt M)\otimes I_D$ for a Hadamard matrix $H_M$ of order $M$,
+to obtain $X,Y$. The sole denominator $M$ of the conjugation
+cancels for $X$ by the congruence to the identity.
+Thus $X\in\mathrm{SL}_N(\mathbb Z)$ and $Y$ is rational of rank $d$.
+\subsection{Two partitions of the matrix positions}
+
+Index the chains by $x$ in a field $K$ of order $m$. Use coordinates
+\[
+ (g,y,z,w)\in K\times(\mathbb Z/c)\times(\mathbb Z/a)
+                               \times\{1,\ldots,h^2\}
+\]
+on the $D$ positions. Split $K$ into two equally sized halves
+$K_0,K_1$ and fix a pairing between the halves. Choose flat matrices
+$F$ on $(z,w)$ and $G$ on $(y,w)$ of orders $ah^2$ and $ch^2$.
+We construct orthogonal matrices $W_{x,i,j}$ of order $D$ for
+$1\le i\le a$ and $1\le j\le q_i$. The order of multiplication below is
+increasing $j$ from left to right, so the largest $j$ acts first.
+
+Assign to the $c$ pairs $(i,j)$ distinct translations
+$\mu_{ij}\in\mathbb Z/c$. For each $i$ take $s_{ij}(x)=x$ at
+all steps if $q_i$ is odd. If $q_i$ is even, replace one of these
+maps by $x\mapsto\alpha x$ for a fixed $\alpha\in K\setminus\{0,1\}$.
+Then every $s_{ij}$ and also $s_i=\sum_{j=1}^{q_i}s_{ij}$ are
+permutations of $K$. Each $W_{x,i,j}$ adds $s_{ij}(x)$ to $g$
+and $\mu_{ij}$ to $y$. For the first $2\lfloor q_i/2\rfloor$
+steps it acts alternately by $F,F\schT$ on $(z,w)$, starting with
+$F$. If $q_i$ is odd, at $j=q_i$ let it act by $F$ when
+$g'=g+s_i(x)\in K_0$ and by $F\schT$ when $g'\in K_1$.
+Here $g$ is the input coordinate of this rightmost step.
+The choice depends only on the outer coordinate and preserves
+orthogonality.
+
+For an orthogonal matrix $U$ on one half of the $D$ positions put
+\[
+             \schU(U)=\begin{pmatrix}0&U\\-U\schT&0\end{pmatrix}
+\]
+using the fixed pairing of halves. Define
+\[
+ \mathcal R_i=\schU(U_i^{\mathrm{out}})\schU(U_i^{\mathrm{in}}),
+ \qquad V_{x,i}=\mathcal R_i W_{x,i,1}\cdots W_{x,i,q_i}.
+\]
+Inside a half, $U_i^{\mathrm{in}}$ acts by $F$ on $(z,w)$ for
+$q_i$ odd and by the identity for $q_i$ even. The matrix
+$U_i^{\mathrm{out}}$ translates $z$ by $i\bmod a$ and acts by $G$
+on $(y,w)$. Both leave all other coordinates unchanged.
+
+\begin{lem}\label{sch:frac-partitions}
+The supports of the $mc$ matrices $W_{x,i,j}$ partition the
+$D$-by-$D$ positions, and each nonzero entry has modulus $1/\sigma$.
+The $ma$ matrices $V_{x,i}$ also partition those positions by their
+supports, with nonzero entry modulus $1/\lambda$.
+\end{lem}
+\begin{proof}
+For $W$ the difference of the two $y$ coordinates specifies
+$(i,j)$ and the difference of the two $g$ coordinates then specifies
+$x$. All entries on the remaining coordinates are nonzero with the
+stated modulus.
+
+In the product of the $W$ matrices for a single path the paired
+$F,F\schT$ cancel. If $q_i$ is odd, the remaining $F$ or $F\schT$
+cancels up to sign under $\schU(U_i^{\mathrm{in}})$ because the
+product has outer output $g'$. This also swaps the halves.
+The second swap restores $g'$ and shifts $z$ by $i$ or $-i$
+according to the half of $g'$. For specified input and output,
+the difference of the $z$ coordinates now determines $i$ uniquely,
+then $g'-g=s_i(x)$ determines $x$. The remaining entries are those
+of $G$ or $G\schT$ up to signs and a translation of the input
+$y$, proving the second assertion.
+\end{proof}
+
+Fix $x$ and suppress it in the notation. For $1\le j\le q$ let
+$W_j$ be the direct sum of $W_{x,i,j}$ over paths. For the last
+partial step $B$, use the blocks $Z W_{x,i,q+1}$ on long paths,
+embedding their outputs in the corresponding paths of layer $q$.
+This has $B\schT B=Z^2I$ and is integral and divisible by $M$
+because $Z/\sigma=MS$. Put
+\[
+       P_0=I,\qquad P_j=W_1\cdots W_j\quad(1\le j\le q).
+\]
+For $j\le15$ every $P_j$ permutes the triples $(i,g,y)$ and
+acts by a common orthogonal matrix on $(z,w)$ independent of the
+triple. This follows from $q_i\ge21$ and the alternating choice of
+$F,F\schT$.
+
+\subsection{Inserting changes of coordinates}
+
+For $0\le j\le q$ choose matrices $L_j$ at the layers and for
+$1\le j\le q$ matrices $D_j$ on the steps. Define
+\[
+  \Gamma_j=P_j^{-1}L_jP_j,\qquad
+  A_j=ZP_{j-1}^{-1}D_j P_{j-1}W_j.
+\]
+We take all $L_j,D_j$ to be identities except in the three groups
+specified below. The advantage of these coordinates is the formula
+\begin{equation}\label{sch:frac-interval}
+ Z^{-(j-l)}X^0_{lj}
+       =P_l^{-1}L_l D_{l+1}L_{l+1}\cdots D_j L_j P_j
+                      \qquad(0\le l\le j\le q).
+\end{equation}
+We will preserve
+\begin{equation}\label{sch:frac-control}
+ D_j=I+O(\Delta),\qquad \|L_j^{\pm1}\|_{\schop}=O(D^{71/16}).
+\end{equation}
+In particular the $A_j$ are invertible for sufficiently large $D$.
+
+\subsubsection*{Implementing the two swaps}
+
+The two groups at layers $0,\ldots,5$ and $16,\ldots,21$ will
+implement $\bigoplus_i\schU(U_i^{\mathrm{out}})$ and
+$\bigoplus_i\schU(U_i^{\mathrm{in}})$ respectively, each with
+error $O(D^{-3})$. Both groups preserve every path. The intervening
+layers $6,\ldots,15$ will implement a scalar on each path.
+This ordering allows all operations to fit even for $q=21$.
+
+Group the halves of all paths together in writing the following
+formulas. For any orthogonal $U$ the three pairs
+\[
+\begin{aligned}
+ N_1=N_3&=\begin{pmatrix}0&I\\0&0\end{pmatrix},
+    &K_1=K_3&=\begin{pmatrix}0&0\\0&U\end{pmatrix},\\
+ N_2&=\begin{pmatrix}0&0\\I&0\end{pmatrix},
+    &K_2&=\begin{pmatrix}-U\schT&0\\0&0\end{pmatrix}
+\end{aligned}
+\]
+satisfy $N_v^2=K_v N_v=0$ and
+\[
+            (I+N_1K_1)(I+N_2K_2)(I+N_3K_3)=\schU(U).
+\]
+Use these three pairs with $U=\bigoplus_i U_i^{\mathrm{out}}$
+at steps $j=1,3,5$ and with $U=\bigoplus_i U_i^{\mathrm{in}}$
+at steps $j=17,19,21$, in both cases in order $v=1,2,3$.
+
+Choose $T$ a nearest multiple of $M\sigma^2$ to $D^3$. For the
+pair indexed by $v$ at step $j$ set
+\[
+        Q_v=I+TN_v,\qquad L_{j-1}=Q_v,\qquad L_j=Q_v^{-1}.
+\]
+Each of these $L$ matrices has determinant one and norm $O(T)$,
+as does its inverse. For every $t\le21$, the matrix $P_t$ is either
+a permutation for $t$ even or integral after multiplication by
+$\sigma$ for $t$ odd, since adjacent $F,F\schT$ cancel. This includes
+$t=q=21$, even if the last factor depends on $g$ on a short path.
+Hence $\sigma^2 P_t^{-1}N_v P_t$ is integral. This is why the
+choice of $T$ makes all corresponding $\Gamma_t$ integral and
+congruent to $I$ modulo $M$.
+
+Set $D_j=I+E_j$. Choose
+$P_{j-1}^{-1}E_jP_{j-1}$ by rounding each entry of
+$T^{-1}P_{j-1}^{-1}K_vP_{j-1}$ to the nearest multiple of $1/S$.
+Then $A_j$ is integral and divisible by $M$ since $\sigma W_j$
+is integral. The rounding error has norm at most $aD/(2S)$
+by the Frobenius norm. Since $P_{j-1}$ is a permutation preserving
+paths, rounding preserves the path decomposition and the zero
+columns on the image of $N_v$. In particular $E_jN_v=0$ exactly.
+Consequently
+\[
+ \begin{aligned}
+ Q_v D_j Q_v^{-1}
+   &=I+TN_vE_j+E_j\\
+   &=I+N_vK_v+O(T^{-1}+TD/S)
+     = I+N_vK_v+O(D^{-3}).
+ \end{aligned}
+\]
+This proves the asserted approximations and \eqref{sch:frac-control}
+on these groups. A contiguous part of either group has norm
+$O(T^2)$, improved to $O(T)$ for a prefix or suffix. Indeed the
+complete triples are bounded and each cut end can expose at most
+one $Q_v$ or $Q_v^{-1}$ of norm $O(T)$.
+\subsubsection*{Redistributing a fractional power of $Z$}
+
+For each edge $i\in\{1,\ldots,a-1\}$ between neighboring paths
+$i,i+1$, let $t_i^+,t_i^-$ be nearest multiples of $M$ to
+$\sqrt S\,Z^{p_i/4}$ and $\sqrt S\,Z^{-p_i/4}$ respectively.
+By \eqref{sch:frac-prefix},
+\[
+ D^{41/16}\ll t_i^\pm\ll D^{71/16},\qquad
+             \frac{t_i^+}{t_i^-}=Z^{p_i/2}(1+O(\Delta)).
+\]
+Indeed the extremal exponents are $7/2\pm15/16$. We implement
+the desired ratio in two passes to keep the powers within these
+bounds. At steps $j=7,8,9,10$ use the odd edges with signs
+$+,-,+,-$ respectively. At steps $j=12,13,14,15$ use the even
+edges with the same signs. The active pairs in a step are disjoint.
+
+For each active pair with parameter $t=t_i^\pm$, choose $S'$ a
+nearest multiple of $t$ to $S$. On the pair use
+\[
+ \mathcal S_j=\begin{pmatrix}1&t\\0&1\end{pmatrix}\otimes I_D,
+ \qquad
+ D_j=\frac{S'}{S}\begin{pmatrix}1&0\\-1/t&1\end{pmatrix}\otimes I_D.
+\]
+Use the identity on inactive paths and set $\mathcal S_6=\mathcal S_{11}=\mathcal S_{16}=I$.
+Set
+$L_j=\mathcal S_j\mathcal S_{j+1}$ for $6\le j\le15$.
+At a shared layer both shears use the same pairs, so their
+parameters simply add. Thus $\|L_j^{\pm1}\|_{\schop}=O(D^{71/16})$.
+Conjugation by $P_{j-1}$ or $P_j$ acts by permutation on these
+matrices, since the common orthogonal factor on $(z,w)$ cancels.
+This proves all integrality and congruence claims for the
+corresponding $\Gamma_j$ and $A_j$ since $t$ is a multiple of
+$M$ and $SD_j$ is integral. Furthermore
+\[
+ |S'/S-1|\le t/(2S)=O(\Delta),\qquad 1/t=O(\Delta),
+\]
+which proves \eqref{sch:frac-control}.
+
+Splitting the $L_j$ at their common boundaries, the product on layers
+$6$ through $15$ is the product of the eight operations $\mathcal S_jD_j\mathcal S_j$
+at the listed steps. The crucial cancellation on an active pair is
+exact,
+\[
+ \mathcal S_jD_j \mathcal S_j
+     =\frac{S'}{S}\begin{pmatrix}0&t\\-1/t&0\end{pmatrix}\otimes I_D.
+\]
+Thus one consecutive pair of signs $+,-$ on edge $i$ gives
+\[
+  -\bigl(1+O(\Delta)\bigr)
+   \operatorname{diag}(t_i^+/t_i^-,t_i^-/t_i^+)\otimes I_D.
+\]
+The two passes square the diagonal ratios. The eight operations
+together are block diagonal by path. By \eqref{sch:frac-prefix}
+they multiply path $i$ by a scalar
+\begin{equation}\label{sch:frac-balanced}
+           \xi_i= Z^{p_i-p_{i-1}}(1+O(\Delta))
+                = Z^{\theta-\beta_i}(1+O(\Delta)).
+\end{equation}
+
+Any contiguous part of the middle group has norm $O(D^{43/2})$.
+Indeed each complete pair of signs has norm
+$O(Z^{1/4})=O(D^{15/8})$. For an incomplete pair the bound
+$O(D^{71/8})$ follows by bounding each of its two operations by
+$O(D^{71/16})$, using the exact cancellation for a full operation
+and the direct bound when at most one shear is present.
+At most two of the four pairs can be incomplete, giving the exponent
+$2\cdot71/8+2\cdot15/8=43/2$.
+\subsection{The estimates on all blocks}
+
+We now verify that, before the final Hadamard conjugation, the
+two partitions govern the entire leading contribution. A block
+here means a block of order $D$ after also separating the paths.
+
+\begin{lem}\label{sch:frac-large}
+For the chain $x$, the matrix $X^0$ is, up to $O(Z^{c/a}D^{-3})$
+entrywise, zero except for the following terms. On path $i$
+take row layer $0$ and column layer $q$ when $\beta_i=0$, or
+column layer $f$ when $\beta_i=1$. The block there on the same
+path is $Z^{c/a}V_{x,i}$.
+
+The matrix $Y^0-X^0$ is, up to $O(Z^{-1}D^{-3})$ entrywise,
+zero except for the terms $Z^{-1}W_{x,i,j}\schT$ in the first
+lower diagonal on the respective paths.
+\end{lem}
+\begin{proof}
+In the whole product from layer $0$ to layer $q$, the two outer
+groups preserve paths and commute with the middle scaling in
+\eqref{sch:frac-balanced}. They give
+$\mathcal R=\bigoplus_i\mathcal R_i$ with error $O(D^{-3})$.
+The product $P_q$ preserves paths as well. On a short path the
+$(0,q)$ block is therefore
+\[
+           Z^{c/a}(1+O(\Delta))(V_{x,i}+O(D^{-3})).
+\]
+On a long path the $(0,q)$ block is of norm $O(Z^{c/a-1})$.
+Appending $B$ keeps just these long paths, adding the last
+orthogonal factor and restoring the missing $Z$, so the displayed
+formula holds on a long path for the $(0,f)$ block. In both cases
+the scalar error in the formula costs only
+$O(\Delta/\lambda)=O(D^{-49/16})$ entrywise inside the leading
+power of $Z$.
+
+For any other upper interval $[l,j]$ with $j\le q$ use
+\eqref{sch:frac-interval}. When $j=f$ use the same formula
+through $q$ and append $B$. Count the length $\ell$ by the number
+of steps, including the last partial step if present. If the
+interval contains layers $6$ through $15$, the entire scaling group
+is present. Its norm is $O(Z^\theta)$ and on the long paths the
+norm is $O(Z^{\theta-1})$. In a product ending at $f$ only the latter
+bound is needed, since all the operations after the scaling group
+preserve paths. Put $v=q-\ell$ for $j\le q$, and $v=q+1-\ell$
+for $j=f$. Then $v\ge1$ counts omitted full steps. At most $v$
+of the outer groups can be cut, with cost $O(T)$ per cut.
+Thus the norm is $O(Z^{c/a}(T/Z)^v)$ and $T/Z=O(D^{-9/2})$.
+
+An interval missing any part of layers $6$ through $15$ ends
+by $14$ or starts at $7$ or later. Thus $\ell\le q-6$ since
+$q\ge21$, even allowing the extra step. By the bounds for contiguous
+parts the norm is $O(D^{6+43/2}Z^{q-6})$, which is
+$O(Z^{c/a}D^{-3})$. Here the total cost of both outer groups is
+$O(T^2)$, as there are at most two cut ends in all. The final
+identity block satisfies the same estimate.
+
+For the first lower blocks,
+\[
+           ZA_j^{-1}=W_j\schT P_{j-1}^{-1}D_j^{-1}P_{j-1}.
+\]
+In each outer group $D_j^{-1}=I+O(D^{-3})$ by inversion.
+In the middle group $D_j^{-1}-I$ has norm $O(\Delta)$ and at
+most two nonzero entries in any column, and this sparsity persists
+after the conjugation by $P_{j-1}$ since it acts by permutation
+on path matrices. Multiplication by $W_j\schT$ bounds the error
+entrywise by $O(\Delta/\sigma)=O(D^{-49/16})$. The partial step
+gives the exact transpose blocks after multiplication of $B^+$
+by $Z$. Each further step in Lemma~\ref{sch:frac-complete} costs
+$O(D^{71/16}/Z)=O(D^{-49/16})$ in operator norm by
+\eqref{sch:frac-control}. This proves the second assertion.
+\end{proof}
+\begin{proof}[Conclusion of Theorem~\ref{sch:frac-main}]
+Each entry after conjugation is a sum of $M^2$ entries with
+coefficients of modulus $1/M$. By Lemmas~\ref{sch:frac-partitions}
+and~\ref{sch:frac-large}, for each of the two matrices there is
+exactly one nonzero leading term in the sum. Transposition preserves
+the partition for the error. As $\sigma,\lambda=O(D^{1/2})$ and
+$M$ is fixed, the resulting bounds are
+\[
+ \|X-Y\|_{\max}\le\frac{1+O(D^{-5/2})}{M\sigma Z},\qquad
+ \|X\|_{\max}\le\frac{Z^{c/a}}{M\lambda}\bigl(1+O(D^{-5/2})\bigr).
+\]
+Choose a constant $C\ge1$ bounding the two implied constants
+uniformly for $S_0\le S\le2S_0$, and now take
+\[
+   u=CD^{-5/2},\qquad S=\lceil S_0(1+u)\rceil .
+\]
+This choice lies in the prescribed interval for sufficiently large
+$D$ and $Z/Z_0=1+u+O(D^{-7})$. Since
+$Z\ge Z_0(1+u)$ and $M\sigma Z_0=N^8$, this proves the required
+approximation. Set
+\[
+       10H=\log\frac{Z^{c/a}}{M\lambda}+\log(1+u),
+       \qquad \zeta H=16\log N .
+\]
+The two identities for $M\sigma,M\lambda$ yield
+\[
+ \log\frac{Z_0^{c/a}}{M\lambda}
+ =\frac{15k-16}{2}\log N
+    -\frac{b\log b-a\log a-c\log c}{2a}
+ =\frac{15k-16}{2}\log N-\frac{\schE(N,d)}{2d}.
+\]
+It follows that $\zeta\to320/(15k-16)<1$ and the left-hand slack
+in \eqref{sch:frac-slack} is precisely
+\[
+       d\left(\frac ca\log\frac Z{Z_0}+\log(1+u)\right)
+                =O(D^{-3/2})=O_{a,b}(d^{-3/2}).
+\]
+This expression is nonnegative. Since $\schE(N,d)/(2d)$ is a fixed
+positive constant, for large $D$ we have
+$10H<((15k-16)/2)\log N$. Substitution of $\zeta H=16\log N$
+gives the stated strict inequality for $k$.
+\end{proof}
+
+\paragraph{Scope.}
+The ratio is fixed before the dimensions are chosen. The implied
+constants and the starting dimension may depend on that ratio.
+The construction addresses the approximation of an integral matrix
+at the real place with no restriction on the denominators of the
+rational approximant.
+
+\paragraph{Verification.}
+The standard-library script \path{check_rational_all.py} verifies the
+roundings by integer root comparisons and checks both partitions
+and selected columns of the orthogonal products for six example
+ratios. It also checks the scaling identities at 208 additional
+parameter choices. A small chain with permutation factors tests
+the rational completion, the last rectangular layer and the
+integral shears together. The examples test the identities used
+in the proof at selected values of $S$. They do not assert that
+any of these dimensions is large enough for the final inequalities.
+\endgroup
+
+
+\section{Rigidity and parity in finite dimension}\label{sch:rigid}
+\begingroup
+\newcommand{\schT}{^{\mathsf T}}
+\newcommand{\schF}{_{\mathrm F}}
+\newcommand{\schop}{_{\mathrm{op}}}
+\newcommand{\schrank}{\operatorname{rank}}
+\newcommand{\schA}{\widehat A}
+\newcommand{\schB}{\widehat B}
+\newcommand{\schD}{\mathcal D}
+
+Let $X$ be a nonsingular real matrix of order $N$, with
+$\|X\|_{\max}\le L$. Suppose that $Y$ has rank at most $d$ and
+$\|X-Y\|_{\max}\le\varepsilon$, where $1\le d<N$ and
+$L,\varepsilon>0$. Put
+\[
+ h=N-d,\qquad \frac Nd=\frac ba\quad\text{in lowest terms},
+ \qquad c=b-a,\qquad t=N/b.
+\]
+Thus $d=at$ and $h=ct$. Define the determinant slack
+\begin{equation}\label{sch:slack-def}
+ s=d\log\frac{NL}{\sqrt d}+h\log\frac{N\varepsilon}{\sqrt h}
+                        -\log|\det X|.
+\end{equation}
+For unimodular $X$, $L=e^{10H}$, $\varepsilon=N^{-8}$ and
+$\zeta H=16\log N$, this is
+\[
+ d(10+\zeta/2)H+\tfrac12\bigl(N\log N-d\log d-h\log h\bigr)
+                  -\tfrac{15}{32}N\zeta H .
+\]
+Let $A$ and $B$ be the signs of $X$ and $X-Y$ respectively, with
+either sign allowed at each zero.
+
+\begin{theorem}\label{sch:rigid-signs}
+The slack $s$ is nonnegative. If $s<1/(300b^2N)$, the signs obey
+\begin{equation}\label{sch:rigid-system}
+ \begin{aligned}
+ AB\schT&=A\schT B=0,\\
+ aAA\schT+cBB\schT&=aA\schT A+cB\schT B=bN I .
+ \end{aligned}
+\end{equation}
+In that case $\schrank A=d$, $\schrank B=h$ and $abc\mid N$.
+In particular, at fixed ratio, a sequence with $s=o(N^{-1})$
+eventually satisfies all these exact identities.
+\end{theorem}
+
+\begin{theorem}\label{sch:rigid-parity}
+There are dimension-independent gaps at the following parities,
+\[
+ \begin{array}{ll}
+ N\text{ odd} &\displaystyle s\ge\frac{4ac}{75b^2},\\[4pt]
+ N\equiv2\pmod4,\quad b\text{ odd}
+     &\displaystyle s\ge\frac{2}{75b^2}.
+ \end{array}
+\]
+If $N\equiv2\pmod4$, $b$ is even and $s<1/(300b^2N)$,
+then $a,c$ are odd squares and every prime $p\equiv3\pmod4$ occurs
+in $t$ with even valuation. In particular $b\equiv N\equiv2\pmod8$.
+\end{theorem}
+
+The small threshold in Theorem~\ref{sch:rigid-signs} concerns the
+entire determinant slack, before any division by the dimension.
+Its proof uses both left and right errors of the same matrix. Each
+error is sparse when the slack is small. A nonzero row of one
+error then has too few coordinates before and after multiplication
+by a matrix close to orthogonal.
+
+\subsection{Approximate partial isometries}
+
+Write $\|\cdot\|\schF$ for the Frobenius norm and
+$\|\cdot\|\schop$ for the Euclidean operator norm. Let $P$ be an
+orthogonal projection of rank $d$ onto a subspace containing the
+row space of $Y$, and put $J=I-P$. Use
+\[
+ U=X/L,\qquad V=(X-Y)/\varepsilon,\qquad
+ T=\frac{\sqrt d}{N}UP+\frac{\sqrt h}{N}VJ .
+\]
+Since $YJ=0$ we have
+\begin{equation}\label{sch:rigid-T}
+ T=X\left(\frac{\sqrt d}{NL}P+\frac{\sqrt h}{N\varepsilon}J\right),
+ \qquad |\det T|=e^{-s}.
+\end{equation}
+Orthogonality of the domain projections and the entry bounds give
+\[
+ \|T\|\schF^2
+       =\frac d{N^2}\|UP\|\schF^2+\frac h{N^2}\|VJ\|\schF^2\le N.
+\]
+Let $O$ be the orthogonal factor of $T$ in its polar decomposition.
+Summing $z^2-1-2\log z\ge(z-1)^2$ over the singular values gives
+\begin{equation}\label{sch:rigid-energy}
+            N-\|T\|\schF^2+\|T-O\|\schF^2\le 2s .
+\end{equation}
+In particular $s\ge0$.
+
+\begin{lem}\label{sch:rigid-round}
+Set $\schA=\sqrt d\,A/N$ and $\schB=\sqrt h\,B/N$. Then
+\[
+       \|\schA-OP\|\schF^2+\|\schB-OJ\|\schF^2\le 6s.
+\]
+\end{lem}
+\begin{proof}
+Entrywise $(1-|u|)^2\le1-u^2$ for $|u|\le1$. Hence
+$\|A-U\|\schF^2\le N^2-\|U\|\schF^2$, and the analogous
+inequality holds for $B,V$. Write
+\[
+ \schA-OP=\frac{\sqrt d}{N}(A-U)+\frac{\sqrt d}{N}UJ+(T-O)P.
+\]
+The corresponding three terms for $\schB-OJ$ use $B-V$, $VP$
+and $(T-O)J$ with coefficient $\sqrt h/N$ on the first two.
+The sum of squared norms of all six terms is at most the left
+side of \eqref{sch:rigid-energy}. Cauchy--Schwarz for each sum of
+three terms gives the result.
+\end{proof}
+
+\subsection{Sparse errors on both sides}
+
+For either choice of sign put
+\[
+ F_\pm=\begin{pmatrix}\schA&\schB\\\schB&\pm\schA\end{pmatrix}.
+\]
+Replacing $\schA,\schB$ by $OP,OJ$ gives an orthogonal matrix
+$F_\pm^0$. By Lemma~\ref{sch:rigid-round},
+$\|F_\pm-F_\pm^0\|\schF\le\sqrt{12s}$. Suppose $s\le1/48$.
+All singular values of $F=F_\pm$ lie in $[1/2,3/2]$. Thus
+\[
+ E=FF\schT-I,\qquad E'=F\schT F-I,\qquad
+ \max\{\|E\|\schF^2,\|E'\|\schF^2\}\le75s .
+\]
+Indeed either product differs from the orthogonal product by at
+most $(1+3/2)\sqrt{12s}$ in Frobenius norm. Each nonzero entry
+of $E$ or $E'$ has modulus at least $1/(bN)$, since the diagonal
+blocks are integral after multiplication by $bN$, and the
+off-diagonal blocks are integral after multiplication by $bN/\sqrt{ac}$.
+
+\begin{lem}\label{sch:rigid-sparsity}
+If $E\ne0$, one of $E,E'$ has at least $N/4$ nonzero entries.
+\end{lem}
+\begin{proof}
+The relation $EF=FE'$ and invertibility of $F$ give positive
+numbers $r,r'$ of nonzero rows of $E,E'$ respectively. For any
+nonzero row $e$ of $E$ with $v$ nonzero entries, $eF$ is supported
+on at most $r'$ coordinates, by symmetry of $E'$.
+All entries of $F$ have modulus at most $1/\sqrt N$, so
+\[
+    \tfrac12\|e\|_2\le \|eF\|_2\le\sqrt{r'v/N}\,\|e\|_2.
+\]
+Thus $E$ has at least $rN/(4r')$ nonzero entries. Transposition
+gives at least $r'N/(4r)$ in $E'$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sch:rigid-signs}]
+For $s<1/(300b^2N)$ each error has fewer than
+$75b^2N^2/(300b^2N)=N/4$ nonzero entries. Thus both $F_+$ and
+$F_-$ are orthogonal. Taking the sum and difference of the
+off-diagonal equations gives \eqref{sch:rigid-system}.
+
+In particular $\schA\schA\schT$ and $\schB\schB\schT$ are
+complementary orthogonal projections with traces $d,h$, proving
+the rank claims. Multiplying the first weighted identity by $A$
+gives $aAA\schT A=bNA$. The entries of $A$ are signs, so $a\mid N$
+by coprimality. Similarly $c\mid N$. Since $b\mid N$ and $a,b,c$
+are pairwise coprime we obtain $abc\mid N$.
+\end{proof}
+\subsection{Parity restrictions}
+
+\begin{proof}[Proof of Theorem~\ref{sch:rigid-parity}]
+For the first two bounds assume $s\le1/48$, since larger $s$
+already suffices. Put $D=aAA\schT+cBB\schT-bNI$. Averaging
+$\|F_\pm F_\pm\schT-I\|\schF^2$ over the two signs gives
+\begin{equation}\label{sch:rigid-parity-in}
+     2\|D\|\schF^2+4ac\|AB\schT\|\schF^2\le75b^2N^2s.
+\end{equation}
+For $N$ odd every entry of $AB\schT$ is odd, proving the first
+bound.
+
+Suppose $N\equiv2\pmod4$ and $b$ is odd. Partition the rows of
+$A$ into two classes by the parity of the number of minus signs,
+and similarly for $B$. Two sign vectors of the same class have
+inner product $2$ modulo $4$, because their Hamming distance is
+even. If both classes of $A$ have size at least $N/4$, every row
+of $B$ has inner product of modulus at least $2$ with at least
+$N/4$ rows of $A$. This gives $\|AB\schT\|\schF^2\ge N^2$, and the
+same conclusion follows if both classes of $B$ are this large.
+
+Otherwise there are more than $N/2$ indices belonging to the
+majority class for $A$ and also to the majority class for $B$.
+For any distinct such indices $i,j$ we have
+$D_{ij}\equiv2(a+c)\equiv2\pmod4$. The corresponding off-diagonal
+entries contribute at least $4(N/2+1)(N/2)\ge N^2$ to
+$\|D\|\schF^2$. Both cases now give the second bound by
+\eqref{sch:rigid-parity-in}.
+
+Finally suppose $N\equiv2\pmod4$, $b$ is even and the signs obey
+\eqref{sch:rigid-system}. Then $t,a,c,d,h$ are odd. From the
+complementary projections the nonzero singular values of $A$
+are $N/\sqrt d$, and those of $B$ are $N/\sqrt h$. The two
+orthogonality relations give
+\[
+             |\det(A+B)|=\frac{N^N}{d^{d/2}h^{h/2}} .
+\]
+This is a nonzero integer. Since $d,h$ are odd, $dh=t^2ac$ must
+be a square. Thus the coprime odd integers $a,c$ are squares.
+
+The matrix $W=(\sqrt a A+\sqrt c B)/2$ is now integral and
+\[
+                WW\schT=\lambda I,\qquad
+                \lambda=bN/4=(b/2)^2t .
+\]
+We give the local argument for this last obstruction. Suppose that
+$p\equiv3\pmod4$ is prime and $v_p(\lambda)=2j+1$. Over the ring
+of rationals with denominator prime to $p$, write
+$W=U_0\operatorname{diag}(p^{e_i})V_0$ with $U_0,V_0$ invertible
+over that ring and $e_1\le\cdots\le e_N$. This decomposition follows
+by pivoting on an entry of least valuation, which divides all
+remaining entries, and repeating after clearing its row and column.
+The sums of the first $i$ exponents are intrinsic, being the least
+valuations of the $i$-rowed minors by the minor expansion formula
+applied in both directions. As $W\schT=\lambda W^{-1}$, the exponents
+satisfy $e_i+e_{N+1-i}=2j+1$.
+
+The first $N/2$ rows of $V_0$ are therefore mutually orthogonal,
+including to themselves, modulo $p$. Indeed the corresponding entries
+of $(U_0^{-1}W)(U_0^{-1}W)\schT$ are divisible by $p^{2j+1}$ and
+$e_i+e_l\le2j$ for $i,l\le N/2$. Consequently $V_0V_0\schT$ has
+the block form
+$\left(\begin{smallmatrix}0&R\\R\schT&S\end{smallmatrix}\right)$
+modulo $p$. Its determinant is $(-1)^{N/2}\det(R)^2$, a nonsquare
+since $N/2$ is odd, $R$ is invertible and $-1$ is a nonsquare
+modulo $p$. This contradicts the nonzero square $\det(V_0)^2$.
+Thus every such prime has even valuation in $\lambda$ and hence
+in $t$. As $t$ is odd this gives $t\equiv1\pmod4$, and as $a,c$
+are odd squares we get $b\equiv N\equiv2\pmod8$.
+\end{proof}
+\subsection{An arithmetic gap even for exact sign designs}
+
+The small error $N^{-8}$ has an integral reciprocal. This makes
+the compression of an inverse matrix an arithmetic object whenever
+$X$ is unimodular. Even when \eqref{sch:rigid-system} holds exactly,
+a large minor obstructs an arbitrarily accurate compression.
+
+\begin{theorem}\label{sch:rigid-integral}
+Suppose $X\in\mathrm{GL}_N(\mathbb Z)$, $\varepsilon=N^{-8}$ and
+$d<15h/16$. Then
+\[
+                         s>\frac{h(15h/16-d)}{50N^{10}} .
+\]
+In particular the lower bound is of order $N^{-8}$ at any fixed
+ratio $N/d>31/15$.
+\end{theorem}
+
+\begin{proof}
+If $s\ge1/(300b^2N)$ the result is immediate from $b\le N$ and
+$N\ge2$. Assume therefore that \eqref{sch:rigid-system} holds and
+$s<1/(300b^2N)$. Set $\nu=N^8$ and
+\[
+                G=BX^{-1}B-\nu B,\qquad v=\schrank G .
+\]
+This is an integral matrix. Since $X^{-1}B$ has rank $h$ and
+\[
+             (X^{-1}B-\nu I)X^{-1}B=X^{-1}G,
+\]
+the restriction of $X^{-1}B-\nu I$ to the image of $X^{-1}B$
+has rank $v$. Thus $\schrank(B-\nu X)\le v+d$.
+
+Choose a nonzero $h$-rowed minor of $B$. In the expansion by columns
+using $B=(B-\nu X)+\nu X$, each nonzero term uses at least $h-v-d$
+columns from $\nu X$. If $v+d\le15h/16$ this makes the absolute
+value at least $\nu^{h-v-d}\ge N^{h/2}$ by integrality. The
+Hadamard bound gives at most $h^{h/2}<N^{h/2}$. Hence
+\begin{equation}\label{sch:rigid-minor}
+                              v>15h/16-d .
+\end{equation}
+
+Write $\|Z\|_*$ for the sum of the singular values of $Z$.
+We will use
+\[
+ \|RS\|_*\le\|R\|\schop\|S\|_*,
+ \qquad \|RS\|_*\le\|R\|\schF\|S\|\schF,
+ \qquad \|R\|_*\le\sum_{ij}|R_{ij}|.
+\]
+Indeed the singular value decomposition gives the dual formula
+\[
+          \|Z\|_*=\max_{\|W\|\schop\le1}|\operatorname{tr}(W\schT Z)|.
+\]
+Apply cyclic permutation, Cauchy--Schwarz, and the entry bound on
+$W$ respectively. Compression to any square submatrix
+does not increase this norm. A nonzero $v$-rowed minor of $G$
+has absolute value at least one, so the arithmetic--geometric
+mean inequality on its singular values gives $v\le\|G\|_*$.
+
+Put $Z=\schB$. It is a partial isometry of rank $h$ by
+\eqref{sch:rigid-system}, so $\|Z\|\schop=1$ and $ZZ\schT Z=Z$.
+From \eqref{sch:rigid-T},
+\[
+ \frac{\sqrt h}{N\nu}G=Z(J+\gamma P)T^{-1}Z-Z,
+ \qquad \gamma=\frac{\sqrt d}{\sqrt h\,L\nu}\le1,
+\]
+using $d<h$ and $L\ge1$. For $E=(Z-T)J$ we have
+\[
+ \|E\|_*
+   \le\frac{\sqrt h}{N}\sum_{ij}|B_{ij}-V_{ij}|
+   \le\frac{\sqrt h}{N}(N^2-\|V\|\schF^2)
+   \le\frac{2Ns}{\sqrt h}.
+\]
+Indeed $E=\sqrt h(B-V)J/N$ and the last bound follows from
+\eqref{sch:rigid-energy}. Also $\|T\|\schop\le3/2$ and
+$\|T^{-1}\|\schop\le2$. Thus Lemma~\ref{sch:rigid-round} and
+\eqref{sch:rigid-energy} give
+\begin{align*}
+ \|ZP\|\schF &\le\sqrt{6s},\\
+ \|PT^{-1}Z\|\schF
+  &\le\|T^{-1}-O\schT\|\schF+\|Z-OJ\|\schF
+     \le 2\sqrt{2s}+\sqrt{6s}\le6\sqrt s .
+\end{align*}
+
+To keep only terms of order $s$, use $ZJ=TJ+E$ twice and
+$ZZ\schT Z=Z$ to expand exactly
+\begin{align*}
+ Z(J+\gamma P)T^{-1}Z-Z
+   ={}& E T^{-1}Z-TP T^{-1}E\\
+      &-T(PT^{-1}Z)Z\schT(ZP)+\gamma(ZP)(PT^{-1}Z).
+\end{align*}
+The first two terms have total norm at most $5\|E\|_*$,
+and the last two have total norm at most
+$(3/2+1)\cdot6\sqrt6\,s<40s$ for $s>0$, with zero bound for $s=0$.
+Consequently
+\[
+ v\le\|G\|_*
+ \le\frac{N\nu}{\sqrt h}\left(\frac{10Ns}{\sqrt h}+40s\right)
+ \le\frac{50N^{10}s}{h}.
+\]
+Combining this with \eqref{sch:rigid-minor} proves the assertion.
+\end{proof}
+
+\begin{cor}\label{sch:rigid-volume}
+Under the hypotheses of Theorem~\ref{sch:rigid-integral}, put
+$\rho=N/d$ and $\kappa=(15\rho-31)/(16\rho)$. Then
+\[
+             s>\frac{\kappa}{50} N^{-7-16/(15\rho-31)}.
+\]
+\end{cor}
+
+\begin{proof}
+Again assume $s<1/(300b^2N)$, since the larger values suffice.
+Keep $B,G,\nu,v$ from the proof of Theorem~\ref{sch:rigid-integral}.
+We strengthen the lower bound on $\|G\|_*$ by retaining the two
+factors $B$ and using an integral bordered determinant. We have
+\[
+ G=B M B,\qquad M=X^{-1}-hN^6 B\schT ,
+\]
+because $BB\schT B=(N^2/h)B$. In particular $M$ is integral.
+Write $B=(N/\sqrt h) F R\schT$ with $F,R$ real $N$-by-$h$
+matrices having orthonormal columns. Then
+\[
+ K=R\schT M F,\qquad
+ G=(N^2/h)F K R\schT,\qquad \schrank K=v .
+\]
+
+Take $E_1,E_2$ each made of $h-v$ columns of the identity matrix,
+choosing them so the columns of $R\schT E_1$ complement the
+column space of $K$, and those of $F\schT E_2$ complement the
+column space of $K\schT$. This is possible since $R\schT,F\schT$
+are surjective. Thus for $\widetilde M=M+E_1E_2\schT$,
+\[
+  0<|\det(R\schT\widetilde M F)|\le\prod_{i=1}^v\sigma_i(K),
+\]
+where the $\sigma_i(K)$ are the nonzero singular values. Indeed,
+write a reduced singular value decomposition $K=U_1\Sigma U_2\schT$.
+The matrix in the determinant is the product
+\[
+ [\,U_1\ \ R\schT E_1\,]
+ \begin{pmatrix}\Sigma&0\\0&I_{h-v}\end{pmatrix}
+ [\,U_2\ \ F\schT E_2\,]\schT .
+\]
+The two outer matrices are invertible with columns of norm at most
+one, so their absolute determinants are at most one.
+
+Let $C_1,C_2$ be $d$ independent columns of $A$ and $A\schT$
+respectively. They span the orthogonal complements of the column
+spaces of $F$ and $R$ by \eqref{sch:rigid-system}. Writing
+$\operatorname{vol}(C)=\sqrt{\det(C\schT C)}$ we obtain
+\[
+ 1\le\left|\det\begin{pmatrix}
+    \widetilde M & C_2\\ C_1\schT&0
+ \end{pmatrix}\right|
+   =|\det(R\schT\widetilde M F)|
+       \operatorname{vol}(C_1)\operatorname{vol}(C_2).
+\]
+For the equality, change the first $N$ row and column coordinates
+by orthogonal bases starting with $R$ and $F$ respectively, then
+expand along the last $d$ rows and columns. The product is nonzero
+by the preceding determinant and independence, proving the inequality
+by integrality. Each volume is at most $N^{d/2}$. Consequently
+\[
+ \|G\|_*=\frac{N^2}{h}\sum_{i=1}^v\sigma_i(K)
+        \ge\frac{N^2}{h}v N^{-d/v}.
+\]
+The upper bound $\|G\|_*\le50N^{10}s/h$ proved earlier now gives
+$s\ge v N^{-d/v}/(50N^8)$. Since $v>\kappa N$ by
+\eqref{sch:rigid-minor}, this implies the assertion.
+\end{proof}
+\paragraph{Scope.}
+The parity and divisibility conditions are necessary. Their
+sufficiency is open here, even for the existence of the two sign
+matrices. The arithmetic bound uses an integral inverse, and the
+argument does not give the same conclusion for arbitrary real $X$.
+
+\paragraph{Verification.}
+The standard-library script \path{check_sign_rigidity.py} checks
+the finite sign inequalities exhaustively in dimensions $2,3$ up
+to common row and column sign changes, with further examples up
+to dimension $32$. It verifies both exact identities at $N=320$,
+$d=64$, the sparsity inequalities on one-entry perturbations, the
+compression identity at three ranks and the bordered determinant
+at four ranks. These last tests use rational matrices chosen to
+check the individual algebraic identities.
+\endgroup
+
+
+\section{Exact integer optima in dimensions twice an odd square}
+\label{sch:quartic}
+\begingroup
+\newcommand{\schT}{^{\mathsf T}}
+\newcommand{\schE}{\varepsilon}
+\newcommand{\schF}{\mathbb F}
+\newcommand{\schL}{\mathcal L}
+
+\begin{theorem}\label{sch:quartic-opt}
+Let $N=2,18$ or $2q^4$ with $q$ any odd prime power.
+Among all nonsingular integral matrices $X$ of order $N$
+admitting an approximant $Y$ of rank at most $N/2$ with
+$\|X-Y\|_{\max}\le N^{-8}$, the minimum of $\|X\|_{\max}$ is
+\[
+                          \frac{N^7}{2}+1 .
+\]
+It is achieved with $\det X=1$ and $Y$ rational.
+At this optimum the unimodular determinant slack equals
+\[
+          \frac N2\log(1+2N^{-7})\le N^{-6}.
+\]
+\end{theorem}
+
+These dimensions are $2$ modulo $4$ and are unbounded. The rank
+ratio here is two. The result illustrates the role of parity at
+equal ranks, outside the range $N/d>112/5$.
+
+\subsection{The lower bound and a square-zero criterion}
+
+Write $d=N/2$, $\schE=N^{-8}$ and $L=\|X\|_{\max}$. Take an
+orthonormal basis whose last $d$ vectors lie in $\ker Y$.
+The sum of squared lengths of their images under $X$ is at
+most $N^2\schE^2$. The first $d$ vectors have images whose total
+squared length is strictly less than $N^2 L^2$, since $X$ is
+nonsingular and all $N$ images together have squared lengths
+summing to $\|X\|_{\mathrm F}^2\le N^2L^2$. The column determinant
+bound and arithmetic--geometric means therefore give
+\[
+       1\le|\det X|<
+       \left(\frac{NL}{\sqrt d}\frac{N\schE}{\sqrt d}\right)^d
+       =(2NL\schE)^d .
+\]
+Thus $L>N^7/2$, and the asserted lower bound follows by integrality.
+
+\begin{lem}\label{sch:quartic-square}
+Suppose a sign matrix $C$ of order $N$ satisfies
+\[
+                   C^2=0,\qquad CC\schT+C\schT C=2NI .
+\]
+Then the optimum in Theorem~\ref{sch:quartic-opt} is attained.
+\end{lem}
+\begin{proof}
+Put $m=N^7/2$, $X=I+mC$ and $Y=X+\schE C\schT$.
+The first identity gives $\det X=1$ and $\operatorname{tr}C=0$.
+The two identities imply $(Y-I)^2=I$, since $2Nm\schE=1$.
+Thus $Y/2$ is idempotent with trace $N/2$ and has rank $N/2$.
+The entry bounds follow directly. Substitution of $L=m+1$ into
+$d\log(2NL\schE)$ gives the slack.
+\end{proof}
+
+We give a self-contained construction. It follows the spread
+method of
+\href{https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/a/6387/files/2017/08/WilsonXiang_HDS-227fhn2.pdf\#page=3}{Wilson and Xiang,
+\emph{Constructions of Hadamard Difference Sets} (1997),
+proof of Theorem 2.2, pp.~150--153},
+using a choice of two quadratic characters in the spirit of
+Chen's construction as presented in
+\href{https://arxiv.org/pdf/1905.08470\#page=5}{Momihara and Xiang,
+\emph{Generalized Constructions of Menon-Hadamard Difference Sets},
+Theorem 2.7 and the preceding definitions}. The two-block
+arrangement is related to
+\href{https://ajc.maths.uq.edu.au/pdf/6/ocr-ajc-v6-p107.pdf\#page=2}{Xia,
+\emph{Some Infinite Classes of Williamson Matrices and Weighing
+Matrices} (1992), Theorem 1, p.~108}. We use a linear map that
+exchanges the two parts of the spread. On the input of the
+sign matrix this gives a signed permutation that makes its
+square zero.
+
+\subsection{Splitting the lines into two families}
+
+Let $q$ be an odd prime power, $F=\schF_q$, $K=\schF_{q^2}$ and
+$V=K^2$. Write $\eta,\chi$ for the quadratic characters of $F,K$,
+extended by zero at zero. Then $\chi(x)=\eta(x^{q+1})$ on $K$,
+and $\chi(x)=1$ on $F^\times$. Fix nonsquares $c\in F^\times$
+and $\omega\in K^\times$. Since $\omega\notin F$, every
+$y\in K$ has a unique expression $y=u+\omega v$ with $u,v\in F$.
+Write $s(u)$ for the indicator of the nonzero squares of $F$,
+and define
+\[
+  \sigma(y)=s(u)-s(v),\qquad \sigma(\infty)=1,\qquad
+  H=\{y\in K\cup\{\infty\}:\sigma(y)\ne0\}.
+\]
+Thus $|H|=1+2(q-1)(q+1)/4=(q^2+1)/2$. The lines of $V$ are
+\[
+ L_y=\{(x,xy):x\in K\},\qquad L_\infty=\{(0,x):x\in K\}.
+\]
+They partition $V\setminus\{0\}$ after deleting the origin.
+The linear map
+\[
+                  R_0(x,z)=(z,c\omega x)
+\]
+interchanges the two families of lines indexed by $H$ and its
+complement. Indeed the slope map $y\mapsto c\omega/y$ swaps
+$0,\infty$. At $y=u+\omega v\ne0$ it sends
+\[
+          (u,v)\longmapsto
+          \frac{c}{y^{q+1}}(\omega^{q+1}v,u).
+\]
+For $uv\ne0$ it reverses the quadratic character of the product
+$uv$, as $\eta(\omega^{q+1})=-1$. With just one nonzero coordinate
+the new nonzero coordinate is $c$ divided by the old one, so its
+character reverses as well.
+
+\subsection{Two sign functions and their Fourier support}
+
+On lines indexed by $H$ let $C_+$ consist of the points whose
+line parameter $x$ satisfies $\chi(x)=\sigma(y)$, and $C_-$ of
+those with $\chi(x)=-\sigma(y)$. On the remaining lines choose
+any $r=(q^2-1)/4$ whole lines, omitting zero, with union
+$\schL$. Set
+\[
+    D_\pm=C_\pm\cup\schL,\qquad f_\pm=1-2\mathbf 1_{D_\pm}.
+\]
+These functions are even because $\chi(-1)=1$.
+Fix a nontrivial additive character $\psi$ of $K$. Write
+$\psi_{a,b}(x,z)=\psi(ax+bz)$, and use
+$\widehat f(a,b)=\sum_{(x,z)\in V} f(x,z)\psi_{a,b}(x,z)$.
+Each nontrivial character is trivial on a unique line, of slope
+$t=-a/b$ when $b\ne0$ and $\infty$ when $b=0$.
+
+\begin{lem}\label{sch:quartic-sums}
+At zero both transforms equal $q^2$. For a nontrivial character
+with $t\in H$ both vanish. For $t\notin H$ one vanishes and the
+other equals $\pm2q^2$.
+\end{lem}
+\begin{proof}
+The cardinality
+$|D_\pm|=(q^4-1)/4+r(q^2-1)=(q^4-q^2)/2$
+gives the assertion at zero. To compute the other sums, we use
+\[
+ \sum_{v\in F}\chi(u+\omega v)=1-q\mathbf 1_{u=0},
+ \qquad
+ \sum_{u\in F}\chi(u+\omega v)=q\mathbf 1_{v=0}-1.
+\]
+At a zero fixed coordinate the identities follow from the
+characters of $1,\omega$. Each nonzero fixed coordinate gives
+the same sum by scaling by an element of $F^\times$, so the
+identities follow by summing over all $K$.
+
+Let $\mathfrak g=\sum_{x\ne0}\chi(x)\psi(x)$. It is real since
+$\chi(-1)=1$ and has square $q^2$. Indeed in its squared modulus
+write the two nonzero variables as $wz,z$ and sum over $z$ first.
+This gives $q^2-1$ for $w=1$ and $-1$ otherwise, weighted by
+$\chi(w)$. For $b\ne0$ and $t=u_0+\omega v_0$, the preceding
+line sums give
+\begin{align*}
+ 1+\sum_{y\in K}\sigma(y)\chi(y-t)
+  &=1+\left(\frac{q-1}{2}-q s(u_0)\right)
+         -\left(qs(v_0)-\frac{q-1}{2}\right)\\
+  &=q\bigl(1-s(u_0)-s(v_0)\bigr).
+\end{align*}
+This is zero on $H$ and $\pm q$ off $H$. Summing first on
+each line, using the indicator $(1\pm\sigma(y)\chi(x))/2$
+for $x\ne0$, now gives
+\[
+ 2\sum_{C_\pm}\psi_{a,b}
+ = -|H|+q^2\mathbf 1_{t\in H}
+       \ \pm\ \mathfrak g\chi(b)
+         \left(1+\sum_{y\in K}\sigma(y)\chi(y-t)\right).
+\]
+The term $1$ in parentheses comes from $L_\infty$. For
+$b=0,\ a\ne0$, the corresponding signed term vanishes, since
+$\sum_{y\in K}\sigma(y)=0$ and the character on $L_\infty$
+is trivial. Thus both sums over $C_\pm$ equal $r$ when
+$t\in H$. Otherwise the values are $r,r-q^2$ in some order.
+The union $\schL$ contributes $-r$, plus $q^2$ if the unique
+trivial line is selected. This yields the stated transforms.
+\end{proof}
+
+\subsection{Exchanging the supports}
+
+Let $H_\pm$ have entries $f_\pm(x-z)$ for $x,z\in V$. Define
+\[
+ A=\begin{pmatrix}H_+&H_-\\H_-&H_+\end{pmatrix},\qquad
+ P=\begin{pmatrix}R&0\\0&-R\end{pmatrix},\qquad C=AP,
+\]
+where $R e_z=e_{R_0 z}$. On the orthogonal basis of additive
+characters, the matrix $A$ acts on the two copies of each character
+by
+\[
+        \begin{pmatrix}\widehat f_+&\widehat f_-\\
+                        \widehat f_-&\widehat f_+\end{pmatrix}
+\]
+at that frequency, using evenness. By Lemma~\ref{sch:quartic-sums},
+$A$ is $2q^2$ times an isometry on the space $E$ consisting of
+both copies of frequencies with $t\notin H$ and the symmetric copy
+of frequency zero. It vanishes on $E^\perp$ and its image is $E$.
+Replacing a character by its composition with $R_0^{-1}$ sends
+its trivial line to the image under $R_0$. Thus $P$ interchanges
+$E$ and $E^\perp$, including the two directions at zero. It follows
+that $C$ is a sign matrix of square zero and $CC\schT,C\schT C$
+are $(2q^2)^2$ times the two complementary projections.
+Since $(2q^2)^2=2N$ this proves the claim for $N=2q^4$.
+For $N=18$ use the same two-block arrangement on $\schF_3^2$.
+Take $f_+(x,y)=1-2\mathbf 1_{x=0}$ and
+$f_-(x,y)=1-2\mathbf 1_{x+y=0}$. Their Fourier transforms are
+$3$ at zero and $-6$ on the respective nonzero multiples of
+$(1,0)$ and $(1,1)$, vanishing elsewhere. Rotation by
+$(x,y)\mapsto(y,-x)$ interchanges this union of nonzero frequencies
+with the remaining ones. Use the permutation of this rotation for
+$R$ and apply the same proof with $2q^2$ replaced by $6$.
+For $N=2$ take $C=\left(\begin{smallmatrix}1&1\\-1&-1\end{smallmatrix}\right)$.
+This completes the proof of Theorem~\ref{sch:quartic-opt}.
+
+\subsection{Why the corresponding shift of length three or more fails}
+
+\begin{lem}\label{sch:quartic-shift}
+Suppose $N=kd\equiv2\pmod4$, with $k\ge3$. Let Euclidean
+space of dimension $N$ be the orthogonal sum of $k$ spaces
+$E_1,\ldots,E_k$ of dimension $d$. Let $J$ take $E_i$
+isometrically onto $E_{i+1}$ for $i<k$ and vanish on $E_k$.
+The matrices
+\[
+       B=\frac{N}{\sqrt{N-d}}J,\qquad
+       A=\frac{N}{\sqrt d}J^{k-1}
+\]
+cannot both have all entries in $\{-1,1\}$.
+\end{lem}
+
+\begin{proof}
+Suppose both are sign matrices. The rows of $A$ are orthogonal to the
+rows of $B\schT$ since $AJ=0$. Thus all rows of $A$ have one
+parity of the number of minus signs, and all rows of $B\schT$
+have the other. Indeed a zero inner product means odd Hamming
+distance. Hence for distinct row indices $i,j$, both
+$(AA\schT)_{ij}$ and $(B\schT B)_{ij}$ equal $2$ modulo four.
+But $AA\schT+(k-1)B\schT B=kNI$, forcing $k$ even.
+
+Now $d$ and $N-d$ are odd. The two maps $A$ and $B\schT$ have
+orthogonal images and complementary initial spaces. Therefore
+\[
+       |\det(A+B\schT)|
+           =\frac{N^N}{d^{d/2}(N-d)^{(N-d)/2}} .
+\]
+Integrality forces $d(N-d)=d^2(k-1)$ to be a square, so
+$u=\sqrt{k-1}$ is an odd integer. Set
+\[
+           S=\frac{uB+A\schT}{2}
+             =\frac{k\sqrt d}{2}\bigl(J+(J^{k-1})\schT\bigr).
+\]
+The left side is integral and the parenthesis on the right is
+orthogonal, cycling the $k$ spaces. Thus $SS\schT=(k/2)^2d I$
+with odd multiplier. Reducing the row norm equations modulo two
+shows that $S$ takes vectors of odd integers to vectors of odd
+integers.
+
+Take a column $v$ of $A$, which lies in $E_k$. The three vectors
+$v,Sv,S^2v$ have odd integer entries and lie in mutually orthogonal
+spaces. Reducing each vector entrywise modulo four to signs would
+give three sign vectors whose pairwise inner products are all zero
+modulo four. Each pair would then have opposite parity of the number
+of minus signs, an impossibility.
+\end{proof}
+
+This obstruction concerns a single isometric shift with prescribed
+entry sizes at its first and last powers. It leaves open more
+general integral approximations with unequal ranks.
+
+\paragraph{Verification.}
+The standard-library script \path{check_spread.py} tests the line
+involution and the character sums for $q=3,5,7,9,11,13,25,27$.
+It also tests the square-zero sign matrix at $N=2,18,162,1250$ and
+the full integral lift at $N=2,18,162$.
+\endgroup
+
+
+\paragraph{Acknowledgment.}
+AI systems assisted with proofs, verification and exposition.
+This draft is for review.
+\end{document}

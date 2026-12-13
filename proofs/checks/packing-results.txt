@@ -1,0 +1,7 @@
+Entropy correction lower bound > 0.0573650818
+Energy upper bound < 0.5308055170
+Effective distance upper bound < 0.8955240772
+Joint rate upper bound < 0.1097157445
+Separate rate lower bound > 0.1101781570
+Net gain lower bound > 0.0579955084
+PASS: packing base below .694306, abc lower constant above 6.7889

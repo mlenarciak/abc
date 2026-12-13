@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The optimal abc multiplier},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} THE OPTIMAL ABC MULTIPLIER}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00I \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.065}\selectfont
+\heading{The optimal \(abc\) multiplier}
+\newcommand{\Tw}{\mathcal T}
+\newcommand{\oaim}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/#1.lean\#L#2}{\texttt{#3}}}
+\begin{abstract}
+We compare two sufficient height thresholds in the same tower. For
+\(c<\rad(abc)^{1.1}\) the inner index drops from \(704\,000\)
+to \(46\). The smaller cutoff contains every maximizer for the
+optimal multiplier. We give sharp integer factors comparing the two
+index formulas, then study changes of maximizer. Every change below
+exponent two occurs at a transcendental exponent. The proof of the
+height bound uses OpenAI's construction. The argument about ties needs
+only squarefreeness and elementary valuation theory.
+\end{abstract}
+
+\section{Which quantity is smaller?}\label{opt:setting}
+
+Let \(a,b\) be coprime positive integers, \(a+b=c\). Write
+\[
+  P=\rad(abc),\qquad H=\log c,\quad R=\log P,\qquad
+  \Tw_j=2^{\left(2^{\,2^{50j}}\right)^3}.
+\]
+All logarithms are natural. Put
+\[
+  S_\delta(a,b,c)=\frac{c}{P^{1+\delta}},\qquad
+  K(\delta)=\sup_{a,b}S_\delta(a,b,a+b)\qquad(\delta>0).
+\]
+We call \((P,c)\) a winning pair at \(\delta\) if a triple with this
+radical and height attains \(K(\delta)\). Several ordered triples can
+give the same pair.
+
+OpenAI's \oaim{Statement}{31-L48}{LogRadicalBound}, proved in
+\oaim{Main}{24-L29}{Effective.Main}, gives
+\[
+    H\ge\Tw_{i(\eta)}
+    \quad\Longrightarrow\quad
+    (1-\eta)H<R,\qquad
+    i(\eta)=\left\lceil\frac{64000}{\eta}\right\rceil,\quad
+    0<\eta<1/2.
+\]
+We use the tower in that Lean statement throughout.
+The index of Note 00G is
+\begin{equation}\label{opt:index}
+    j(\delta)=\max\left(38,\left\lceil
+       \frac{1440000+1235716\delta}{346573\delta}\right\rceil\right).
+\end{equation}
+
+The table uses \(\eta=\delta/(1+\delta)\), the largest value giving
+\(H<(1+\delta)R\) directly when \(\delta<1\). The last row uses
+OpenAI's separate \oaim{Statement}{78-L83}{threshold} for the full
+search, which takes \(\eta=\delta/(1+2\delta)\).
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(\delta\) & \(1/4\) & \(1/10\) & \(1/100\) & \(1/1000\)\\
+\midrule
+New \(j(\delta)\)&38&46&420&4\,159\\
+Logarithmic \(i\)&320\,000&704\,000&6\,464\,000&64\,064\,000\\
+Search \(i\)&384\,000&768\,000&6\,528\,000&64\,128\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even the smallest entry is far beyond practical enumeration.
+
+\section{A uniform comparison}\label{opt:compare}
+
+\begin{theorem}\label{opt:factor}
+Let \(0<\eta<1/2\), \(\delta>0\) and
+\((1-\eta)(1+\delta)\ge1\). Then
+\[
+  i(\eta)>3368j(\delta),\qquad
+  j(\delta)>38\ \Longrightarrow\ i(\eta)>15241j(\delta).
+\]
+In each assertion the integer factor is the largest possible.
+These are statements about the specified formulas. The least height
+above which the arithmetic inequality holds could be much smaller.
+\end{theorem}
+
+\begin{proof}
+Write \(j=j(\delta)\). At \(j=38\), use \(i(\eta)>128000\).
+For \(j\ge39\), the failure at \(j-1\) gives
+\[
+   346573(j-1)\delta<1440000+1235716\delta .
+\]
+Divide by \(\delta\), use \(1/\delta\le1/\eta-1\), and rearrange.
+Then
+\[
+ (346573j-142289)\eta<1440000.
+\]
+For \(j\ge39\) one has
+\(15241\cdot1440000j\le64000(346573j-142289)\),
+by checking \(j=39\) and comparing slopes. This proves both inequalities.
+
+For sharpness take first \((\delta,\eta)=(1,64000/128001)\), and
+then \((64000/530403,64000/594403)\). The corresponding pairs
+\((j,i)\) are \((38,128001)\) and \((39,594403)\). Their ratios
+\(i/j\) have integer parts \(3368\) and \(15241\), respectively.
+\end{proof}
+
+\section{An explicit surplus}\label{opt:surplus}
+
+We use the following input from the shifted estimate of Notes 00E and
+00G. For \(t\ge23\), \(j\ge1\) and \(\eta>0\), suppose
+\begin{equation}\label{opt:input}
+  54\max(23.026,t)+73.51\le 50j\log2,\qquad
+                  \eta(t+1.7396)\ge 8/3.
+\end{equation}
+Then \(H\ge\Tw_j\) implies \((1-\eta)H<R\).
+The input follows by taking \(s=\max(10^{10},\lceil e^t\rceil)\)
+and the loss parameter \(1/(t+3.073)\) in the shifted estimate.
+Its Lean proofs are \texttt{Shift.main} and
+\texttt{Shift.master\_fits} in the \texttt{ABCHeight} namespace.
+
+\begin{theorem}\label{opt:strong}
+For every \(\delta>0\), \(j\ge j(\delta)\) and \(H\ge\Tw_j\),
+\begin{equation}\label{opt:spare}
+       (1+\delta/10^6)H<(1+\delta)R .
+\end{equation}
+In particular
+\[
+ S_\delta(a,b,c)<c^{-\delta/10^6}<2^{-\delta}=S_\delta(1,1,2).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose the two parameters simultaneously,
+\[
+   t=\frac{34.65735j-73.51}{54},\qquad
+   \eta=\frac{999999}{1000000}\frac{\delta}{1+\delta}.
+\]
+As \(j\ge38\), \(t\ge23.026\) and
+\(\log2>0.693147\) give the first part of \eqref{opt:input}.
+
+For the second, the two inequalities
+\begin{align*}
+ \tfrac{999999}{1000000}(34.65735j+20.4284)&\ge34.6573j+20.4284,\\
+      \delta(34.6573j+20.4284)&\ge144(1+\delta)
+\end{align*}
+follow from \(j\ge38\) and \eqref{opt:index}, respectively.
+Use \(54(t+1.7396)=34.65735j+20.4284\), then multiply the
+resulting logarithmic bound by \(1+\delta\).
+Finally \(H\ge\Tw_j\ge10^6>10^6\log2\).
+\end{proof}
+
+\begin{cor}\label{opt:exact}
+For each \(\delta_0>0\), the single finite list of all admissible
+triples with
+\[
+           c<M,\qquad M=3^{\Tw_{j(\delta_0)}}
+\]
+contains every maximizing triple for every \(\delta\ge\delta_0\).
+The maximum of the list is the least uniform multiplier. For positive
+integers \(p,q\) and \(\delta=p/q\), the finite search at
+\(\delta_0=\delta\) is primitive recursive and returns all ties exactly.
+\end{cor}
+
+\begin{proof}
+The index in \eqref{opt:index} is nonincreasing. Also
+\(c\ge M\) implies \(H\ge\Tw_{j(\delta_0)}\), since \(\log3>1\).
+The excluded triples lose strictly to the retained triple \((1,1,2)\).
+A maximum on the list works globally, and a smaller bound fails at
+a maximizing triple.
+
+Compute the ceiling in \eqref{opt:index} using
+\(1+\lfloor(1440000q+1235716p-1)/(346573p)\rfloor\).
+Compare scores by cross multiplication on \((c^q,P^{p+q})\).
+A bounded enumeration followed by a bounded filter and integer
+comparison uses only primitive recursion. If \((u,v)\) is the code
+of a winner, the \(n\)-th dyadic approximation from below is
+\[
+  2^{-n}\left\lfloor
+     \left\lfloor u\,2^{nq}/v\right\rfloor^{1/q}
+     \right\rfloor .
+\]
+Indeed an integer \(m\ge0\) passes the test precisely when
+\(m^qv\le u\,2^{nq}\).
+\end{proof}
+
+\section{How the winner changes}\label{opt:envelope}
+
+\begin{theorem}\label{opt:records}
+On every half-line \([\delta_0,\infty)\) with \(\delta_0>0\),
+\(\log K\) is the maximum of finitely many affine functions. It is
+convex, strictly decreasing and piecewise affine. Across each change
+of winning pair, both \(P\) and \(c\) decrease as \(\delta\) increases.
+The pair \((2,2)\) wins alone for all sufficiently large \(\delta\).
+\end{theorem}
+
+\begin{proof}
+Use Corollary~\ref{opt:exact} with the functions
+\(H-R-\delta R\). Every slope is strictly negative since \(P\ge2\).
+A fixed function attains the maximum on an interval, possibly a point
+or the empty set, by intersecting the linear inequalities against
+all the others.
+
+If the winners at \(\delta_1<\delta_2\) are
+\((P_1,c_1),(P_2,c_2)\), their two comparisons give
+\[
+  (1+\delta_1)(R_1-R_2)\le H_1-H_2\le
+                        (1+\delta_2)(R_1-R_2).
+\]
+Thus \(R_1\ge R_2\), with equality exactly when \(H_1=H_2\).
+If \(P=2\), pairwise coprimality forces both summands to be one.
+The term \(-\delta\log2\) has strictly larger slope than each other
+term in the finite family, so it eventually wins alone. For instance,
+take \(\delta_0=1\) and \(\delta>\log M/\log(3/2)\).
+\end{proof}
+
+\begin{theorem}[Ties]\label{opt:ties}
+At a positive nonintegral rational \(\delta\), equality of the scores
+of any two admissible triples forces equality of their radicals and
+heights. Every breakpoint in \(0<\delta<1\) is transcendental,
+and infinitely many such breakpoints accumulate at \(0\).
+\end{theorem}
+
+\begin{proof}
+Write \(\delta=p/q\) with \(q\nmid p\). Equal scores give
+\(c_1^qP_2^{p+q}=c_2^qP_1^{p+q}\).
+If the squarefree integers \(P_1,P_2\) differ, take a prime
+dividing exactly one of them. Its valuation on the two sides forces
+\(q\mid p+q\), a contradiction. Hence \(P_1=P_2\) and \(c_1=c_2\).
+
+At a breakpoint two distinct slopes agree. Their radicals differ and
+\[
+        (P_1/P_2)^{1+\delta}=c_1/c_2 .
+\]
+If \(\delta\) is algebraic irrational, this contradicts the
+\href{https://www.cambridge.org/core/books/abs/irrational-numbers/gelfondschneider-theorem/BEB195D155B5E21FC90467893CFBEE6E}{Gelfond--Schneider theorem}
+(I.~Niven, \emph{Irrational Numbers}, Theorem~10.1).
+The rational case in \((0,1)\) has just been excluded.
+
+To see that there are infinitely many changes, take
+\(0<\delta\le1/2\) and choose \(k\ge1\) with
+\(2^k\le1/\delta<2^{k+1}\).
+Use \((1,3^{2^k}-1,3^{2^k})\). Repeated difference of squares,
+starting with \(3^2-1=8\), gives
+\(2^{k+2}\mid 3^{2^k}-1\). Hence
+\[
+ P\le3(c-1)/2^{k+1},\qquad
+ K(\delta)>\frac{2^{k+1}}{3c^\delta}
+           \ge\frac{2^{k+1}}{9}>\frac{1}{9\delta}.
+\]
+Here \(P<c\) since \(k\ge1\). Finitely many affine pieces near zero
+would give a bounded limit for \(\log K\) there. Local finiteness
+away from zero follows from Theorem~\ref{opt:records}.
+\end{proof}
+
+The pairs \((1,18)\) and \((3,16)\) of summands give \(c=19\) and
+\(P=114\). Thus the tie theorem concerns the two numerical data.
+It gives no general uniqueness of the summands.
+
+\section{A certified interval about a rational point}\label{opt:stable}
+
+We can give an interval where every winning triple stays fixed
+without computing any logarithmic intersections.
+
+\begin{prop}\label{opt:interval}
+Let \(p,q>0\), \(q\nmid p\), \(\delta=p/q\), and set
+\(M=3^{\Tw_{j(\delta)}}\), \(D=M^{3p+4q}\). If
+\[
+  |\theta-\delta|<
+  \min\left(\frac{\delta}{2\cdot10^6},\frac1{3qD\log M}\right),
+\]
+then the maximizing triples at \(\theta\) are exactly those at
+\(\delta\).
+\end{prop}
+
+\begin{proof}
+First the same list at \(M\) works slightly to the left of \(\delta\).
+For \(H\ge\Tw_{j(\delta)}\), \eqref{opt:spare} gives
+\[
+ (1+\theta)R-H>
+ \left(\frac{\theta-\delta+(1+\theta)\delta/10^6}{1+\delta}\right)H.
+\]
+If \(\theta\ge\delta\), Theorem~\ref{opt:strong} already suffices.
+Otherwise the parenthesis exceeds
+\(\delta(1/2+\theta)/(10^6(1+\delta))\ge\delta/(2\cdot10^6)\).
+Since \(\Tw_j\ge2^{21}>2\cdot10^6\) for \(j\ge38\), this excludes
+the tail by comparison with \(2^{-\theta}\).
+
+For list entries, \(P<M^3\). Compare two unequal scores at \(\delta\).
+Their ratio, raised to the \(q\)-th power and ordered to exceed one,
+is \(v/u\) with \(1\le u<v\le D\). Thus the logarithmic gap is at
+least \((1-u/v)/q\ge1/(qD)\). Every difference of slopes has
+absolute value at most \(3\log M\). No strict comparison can reverse
+or turn into a tie. Every equality persists by Theorem~\ref{opt:ties}.
+\end{proof}
+
+\clearpage
+\section{What the formal checks establish}\label{opt:checks}
+
+Our Lean proof uses the polynomial construction, Witt transport,
+decoding, height comparison and numerical estimates from the direct
+derivation in Note 00G. We retain OpenAI's formal definitions of the
+score, the optimal multiplier, and the original list. The code also
+uses its lemmas for enumeration, comparison, primitive recursion and
+decoding, and the implication
+\oaim{EffectiveBound}{15-L27}{effective\_abc\_of\_log\_radical\_bound}.
+Both published \texttt{Main} modules are absent from this derivation.
+Here is how we recover the original logarithmic statement. Given
+\(0<\eta<1/2\), put \(\delta=\eta/(1-\eta)\).
+Then \((1-\eta)(1+\delta)=1\). By Theorem~\ref{opt:factor},
+\(j=i(\eta)\) is admissible in Theorem~\ref{opt:strong}.
+Dropping its surplus and multiplying by \(1-\eta\) gives the desired
+strict logarithmic bound. This is the only input to the cited
+implication. Thus the original effective specification follows
+from the new argument, including its original cutoff.
+
+The smaller search is also verified directly. Equality of membership
+holds for each triple. This comparison does not require the lists
+to use the same ordering. For nonintegral rational increments even
+the two natural numbers in the winning power code agree, by the
+valuation argument. At integral increments the verification still
+gives the exact same optimal value and every winning triple.
+
+The following names are in \texttt{ABCHeight.Direct}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Representative declarations\\ \midrule
+Tower match and sharp factors & \texttt{same\_tower}, \texttt{all\_indices}, \texttt{sharp\_indices}\\
+Surplus and tail & \texttt{spare}, \texttt{strict\_tail}\\
+The least uniform constant & \texttt{best\_exists}, \texttt{least\_multiplier}\\
+Winners and exact approximations & \texttt{all\_ties}, \texttt{smallPower\_exact}\\
+Primitive recursion & \texttt{small\_computable}\\
+Original effective specification & \texttt{recover\_log}, \texttt{recover\_spec}\\
+One list for a half-line & \texttt{one\_list}, \texttt{best\_between}\\
+Order of records and rational ties & \texttt{record\_order}, \texttt{unique\_support}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The transcendence argument, the accumulation at zero and the explicit
+interval of Proposition~\ref{opt:interval} are mathematical proofs in
+this note. They are outside this list of formal checks.
+
+\paragraph{Scope.}
+The numerical comparison is with the
+\href{https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1}{specified OpenAI release}.
+It concerns the index in a particular tower and makes no claim of
+priority over every other bound. AI systems assisted with research,
+formalization and writing. This is a draft for review.
+\end{document}

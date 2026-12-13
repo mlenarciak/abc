@@ -9,7 +9,7 @@ $$
 g(b,h)=\gcd(F_b,F_{b+h})\le377^{2\lfloor\sqrt h\rfloor}+1,
 \qquad \sup_{b\ge0}\log g(b,h)=o(\sqrt h). \tag{2}
 $$
-The first bound in (2) is effective. Both estimates apply on the benchmark progression $b=227+256j$. Finiteness of the exceptional rows with unrestricted cofactors remains open. [Distinct fields, Note 12](12-supported-pell-units.md) · [Definition of an exceptional row, Note 18](18-first-square-hit.md)
+The first bound in (2) is effective. Both estimates apply on the benchmark progression $b=227+256j$. [Note 00](00-effective-abc.md) proves finiteness of the exceptional rows with unrestricted cofactors. [Distinct fields, Note 12](12-supported-pell-units.md) · [Definition of an exceptional row, Note 18](18-first-square-hit.md)
 
 ## A square product forces a large span
 

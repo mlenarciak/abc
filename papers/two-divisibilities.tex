@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Two divisibilities at moving square divisors},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} TWO DIVISIBILITIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 39 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Two divisibilities at moving square divisors}
+
+\begin{abstract}
+Let $p^2\mid 1+169\cdot29^{2n}$ and $p\ge29^{3n/4}$, with no primality assumption. For fixed nonzero integers $a,b,c,d$, the greatest common divisor of $ap-b$ and any nonzero $c29^j-d$ with $0\le j\le 2n$ is at most $p^{32/45+o(1)}$. This is an ineffective estimate. We use simultaneous divisibility conditions in a Subspace Theorem argument. When an algebraic relation survives, we bound two orders of its discriminant. The last equality case requires the first variation of a polynomial in a moving coefficient.
+\end{abstract}
+
+\section{Statement}
+
+Let $n\to\infty$ through positive integers. Write
+\[
+ P=29^{n/8},\quad B=1+169\cdot29^{2n},\qquad
+ p\in\Z,\quad p\ge P^6,\quad p^2\mid B,\qquad m=B/p^2 .
+\]
+Fix nonzero integers $a,b,c,d$. For integers $0\le j\le 2n$ put
+\[
+ Q=29^j,\qquad C=cQ-d\ne0,\qquad D=\gcd(ap-b,C).
+\]
+\begin{theorem}\label{main}
+Uniformly in $j,p$ under the stated assumptions,
+\[
+   D\le p^{32/45+o(1)},\qquad
+          \frac{|ap-b|}D\ge p^{13/45-o(1)}
+                       \ge 29^{(13/60-o(1))n}.
+\]
+\end{theorem}
+In particular the bound is uniform on the far side of the midpoint, $n<j\le 2n$. For $j\le n$, the elementary bound in \cite[Theorem 1]{Mid} is stronger and effective after changing signs and removing the fixed common factor of $a,b$.
+
+As $13$ occurs with exponent at most two, the result also holds with $Q$ replaced by an arbitrary positive divisor of $169\cdot29^{2n}$. The theorem bounds the size of a common divisor if it exists. It does not force any such divisor to be large and leaves open the existence of infinitely many $n$ admitting $p$ in this range.
+
+Our method adapts the dimension and width estimates of the work on Gaussian projections \cite[Sections 3--5]{G}. We include the details over the rationals. We use the Subspace Theorem in Schlickewei's form \cite[Theorem 2.5]{Bilu} and Siegel's theorem \cite[Theorem 1.1]{ABP}.
+
+\section{The coefficient field and the weights}
+
+Suppose there is a counterexample sequence to the theorem. Take subsequences throughout, obtaining limits
+\[
+  \frac{\log p}{u}\to s,\qquad
+  \frac{\log Q}{u}\to q,\qquad
+  \frac{\log D}{u}\to w,\qquad u=\log P.
+\]
+We have
+\[
+ 6\le s\le8,\qquad
+   w>\tau s>4,\qquad \tau=\frac{32}{45},\qquad w\le\min(q,s).
+                                                        \tag{1}
+\]
+As $q>0$ the $29$-part of $D$ is bounded, because $D\mid C$.
+Heights in what follows are logarithmic. We work with $S=\{\infty,29\}$ and $|29|_{29}=1/29$.
+
+If $q/8$ is irrational, take $X=29^n$, $Y=29^j$, $E=\Q$. If $q/8=l/k$ in lowest terms, pass to $n=kh+n_0$ with $0\le n_0<k$ fixed. Take
+\[
+     X=29^h,\qquad Q=\lambda X^l,\quad \lambda=29^{j-lh},\qquad E=\Q(\lambda).
+\]
+Here $\log\max(\lambda,\lambda^{-1})=o(u)$. We may take $\lambda$ constant or taking distinct values.
+
+Let $\mathbf X$ denote the list $(X,Y)$ or $(X)$, respectively. By diagonal extraction we stabilize every polynomial equality over $\Q$ among $\mathbf X,p,D,|C|/D$ and $\lambda$ when present, so it holds eventually or fails eventually. Modulo eventual equality, these sequences and their rational functions with nonzero denominators form a field. In the nonconstant case $\lambda$ is transcendental over $\Q$ in this field. We use exactly $E=\Q(\lambda)$, even if its numerical values $\lambda$ are perfect powers. Every fixed element of $E$ has rational logarithmic height $o(u)$.
+
+For an exponent vector $\nu$, define $\theta(\nu)=8\nu_1+q\nu_2$ in the two-variable case and $\theta(\nu)=8\nu_1/k$ otherwise. This is the limit of $\log|\mathbf X^\nu|/u$, with its negative the corresponding $29$-adic limit. Different monomials have distinct weights. Thus $\mathbf X$ is algebraically independent over $E$, by the unique largest term at infinity in every nonzero Laurent polynomial.
+
+Write $R=E[\mathbf X^{\pm1}]$, $K=\operatorname{Frac} R$. For nonzero $f\in R$ put
+\[
+  h_\infty(f)=\max_{\nu\in\operatorname{supp} f}\theta(\nu),\quad
+  h_{29}(f)=-\min_{\nu\in\operatorname{supp} f}\theta(\nu),\quad
+  W(f)=h_\infty(f)+h_{29}(f).
+\]
+These functions are additive on products. The width $W$ is nonnegative, vanishing exactly on units. We have $W(B)=16$ and $W(C)=q$.
+
+\begin{lem}\label{dim}
+Let $V$ be a vector space of finite dimension $N>0$ over $E$ in the field of sequences. Assume that after multiplying a fixed basis by a common eventually nonzero rational sequence of logarithmic height $o(u)$ its entries belong to $G\Z[1/29]$, where $G>0$ is an integer prime to $29$ with $\log G=(g+o(1))u$. Suppose that all basis entries have logarithmic height $O(u)$. For each $v\in S$, let $f_{vi}$ be an $E$-basis of $V$ with $\log |f_{vi}|_v\le(c_{vi}+o(1))u$. Then
+\[
+                         Ng\le\sum_{v,i}c_{vi}.                 \tag{2}
+\]
+\end{lem}
+\begin{proof}
+Express the two local bases in the original basis. Let $E_t$ be the $\Q$-span of the products of at most $t$ entries of these matrices, including $1$, and $r_t=\dim_\Q E_t$. Polynomial growth gives, for any $\delta>0$, a fixed $t$ with $r_{t+1}\le(1+\delta)r_t$. Multiply the original basis elements by a basis of $E_{t+1}$, obtaining $Nr_{t+1}$ independent sequences over $\Q$. At $v$ take as fixed rational linear forms the products of the $f_{vi}$ with a basis of $E_t$. Complete these $Nr_t$ independent forms by at most $N\delta r_t$ coordinate projections. Their extra upper bounds are uniform in $t$, at the scale $u$, since all elements of $E$ have logarithmic height $o(u)$.
+
+After clearing the finitely many extra small denominators and dividing by $G$, the coordinate vector is $S$-integral, with logarithmic projective height $O_t(u)$. Failure of (2) gives, for small fixed $\delta$, a product over all places in $S$ and all forms at most $\exp(-c_0 u)$ for some $c_0>0$. By \cite[Theorem 2.5]{Bilu} a fixed rational dependence holds on an infinite subsequence, contradicting stabilization and independence. For a single coordinate use the product formula.
+\end{proof}
+
+\section{The coefficient bound with denominators}
+
+\begin{lem}\label{coeff}
+Suppose $z\ne0$ has logarithmic height $O(u)$ and degree $N$ over $K$, and
+\[
+  \log |z|_v\le(t_v+o(1))u\quad (v\in S),\qquad
+  z\in A^{-1}\Z[1/29],\quad \log A=(\alpha+o(1))u
+\]
+for a positive integer sequence $A$ included in the stabilization, prime to $29$. Let $\sum_{i=0}^N f_i Z^i$ be its primitive minimal polynomial in $R[Z]$. Put
+\[
+  M_v=\max_{i:f_i\ne0}\{h_v(f_i)+i t_v\},\qquad T=t_\infty+t_{29}.
+\]
+Then
+\[
+        M_\infty+M_{29}\le N(T+\alpha),\qquad
+                         W(f_N)\le N\alpha.                    \tag{3}
+\]
+If $z$ is integral, take $\alpha=0$. The polynomial can then be made monic over $R$, with each nonzero coefficient satisfying $h_v(f_i)\le(N-i)t_v$ after this normalization.
+\end{lem}
+
+\begin{proof}
+Use all monomials $\mathbf X^\nu z^i$ with $0\le \nu_j\le M$, $0\le i\le J$ for $J\ge N$. By Gauss's lemma all relations are generated by the minimal polynomial, and a basis for relations supported in this box consists of its monomial multiples fitting in the box. Indeed exponent extrema for each coordinate add under multiplication, so every monomial of a multiplier must fit separately.
+
+At $v$, order the monomials by decreasing upper weight $\theta_v(\nu)+i t_v$, with $\theta_\infty=\theta$, $\theta_{29}=-\theta$, and a lexicographic tie break. Each relation in this basis has a distinct leading monomial, since the order is translation invariant. Dropping these leading terms gives a basis of the span. For a relation translated by $\mathbf X^\mu Z^j$ the omitted upper weight is $\theta_v(\mu)+j t_v+M_v$.
+
+Apply (2) with $G=1$ to the span scaled by $A^J$. Each monomial becomes $S$-integral after this scaling. Use the scaled monomial bases at both places, still of logarithmic height $O(u)$ for fixed $M,J$. This adds $J\alpha$ to the sum of the two weights per basis element. For each fixed $j=0,\ldots,J-N$ the number of admissible translations divided by $(M+1)^{\#\mathbf X}$ tends to one as $M$ grows. Divide by $(M+1)^{\#\mathbf X}$ and let $M\to\infty$ for fixed $J$. The sum of the monomial weights before deletion contributes $\sum_{i=0}^J iT$, giving
+\[
+  0\le NJ\alpha+\sum_{i=J-N+1}^{J} iT
+                     -(J-N+1)(M_\infty+M_{29}).
+\]
+Divide by $J$ and let $J\to\infty$. This proves (3), since the two leading terms already contribute $W(f_N)+NT$. When $\alpha=0$, the leading coefficient is a unit attaining both maxima, giving the last assertion.
+\end{proof}
+
+\section{The complementary divisor}
+
+The element $B$ is irreducible in $R$. In either case it has the form $1+(13\cdot29^{n_0})^2 X^{2k}$, using $k=1,n_0=0$ in two variables. Its reciprocal polynomial is the product over $\Q(i)$ of the conjugate factors $X^k\pm i13\cdot29^{n_0}$, each Eisenstein at $3+2i$. Thus the reciprocal is irreducible over $\Q$, and adjoining independent variables or inverting the Laurent variables preserves irreducibility.
+
+\begin{lem}\label{curve}
+In the one-variable case with constant $\lambda$, $p$ is transcendental over $K$.
+\end{lem}
+\begin{proof}
+Suppose otherwise. Let $F(Z)\in R[Z]$ be the monic minimal polynomial of $p$ by Lemma~\ref{coeff}. The element $m$ is integral over $R$ by the same lemma, since $m=B/p^2\in K(p)$ and it is an integer of height $O(u)$. Consider the affine curve obtained by adjoining the coordinates $X,X^{-1},p,m$ in this function field. It is defined by the kernel of evaluation from a polynomial algebra over $\Q$. This ideal is finitely generated, so the numerical sequences give infinitely many rational $S$-integral points on the curve. It is irreducible by construction and geometrically irreducible, since distinct conjugate components would intersect in only finitely many points.
+
+By \cite[Theorem 1.1]{ABP} its smooth projective model has genus zero and at most two geometric points at infinity. These points include all zeros and poles of the nonconstant $X$, since both $X,X^{-1}$ are affine coordinates. Over the algebraic closure, choosing a parameter placing that zero and pole at zero and infinity expresses $X$ as a constant times a power of the parameter. Hence the map by $X$ is unramified above finite nonzero values.
+
+On the other hand $p$ has a zero above a finite nonzero $X$. To see this, write $N=[K(p):K]$. The coefficient estimate for the constant terms of the two monic equations gives
+\[
+  W(\operatorname{Norm}_{K(p)/K}p)\le Ns,\qquad
+  W(\operatorname{Norm}_{K(p)/K}m)\le N(16-2s),
+\]
+using $(t_\infty,t_{29})=(s,0),(16-2s,0)$ respectively, and for $m$ raising its norm from $K(m)$ to the appropriate power. Both inequalities are equalities by $p^2m=B$. Thus the constant term of $F$ has a nonzero root in the $X$-torus. Above it there is a point with $p=0$, since the monic plane equation has such a point and normalization is surjective. There $m$ is regular by integrality over $R$, but $B=p^2m$ must have order one by unramifiedness and squarefreeness. This is impossible.
+\end{proof}
+
+Set $Y_0=169\cdot29^{2n-j}$, so $B=1+QY_0$. Multiplying this identity by $a^2c$ gives
+\[
+           D\mid c(mb^2-a^2)-a^2dY_0 .
+\]
+
+If $16-q<w$, both $Y_0$ and $m$ are $o(D)$ as $16-2s\le4<w$. Hence the displayed multiple vanishes eventually. This is impossible by \cite[Theorem B(3)]{Grid}. Indeed that theorem states that for any fixed bound on the number of signed powers of $29$ summing to a positive integer $H$, for all sufficiently large $n$ one has $B\mid H$ whenever $BH$ is a square. Here
+\[
+  H=b^2 c^2 m=a^2 c(c+dY_0)
+\]
+has such a representation by repeating fixed integer coefficients, $BH=(bcmp)^2$ and $0<H<B$ eventually.
+
+Thus $q\le16-w$. By (1),
+\[
+                w>\tau s,\qquad \frac{w}{q}\ge \frac{w}{16-w}> \frac{32}{33}\cdot\frac{s}{16}.
+                                                               \tag{4}
+\]
+Indeed $\tau/(1-\tau s/16)\ge32/33$ for $s\ge6$.
+
+\section{Two conditions on powers of a free variable}
+
+Suppose first $p$ is transcendental over $K$. Fix a positive integer $A$ and integers $0\le L,J\le A$. Use monomials $\mathbf X^\nu p^i$ with $0\le i<A$ and $0\le\theta(\nu)\le M$. In two variables also impose $0\le\nu_2\le H_0$. Write $V_M$ for the number of permitted $\nu$ (suppressing $H_0$ in the notation). The $A V_M$ monomials are independent over $E$.
+
+For a polynomial in these monomials with $p$ replaced by a formal variable $Z$, impose for each $0\le i<A$ both conditions
+\[
+\begin{array}{ll}
+ [Z^i] & \text{is divisible in }R\text{ by }B^{b_i},
+                         \quad b_i=\lceil(L-i)_+/2\rceil,\\
+ {[(Z-b/a)^i]} & \text{in expansion about }b/a\text{ is divisible by }C^{c_i},
+                      \quad c_i=(J-i)_+ .
+\end{array}                                                     \tag{5}
+\]
+
+On any fixed basis, the evaluations at $Z=p$ are divisible outside $S$ both by $p^L$ and by $D^J$ after clearing denominators of logarithmic height $o(u)$. Indeed $p^2\mid B$, $D\mid ap-b,C$ and $\gcd(D,p)\mid b$. Also $29\nmid p$ and the $29$-part of $D$ is bounded. We may lose a bounded common factor when combining the two divisibilities. For (2) take $G$ equal to the lcm of $p^L$ and the prime-to-$29$ part of $D^J$. All coefficients used to express the divisibilities have logarithmic height $o(u)$ before evaluating Laurent monomials, and the latter are $S$-units.
+
+Let $r_M$ be the codimension imposed by (5). In one variable we have
+\[
+ V_M=\lfloor k M/8\rfloor+1,\qquad
+ r_M\le\sum_i(2k b_i+l c_i)
+\]
+by polynomial remainders. In two variables, for each fixed $\nu_2$ there are $M/8+O(1)$ allowed $\nu_1$. The values of $\nu_1$ over the whole support lie in the interval $[-qH_0/8,M/8]$. The first divisibility uses the variable $X$ and the second uses $Y$, giving
+\[
+ V_M=(H_0+1)(M/8+O(1)),\quad
+ r_M\le\sum_i\left(2(H_0+1)b_i+
+                    ((qH_0+M)/8+1)c_i\right).
+\]
+Negative powers cause no difficulty since $B,C$ have nonzero constant terms in the respective variables. Taking $H_0=M^2$ in this second case, we obtain in both cases
+\[
+       \limsup_{M\to\infty}\frac{M r_M}{V_M}
+                       \le\sum_i(16 b_i+q c_i).                 \tag{6}
+\]
+
+At infinity and at $29$ separately, row reduce a basis of the constrained space in decreasing order of upper weight. Each row has upper weight at most that of its pivot monomial, since row operations use fixed elements of $E$. At infinity the weights $\theta(\nu)+is$ are nonnegative. At $29$ they are $-\theta(\nu)\ge-M$. The sum of both upper weights over all monomials is $V_M sA(A-1)/2$. The loss from dropping $r_M$ pivot positions at each place is at most $M r_M$. Thus (2) gives
+\[
+  (A V_M-r_M)(sL+wJ)
+          \le V_M s A(A-1)/2+M r_M .
+\]
+Use (6) after dividing by $V_M$. Then take $L=\lfloor As/8\rfloor$ and $J=\lfloor Aw/q\rfloor$, which are at most $A$, divide by $A^2$ and let $A\to\infty$. Since $\sum b_i=L^2/4+O(A)$ and $\sum c_i=J(J+1)/2$, this yields
+\[
+                s^2/8+w^2/q\le s.
+\]
+But $w^2/q>(32/33)(32/45)s^2/16>s/4$ by (4), and $s^2/8\ge 3s/4$, a contradiction.
+
+\section{The discriminant in the algebraic case}
+
+Suppose now that $p$ has degree $N$ over $K$. By Lemma~\ref{curve} the constant-$\lambda$ case has been excluded. For two variables $C=cY-d$ is irreducible in $R$. In one variable $\lambda$ is transcendental over $\Q$, and $C=c\lambda X^l-d$ is irreducible over $E$ by Eisenstein at $\lambda$ applied to the reciprocal. In particular $B,C$ are distinct irreducibles.
+
+Let $F(Z)=\sum_{i=0}^N f_i Z^i\in R[Z]$ be the monic minimal polynomial of $p$ by Lemma~\ref{coeff}. As in Lemma~\ref{curve}, $m$ is integral over $R$ and $W(f_0)=Ns$. The norm identity and irreducibility of $B$ give
+\[
+                   f_0=\text{unit}\cdot B^r,\qquad
+                   16r=Ns.                                 \tag{7}
+\]
+
+For $H=B,C$ extend $\ord_H$ to a splitting field of $F$, with $\ord_H(H)=1$. All roots $y_i$ of $F$ are integral at both valuations. At $B$ we have $a_i=\ord_B(y_i)\in[0,1/2]$, since $B/y_i^2$ is a conjugate of $m$ and is integral. By (7), $\sum a_i=r$. Consequently
+\[
+ \ord_B(\operatorname{disc} F)\ge\sum_{i\ne j}\min(a_i,a_j)
+        \ge2r^2-r,
+\]
+using $\min(a_i,a_j)\ge2a_i a_j$ and subtracting the diagonal.
+
+At $C$, put $b_i'=\min(1,\ord_C(y_i-b/a))$. We claim that $b_*=\sum_i b_i'$ is an integer and $qb_*\ge wN$. Indeed
+\[
+               F((CZ+b)/a)=\prod_i(CZ/a+b/a-y_i).
+\]
+The minimum coefficient order is additive on products by reducing modulo the valuation ideal after scaling each factor to minimum order zero. Thus the content over $R$ has $C$-order $b_*$, and no other irreducible can divide the content because the leading coefficient is $(C/a)^N$.
+Removing this content gives the primitive minimal polynomial of $z=(ap-b)/C$, with leading coefficient of width $q(N-b_*)$.
+
+Apply Lemma~\ref{coeff} to $z$ with denominator $|C|/D$ stripped of its $29$-part, which has $\alpha=q-w$. We may take $t_\infty=s-q$, $t_{29}=0$. Thus $q(N-b_*)\le N(q-w)$ as claimed. In particular $b_*>(32/33)r$ by (4), (7). By the same discriminant estimate,
+\[
+       \ord_C(\operatorname{disc} F)\ge \sum_{i\ne j}\min(b_i',b_j')
+            \ge b_*^2-b_* .
+\]
+
+By Lemma~\ref{coeff}, $h_\infty(f_i)\le(N-i)s$ and $h_{29}(f_i)\le0$ for nonzero coefficients. The discriminant of a monic polynomial is homogeneous of weight $N(N-1)$ for coefficient weights $N-i$, by scaling every root. It is nonzero in characteristic zero. Hence
+\[
+  16(2r^2-r)+q b_*(b_*-1)
+                \le W(\operatorname{disc} F)\le N(N-1)s.
+\]
+Using (7) and $s\ge6$ gives
+\[
+   q b_*(b_*-1)\le16r(N-2r)\le4Nr.
+\]
+
+Consequently $b_*-1<(4/w)r<(15/16)r$. If $b_*\ge r+1$ this is impossible. If $b_*\le r-1$, then $1\le r-b_*<r/33$, so $b_*-1>(31/33)r>(15/16)r$. Thus
+\[
+                        b_*=r.                              \tag{8}
+\]
+
+The orders at $B$ and at $C$ give the following coefficient conditions.
+\begin{align*}
+  B^{(r-\lfloor i/2\rfloor)_+}&\mid [Z^i]F,\\
+  C^{(r-i)_+}&\mid [(Z-b/a)^i] F.                          \tag{9}
+\end{align*}
+For the first, expand in the roots. Omitting $i$ roots from the product can lower its order by at most $i/2$. For the second, the minimum coefficient order of $F((CZ+b)/a)$ is $r$ by (8).
+
+In two variables specialize simultaneously to $B=C=0$, possible with both variables nonzero. The resulting monic polynomial must be divisible by $Z^{2r}(Z-b/a)^r$. This contradicts $3r>N$ by (7). It remains to rule out (9) in the one-variable case with moving $\lambda$.
+
+\section{Specializing the moving coefficient}
+
+Write
+\[
+     \rho=r/N=s/16,\qquad z=l/(2k)=q/16 .
+\]
+By $q b_*\ge wN$, (8) and $q\le16-w$,
+\[
+   z>\tau>2/3,\qquad z\le1-w/16<2\rho\le1,\qquad
+                   2+z>1/\rho .                              \tag{10}
+\]
+Since $\tau>2/3$ and $\rho\ge3/8$, the last inequality is strict. Scale $X$ and $Z$ by nonzero algebraic constants so that, writing $Y$ for the scaled $Z$, the two conditions in (9) refer to $1+X^{2k}$ at $Y=0$ and to $X^l-u_0$ at $Y=1$. Here $u_0$ is a fixed nonzero constant times $\lambda^{-1}$ and is transcendental over the enlarged constant field.
+
+By Lemma~\ref{coeff}, each occurring $X^hY^i$ satisfies
+\[
+             h\ge0,\qquad h/(2k)+\rho i\le r.
+\]
+Clear the rational function denominators in $u_0$ and remove the largest common power of $u_0$. Write the result
+\[
+             F_0(X,Y)+u_0F_1(X,Y)+u_0^2 F_2(X,Y)+\cdots ,
+                         \qquad F_0\ne0 .
+\]
+Divisibility in (9) holds polynomially in $u_0,X$ after this operation, by division by monic polynomials in $X$ with nonzero constant term in the rational function field.
+
+Write $T=X^{2k}$. Split $F_a$ into classes $X^{2kx}P_{a,x}(T,Y)$ where $x\in\{0,1/(2k),\ldots,(2k-1)/(2k)\}$, summing over these $x$. Define the weighted degree of $T^hY^i$ as $h+\rho i$, and the weighted order at a point as the minimum weight among nonzero terms expanded there, zero polynomial having infinite order. Use weights $(1,1/2)$ at $(-1,0)$ and $(1,z)$ at $(0,1)$. Both orders and the weighted degree are additive on products of nonzero polynomials by multiplication of the extreme parts.
+Each $P_{a,x}$ has degree at most $r-x$ and order at least $r$ at $(-1,0)$ by (9). Also $P_{0,x}$ has order at least $zr-x$ at $(0,1)$, by the second condition of (9) at $u_0=0$.
+
+Put $L_0=Y^2-1-T$, of degree $1$ and orders $1,z$ at these two points. We claim
+\[
+                          F_0=L_0^r                           \tag{11}
+\]
+up to a nonzero constant. Restrict a class polynomial to $T=Y^2-1$. Its ordinary degree in $Y$ is at most $(r-x)/\rho$, since $2\le 1/\rho$.
+
+It has vanishing orders at least $2r$ at $0$ and $zr-x$ at $1$. Their sum exceeds this degree bound by (10), so $L_0$ divides the class polynomial. Division by $L_0$ leaves the three bounds with $r$ decreased by one. Repeating while this parameter is positive leaves degree at most $-x$. This gives (11), and we scale the constant to one.
+
+For $0\le i\le r$, denote by $F_{a,i}^*$ the coefficient of $(Y-1)^i$ in $F_a$. Comparing constant and linear terms in $u_0$ in the second condition of (9) gives
+\[
+  X^{l(r+1-i)}\mid X^l F_{1,i}^*+(r-i)F_{0,i}^*.
+\]
+Indeed the derivative of $(X^l-u_0)^{r-i}$ cancels in this combination. Project onto exponents divisible by $2k$. With $x=1-z$ and $A=P_{1,x}$, the resulting polynomial
+\[
+  H=T A+\left(r-(Y-1)\partial_Y\right)L_0^r
+       =T A-r((Y-1)^2+T)L_0^{r-1}                           \tag{12}
+\]
+has order at least $(r+1)z$ at $(0,1)$.
+
+For $r\ge2$ restrict (12) to $T=Y^2-1$. The restriction of $A$ has order at least $(r+1)z-1$ at $1$, and order at least $2r$ at $0$. The sum exceeds its degree bound $(r-x)/\rho$, since
+\[
+   2r+(r+1)z-1-(r-x)/\rho
+              =r(2+z-1/\rho)+(1-z)(1/\rho-1)>0 .
+\]
+Thus $L_0$ divides $A$. Divide both $A$ and $H$ by $L_0$, keeping the numerical multiplier $r$ fixed in the second term of (12). The same proof applies with the exponents and order bounds decreased by one unit of the respective degree or order of $L_0$.
+
+After $r-1$ divisions the polynomial $A/L_0^{r-1}$ has degree at most $1-x=z<2\rho$ and order at least one at $(-1,0)$. It is a linear combination of $1,Y$, so this order condition forces zero. Now $H/L_0^{r-1}=-r((Y-1)^2+T)$ has order one at $(0,1)$, yet the required order is at least $2z>1$. This contradiction proves Theorem~\ref{main}. \qed
+
+\section{An exact test for the signed case}
+
+In the complementary-divisor step there is an elementary substitute for the grid theorem when $a=|b|=c=d=1$ and $Q>1$ is any divisor of $169\cdot29^{2n}$. A vanishing multiple there would give $m=1+169\cdot29^{2n}/Q$.
+
+\begin{prop}
+For $n\ge1$, let $V=13^i29^j$ with $0\le i\le2$, $j\ge0$ and $V<169\cdot29^{2n}$. Then $B(1+V)$ is not a square.
+\end{prop}
+\begin{proof}
+Both primes are $5\bmod8$. If $i,j$ have opposite parity, the product is $12\bmod16$. If both are even, put $V=v^2$. A square product would give $B=my^2$, $1+v^2=mz^2$ for the same positive squarefree integer $m$ and positive integers $y,z$. Since $0<v<13\cdot29^n$, this contradicts the negative Pell descent of \cite{Pell}.
+
+In the last case $i=1,\ j=2r+1$. Then $1+V=1+377\cdot841^r$ is prime to $5$, whereas $B\equiv20+10n\bmod25$. A square product requires $n\equiv3\bmod5$. Now $841^5\equiv1\bmod401$ and direct reduction modulo the prime $401$ gives
+\[
+  (1+169\cdot841^3)^{200}\equiv1,\qquad
+  (1+377\cdot841^t)^{200}\equiv-1\quad(0\le t\le4).
+\]
+The product therefore cannot be a square.
+\end{proof}
+
+\section*{Scope of verification}
+
+The Lean file \texttt{TwoDivisibilities.lean} proves Proposition~5 in its common-radicand formulation. It also checks the complementary divisibility and the numerical inequalities yielding the contradiction in the free case, (8) and the strict comparisons in (10). Theorem~\ref{main} remains a written proof.
+
+The script \texttt{two\_divisibilities.py} tests the two divisibilities and the discrete bounds. For 24 choices of $N,r,k,l$, it constructs the coefficient matrix of (9) after scaling and verifies full column rank at $u_0=7$ modulo $1009$. At $u_0=0$ a control loses one rank, as predicted by (11). These tests use no assumption that a benchmark exception exists.
+
+\begin{thebibliography}{9}
+\bibitem{Bilu}
+Y.~Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=7}{The many faces of the subspace theorem}, Astérisque 317 (2008), 1--38, Theorem 2.5.
+\bibitem{ABP}
+P.~Alvanos, Y.~Bilu and D.~Poulakis, \href{https://arxiv.org/pdf/0907.2097\#page=2}{Characterizing algebraic curves with infinitely many integral points}, arXiv:0907.2097, Theorem 1.1.
+\bibitem{G}
+M.~Lenarciak, \href{https://github.com/mlenarciak/abc/blob/0551e1d7e3a865f4b116591e75c6b434b631db30/papers/gaussian-projections.pdf}{Digits of projections of Gaussian divisors}, Research Note 11, Sections 3--5.
+\bibitem{Grid}
+M.~Lenarciak, \href{https://github.com/mlenarciak/abc/blob/0551e1d7e3a865f4b116591e75c6b434b631db30/proofs/104-powers-at-separated-scales.md}{Perfect powers on a grid of powers of one integer}, Theorem B(3), Section 11.
+\bibitem{Mid}
+M.~Lenarciak, \href{https://github.com/mlenarciak/abc/blob/0551e1d7e3a865f4b116591e75c6b434b631db30/papers/midpoint-index.pdf}{Rational residues at square divisors up to the midpoint}, Research Note 38, Theorem 1.
+\bibitem{Pell}
+M.~Lenarciak, \href{https://github.com/mlenarciak/abc/blob/0551e1d7e3a865f4b116591e75c6b434b631db30/lean/PellQuotient.lean}{PellQuotient.lean}, theorem \texttt{no\_smaller\_x}, and \href{https://github.com/mlenarciak/abc/blob/0551e1d7e3a865f4b116591e75c6b434b631db30/papers/signed-neighbors-of-square-divisors.pdf}{Common divisors of signed neighbors of square divisors}, Research Note 36.
+\end{thebibliography}
+\end{document}

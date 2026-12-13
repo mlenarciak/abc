@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Weighted jets and simultaneous orders of rational power products},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} WEIGHTED JETS AND SIMULTANEOUS ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 30 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\heading{Weighted jets and simultaneous orders\\[3pt]of rational power products}
+
+\begin{abstract}
+We bound the product of the orders to which several independent
+rational power products are congruent to one. The modulus can be composite.
+The order of the residue subgroup enters once, and in fixed rank
+the dependence on the logarithm of the largest coefficient is linear
+for one power product. We prove a weighted interpolation theorem on
+a torus, with an optional additive coordinate. A product of curves
+gives the multiplicity estimate. The additive coordinate allows a
+higher degree in the interpolation determinant at a controlled cost.
+\end{abstract}
+
+\section{Statement}
+
+Let $\alpha_1,\ldots,\alpha_k$ be multiplicatively independent
+rationals which are nonzero and units modulo $Q\ge2$, and write
+\[
+  P=\log Q,\qquad
+  g=\#\langle \bar\alpha_1,\ldots,\bar\alpha_k\rangle
+           \ \text{in }(\Z/Q\Z)^\times,\qquad h_i=h(\alpha_i),
+\]
+where $h(u/v)=\log\max(|u|,|v|)$ in reduced form.
+Suppose $b_1,\ldots,b_s\in\Z^k$ are linearly independent,
+$1\le s\le k$, and $\alpha^{b_i}\equiv1\bmod Q^{A_i}$
+for positive integers $A_i$. Put
+\[
+ B=\max(1,\max_{i,j}|b_{i,j}|),\quad
+ J=\log\big(\ee\, k\,2^{k+6}(kB)^k(P+1)\big),\quad
+ m=16+\left\lceil\frac{1024 k J}{P}\right\rceil .
+\]
+
+\begin{theorem}\label{main}
+Under these hypotheses we have
+\[
+  \boxed{\quad \prod_{i=1}^s A_i\le
+        2g\min(m,2^{25}k^2)(2m)^s
+        \left(\frac{2^{16} k^2}{P}\right)^k\prod_{j=1}^k h_j .\quad}
+                                                                   \tag{1}
+\]
+\end{theorem}
+
+Here the order refers to the exponent \(A_i\). For fixed \(k\)
+the dependence on \(B\) is through a factor
+\(O_k((1+\log B/P)^s)\), since the minimum in (1) is bounded
+in terms of \(k\). Compared with \cite[Theorem 1]{Order} we save
+a factor \(k^k\) and, when \(m>2^{25}k^2\), another factor
+\(m/(2^{25}k^2)\). The determinant uses the same residue lattice,
+but the interpolation theorem below permits a smaller set of columns.
+The additive coordinate and the products of integer-valued polynomials
+are motivated by Yu's auxiliary functions \cite[\S4, (4.22)]{Yu}.
+We make no claim of priority for linear dependence on \(\log B\).
+
+\section{Interpolation along a progression}\label{jets-section}
+
+Give the coordinates in \(\R^n\) integer weights
+\(a_1\ge\cdots\ge a_n\ge1\). For a rational subspace
+\(T\subseteq\R^n\) let \(I(T)\) record the indices where
+\(\dim(T\cap\operatorname{span}(e_1,\ldots,e_i))\) increases.
+Write \(K_T\) for the image of \(K\) in \(\R^n/T\).
+Normalize volume there by giving the quotient lattice covolume one
+and use volume one in dimension zero. For a polynomial \(P\) let
+\(P^{[\theta]}(r)=[u^\theta]P(r+u)\).
+
+\begin{theorem}\label{jets}
+Let \(K=-K\subset\R^n\) be a rational polytope with interior,
+\(n,m\ge1\) integers, and let \(z\in(\CC^\times)^n\) have multiplicatively
+independent coordinates. Choose \(e=0\) or \(1\), and an integer
+\(L\ge12\). Suppose
+\[
+  \vol(K_T)\prod_{j\notin I(T)}a_j\ge12^t,\qquad
+  L^e\vol(K)\prod_{j=1}^na_j\ge12^{n+e}m,                          \tag{2}
+\]
+where the first condition is for every rational \(T\) of
+codimension \(t\ge1\). Take polynomials \(P_\eta\) of degree
+\(\eta\), with \(P_0=1\). For all sufficiently large multiples
+\(D\) of a fixed integer the following matrix has full row rank.
+\[
+ \binom c\mu P_\eta^{[\theta]}(r)(z^c)^r,\quad
+ \begin{array}{ll}
+ \text{rows}&(\mu,\theta,r),\quad \theta+\sum_j a_j\mu_j<D,\quad 0\le r<m,\\
+ \text{columns}&(c,\eta),\quad c\in DK\cap\Z^n,\quad 0\le\eta\le eLD.
+ \end{array}                                                     \tag{3}
+\]
+Indices other than \(c\) are nonnegative integers. If \(e=0\)
+we impose \(\theta=0\) as well.
+\end{theorem}
+
+Here \(z^c=\prod_i z_i^{c_i}\) and
+\(\binom c\mu=\prod_i\binom{c_i}{\mu_i}\), including negative \(c_i\).
+The entries in (3) are Taylor coefficients of \(x^cP_\eta(y)\) at
+\(P_r^*=(z^r,r)\), in the parameters \(x_i/z_i^r-1\) and
+\(y-r\) with weights \(a_i\) and one. For \(e=0\) we omit \(y\)
+throughout. We must realize arbitrary jets of weight \(<D\)
+at these \(m\) points by Laurent polynomials supported in \(DK\)
+in the toric variables with degree at most \(eLD\) in \(y\).
+
+For related interpolation on a commutative algebraic group see
+Fischler and Nakamaye \cite[Proposition 3.2]{FN}. That estimate uses ordinary
+multiplicities and a constant depending on the projective embedding.
+Their Seshadri constant estimate \cite[Corollaries 0.4--0.5]{Sesh}
+explains the role of subgroup translates. Here (2) gives an explicit
+sufficient condition for derivatives with different weights.
+
+\subsection{Character degrees on a curve}
+
+Take a positive integer \(q\) so \(qK\) has integral vertices and
+contains all \(\pm e_i\). Map the torus into projective space by the
+monomials \(x^c\) with \(c\in qK\cap\Z^n\). Normalize the closure
+of its image and pull back \(\mathcal O(1)\). This line bundle is ample,
+since normalization is finite \cite[Tag 0B5V]{Stacks}. The torus is an
+open subset by the presence of \(1,x_i,x_i^{-1}\). For \(e=1\) take
+the product with \(\mathbf P^1\) and tensor the pullback of the bundle
+with the pullback of \(\mathcal O(qL)\) from this factor.
+Call the resulting variety and ample bundle \(X,\mathcal L\).
+
+Let \(C\subset X\) be an irreducible curve through some of the specified
+points. Work on its normalization. For each point \(P\) there put
+\(v_P=(\ord_P x_i)_i\), and set
+\(h_K(v)=\max_{x\in K}\langle x,v\rangle\). Then
+\[
+  \deg_C\mathcal L=qD_C,\qquad
+  D_C=\sum_P h_K(v_P)+eL\deg (y)_\infty .
+\]
+Indeed the toric section indexed by zero has order
+\(-\min_{c\in qK}\langle c,v_P\rangle=q h_K(v_P)\), using
+symmetry and the integral vertices. The second summand is understood
+as zero if the additive variable is absent. For branches \(P\)
+above \(P_r^*\in C\) set
+\[
+   \mu_P=\min\left(\min_i\frac{\ord_P(x_i/z_i^r-1)}{a_i},
+                              \ord_P(y-r)\right),
+   \qquad \mu(C)=\sum_{P\mapsto P_r^*}\mu_P .
+\]
+The last entry in the minimum is omitted for \(e=0\), and a
+zero function has infinite order. We claim
+\[
+                            2\mu(C)\le D_C.                        \tag{4}
+\]
+
+Let \(T\) be the common annihilator of the \(v_P\), of codimension
+\(t\). Thus \(u\in\Z^n\) lies in \(T\) exactly when \(x^u\) is
+constant on \(C\), by the divisor criterion on a complete curve.
+Choose one index \(r_0\) with \(P_{r_0}^*\in C\).
+The lattice \(\Lambda=\Z^n/(T\cap\Z^n)\) is free of rank \(t\).
+For \(u\in\Lambda\) let \(\chi_u=x^u/(z^u)^{r_0}\) on \(C\),
+using any integral representative. Division by the value at the
+chosen point makes this well-defined. Translate the additive coordinate
+by \(r_0\), retaining it only if it exists and is nonconstant on \(C\).
+Write \(\epsilon=1\) if it is retained and \(0\) otherwise. The
+open curve thus maps into the group with toric character lattice
+\(\Lambda\) and \(\epsilon\) additive coordinates, taking the chosen
+point to the identity. Its dimension as a group is \(d=t+\epsilon\ge1\).
+
+The subgroup generated by this image is dense in that product.
+Indeed, if a polynomial relation $\sum_u p_u(y)\chi_u(x)=0$ on the
+subgroup, with distinct characters $\chi_u$ and nonzero $p_u$
+exists, choose one with $\sum_u(1+\deg p_u)$ minimal. When
+$\epsilon=0$ take constant coefficients. Translate by a subgroup
+element and subtract the original relation multiplied by the value
+of one chosen character there. The degree drops for that character.
+Thus minimality forces the difference to be formally zero.
+Leading coefficients would give identical values for all the
+characters on the whole subgroup, impossible for distinct characters
+by the choice of $T$. A single coefficient cannot vanish identically
+on the subgroup either, since the additive image, if present,
+is infinite. The product of \(d\) copies of the image is dense.
+Indeed the closures of successive products are irreducible and
+increase since the identity belongs to the image. An equality would
+make the common closure invariant under multiplication by the
+generators and hence the whole group. Thus dimension increases
+until it reaches \(d\).
+
+If the curve meets at least two of the specified points, we have
+$t=n$ and $\epsilon=e$ by multiplicative independence and the
+distinct additive values when present. The $d$-fold products of specified
+points on the curve take at most $d(m-1)+1$ values by addition
+of exponents. Otherwise there is just one such product. Calling
+this number $M_C$, in either case (2) and $L\ge12$ give
+\[
+  L^\epsilon\operatorname{vol}(K_T)
+       \prod_{j\notin I(T)}a_j >
+                M_C(2d)^d/d! .
+\]
+Indeed $d(2d)^d/d!\le(4\ee)^d<12^d$.
+
+\subsection{The multiplicity estimate}
+
+Write \(J_0=\{1,\ldots,n\}\setminus I(T)\). The images of the \(e_j\)
+for \(j\in J_0\) form a basis of \(\Lambda\otimes\Q\) by the flag.
+Use \(d_j(u)\) for the corresponding rational coordinates.
+At each branch above \(P_r^*\), clearing denominators gives
+\[
+  \log(\chi_u/\chi_u(P_r^*))=\sum_{j\in J_0}d_j(u)\log(x_j/z_j^r).
+\]
+Choose a nonzero polynomial in the retained additive variable of
+degree at most \(NL\) with character support in \(NK_T\cap\Lambda\),
+vanishing to weighted order at least \(2dN\) at all \(M_C\) product
+points. We omit the additive variable for \(\epsilon=0\).
+At a product point with toric coordinate \(R\), expand each character as
+\[
+         R^u\exp\left(\sum_{j\in J_0}d_j(u)Z_j\right).
+\]
+Use weight \(a_j\) on \(Z_j\) and weight one on the additive
+difference. Such a choice exists for all sufficiently large integers
+\(N\). Indeed the numbers of unknowns and imposed coefficients are
+asymptotic respectively to
+\[
+ N^d L^\epsilon\vol(K_T)\qquad\text{and}\qquad
+       \frac{M_C(2dN)^d}{d!\prod_{j\in J_0}a_j},
+\]
+by lattice counting in fixed polytopes.
+
+Pull the polynomial back along the product map from \(C^d\), on
+the open where the map is defined. The result is nonzero by density.
+All terms have a common bound for their pole divisors in each
+argument separately, of degree at most \(ND_C\). The toric part
+contributes at most \(\sum_P Nh_K(v_P)P\), since each exponent has
+a real lift in \(NK\), and \(v_P\) annihilates \(T\).
+The additive part contributes at most \(NL(y)_\infty\) when present.
+
+At a tuple of branches \(Q_l\) over \(P_{r_l}^*\), give a local
+parameter in argument \(l\) weight \(1/\mu_{Q_l}\).
+Then \(Z_j\) pulls back to the sum of
+\(\log(x_j(Q_l)/z_j^{r_l})\) in the \(d\) arguments, of weight
+at least \(a_j\). The additive difference pulls back to a sum
+of differences of weight at least one.
+Thus every nonzero Taylor coefficient of multi-index \(\nu\)
+satisfies
+\[
+                         \sum_l\nu_l/\mu_{Q_l}\ge 2dN.
+\]
+
+On the other hand, fix the last \(d-1\) arguments generically so
+the function in the first is nonzero. Its orders at the specified
+branches have sum at most \(ND_C\). Some branch gives a nonzero
+Taylor coefficient of order \(\nu_1\) with
+\(\nu_1/\mu_{Q_1}\le ND_C/\mu(C)\). This coefficient is a nonzero
+function of the remaining arguments, with the same pole bound
+in each since the expression is a sum of products.
+Repeating gives a tuple and nonzero coefficient with
+\(\sum_l\nu_l/\mu_{Q_l}\le dND_C/\mu(C)\), proving (4).
+
+\subsection{Separation of the weighted jets}
+
+Take the normalization $\pi:Y\to X$ in the extension given by
+\[
+             u_i^{a_i}=\prod_{r=0}^{m-1}(x_i-z_i^r).
+\]
+On the open torus, times $\mathbf P^1$ if $e=1$, this is the
+product of the affine covers in the individual toric coordinates
+with the identity on the optional factor. Each toric cover is irreducible
+by Eisenstein at
+$x_i=1$ and smooth because the roots on the right are simple.
+Thus the product is normal and finite over this open.
+For each $r$ the point $o_r$ over $P_r^*$ is unique and smooth,
+with local parameters $u_i$ and also $y-r$ if $e=1$.
+The function $x_i/z_i^r-1$ equals $u_i^{a_i}$ times a unit there.
+The group of independent $a_i$-th roots of unity acts by scaling
+the $u_i$ and has quotient $X$ by normality and finiteness.
+
+Set $M=\pi^*\mathcal L$. For any irreducible curve $C'$ meeting the $o_r$,
+write $C=\pi(C')$ and $b=[\CC(C'):\CC(C)]$.
+On each branch of $C'$ above a branch $P$ of $C$ over $P_r^*$,
+the minimum of the orders of the parameters just given equals the
+ramification index times $\mu_P$. This minimum is the order of the
+ideal of $o_r$ on that branch. The sum of ramification indices above
+each $P$ is $b$. Consequently
+\[
+           \deg_{C'}M=bqD_C\ge 2q b\mu(C).
+\]
+
+Let $\sigma:\widetilde Y\to Y$ be the blowup at the $m$ points $o_r$,
+with exceptional divisor $E$. The intersection of $E$ with the
+strict transform of $C'$ is $b\mu(C)$ by the preceding calculation,
+since the ideal of the points pulls back to $\mathcal O(-E)$.
+Thus $\sigma^*M-2qE$ is nef, using also the positivity of $-E$
+on curves inside $E$. For sufficiently small positive rational
+$\epsilon$, $\sigma^*M-\epsilon E$ is ample by relative ampleness
+of $-E$ and ampleness of $M$ \cite[Tags 02NS, 0C4K]{Stacks}. Hence $\sigma^*M-qE$ is ample,
+being a strict convex combination of an ample and a nef class \cite[Theorem 7.1]{Gu}.
+
+By Serre vanishing \cite[Tag 0B5U]{Stacks}, for all large $l$ sections of $\sigma^*M^l$
+surject onto their restrictions to the thickening $lq E$.
+Every jet through total degree $lq-1$ at each $o_r$ gives such
+a restriction by pulling back local representatives. Agreement on
+that thickening implies agreement of the jets, since the order on
+each exceptional component is the usual order at the corresponding
+smooth point. The sections descend to $Y$ by normality.
+These arguments also apply in dimension one, where the points are
+already Cartier.
+
+Put $D=lq$. In the local trivialization from the monomial indexed
+by zero and the affine frame in $y$, the required jets pull back
+to invariant jets. The monomial with exponents $(\mu,\theta)$ has
+leading term a nonzero scalar times
+$(y-r)^\theta\prod_i u_i^{a_i\mu_i}$.
+Distinct such monomials have distinct leading terms, so the pullback
+is injective on jets of weight $<D$ modulo ordinary order $D$.
+Averaging a realizing section over the finite group preserves these
+jets and descends it to a section of $\mathcal L^l$ on $X$.
+
+In the same trivialization over the torus times the optional affine
+line the section is a Laurent polynomial in $x$ with coefficients
+polynomial in $y$. Its $y$-degree is at most $LD$ if present by
+restriction to the fibers with $x$ fixed. Fix $y$ generically and
+test the arc
+$x_i=c_i t^{v_i}$ for any integral vector $v$ and generic nonzero
+constants $c_i$. The arc extends at zero by properness. The section
+indexed by zero of $\mathcal L^l$ has order $lq h_K(v)$ along it from the
+projective coordinates. Regularity of the resulting section gives
+\[
+           \min_{u\in\mathrm{supp}}\langle u,v\rangle\ge-Dh_K(v),
+\]
+since generic constants avoid initial cancellation. This for all
+$v$ places the support in $DK$. The desired coefficients have
+therefore been realized, proving Theorem~\ref{jets}. \qed
+
+\section{Choosing the subspace and the columns}
+
+We now prove Theorem~\ref{main}. Use
+\[
+  m_0=\min(m,2^{25}k^2),\qquad \Theta=\frac{P}{2^{16}k^2}.
+\]
+Order the \(b_i\) so \(A_1\ge\cdots\ge A_s\) and extend them to a basis
+of \(\Q^k\) by coordinate vectors. Let \(V_i\) be the span over \(\R\)
+of the first \(i\) basis vectors. Set
+\(w_i=\max(1,\lfloor A_i/m\rfloor)\) for \(i\le s\), and
+\(w_i=1\) for \(i>s\). As in \cite[\S2]{Order}, use
+\[
+ \Gamma=\{x\in\Z^k:\alpha^x\equiv1\bmod Q,\
+                \alpha^x\equiv1\bmod4\text{ if }2\mid Q\}.
+\]
+Its index in \(\Z^k\) is at most \(2g\).
+For a rational subspace \(T\subseteq\R^k\), let \(I(T)\) now record
+the increases of \(\dim(T\cap V_i)\).
+Let \(\Delta(T)\) be the covolume of \(D_h(T\cap\Gamma)\) in \(D_hT\)
+with \(D_h=\operatorname{diag}(h_i)\). Put
+\[
+  f(x)=\prod_i(1-|x_i|)_+,\qquad J(T)=\int_{D_hT}f,\qquad
+  R(T)=\frac{\Delta(T)}{J(T)\Theta^{\dim T}\prod_{i\in I(T)}w_i}.
+\]
+Use Euclidean subspace measure and \(J(0)=\Delta(0)=1\).
+Every translate of a subspace has integral at most the central one.
+Indeed \(f\) is the autocorrelation of the indicator of
+\([-1/2,1/2]^k\). Integrating it along a subspace gives, on the
+orthogonal complement, the autocorrelation of the integral of the
+indicator along that subspace, by Fubini. Apply Cauchy--Schwarz.
+
+Assume that (1) fails. Then \(R(\R^k)<1/m_0\) since
+\(J(\R^k)=1\) and \(A_i\le2mw_i\). Choose a rational \(T\)
+minimizing \(R\). A minimum exists since the sectional integrals
+are bounded above in each dimension and the exterior products
+of lattice bases of bounded covolume belong to a finite set.
+Write \(n=\dim T\ge1\) and \(I(T)=\{i_1<\cdots<i_n\}\).
+By \cite[Lemma 2]{Order}, \(\Gamma\cap T\) has a basis \(u_j\)
+with
+\[
+ u_j\in V_{i_j}\setminus V_{i_j-1},\quad
+ x=\sum_j c_j u_j\ \Longrightarrow\
+       \|c\|_\infty\le 2^k(kB)^k\|x\|_\infty .
+\]
+Use weights \(a_j=w_{i_j}\), and put \(Z_j=\alpha^{u_j}\).
+These \(Z_j\) are multiplicatively independent.
+
+Take the body \(\mathcal B\) given by
+\(\|D_h x\|_\infty\le16\Theta\) in these \(c\)-coordinates.
+Its lattice volume is at least \((16\Theta)^nJ(T)/\Delta(T)\).
+For any rational \(T'\subset T\) of codimension \(t\ge1\) in \(T\),
+integrating first along \(D_hT'\) and using the parallel section
+bound gives
+\[
+  \vol(\mathcal B_{T'})\ge
+    (16\Theta)^t\frac{J(T)\Delta(T')}{J(T')\Delta(T)}
+            \ge \frac{16^t}{\prod_{i\in I(T)\setminus I(T')}w_i}.
+\]
+Indeed the projected lattice has Euclidean covolume
+\(\Delta(T)/\Delta(T')\) by extending a basis of the primitive
+sublattice. The last bound is \(R(T')\ge R(T)\).
+In \(c\)-coordinates the standard flag is \(T\cap V_{i_j}\),
+so the retained weights in this formula are those in (2).
+Choose a symmetric rational polytope \(K\) with
+\((3/4)\mathcal B\subseteq K\subseteq\mathcal B\). The first
+condition in (2) follows and
+\[
+                  \vol(K)\prod_j a_j\ge12^n/R(T)>12^n m_0 .
+\]
+
+When \(m=m_0\), take \(e=0,\ L=12\) in Theorem~\ref{jets}.
+Otherwise take \(e=1\) and
+\[
+       L=\left\lfloor\frac m{2^{20}k^2}\right\rfloor
+               \ge\max\left(32,\frac m{2^{21}k^2}\right).
+\]
+In both cases the second condition in (2) follows, so (3) has
+full row rank with \(z=Z\). Shift all \(c\) by one common integral
+vector to make each coordinate minimum zero. This preserves rank
+by triangular binomial translation, since smaller multi-indices
+are allowed, and a nonzero scaling for each \(r\).
+
+\subsection{Integer-valued polynomials}
+
+Put $M=\operatorname{lcm}(1,\ldots,L)$ and take
+\[
+           P_\eta(Y)=\left(\binom YL\right)^{\lfloor\eta/L\rfloor}
+                         \binom Y{\eta\bmod L}.
+\]
+\begin{lem}\label{lcm}
+Let $L\le m$, $r$ be an integer with $0\le r<m$, and
+$\theta\ge0$. Then $M^\theta P_\eta^{[\theta]}(r)$ is an integer
+of absolute value at most
+\[
+              \exp\big(4L\theta+(\eta+L)\log(2\ee m/L)\big).
+\]
+\end{lem}
+\begin{proof}
+For $0\le a\le L$ apply
+$\binom{r+u}a=\sum_i\binom r{a-i}\binom ui$.
+Since $\binom ui=(-1)^{i-1}(u/i)\prod_{1\le j<i}(1-u/j)$
+for positive $i$, multiplying the coefficient of $u^\theta$
+by $M^\theta$ clears its denominator, also after taking products.
+Writing $\psi(L)=\log M$, one has
+$\psi(2b)-\psi(b)\le\log\binom{2b}b\le2b\log2$ by the contribution
+of prime powers in $(b,2b]$ to the binomial valuation.
+Summing at powers of two up to the first one $\ge L$ gives
+$\psi(L)\le4L$.
+The sum of absolute coefficients of $\binom{r+u}a$ is at most
+$(2m)^a/a!\le(2\ee m/L)^L$ using monotonicity of
+$x\log(2\ee m/x)$ for $0<x\le L$.
+There are at most $\eta/L+1$ factors, proving the bound.
+\end{proof}
+
+\section{The interpolation determinant}
+
+Select a nonzero square minor \(\mathcal M\) using all the rows in
+(3), scaling each row by \(M^\theta\). Its entries are
+\[
+  \binom c\mu M^\theta P_\eta^{[\theta]}(r)(Z^c)^r,\quad
+      \theta+\sum a_j\mu_j<D,\qquad 0\le r<m.                      \tag{5}
+\]
+Put
+\[
+ N(X)=\#\{\mu\in\Z_{\ge0}^n:\ \sum_j a_j\mu_j<X\},\qquad
+ N_*=m\sum_{\theta=0}^{e(D-1)}N(D-\theta).
+\]
+Here \(N_*\) is the size of the minor and
+\(N(X)\sim X^n/(n!\prod_j a_j)\). Thus \(N_*=m N(D)\) for \(e=0\),
+and \(N_*\sim mD N(D)/(n+1)\) for \(e=1\).
+
+\subsection{Local row transformation}
+
+By \cite[equations (2)--(4)]{Order}, there is a set of good primes
+$p\mid Q$ accounting for at least $P/2$ of $\log Q$, at which,
+with $e_p=v_p(Q)$ and $\lambda_j=\log_p Z_j$,
+\[
+ v_p(\lambda_j)\ge e_p,\quad
+ v_2(\lambda_j)\ge2\ \ (p=2),\quad
+ v_p(\lambda_j)\ge e_p m a_j/2\ \ (a_j\ge2).
+\]
+Fix such a prime. Put
+$\ell(c)=\sum_{a_j=1}\lambda_j c_j$,
+$\mathcal H=\{j:a_j\ge2\}$.
+Over $\Q_p$ we change row (5) to the following row, writing
+$[u^\theta]$ for the coefficient in the Taylor series at zero.
+\[
+ \binom c\mu M^\theta [u^\theta]
+      \left(P_\eta(r+u)\exp((r+u)\ell(c))\right)
+               \prod_{j\in\mathcal H}\exp(r\lambda_j c_j).             \tag{6}
+\]
+The term from $u^0$ of $\exp(u\ell(c))$ gives the original row.
+For each $1\le i\le\theta$, the additional term is a linear
+combination of original rows of derivative index $\theta-i$ at the
+same $r$. Indeed its polynomial in $c$ beside those factors is
+$\binom c\mu M^i\ell(c)^i/i!$, of weighted degree at most
+$\sum a_j\mu_j+i$, because $\ell$ only uses variables of weight one.
+Expanding in binomial polynomials yields only allowed rows.
+Thus (6) is a triangular row change with diagonal one. The determinant
+is unchanged.
+
+Expand the first exponential in powers of $(r+u)\ell(c)$ of
+index $b$ and the remaining exponentials with indices $\nu_j$.
+By Lemma~\ref{lcm},
+$M^\theta [u^\theta](P_\eta(r+u)(r+u)^b)$ is integral.
+Using $v_p(i!)\le i/(p-1)$ as in \cite{Order}, each term
+has valuation at least
+\[
+           \frac{e_p}{4}
+                    \left(b+m\sum_{j\in\mathcal H}a_j\nu_j\right).
+\]
+Keep only terms satisfying both
+\[
+            b<R=\frac{mD}{32k},\qquad
+                   \sum_{j\in\mathcal H}a_j\nu_j<D/(32k).
+\]
+At two we use \(\max(2,e_p)-1\ge e_p/2\) in the weight-one
+sum. Every tail has valuation at least \(e_pmD/(128k)\).
+
+\subsection{The rank after truncation}
+
+Put \(D'=D+D/(32k)\).
+When \(e=0\), the retained rows are sums of polynomials of weighted
+degree \(<D'\) multiplied by powers \(\ell(c)^b\) for \(0\le b<R\).
+If \(\ell\ne0\), replace a weight-one coordinate \(c_j\) with nonzero
+coefficient by \(\ell\), an invertible linear change preserving
+weighted degrees. Only the degree of that new coordinate needs extra
+room. The dimension is at most
+\[
+                N(D')+\lceil R\rceil N_{\widehat j}(D'),
+\]
+with \(N_{\widehat j}\) omitting coordinate \(j\). When \(\ell=0\)
+only the first term is needed. By the volume asymptotic in both
+dimensions, the ratio to \(N_*\) has upper limit at most
+\(\exp(1/32)(1/m+1/32)<1/2\).
+
+When $e=1$ the kept matrix has rank at most
+\[
+                  (LD+\lceil R\rceil)\,N(D+D/(32k)).
+                                                                    \tag{7}
+\]
+Indeed all its rows lie in the span of the following vectors on
+the selected columns $(c,\eta)$:
+\[
+      c^\gamma[Y^l]\left(
+            P_\eta(Y)\sum_{0\le b<R}\frac{(Y\ell(c))^b}{b!}
+                    \right),
+ \quad \sum a_j\gamma_j<D+D/(32k),\quad 0\le l<LD+\lceil R\rceil .
+\]
+To see this, expand $\binom c\mu c^\nu$ in monomials $c^\gamma$,
+extending $\nu$ by zeros. The remaining evaluations
+$M^\theta [u^\theta](\cdot)(r+u)$ are linear combinations of the
+coefficient functionals shown, with the factors $r^{\sum\nu_j}$
+from the other exponentials fixed within each row.
+Dividing (7) by $N_*$ gives upper limit at most
+\[
+      (n+1)\left(\frac1{2^{20}k^2}+\frac1{32k}\right)
+               \exp(1/32)<\frac12 .
+\]
+In both cases the kept entries are $p$-integral. By multilinearity at least
+half the rows of each nonzero determinant term must come from the
+tails for all large $D$. The resulting total logarithmic gain at the
+good primes is therefore at least
+\[
+                         N_*mDP/(512k).
+\]
+
+\subsection{The remaining places}
+
+The extra factor in (5) is integral by Lemma~\ref{lcm} and equals one
+for $e=0$. For $e=1$ we estimate its cost.
+At infinity its logarithmic cost per row is bounded by
+\[
+  4LD+(LD+L)\log(2\ee m/L)
+       \le 24kLD+o(D)\le mDP/(4096k)+o(D)
+\]
+because $m/L\le2^{21}k^2$, $L\le m/(2^{20}k^2)$
+and $P\ge\log2$. For either value of \(e\), use the original rows at the
+remaining places. The coefficient of \(\log|\alpha_i|_v\) in
+\(\log|Z^c|_v\) has width at most \(2D\cdot16\Theta/h_i\)
+as \(c\) varies. Subtract each minimum, allowed by the product
+formula since \(|\alpha_i|_p=1\) at the omitted primes.
+Summing the widths times the heights, with \(r<m\), bounds
+the exponential cost by \(2kmD\cdot16\Theta=mDP/(2048k)\)
+per row. The coordinate bound of Section 3 and \(h_i\ge\log2\)
+give \(0\le c_j\le 2^{k+6}(kB)^k D(P+1)\) after the shift.
+Thus the binomials, integral at finite places, cost at most
+\(DJ\le mDP/(1024k)\) per row at infinity as in
+\cite[\S6]{Order}.
+The permutation cost per row is at most $\log N_*=O(\log D)$.
+The product formula applied to the nonzero determinant thus gives
+\[
+           \frac1{512}\le \frac1{4096}+\frac1{2048}+\frac1{1024}
+\]
+in the limit, a contradiction proving Theorem~\ref{main}. \qed
+
+\section*{Scope of verification}
+
+The files \texttt{CharacterJetInterpolation.lean} and
+\texttt{LinearCoefficientBound.lean} check the numerical part of the
+branch selection, the leading exponents, the triangular determinant
+identity, a rank bound from a coefficient expansion and the final
+comparisons. The arithmetic tests include finite interpolation matrices,
+local coordinate expansions and the integral derivatives.
+The geometric interpolation theorem and its application are written
+proofs for independent review.
+
+\begin{thebibliography}{9}\small
+\bibitem{Sesh}
+S. Fischler and M. Nakamaye,
+\href{https://www.numdam.org/item/10.5802/aif.2880.pdf}{\emph{Seshadri constants and interpolation on commutative algebraic groups}},
+Ann. Inst. Fourier (Grenoble) \textbf{64} (2014), Corollaries 0.4--0.5.
+\bibitem{FN}
+S. Fischler and M. Nakamaye,
+\href{https://arxiv.org/pdf/1209.2354\#page=8}{\emph{Connecting interpolation and multiplicity estimates in commutative algebraic groups}},
+arXiv:1209.2354, Proposition 3.2.
+\bibitem{Gu}
+Y. Gu,
+\href{https://www.math.ias.edu/\string~yuzhougu/data/numerical.pdf\#page=11}{\emph{Numerical criteria for ampleness and nefness}}, Theorem 7.1.
+\bibitem{Order}
+M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/93a646267d143edf8100aa6a138df661ee94d426/papers/simultaneous-order-product.pdf}{\emph{Simultaneous high orders of rational power products}},
+Research Note 28, 2026, \S\S2, 5--6.
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}, Tags
+\href{https://stacks.math.columbia.edu/tag/0B5V}{0B5V},
+\href{https://stacks.math.columbia.edu/tag/02NS}{02NS},
+\href{https://stacks.math.columbia.edu/tag/0C4K}{0C4K},
+\href{https://stacks.math.columbia.edu/tag/0B5U}{0B5U}.
+\bibitem{Yu}
+K. Yu, \emph{$p$-adic logarithmic forms and a problem of Erd\H os},
+Acta Math. \textbf{211} (2013), 315--382.
+\href{https://doi.org/10.1007/s11511-013-0106-x}
+{doi:10.1007/s11511-013-0106-x}.
+\end{thebibliography}
+\end{document}

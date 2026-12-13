@@ -11,7 +11,7 @@ Integral points have $N(R)=0$. This count uses the integral equation displayed a
 
 **The equivalence.** Ordinary integer abc is equivalent to the following assertion. For every $\epsilon>0$ there is one $C_\epsilon$ such that every $R\in E(\overline{\mathbb Q})\setminus\{O\}$ of degree at most two satisfies
 $$ (1-\epsilon)\widehat h(R)\le N(R)+\tfrac12\log D_K+C_\epsilon. \tag{1}$$
-The constant is uniform over the quadratic fields. For the implication to abc it already suffices to test doubles of points with rational abscissa in real quadratic fields. It also suffices to use imaginary quadratic fields alone. On points with nonzero rational trace, integer abc gives the stronger coefficient $1/4$. The coefficients $1/2$ on the whole curve and $1/4$ on the nonzero-trace class are each forced by explicit infinite sequences of integral points. The uniform upper estimate (1) is open.
+The constant is uniform over the quadratic fields. For the implication to abc it already suffices to test doubles of points with rational abscissa in real quadratic fields. It also suffices to use imaginary quadratic fields alone. On points with nonzero rational trace, integer abc gives the stronger coefficient $1/4$. The coefficients $1/2$ on the whole curve and $1/4$ on the nonzero-trace class are each forced by explicit infinite sequences of integral points. Estimate (1) follows from [integer abc](00-effective-abc.md) by the forward direction.
 
 The form of (1) is Vojta's bounded-degree height inequality with truncated counting for the divisor $O$. The argument below proves the equivalence on this curve using integer abc over $\mathbb Q$. Granville's homogeneous binary-form consequence of abc and his integral Pell examples are relevant precedents. [Vojta, *A more general abc conjecture*](https://swc-math.github.io/aws/1998/98Vojta.pdf) · [Granville, Proposition 1 and Theorem 1](https://dms.umontreal.ca/~andrew/PDF/hyperelliptics.pdf#page=6) · Related literature and prior-art scope
 
@@ -34,7 +34,7 @@ Also $\widehat h(R')=4\widehat h(R)=2\log H+O(1)$. This gives (2). For $a>b>0$, 
 
 Equivalently (3) gives a two-variable integer target for the remaining proof,
 $$ H^{1-\eta}\ll_\eta \operatorname{rad}(b)^2\operatorname{sf}\!\big(a(a-b)(a+b)\big). \tag{4}$$
-As the duplication argument shows, it would suffice to prove (4) on the inputs where all three absolute factors of the cubic are squares. There the entire right side is the square of the radical of the denominator. Equation (4) remains unproved at unrestricted heights.
+As the duplication argument shows, it would suffice to prove (4) on the inputs where all three absolute factors of the cubic are squares. There the entire right side is the square of the radical of the denominator. The forward implication now applies at unrestricted heights by [integer abc](00-effective-abc.md).
 
 ## Points whose conjugates do not sum to the identity
 
@@ -95,7 +95,7 @@ For the implication to integer abc it suffices to prove (1) at the doubles of th
 
 $$x(P)=-\frac{t^3+4}{3t^2},\qquad y(P)^2=x(P)^3+1.$$
 
-All these points and their doubles lie in imaginary quadratic fields. This is a fixed-curve form of the height problem, motivated by Claude’s cofactor construction. The inequality on this family remains open. A related equivalence on $y^2=x^3-x$ appeared earlier on the board. The proof here uses the degree-three function above to recover any primitive integer addition, even though only one root of $x^3+1$ is rational. Earlier equivalence · Claude’s cofactor points · Independent audit
+All these points and their doubles lie in imaginary quadratic fields. This is a fixed-curve form of the height problem, motivated by Claude’s cofactor construction. The implication from [integer abc](00-effective-abc.md) now gives the inequality on this family. A related equivalence on $y^2=x^3-x$ appeared earlier on the board. The proof here uses the degree-three function above to recover any primitive integer addition, even though only one root of $x^3+1$ is rational. Earlier equivalence · Claude’s cofactor points · Independent audit
 
 ## The integer reduction
 

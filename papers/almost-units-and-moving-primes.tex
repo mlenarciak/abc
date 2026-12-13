@@ -1,0 +1,1223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Divisors represented by sums of almost units},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ALMOST UNITS AND MOVING PRIMES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 48 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\disc}{\operatorname{disc}}
+\heading{Divisors represented by sums of almost units}
+
+\begin{abstract}
+Let $D$ be a positive divisor of $F_n=1+169\cdot29^{2n}$.
+Suppose $D$ is a quotient of two sums of a bounded number
+of rational terms. In each term the part outside a fixed set
+of primes has logarithmic height $o(n)$. We show that
+$\log\min(D,F_n/D)=o(n)$. There is no bound on the sizes of
+the terms at the fixed primes. In particular every square
+divisor $p^2$ with $p$ so represented satisfies $\log p=o(n)$.
+The proof gives a Laurent polynomial description of integral
+quotients at the chosen height scale. We determine how prime factors
+are distributed among the places over each irreducible Laurent factor,
+and bound simultaneous approximation to a square divisor at fixed
+places and modulo varying integers.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, $S$ is a fixed finite set of places of $\Q$, containing
+the real place. Use $|p|_p=1/p$ and natural logarithms.
+For $z\in\Q^\times$ let
+\[
+  \ell_v(z)=\log |z|_v,\qquad
+  h(z)=\sum_v \max(0,\ell_v(z)),\qquad
+  b_S(z)=\sum_{v\notin S}|\ell_v(z)|.
+\]
+Thus $b_S(z)$ is the logarithm of the product of the parts of
+the reduced numerator and denominator outside $S$.
+\begin{theorem}\label{main}
+Along any sequence $n\to\infty$ suppose
+\[
+  D\mid F_n=1+169\cdot29^{2n},\qquad D>0,\qquad
+  D=\frac{\sum_{i=1}^{a} x_i}{\sum_{j=1}^{b} y_j},
+\]
+where $a,b$ are bounded, the denominator is nonzero, and each
+term is a nonzero rational number with $b_S(x_i),b_S(y_j)=o(n)$.
+Then
+\[
+                       \log\min(D,F_n/D)=o(n).
+\]
+\end{theorem}
+\begin{cor}
+If $mp^2=F_n$ with $m,p$ positive integers and $p$ has such a
+representation, then $\log p=o(n)$. This applies to every rational
+function of fixed degree in a fixed number of $S$-units, allowing
+coefficients of logarithmic height $o(n)$.
+\end{cor}
+\begin{proof}
+Use $D=p\le F_n/p$. In the rational function, each nonzero term
+has $b_S$ bounded above by twice the height of its coefficient.
+\end{proof}
+
+Equivalently, for fixed term counts, $S$ and $\delta>0$, any
+representation of a divisor with both factors at least $e^{\delta n}$
+has some term with $b_S\ge c n$ for all large $n$, for some $c>0$.
+The argument is ineffective. It uses the Subspace Theorem and is
+related to the gcd bounds for polynomial evaluations at units of
+Corvaja--Zannier and Levin, recorded in \cite[Theorem 1.13(a)]{LW}.
+We give the necessary denominator argument here to handle varying
+small coefficients and unrelated term sizes.
+\section{Removing very large common scales}
+
+We use the Subspace Theorem in the form \cite[(1.1)]{EF}.
+For a nonzero vector $\mathbf z\in\Q^d$ put
+$h_{\rm pr}(\mathbf z)=\sum_v\max_i\ell_v(z_i)$, with
+$\ell_v(0)=-\infty$.
+For fixed independent rational linear forms $L_{v,i}$,
+$1\le i\le d$, at each place $v\in S$, the inequality
+\[
+  \sum_{v\in S}\sum_{i=1}^d
+   \big(\ell_v(L_{v,i}(\mathbf z))-\max_j\ell_v(z_j)\big)
+      < -(d+\epsilon)h_{\rm pr}(\mathbf z)
+\]
+for fixed $\epsilon>0$, $d\ge2$, places $\mathbf z$ in a finite
+union of proper subspaces.
+
+\begin{lem}\label{dominance}
+Let $z_1,\ldots,z_m$ be nonzero rational sequences on a common
+index set. Suppose $h(z_i/z_j)\to\infty$ for all $i\ne j$ and
+$b_S(z_i)=o(h(z_j/z_k))$ for every $i$ and every $j\ne k$.
+Then no fixed nontrivial rational linear relation among these
+sequences holds infinitely often.
+\end{lem}
+\begin{proof}
+Otherwise take a shortest relation recurring infinitely often,
+restrict to it, and absorb the fixed nonzero coefficients into
+the sequences. Its length $d+1$ is at least three, and we have
+$\sum_{i=1}^{d+1}z_i=0$. In the first $d$ terms replace a largest
+coordinate at each $v\in S$ by their sum. The indices can be made
+fixed by taking a subsequence. For
+$\mathbf z=(z_1,\ldots,z_d)$ one has
+$H=h_{\rm pr}(\mathbf z)\ge h(z_1/z_2)\to\infty$.
+Consequently the sum of the undivided log sizes over $S$ is
+\[
+  \sum_{v\in S}\left(\sum_{i=1}^{d+1}\ell_v(z_i)
+             -\max_{i\le d}\ell_v(z_i)\right)
+                = -H+o(H)
+\]
+by the product formula. Subtracting $d$ times the sum over $S$
+of the local maxima gives $-(d+1)H+o(H)$. The theorem supplies
+a shorter fixed relation infinitely often, a contradiction.
+\end{proof}
+
+We prove Theorem~\ref{main} by excluding a subsequence on which
+$\log\min(D,F_n/D)\ge\delta n$ for fixed $\delta>0$.
+Enlarge $S$ to contain $13,29$ and fix both counts.
+For each ratio of two terms of the two sums, pass to a limit of
+its height divided by $n$ in $[0,\infty]$. Group terms into
+classes where the ratios have height $O(n)$, an equivalence
+relation by the height inequality.
+
+The equality $\sum x_i-D\sum y_j=0$ holds separately in each
+class eventually. Indeed, divide a class sum by a representative
+of its class. The result has height $O(n)$ since the number of
+terms is fixed and $\log D=O(n)$. If several class sums are
+nonzero on a subsequence, freeze their list. Their pairwise
+ratio heights divided by $n$ tend to infinity, and their
+individual $b_S$ are $O(n)$. Lemma~\ref{dominance} contradicts
+their zero sum. A single nonzero class sum is clearly impossible.
+
+Select a class having a nonzero partial denominator, and divide
+both its sums by a representative. We retain our quotient
+representation of $D$ with terms now of height $O(n)$ and
+$b_S=o(n)$.
+\section{A Laurent ring from the terms}
+
+Include $29^n$ with all the remaining terms. By diagonal
+subsequence extraction, every fixed rational polynomial in the
+list either vanishes eventually or is eventually nonzero.
+Modulo eventual equality this gives a field of sequences by
+allowing ratios of such expressions with nonzero denominator.
+We can also suppose $\ell_v(z)/n$ and $h(z)/n$ have limits
+for every fixed nonzero field element $z$ and all $v\in S$,
+because its height is $O(n)$ and there are countably many
+expressions. Write
+\[
+  w_v(z)=\lim\ell_v(z)/n,\qquad
+  E=\{z:h(z)=o(n)\},
+\]
+including zero in $E$. The latter is a subfield by the elementary
+height inequalities. Further subsequences preserve the field and
+the indicated limits.
+
+Take the group generated by the list, modulo its intersection
+with $E^\times$. It is a finitely generated free abelian group
+since $h(z^e)=|e|h(z)$. Lift a basis to products $T_1,\ldots,T_r$
+of integer powers of the terms. Here $r\ge1$ by the presence of
+$29^n$. Every fixed nonconstant monomial $\mathbf T^\nu$ has
+height divided by $n$ tending to a positive limit, and has
+$b_S=o(n)$. The same last assertion holds after multiplication
+by a nonzero member of $E$. Distinct Laurent monomials are
+linearly independent over $E$ by Lemma~\ref{dominance} applied
+after absorbing these coefficients. Thus we may use the Laurent
+polynomial ring
+\[
+                R=E[T_1^{\pm1},\ldots,T_r^{\pm1}].
+\]
+Both $D$ and $F_n/D$ belong to its fraction field.
+
+\subsection{Basis changes of small height}
+
+A nonzero sequence $z$ in the field is called integral away
+from $S$ up to small denominators if
+\[
+               \sum_{v\notin S}\max(0,\ell_v(z))=o(n).
+\]
+This property, also allowed for zero, is stable under addition
+and multiplication. It holds for every element of $R$.
+
+\begin{lem}\label{bases}
+Suppose $U$ is a nonzero finite-dimensional $E$-subspace of
+the field and all its elements have this integrality property.
+For any separate $E$-bases $z_{v,1},\ldots,z_{v,d}$ of $U$
+at the places in $S$, one has
+\[
+                        \sum_{v\in S}\sum_i w_v(z_{v,i})\ge0 .
+\]
+\end{lem}
+\begin{proof}
+First the assertion for rational bases of a rational space follows
+from the Subspace Theorem. Indeed a negative sum yields a sum of
+undivided log sizes at most $-c n$ for fixed $c>0$.
+In a fixed rational coordinate basis of the space, the vector of
+basis values has projective height $O(n)$ and its local maxima
+outside $S$ sum to at most $o(n)$. Normalization gives the
+strict inequality of Section 2 for sufficiently small $\epsilon$.
+A fixed relation holding infinitely often contradicts rational
+independence and the diagonal extraction. Dimension one follows
+directly by the product formula.
+
+For the general case, choose an $E$-basis $u_1,\ldots,u_d$ of $U$.
+Let $B_k$ be the rational span of all degree at most $k$
+monomials in the entries of the finitely many matrices expressing
+the selected bases in this one. Write $b_k=\dim_{\Q}B_k$.
+Since $1\le b_k$ is nondecreasing and polynomially bounded, along
+some $k\to\infty$ we have $b_{k+1}/b_k\to1$.
+Use the rational space $\sum_i B_{k+1}u_i$, of dimension
+$d b_{k+1}$. At $v$ take the $z_{v,i}$ times the elements
+of a rational basis of $B_k$. These $d b_k$ elements belong to
+the space and are independent. Complete them by products of
+the $u_i$ with elements of a rational basis of $B_{k+1}$.
+Every nonzero multiplier in $B_{k+1}$ has weight zero at every
+place. Applying the rational case, dividing by $b_k$ and taking
+the indicated subsequence in $k$ proves the assertion.
+\end{proof}
+
+For $g=\sum_{\nu} c_\nu\mathbf T^\nu\ne0$ in $R$ this gives
+\begin{equation}\label{gauss}
+   w_v(g)=\max_{\nu:c_\nu\ne0}w_v(\mathbf T^\nu)
+                     \qquad(v\in S).
+\end{equation}
+Indeed use the monomials of $g$ as a basis everywhere. Their
+total weight is zero by $b_S=o(n)$ and the product formula.
+At a single place replace one maximal monomial by $g$.
+A strict drop would contradict Lemma~\ref{bases}, and an
+increase is impossible by the triangle inequality.
+This also shows
+\begin{equation}\label{width}
+                  W(g):=\sum_{v\in S}w_v(g)\ge0
+\end{equation}
+with equality precisely for a monomial times a nonzero element
+of $E$. In fact, for any two distinct exponents $\mu,\nu$
+in the support, the sum is at least the sum of the placewise
+maxima of their monomial weights. This equals
+$\lim h(\mathbf T^{\mu-\nu})/n>0$.
+\section{Integral quotients}
+
+\begin{lem}\label{integral}
+If an element $z$ of the fraction field of $R$ is integral
+away from $S$ up to small denominators, it belongs to $R$.
+\end{lem}
+\begin{proof}
+Take $z=f/g$ with nonzero coprime
+$f,g\in E[\mathbf T]$. Put $b_i=\max(\deg_i f,\deg_i g)$. For large $N$ and
+$j=0,1,2$ let $M_j$ be the $E$-space spanned by the
+monomials with $i$-th exponents from zero to $N-jb_i$.
+Inside $M_0$ take the space
+\[
+           V_N=fM_1+g M_1 .
+\]
+The summands intersect in $fg M_2$. Indeed equality $fu=gv$
+forces $u=gh$ and $v=fh$ by coprimality. The bounds on all
+partial degrees of $u,v$ are then precisely those defining
+$M_2$ for $h$. Thus
+\[
+ \operatorname{codim}_{M_0} V_N
+  =(N+1)^r-2\prod_i(N+1-b_i)+\prod_i(N+1-2b_i)
+  =O(N^{r-2}).
+\]
+For $r=1$ the codimension is zero.
+
+At each $v\in S$, order the monomials of $M_0$ by nonincreasing
+weight and take an echelon basis of $V_N$ in this order.
+The weight of each row is at most that of its pivot monomial.
+Every monomial weight is $O(N)$ in absolute value, and just
+$O(N^{r-2})$ are missing from the pivot list. Summed over the
+places, the full monomial list contributes zero.
+Consequently these separate bases have total weight bounded
+above by $O(N^{r-1})$.
+Divide every basis by $g$. They are now bases of
+$V_N/g=z M_1+M_1$, whose elements satisfy the integrality
+hypothesis of Lemma~\ref{bases}. Hence
+\[
+           0\le O(N^{r-1})-(\dim V_N) W(g).
+\]
+Since $\dim V_N\sim N^r$, this forces $W(g)=0$.
+By \eqref{width} the denominator is a unit of $R$.
+\end{proof}
+
+\section{The irreducible factor}
+
+By Lemma~\ref{integral} both $D$ and $F_n/D$ belong to $R$.
+We claim that $F_n$ is irreducible in $R$.
+Write $29^n=a\mathbf T^\gamma$ with $a\in E^\times$ and
+$\gamma\ne0$, and let $h\ge1$ be the gcd of the coordinates
+of $\gamma$. The primitive monomial $Z=\mathbf T^{\gamma/h}$
+can be included in an integral basis change of the Laurent
+variables. Thus
+\[
+                      F_n=1+169a^2 Z^{2h}.
+\]
+In each late rational specialization of the coefficient $a$,
+$\ord_{13}a$ is divisible by $h$, since $a=29^n/Z^h$ and
+$Z$ is a rational sequence. The reciprocal polynomial splits
+over $\Q(i)$ as
+\[
+                     (Z^h-13ia)(Z^h+13ia).
+\]
+For a prime over $13$ each root of either factor has valuation
+$(1+\ord_{13}a)/h$, with reduced denominator $h$.
+Indeed $13=(3+2i)(3-2i)$ is split and the valuation is
+normalized by giving $13$ value one.
+In a fixed extension of this valuation, the constant term of a
+monic factor of degree $j$ has valuation $j(1+\ord_{13}a)/h$.
+A factor over $\Q(i)$ therefore has degree divisible by $h$.
+The two binomials are irreducible and exchanged by conjugation,
+so the reciprocal is irreducible over $\Q$.
+Any factorization over $E$ into monic positive-degree polynomials
+would specialize to one over $\Q$ at all late indices.
+This proves irreducibility over $E$, and hence in $R$ by
+adjoining the remaining indeterminates and localizing at monomials.
+
+One of $D,F_n/D$ is therefore a unit in $R$. Its absolute
+logarithmic contribution $b_S$ is $o(n)$.
+For every finite $v\in S$, \eqref{gauss} gives
+$w_v(F_n)=0$ directly from the terms $1$ and $169\cdot29^{2n}$.
+Hence the valuation contributions at every fixed finite place
+of $S$ are $o(n)$ for both positive integral divisors.
+The unit among them has logarithm $o(n)$ by the product formula.
+This contradicts the selected subsequence and proves
+Theorem~\ref{main}. \qed
+
+\paragraph{Scope.}
+If the coefficient $169$ or base is changed, irreducibility can
+fail after a monomial substitution. For the square-divisor
+corollary alone, this part simplifies. Any factor
+$1+c\,\mathbf T^\nu$ with $c\in E^\times$ and $\nu\ne0$
+is squarefree in $R$, since a suitable logarithmic partial
+derivative is a unit. Thus $p^2m=F_n$ and membership of $p,m$
+in $R$ directly force $p$ to be a unit. No conclusion here
+rules out a large square divisor with unrestricted representation.
+
+\section{Algebraic equations and a finite list of slopes}
+
+Here is a version allowing polynomial equations for the divisor.
+Write $\log_{29}$ for logarithms to base $29$.
+
+\begin{theorem}\label{algebraic}
+Fix integers $d,k\ge1$. Suppose $D,m$ are positive integers with
+$D^k m=F_n$, and $D$ satisfies a nonzero polynomial of degree at most
+$d$ with rational coefficients, each a sum of a bounded number
+of terms as in Theorem~\ref{main}. The equation and its terms may
+vary. Then
+\[
+  \operatorname{dist}\left(\frac{\log_{29}D}n,\,
+       \left\{\frac{2h}{l}:1\le l\le d,\quad
+          h\in\Z,\quad 0\le kh\le l\right\}\right)\longrightarrow0.
+\]
+If $d<k$ this yields $\log D=o(n)$.
+For $k=2$ and $d\le4$ a slope strictly above $2/3$ forces
+$\log m=o(n)$ along any subsequence bounded away from $2/3$ on
+that side.
+\end{theorem}
+
+Consider a subsequence along which $\log_{29}D/n$ tends to a limit
+$s$. Regroup the coefficient terms of the equation just as in
+Section 2, using $h(D^i)=O(n)$ for $0\le i\le d$.
+Each class gives a vanishing equation at $D$, and some class
+gives a nonzero polynomial since their sum is nonzero.
+Divide that class by a representative and pass to a subsequence.
+The terms remaining have height $O(n)$ and $b_S=o(n)$.
+Carry out the field extraction in Section 3 with $D$ included
+in the field of sequences, but use only the normalized terms
+and $29^n$ as generators of the multiplicative group.
+Lemma~\ref{bases} and \eqref{gauss}--\eqref{width} still hold.
+Then $D$ is algebraic over the fraction field $K$ of $R$,
+of degree $l\le d$.
+\begin{lem}\label{monic}
+Let $z$ be a nonzero sequence in the extracted field, algebraic
+over $K$ and integral away from $S$ up to small denominators.
+Its monic minimal polynomial of degree $l$ has coefficients in $R$.
+Writing it as $\sum g_i Z^i$, each nonzero coefficient satisfies
+\[
+        w_v(g_i)\le(l-i)w_v(z) \qquad(v\in S).
+\]
+\end{lem}
+\begin{proof}
+Initially choose the primitive equation
+$g=\sum g_i Z^i$ over $E[\mathbf T]$ by clearing denominators
+and removing common factors. Put $b_j=\deg_{T_j}g$,
+$c_v=w_v(z)$ and $C=\sum_{v\in S} c_v$. Use the space spanned
+over $E$ by the entries
+\[
+                \mathbf T^\alpha z^i,\qquad
+       0\le \alpha_j\le N,\qquad 0\le i\le L,\qquad L\ge l.
+\]
+Every relation is a polynomial multiple of $g$ by primitivity.
+Degrees in each variable add, so a basis of the relation space is
+given by the multiples
+\[
+        \mathbf T^\beta Z^u g,\qquad
+          0\le\beta_j\le N-b_j,\qquad 0\le u\le L-l.
+\]
+At $v$ order terms by weight
+$w_v(\mathbf T^\alpha)+i c_v$, breaking ties lexicographically
+in the exponents. The largest term of $g$ has weight
+\[
+                 M_v=\max_{i:g_i\ne0}(w_v(g_i)+i c_v)
+\]
+by \eqref{gauss}. Each multiple above has that same largest
+term translated by $(\beta,u)$. These leading positions are
+distinct, and deleting them leaves a basis by triangularity.
+Every member of the space is integral away from $S$ up to small
+denominators. The combined weight of all entries less that of
+the deleted ones is therefore nonnegative by Lemma~\ref{bases}.
+Since each monomial in $\mathbf T$ has combined weight zero, this
+reads
+\[
+  0\le (N+1)^r C\sum_{i=0}^L i
+       -\left(\prod_j(N+1-b_j)\right)
+           \sum_{u=0}^{L-l}\left(\sum_{v\in S}M_v+uC\right).
+\]
+Divide by $(N+1)^r$ and let $N$ tend to infinity. The result is
+\[
+        \sum_{v\in S}M_v
+          \le C\left(l+\frac{l(l-1)}{2(L-l+1)}\right).
+\]
+Taking $L$ arbitrarily large gives the upper bound $l C$.
+The term $g_l Z^l$ alone gives the lower bound $l C+W(g_l)$.
+By \eqref{width} this forces $g_l$ to be a Laurent unit and
+$M_v=w_v(g_l)+l c_v$ at every place. Division by $g_l$ proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{algebraic}]
+Apply Lemma~\ref{monic} to $D$ and $m$. Both are integral over $R$,
+so their norms from $K(D)$ to $K$ belong to $R$ by integral
+closure. As $F_n$ is irreducible in the Laurent unique
+factorization domain $R$,
+\[
+      \operatorname{Nm}(D)^k\operatorname{Nm}(m)=F_n^l,\qquad
+      \operatorname{Nm}(D)=u F_n^h,\qquad 0\le kh\le l
+\]
+for a unit $u$. Put $c_v=w_v(D)$. The constant coefficient in
+Lemma~\ref{monic} gives $w_v(\operatorname{Nm}(D))\le l c_v$.
+The corresponding inequality for $m$ holds with the same $l$
+by taking the norm from $K(m)$ raised to the index
+$[K(D):K(m)]$. Adding the two inequalities with multiplicities
+$k,1$ gives equality, so each holds with equality.
+Consequently
+\[
+             l \sum_{v\in S} c_v
+              = h W(F_n)+W(u) = 2h\log 29 .
+\]
+The finite $c_v$ are zero since $D$ divides $F_n$.
+This proves $s=2h/l$ and gives the stated convergence by
+compactness.
+\end{proof}
+
+There are also restrictions on the full polynomial.
+For the monic minimal equation of $D$ one has
+\[
+        F_n^{\max(0,h-\lfloor i/k\rfloor)}\mid g_i
+                          \quad\text{in } R .
+\]
+Indeed, if $D_j$ are the conjugates and $A^k=F_n$, each $A/D_j$
+is integral over $R$ since its $k$-th power is a conjugate of
+$m$. The $i$-th elementary symmetric function gives integrality
+of $A^i g_i/g_0$ up to sign, so $F_n^i(g_i/g_0)^k\in R$.
+Now take orders along $F_n$.
+
+For $g_i\ne0$, summing the weight bounds therefore gives
+\[
+   2\big(h-\lfloor i/k\rfloor\big)\le
+          W(g_i)/\log29 \le (l-i)s .
+\]
+In particular $g_i=0$ whenever $i s>2\lfloor i/k\rfloor$.
+At positive slope all inverse power traces
+$\operatorname{Tr}_{K(D)/K}(D^{-i})$ vanish for $1\le i<k$
+by Newton's identities. These conditions do not exclude the endpoint
+$s=2/k$, where $m$ itself has logarithmic height $o(n)$ and
+$m D^k=F_n$ already supplies an equation of degree $k$.
+
+\section{Uniqueness at each place}
+
+The following uses the extracted field of rational sequences,
+$K$ and $R$ as in Section 6. Put $w_v(0)=-\infty$.
+Each $w_v$ is an additive logarithmic absolute value satisfying
+\[
+            w_v(x+y)\le\max(w_v(x),w_v(y)).
+\]
+Indeed the possible error $\log 2$ before division by $n$ tends to
+zero after that division. This includes the real place.
+Write $\mathcal O_v=\{z\in K:w_v(z)\le0\}$ for the valuation ring
+and use bars for reduction modulo $w_v<0$.
+
+\begin{cor}\label{unique}
+For every finite extension $L/K$ inside the field of sequences,
+$w_v$ on $K$ has a unique extension to $L$, at every $v\in S$.
+For $z\in L^\times$ of degree $l$ with monic minimal polynomial
+$G=\sum g_i Z^i$ over $K$,
+\begin{align*}
+ w_v(g_i)&\le(l-i)w_v(z),&
+ w_v(g_0)&=l w_v(z),\\
+ w_v\big(\operatorname{Nm}_{L/K}(z)\big)&=[L:K]w_v(z),&
+ w_v\big(\operatorname{Tr}_{L/K}(z)\big)&\le w_v(z).
+\end{align*}
+If $w_v(z)=0$, then $\bar G$ is a power of one irreducible polynomial
+over the residue field. In particular it is irreducible when
+$w_v(\disc G)=0$. More generally if $a\in K^\times$ with
+$w_v(a)=w_v(z)$, apply this test to $G(aZ)/a^l$.
+\end{cor}
+\begin{proof}
+Choose nonzero $b\in R$ so $b^lG(Z/b)$ is monic over $R$.
+Then $bz$ is integral away from $S$ up to small denominators.
+Indeed at any outside place a root of a monic polynomial has
+positive log size at most the maximum positive log size of its
+coefficients, and these contribute $o(n)$ in total.
+Apply Lemma~\ref{monic} and subtract $(l-i)w_v(b)$.
+This gives the first inequality. Applying it also to $1/z$ gives
+equality on $g_0$, and taking the characteristic polynomial
+$G^{[L:K(z)]}$ gives the norm and trace assertions.
+
+Any extending logarithmic absolute value must be nonarchimedean
+since it is trivial on the rational numbers. Its value on $z$ is
+at most $w_v(z)$, or the leading term of $G(z)$ would dominate
+strictly. Apply this also to $1/z$ to conclude uniqueness.
+
+Suppose $w_v(z)=0$. Reduction of $z$ in the residue field of $L$
+gives a root of $\bar G$. Let $f$ be its monic minimal polynomial
+over the residue field of $K$. Lift $f$ to a monic polynomial
+$P\in\mathcal O_v[Z]$, so that $w_v(P(z))<0$.
+The monic minimal polynomial $B$ of $P(z)$ reduces to a pure
+power of $Z$ by the coefficient bounds, including the trivial
+case $P(z)=0$. Now $G\mid B(P(Z))$ over $\mathcal O_v$ by
+monic division, so $\bar G$ divides a power of $f$. A unit
+discriminant rules out repetitions.
+\end{proof}
+The residue field of $K$ identifies with the fraction field of
+the Laurent ring over $E$ on the characters $\mathbf T^\nu$ with
+$w_v(\mathbf T^\nu)=0$. Indeed \eqref{gauss} makes reduction
+injective on this ring. For a fraction of weight zero, divide both
+parts by a maximal monomial of the denominator and retain just the
+terms of weight zero. This also makes the test applicable in the
+presence of ties. A monomial factor of positive or negative weight
+can first be removed by the stated normalization whenever its
+weight equals that of the root.
+
+\begin{cor}\label{affine}
+Suppose $mp^2=F_n$ with $p,m$ positive integers and
+$\liminf\log_{29}(p)/n>2/3$. Then no relation
+\[
+                            a p+b m+c=0,\qquad a\ne0
+\]
+can hold infinitely often when the coefficients are sums as in
+Theorem~\ref{algebraic}, or quotients of such sums.
+In particular $p+m$ and $p-m$ cannot have the representations
+of Theorem~\ref{main}. If $p^4\ge29^{3n}$ and $m$ satisfies
+an equation of degree at most three as in Theorem~\ref{algebraic},
+then $\log m=o(n)$.
+\end{cor}
+\begin{proof}
+Clear denominators, which preserves the term conditions by
+expansion. Multiplication by $p^2$ gives a nonzero cubic in $p$.
+Theorem~\ref{algebraic} forces slope one, hence $\log m=o(n)$.
+But then $p=-(b m+c)/a$ contradicts Theorem~\ref{main}.
+For the final assertion the slope of $m$ is at most $1/2+o(1)$,
+whereas its smallest permitted positive limit in
+Theorem~\ref{algebraic} with $k=1$ is $2/3$.
+\end{proof}
+For the degree counts, if $e=[K(m):K]$ and $l=[K(D):K]$ in
+Theorem~\ref{algebraic}, then $e\mid l$ and $l/e\mid k$.
+Indeed $m=F_n/D^k$, so with $r=l/e$ all $r$ conjugates of $D$
+over $K(m)$ are $D$ times $k$-th roots of unity.
+Their product divided by $D^r$ is a root of unity in $K(D)$.
+A rational sequence satisfying $Z^k=1$ takes only the values
+$1$ and possibly $-1$, so by the field property it is constant.
+Thus $D^r,D^k\in K(m)$, implying $D^{\gcd(r,k)}\in K(m)$
+and $r\le\gcd(r,k)$ as claimed.
+
+\section{Distribution of prime factors over places}
+
+Keep the sequence field, $E,R,K$ above. Let $F\in R$ be any
+irreducible Laurent polynomial. Multiply by a monomial so that
+$F\in E[\mathbf T]$ has no coordinate factors, and use this
+normalization below. Its value is a sequence of nonzero rational
+numbers. Write $a_q=\ord_q F$. Since the denominators outside $S$
+are small, the product formula gives
+\[
+  \sum_{\substack{q\notin S\\a_q>0}} a_q\log q
+                    =\big(W(F)+o(1)\big)n .
+\]
+Let $L/K$ be a finite extension contained in the sequence field,
+of degree $l$. Let $v_i$ be the normalized discrete valuations on $L$
+above $\ord_F$, with ramification indices $e_i=v_i(F)$ and residue
+degrees $f_i$.
+
+\begin{theorem}\label{distribution}
+At each sufficiently late index the primes $q\notin S$ with $a_q>0$
+can be partitioned into sets $I_i$ so that
+\begin{equation}\label{parts}
+   Q_i=\prod_{q\in I_i} q^{a_q},\qquad
+   \log Q_i=\left(\frac{e_i f_i}{l}+o(1)\right)n W(F) .
+\end{equation}
+The same partition works for every fixed $z\in L^\times$, in the sense
+that
+\begin{equation}\label{profile}
+  \sum_{q\in I_i}
+       \min\bigl(a_q,\left|e_i\ord_q z-v_i(z)a_q\right|\bigr)
+                                     \log q=o(n).
+\end{equation}
+In particular the sum of $\log q$ over $q\in I_i$ with $e_i\nmid a_q$
+is $o(n)$. This last assertion counts such primes once, without their
+multiplicities.
+\end{theorem}
+
+\begin{proof}
+Set $A=R_{(F)}$ and let $B$ be the integral closure of $A$ in $L$.
+By \cite[Remark 15.113.6]{DVR}, $B$ is a finite semilocal Dedekind
+domain, its maximal ideals $\mathfrak p_i$ give the places $v_i$, and
+$\sum_i e_i f_i=l$. The residue fields have degrees $f_i$ over
+$\operatorname{Frac}(R/(F))$.
+
+We first record that for every nonzero $z\in B$,
+\begin{equation}\label{den-at-F}
+   \sum_{\substack{q\notin S\\a_q>0}}
+       \min(a_q,(\ord_q z)^-)\log q=o(n),
+              \qquad t^-=\max(-t,0).
+\end{equation}
+For $c\in R$ nonzero with $F\nmid c$, put
+\[
+  D_n=\prod_{\substack{q\notin S\\ a_q>0}}
+                    q^{\min(a_q,(\ord_q c)^+)} .
+\]
+Then $\log D_n=o(n)$. Indeed multiply $c$ by a monomial to make it a
+polynomial. This changes $\log D_n$ by $o(n)$ by the bound on $b_S$.
+Use the space $V_N$ in the proof of Lemma~\ref{integral} with $F,c$
+as the two coprime polynomials. Division of every element by $D_n$
+introduces only small denominators outside $S$, since $F/D_n,c/D_n$
+already have this property. Along any subsequence where $\log D_n/n$
+has a limit, the same echelon estimate and Lemma~\ref{bases} give
+\[
+       0\le O(N^{r-1})-(\dim V_N)\lim_n\frac{\log D_n}{n}.
+\]
+Here and below, a common divisor sequence of height $O(n)$ may be
+adjoined to the field by a further diagonal extraction. All original
+independences and limits persist, and Lemma~\ref{bases} uses the
+original small subfield $E$ without requiring maximality.
+Since $\dim V_N\sim N^r$, the limit is zero.
+Clearing a monic equation over $A$ gives such a $c$ with $cz$ integral
+over $R$. Thus $cz$ is integral away from $S$ up to small denominators
+by the monic equation. The bound just proved for $c$ gives
+\eqref{den-at-F}.
+
+Choose nonzero $u_i\in B$ with $\sum_i u_i=1$ and
+$v_j(u_i)\ge e_j$ whenever $j\ne i$. Indeed lift the coordinate
+idempotents modulo $FB=\prod_i\mathfrak p_i^{e_i}$, adjusting the last
+lift by an element of $FB$. For every $q\notin S$ with $a_q>0$, put
+$q$ in one set $I_i$ with $\ord_q u_i\le0$. Such an index exists by
+the sum identity. For fixed $z\in L^\times$ write $m=v_i(z)$.
+For a sufficiently large fixed integer $h$ both
+\[
+             u_i^h (z^{e_i}/F^m)^{\pm1}
+\]
+belong to $B$, as is seen at every $v_j$. At $q\in I_i$, the
+negative part of one of their orders is at least
+$|e_i\ord_q z-m a_q|$. This proves \eqref{profile} by
+\eqref{den-at-F}. For a uniformizer with $v_i(z)=1$ each prime with
+$e_i\nmid a_q$ contributes at least $\log q$.
+
+It remains to prove the masses \eqref{parts}. Pass to any subsequence
+on which $\log Q_i/n$ have limits $d_i$ for all $i$. Since $B$ is
+finite torsion free over the discrete valuation ring $A$, choose an
+$A$-basis $z_1,\ldots,z_l$ of $B$. By clearing monic equations we
+can multiply each by an element of $R\setminus (F)$ to make all
+integral over $R$, retaining an $A$-basis. Put
+$C=\sum_{v\in S}\sum_{h=1}^l w_v(z_h)$.
+Fix $i$ and a positive integer $t$. In the $E$-space with basis
+\[
+     \mathbf T^\alpha z_h,\qquad
+            0\le \alpha_j\le N,\qquad 1\le h\le l,
+\]
+let $U$ be the subspace $v_i(z)\ge t e_i$. Every $z\in U$ is integral
+over $R$, and $u_i^t z/F^t\in B$. For $z\ne0$, on $q\in I_i$ one has
+\[
+ (\ord_q(z/Q_i^t))^-
+ \le (\ord_q z)^- +
+              t\min\left(a_q,\bigl(\ord_q(u_i^t z/F^t)\bigr)^-\right).
+\]
+Indeed the left side is at most $(\ord_q z)^-+t a_q$ and at most
+the last negative part before clipping. It follows from
+\eqref{den-at-F} that every element of $U/Q_i^t$ is integral away
+from $S$ up to small denominators.
+
+\paragraph{The quotient.}
+Set $d=e_i f_i$ and $H=B/\mathfrak p_i^{t e_i}$, viewed as a module
+over $A/F^t A$. This module is free of rank $d$. Indeed its length
+over $A$ is $td$, by the successive quotients of powers of the maximal
+ideal, each of dimension $f_i$ over $A/FA$. Likewise $H/FH$ has
+dimension $d$. Choose $d$ of the $z_h$ giving a basis modulo $F$.
+Their images generate $H$ by successive lifting through powers of
+$F$, and equality of lengths gives freeness with this basis.
+
+For a nonnegative integer $J$ let $M_J\subset E[\mathbf T]$ have
+basis all monomials in the box $0\le\alpha_j\le J$. Denote its image
+modulo $F^t$ by $\overline M_J$. For $J$ large enough, writing
+$b_j=\deg_{T_j}F$,
+\[
+  m_J:=\dim_E\overline M_J=(J+1)^r-\prod_j(J+1-t b_j).
+\]
+Indeed the kernel consists precisely of $F^t$ times the box with
+partial degrees at most $J-t b_j$. Also $E[\mathbf T]/(F^t)$ embeds
+in $A/F^t A$ by unique factorization.
+
+The map from the span of $\mathbf T^\alpha z_h$ to $H$ has kernel
+$U$. Its image dimension $D$ is at least $d m_N$ by the
+chosen $d$ basis elements. To obtain an upper bound, write all $z_h$
+in this basis of $H$, and clear a fixed common denominator from
+$E[\mathbf T]$ coprime to $F$. This multiplier is a unit modulo $F^t$
+in $A$. Thus relations between columns are unchanged, and the columns
+now lie in $(\overline M_{N+C_t})^d$ with $C_t$ independent of $N$.
+In particular
+\[
+      d m_N\le D\le d m_{N+C_t},\qquad
+      D=O_t(N^{r-1}),\qquad
+      d m_{N+C_t}-D=O_t(N^{r-2}),
+\]
+where the last difference is zero for $r=1$.
+
+\paragraph{The weights.}
+At each $v\in S$ give each original column the weight
+$w_v(\mathbf T^\alpha z_h)$ and take an echelon basis of $U$ in
+decreasing weight order. The sum of its weights is at most that of
+the pivot columns. The $D$ nonpivot columns have independent images
+in $H$.
+
+We bound the sum of the weights of these $D$ columns from below.
+In the standard box $\overline M_J$, $J=N+C_t$, order monomials by
+decreasing $w_v$, breaking ties lexicographically. A basis is obtained
+by deleting the leading monomials of $F^t$ times the monomials of
+the smaller box above. These leading positions are distinct and
+reduction to this basis never increases weight. Summed over all
+$v\in S$, the weight of the retained bases is exactly
+\[
+               -t W(F)\prod_j(J+1-t b_j),
+\]
+since every full monomial contributes zero and the weight of the
+leading term of $F^t$ at $v$ is $t w_v(F)$ by \eqref{gauss}.
+
+In $d$ copies of this standard basis, each nonpivot column after the
+fixed denominator clearing has nonzero entries only on monomials of
+weight at most the original column weight plus $O_t(1)$. Indeed
+its representatives are $\mathbf T^\alpha$ times fixed polynomials
+and reduction only decreases weight or preserves it. By a nonzero
+$D$-row minor, match the columns to distinct such entries. Only
+$O_t(N^{r-2})$ standard basis positions are unmatched and their
+weights are $O_t(N)$. This proves that the total weight of the
+nonpivot columns across $S$ is at least
+\[
+             -d t W(F)(N+1)^r-O_t(N^{r-1}).
+\]
+The full weight before deletion is $(N+1)^r C$. Dividing the
+echelon bases by $Q_i^t$ and applying Lemma~\ref{bases} now gives
+\[
+         t d_i\dim U\le (N+1)^r\big(C+d t W(F)\big)+O_t(N^{r-1}).
+\]
+Since $\dim U=l(N+1)^r-D$, take $N\to\infty$ and then
+$t\to\infty$ to obtain $d_i\le e_i f_i W(F)/l$. Summing over $i$,
+the upper bounds sum to $W(F)$ and so do the $d_i$. Equality follows
+on every such subsequence.
+\end{proof}
+
+\begin{cor}\label{primeslope}
+In the Laurent coordinates of Section 5,
+take $F=F_n=1+169\cdot29^{2n}$, so $W(F)=2\log29$.
+Suppose positive primes $p_n$ satisfy
+$\ord_{p_n} F_n=k\ge1$ and $\log_{29}(p_n)/n\to s>0$.
+Pass to a subsequence on which $p_n\in I_i$ for a fixed $i$.
+For every fixed $z\in L^\times$, eventually
+\[
+        \ord_{p_n}z=\frac{k}{e_i}v_i(z),\qquad
+        e_i\mid k,\qquad \frac{e_i f_i}l\ge\frac{ks}{2}.
+\]
+If also the sequence $p=(p_n)$ belongs to $L$, then $e_i=k$ and
+$f_i=ls/2$.
+\end{cor}
+\begin{proof}
+The first assertions follow from \eqref{profile} and \eqref{parts}
+since a positive integer discrepancy at $p_n$ would cost $\gg n$.
+If $p\in L$, its order one gives $e_i=k$ and $v_i(p)=1$.
+For all other primes in $I_i$ the discrepancy for $p$ equals $a_q$.
+Hence $\log Q_i=k\log p_n+o(n)$, proving the last assertion.
+\end{proof}
+
+For a benchmark prime one has $k=2$ since $p_n^4\ge29^{3n}$
+implies $p_n^3>F_n$ for large $n$. Thus $e_i f_i/l\ge3/4$.
+When $L/K$ is Galois this forces a unique place above $F$, since
+all products $e_j f_j$ are equal \cite[Lemma 15.114.2]{DVR}.
+The estimate allows a fully ramified quadratic place when $s=1$.
+
+\begin{cor}\label{tower}
+Use the setting of Corollary~\ref{primeslope}.
+Suppose $p\in L$. Then the selected place of $L$ has a unique
+extension to each finite extension $L'/L$ inside the field of
+sequences. Its relative ramification index is one and its relative
+residue degree is $[L':L]$.
+
+If $k=2$, $s\ge3/4$ and $L/K$ is obtained by a tower in which
+each step is Galois or has degree at most three, then $s=1$.
+In particular $\log(F_n/p_n^2)=o(n)$.
+\end{cor}
+
+\begin{proof}
+Apply Corollary~\ref{primeslope} again to $L'$ along a further
+subsequence. Its selected place restricts to the selected place of
+$L$ by the formulas for $\ord_{p_n}$ on $L$, since a discrete
+valuation is determined by its values on field elements. The absolute
+indices are both $k$ and the new residue degree is
+$[L':K]s/2$. Multiplicativity and the sum of local degrees prove the
+first assertion.
+
+In the tower, follow the restrictions of the selected place of $L$.
+Its local degree divided by $[L:K]$ is $s$, the product of the
+relative local degree fractions, all at most one. A Galois step with
+more than one place would contribute at most $1/2$. In degree at
+most three a proper fraction is at most $2/3$. Thus every fraction
+equals one.
+\end{proof}
+
+\begin{cor}\label{outsideheight}
+For a finite list $\mathbf z=(z_1,\dots,z_m)\in(L^\times)^m$ and
+any Lipschitz function $\phi:\mathbb R^m\to\mathbb R$ homogeneous of
+degree one for nonnegative scalars,
+\[
+  \lim_n\frac{1}{n}\sum_{q\notin S}
+                \phi(\ord_q\mathbf z)\log q
+     =\frac{1}{l}\sum_F W(F)\sum_{i\mid F} f_i\phi(v_i(\mathbf z)).
+\]
+Here orders on lists are componentwise. The sum uses one representative
+per irreducible of $R$ up to associates and only finitely many contribute.
+For example $\phi(\mathbf x)=\max(0,\min_j x_j)$ gives the logarithm
+of the gcd of the numerators outside $S$, divided by $n$.
+\end{cor}
+\begin{proof}
+Choose one nonzero $a\in R$ so every $a z_j,a/z_j$ is integral over $R$.
+Thus $v_i(z_j)=0$ if $F\nmid a$, and at every $q\notin S$
+\[
+   \max_j|\ord_q z_j|\le (\ord_q a)^+ + E_q,\qquad
+                   E_q\ge0,\quad\sum_{q\notin S} E_q\log q=o(n),
+\]
+using the small denominators of these integral elements.
+Write $a=u\prod_F F^{m_F}$ using only the normalized factors occurring
+in $a$, with $u$ a Laurent unit. The contribution of $u$ to the sum
+of absolute orders is $o(n)$. For distinct factors, the gcd estimate
+in the proof of Theorem~\ref{distribution} gives
+\[
+  \sum_{q\notin S} \min\big((\ord_q F)^+,(\ord_q G)^+\big)\log q=o(n).
+\]
+Assign $q$ to a factor $F$ maximizing $(\ord_q F)^+$ if this maximum is
+positive, breaking ties arbitrarily. The unassigned primes contribute
+$o(n)$ by the preceding bounds. For each $F$ restrict the partition
+in Theorem~\ref{distribution} to its assigned primes. At most $o(n)$
+of its mass is lost by the pairwise gcd bound.
+
+On the retained sets $I_i$ one has
+$\max_j|\ord_q z_j|\le C a_q + E'_q$ with fixed $C$ and
+$\sum E'_q\log q=o(n)$, by the choice of maximum and the unit estimate.
+Thus the cap in \eqref{profile} can be removed for each $z_j$ there:
+a discrepancy is at most a fixed multiple of its capped value plus
+$e_i E'_q$. The Lipschitz condition allows replacement of
+$\ord_q\mathbf z$ by $a_q v_i(\mathbf z)/e_i$ in the asserted sum
+up to a total error $o(n)$. Homogeneity and \eqref{parts} give the result.
+\end{proof}
+
+\section{Simultaneous approximation of the square divisor}\label{sec:approx}
+
+In this section put $p^2m=F_n$ with $p,m$ positive integers.
+No primality of $p$ is required. Assume
+$\log_{29}(p)/n\to s>0$, so $s\le1$.
+For each $v\in S$ take a rational number $C_v$ represented
+as in Theorem~\ref{main}. We allow $C_v=0$.
+For approximation we require also $h(C_v)=O(n)$.
+Individual terms may have arbitrarily large height.
+
+\begin{theorem}\label{approx}
+Under these assumptions
+\[
+    \limsup_{n\to\infty}
+      \frac1{n\log29}
+        \sum_{v\in S}
+        \max\!\left(0,\log\frac{|p|_v}{|p-C_v|_v}\right)
+                 \ \le\ s(1-s).
+\]
+\end{theorem}
+
+The height assumption matters even for a single place.
+Positive rational numbers $2^a3^b$ with arbitrary integral
+exponents are dense in the positive real numbers.
+For the proof exclude any subsequence with a fixed positive
+excess in the displayed bound. Exact equality $p=C_v$ infinitely
+often is ruled out by Theorem~\ref{main}.
+The grouping step of Section 2 applies to every nonzero $C_v$,
+using just $h(C_v)=O(n)$ in that step. Extract a field of
+sequences containing $p$, using all grouped terms and $29^n$
+to construct $R$ and $K$. Thus $C_v\in K$. Write
+\[
+             \delta_v=\max(0,w_v(p)-w_v(p-C_v)).
+\]
+When $\delta_v=0$, replace $C_v$ by zero.
+\begin{lem}\label{triangular}
+Let $z_1,\dots,z_d$ be linearly independent over $K$ in the
+extracted field and integral away from $S$ up to small denominators.
+For each $v\in S$ take arbitrary
+\[
+             y_{v,j}=z_j+\sum_{i<j} a_{v,ji} z_i,\qquad
+             a_{v,ji}\in K .
+\]
+Then $\sum_{v\in S}\sum_j w_v(y_{v,j})\ge0$.
+\end{lem}
+\begin{proof}
+Use the $E$-space with basis $\mathbf T^\alpha z_j$,
+$0\le\alpha_i\le N$. For each $v,j$ choose a nonzero polynomial
+$b$ clearing the denominators of the $a_{v,ji}$.
+Let $\nu$ be a maximal-weight exponent of $b$, breaking ties
+lexicographically. At this place replace
+\[
+        \mathbf T^{\beta+\nu}z_j
+          \quad\text{by}\quad
+        \mathbf T^\beta b y_{v,j}
+             \qquad(0\le\beta_i\le N-C)
+\]
+for a fixed $C$ bounding all partial degrees after clearing.
+These simultaneous replacements give a basis. Order first by
+component $j$, then by weight of the monomial, then lexicographically.
+The replacing vector has its largest position exactly at the
+replaced vector. By \eqref{gauss} each change adds
+$w_v(y_{v,j})-w_v(z_j)$ to the weight sum.
+Apply Lemma~\ref{bases}, divide by $(N+1)^r$ and let $N$ grow,
+using the zero combined weight of each $\mathbf T^\alpha$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{approx}]
+If $p$ is algebraic over $K$, Section 6 with $k=2$ gives
+$\operatorname{Tr}_{K(p)/K}(1/p)=0$. The trace of $1-C_v/p$
+is therefore the degree of the extension, of weight zero.
+Corollary~\ref{unique} rules out $\delta_v>0$ at any place.
+
+Suppose $p$ is transcendental over $K$. Write $F=F_n$.
+For integers $a,b\ge0$, use the ordered list
+\[
+            z_j=F^{u_j} p^j,\qquad
+            u_j=\max(0,\lceil-j/2\rceil),\qquad -a\le j\le b .
+\]
+These terms are integral since $p^2\mid F_n$, and independent
+over $K$. At $v$ take the triangular changes
+\[
+              y_{v,j}=F^{u_j}p^{-a}(p-C_v)^{a+j}.
+\]
+Each gives $w_v(y_{v,j})=w_v(z_j)-(a+j)\delta_v$.
+Since $\sum_v w_v(F)=2\log29$ and $\sum_v w_v(p)=s\log29$
+with both sums over $S$, Lemma~\ref{triangular} gives
+\[
+ \frac{(a+b)(a+b+1)}2\sum_{v\in S}\delta_v
+       \le \log29\left(
+            \sum_{j=1}^a (2\lceil j/2\rceil-js)
+                     +s\frac{b(b+1)}2\right).
+\]
+Let $a+b$ tend to infinity with $a/(a+b)\to s$.
+After dividing by $(a+b)^2\log(29)/2$, the right side tends to
+$s^2(1-s)+s(1-s)^2=s(1-s)$. This contradicts the selected
+excess.
+\end{proof}
+\begin{cor}\label{shift}
+If $B_n$ are rational numbers with $h(B_n)=O(n)$ and
+$|B_n|\le 29^{(s^2-\epsilon)n}$ for some fixed $\epsilon>0$,
+then $p+B_n$ cannot have the representation of Theorem~\ref{main}
+infinitely often.
+\end{cor}
+\begin{proof}
+At infinity the gain in Theorem~\ref{approx} would have limit
+inferior at least $s-s^2+\epsilon$.
+\end{proof}
+
+For example, write $p=x^2+y^2$ with $x,y\in\Z$ and let $a,b,c,d$ be rational
+sequences of logarithmic height $o(n)$. Then
+\[
+                         p+ax+by+cm+d
+\]
+is excluded whenever $s\ge3/4$. Indeed $s/2$ and $2(1-s)$ are
+both strictly less than $s^2$ in this range. With $c=0$ it
+suffices that $s>1/2$. This includes norms of Gaussian integers
+translated by a fixed nonzero Gaussian integer. The conclusion
+for $s\ge3/4$ also holds if only $p^4\ge29^{3n}$ is given, by
+passing to a subsequence on which the slope converges.
+
+There is a corresponding modular restriction. If
+$C\in\Z$ has height $O(n)$ and the representation in
+Theorem~\ref{main}, and a positive integer $M$ supported on
+the fixed finite primes of $S$ divides $p-C$, then
+\[
+                      \log_{29} M\le (s(1-s)+o(1))n .
+\]
+Indeed the total loss $\sum_{v\in S,\ v\ne\infty}|w_v(p)|$ is zero.
+In using this consequence one can take different approximants
+at the different primes.
+
+\section{Congruences at moving moduli}
+
+Under the same assumptions $p^2m=F_n$ and
+$\log_{29}(p)/n\to s>0$ the modulus itself can be sparse
+with arbitrary varying prime factors.
+
+\begin{theorem}\label{modular}
+Suppose $C,M$ are integers of logarithmic height $O(n)$, both
+represented as in Theorem~\ref{main}, with $M>0$ and
+$M\mid p-C$. We allow $C=0$. Then
+\[
+       \log_{29} M\le (s(1-s)+o(1))n,\qquad
+       \log_{29}\left|\frac{p-C}{M}\right|
+                             \ge (s^2-o(1))n .
+\]
+\end{theorem}
+
+In fact, for any additional rational approximants $C_v$ as in
+Theorem~\ref{approx} one has
+\begin{equation}\label{mixedgain}
+ \log M+\sum_{v\in S}\left(
+   \log\frac{|p|_v}{|p-C_v|_v}-\log^+|1/M|_v\right)^+
+                      \le (s(1-s)+o(1))n\log29 .
+\end{equation}
+Take $C_\infty=C$ to obtain the quotient bound.
+For instance $M$ can be $2^u+3^v$ with $u,v=O(n)$.
+There are no restrictions on its factorization.
+
+\begin{proof}
+Pass to a subsequence and construct $K,R$ using all the indicated
+representations. By Lemma~\ref{integral} one has $C,M\in R$.
+Set $F=F_n$. Exact equality $p=C$ is already ruled out.
+We shall use the fact that if $F\nmid M$ in $R$ then
+$\log\gcd(F_n,M)=o(n)$, by the same argument
+as in Lemma~\ref{integral}. Indeed use $F$ and $M$ after
+multiplication by a monomial to make the latter polynomial.
+Dividing $V_N$ there by the numerical gcd introduces only small
+denominators away from $S$. One may adjoin this gcd sequence
+to the field by further diagonal extraction while retaining
+the original small subfield $E$ in Lemma~\ref{bases}.
+The same observation applies to $C$ in place of $M$.
+Here the fixed primes of $S$ contribute $o(n)$ to any gcd with
+$F_n$.
+
+First $F\nmid M$ in $R$. Otherwise $M/F\in R$, so
+$\log(F_n/\gcd(F_n,M))=o(n)$ by small denominators.
+Since $p\mid F_n$ and $M\mid p-C$, the gcd of $p$ and $C$
+then has logarithm $\log p-o(n)$. This forces $F\mid C$
+by the same argument. Hence
+$(p-C)/F=((p-C)/M)(M/F)$ is integral away from $S$
+up to small denominators. Adding $C/F$ gives this property for
+$p/F$, contrary to $\log(F_n/p)\gg n$.
+
+At each $v\in S$ take the better of $C_v$ and $C$ in defining
+$\delta_v$ as in Section~\ref{sec:approx}, again using zero if there is no gain.
+We will prove
+\begin{equation}\label{movable}
+                   W(M)+\sum_{v\in S}\delta_v\le s(1-s)\log29 .
+\end{equation}
+This implies \eqref{mixedgain} since $w_v(p)=0$ at the finite
+places and $w_v(p-C)\le w_v(M)$ there.
+
+If $p$ is algebraic over $K$, Section~\ref{sec:approx} gives all $\delta_v=0$.
+Set $l=[K(p):K]$. Since $(p-C)/M$ is an integer sequence
+algebraic over $K$, it is integral over $R$ by Lemma~\ref{monic}.
+Its product with $\sqrt F/p$ is also integral since $F/p^2=m$
+is integral over $R$. Taking the sum over conjugates of $p$
+while using the same $\sqrt F$ in every term gives integrality
+of $l\sqrt F/M$ by the inverse trace identity. Thus $F/M^2$
+belongs to $R$ and $M$ is a unit.
+It remains to consider $p$ transcendental and $M$ a nonunit.
+Keep the notation $z_j=F^{u_j} p^j$ for $-a\le j\le b$,
+$d=a+b\ge1$. Use the space of Section~\ref{sec:approx} with basis
+$\mathbf T^\alpha z_j$ in the box $0\le\alpha_i\le N$.
+Associate to $\sum h_j z_j$ the polynomial
+\[
+        P(Y)=\sum_{j=-a}^b h_j F^{u_j}Y^{a+j},
+                      \qquad h_j\in E[\mathbf T].
+\]
+Let $U$ be the subspace given by the $d$ conditions
+\[
+             P^{[i]}(C)\in M^{d-i}R\qquad (0\le i<d)
+\]
+where $P^{[i]}(C)$ denotes the coefficient of $Z^i$ in
+$P(C+Z)$. Then $P(p)/M^d$ is integral away from $S$ up to
+small denominators by Taylor expansion and $M\mid p-C$.
+The same is true of $P(p)/p^a$ by its original expression.
+Hence it also holds for $P(p)/(M^d p^a)$, since the overlapping
+denominator $\gcd(M^d,p^a)$ has logarithmic height $o(n)$.
+Thus Lemma~\ref{bases} applies to $U/M^d$.
+
+\paragraph{Counting the missing columns.}
+Multiply $M$ by a Laurent monomial to obtain a polynomial $G$
+without coordinate factors. This preserves $W$ and does not
+change any of the conditions on $U$.
+The map to $\bigoplus_{i<d}R/(G^{d-i})$ defined by the
+Taylor coefficients has kernel $U$. Its matrix on the
+components $h_j$ is fixed independently of $N$. The first
+$d$ columns have determinant a power of $F$, since translation
+is triangular with diagonal one.
+For a box of side $J+1$ denote its image dimension modulo
+$G^k$ by
+\[
+       D_k(J)=(J+1)^r-\prod_{i=1}^r(J+1-k\deg_{T_i}G)
+                          \qquad(J\ \text{sufficiently large}).
+\]
+Indeed a polynomial in the ideal $G^k R$ is a polynomial multiple
+of $G^k$, and the partial degrees add. For a fixed integer $B$
+large enough the codimension $D$ of $U$ satisfies
+\[
+                 \sum_{k=1}^d D_k(N-B)
+                    \le D\le\sum_{k=1}^d D_k(N+B).
+\]
+For the upper bound clear the negative exponents of the matrix
+by a common monomial. For the lower bound apply the adjugate
+of the first $d$ columns to inputs from the smaller boxes,
+multiplying by a common monomial to eliminate negative exponents.
+This fits within the original box and gives the smaller boxes in
+the image up to monomials and a power of $F$. The multiplier is
+coprime to $G$, so it preserves independence modulo every $G^k$.
+It follows that $D=O(N^{r-1})$ and the difference of the two bounds
+is $O(N^{r-2})$, zero for $r=1$.
+
+\paragraph{Comparing weights.}
+At each $v$ take the basis of the full space constructed by the
+proof of Lemma~\ref{triangular} for the change in Section~\ref{sec:approx}
+giving the saving $\delta_v$. Its entries are each monomials
+times members of a fixed finite list. Take echelon bases of
+$U$ in these bases ordered by decreasing weight. The $D$
+nonpivot columns have independent images modulo the prescribed
+powers of $G$.
+In each box of side $N+B+1$ modulo $G^k$, order monomials
+by decreasing weight, with lexicographic ties. Delete the
+leading monomials of $G^k$ times all monomials in the smaller
+box occurring in the product formula for $D_k$.
+The remaining monomials form a basis, and reduction never
+increases weight. Summed over the places their weight is
+\[
+           -kW(G)\prod_{i=1}^r(N+B+1-k\deg_{T_i}G).
+\]
+Each nonpivot column maps after the fixed clearing into these
+bases with all nonzero entries on monomials of weight at most
+the column weight plus $O(1)$. Indeed before reduction these
+are monomial translates of a fixed finite list of polynomials.
+A nonzero minor matches the columns to distinct such entries.
+At most $O(N^{r-2})$ entries remain unmatched, each of weight
+$O(N)$. Consequently the total weight of the nonpivot columns
+across the places is at least
+\[
+          -\frac{d(d+1)}2 W(M)(N+1)^r-O(N^{r-1}).
+\]
+
+The weight sum for $U$ is at most that of its pivot columns.
+Divide by $M^d$, apply Lemma~\ref{bases}, normalize by $(N+1)^r$
+and let $N$ grow. The division costs $d(d+1)W(M)$ in the limit
+since $\dim U=(d+1)(N+1)^r-D$.
+The resulting bound is precisely
+\[
+           \frac{d(d+1)}2\left(W(M)+\sum_{v\in S}\delta_v\right)
+                         \le\sum_{j=-a}^b\sum_{v\in S}w_v(z_j).
+\]
+The same optimization as in Section~\ref{sec:approx} proves \eqref{movable}.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean module \texttt{AlmostSparseUnits.lean} proves finite
+inequalities for the exponent boxes, norms, slopes and local degrees.
+The module \texttt{SparseApproximation.lean} checks the triangular
+determinant, integral powers, Taylor divisibility, and scalar bounds
+for approximation and congruences. The accompanying Python scripts
+test these steps on finite data. The limiting arguments and the use
+of the Subspace Theorem are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{EF} J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+\href{https://math.leidenuniv.nl/reports/files/2010-17.pdf\#page=2}
+{2010 preprint}, Section 1.1, equation (1.1).
+\bibitem{LW} A. Levin and J. T.-Y. Wang,
+\emph{Greatest common divisors of analytic functions and Nevanlinna theory on algebraic tori},
+J. reine angew. Math. 767 (2020), 77--107,
+\href{https://www.degruyterbrill.com/document/doi/10.1515/crelle-2019-0033/pdf\#page=6}
+{p.~82, Theorem 1.13(a)}.
+
+\bibitem{DVR} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0EXQ}
+{Lemma 15.113.2 and Remark 15.113.6}, and
+\href{https://stacks.math.columbia.edu/tag/09E3}
+{Lemma 15.114.2}, extensions of discrete valuations.
+
+\end{thebibliography}
+\end{document}

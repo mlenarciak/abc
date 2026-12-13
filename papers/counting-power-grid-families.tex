@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Bounding the number of families on a power grid},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FAMILIES ON A POWER GRID}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 47 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\wt}{\operatorname{wt}}
+\heading{Bounding the number of families on a power grid}
+
+\begin{abstract}
+Let $q\ge2$ be an integer and $P(\mathbf X,Y)$ a monic polynomial in $Y$ with rational Laurent coefficients. For all integer vectors $\mathbf u$ consider the rational roots of $P(q^{\mathbf u},Y)$. We give a computable bound on the number of affine lattices, with a Laurent polynomial root on each lattice, needed to cover every solution. We also bound the direction matrices and the exponent supports of the roots. We do not bound the translations or find all the solutions. The proof pairs points and compares the two ordered lists of roots on successive scales. A product of geometric permutations controls the full arithmetic orbit of the paired labels. We apply the bound to polynomial equations for the divisors of $1+169\cdot29^{2n}$.
+\end{abstract}
+
+\section{Statement}
+
+Let $q\ge2$ be an integer, and write $\log=\log_q$. For an integer vector $\mathbf u$ put $q^{\mathbf u}=(q^{u_i})_i$. For a matrix $A\in\Z^{r\times h}$ put $\mathbf T^A=(\prod_j T_j^{A_{ij}})_i$, where $\mathbf T=(T_1,\ldots,T_h)$.
+
+\begin{theorem}\label{main}
+Let $P\in\Q[X_1^{\pm1},\ldots,X_r^{\pm1},Y]$ be monic of positive degree $d$ in $Y$. There is a computable bound $B=B(P,q)$ such that every rational solution
+\[
+           P(q^{\mathbf u},y)=0,\qquad \mathbf u\in\Z^r,\quad y\in\Q
+\]
+belongs to one of at most $B$ families
+\begin{equation}\label{family}
+           \mathbf u=\mathbf b+A\mathbf v,\qquad
+           y=R(q^{\mathbf v})\qquad(\mathbf v\in\Z^h).
+\end{equation}
+
+Here $0\le h\le r$, $\mathbf b\in\Z^r$, the integral matrix $A$ has full column rank, and $R\in\Q[T_1^{\pm1},\ldots,T_h^{\pm1}]$ satisfies the identity
+\[
+                        P(q^{\mathbf b}\mathbf T^A,R(\mathbf T))=0
+\]
+with coordinatewise multiplication. Every entry of $A$ and every exponent of $R$ has absolute value at most $B$. Rank zero allows a single point.
+\end{theorem}
+
+For $r=0$ the theorem holds with $B=d$, so assume $r\ge1$. The existence of a finite union for this grid is contained in \cite[Theorem 1]{grid}. Here the number of families and their directions can be bounded without knowing even one representative. In particular for fixed rational Laurent $A_0$ and $k\ge2$ the set of exponents for which $A_0(q^{\mathbf u})$ is a rational $k$-th power is a union of a computably bounded number of affine lattices of bounded directions. This follows by taking $P=Y^k-A_0$.
+
+We use the weighted index and coordinates of \cite{grid} and the successive root labels of \cite[\S3]{paths}. Sections 2 and 3 give finite tests for use in the search. For the present argument the important feature of the orbit test is that it does not require the initial selected value to be rational.
+
+\section{A finite index test}
+
+We use the resultant argument of \cite[\S2]{grid}, making explicit the order of choice of its parameters. For $s_i\in\Z_{>0}$ let $z_i=q^{-s_i}$. Write $\|P\|_1$ for the sum of the absolute values of its coefficients. Let $\nu(P)$ be the minimum $\sum_i s_i\beta_i$ for nonzero Taylor coefficients of $P$ at $\mathbf z$. This index is additive on products by multiplication of the first weighted parts.
+
+\begin{lem}\label{index}
+Fix the number $l$ of variables and rational constants $B\ge1$, $0<\eta<1$. One can compute a positive integer $N$, and for each rational $0<\xi\le1$ a positive integer $S_0$ and rational $\varepsilon>0$ with the following property. Assume $s_i\ge S_0$ and
+\begin{equation}\label{avoid}
+        \left|\sum_i a_i s_i\right|\ge \xi\max_{i:a_i\ne0}s_i
+\quad(0\ne\mathbf a\in\Z^l,\quad\max_i |a_i|\le N).
+\end{equation}
+For $W>0$ and a nonzero integer polynomial $P$ we then have
+\[
+  \sum_i s_i\deg_i P\le BW,\quad \log\|P\|_1\le\varepsilon W
+                  \quad\Longrightarrow\quad \nu(P)<\eta W .
+\]
+\end{lem}
+\begin{proof}
+Induct on $l$, with $l=0$ immediate. Set $\mu=\eta/(2B)$. Take $N$ at least $\lceil 2/\mu\rceil$ and at least the index cutoff in $l-1$ variables with parameters $2,\mu^2/32$. For given $\xi$ use their $S'_0,\varepsilon'$, and choose $S_0\ge S'_0$ large enough and $\varepsilon$ small enough that, with $e=(2/\eta)(\varepsilon+B/S_0)$,
+\[
+              e<\xi\mu/2,\qquad
+              2e+5\log(2b)/b<\varepsilon'
+                          \quad(b\ge S_0).
+\]
+These choices are effective, for instance by the decay of $\log(2b)/b$ and its monotonicity for $b\ge2$.
+
+
+Suppose $\nu(P)\ge\eta W$. Over all nonconstant irreducible factors $f\in\Z[\mathbf X]$ counted with multiplicity,
+\[
+   \sum_f\log\|f\|_1\le\log\|P\|_1+\sum_i\deg_i P .
+\]
+Indeed the torus mean of $\log|f|$ is additive on products and bounded above by $\log\|f\|_1$. The sum norm is bounded by the exponential to base $q$ of this mean times $2^{\sum\deg_i f}$. This follows in one variable from the circle mean of $\log|Z-a|$, which is $\log\max(1,|a|)$, by multiplying linear factors. In several variables bound each coefficient in one variable by the corresponding binomial coefficient times the exponential of its circle mean. Integrating the logarithm in the remaining variables and iterating gives the bound upon summation. The means exist by the one-variable formula and induction on the leading coefficient.
+
+Write $b_f=\sum s_i\deg_i f$. The factors with $\nu(f)\ge\mu b_f$ have combined $b_f$ at least $\eta W/2$ since $\nu(f)\le b_f$. Choose one with
+$b=b_f\ge S_0$, $\log\|f\|_1\le e b$. If all its active weights are at least $\mu b/2$, its degrees are at most $N$. Any two distinct monomials have weight difference at least $\xi\mu b/2$ by \eqref{avoid}. At infinity the largest term at $\mathbf z$ dominates the rest since $\|f\|_1<q^{\xi\mu b/2}$. This contradicts positive index.
+
+Choose an active variable $X$ of weight $\lambda<\mu b/2$, and set $g=X\partial_X f$. They are coprime by irreducibility and positive index, and both have degree $a\le b/\lambda$ in $X$. We have $\nu(g)\ge\nu(f)-\lambda>\mu b/2$.
+
+
+Let $\rho$ denote the index in the other variables and $c_f,c_g$ the least $\rho$ of the nonzero coefficients before translating $X$. By induction at scale $b$ these are at most $\mu^2 b/32$, since $\log\|g\|_1\le eb+\log b$. Their values do not change under translation of $X$ by its actual coordinate. With $U=\nu(f)-c_f$, $V=\nu(g)-c_g$, both in $[0,a\lambda]$, one has
+\[
+             \rho(\operatorname{Res}_X(f,g))\ge a(c_f+c_g)+UV/\lambda .
+\]
+Indeed in the translated Sylvester matrix take ascending powers, with columns numbered from zero. A row of $f$ shifted by $j$ contributes at column $i$ at least $c_f+(U-\lambda(i-j))_+$, where $x_+=\max(x,0)$. For the increasing $2\lambda$-Lipschitz function $R(t)=t_+^2-(t-\lambda)_+^2$,
+\[
+ R(U+V-\lambda i)
+       \le R(V-\lambda j)+2\lambda (U-\lambda(i-j))_+ .
+\]
+Interchange $U,V$ for the rows of $g$. On summing for a determinant term, the left side telescopes to $(U+V)^2$ and the two sums of first terms on the right give $U^2+V^2$. This proves the claimed bound.
+
+The nonzero resultant thus has index at least $\mu^2 b^2/(16\lambda)$. Its weighted degree sum is at most $2ab$, and its log norm at most
+\[
+      2a\log(2a)+a(2eb+\log b)
+                         < \varepsilon' b^2/\lambda .
+\]
+Induction at scale $b^2/\lambda$ gives the contradiction.
+\end{proof}
+
+\section{Interpolation along blocks of comparable sizes}
+
+Let $H(\mathbf Z,Y)\in\Z[\mathbf Z,Y]$ be monic of positive degree $d$ in $Y$ with $H(0,Y)$ separable. Fix a partition into ordered nonempty blocks $\mathbf Z_j$, $1\le j\le b$. In each block let the largest weight $m_j$ be at most $R$ times the smallest, where $R\ge1$ is fixed. Write $\mathbf z_j$ for the block of actual values $q^{-s_i}$. Put $m_{b+1}=0$ and
+\[
+       W=m_1^2,\qquad
+       \tau=\max_j\frac{1+m_{j+1}}{m_j}.
+\]
+All implied constants in this section are computable from $H$, the blocks and $R$. We will always take $\tau$ sufficiently small in terms of these data. In particular every $\mathbf z$ belongs to a fixed polydisk on which the $d$ roots are analytic and distinct. One may determine such a disk by disjoint circles about the roots at zero and the strict Rouch\'e inequality on each circle. Number the roots $\Phi_1,\ldots,\Phi_d$ by their values at zero.
+
+Specialize all faster blocks to zero and all slower blocks to the given values, putting
+\begin{align*}
+ H_j(U,Y)&=H(0_{<j},U,\mathbf z_{>j},Y),\\
+ \psi_{j,i}(U)&=\Phi_i(0_{<j},U,\mathbf z_{>j}),\\
+ \alpha_{j,i}&=\psi_{j,i}(\mathbf z_j),\qquad
+ \alpha_{b+1,i}=\Phi_i(0).
+\end{align*}
+Thus $\psi_{j,i}(0)=\alpha_{j+1,i}$. Select one root, labeled $1$. Let $I_j$ be the labels of the monic irreducible factor of $H_j$ over $\overline{\Q}(U)$ containing $\psi_{j,1}$, and $e_j=|I_j|$. A factor has polynomial coefficients by integral closure. Its label set is the same at the two endpoints by analytic continuation and simplicity.
+
+Let $E/\Q$ be the Galois field generated by all endpoint roots. Its degree is at most $(d!)^{b+1}$. For $\sigma\in\operatorname{Gal}(E/\Q)$ let $\sigma_j$ be its permutation of the $j$th tuple of roots. Extend $\sigma$ algebraically to $\overline{\Q}$ and set
+\[
+           h_j(\sigma)=\sigma_{j+1}^{-1}\sigma_j(1).
+\]
+Then $h_j(\sigma)\in I_j$. Indeed the conjugate factor has label set $\sigma_{j+1}(I_j)$ at zero and $\sigma_j(I_j)$ at the other endpoint, and the two sets agree. At zero, coefficientwise on power series,
+\begin{equation}\label{transport}
+       \sigma\big(\psi_{j,h_j(\sigma)}\big)=\psi_{j,\sigma_j(1)}
+\end{equation}
+since the coefficients are determined by the constant term by simple-root recursion over $\Q$. At $\mathbf z_j$ the coefficientwise image of the translated series of $\psi_{j,1}$ is the translated series of $\psi_{j,\sigma_j(1)}$, for the same reason. Neither assertion requires continuity of $\sigma$.
+
+\begin{lem}\label{orbit}
+One can compute a positive integer $N$, and for every rational $0<\xi\le1$ a positive rational $\tau_0$, such that if \eqref{avoid} holds and $\tau\le\tau_0$, the tuples $(h_j(\sigma))_{1\le j\le b}$ exhaust $\prod_j I_j$.
+\end{lem}
+
+\begin{proof}
+Suppose a tuple is missing. Write $D=\prod e_j$, so $2\le D\le d^b$. We give estimates uniform over these finitely many possible degrees. For lists in $E$ use cost at most $A$ to mean that one positive integer at most $q^A$ clears the list to algebraic integers with all conjugates of absolute value at most $q^A$. Bounds $O(\cdot)$ below are independent of $\xi$.
+
+\emph{Series costs.}
+At zero in block $j$, the coefficients of $\psi_{j,i}$ and its powers through exponent $d$ have cost through total degree $L$ at most
+\[
+                         O\big((1+m_{j+1})(L+1)\big).
+\]
+At $\mathbf z_j$ the corresponding bound is $O((1+m_j)(L+1))$.
+
+Indeed on writing $m=m_{j+1}$ or $m_j$, the coefficients of the specialized and translated monic equation have cost $O(1+m)$ by direct substitution. Its constant roots have the same cost by monicity and the root bound. Reciprocals of the nonzero derivatives in $Y$ there also have this cost, using the norm of the cleared algebraic integer and the bounded field degree. Write the implicit equation for the series minus its constant term as
+\[
+                    V=\sum c_{\gamma,k}U^\gamma V^k
+\]
+with $(0,0),(0,1)$ absent, in coordinates centered at the endpoint. Recursive expansion through degree $L$ uses sums of products of at most $2L$ coefficients. Indeed a rooted ordered tree contributing a term has at most $L$ vertices with positive $|\gamma|$, including all leaves, and at most $L-1$ remaining vertices since those have at least two children. There are at most exponentially many such labeled trees, by recording the labels in preorder with the arities. Use a common clearing raised to power $2L$ and take bounded products for the fixed powers. This proves the claimed costs. At the chosen complex embedding all the series at zero have coefficients bounded in modulus by $C^{|\gamma|+1}$ for an effective fixed $C$, by the same recursion and uniform separation of the roots near zero.
+
+\emph{Interpolation.}
+Fix a rational $\delta>0$ small enough that
+\[
+             (D-1)(1+2\delta)^l<D-\tfrac12
+                        \qquad(2\le D\le d^b).
+\]
+Here $l$ is the total number of variables. Take a polynomial
+\[
+ Q(\mathbf Z,\mathbf Y)=
+ \sum_{0\le a_j<e_j} Q_{\mathbf a}(\mathbf Z)\prod_j Y_j^{a_j}
+\]
+over $E$, with the $Q_{\mathbf a}$ supported on $\wt(\beta)=\sum s_i\beta_i\le W$. For every attained label tuple $\mathbf h$ require
+$Q(\mathbf Z,(\psi_{j,h_j})_j)$ to vanish at zero through weight $(1+\delta)W$. There are at most $D-1$ tuples.
+
+The number of monomials through weight $T$ lies between $T^l/(l!\prod_i s_i)$ and $(T+\sum_i s_i)^l/(l!\prod_i s_i)$ by unit cubes. Since $\sum_i s_i/W\le l\tau$, the number of equations is smaller than the number of unknowns by a fixed positive proportion. Only degrees $O(W/m_j)$ in block $j$ are needed. The series estimates and disjoint variables give cost $O(\tau W)$ for the full matrix.
+
+There is a nonzero solution of cost $O(\tau W)$. Indeed choose a $\Q$-basis of $E$ of algebraic integers from monomials in the cleared endpoint roots with individual exponents below $d$, of cost $O(m_1)$ by the preceding bounds. Expand the unknowns in this basis and test each equation by taking traces after multiplication by each basis element. Nondegeneracy of the trace form preserves the equations. Both counts are multiplied by $[E:\Q]$, and after clearing denominators the integer entries have log magnitude $O(\tau W)$. With $a$ scalar unknowns, $c<a$ equations and entry bound $H_0\ge1$, the vectors from $\{0,\dots,H_1\}^a$ give at most $(1+2a H_0 H_1)^c$ images. Taking $H_1$ to be a sufficiently large fixed power of $3aH_0$ gives a collision since $c/a$ is bounded away from one. Here $a$ is polynomial in $W$ and $\log W=O(\tau W)$. Subtraction gives the assertion.
+
+\emph{Derivatives.}
+The function
+\[
+             F(\mathbf Z)=Q(\mathbf Z,(\psi_{j,1})_j)
+\]
+is nonzero. The powers used in each block are independent over rational functions in its variables over $\overline{\Q}$. This persists on adjoining functions in the other, disjoint variables by absolute irreducibility. Equivalently, a factorization over an extension of the constant field would specialize to one over the algebraically closed constants by the polynomial equations for its coefficients. Apply independence one block at a time.
+
+Let $z_\beta$ be the divided derivative at $\mathbf z$, namely the coefficient of $\mathbf V^\beta$ in $F(\mathbf z+\mathbf V)$. For $0<\eta<1$ take all $\beta_i\le\eta W/s_i$. Then $z_\beta\in E$ and if $z_\beta\ne0$ we have
+\begin{equation}\label{jets}
+ \log|\sigma(z_\beta)|\le -(1+\delta-l\eta)W+O(\tau W)
+                             \quad \text{for all }\sigma .
+\end{equation}
+Indeed this conjugate is the divided derivative with $Q^\sigma$ and the series $\psi_{j,\sigma_j(1)}$. At zero the corresponding product vanishes through weight $(1+\delta)W$ by \eqref{transport} and the imposed equations. Its coefficients of index $\gamma$ have absolute value at most $q^{O(\tau W)+C_1|\gamma|}$ for a fixed $C_1$ by the complex bounds and polynomially many summands. Differentiating and evaluating costs at most $q^{|\gamma|-\wt(\gamma)+l\eta W}$. Reserving $(C_1+3)R\tau$ of the decay in $\wt(\gamma)$ absorbs the degree growth, leaving the summable majorant $q^{-2|\gamma|}$. This proves \eqref{jets}.
+
+On the other hand $q^W$ times one positive integer with logarithm $O((\tau+\eta)W)$ clears each $z_\beta$ to an algebraic integer. Indeed the monomials of $Q$ after differentiation retain weights between zero and $W$. Apply the cost bound at the second endpoint in each block with degree $\le lR\eta W/m_j$. All constants are independent of $\eta$ in these estimates. First choose $\eta>0$ small enough and then take $\tau$ sufficiently small, so that \eqref{jets} makes every conjugate of the cleared number strictly smaller than one in modulus. The norm forces every $z_\beta=0$.
+
+\emph{Return to the index test.}
+Eliminate the $Y_j$ from $U-Q$ by successive resultants with the monic $H_j$. In germs at $\mathbf z$ this is, up to sign, the product of the linear factors in $U$ associated with all label tuples. The coefficient of the lowest nonzero power of $U$ is the product up to sign of all the nonzero evaluations as germs. One is $F$, since translation on the common polydisk preserves nonvanishing as a germ. Thus this coefficient has index $>\eta W$. It has degree $O(W/s_i)$ in each coordinate and cost $O(\tau W)$ by bounded-size Sylvester expansions, the coefficient bounds and polynomially many terms. Take the product over embeddings of $E$ and clear denominators. Every conjugate has nonnegative index, giving a nonzero integer polynomial of index $>\eta W$, weighted degree sum at most $BW$ for fixed $B\ge1$, and log sum norm $O(\tau W)$.
+
+Use Lemma~\ref{index} with this $B,\eta$ to choose $N$. After $\xi$ is given, take $\tau$ small enough for its remaining tests, since $s_i\ge1/(R\tau)$. This contradicts that lemma.
+
+For effectivity, in the preceding estimates coefficient costs can be added under multiplication of lists, adding the logarithm of the number of summands for sums of products after using the common denominator. That number is bounded by the polynomial sizes displayed above, or by $(2L+1)(1+\#\{(\gamma,k)\})^{2L}$ in the tree expansion. Factors from clearing reciprocals and traces use only the displayed degree bound on $E$. Substitution and the Sylvester determinants use the fixed degrees and coefficients of $H$. Thus the linear cost bounds and the ratios in the choices of $\delta,\eta,\tau_0$ all admit rational upper or lower bounds as required, using $\log W\le 2\sqrt W\le2\tau W$. This proves the claimed order of computations.
+\end{proof}
+
+\section{Products of geometric permutations}
+
+Fix two monic polynomials $G_1(\mathbf Z,Y),G_2(\mathbf Z,Y)$ over $\Q[\mathbf Z]$ of the same degree $d_1\ge1$ with
+\[
+                        G_1(0,Y)=G_2(0,Y)
+\]
+separable. Label their analytic roots $\rho_i,\rho'_i$ by the same ordered list $\lambda_1,\ldots,\lambda_{d_1}$ of roots at zero. Work on a common polydisk where both equations are separable. The coefficients of the formal roots are algebraic by simple-root recursion.
+
+Use the ordered blocks from Section 3, with $U$ denoting block $j$ and $S$ the tuple of slower variables. Set faster variables to zero and consider the two lists
+\[
+              \rho_i(0,U,S),\qquad \rho'_i(0,U,S).
+\]
+Write $\Omega_j$ for an algebraic closure of $\Q(S)$. Let $\Gamma_j$ be the Galois group of both lists over $\Omega_j(U)$, viewed as a subgroup of the product of two symmetric groups on the labels. To make this definition precise, use an algebraic closure containing the series roots $\rho_i(0,0,S)$ and $\rho'_i(0,0,S)$, which are algebraic over $\Q(S)$. The listed series in $U$ have coefficients in this field by the simple-root recursion. The same labels are thereby used for all the groups. Write $\Gamma$ for the arithmetic Galois group of both full lists over $\Q(\mathbf Z)$ and $\Gamma_0$ for the group of the constant roots over $\Q$, acting diagonally. Composition acts on the left.
+
+\begin{lem}\label{decomp}
+As sets of permutations,
+\begin{equation}\label{groups}
+                       \Gamma=\Gamma_0\Gamma_b\cdots\Gamma_1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+At block $j$ consider the arithmetic group over $\Q(S)(U)$ of the lists with faster variables set to zero. Extend any of its automorphisms to a common algebraic closure containing $\Omega_j$. It preserves $\Omega_j$, the algebraic closure of $\Q(S)$ inside that field. Its restriction $\sigma$ to $\Omega_j$ acts coefficientwise on power series in $U$. This latter action also permutes both lists, inducing precisely the permutation of the constant terms in $U$. The two permutations can differ. The coefficientwise action fixes $U$ and acts by $\sigma$ on constants, so composing the original automorphism on the left by its inverse gives an element of $\Gamma_j$. Here it suffices to compose on the splitting field over $\Omega_j(U)$, which is stable under both actions.
+
+Conversely every permutation in the arithmetic group of the two constant lists in $U$ lifts by extending to $\Omega_j$ and acting coefficientwise. Every element of $\Gamma_j$ restricts to the arithmetic splitting field of the two lists. Thus the arithmetic group at this step is the product of the arithmetic group at the next step on the left and $\Gamma_j$ on the right. Iteration proves \eqref{groups}.
+\end{proof}
+
+\subsection{Specializing the slower coordinates}
+
+Choose fixed integral weights $c_i,c'_i$ so that all sums
+\[
+             \sum_i(c_i\lambda_{\pi(i)}+c'_i\lambda_{\pi'(i)})
+\]
+are distinct as $g=(\pi,\pi')$ runs over permutation pairs. This only excludes finitely many proper linear subspaces. Replace the two constant lists in this expression by $\rho_i,\rho'_i$. Let $H$ have as roots these ordered sums, scaled by a common positive integer. Its coefficients are polynomial over $\Q$ by symmetry, and we take the scale large enough to have a monic polynomial over $\Z$. It is separable at zero. Work on a sufficiently small effective polydisk for this $H$ as well.
+
+The labels of $H$ are permutation pairs, with the identity pair selected. Galois acts on these labels by left composition, since the sums are distinct. At block $j$ the set $I_j$ of Section 3 is therefore exactly the geometric group of the two lists with slower variables specialized to $\mathbf z_{>j}$ and faster ones set to zero.
+
+\begin{lem}\label{special}
+By imposing finitely many conditions $D(\mathbf z_{>j})\ne0$ for nonzero rational polynomials $D$, one can ensure $\Gamma_j\subset I_j$. For any specified $g\in\Gamma_j$ there is a certificate for $g\in I_j$ of this kind which can be found by enumeration, without deciding membership in $\Gamma_j$.
+\end{lem}
+\begin{proof}
+For each subset $J$ of the ordered labels containing the identity and omitting $g$, take the monic product of the linear factors indexed by $J$ at $(0,U,S)$, with the faster variables zero. Some coefficient of this product has, as a series in $U$, a nonzero term of total degree greater than $\deg H$. Otherwise this would be a factor over $\Omega_j[U,Y]$: the coefficients in the expansion in $U$ are algebraic over $\Q(S)$ by the recursion at $U=0$. Such a factor would have to contain the whole orbit of the identity over $\Omega_j(U)$, including $g$. Here $\deg H$ is total degree. Every monic factor over $\overline{\Q}(U)$ of a corresponding specialized polynomial has polynomial coefficients by integral closure and total degree at most $\deg H$ by degree additivity.
+
+For each $J$ find such a nonzero coefficient $c(S)$ by searching its Taylor series at $S=0$. All finite jets are computable by simple-root recursion over the field of the constant roots. The coefficient $c(S)$ is algebraic over $\Q(S)$ and analytic on a small effective polydisk. Compute a polynomial equation for it with nonzero constant coefficient $D(S)$. Indeed the recursion represents $c(S)$ by a rational expression in the roots at $(0,0,S)$ with only powers of nonzero derivatives in its denominators. Multiply the linear equations for all permutations of the labels and clear the denominators by symmetry. Discard any common power of the unknown, which preserves the identity since $c(S)$ is nonzero as a series.
+
+Require $D(\mathbf z_{>j})\ne0$. Then $c(\mathbf z_{>j})\ne0$, so $J$ cannot be the label set of a specialized factor. Doing this for all $J$ proves the assertion, including the case $g$ equal to the identity where no conditions are needed. All operations on algebraic constants here and below are finite, for example by polynomial factorization with isolating neighborhoods to specify the roots.
+\end{proof}
+
+\subsection{The orbit comparison}
+
+Suppose the two lists have rational specialized roots with the same label, numbered $a$. Under the tests of Lemmas~\ref{orbit} and \ref{special}, the orbit of $(a,a)$ under $\Gamma$ lies in the diagonal.
+
+Indeed choose any $g_j\in\Gamma_j$ for every $j$. Lemma~\ref{orbit} applied to $H$ gives a single automorphism $\sigma$ for which $g_j=\sigma_{j+1}^{-1}\sigma_j$, identifying its permutations of the ordered sums with the underlying permutation pairs. This identification is valid because the distinct sums encode the full ordering of the two lists. The splitting field of the sums contains both lists, since an automorphism fixing the ordered sums fixes all entries. Multiplication gives
+\[
+        g_b\cdots g_1=\sigma_{b+1}^{-1}\sigma_1 .
+\]
+By rationality $\sigma_1$ fixes $(a,a)$, and $\sigma_{b+1}$ acts diagonally. Now use \eqref{groups}. The same contradiction for one proposed product taking $(a,a)$ off the diagonal requires only the certificates of Lemma~\ref{special} for the particular $g_j$ in that product.
+
+\section{An identity or an exclusion}
+
+For each label $a$ there is one of two finite certificates.
+\begin{enumerate}
+\item An exclusion as in the preceding paragraph, given by a product $g_b\cdots g_1$ sending $(a,a)$ off the diagonal and finite witnesses from Lemma~\ref{special} for its individual factors.
+
+\item An identity given by a monic factor $C$ of $G_1$ over $\Q[\mathbf Z]$, together with $R\in\Q[\mathbf Z,Y]$. Write $\Delta=\disc_Y G_1$. Require
+\begin{align*}
+ C(0,\lambda_a)&=0,\qquad
+ R(0,\lambda_a)=\Delta(0)\lambda_a,\\
+ C(\mathbf Z,Y)&\mid
+       \Delta^{d_1}G_2\big(\mathbf Z,R(\mathbf Z,Y)/\Delta\big).
+\end{align*}
+These identities imply
+\begin{equation}\label{transportroot}
+        \rho'_a(\mathbf Z)=
+           R(\mathbf Z,\rho_a(\mathbf Z))/\Delta(\mathbf Z)
+\end{equation}
+on the common polydisk by simple-root uniqueness.
+\end{enumerate}
+
+To see existence, if some element of $\Gamma$ sends $(a,a)$ off the diagonal, \eqref{groups} supplies a product of the required kind, since the leftmost diagonal action preserves inequality of labels. Otherwise the orbit consists of pairs $(i,i)$ with $i$ in a nonempty set $I$. Use
+\[
+  C=\prod_{i\in I}(Y-\rho_i),\qquad
+  R=\Delta\sum_{i\in I}\rho'_i
+                  \prod_{j\in I\setminus\{i\}}
+                        \frac{Y-\rho_j}{\rho_i-\rho_j}.
+\]
+Both expressions are fixed by the arithmetic group, and $\Delta$ cancels all denominators involving root differences. Their coefficients are therefore in $\Q[\mathbf Z]$ by integral closure. Evaluation at the roots proves the divisibility. This gives the second certificate.
+
+Both kinds of data can be enumerated and checked, including the off-diagonal condition directly on permutations. No algorithm for finding generators of a function field Galois group is needed.
+
+\section{Finding a finite collection of coordinate changes}
+
+We specify the searches needed for the preceding tests. All identities in rational polynomial algebras can be checked by clearing denominators and polynomial division. For fixed substitutions a test of nonvanishing of a Laurent polynomial at powers of $q$ is a linear integer condition with finite disjunctions. Indeed clear fixed rational coefficients and order the resulting integer linear exponents. Cut at gaps greater than the logarithm of the sum of the absolute coefficients. After shifting to nonnegative exponents, any vanishing sum forces vanishing below each cut by size and divisibility. Each group has bounded span, so one can list all vanishing patterns by linear conditions.
+
+\subsection{Charts for one instance}
+
+Use the polynomial $P$ of Theorem~\ref{main}. Enumerate the following data, which we call individual charts.
+\begin{enumerate}
+\item Use $\mathbf u=\mathbf b+A\mathbf t$ with integral $\mathbf b$, integral $A$ of full column rank, and positive integer parameters $\mathbf t$. Take at least one parameter. Put $X_i=q^{-t_i}$.
+\item Denote the original polynomial after this substitution by $\mathcal P(\mathbf X,Y)=P(q^{\mathbf b}\mathbf X^{-A},Y)$, with Laurent coefficients. Over $\Q(\mathbf X)$ take its monic squarefree part $P_0$. Enumerate monic $G(\mathbf X,Y)\in\Z[\mathbf X,Y]$ of the same degree in $Y$, with $G(0,Y)$ separable, together with polynomial isomorphisms between the two root algebras over $\Q(\mathbf X)$, given by mutually inverse polynomial substitutions for the unknown.
+\item Keep points at which all denominators in these identities are nonzero, including in $P_0\mid\mathcal P$ and $\mathcal P\mid P_0^{\deg\mathcal P}$ over the function field. Require nonzero leading coefficients and discriminants of the squarefree equations. Take $\min t_i$ sufficiently large that the roots of $G$ are analytic and separated as in Section 3, using a fixed computable disk for each chart.
+\end{enumerate}
+
+We recall the existence argument of \cite[\S3]{grid}, since the finite search uses only certificates, not bounds on the degrees of the coordinate changes. Take any sequence of exponent vectors $\mathbf u$ with unbounded maximum norm tending to infinity. On a subsequence every fixed integer linear form is either constant or divergent in absolute value, by diagonal extraction. Resolve all eventually constant forms by a finite basis and parametrize the resulting affine lattice over $\Z$. Every nonzero rational linear form on its free parameters then diverges in absolute value.
+
+On the space of these forms take successive limiting linear functionals. Divide the values in a basis by the maximum absolute value, pass to a limit, and repeat on the rational kernel. This gives a finite flag of scales with the induced functionals injective on the rational quotients. The Laurent equation on the affine lattice has a squarefree part over the function field. In the discriminant of a monic polynomial for the roots, after clearing denominators by scaling the unknown, the monomial of largest log size is unique along the sequence by the flag. Designate the positive differences of its exponent form with the others as forms to be made nonnegative.
+
+Working from slower scales to faster ones, choose a rational basis with positive limits on each quotient such that the positive cone of that basis contains all designated projections of that level in its interior. Indeed normalize by the positive limit in the real affine section of value one. A large simplex containing the finite set of normalized projections in its interior can be perturbed to normalized rational directions. When lifting, subtract sufficiently large positive multiples of the sum of the slower basis vectors already chosen. This makes the slower coefficients of all designated forms nonnegative as well. Scale the basis to integral forms and pass to fixed residues modulo a common denominator of the inverse coordinate expressions. Subtract the residues and divide by that denominator.
+
+These parameters tend to infinity. In each block their limiting ratios to its maximum are rationally independent, and scales of consecutive blocks have ratios tending to zero. This gives a chart as in item 1. Moreover after a further monomial scaling of the unknown the monic equation has polynomial coefficients in $X_i=q^{-t_i}$ and discriminant a monomial times a polynomial nonzero at zero. Indeed the largest numerical monomial becomes the componentwise lowest, by the designated differences. All nonzero fixed Laurent polynomials in the new variables evaluate to nonzero values eventually, by their unique largest term.
+
+After replacing each parameter by a fixed residue plus a multiple of the factorial of the degree, the roots become analytic near zero. In fact on a small product of punctured disks the equation gives an unramified covering. The power substitutions kill the permutations around the coordinate circles, so the roots become single-valued and are bounded by monicity. Laurent expansion then has no negative powers. Their coefficients are algebraic since automorphisms of $\mathbb C$ over $\Q$ permute the finite set of formal roots.
+
+To obtain item 2, take a rational linear combination of finitely many divided partial derivatives of these roots whose constant terms distinguish all roots. This is possible since every pair differs in some coefficient. It is the same rational polynomial expression in each root over $\Q(\mathbf X)$, by implicit differentiation and inversion of the separable derivative in the root algebra. It generates that algebra by the distinct values on all the roots. The coefficients of its monic equation are rational functions with power series at zero, hence regular there. For the latter fact, writing a rational function as $a/b$, every power series truncation puts the class of $a$ modulo $b$ in arbitrarily high powers of the maximal ideal of the local quotient. The Krull intersection theorem gives zero. Multiplying the new generator by a common denominator nonzero at zero and then by a fixed integer gives the desired $G$. This argument for regularization is the one in \emph{Algebraic equations near a torus corner}, Section 3.
+
+Thus some fixed enumerated individual chart applies on a subsequence with every $t_i\to\infty$.
+
+\subsection{Charts for pairs}
+
+For each individual chart enumerate joint substitutions
+\[
+           (\mathbf t,\mathbf t')=\mathbf b'+A'\mathbf s
+\]
+with integral constant terms and nonnegative integral linear parts of full column rank, every row nonzero. Using $X_i=q^{-t_i}$ and $X'_i=q^{-t'_i}$ this gives two monomial substitutions in the individual equation $G$, yielding $G_1,G_2$ as in Section 4. Enumerate ordered blocks, positive integral comparability bounds $R$ and rational $0<\xi\le1$. For each choice compute $N$ by Lemma~\ref{orbit} for the ordered resolvent, then take $\tau$ sufficiently small for the indicated $\xi$. Obtain a certificate of Section 5 for every label by parallel enumeration. For each exclusion impose all the required nonvanishing tests of Lemma~\ref{special} on the slower parameters. Require also both individual chart membership tests, $\mathbf u\ne\mathbf u'$, and that the substitutions on the common polydisk in Section 3 stay in the individual analytic disk. The last condition is achieved by making the common polydisk small enough since all substituted monomials vanish at zero. Thus the original labeling agrees with the joint one.
+
+All the search conditions on exponent tuples use only integer linear conditions with quantification. In particular comparisons defining $\tau$ use fixed rational bounds, maxima can be split into finitely many cases, and \eqref{avoid} has finitely many inequalities. To search for a finite cover, enumerate the individual charts and their joint charts in parallel, ensuring that the individual chart occurs first. For a finite initial list and an integer $J\ge1$ give each tuple a record. Record $\mathbf u$ exactly when $\max |u_i|\le J$ and a single symbol otherwise. In each listed individual chart record absence or membership, and in the latter case the $t_i$ separately as exact integers up to $J$ and a symbol $*$ above $J$. There is no ambiguity by full column rank. Test whether every pair of tuples of distinct exponent vectors with the same record belongs to a listed joint chart for one of their common individual charts. This test is decidable. In eliminating one existential quantifier at a time, take finite disjunctions of systems of linear inequalities and congruences. Fix residues to absorb congruences and compare lower and upper bounds on the variable. Floors and ceilings of fixed-denominator expressions reduce to linear conditions after a further finite residue split. Negation handles universal quantifiers.
+
+At step $J$ take the first $J$ entries. If the test never succeeds, take escaping pairs as $J\to\infty$. The first vector has maximum norm tending to infinity and on a subsequence has a fixed individual chart with every $t_i\to\infty$. Since the records agree, the second is in the same chart eventually with every $t'_i\to\infty$. Apply the flag and cone construction jointly to $(\mathbf t,\mathbf t')$, designating every input coordinate as positive, without an additional discriminant condition. It gives a joint substitution of the above type.  Choose fixed $R$ larger than all the limiting within-block ratios. After choosing $N$, one fixed $\xi>0$ works in \eqref{avoid} eventually by rational independence within each leading active block. Every prescribed nonzero polynomial in the slower variables takes nonzero values eventually by dominance of its largest monomial. Finally $\tau\to0$, so the sequence eventually satisfies the tests in a fixed joint chart. This contradicts escape. Thus the finite search terminates.
+
+\section{Extending a pair to a full family}
+
+Refine the records of actual solutions $(\mathbf u,y)$ by recording, in each applicable individual chart, the label of the rational root of $G$ corresponding to $y$. This is a finite refinement of computably bounded size, at most a factor of $d$ per listed chart. The search did not have to decide which records are realized.
+
+Choose one solution in each nonempty refined record. Keep the at most $d$ solutions over its exponent vector as rank-zero families. Every other solution of that record forms a pair with the chosen one in at least one of the listed joint charts. In each such chart the matching label $a$ cannot have the exclusion certificate by the orbit argument. Thus an identity as in \eqref{transportroot} applies. We claim one family for this joint chart and record covers every such second solution in the chart.
+
+Fix the first tuple $\mathbf t$. The integral joint parameters satisfying the first part of the affine substitution form a coset of an integral kernel lattice. If there are second solutions, choose any one of their parameter vectors $\mathbf s_0$ and write this coset as
+\[
+                        \mathbf s=\mathbf s_0+K\mathbf v,
+                         \qquad\mathbf v\in\Z^h,
+\]
+where the columns of $K$ form an integral basis of the kernel. All inequalities on the chart may now be dropped. Under the formal substitution
+$\mathbf Z=q^{-\mathbf s_0}\mathbf T^{-K}$ the first individual parameters and hence $G_1$ are constant. The factor $C$ becomes a monic factor of this fixed separable polynomial and therefore is constant too, since its roots are constants in any splitting field over $\Q(\mathbf T)$. Moreover $\Delta$ is a nonzero constant.
+
+Let $y_1$ be the fixed rational transformed root of the first solution, labeled $a$. Then $C(y_1)=0$, since this holds at $\mathbf s_0$. Therefore
+\[
+              V(\mathbf T)=R(q^{-\mathbf s_0}\mathbf T^{-K},y_1)/\Delta
+\]
+is a rational Laurent polynomial satisfying $G_2$ identically. At every second solution under consideration in this chart, \eqref{transportroot} shows that $V$ gives its actual transformed root.
+
+Apply the inverse polynomial substitution of the individual chart. Its rational function coefficients have denominators nonzero at $\mathbf T=1$ by choice of $\mathbf s_0$, so give a rational function root of the original equation throughout the parameter field. By monicity and integral closure of $\Q[\mathbf T^{\pm1}]$ this root is a Laurent polynomial. Its values at all relevant second solutions agree with their original rational values, and the polynomial identity now holds at every point of the family. The map from $\mathbf v$ to the second vector $\mathbf u'$ is affine integral with injective linear part. Indeed the joint matrix has full column rank and changes in the first parameters vanish on $K$, and the second individual chart also has full column rank. This proves the claim.
+
+The number of families is at most the number of refined records times $d$ plus the number of listed joint charts times the number of refined records. The possible direction matrices come from multiplying the finitely many listed matrices by the kernel bases, computable by integral row and column reduction. The support bound follows at once from monicity. In each parameter variable every coefficient of the substituted $P$ has exponents between $-D$ and $D$ for a computable $D\ge0$ depending only on the original exponent support and the direction matrix. A nonzero root with greatest exponent larger than $D$ would make its leading power strictly dominate all other terms in that variable. Using the inverse variable gives the lower bound. Enlarging the common bound finishes the proof of Theorem~\ref{main}. \qed
+
+\section{A divisibility conclusion for arbitrary integer values}
+
+For the remaining applications put
+\[
+ q=29,\qquad F_n=1+169q^{2n},\qquad S=\Z[1/q].
+\]
+Write $w(A)$ for the least number of signed nonnegative powers of $q$ summing to an integer $A$, allowing repetitions and putting $w(0)=0$.
+
+\begin{cor}\label{cofactor}
+For fixed positive integers $k,L$ there is a computable bound on the number of distinct positive integers $n$ admitting an integer $H$ and a polynomial $P\in\Z[Y]$ of degree $1\le d\le k$ with leading coefficient $B$, such that
+\[
+       F_n H\text{ is a square},\qquad P(H)=0,\qquad F_n\nmid BH,
+\]
+with $w(A)\le L$ for every coefficient $A$ of $P$. There is no bound required on $H$ or the digit positions. In particular for $mp^2=F_n$ with $m,p$ positive integers, every such equation on $m$ has leading coefficient divisible by $p^2$ outside a computably bounded number of indices.
+\end{cor}
+
+\begin{proof}
+Use a separate variable for each digit position and for $n$, with a finite choice of degrees and signs. Write $F$ for the binomial before specialization. If $y^2=F_n H$, the integer $By$ satisfies the monic equation
+\[
+                  F^d B^{2d-1}P\big(Y^2/(B^2F)\big)=0 .
+\]
+Apply Theorem~\ref{main}. Families with $n$ constant account for at most a computably bounded number of indices. On any remaining family containing a point in question, write $R=S[\mathbf T^{\pm1}]$. Now
+\[
+                    F=1+169 q^{2b}\mathbf T^{2\gamma},
+              \qquad b\in\Z,\quad \gamma\ne0 ,
+\]
+and the coefficients of $P$ belong to $R$, with $B\ne0$.
+
+This $F$ is irreducible over $\Q$ in the Laurent ring. Indeed by an invertible integral exponent change $\mathbf T^\gamma=Z^h$ for a single variable $Z$ and positive integer $h$. The reciprocal factors as
+$(Z^h+13i q^b)(Z^h-13i q^b)$, conjugate irreducibles by Eisenstein at either Gaussian prime over $13$. This includes negative $b$ since $q$ is a unit there. Primitivity gives irreducibility over $S$ too.
+
+Write $Y$ for the family root. If $F\mid B$ in $R$, specialization already gives $F_n\mid BH$. Otherwise
+\[
+                     Z=Y^2/(BF)
+\]
+belongs to $R$, since $P(Z/B)=0$ makes it integral over this integrally closed ring. Here we may assume $Y\ne0$, since $H=0$ satisfies the claimed divisibility. The order of $Z$ at $F$ is odd, so it is positive. Specializing $F\mid Z$ in $R$ gives $F_n\mid BH$ in $S$, hence in $\Z$ since $q\nmid F_n$.
+\end{proof}
+
+\section{Removing every whole factor}
+
+\begin{cor}\label{sparse}
+Fix integers $k,L,\ell,h\ge1$ and $0\le u<h$. Put
+\[
+ W_0=(k+1)L\big(4k\ell+(k+1)L+1\big),\qquad C=2L+2(1+W_0)+4.
+\]
+Outside a computably bounded number of positive integers $n$, suppose
+$D\mid F_n^\ell$ is positive, $F_n^uD$ is an $h$th power and $D$ satisfies
+a nonzero integer polynomial equation of degree at most $k$ with at most
+$L$ signed powers of $q$ per coefficient. Then there is an integer $a$ with
+\[
+     0\le a\le\ell,\qquad a\equiv -u\pmod h,
+     \qquad \frac{D}{F_n^a}=\frac GH\quad\text{in lowest terms},
+\]
+such that
+\[
+  \log G\le(\ell-a)C n^{1-1/L},\qquad
+  \log H\le a C n^{1-1/L}.
+\]
+\end{cor}
+
+There is no power condition for $h=1$. At $\ell=1$ the result gives
+$\log\min(D,F_n/D)\le C n^{1-1/L}$ for every such divisor. For $mp^2=F_n$
+with positive integers $m,p$, an equation on $p$ therefore implies
+$\log p\le C n^{1-1/L}$. For an equation on $m$ take $h=2,u=1$ since $F_nm=(mp)^2$.
+This forces $a=1$, and hence $2\log p\le C n^{1-1/L}$.
+Either conclusion at $p^4\ge q^{3n}$ bounds the number of indices computably
+by adding all $n\le (4C/3)^L$. A bound on the number of indices does not give a
+bound for the largest one.
+
+\begin{lem}\label{strip}
+Let $W,L\ge1$ be fixed integers. Consider any nonzero
+$A=\sum_{j=1}^t \epsilon_j q^{a_j}$ with $1\le t\le L$, $\epsilon_j=\pm1$ and $0\le a_j\le Wn$. Write $A=F_n^e A_*$ with $e$ maximal. Apart from an effectively bounded initial range of $n$, there is a computable finite list of affine integral lattices in $(n,a_1,\ldots,a_t)$, labeled by integers, such that the given vector lies on one with label $e$. On every lattice with label $e$ the formal Laurent expression for $A$ is divisible by $F^e$ over $\Q$.
+\end{lem}
+
+\begin{proof}
+We have $e\le W+L$ by size. Cut the residues of the $a_j$ modulo $2n$ at a largest cyclic gap. Choose representatives $u_j$ in $[0,4n]$ of span at most $2n(1-1/L)$, and write $a_j=u_j+2nt_j$. The integers $t_j$ are bounded in terms of $W$. Fix them and the signs. For $0\le i<e$ form
+\[
+          D_i=\sum_j\epsilon_j(-169)^{-t_j}
+                         (-1)^i\binom{t_j}{i}q^{u_j}.
+\]
+Using $q^{2n}=(1-F_n)/(-169)$ gives
+\[
+                  A\equiv\sum_{0\le i<e}D_i F_n^i
+                               \pmod{F_n^e}
+\]
+over $\Z[1/(13q)]$ and as a formal identity modulo $F^e$ over the rational Laurent ring. Negative $t_j$ cause no difficulty since $1-F$ is a Laurent unit there.
+
+Numerically each $D_i$ is zero, by induction in $i$. Once earlier terms vanish, $F_n\mid D_i$ in $\Z[1/(13q)]$. Clear a bounded power of $13$ and divide by $q^{\min u_j}$. This gives an integer still divisible by $F_n$ since $(F_n,13q)=1$, and its absolute value is at most an effective constant times $q^{2n(1-1/L)}$. This is less than $F_n$ for effectively large $n$.
+
+Each vanishing is covered by finitely many affine integral lattices on which the same sum is identically zero as a Laurent polynomial. Indeed cut the exponents at the fixed large gaps of Section 6, after clearing coefficients. Keep only the equalities fixing all differences within each vanishing group. The sum of that group is then a monomial times the zero constant. Intersect all these affine conditions with $a_j=u_j+2nt_j$ and express the solutions in integral lattice coordinates. The $u_j$ are already determined by the other exponents. The formal congruence now proves divisibility. All bounds and lists are computable.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{sparse}]
+Take shortest signed representations. Cut the full list of digit positions at gaps exceeding $4k\ell n+\log((k+1)L)$. Each resulting group gives a polynomial vanishing at $D$. Indeed the sum below any cut is divisible by the first power above it and has absolute value smaller than that power since $D\le F_n^\ell<q^{4\ell n}$. No nonempty subsum within a coefficient vanishes, by shortest length. Keep one group, subtract its least exponent from the positions, and remove any common power of the polynomial variable. The resulting equation $P(D)=0$ has positive degree $d\le k$, nonzero constant and leading coefficients $A_0,A_d$, and digit positions in $[0,W_0n]$.
+
+Apply Lemma~\ref{strip} to every nonzero coefficient $A_i$. Intersect the selected lattices. For every choice of list and lattices use their integral parameters in Theorem~\ref{main}. Specifically take
+\[
+          \mathcal P(Y)=F^{ud}P(Y^h/F^u).
+\]
+Its leading coefficient $B=A_d$ is nonzero at the point. Scale the unknown by $B$ to obtain the monic equation $B^{hd-1}\mathcal P(Y/B)=0$ with selected value $B(F_n^uD)^{1/h}$.
+
+Families on which $n$ is constant contribute at most a computably bounded number of indices. On any remaining family containing the point in question, write $Y$ for the family root. Over $S[\mathbf T^{\pm1}]$ the binomial $F$ is prime by Section 8. The formal powers of $F$ dividing the nonzero coefficients $A_i$ are exactly the labels $e_i$ from Lemma~\ref{strip}. Divisibility by these powers holds formally by construction and primitivity. Any extra formal factor would specialize to an additional numerical one since $q\nmid F_n$.
+
+The rational function
+\[
+          \mathcal D=\frac{Y^h}{B^h F^u}=F^a\frac{R_1}{R_2},
+          \qquad a=\ord_F\mathcal D\equiv-u\pmod h ,
+\]
+satisfies $P(\mathcal D)=0$. Take $R_1,R_2$ coprime and both prime to $F$ in the Laurent ring. The family root $Y$ lies there by integral closure, so the reduced denominator is nonzero at the point and the rational function specializes to $D$. Since $P(\mathcal D)=0$, Gauss's lemma gives that $R_1$ divides $A_0$ and $R_2$ divides $A_d$, independently of the sign of $a$. They still divide the respective coefficients after removal of all powers of $F$.
+
+
+Write $D/F_n^a=G/H$ in lowest terms, with $G,H>0$. By specialization in $S$, the integer $G$ divides $A_{0,*}=A_0/F_n^{e_0}$ and $H$ divides $A_{d,*}=A_d/F_n^{e_d}$ at the point. These are integer divisibilities since $G,H$ are prime to $q$. Thus $a<0$ would imply $F_n\mid G\mid A_{0,*}$, contradicting maximal stripping. Likewise $a>\ell$ would imply $F_n\mid H\mid A_{d,*}$. This proves $0\le a\le\ell$.
+
+Now $G\mid F_n^{\ell-a}$ since $D\mid F_n^\ell$, and $H\mid F_n^a$ since $D$ is integral. Hence
+\[
+  G\mid \gcd(F_n,A_{0,*})^{\ell-a},\qquad
+  H\mid \gcd(F_n,A_{d,*})^a ,
+\]
+by comparing prime orders. Lemma 3 of \cite{div}, with span at most $W_0n$ and $X=n^{1/L}$ gives for either extreme
+\[
+ \log\gcd(F_n,A_{i,*})
+ \le \big(2\log L+(1+W_0)\log338+4\big)n^{1-1/L}
+ \le C n^{1-1/L}.
+\]
+This completes the proof.
+\end{proof}
+
+The proof also gives a restriction on the orders in each grouped equation. The minimum of $e_i+ai$ over its nonzero coefficients occurs at least twice, since the terms of least order in $P(\mathcal D)=0$ cannot consist of a single term. In particular for an equation on $m$ as above we have $F_n\mid A_0$ and $p^2\mid A_{d,*}$.
+
+\section{Uniformity in the base}
+
+\begin{theorem}\label{base}
+For fixed $P$ the bound in Theorem~\ref{main} can be computed independently of the integer $q\ge2$.
+\end{theorem}
+
+Consequently one can bound the number of families, their direction matrices and the exponent supports of the roots simultaneously for all bases and all polynomials monic in $Y$ with fixed bounds on the variable count, degrees, Laurent exponents and number of signed powers of $q$ per coefficient. Indeed replace the digit positions by additional variables, taking the leading coefficient in $Y$ to be one. Fixing those positions intersects each family with an integral affine lattice whose kernel directions come from a finite computable list. The resulting directions in the remaining variables have full column rank and the exponent supports stay bounded by monicity. This does not bound the digit counts of the specialized roots uniformly in $q$. For instance, for $q=t^2$ with integral $t\ge2$, the root $t$ of $Y^2-q$ needs $t$ signed powers by reduction modulo $q$.
+
+\begin{proof}
+We work over $K=\Q(Q)$ with $Q$ an indeterminate for the formal stages of the search. All statements about sufficiently large integer specializations $Q=q$ below have computable thresholds for each fixed finite set of data.
+
+\emph{Uniform estimates.}
+In Lemma~\ref{index} use $\log_2$ in choosing upper bounds for the logarithmic overheads. The same choices work for every $q\ge2$. In Lemma~\ref{orbit} allow $H\in\Z[Q,\mathbf Z,Y]$ monic in $Y$ with discriminant at $\mathbf Z=0$ nonzero over $K$. For $q$ large its coefficients are bounded by $q^{C_0}$ and the nonzero discriminant at zero has absolute value at least one. The root bound and the discriminant product give root separation at least $q^{-C_1}$, with computable constants depending only on the fixed polynomial. Circles of radius $q^{-C_1-2}$ about these roots have $|H(q,0,Y)|$ bounded below by $q^{-C_2}$ by the product formula for a monic polynomial. On a polydisk of radius $q^{-C_3}$ the perturbation has smaller modulus, for sufficiently large fixed $C_3$. Thus all roots are analytic and separated there and their coefficients of index $\gamma$ are bounded by $q^{C_4(1+|\gamma|)}$, for instance by Cauchy's estimates on a smaller polydisk.
+
+
+Take $\tau$ small enough to lie in these disks. After specialization the starting coefficient cost in Section 3 is $O(1)$ in base $q$. The endpoint costs $O((1+m)(L+1))$ hold unchanged, including the reciprocals of nonzero derivatives by the norm argument. The new complex coefficient bound gives exactly the form used for \eqref{jets}. All polynomial and combinatorial overheads in logarithmic units are at most the corresponding ones in base two. Thus $N$ and the function $\tau_0(\xi)$ can be chosen uniformly.
+
+\emph{Algebraic labels and certificates.}
+Carry out Sections 4 and 5 over $K$ with algebraic constants in a finite extension of $K$. The group decomposition and the interpolation identities are purely algebraic. Ordered sums can still use fixed integral weights, by avoiding finitely many proper linear subspaces. Clear denominators of the ordered sums by a nonzero polynomial in $\Z[Q]$ to give an ordered resolvent of the form just considered. The searches are effective over $K$. One can equivalently enumerate finite separable extensions given by irreducible polynomials in $K[Y]$, together with the expressions for the distinct constant roots in each extension. To test irreducibility clear denominators and use primitive parts over $\Z[Q]$. Factor testing for a primitive polynomial in $\Z[Q,Y]$ uses finite coefficient bounds from the sum norm estimate in Section 2 and additivity of degrees. Indeed the product of the sum norms of two integral factors is at most the sum norm of the product times $2$ to the sum of its degrees.
+
+View the selected constant labels in one finite extension of $K$ given by a primitive element. After excluding the finitely many zeros of fixed denominators, leading coefficients and discriminants, specialize the primitive element to any one complex root of its specialized defining equation. All required finite identities then specialize. Nonzero algebraic quantities needed in the tests stay nonzero by excluding zeros of their norms. For each individual chart make just one such choice for the constant roots, common to every joint chart based on it. If more algebraic constants were used, extend the specialization by choosing roots successively. These finite exclusions are effective since all norm numerators are one-variable polynomials.
+
+
+In particular each identity certificate of Section 5 specializes, and the identity of analytic functions follows from its finite checks and simple-root uniqueness. For an exclusion certificate the high Taylor coefficient witness of Section 4 has an equation with constant coefficient $D(Q,S)\ne0$ after clearing denominators. It is an identity of the corresponding algebraic germs by the rational expression and the symmetric product construction there. It remains so for the specialized labels: the Taylor recursion uses, apart from fixed denominators, only the inverses of derivatives at simple roots. If a common power of the unknown was removed from the product, one may retain a nonzero Taylor coefficient of the selected witness at $S=0$ by the norm exclusion above, so this removal is valid after specialization as well. Require $D(q,\mathbf z_{>j})\ne0$. Exactly as in Section 4 the specialized geometric orbit then contains the required permutation. Lemma~\ref{orbit} after specialization supplies the exclusion of the marked rational pair. No preservation of the arithmetic Galois group of the constant roots is needed. The generic decomposition uses that the leftmost arithmetic group acts diagonally, and the same diagonal property at the last endpoint holds for every specialization.
+
+\emph{Charts and termination.}
+Use the charts of Section 6 over $K$, using $Q$ for the fixed shifts by powers of the base. In the existence argument embed $K$ in $\mathbb C$ by a transcendental value of $Q$. The same covering on punctured disks after the factorial substitution gives the formal roots with coefficients algebraic over $K$, since automorphisms fixing $K$ permute the finite set of roots. The derivative construction and regularity argument give the required isomorphisms over $K(\mathbf X)$. After scaling the generator one can take $G$ monic over $\Z[Q,\mathbf X]$. Joint substitutions and their ordered resolvents use the same formal coefficients. The common disks can be chosen as above, shrinking by further fixed powers of $q$ to accommodate the fixed monomial substitutions, whose rows each have nonzero positive degree.
+
+
+Every nonvanishing test after clearing denominators becomes
+\[
+           \sum_i c_i q^{a_i+\mathbf b_i\cdot\mathbf s}\ne0
+                  \qquad(c_i,a_i\in\Z,\ \mathbf b_i\in\Z^l).
+\]
+For $q>\sum_i |c_i|$, it is equivalent to at least one equal-exponent group having nonzero coefficient sum. Indeed the largest remaining power dominates. This condition is a fixed finite disjunction of linear integer tests independent of the base. A nonzero polynomial in $K[\mathbf Z]$ therefore passes its test eventually along the escaping sequences of Section 6, since different exponent vectors have divergent differences and different fixed powers of $Q$ have different constant terms in the affine exponents. The other tests use only fixed bounds on exponents and rational comparisons, including the radii bounds above. Run the same finite-cover search using these eventual tests. The escaping-pair proof is unchanged, so the search terminates.
+
+Take the maximum of the finitely many base thresholds for the successful list. For every larger base the certificates and records work simultaneously. Section 7 then runs in its original form for each such base, with one common bound on the number, directions and supports of the families. Use Theorem~\ref{main} individually for the finitely many remaining bases and take the maximum.
+\end{proof}
+
+\paragraph{Verification.}
+The Lean module \texttt{GridFamilies.lean} checks the group telescoping
+identity and its consequence for marked labels, the root interpolation
+identity, and divisibility steps for the applications in Sections 8 and
+9. The Python script checks these steps on finite data, including
+negative shifts of digit positions. The existence and termination of
+the search for the covering families are written arguments.
+
+\begin{thebibliography}{9}
+\bibitem{grid} M.~Lenarciak,
+\emph{Algebraic equations on a grid of powers}, Research Note 43,
+Theorem 1 and \S\S2--3.
+\bibitem{div} M.~Lenarciak,
+\emph{Divisors with sparse numerators and denominators},
+Research Note 44, Lemma 3.
+\bibitem{paths} M.~Lenarciak,
+\emph{Algebraic equations at a common place}, Research Note 46,
+\S3.
+\end{thebibliography}
+\end{document}

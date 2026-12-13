@@ -6,7 +6,7 @@ Let \(b=227+256j\) with \(j\ge0\), \(x=29^b\), and \(U=13x\). Suppose a prime \(
 4v_{29}(p-1)\le b+1,\qquad 4v_{29}(p+1)\le b+1.
 \]
 
-Thus the 29-part of either neighbor is at most \((29x)^{1/4}\). The theorem applies to each hypothetical exception, including the first index. Lean proves the entire cutoff from the square-divisibility and size conditions for any integer \(p\). Finiteness of the exceptional indices remains open. [Lean theorem](../lean/MovingQuarterBound.lean) · [Benchmark and first-hit reformulation](18-first-square-hit.md)
+Thus the 29-part of either neighbor is at most \((29x)^{1/4}\). The theorem applies to each hypothetical exception, including the first index. Lean proves the entire cutoff from the square-divisibility and size conditions for any integer \(p\). [Note 00](00-effective-abc.md) gives finiteness without a condition on the moving prime. [Lean theorem](../lean/MovingQuarterBound.lean) · [Benchmark and first-hit reformulation](18-first-square-hit.md)
 
 ## The polynomial bound
 

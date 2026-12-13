@@ -46,7 +46,7 @@ $$
 \frac{N^{7/8}}{(\log N)^{3/2}(\log\log N)^\gamma},
 \qquad \gamma=3641/24576 .
 $$
-On the cube subfamily the smaller exponent $\gamma_{\rm cube}=3641/32768$ applies. A uniform upper bound $\|v\|_\infty\ll N^{7/8-\eta}$ for some fixed $\eta>0$ on this twist would prove finiteness of exceptional indices. The upper bound remains open. Bounding a unit-norm eigenvector leaves the scale of its primitive integral representative to determine. [Degree lower bound](13-prime-support.md) · [Refined prime-support estimate](16-benchmark-prime-orders.md)
+On the cube subfamily the smaller exponent $\gamma_{\rm cube}=3641/32768$ applies. A uniform upper bound $\|v\|_\infty\ll N^{7/8-\eta}$ for some fixed $\eta>0$ on this twist would prove finiteness of exceptional indices. The vector argument here requires this upper bound. [Note 00](00-effective-abc.md) proves the benchmark without it. Bounding a unit-norm eigenvector leaves the scale of its primitive integral representative to determine. [Degree lower bound](13-prime-support.md) · [Refined prime-support estimate](16-benchmark-prime-orders.md)
 
 ## An exact test at level 575
 

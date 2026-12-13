@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Squarefree parts with a growing exponent},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SQUAREFREE PARTS WITH A GROWING EXPONENT}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 20 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Squarefree parts with a growing exponent}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\absH}{h_{\rm abs}}
+\newcommand{\Li}[1]{\log_{#1}}
+
+\begin{abstract}
+Let \(u,v\) be coprime positive integers supported on a fixed set of primes. We give an explicit growing exponent in a lower bound for the squarefree part of \(|u\pm v|\). A trinomial with one simple branch of index two transfers the squarefree part into the discriminant of a root field. Several cyclotomic units on this cover approach one simultaneously. We allow the degree, the number of units and the prime support to grow. The determinant argument uses binary addition chains on a lattice quotient and one translation to separate two large spaces of rows.
+\end{abstract}
+
+\section{Statement and parameters}
+
+Write \(\Li1 H=\log H\) and \(\Li{j+1}H=\log(\Li jH)\) for sufficiently large \(H\).
+\begin{theorem}\label{main}
+Fix a finite set \(S\) of rational primes. Suppose \(u,v\) are coprime positive integers supported on \(S\), with \(u\pm v\ne0\) for the chosen sign. Write
+\[
+           |u\pm v|=D Y^2,\qquad H=\log(2\max(u,v)),
+\]
+where \(D\) is positive and squarefree. For each fixed \(c<\log 2\), and all sufficiently large \(H\) in terms of \(S,c\),
+\[
+             \log D\ \ge\ (\log H)
+            \exp\left(c\,\frac{\Li3 H}{\Li4 H}\right).          \tag{1}
+\]
+\end{theorem}
+
+In particular \(169\cdot29^{2n}+1=D Y^2\) gives the corresponding bound with \(n\) in place of \(H\). This follows by using a slightly larger \(c<\log 2\). The conclusion does not give a lower bound exponential in \(n\).
+
+Put \(L_i=\Li i H\). Fix \(0<c<c_1\log2<\log 2\), and put \(s=\lfloor c_1 L_3/L_4\rfloor\). Choose \(s\) distinct odd primes outside \(S\) in
+\([2s\log s,4s\log s)\), possible for all large \(s\) by the prime number theorem. Put
+\[
+       h=\prod_{\ell\ \text{chosen}}\ell,\qquad
+       k=2^s.
+\]
+Thus \(\log h\le(c_1+o(1))L_3\) and \(k=L_2^{o(1)}\). We will show that
+\[
+                               D>H^{k/4}.                        \tag{2}
+\]
+We give the parameter choices first and then prove a discriminant estimate in which the number of units, degree and support may all grow. This also supplies a quantitative version of the fixed-support argument of Research Note 19.
+
+\section{Trinomials and moving support}
+
+Write \(X=\pm u/v=\varepsilon\prod_{p\in S}p^{n_p}\), with sign chosen so that \(v|1+X|=|u\pm v|\). Put \(R_0=1+\sum_{p\in S}\log p\). We now allow \(S\) to vary. Suppose that \(h\) is odd, \(k=\tau(h)\) is its number of divisors, and
+\[
+ A_0=\prod_{p\in S}p^{n_p\bmod h},\quad
+ d=1+A_0t^h,\quad h\mid d,\quad
+ dR_0\le L_1^{1-\eta},\quad d\longrightarrow\infty             \tag{3}
+\]
+for a positive integer \(t\) and fixed \(0<\eta<1\). Residues are least nonnegative. Then \(k\le h\le d\) and \(k=L_1^{o(1)}\). Indeed for every \(\delta>0\), \(a+1\le p^{a\delta}\) for all sufficiently large primes and all \(a\ge0\), and at each smaller prime a constant factor suffices.
+
+\begin{prop}\label{support}
+Under (3), the estimate (2) holds for all sufficiently large \(H\).
+\end{prop}
+For the primes chosen in Section 1 we have \(\gcd(h,\ell-1)=1\) for each \(\ell\mid h\), since they are odd and lie in the same interval of ratio two. Thus the power map \(a\mapsto a^h\) permutes the units modulo the squarefree integer \(h\). For fixed \(S\), choose \(1\le t\le h\) with \(A_0t^h\equiv-1\bmod h\). Then \(\log d\ll_S h\log h\le L_2^{c_1+o(1)}\), proving (3), so Proposition~\ref{support} implies Theorem~\ref{main}. Increasing \(c\) covers the case \(c\le0\).
+
+\begin{cor}\label{mov}
+Suppose \(R_0\ll L_2^\alpha\) for \(0\le\alpha<1\) and \(\#S\ll L_3/L_4\). Then (1) holds for each \(c<(1-\alpha)\log 2\).
+\end{cor}
+Indeed choose \(0<c_1<1-\alpha\) above with \(c<c_1\log2\), enlarging the constant \(2\) in the left endpoint of the dyadic interval to any sufficiently large fixed number and doubling that endpoint for the upper limit. The prime number theorem leaves at least \(s\) primes outside \(S\). We have \(\log d\ll h(R_0+\log h)\le L_2^{\alpha+c_1+o(1)}\), so (3) follows.
+
+For another example, start from \(X=169\cdot29^{2n}\) and the fixed-support choice of \(d\). In (1) with \(n\) in place of \(H\), one may replace the benchmark sum by
+\(1+169\cdot29^{2n}T^d\), uniformly in positive integers \(T\) with \(\log\rad(T)\le(\log n)^{1-\delta}\) for any fixed \(0<\delta<1\). Indeed the exponents added are divisible by \(h\), so \(A_0\) is unchanged. The new \(H\) is at least \(n\) and (3) holds with \(\eta=\delta/2\). The power \(d\) here depends on \(n,c\).
+
+\subsection{The root field}
+
+Define
+\[
+     A=\varepsilon\prod_{p\in S}p^{n_p\bmod d},\quad
+     x=\prod_{p\in S}p^{\lfloor n_p/d\rfloor},\quad
+     B=\varepsilon t\prod_{p\in S}
+              p^{((n_p\bmod h)-(n_p\bmod d))/h}.
+\]
+Then \(X=A x^d,\ (d-1)/A=B^h\). With \(\absH\) the absolute logarithmic Weil height and \(R=R_0+\log d\), we have
+\[
+ \absH(A)\ll dR,\qquad h\absH(B)\ll dR,\qquad
+                         \absH(x)=H/d+O(R).
+\]
+
+Take
+\[
+ P(T)=AxT^d+dT-(d-1)x,\qquad
+              f(T)=P(T)/(Ax)=T^d+\frac{d}{Ax}T-B^h .
+\]
+The identities \(P-TP'/d=(d-1)(T-x)\) and \(P'(x)/d=1+X\) show separability. The discriminant equals
+\[
+ \operatorname{disc} f
+   =(-1)^{d(d-1)/2+d-1}\frac{d^d(d-1)^{d-1}}{(Ax)^d}(1+X).      \tag{4}
+\]
+Indeed \(f'\) has leading coefficient \(d\), and at its roots \(\beta\) one has \(f(\beta)=(d-1)(\beta-x)/(Ax)\). Use the product formula for the resultant and \(f'(x)=d(1+X)/(Ax)\).
+
+Let \(z\) be any root, \(K=\Q(z)\), \(d_0=[K:\Q]\le d\), and \(D_K=|\operatorname{disc}K|\). Put \(S'=S\cup\{2\}\cup\{p:p\mid d(d-1)\}\). We have
+\[
+            \log D_K\le\log D+O(d R\log d).                  \tag{5}
+\]
+Indeed outside \(S'\) the polynomial is monic integral with unit constant term. At a prime dividing \(1+X\) its only multiple root modulo \(p\) is \(x\), of multiplicity two since \(P''(x)=d(d-1)Ax^{d-1}\) is a unit. Hensel factorization separates a quadratic from a separable complementary factor, with unit resultant. The quadratic therefore has discriminant valuation \(v_p(1+X)\) by (4). Since \(p\) is odd its algebra is split or unramified for even valuation and has discriminant exponent one for odd valuation, by removing squares from the radicand. The completion algebra of \(K\) is a direct factor of the algebra of \(f\). At the other primes outside \(S'\), (4) gives separable reduction. Thus the total contribution outside \(S'\) is at most \(\log D\).
+
+At each prime \(p\in S'\) use \(v_p(D_K)\le d_0(1+\log d_0/\log p)\). In a completion of ramification index \(e\), a uniformizer generates the totally ramified extension over its maximal unramified subfield. Its Eisenstein polynomial gives a different exponent at most \(e-1+ev_p(e)\), since the distinct nonzero derivative terms have distinct valuations modulo \(e\) \cite[Theorem 6.19 and proof]{Local}. Summing with residue degrees gives the bound. There are \(O(R)\) exceptional primes and \(\sum_{p\in S'}\log p\ll R\), proving (5).
+
+\subsection{Many simultaneous contacts}\label{contacts}
+
+Put
+\[
+             y_0=Bz^{-d/h},\qquad 1-y_0^h=-d/(Axz^{d-1}).
+\]
+Both \(y_0\) and \(1-y_0^h\) are units outside \(S'\) because \(z,B,x,A\) are. For \(j\mid h\) put \(P_1^*(Y)=1-Y,\ P_j^*(Y)=\Phi_j(Y)\) for \(j>1\), where \(\Phi_j\) is the cyclotomic polynomial. Use the tuple
+\[
+                         Z=(P_j^*(y_0))_{j\mid h}
+\]
+of \(k\) units outside \(S'\). Each polynomial has constant term one and coefficient sum in absolute value at most \(2^{\varphi(j)}\), by its roots. We claim
+\[
+      \frac{H}{dh}\ll \absH(y_0)\ll\frac{H}{h},
+      \qquad    \sum_i\absH(Z_i)\ll H.                       \tag{6}
+\]
+The usual monic root bound at each place in \(f(z)=0\) gives \(\absH(z)\ll H/d+dR\). In the other direction the expression
+\(x=-dz/(Az^d-(d-1))\) gives \(\absH(x)\le d\absH(z)+O(dR)\), by taking the local maximum of numerator and denominator. Thus \(h\absH(y_0)\) differs from \(d\absH(z)\) by at most \(h\absH(B)\), giving both bounds. For the last estimate sum the polynomial height bounds using \(\sum_{j\mid h}\varphi(j)=h\).
+
+We also need quantitative independence. We have
+\[
+         Z^w\ne1 \quad
+        (0\ne w\in\Z^k,\ \|w\|_\infty\le d^{100}).               \tag{7}
+\]
+Otherwise \(y_0\) is a root of the difference of the two products of \(P_j^*\) with the positive and negative exponents separately. Disjoint nonempty zero sets show this is a nonzero integer polynomial. Its absolute coefficient sum is at most \(2^{1+hd^{100}}\). A nonzero root has height \(O(1+hd^{100})\). Indeed remove any factor \(Y\), bound the positive local logarithms by the log coefficient sum at infinity and by the orders of the leading coefficient at finite places, and sum. This contradicts (3) and (6).
+
+\section{A discriminant estimate with growing parameters}
+
+For a place \(v\) define the normalized logarithm \(\ell_v(a)\) as \(d_v\log|\sigma_v(a)|/d_0\) at infinity, with \(d_v=1,2\) as usual, and as \(-(\ord_v a)\log\Nm v/d_0\) otherwise. Its sum is zero and the sum of the positive parts is \(\absH(a)\).
+Fix a set \(\mathcal S\) of rational primes. Let \(\mathcal V_*\) comprise the infinite places and all places above \(\mathcal S\). For a tuple \(Z\) satisfying (7) define its common precision by
+\[
+ Q=\sum_{v\in\mathcal V_*} \max\{0,\min_i(-\ell_v(1-Z_i))\}.
+\]
+\begin{prop}\label{general}
+Let \(H,d\to\infty\), \(K\) be any number field of degree \(d_0\le d\), and \(1\le k\le d\) with \(k=L_1^{o(1)}\). Let \(Z_1,\ldots,Z_k\in K^\times\) be units away from \(\mathcal S\), a set of total log weight at most \(R_1\ge1\). Suppose
+\[
+   d R_1\le L_1^{1-\rho},\qquad \sum_i\absH(Z_i)\ll H,\qquad
+   Q\gg H/d^2
+\]
+for a fixed \(\rho>0\), and assume (7). Then \(\log D_K>(13/50)k\log H\) for all sufficiently large \(H\).
+\end{prop}
+
+To deduce Proposition~\ref{support}, take \(\mathcal S=S'\), \(R_1\ll R\) covering its weight and \(\rho=\eta/2\). At each finite place with positive order of \(y_0\), all the \(1-Z_i\) have at least this order. At each infinite place with \(|y_0|_v<1\), one has \(|1-Z_i|_v\le2^h|y_0|_v\) using the usual absolute value. Thus \(Q\ge\absH(y_0)-h\log2\gg H/d^2\). Proposition~\ref{general} and (5) now give (2). The bound on \(Q\) uses all places together, which avoids a dependence on the number of primes in \(S\).
+
+\subsection{Matched logarithms}
+
+For the proof of Proposition~\ref{general} suppose instead that \(\log D_K\le(13/50)kL_1\) along an unbounded sequence. Put
+\[
+             C=R_1 L_1^{\rho/2},\qquad N=\lfloor Q/C\rfloor .
+\]
+Then \(\log N=(1+o(1))L_1\) since \(Q\le\absH(1-Z_1)\ll H\). We construct \(J\subseteq\{1,\ldots,N\}^k\) with \(|J|\ge H^{0.85k}\) and \(\gamma_j\in K^\times\) such that, for all \(j,l\in J\),
+\[
+ \sum_v\left|\ell_v(\gamma_j/\gamma_l)-
+                \frac{j-l}{N}\cdot\ell_v(Z)\right|\ll R_1 .     \tag{8}
+\]
+At a finite place \(\pp\in\mathcal V_*\) put \(m_\pp=\max(0,\lfloor\min_i\ord_\pp(1-Z_i)/N\rfloor)\). At infinity take \(c_v=\min_i(-\log|1-Z_i|_v)/N\), replacing values less than one by zero. Select the places with positive \(m_\pp\) or \(c_v\). At the selected places require
+\[
+ |Z_i-1|_v\le e^{-Nc_v},\qquad |\gamma_j/\gamma_l-1|_v\le e^{-c_v}
+                    \quad(v\mid\infty),                          \tag{9}
+\]
+\[
+ Z_i\equiv1\bmod\pp^{N m_\pp},\qquad
+ \gamma_j/\gamma_l\equiv1\bmod\pp^{m_\pp}
+                    \quad(\pp\nmid\infty).                     \tag{10}
+\]
+Here and below the sums defining \(P\) run over the selected places. Rounding costs at most \(R_1+1\) in normalized precision, so
+\[
+ P=\frac1{d_0}\left(\sum_{\pp}m_\pp\log\Nm\pp+\sum_{v\mid\infty}d_v c_v\right),
+ \qquad C/2\le Q/N-R_1-1\le P\le Q/N\le2C.
+\]
+Indeed \(\sum_{\pp\mid p}\log\Nm\pp\le d_0\log p\).
+
+To obtain (8), for each \(j\in\{1,\ldots,N\}^k\) put
+\[
+ \lambda_j=j/N,\qquad
+ \mathfrak a_j=\prod_{v\nmid\infty}
+       v^{\lfloor\lambda_j\cdot\ord_v Z\rfloor},\qquad
+ \theta_{jv}=\{\lambda_j\cdot\ord_v Z\},\qquad
+ c_j=\frac1{d_0}\sum_{v\nmid\infty}\theta_{jv}\log\Nm v .
+\]
+The fractional ideal \(\mathfrak a_j\) is supported above the given primes, and \(0\le c_j\le R_1\). Minkowski's theorem \cite[Corollary 14.17]{Minkowski} yields a nonzero \(\beta_j\in\mathfrak a_j\) satisfying at every archimedean embedding
+\[
+       |\sigma\beta_j|\le
+           4D_K^{1/(2d_0)}e^{-c_j}
+                              \prod_i|\sigma Z_i|^{\lambda_{ji}} .
+\]
+Indeed the product of the radii with multiplicities is
+\(4^{d_0}\sqrt{D_K}\,\Nm\mathfrak a_j\), by the product formula. This suffices for the convex body of intervals and disks since the lattice covolume is
+\(2^{-r_2}\sqrt{D_K}\,\Nm\mathfrak a_j\), with \(r_2\) complex places.
+
+The integral ideals \(\mathfrak c_j=(\beta_j)\mathfrak a_j^{-1}\) have norm at most \(M=4^{d_0}\sqrt{D_K}\). The number of possibilities is at most \(M(1+\log M)^{d_0-1}\), by comparison of the ideal counts at prime powers with the \(d_0\)-fold divisor function and summing by harmonic sums. The archimedean offsets
+\(\log|\sigma\beta_j|-\lambda_j\cdot\log|\sigma Z|\)
+have absolute values \(O(d R_1+\log M)\). The upper bound follows from the box and the lower bound follows by summing the offsets with multiplicities, which gives \(\log\Nm\mathfrak c_j-d_0c_j\). Group by \(\mathfrak c_j\) and by each offset rounded down to an integer. The logarithm of the number of groups is at most
+\[
+          \tfrac12\log D_K+O(d L_2)
+                              \le (0.13 k+o(1))L_1.
+\]
+Inside a group, (8) holds with \(\gamma_j=\beta_j\). Indeed the residual ideals cancel, and the fractional parts introduce at most \(R_1\) in the normalized sum. At infinity the errors are at most one before local weighting.
+
+Within a largest group divide all values by a fixed one. At every selected finite place the ratios are units since the orders of the \(Z_i\) vanish there. Group the resulting units modulo \(\pp^{m_\pp}\). At a selected infinite place their absolute values are bounded above and below by absolute positive constants using the unit-width offset bins and \(k e^{-N}=o(1)\). Group their complex values in cells of diameter \(e^{-c_v}/10\), refining by a fixed constant if needed. This gives (9) and (10) at total cost \(\exp(O(d_0 C))\), since a residue ring costs \((\Nm\pp)^{m_\pp}\) and an infinite place costs \(\exp(O(c_v))\). Hence for a largest remaining group
+\[
+  \log |J|\ge k\log N-(0.13k+o(1))L_1-O(d C)\ge 0.85 kL_1 .
+\]
+
+\section{Selecting a prime on an index lattice}\label{selection}
+
+Set \(r=d^{40}\). For a rational subspace \(W\subseteq\R^k\), write
+\(\HH(W)=\covol_W(W\cap\Z^k)\) with Euclidean measure. We will retain a subset of \(J\), still denoted by \(J\), in a translate of a rational subspace \(W\) of dimension \(b\), satisfying
+\[
+  \log |J|\ge 0.83 k L_1,\qquad
+       b\ge0.83 k,\qquad
+                         \HH(W)\le r^{2(k-b)} .                 \tag{11}
+\]
+Choose a coordinate projection \(\pi:W\to\R^b\) using a maximal absolute \(b\times b\) minor of a lattice basis, and write \(B_0:\R^b\to W\) for its inverse. Each entry of \(B_0\) has absolute value at most one by Cramer's rule, and
+\[
+       L=\pi(W\cap\Z^k)\subseteq\Z^b,\qquad
+               \Delta=[\Z^b:L]\le\HH(W)
+\]
+by the minor formula for volume. We also use \(\pi\) on the whole ambient space. For fixed \(j_*\in J\) put \(a_j=\pi(j-j_*)\in L\). All coordinates are of size at most \(N\).
+
+\begin{lem}\label{select}
+With a choice satisfying (11), there is a prime \(N/2<q\le N\) such that \(qa_j/N\) modulo \(L\) visits every open box of coordinate radius \(1/(8r)\) in \(\R^b/L\) at least twice, counted by index.
+\end{lem}
+
+\begin{proof}
+Start with \(W=\R^k\). At any stage satisfying (11), use the dual lattice \(L^*\). Put \(R=r^{3/2}\) and
+\[
+ S_\xi(q)=\sum_{j\in J}\ee^{2\pi i q\,\xi\cdot a_j/N},\qquad
+      M_\xi=\max_t\#\{j\in J:\xi\cdot a_j=t\}.
+\]
+Suppose first that \(M_\xi\le |J|/(r^{30k}(\log N)^2)\) for every \(0\ne\xi\in L^*\) with \(\|\xi\|_\infty\le R\). Orthogonality gives
+\[
+       \sum_{q=1}^N |S_\xi(q)|^2
+                      \le N |J| M_\xi (1+2bR).
+\]
+Indeed \(\xi\cdot a_j\) is integral and lies in \([-bRN,bRN]\), so fixing one index leaves at most \(1+2bR\) possible values congruent to it modulo \(N\). There are at most \(\Delta(2R+2)^b\le r^{4k}\) frequencies in this range since \(L^*\) is a union of \(\Delta\) cosets of \(\Z^b\). The number of integers \(q\le N\) with any such \(|S_\xi(q)|>|J|r^{-5k}\) is \(o(N/\log N)\) by the displayed estimate and the union bound. Hence there is a prime \(N/2<q\le N\) with no such exception.
+
+Here are details justifying the box assertion even as \(b\) grows. Put \(\delta=1/(8r),\ t_0=100k\), and convolve \(2t_0\) copies of the uniform density on
+\([-\delta/(2t_0),\delta/(2t_0)]^b\).
+Periodize over \(L\). The resulting nonnegative function is supported in the requested box, vanishes on the boundary and has maximum at most \((t_0/\delta)^b\), since distinct lattice translates have disjoint support. Its Fourier coefficients, divided by its mean \(1/\Delta\), have absolute values at most
+\[
+             \prod_{i=1}^b
+                \min(1,t_0/(\delta|\xi_i|))^{2t_0},
+\]
+with value one for a zero component. This follows by the elementary Fourier transform of an interval, using convolution. Summing over the cosets of \(\Z^b\), the absolute sum of these bounds for \(\|\xi\|_\infty>R\) is at most
+\[
+       b\Delta(10 t_0/\delta)^b
+                         \big(2 t_0/(\delta R)\big)^{2t_0-1}
+                              =o(1).
+\]
+For each coordinate the unrestricted one-dimensional sum is bounded by \(10t_0/\delta\) by comparison with an integral. The sum beyond \(R\) gains the additional displayed power, by the same comparison starting at \(R-1\). The final limit uses \(\Delta\le r^{2k}\) and \(10t_0/\delta\le r^{1.1}\) for large \(H\), by \(k\le d\). All Fourier series here converge absolutely. On each translate the sum over the points is thus at least \(|J|/(2\Delta)\), using also \(r^{4k}r^{-5k}=o(1)\). This exceeds twice the maximum value of the periodized density since \(k\log r=o(L_1)\) and (11) holds.
+
+If the concentration bound fails, retain the indices of a largest fiber of a violating \(\xi\). The new subspace is
+\[
+       W'=W\cap\ker(\xi\cdot\pi),\qquad \dim W'=b-1.
+\]
+The functional is integral on \(W\cap\Z^k\) and nonzero there. Its image is a subgroup of \(\Z\) of step at least one. A basis of its kernel lattice followed by a lift of that step gives
+\[
+       \HH(W')\le \|\xi\cdot\pi|_W\|_2\,\HH(W)
+                       \le\sqrt b R\,\HH(W)\le r^2\HH(W),
+\]
+by taking the perpendicular height of the lift. The total possible loss in \(\log|J|\) over all \(k\) steps is at most \(k(30k\log r+2\log\log N)=o(L_1)\) since \(k=L_1^{o(1)},\ \log r=O(L_2)\). At every stage, projection to \(b\) coordinates is injective on the translate, so \(|J|\le N^b\le H^b\). This verifies (11) and precludes descent to dimension zero.
+\end{proof}
+
+\section{Interpolation with binary probes}\label{strip}
+
+The strip argument of \cite[Lemma 2.1]{Pasten} can be made economical in the number of labels by using addition chains in a finite abelian group. Let
+\[
+       G=\Z^b/(rL).
+\]
+Take an integral basis \(b_1,\ldots,b_b\) of \(L\) in Hermite normal form, with nonnegative coordinates at most \(\Delta\). Each coordinate vector \(e_i\) has order at most \(r\Delta\) in \(G\). Choose a set \(\mathcal E\subset G\setminus\{0\}\) of labels as follows.
+\begin{itemize}
+\item Include the nonzero classes of \(2^j e_i\) for \(0\le j\le \lceil\log(r\Delta)/\log 2\rceil\).
+\item For each \(r b_i\), take its binary decomposition by coordinates as a sum of the preceding vectors. Include the nonzero classes of all partial sums in one such addition chain.
+\end{itemize}
+Write \(T_0=1\) when a zero class occurs in a relation. The number \(m_0\) of distinct nonzero labels satisfies
+\[
+                m_0\ll b^2\log(r\Delta)\ll k^3\log r.
+\]
+Take lifts \(v_g\in\Z^b,\ v_g\equiv g\bmod rL\) for all these labels. With the prime from Lemma~\ref{select}, put
+\[
+ D_0=rq,\quad K_0=(2r+b)q,\quad
+ \VV=\left\{(x,y)\in L\times\Z_{\ge0}^{\mathcal E}:
+    |y|\le 3K_0,\quad
+        0\le rq x+\sum_g v_g y_g<K_0\right\},
+                                                                    \tag{12}
+\]
+using coordinatewise inequalities, and \(|y|=\sum y_g\).
+
+\begin{lem}\label{interp}
+Evaluation on \(\VV\) is injective on polynomials of weighted degree \(<2D_0\), giving each \(x_i\) weight \(q\) and each \(y_g\) weight one, over every characteristic-zero field.
+\end{lem}
+
+\begin{proof}
+It suffices by scalar extension to work over \(\Q\). Suppose a nonzero polynomial \(F\) of that weight vanishes on \(\VV\). On the larger set obtained by removing both upper bounds, scale \(F\) to have integral values with at least one value prime to \(q\). Indeed clear denominators and divide by a common power of \(q\). A nonzero value exists since \(x\) may vary over a translate of a nonnegative coordinate grid of step \(\Delta\) for each fixed \(y\).
+
+On \(\F_q[u_1,\ldots,u_b,T_g:g\in\mathcal E]\) define the linear functional on a monomial \(u^jT^y\) by the reduction of
+\[
+               F\left((j-\sum_g v_g y_g)/(rq),y\right)
+\]
+if the numerator lies in \(rqL\), and by zero otherwise. Choose nonnegative lifts \(a_g\equiv v_g\bmod rqL\). The functional annihilates \(I^{K_0}\) for
+\[
+                  I=(u^{r b_i}-1,\ u^{a_g}T_g-1:i,g).
+\]
+Indeed \((u^{r b_i}-1)^q=u^{rq b_i}-1\) corresponds to a difference in \(x\) by \(b_i\), lowering weight by \(q\). A generator of the second kind shifts \(y_g\) by one and \(x\) by an element of \(L\), lowering weight by at least one. Both shifts preserve the congruence, and one takes differences of integral values in characteristic zero before reduction. In each product of \(K_0\) generators round the powers of the first \(b\) generators down to multiples of \(q\), absorbing the discarded factors into the monomial expansion of the multiplier. The loss is at most \(b(q-1)\), leaving at least \(2D_0\) units of weight loss.
+
+A second presentation of \(I\) uses only
+\[
+               u_i T_{e_i}-1,\qquad T_gT_{g'}-T_{g+g'}
+\]
+for the doublings and additions in the preceding construction. Indeed in this second quotient all \(u_i\) are units, every \(T_g=u^{-g}\) with a representing exponent, and \(u^{r b_i}=1\) by the completed addition chains. Hence \(u^{rL}=1\) and all the first relations hold. Conversely the first relations make all \(u_i\) units, since \(r\Delta e_i\in rL\) and the monomial relations for the nonnegative basis force the variables occurring in them to be units. They then imply \(T_g=u^{-g}\) and all second relations.
+
+Thus the quotient by \(I\) is spanned by products of \(O(b\log(r\Delta))\) of the \(T_g\). Indeed the additive subgroup generated by the \(e_i\) covers \(G\), and each needed coordinate exponent below \(r\Delta\) has the prescribed binary expansion. More precisely, if binary classes repeat for the same or different coordinates, use at most
+\[
+                    m_1=b(1+\lceil\log(r\Delta)/\log 2\rceil)
+\]
+factors, counting repetitions.
+
+Since \(k=L_1^{o(1)}\), \(m_1<K_0\). Successive reduction now shows that products of at most \(m_1\) of the \(T_g\) and fewer than \(K_0\) generators in the second presentation span modulo \(I^{K_0}\). Each monomial in them has \(j_i<K_0\) and \(|y|\le3K_0\). The functional therefore vanishes identically by (12), contradicting the choice of scale.
+\end{proof}
+
+\section{The determinant}
+
+Use Lemma~\ref{select} for each \(g\in\mathcal E\) to choose distinct \(j_g\in J\) other than \(j_*\) and lifts \(v_g\equiv g\bmod rL\) with
+\[
+        \lambda_g=a_{j_g}/N,\qquad
+         \|\lambda_g-v_g/(rq)\|_\infty\le 1/(8rq).
+\]
+Indeed the boxes have centers \(g/r\) modulo \(L\) and are disjoint since \(L\subseteq\Z^b\). In particular \(\|v_g\|_\infty\le 2rq\).
+There is a nonzero \(w\in L\) with
+\[
+      \|w\|_\infty\le 2\Delta^{1/b}\le 2r^{0.42}
+\]
+by pigeonholing integer vectors modulo \(L\) and using (11). The vector \(B_0w\) is integral and nonzero with maximum norm at most \(2kr^{0.42}<d^{100}\). Thus \(Z^{B_0 w}\ne1\) by (7).
+
+On the union of (12) and its translate by \(w\) in \(x\), take
+\[
+             n=n_0+B_0 x\in\Z_{\ge0}^k,\qquad
+                  T_g=\gamma_{j_g}/\gamma_{j_*}.
+\]
+An integral offset \(n_0\) of maximum norm \(O(k r q)\) suffices since \(\|x\|_\infty=O(rq)\). Every component of
+\[
+               n+\sum_g y_g B_0\lambda_g
+\]
+has width \(O(k r^{0.42})\) on this union. In fact before applying \(B_0\), the strip has width at most \(K_0/(rq)\le3\), the errors cost at most \(3K_0/(8rq)\) at each point, and the translate adds at most \(2r^{0.42}\).
+
+Put \(M_0=m_0+b+2\). Use all columns of this union and the following two families of rows, writing binomials of vectors as products.
+\[
+  \begin{aligned}
+      A_{\alpha,\nu}&=\binom x\alpha\binom y\nu
+                                  &&(q|\alpha|+|\nu|<D_0),\\
+      E_{a,\beta}&=\binom x a\binom y\beta Z^n T^y
+                                  &&(q|a|+|\beta|<(1-1/M_0)D_0).
+  \end{aligned}
+\]
+Binomial polynomials on negative integral coordinates of \(x\) still have integral values. To see independence, express a relation as \(F(x,y)+Z^nT^y G(x,y)=0\). Eliminating the exponential using the translate gives
+\[
+           F(x+w,y)G(x,y)-Z^{B_0w} F(x,y)G(x+w,y)=0
+\]
+on (12). This is an identity by Lemma~\ref{interp}, since the weight is \(<2D_0\). If both polynomials were nonzero the highest ordinary homogeneous part would be nonzero since \(Z^{B_0w}\ne1\). So at least one polynomial is zero, and injectivity applied to the original relation forces the other to vanish. The binomial polynomials in each family are independent by their leading monomials.
+
+Choose a nonzero square minor using all rows. For its two row counts \(N_0,N_1\) we claim \(N_0/N_1<4\). Indeed the number of tuples of weight \(<t\) for \(t>0\) lies in
+\[
+ \left[\frac{t^{b+m_0}}{q^b(b+m_0)!},
+       \frac{(t+bq+m_0)^{b+m_0}}{q^b(b+m_0)!}\right].
+\]
+The disjoint half-open unit cubes from the allowed lower corners cover the smaller simplex and lie inside the enlarged one. Since \(M_0\ll k^3\log r\), we have \(r\ge4 M_0^2\) for all large \(d\), by \(k\le d\). Thus
+\[
+ \frac{N_0}{N_1}
+ \le (1+(bq+m_0)/D_0)^{b+m_0}(1-1/M_0)^{-(b+m_0)}
+ \le \exp(M_0^2/r+1)<4 .
+\]
+Also \(\log(N_0+N_1)\ll M_0\log(2rq)\ll rq\).
+
+At each selected place expand
+\[
+ E_{a,\beta}=T^\beta\sum_{a'\ge0,\ \nu\ge\beta}
+       \binom x a \binom n{a'}\binom y\nu\binom\nu\beta
+                     (Z-1)^{a'}(T-1)^{\nu-\beta}.
+\]
+It is finite on the grid. The terms of weight \(q(|a|+|a'|)+|\nu|<D_0\) are linear combinations of the first rows since each \(n_i\) is affine in \(x\). Subtract them without changing the determinant. No divisibility of the change-of-basis coefficients is required. In all remaining terms the local order, measured in units of the precision for the \(T\)'s, is bounded using \(N\ge q\) and
+\[
+       q|a'|+|\nu|-|\beta|\ge D_0-q|a|-|\beta|\ge D_0/M_0 .
+\]
+At a selected finite place the order is therefore at least \(m_\pp D_0/M_0\) by (10), since the displayed binomial values are integral. At a selected infinite place the absolute value of each remaining entry is at most
+\[
+              \exp\big(-c_v D_0/M_0+O(k^2rq)\big)
+\]
+by (9) and the binomial theorem, since \(\sum_i n_i=O(k^2rq)\), \(|y|\le3K_0\), \(\|x\|_\infty=O(rq)\), and \(|\binom{-m}{i}|=\binom{m+i-1}{i}\) for \(m>0\). The first rows are integral and have ordinary absolute values at most \(\exp(O(k^2rq))\).
+
+At all other places use the original rows. For each exponential row, (8) costs \(O(m_0 r q R_1)\) in summed normalized log maxima, since each \(y_g\le3K_0\). Its main term uses
+\(\ell_v(T_g)=(B_0\lambda_g)\cdot\ell_v(Z)\)
+up to these errors, by the choice of \(\lambda_g\). The summed maximum of the resulting terms is at most
+\[
+        O(k r^{0.42})\sum_i\absH(Z_i)+O(k^2rq)
+                          \ll k r^{0.42}H+k^2rq
+\]
+by the width bound and product formula. Indeed subtract each component minimum using the product formula. The omitted selected logarithms of \(Z_i\) are zero at finite places and bounded in total absolute value at infinity by (9). The subtracted component minima are \(O(krq)\).
+
+Apply the product formula to the determinant and divide by \(N_1\). Binomial terms and determinant permutations cost at most
+\(O((1+N_0/N_1)(k^2r q+\log(N_0+N_1)))\).
+Each exponential row saves at least \(D_0 P/M_0\) over the selected places. Thus
+\[
+       \frac{r q C}{2M_0}\ \ll\
+         k r^{0.42}H+m_0 r q R_1+k^2rq .                       \tag{13}
+\]
+But \(H\ll q C d^2\), \(r=d^{40}\), and \(k M_0 d^2\ll d^6\log d=o(r^{0.58})\). Furthermore \(M_0(m_0+k^2)=L_1^{o(1)}\) while \(C/R_1=L_1^{\rho/2}\). The right side of (13) is therefore \(o(r q C/M_0)\), a contradiction. This proves Proposition~\ref{general} and the stated squarefree bounds.
+
+\paragraph{Scope of verification.} This draft was prepared with AI assistance. The Lean files check the polynomial identities used in the cover, the implication from addition chains to period relations and the algebraic elimination step. The field estimates, the interpolation lemma in full generality and the asymptotic argument are written proofs. Finite tests include nontrivial projected sublattices and different factorizations of the local degree above \(29\). The estimates leave the exponential benchmark open.
+
+\begin{thebibliography}{9}\small
+\bibitem{Pasten}
+H.~Pasten.
+\emph{A bound related to the abc conjecture}.
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, 2026, \S\S2--4.
+\bibitem{Minkowski}
+A.~V.~Sutherland.
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf}{MIT 18.785, Lecture 14}, 2021, Corollary 14.17.
+\bibitem{Local}
+R.~Zhou, notes by L.~Tomczak.
+\href{https://math.berkeley.edu/~ltomczak/notes/Mich2022/LF_Notes.pdf}{Local Fields}.
+Cambridge Part III, 2022, Theorems 2.3 and 6.19.
+\end{thebibliography}
+\end{document}

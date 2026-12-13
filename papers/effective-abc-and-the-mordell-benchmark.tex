@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Effective abc, moving squarefree kernels and the Mordell benchmark},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} EFFECTIVE ABC AND MOVING KERNELS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\heading{Effective \(abc\), moving squarefree kernels\\[2pt] and the Mordell benchmark}
+
+\begin{abstract}
+We apply OpenAI's Lean proofs of \(abc\) to signed integers and two
+exceptional sets. For \(F_b=169\cdot29^{2b}+1\), every divisor \(h^2\mid F_b\)
+with \(h^4\ge29^{3b}\) forces \(6b<T(170667)\), for an explicit tower \(T\).
+Beyond this range every decomposition \(F_b=DY^2\) has
+\(D^2>170^2\cdot29^b\). For the moving quartic kernel we remove a factor of
+four in a radical estimate and obtain a uniform search bound at every
+positive exponent loss. Both finite searches have Lean proofs of
+completeness. The bounds are too large for exhaustive computation.
+Two exact programs find 127 quartic exceptions at loss \(1/16\) through
+height 2000.
+\end{abstract}
+
+\section{The inputs and the two questions}
+
+Let \(\rad n\) be the product of the distinct primes dividing \(|n|\) and
+let \(\sfk n\) be the unique squarefree \(D\) with \(n=DY^2\) for \(n>0\).
+All logarithms are natural. Define
+\[
+ s_m=2^m,\qquad k_m=2^{s_m^{50}},\qquad T(m)=2^{k_m^3}.
+\]
+We use the following results from OpenAI's December 12, 2026 release
+\cite{abc,lean}. The proofs of these two inputs are OpenAI's. The deductions,
+normalizations and searches below are the subject of this note.
+
+\begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.3em]
+\item Given \(\delta>0\) there is a real \(K_\delta\) such that positive
+coprime integers with \(a+b=c\) satisfy
+\[
+ c<K_\delta\rad(abc)^{1+\delta}.
+\]
+\item For \(0<\eta<1/2\), the same triples satisfy
+\begin{equation}\label{eq:effective}
+ \log c\ge T(\lceil64000/\eta\rceil)
+ \quad\Longrightarrow\quad
+ (1-\eta)\log c<\log\rad(abc).
+\end{equation}
+\end{enumerate}
+The second assertion is the logarithmic theorem in the Lean sources.
+Theorem A of the accompanying manuscript gives a different, coarser
+numerical threshold. Throughout we use \eqref{eq:effective}.
+
+\paragraph{Signed integers.}
+If \(u+v+w=0\) with \(uvw\ne0\) and \(\gcd(u,v)=1\), all three pairs are
+coprime. Two entries have the same sign. Their absolute values add to
+the absolute value of the remaining entry, which equals
+\(\max(|u|,|v|,|w|)\). Applying (A) gives
+\[
+ \max(|u|,|v|,|w|)\le K_\delta\rad(uvw)^{1+\delta}.
+\]
+The radical convention in (A) is a product over a finite set. Mathlib's
+natural radical is exactly that product. For our use of the set
+\(\{a,b,c\}\), coprimality of \(a,b\) and \(a+b=c\) give the required
+pairwise condition even when \(a=b=1\). These comparisons finish the
+link to \texttt{Iut.ClassicalABCInt}. The separate conditional route
+through Corollary 3.12 plays no role here.
+
+\section{A uniform bound on the Mordell slice}
+
+Write \(b\ge0\), \(x=29^b\), \(A=(13x)^2\), \(F=A+1\), and
+\(R=\rad(AF)\). The original benchmark concerns \(b=227+256j\),
+\(j\ge0\), and primes \(h\) such that \(h^2\mid F\) and \(h^4\ge x^3\).
+We allow every \(b\) and every positive integer \(h\).
+
+\begin{lem}\label{lem:charge}
+For \(h^2\mid F\) we have \(hR\le377 F\). If \(F=DY^2\) then
+\(R^2\le377^2 FD\).
+\end{lem}
+\begin{proof}
+At a prime of multiplicity \(e\ge1\) in \(F\), the multiplicity in
+\(h\rad F\) is at most \(\lfloor e/2\rfloor+1\le e\). Also
+\(\rad A\le13\cdot29=377\). This proves the first inequality.
+Use \(h=Y\), square, and multiply by \(D/F\) for the second.
+\end{proof}
+
+\begin{theorem}\label{thm:hit}
+If \(h^2\mid F\) and \(h^4\ge x^3\), then
+\[
+  xR^4\le170\cdot377^4F^3,\qquad
+  6b\le\log F<T(170667).
+\]
+In particular only finitely many benchmark indices exist.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:charge} gives \(x^3R^4\le377^4F^4\).
+Since \(F\le170x^2\), cancellation gives the first assertion.
+Already a bound \(F\le KR^{4/3}\) just at this triple would give
+\(x\le170\cdot377^4K^3\). Thus (A) at loss \(1/3\) suffices for finiteness.
+
+For the explicit bound, take logarithms of the first assertion and
+use \(2\log x\ge\log F-\log170\). This gives
+\begin{equation}\label{eq:slope}
+ 8\log R\le5\log F+3\log170+8\log377 .
+\end{equation}
+Set \(m=170667\) and \(\eta=64000/m\). The choice is the first integer
+\(m\) making the slope gap positive, since
+\[
+ 8(1-\eta)-5=3-512000/m=1/m .
+\]
+If \(\log F\ge T(m)\), equation~\eqref{eq:effective} applied to
+\(A+1=F\) gives \(\log F<m(3\log170+8\log377)\).
+Even \(4\log170+8\log377<96\), by \(170<2^8\), \(377<2^9\)
+and \(\log2<0.9\).
+This contradicts \(T(m)\ge 2^{24}>96m\). Finally
+\(\log F\ge2b\log29\ge6b\).
+\end{proof}
+
+\begin{theorem}\label{thm:kernel}
+Suppose \(F=DY^2\) and \(0<\eta<1/2\). For
+\(\log F\ge T(\lceil64000/\eta\rceil)\) we have
+\[
+ D> F^{1-2\eta}/377^2.
+\]
+For \(6b\ge T(170667)\) we have \(D^2>170^2x\).
+\end{theorem}
+\begin{proof}
+Combine \(R>F^{1-\eta}\) with Lemma~\ref{lem:charge}. For the second
+assertion put \(m=170667\) and \(\eta=64000/m\) as before. If
+\(D^2\le170^2 x\), then \(4\log D\le4\log170+\log F\) because
+\(x^2\le F\). Hence
+\[
+ (3-8\eta)\log F<4\log170+8\log377<96,
+\]
+contradicting \(T(m)\le6b\le\log F\).
+\end{proof}
+
+In particular the squarefree kernel is \(F^{1-o(1)}\).
+No prime of the cofactor is held fixed. The difference between the two
+upper bounds \(3\log170\) and \(4\log170\) matters when converting the
+small-kernel condition back to a size condition on \(Y\).
+We used a direct argument in Theorem~\ref{thm:kernel}, so no converse to
+the initial descent is required.
+
+\section{The moving quartic kernel}
+
+Call \((r,s)\) admissible if \(r>s>0\) are coprime odd integers with
+\(3\nmid rs\). In this section put
+\[
+ J=\rad(rs(r-s)(r+s)),\quad D=\sfk(r^4+s^4),\quad W=J\sqrt D .
+\]
+Our earlier equivalence \cite{local} identifies signed \(abc\) with
+finiteness of the set \(W<r^{4-\eps}\) at every \(\eps>0\).
+Theorem~\ref{thm:quartic} also bounds the equality case. Its key is the
+following cancellation at the prime 2.
+
+\begin{lem}\label{lem:odd}
+If \(r>s>0\) are odd, then
+\[
+ \rad\bigl(s^8(r^8-s^8)r^8\bigr)\le r^4 W.
+\]
+\end{lem}
+\begin{proof}
+Write \(T_0=(r-s)(r+s)\), \(r^2+s^2=2v\) and
+\(r^4+s^4=z^2 D\). Each fourth power is \(1\bmod4\), so \(z\) is odd
+and \(D=2d\). In the factorization
+\[
+ r^8-s^8=T_0\, (2v)\,(2z^2d)
+\]
+the prime 2 already divides \(T_0\). Thus the radical on the left of the
+lemma is at most \(Jvzd\). We have \(v\le r^2\) and
+\(4(zd)^2=(r^4+s^4)D\le4r^4D\), giving the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:quartic}
+Let \(\eps>0\) and \(m=\max(128001,\lceil512000/\eps\rceil)\).
+Every admissible pair satisfying \(W\le r^{4-\eps}\) obeys
+\[
+  8\log r<T(m),\qquad r^8<3^{T(m)} .
+\]
+\end{theorem}
+\begin{proof}
+Use \(\eta=64000/m\), so \(0<\eta<1/2\) and \(8\eta\le\eps\).
+The three entries in \(s^8+(r^8-s^8)=r^8\) are pairwise coprime.
+If \(8\log r\ge T(m)\), equation~\eqref{eq:effective} and
+Lemma~\ref{lem:odd} give
+\[
+ r^{8-\eps}\le r^{8(1-\eta)}
+ <\rad\bigl(s^8(r^8-s^8)r^8\bigr)\le r^4W.
+\]
+This contradicts the hypothesis. The last bound follows from
+\(\log3>1\).
+\end{proof}
+
+The strict inequality in \eqref{eq:effective} is useful. A fixed
+multiplicative loss in Lemma~\ref{lem:odd} would not give the contradiction
+at \(8\eta=\eps\) by this argument. For \(\eps=1/16\) equality occurs
+with \(m=8192000\).
+
+\section{Exact search and numerical checks}
+
+For positive integers \(p,q\) let \(\eps=p/q\).
+To test a strict quartic exception it suffices to compare integers,
+\begin{equation}\label{eq:test}
+          (J^2D)^q r^{2p}<r^{8q}.
+\end{equation}
+This follows by taking the \(2q\)-th power of the positive sides.
+One can enumerate \(r,s<3^{\lceil T(m)/8\rceil}\), retaining exactly the
+admissible pairs passing \eqref{eq:test}. Theorem~\ref{thm:quartic}
+proves completeness, including when \(\eps\ge4\). The Lean function
+\texttt{WeightedABC.allExceptions} implements this integer search.
+At the Mordell slice one enumerates \(j\ge0\) with
+\(6(227+256j)<T(170667)\), and tests just the prime factors of \(F_{227+256j}\).
+The two endpoint theorems identify membership in these finite sets
+with the original predicates. Neither full set has been computed.
+
+\paragraph{A feasible box.}
+At \(\eps=1/16\) the test becomes \((J^2 D)^8<r^{63}\).
+For \(r\le2000\), two separate programs found the same counts.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Admissible pairs & 202930\\
+Strict exceptions & 127\\
+Exceptions with \(s=1\) & 31\\
+Exceptions with \(r^4+s^4=Dz^2,\ z>1\) & 45\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows may overlap. The unique largest ratio
+\(r^{63}/(J^2D)^8\) in the box occurs at
+\[
+ (r,s)=(1331,113),\qquad (J,D,z)=(28765506,67538,6817).
+\]
+Here \(r^4+s^4=2\cdot33769\cdot17^2\cdot401^2\).
+A smaller certified example is \((7,1)\), for which
+\(J^2D=4237128\) and \(4237128^8<7^{63}\).
+
+The PARI/GP check computes the squarefree kernel directly.
+The Python check uses the fact that every odd prime dividing \(r^4+s^4\)
+has \(r/s\) of order eight modulo that prime. It removes primes
+\(1\bmod8\) up to the cube root of the current odd cofactor. The
+remaining cofactor has at most two prime factors counted with multiplicity,
+so a perfect-square test finishes the calculation.
+These counts are computations. The Lean results concern the predicates
+and the completeness of the searches.
+
+\section{How the imported proof enters}
+
+This section is a guide to the external construction in \cite{abc,lean}.
+It explains which step replaces the restrictions on a moving prime's
+cofactor in the older approaches to this benchmark.
+
+\paragraph{The local issue.}
+Write \(H=\log c\), \(L=\log\rad(abc)\), with \(a\le b\).
+The three integral matrices in \cite[\S4.3]{abc} are designed to retain
+prime-power divisibility. The intended balance, before the controlled
+errors in that construction, is
+\[
+  \frac{H+\log a}{2}-
+  \frac{\log a+\log b+H-L}{2}
+  =\frac{L-H}{2}+\frac{\log(c/b)}2 .
+\]
+This explains why the very small entry \(a=1\) causes no extra loss.
+The maximizing divisibility may come from different matrices at different
+primes. One cannot apply the product formula to independently selected
+matrix entries.
+
+\paragraph{The global step.}
+The direct proof constructs compatible tests in Witt coordinates,
+then realizes their translations by rational maps
+\cite[\S\S3--8]{abc}. Its tensor comparison permits a separate choice
+of decomposition at each place. The upper estimate for the cost of
+inserting a distinguished input in many positions conflicts with a
+lower estimate that detects its position \cite[\S\S9--12]{abc}.
+This yields a finite obstruction. The Lean proof of (A) passes that
+obstruction to the rational reduction. A bound on the number of
+exceptional height intervals by itself would not locate the last
+exception. For (B) the effective construction tackles an individual
+target. The Lean proof combines nonvanishing on a line with a
+one-target obstruction built from simultaneous transport and a repeated
+target comparison \cite{effective}. The only numerical parameters used
+in our deductions are those of (B).
+
+\newpage
+\section{The verification record}
+
+The external sources and our transfers compile together on Lean~4.34.1.
+The closure of the two upstream modules contains 585 OpenAI source files.
+The local aggregate \texttt{ABCChecked.lean} imports the implementations.
+It checks the signed statement, finiteness of both exceptional sets,
+the search equivalences and the explicit kernel inequality.
+The axiom reports contain only propositional extensionality, classical
+choice and quotient soundness. A separate Lean~4.32.0 build preserves the
+earlier catalog of equivalences and checks the transfers with their inputs
+explicit. The table lists the declarations a reader can inspect directly.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Conclusion & Lean declaration\\
+\midrule
+Positive integers & \texttt{PrimeFactorABC.positive}\\
+Signed integers & \texttt{PrimeFactorABC.signed}\\
+All square divisors & \texttt{TwoNorms.Benchmark.index\_bound}\\
+The original progression & \texttt{CheckedABC.finite\_progression}\\
+The kernel criterion & \texttt{CheckedABC.large\_kernel}\\
+Quartic finiteness & \texttt{CheckedABC.quartic}\\
+Quartic height cutoff & \texttt{CheckedABC.weighted\_region}\\
+Benchmark enumeration & \texttt{CheckedABC.exact\_benchmark\_search}\\
+Quartic enumeration & \texttt{CheckedABC.exact\_quartic\_search}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+See \texttt{upstream/README.md} for the reproduction procedure and
+\texttt{upstream/VERIFICATION.txt} for the checks on the combined build.
+The two box counts are reproducible with \texttt{weighted\_endpoint.gp}
+and \texttt{weighted\_endpoint.py} under \texttt{scripts/}.
+Automated checks of Lean declarations do not certify every line of the
+accompanying expository manuscripts.
+
+\paragraph{Authorship and scope.}
+AI assistants contributed to the derivations, formalization, experiments
+and writing. We credit OpenAI for the proofs of (A) and (B), and the
+LANA Project for the underlying signed and unsigned formulation used in
+the repository. This is a draft for review.
+
+\begin{thebibliography}{9}\small
+\bibitem{abc}
+OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The \(abc\) conjecture}}.
+December 11, 2026 edition, especially Theorems A, D and 2.1, and
+\S\S3--13.
+
+\bibitem{lean}
+OpenAI. \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC}{\emph{Lean formalization of \(abc\)}}.
+Revision \texttt{0a7d702}, December 12, 2026.
+See \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L46-L56}{\texttt{Main.lean}, lines 46--56},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/FiniteObstruction.lean#L16-L17}{\texttt{FiniteObstruction.lean}, lines 16--17}
+and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Reduction.lean#L23-L31}{\texttt{Rational/Reduction.lean}, lines 23--31}.
+
+\bibitem{effective}
+OpenAI. \emph{Effective \(abc\)}, same revision.
+See \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L29}{\texttt{Effective/Main.lean}, lines 24--29},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean#L31-L48}{\texttt{Statement.lean}, lines 31--48},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean#L143}{\texttt{Rational/Deduction.lean}, line 143 onward}
+and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/OneTarget.lean#L10-L12}{\texttt{OneTarget.lean}, lines 10--12}.
+
+\bibitem{local}
+M.~Lenarciak. \href{https://github.com/mlenarciak/abc/blob/f499d3447fb5e71e842c0f74b04329f486c86aa1/lean/WeightedEndpoint.lean}{\emph{Signed integer \(abc\) and a finite set of exceptional pairs}}.
+Earlier equivalence, \texttt{WeightedEndpoint.lean}, revision
+\texttt{f499d34}. See also \texttt{Iut/Abc/Classical.lean}.
+\end{thebibliography}
+\end{document}

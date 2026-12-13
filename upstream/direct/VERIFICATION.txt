@@ -1,0 +1,16 @@
+Source manifest SHA256 31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7
+Verified 624 module sources. Neither upstream Main is imported.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Compiled 624 modules with -DwarningAsError=true
+'ABCHeight.Direct.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.signed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.signed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.finite_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.benchmark_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Asym.divisor_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 624 modules against their imports
+leanchecker --fresh replayed ABCStandalone and all imported declarations

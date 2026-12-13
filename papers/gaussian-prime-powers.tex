@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Prime powers and simultaneous approximation for Gaussian divisors},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} GAUSSIAN PRIME POWERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 04 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Prime powers and simultaneous approximation\\[3pt] for Gaussian divisors}
+
+\begin{abstract}
+Let \(U\) be an odd integer supported, up to a factor \(U^{o(1)}\), on a fixed set of primes. Exclude odd perfect powers. We bound simultaneous real and finite-place approximation by a divisor of \(U+i\) using the mean absolute difference of the fractions assigned to it at each prime. The bound also applies to signed products with no limit on individual exponents. If \(U^2+1=g^2m\) and \(g=U^{3/4+o(1)}\), every representation \(m=x^2+y^2\) satisfies \(\min(|x|,|y|)\ge U^{1/32-o(1)}\). The representation obtained by dividing out a Gaussian square gives \(1/16\) in place of \(1/32\).
+\end{abstract}
+
+\section{An inequality for the two coordinates}
+
+Write \([b]_S=\prod_{q\in S} q^{v_q(b)}\) for the part of a nonzero integer supported by a fixed finite set \(S\) of rational primes. Consider a sequence of positive odd integers \(U\to\infty\), and put \(u=\log U,\ F=U^2+1\). Assume
+\[
+    \log(U/[U]_S)=o(u),\qquad U\ne w^j\quad
+          (w\in\Z,\ j\ge3\text{ odd}).
+    \tag{1}
+\]
+Every result below is a necessary condition, with ineffective errors. The choice \(U=13\cdot29^n\) is one example.
+
+Suppose \(F=g^2m\) with \(g\to\infty\). Fix a finite nonempty family \(\mathcal R\) of nonzero real linear forms with algebraic coefficients, and a squarefree integral homogeneous form \(\Xi\) coprime to \(X^2+Y^2\). We allow \(\Xi=1\). Choose \(S_+\subseteq S\) such that \(\liminf v_q(U)/u>0\) for every \(q\in S_+\). For a representation \(x^2+y^2=m\) set
+\[
+ \begin{gathered}
+  T=\frac{\log m}{\log F},\quad d_0=\gcd(x,y),\quad
+  T'=\frac{\log(m/d_0^2)}{\log F},\qquad W=\min_{L\in\mathcal R}|L(x,y)|,\\
+  Z_S=[\Xi(x,y)]_{S_+}\,[\Xi(x,y)]_{S\setminus S_+}^{1/2}.
+ \end{gathered}
+\]
+\begin{theorem}\label{cofactor}
+For every such sequence of representations the indicated evaluations are eventually nonzero, and
+\[
+ \log(W/Z_S)\ \ge\ \log d_0+\tfrac12(T')^2u-o(u)
+              \ \ge\ \tfrac12 T^2u-o(u).
+ \tag{2}
+\]
+If \(x+iy\) is the quotient of \(U+i\) by a Gaussian square of norm \(g^2\), up to a unit or conjugation, the last lower bound improves to \(T^2u-o(u)\).
+\end{theorem}
+For example, with \(S=\{13,29\}\), \(S_+=\{29\}\) and \(U=13\cdot29^n\), take
+\[
+ W=\min(|x|,|y|,|x+y|,|x-y|),\qquad \Xi=xy(x^2-y^2).
+\]
+The exponents in the abstract apply even after dividing \(W\) by the full 29-part and the square root of the 13-part of this product.
+
+\section{A signed estimate}
+
+Every odd \(q\mid F\) splits in \(\Z[i]\), and exactly one of the two primes over \(q\) divides \(U+i\). Call it \(\pi_q\), choosing a generator. For every prime \(q\mid F\), including 2, put
+\[
+     e_q=v_q(F),\qquad \mu_q=\frac{e_q\log q}{\log F}.
+\]
+Thus \(\sum\mu_q=1\). Let \(\alpha=a+ib\) be a primitive Gaussian integer, meaning \(\gcd(a,b)=1\). Write \(A=\mathrm N\alpha,\ \xi=\alpha/\bar\alpha\). For odd \(q\mid F\) put \(l_q=v_{\pi_q}(\xi)\), and let \(l_2=0\). Define
+\[
+     f_q=l_q/e_q,\quad V=\sum_{q,q'\mid F}\mu_q\mu_{q'}|f_q-f_{q'}|.
+\]
+All prime sums are over prime divisors. We require
+\[
+ \log A=O(u),\quad \sum_{q\nmid F}v_q(A)\log q=o(u),\quad
+ H\left(\xi\left(\frac{U-i}{U+i}\right)^j\right)\to\infty
+                      \quad\text{for every fixed } j\in\Z .
+ \tag{3}
+\]
+Here \(H(c/d)=\max(|c|,|d|)\) for a reduced Gaussian fraction. Only the total size of the signed exponents is bounded. Primitivity gives
+\[
+                      \log A=\log F\sum_q\mu_q|f_q|+o(u).
+ \tag{4}
+\]
+
+At each \(q\in S\) choose a finite, possibly empty, family of polynomials \(R(Z;C,D')\) with fixed algebraic coefficients, homogeneous of degree \(d_R>0\) in \(C,D'\). Assume pairwise coprimality as binary forms over \(\overline{\Q}(Z)\). When \(\limsup v_q(U)/u>0\), require the specializations at \(Z=0\) to be nonzero and pairwise coprime. Fix embeddings at each place, with \(v_q(q)=1\), and write
+\[
+       \mathcal L=\sum_{q\in S}\sum_R
+             \frac{v_q(R(U;a,-b))_+}{d_R}\log q,\qquad t_+=\max(t,0).
+\]
+\begin{theorem}\label{phase}
+Let \(L_1,L_2\) be independent real linear forms with fixed algebraic coefficients. Under (1) and (3), all evaluations are eventually nonzero, and
+\[
+                \log\frac{A}{|L_1(a,b)L_2(a,b)|}+\mathcal L
+                                \ \le\ Vu+o(u).
+                \tag{5}
+\]
+\end{theorem}
+
+If \(\alpha\mid U+i\), both \(A\to\infty\) and \(F/A\to\infty\) imply (3). Indeed for \(j=0,1\) the heights in (3) grow like \(\sqrt A,\sqrt{F/A}\) up to bounded factors, and all other shifts are larger by the signed valuations at odd primes. One may use \(f_q=v_q(A)/e_q\) even at 2 at cost \(O(1)\) in (5). For these unsigned fractions, \(V\le1/2\) by \(|x-y|\le x+y-2xy\) on the unit square.
+
+\begin{cor}\label{signed}
+Under (1) and (3), for any fixed nonzero algebraic targets \(c_v\) at the places in \(S\cup\{\infty\}\),
+\[
+   \sum_{v\in S\cup\{\infty\}}\log^+\frac1{|\xi-c_v|_v}
+                         \le Vu+o(u).
+\]
+\end{cor}
+\begin{proof}
+At a finite prime use the linear form \(\alpha-c_q\bar\alpha\) in (5). Its valuation dominates that of \(\xi-c_q\). At infinity for \(|c_\infty|=1\), \(\alpha-c_\infty\bar\alpha\) is proportional to a real algebraic linear form, and an independent companion has size \(O(\sqrt A)\). Otherwise the distance at infinity is bounded below.
+\end{proof}
+The perfect-power condition matters. Take \(U=W^3,\ W=3^n\) and \(\alpha=W-i\), which divides \(U+i\). The two complementary norms \(W^2+1,W^4-W^2+1\) are coprime since their gcd divides 3. Hence \(V\to4/9\) and (3) holds. The targets \(1\) at infinity and \(-1\) at 3 give a sum \((2/3+o(1))u\).
+
+\section{Excluding fixed algebraic curves}
+
+We use the integer Subspace Theorem with algebraic coefficients at each place \cite[Theorem 2.3]{Bilu}. In particular, if \(z\to\infty\) satisfies \(\log(z/[z]_S)=o(\log z)\) and \(P\) is a fixed nonzero rational polynomial, then at any fixed prime \(q\)
+\[
+      v_q(P(z))\log q=o(\log z)
+      \quad\text{if }P(0)\ne0\text{ or }v_q(z)=o(\log z).
+      \tag{6}
+\]
+Indeed after clearing coefficients take the vector of nonzero terms of \(P(z)\). Coordinate forms at \(S\cup\{q,\infty\}\) give a product \(z^{o(1)}\). If the constant term is present, replace it at \(q\) by the sum of all terms. A violation would give a fixed dependence among distinct powers of \(z\) infinitely often. The one-term case is immediate, and one may factor out a power of \(z\) if its valuation is negligible. The same estimate for algebraic coefficients follows by taking a field norm after clearing denominators.
+
+\begin{lem}\label{curve}
+Under (1) and (3) no fixed nonzero polynomial in \(U,-b/a\) vanishes infinitely often.
+\end{lem}
+\begin{proof}
+First, \(ab\ne0\) eventually by (3). Suppose a relation holds and pass to a geometrically irreducible component with infinitely many rational points. It is defined over \(\Q\), since a distinct conjugate would intersect it only finitely often. On the smooth projective normalization the first coordinate is a nonconstant rational function \(Z\) taking integral values at infinitely many rational points. Siegel's theorem \cite[Theorem 4.6.4]{Jav} implies genus zero, and a rational point gives a rational parameter.
+
+We claim that \(Z\) has at most two distinct geometric zeros and poles in total. Write \(Z=P(s,t)/Q(s,t)\) for coprime homogeneous integral forms of the same degree \(d\), at primitive rational parameters \((s:t)\) of height \(H_0=\max(|s|,|t|)\). The gcd of the two values is bounded by the resultant. Thus \(|Q(s,t)|=O(1)\), since \(Z=U\) is integral. By compactness the larger of the two values in modulus is \(\asymp H_0^d\), so \(u=d\log H_0+O(1)\).
+
+Let \(R\) be the primitive squarefree part of \(PQ\), of degree \(r\). Its value outside \(S\) has logarithm \(o(\log H_0)\), by (1). Factor \(R\) into distinct linear forms over \(\overline{\Q}\). At a finite prime in \(S\) at most one factor can be small, up to fixed constants, by primitivity and nonzero pairwise determinants. At infinity at most one can be small relative to \(H_0\). At each place use a smallest factor and a fixed independent companion. The product over the places is at most
+\[
+           O\big(H_0^{2-r}|R(s,t)|/[R(s,t)]_S\big)
+                  = H_0^{2-r+o(1)}\ \text{up to a bounded factor}.
+\]
+There are only finitely many choices of forms. If \(r>2\), the Subspace Theorem puts the parameters on finitely many lines, impossible.
+
+There is therefore one zero and one pole, each rational. Changing parameter gives \(U=C z^d\), with \(C>0\) fixed rational and \(z\) rational. By scaling the parameter we may take \(C\) a positive \(d\)-th-power-free integer for \(d>1\), and \(C=1\) for \(d=1\). Then \(z\) is integral, \(C\) is odd, and \(|z|\) satisfies the support hypothesis in (6). We may take \(z>0\) by a fixed sign choice. The phase \(\xi\) is a rational function of \(z\) over \(K=\Q(i)\).
+
+The polynomial \(Cz^d+i\) is irreducible over \(K\). To see this take a root \(\gamma\) of the reciprocal, so \(\gamma^d=iC\). Put \(g=\gcd(d,(v_p(C))_{p\mid C})\), with \(g=d\) if \(C=1\). By (1), \(g\) is a power of two. Write \(C=C_0^g,\ d=g d'\). Then \(\zeta=\gamma^{d'}/C_0\) satisfies \(\zeta^g=i\), of degree \(g\) over \(K\) by Eisenstein at \(1+i\) after shifting the variable by 1. The extension is unramified at odd primes since the polynomial discriminant is a unit there. At each prime above \(p\mid C_0\), every root of \(X^{d'}-\zeta C_0\) has valuation \(v_p(C_0)/d'\), normalized by \(v(p)=1\). Taking the constant term of a monic factor of degree \(l\) gives \(d'\mid l v_p(C_0)\) for each \(p\). Hence \(d'\mid l\), since the common gcd with \(d'\) is one. This proves irreducibility, including \(d'=1\).
+
+In the rational function for \(\xi\), the two factors \(Cz^d\pm i\) have opposite orders, say \(j,-j\), since \(\xi\bar\xi=1\) identically. Removing them leaves \(\xi((U-i)/(U+i))^j=R_0(z)\), where the numerator and denominator of \(R_0\) are coprime to \(1+C^2z^{2d}\) and nonzero at zero. The latter follows from \(R_0\bar R_0=1\). By B\'ezout, prime factors of their values over \(F\) lie above fixed primes and cost \(o(u)\) by (6). Primes outside \(F\) cost \(o(u)\) in the reduced fraction by (3). Hence \(\log H(R_0(z))=o(u)\). A nonconstant function would give \((\deg R_0)\log z+O(1)\) by leading terms and the bounded gcd. A constant contradicts (3).
+\end{proof}
+
+\section{Interpolation at the moving primes}
+
+Put \(f_q^\pm=(\pm f_q)_+\), and let
+\[
+  J_\pm=\sum_{q,q'}\mu_q\mu_{q'}\min(f_q^\pm,f_{q'}^\pm),
+                \qquad J=J_++J_- .
+\]
+Expanding the absolute difference gives \(V=2\sum_q\mu_q|f_q|-2J\). By (4), it suffices to prove
+\[
+         \log|L_1(a,b)L_2(a,b)|-\mathcal L\ \ge\ J\log F-o(u).
+         \tag{7}
+\]
+Consider either sign, suppressing the subscript and writing \(r_q=f_q^\pm\). List its distinct positive values as \(0<t_1<\cdots<t_k\). Put \(t_0=0,\ d_j=t_j-t_{j-1},\ s_j=\sum_{r_q\ge t_j}\mu_q\) and
+\[
+       P(x)=\sum_j d_j(s_j-x)_+,\qquad
+       \Delta_q=\sum_{t_j\le r_q}d_j s_j .
+\]
+Use empty sums for \(k=0\). Summing common increments gives
+\[
+ \sum_j d_j s_j^2=J_\pm=\sum_q\mu_q\Delta_q,\quad
+ P(x)+r_q x\ge\Delta_q\ (x\ge0),\quad
+ \int_0^1P(x)\,dx=J_\pm/2.
+ \tag{8}
+\]
+The inequality retains the terms with \(t_j\le r_q\) and replaces their positive parts by the arguments. Integrate the individual triangles for the last equality. The function is nonincreasing, and \(0\le\Delta_q\le P(0)=\sum_q\mu_q r_q=O(1)\), even for unbounded \(r_q\).
+
+Fix a large integer \(D\) and put \(M=D^3\). Take polynomials in \(Z,Y\) through bidegree \((M,D)\), of dimension \(N=(M+1)(D+1)\). For the positive sign, set to zero the Taylor coefficients of \((Z+i)^k(Y+i)^l\) when \(k< D P_+(l/D)\). For the negative sign use \((Z+i)^k(Y-i)^l\) and \(P_-\). Include both conjugate sets. This defines a rational space of codimension \(m_0\) at most twice the sum of the two counts. By monotonicity and (8),
+\[
+        m_0\le \sum_\pm 2\sum_{l=0}^D\lceil DP_\pm(l/D)\rceil
+                          \le D^2J+O(D).
+ \tag{9}
+\]
+The space comes from a fixed finite list for each \(D\). Choose an integral polynomial basis for each possibility.
+
+At the input \(Z=U,\ Y=-b/a\), if \(l_q\ne0\) then \(q\nmid a\) and \(v_{\pi_q}(Z+i)=e_q\). The two expressions \(Y+i,Y-i\) equal \(i\alpha/a,-i\bar\alpha/a\) respectively, so the one of the indicated sign has valuation \(|l_q|\). The Taylor coefficients of an integral polynomial belong to \(\Z[i]\). Thus (8) gives, for every integral polynomial \(R\) of the space,
+\[
+ Q\mid a^D R(U,-b/a),\qquad
+ Q=\prod_{q\mid F}q^{\lceil D e_q(\Delta_q^++\Delta_q^-)\rceil},
+      \qquad\log Q\ge D J\log F .
+ \tag{10}
+\]
+This is rational divisibility, since the evaluated number is an integer and the Gaussian valuation above the split prime restricts to \(v_q\). At \(l_q=0\) the exponent is zero. By (6), \(\log[Q]_S=o_D(u)\).
+
+\section{Fixed places and the height comparison}
+
+Homogenize in \(Y=D'/C\) to degree \(D\), and evaluate at \((Z;C,D')=(U;a,-b)\). At infinity take the full basis
+\[
+       Z^i L_1(C,-D')^j L_2(C,-D')^{D-j},\qquad
+                           0\le i\le M,\quad 0\le j\le D .
+\]
+The average log modulus is \(Mu/2+D\log|L_1(a,b)L_2(a,b)|/2\).
+
+At each finite place at most one of the selected polynomials contributes more than \(o(u)\). In fact the minimum valuation of two evaluations is bounded above by that of the binary resultant plus \(O(1)\), by the two B\'ezout identities with powers of the coordinates and the primitivity of \(\alpha\). The resultant is a nonzero polynomial in \(U\), with valuation \(o(u)\) by (6) and the specialization condition. All nonzero evaluations have logarithmic height \(O(u)\) over a fixed field, so \(\mathcal L=O(u)\). Lemma~\ref{curve} ensures eventual nonvanishing.
+
+At a finite prime choose a form \(R\) contributing most, or use ordinary monomials if no contribution is positive. Make a fixed linear change to \(C_0,D_0\) with the coefficient of \(D_0^{d_R}\) nonzero. When \(\limsup v_q(U)/u>0\), choose it also nonzero at \(Z=0\). With \(c_*\ge1\) a fixed bound on all \(Z\)-degrees, use
+\[
+       Z^i C_0^{D-j}D_0^{j\bmod d_R} R^{\lfloor j/d_R\rfloor},
+            \quad 0\le i\le M-c_*D,\quad 0\le j\le D .
+\]
+These are triangular in \(D_0\)-degree \(j\). In each such degree let \(k_j\le c_*D\) be the \(Z\)-degree of the leading coefficient before multiplying by \(Z^i\). Fill the remaining places with \(Z^i C_0^{D-j}D_0^j\) for \(i<k_j\) or \(k_j+M-c_*D<i\le M\). This gives a basis by highest \(Z\)-degree. At the primes with \(\limsup v_q(U)/u>0\), instead use the lowest \(Z\)-degree, so \(k_j=0\) and the total exponent of the explicit powers of \(Z\) is preserved.
+
+The finite contributions from \(Z^i\) cancel \(Mu/2\) up to \(o_D(u)\) by (1). The other factors save at least \(D\mathcal L/2-O((1+D^2/M)u)-o_D(u)\) on average. Indeed the average of \(\lfloor j/d_R\rfloor\) is at least \(D/(2d_R)-1\), only \(O(D/M)\) of the entries are fillers, and fixed algebraic denominators cost \(O_D(1)\).
+
+In the chosen integral basis of the restricted space, divide the evaluation vector by \(Q\). By (10) this is a nonzero integer vector of norm at most \(\exp(O_D(u))\) for large \(U\). At each place order the full basis by decreasing absolute value at the input, and row-reduce the restricted space in this order. The reduced rows express independent linear forms on the integral coordinates, from a finite list for each \(D\). Before division, each value is bounded by a fixed multiple of its pivot value. The codimension thus costs at most
+\[
+             m_0\big((M+O(D))u+O_D(1)\big)
+\]
+in the total log product. Indeed at each place at most \(m_0\) pivot positions are missing. Explicit powers of \(U\) cost at most \(Mu\) in sum per deletion over the finite places and nothing at infinity. All other factors have nonzero values with log heights \(O(Du)+O_D(1)\), so the product formula bounds their loss. Division saves \(\log Q-\log[Q]_S\) per surviving row.
+
+By (9) the deletion cost per surviving row is at most \(DJu+O(u)+o_D(u)\). By (10) division saves at least \(2DJu-o_D(u)\). The resulting log product per row is at most
+\[
+       \frac D2\big(\log|L_1(a,b)L_2(a,b)|-\mathcal L-2Ju\big)
+                                          +O(u)+o_D(u).
+\]
+Here the constants in \(O(u)\) do not depend on \(D\). If (7) fails by a fixed positive multiple of \(u\), choose \(D\) sufficiently large and fixed, then take an infinite subsequence with the same basis and systems of forms. The product is exponentially small in \(u\). The Subspace Theorem puts infinitely many vectors in a proper rational subspace, contradicting Lemma~\ref{curve}. This proves Theorem~\ref{phase}.
+
+\section{All representations of a cofactor}
+
+We prove Theorem~\ref{cofactor}. For odd \(q\mid F\) write \(\nu_q,\nu'_q\) for the exponents in \(x+iy\) at \(\pi_q,\bar\pi_q\), respectively. Assign \(v_q(g)+\nu_q\) copies of \(\pi_q\) to \(\alpha\) and \(v_q(g)+\nu'_q\) to \(\beta\). The single prime above 2 may be assigned to either side. Use units so that
+\[
+             \alpha\beta=U+i,\qquad
+             \alpha\bar\beta=\zeta g(x+iy),\qquad \zeta\in\{1,-1,i,-i\}.
+ \tag{11}
+\]
+Indeed the valuations on each side agree. Both norms are at least \(g\), so (3) holds. Separate the finitely many unit choices.
+
+Use the unsigned fractions \(f_q=v_q(A)/e_q\) and put \(z_q=2f_q-1\). Then
+\[
+ \sum_q\mu_q|z_q|=T',\qquad
+ V=T'-\!\!\!\sum_{q,q':\,z_q z_{q'}>0}\!\!\!
+               \mu_q\mu_{q'}\min(|z_q|,|z_{q'}|).
+\]
+The first formula follows from \(|\nu_q-\nu'_q|=v_q(m/d_0^2)\) for odd \(q\) and \(|z_2|=1\). The second follows by expanding \(|z_q-z_{q'}|\). Put \(t_\pm=\sum\mu_q(\pm z_q)_+\), so \(t_++t_-=T'\). Since both arguments of the minimum are at most one,
+\[
+                 V\le T'-t_+^2-t_-^2\le T'-(T')^2/2.
+ \tag{12}
+\]
+In the special representation of Theorem~\ref{cofactor} one has \(d_0=1\), and all nonzero signs can be made the same by assigning the ramified factor accordingly. Thus \(V\le T-T^2\).
+
+Since \(\alpha\bar\beta=(U-i)\alpha^2/A\), a linear form \(L\) in the minimum, after absorbing the unit in (11), gives a form in the coordinates of \(\alpha^2\). This factors into two independent real algebraic linear forms in \(a,b\), since a nonzero combination of \(a^2-b^2\) and \(2ab\) has negative matrix determinant. The absolute value of this product divided by \(A\) is at most
+\[
+          O_L\left(\frac{|L(x,y)|}{\sqrt m}+\frac1U\right)
+\]
+where the form on \(x,y\) is the original one. By (5) the product divided by \(A\) is at least \(\exp(\mathcal L-Vu-o(u))\). Since \(V\le1/2\), the \(1/U\) term can be absorbed. Hence
+\[
+                \log W\ge \tfrac12\log m+\mathcal L-Vu-o(u).
+ \tag{13}
+\]
+
+To specify the finite forms, expand
+\[
+        \zeta^{-1}(Z-i)(C-iD')^2=\mathcal A(Z)+i\mathcal B(Z)
+\]
+in real and imaginary parts as polynomials with integral coefficients. At the input they equal \(Ag(x,y)\) as a pair. Factor \(\Xi\) into distinct algebraic linear forms and substitute \((\mathcal A,\mathcal B)\) into each of them. These quadratics in \(C,D'\) are pairwise coprime over \(\overline{\Q}(Z)\) and at \(Z=0\). Indeed the map is squaring in complex coordinates followed by an invertible linear map, so the two coordinates have no common projective zero. At each prime of \(S\setminus S_+\) these forms contribute at least half the valuation of \(\Xi(x,y)\) times the log prime, up to \(O(1)\). Lemma~\ref{curve} ensures eventual nonvanishing.
+
+At \(q\in S_+\) the binary form \(\Xi(\mathcal A(0),\mathcal B(0))\) has distinct linear factors. In isotropic coordinates the squaring map is \((V:W)\mapsto(V^2:W^2)\), ramified only at the two excluded directions. Multiplication by \(-i\zeta^{-1}\) preserves the pair of directions. Choose coordinates over a fixed number field so no factor is at infinity. For any fixed \(k\) the linear factors lift modulo \(Z^k\) to polynomial linear forms. Indeed each simple root can be extended one coefficient at a time by dividing the next error by its nonzero derivative at zero. Returning to the original coordinates gives a factorization modulo \(Z^k\) up to a polynomial scalar with nonzero constant term. At \(Z=U\) the error has valuation at least \(k v_q(U)-O_k(1)\). Take \(k\) large enough for this to exceed \(v_q(\Xi(x,y))=O(u)\). Since \(q\nmid Ag\), the lifted linear forms contribute at least the full valuation of \(\Xi(x,y)\) times \(\log q\), up to \(O_k(1)\).
+
+This gives \(\mathcal L\ge\log Z_S-O(1)\), also for constant \(\Xi\). Substitute (12) in (13) and use \((\log m)/2=T'u+\log d_0+o(1)\). Finally \(T-T'=2\log d_0/\log F\) and \(0\le T'\le T\le1\) give the second comparison in (2). The proof even retains \(t_+^2+t_-^2\) in place of \((T')^2/2\).
+
+\paragraph{Example at a single prime.}
+If \(p^2\parallel F,\ \log p/u\to3/4\) and \(\alpha=a+ib=\pi_p\), then only \(f_p=1/2\) is nonzero. We have \(V=\mu_p(1-\mu_p)\to3/16\). Hence (5) gives \(|ab|\ge U^{9/16-o(1)}\). These inequalities do not exclude an infinite sequence of such primes.
+
+\paragraph{Scope of verification.}
+The companion Lean file \texttt{GaussianAllocation.lean} proves the finite mean-difference identities, the imbalance bound, and the limiting exponent comparisons. The interpolation and Diophantine approximation arguments are written proofs.
+
+\begin{thebibliography}{2}
+\bibitem{Bilu} Y. F. Bilu, \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=5}{The many faces of the subspace theorem}, \emph{Ast\'erisque} \textbf{317} (2008), 1--38, Theorem 2.3.
+\bibitem{Jav} A. Javanpeykar, \href{https://www.math.u-bordeaux.fr/~ybilu/algant/documents/PhD_theses/Javanpeykar.pdf\#page=97}{Arakelov invariants of Belyi curves}, PhD thesis, Leiden University, 2013, Theorem 4.6.4.
+\end{thebibliography}
+\end{document}

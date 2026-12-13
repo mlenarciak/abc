@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Packing cross-polytopes and constructing large abc ratios},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} PACKING AND EXTREME ABC TRIPLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00M \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.012}\selectfont
+\heading{Packing cross-polytopes and\\constructing large \(abc\) ratios}
+\begin{abstract}
+Let \(\Delta_n\) denote the maximum density, taken as a supremum,
+of translative packings of the unit ball of \(\ell_1^n\).
+We obtain \(\limsup\Delta_n^{1/n}<0.694306\).
+The proof uses a distribution on the real line, several polynomial
+functions of a single coordinate, and the spherical code method.
+For our parameters the joint count of scalar monomials gives a smaller
+rank bound than separate counts on the spherical polynomial spaces.
+Bright's lattice construction then gives infinitely many primitive
+triples \(a+b=c\) with
+\(\log(c/\rad(abc))>6.7889\sqrt{\log c}/\log\log c\).
+We also obtain lower bounds for the optimal multiplier at every
+sufficiently small exponent increment.
+\end{abstract}
+
+\begingroup
+\newcommand{\pkRad}{\operatorname{rad}}
+\newcommand{\pkE}{\mathbb E}
+\newcommand{\pkR}{\mathbb R}
+\newcommand{\pkH}{\mathcal H}
+\newcommand{\pkL}{\mathcal L}
+\newcommand{\pkV}{\mathcal V}
+\newcommand{\pkA}{\mathcal A}
+\newcommand{\pkD}{\mathcal D}
+\newcommand{\pkB}{\mathcal B}
+
+\section{Results and comparison}\label{sch:packing}
+
+Let $\Delta_n$ be the supremal upper density of packings by
+\emph{translates} of the unit ball of $\ell_1^n$. We use upper
+density in expanding cubes, allowing the cube to be translated.
+Write $D=\limsup_{n\to\infty}\Delta_n^{1/n}$.
+All logarithms are natural.
+
+\begin{theorem}\label{sch:packing-main}
+The translative packing base satisfies
+\[
+               D\le 2\exp(-1-0.05799)<0.694306 .
+\]
+There are infinitely many positive coprime triples $a+b=c$
+satisfying
+\[
+       \log\frac{c}{\pkRad(abc)}
+          \  >\ 6.7889\,\frac{\sqrt{\log c}}{\log\log c}.
+\]
+\end{theorem}
+
+The arithmetic statement concerns the existence of triples with a
+large ratio $c/\pkRad(abc)$. It gives a lower bound on the size of
+exceptions to an inequality with exponent one.
+The packing argument concerns a common orientation of the bodies.
+Rotations of individual bodies would change the separation condition.
+
+For comparison, the Rankin estimate for the translative problem
+is recorded in
+\href{https://arxiv.org/pdf/1904.11462\#page=5}{A.~Sah,
+M.~Sawhney, D.~Stoner and Y.~Zhao, \emph{Exponential improvements
+for superball packing upper bounds}, Section 3.2, (3.1)}.
+The short-vector calculation of
+\href{https://arxiv.org/pdf/2301.11056\#page=4}{C.~Bright,
+\emph{A new lower bound in the $abc$ conjecture}, Corollary 2.4}
+uses Rankin's estimate and gives a constant of $6.563$ in \href{https://arxiv.org/pdf/2301.11056\#page=8}
+{Theorem 3.1}. We give the transfer in detail below, so that a
+strict bound for a limit superior suffices. The spherical rate
+in the proof is the Kabatiansky--Levenshtein rate, as in
+\href{https://arxiv.org/pdf/1212.5966\#page=5}{H.~Cohn and
+Y.~Zhao, \emph{Sphere packing bounds via spherical codes}, (2.6)}.
+We derive the particular polynomial inequality we need because
+the separation condition involves a weighted sum of inner products
+and an additional positive semidefinite kernel.
+
+
+The arithmetic argument uses a prime-number asymptotic and a packing
+estimate. It is independent of any proof of the upper bound in the
+\(abc\) conjecture. The final decimals follow from a finite rational
+calculation described in Section~\ref{pk:certificate}.
+
+\section{A first bound from the logistic distribution}\label{pk:logistic}
+Let $\psi(x)=\log(2\cosh x)$ and $F(x)=(1+e^{-2x})^{-1}$.
+The density is $F'(x)=2e^{-2\psi(x)}$. If $X$ has this law then
+$F(X)$ is uniform on $(0,1)$, and
+\[
+ \pkE\psi(X)=1,\qquad
+ h(X)=2-\log 2,\qquad
+ \pkE|X-X'|=2\int_{\pkR}F(t)(1-F(t))\,dt=1
+\]
+for an independent copy $X'$, where $h$ denotes differential entropy.
+Indeed, $\psi(F^{-1}(u))=-\tfrac12\log(u(1-u))$.
+For any law with finite first moment and distribution function $G$,
+two independent samples $Y,Y'$ satisfy
+\begin{equation}\label{sch:packing-logistic}
+   \pkE|Y-Y'|=2\pkE\psi(Y)-1-2\int_{\pkR}(F-G)^2 .
+\end{equation}
+To check this, $\pkE|x-X|=\psi(x)$ by differentiating in $x$
+and using equality at zero, or by integrating the two tails.
+Expand the expectations in terms of indicator functions of
+half-lines and use independence.
+
+If distinct words in $\pkR^n$ have $\ell_1$ distance at least $n$
+and satisfy $\sum_i\psi(x_i)\le (1-\epsilon)n$, then
+\eqref{sch:packing-logistic} applied to each coordinate of a
+uniform random word bounds the number of words by $1/(2\epsilon)$. Indeed the mean distance
+between two independent choices out of $M$ words is at least
+$n(1-1/M)$ and at most $n(1-2\epsilon)$.
+
+Here and below we use the elementary volume comparison that follows.
+Suppose a bounded measurable set \(S\subset\pkR^n\) holds at most
+\(M\) points of any code of minimum \(\ell_1\) distance \(n\).
+Then
+\begin{equation}\label{pk:vol}
+              \Delta_n\le \frac{M n^n}{n!\,|S|}.
+\end{equation}
+Indeed, use balls of radius \(n/2\) by scaling. Integrate the number
+of centers in \(t+S\) over a cube containing all translates
+meeting a large cube of centers. Each such center contributes
+\(|S|\) under the integral. The enlargement has bounded thickness
+for fixed \(S,n\), and the ratio of the two cube volumes tends
+to one. The ball volume is \(n^n/n!\). Enlarging once more by the
+ball radius handles the boundary of the packing.
+
+For any absolutely continuous \(X\) of finite entropy with integrable
+information \(-\log f_X(X)\), the weak law of large numbers provides
+sets of volume at least \(\exp(n(h(X)-o(1)))\) on which finitely many
+integrable empirical averages are within a fixed tolerance of their
+means. Indeed the product distribution gives these sets probability
+tending to one, and on a further such set the product density is at
+most \(\exp(-n(h(X)-o(1)))\), taking the information tolerance to
+zero slowly. Intersecting with sufficiently large finite cubes
+makes the sets bounded without affecting this estimate.
+
+\begin{prop}\label{pk:twoe}
+The logistic law alone gives \(D\le2/e\). Thus in the arithmetic
+estimate one can use every constant below \(4\sqrt e=6.59488\ldots\).
+\end{prop}
+\begin{proof}
+Apply this to \(X_t=tX\), with \(X\) logistic as above and
+\(0<t<1\). Since \(\psi\) is even and strictly increasing on the
+positive axis, \(\pkE\psi(X_t)<1\). Fix
+\(0<\epsilon<1-\pkE\psi(X_t)\). The preceding local bound and
+\eqref{pk:vol} give \(D\le2/(et)\), hence \(D\le 2/e\)
+as \(t\uparrow1\). For the second assertion use the lattice
+argument in Section~\ref{pk:abc} with \(2/e\) in place of the sharper base.
+\end{proof}
+
+\section{A positive polynomial on the sphere}\label{pk:poly}
+
+For \(0<r<1\) define
+\[
+ a(r)=\tfrac12\left((1-r^2)^{-1/2}-1\right),\qquad
+ \pkL(r)=(1+a(r))\log(1+a(r))-a(r)\log a(r).
+\]
+The following proof includes the recurrence because the degree,
+as well as the usual bound at one, matters for the rank estimate.
+A kernel is called positive semidefinite if every finite Gram
+matrix of its values is positive semidefinite.
+\begin{lem}\label{sch:packing-kl}
+For fixed $0<r<1$ and any $\zeta>0$, for all sufficiently large
+$n$ there is a real polynomial $K$ in the inner product $t$ of
+two unit vectors in $\pkR^n$ of degree at most $(a(r)+\zeta)n$ such that
+\[
+  K(t),\qquad (t-r)K(t),\qquad K(t)^2-1
+\]
+are positive semidefinite kernels on the sphere and
+\[
+                K(1)^2\le\exp\{n(\pkL(r)+\zeta)\}.
+\]
+\end{lem}
+
+\begin{proof}
+Use rotation-invariant probability measure on the sphere. Let
+$\pkV_j$ be the restrictions of polynomials of degree at most $j$,
+and take $\pkV_{-1}=0$. The orthogonal difference
+$\pkV_j\ominus\pkV_{j-1}$ has dimension
+\[
+       d_j=\binom{n+j-1}{j}-\binom{n+j-3}{j-2},
+\]
+with a negative lower index interpreted as zero. Indeed on the
+sphere reduce the last variable to degree at most one by the
+sphere equation. These reduced polynomials are independent, by
+using both possible signs of the last coordinate above the open
+unit ball of the first $n-1$ coordinates. Counting the monomials
+gives the formula.
+
+The reproducing kernel of this difference space, given by a sum
+of products of an orthonormal basis, is positive semidefinite and
+invariant under simultaneous rotations and reflections. Write
+it as $d_jP_j(t)$. To see that $P_j$ is a polynomial of degree at
+most $j$, fix the first argument at a pole and average the second
+over the latitude with last coordinate $t$. Odd monomials in
+the other variables integrate to zero and terms of even degree
+$2m$ contribute a multiple of $(1-t^2)^m$. The diagonal is
+constant and has integral $d_j$, so $P_j(1)=1$.
+For the law of $t$ at a fixed pole the $P_j$ are orthogonal,
+with squared norm $1/d_j$ by the reproducing property. Thus
+each has degree exactly $j$ and parity $j$, using the symmetry
+of this law.
+
+Put $Z_j=\sqrt{d_j}P_j$. In this orthonormal basis multiplication
+by $t$ is symmetric tridiagonal with zero diagonal and
+off-diagonal entries
+\begin{equation}\label{sch:packing-jacobi}
+      \alpha_j=
+      \sqrt{\frac{(j+1)(j+n-2)}{(2j+n-2)(2j+n)}}\qquad(j\ge0).
+\end{equation}
+For an explicit verification write
+$tP_j=A_jP_{j+1}+(1-A_j)P_{j-1}$, using orthogonality,
+parity and evaluation at one, with $A_0=1$.
+Symmetry gives $1-A_j=A_{j-1}d_{j-1}/d_j$ for $j\ge1$.
+Substitution yields $A_j=(j+n-2)/(2j+n-2)$, proving
+\eqref{sch:packing-jacobi}.
+
+Choose $a(r)<\alpha<a(r)+\zeta$ sufficiently close to $a(r)$.
+Put $m=\lfloor\alpha n\rfloor$ and $l=\lfloor\sqrt n\rfloor$.
+On the consecutive indices $m-l+1,\ldots,m$ take positive
+coefficients proportional to
+$\sin(\pi i/(l+1))$, $i=1,\ldots,l$, normalized so that
+$\sum_j q_j^2=1$. Put $q_j=0$ elsewhere and set
+$K(t)=\sum q_jZ_j(t)$. Its kernel is positive semidefinite.
+On the support of $q$ the coefficients of $tK$ are at least
+\[
+   2\cos\!\left(\frac{\pi}{l+1}\right)
+   \min_{m-l\le j\le m}\alpha_j\ \cdot q_j .
+\]
+This follows by adding the two neighboring sine coefficients,
+including their zero boundary values. The multiplier tends to
+$2\sqrt{\alpha(1+\alpha)}/(1+2\alpha)>r$. Outside the support
+all coefficients of $tK$ are nonnegative. It follows that
+$(t-r)K$ is positive semidefinite for large $n$.
+
+The squared kernel $K^2$ has integral one in either variable
+by orthonormality. Centering its Gram vectors with respect to the
+uniform measure therefore gives $K^2-1$ as another positive
+semidefinite kernel. Finally
+\[
+     K(1)^2\le\sum_{j=0}^m d_j\le\binom{n+m}{m},
+\]
+by Cauchy--Schwarz and the dimension of all polynomials of
+degree at most $m$. Stirling's formula bounds the logarithm per
+dimension by $(1+\alpha)\log(1+\alpha)-\alpha\log\alpha+o(1)$.
+Our choice of $\alpha$ proves the assertion.
+\end{proof}
+
+
+\section{Using the same scalar in every block}\label{pk:compression}
+
+Fix \(k\ge1\). Suppose positive weights \(r_d\), \(d\ge0\), satisfy
+\begin{equation}\label{pk:weights}
+  r_0=1,\quad r_{d+1}\le r_d,\quad r_{d+e}\ge r_dr_e,\quad
+  Z_*=\sum_{d\ge0}r_d<\infty .
+\end{equation}
+Let \(0<\rho_j<1\), \(a_j=a(\rho_j)\), and put
+\[
+                 R_*=\log Z_*-\sum_{j=1}^k a_j\log r_j .
+\]
+Each word \(x\) in a code has \(n\) real parameters \(z_i(x)\).
+Take fixed real polynomials \(Y_j\) of degree at most \(j\) and
+normalize the vector
+\[
+ v_j(x)=(Y_j(z_i(x)))_{i=1}^n,\qquad
+ u_j(x)=v_j(x)/\|v_j(x)\|_2 ,
+\]
+assuming these vectors are nonzero. Put
+\(t_j(x,y)=\langle u_j(x),u_j(y)\rangle\).
+
+\begin{lem}\label{pk:multi}
+Let \(B\) be a positive semidefinite kernel on the finite code
+with diagonal bounded uniformly. Suppose for fixed
+\(\epsilon>0,\lambda_j\ge0\) that
+\begin{equation}\label{pk:off}
+ \epsilon+B(x,y)+\sum_{j=1}^k\lambda_j(t_j(x,y)-\rho_j)
+ \le0\qquad(x\ne y).
+\end{equation}
+For fixed \(k\) and fixed parameters, the bound on code size \(M\)
+below is uniform in the code and in \(B\) for a fixed diagonal bound.
+In particular
+\(\limsup n^{-1}\log M\le R_*\).
+\end{lem}
+
+\begin{proof}
+Fix \(\zeta>0\). For each \(j\) use the polynomial of
+Lemma~\ref{sch:packing-kl} at \(\rho_j\), divided by its positive
+value at one, and call it \(K_j\). Write \(K=\prod_j K_j(t_j)\)
+for the entrywise product on the code. It has diagonal one. Let
+\(G\) be the left hand side of \eqref{pk:off} multiplied pointwise
+by \(K^2\). The sum of its entries is at most \(C M\), since the
+off-diagonal entries are nonpositive and the diagonal is bounded.
+
+The kernel \(G-\epsilon K^2\) is positive semidefinite.
+Indeed each term involving \(t_j-\rho_j\) is a product of the
+positive semidefinite kernel \((t_j-\rho_j)K_j(t_j)\), another
+copy of \(K_j(t_j)\), and the squares of the other factors.
+Schur multiplication also accounts for \(B K^2\).
+Consequently
+\begin{equation}\label{pk:rankbound}
+ CM\ge\epsilon\sum_{x,y}K(x,y)^2
+    \ge\epsilon\,\frac{M^2}{\operatorname{rank}K}.
+\end{equation}
+The last step is Cauchy--Schwarz on the nonzero eigenvalues,
+using \(\operatorname{tr}K=M\).
+
+It remains to bound the rank. Split each \(K_j\) into even and odd
+parts, giving at most \(2^k\) products. Consider one nonzero
+product. For its \(j\)-th factor let \(d_j\) be the largest degree
+present in that parity. Scale the rows and columns by the products
+of the corresponding \(\|v_j(x)\|^{d_j}\). This preserves rank.
+For a term of degree \(l\) the scaled expression in the row
+variables is a power \(l\) of a linear form in \(v_j(x)\) times
+\[
+           \Big(\sum_i Y_j(z_i(x))^2\Big)^{(d_j-l)/2}.
+\]
+It is a polynomial with exactly \(d_j\) coordinate factors \(Y_j\)
+in every expanded product before expanding the \(Y_j\)'s.
+
+A resulting monomial \(z_1^{\nu_1}\cdots z_n^{\nu_n}\) has
+\(\prod_i r_{\nu_i}\ge\prod_j r_j^{d_j}\). Indeed each factor of
+type \(j\) contributes degree at most \(j\) at one position, and
+\eqref{pk:weights} applies at each position separately.
+The weights over all monomials sum to \(Z_*^n\). Therefore the
+number of possible monomials is at most
+\(Z_*^n\prod_j r_j^{-d_j}\).
+Their evaluation vectors span the columns of the scaled product.
+Add the ranks over parities. Use \(r_j\le1\) and \(d_j\le (a_j+\zeta)n\).
+Substitution in \eqref{pk:rankbound}, followed by
+\(\zeta\downarrow0\), proves the lemma.
+\end{proof}
+
+Separately one can use \(\sum_j\pkL(\rho_j)\). Indeed the rank of
+each factor is bounded by the dimension of polynomials of the given
+degree on its sphere. Tensoring column bases gives the product bound.
+Equivalently the \(K^2-1\) conclusion in Lemma~\ref{sch:packing-kl}
+gives this bound by summing entries after Schur multiplication.
+Use the smaller of the two exponents. The joint count can save
+because all \(k\) entries at one position depend on the same number. For example, a degree-two monomial at that
+position can arise either from two linear factors or from one
+quadratic factor. The count above charges for it once.
+
+\section{Converting distance into a code}\label{pk:law}
+
+Let \(z\) have a positive continuous probability density \(f(z)\)
+on \([-1,1]\), with cumulative distribution \(F\).
+Take a positive continuous \(W\) on this interval, and define
+\(Q(0)=0\) and
+\[
+        Q'(z)=\frac{1}{(1-z^2)W(z)}, \qquad X=Q(z).
+\]
+The map \(Q\) takes the open interval onto the line. In particular
+\(X\) has finite first moment, and its information is integrable,
+since the singularities in \(Q\) and \(\log Q'\) at the endpoints
+are logarithmic. Write
+\[
+   h=\int_{-1}^1 f\log(Q'/f),\qquad
+   A=\int_{-1}^1 F(1-F)Q'.
+\]
+Thus \(h\) is the differential entropy of \(X\).
+
+Use polynomials \(Y_j\) of degree \(j\), centered for \(f\), obtained
+by orthogonalizing the derivatives in increasing order for the form
+\[
+ [Y,V]=\int_{-1}^1 Y'(z)V'(z)(1-z^2)W(z)\,dz .
+\]
+This form is positive definite modulo constants. Set
+\[
+ M_j=[Y_j,Y_j],\qquad
+ \lambda_j=\frac{\int_{-1}^1Y_j^2 f}{M_j},\qquad
+ C_*=2\left(A-\sum_{j=1}^k\rho_j\lambda_j\right).
+\]
+
+\begin{theorem}\label{pk:transfer}
+With these choices and weights satisfying \eqref{pk:weights},
+\[
+              D\le \exp\bigl(1-h+\log C_*+R_*\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Write \(G\) for the distribution function of \(X\).
+Embed \(x\in\pkR\) into the real Hilbert space \(L^2(\pkR,dt)\)
+by \(\Phi_x(t)={\bf1}_{x\le t}-G(t)\). Then
+\[
+  \|\Phi_x-\Phi_y\|^2=|x-y|,\qquad
+  \pkE\|\Phi_X\|^2=\int_\pkR G(1-G)=A .
+\]
+The functions \(e_j(Q(z))=Y_j'(z)/(Q'(z)\sqrt{M_j})\)
+are orthonormal. Their coordinates are
+\[
+     \langle\Phi_{Q(v)},e_j\rangle
+       =\frac{1}{\sqrt{M_j}}
+         \int_{-1}^1({\bf1}_{v\le z}-F(z))Y_j'(z)\,dz
+       =-\frac{Y_j(v)}{\sqrt{M_j}} .
+\]
+The last equality follows by integration by parts and centering.
+Thus the expected energies in these directions are \(\lambda_j\).
+Bessel's inequality gives \(\sum_j\lambda_j\le A\) and \(C_*>0\).
+
+Now replace \(Q\) by \(bQ\) for \(0<b<1/C_*\).
+The entropy becomes \(h+\log b\),
+and \(A,\lambda_j\) are multiplied by \(b\).
+For words from this law restrict to a bounded typical set where
+the squared norm of the concatenated embedding divided by \(n\)
+is within \(\eta\) of \(bA\), and the corresponding normalized
+energies \(\mathcal E_j(x)\) are within \(\eta\) of \(b\lambda_j\).
+Here \(\mathcal E_j(x)=b\sum_iY_j(z_i(x))^2/(nM_j)\),
+with \(x_i=bQ(z_i(x))\).
+Use the volume estimate from Section~\ref{pk:logistic}.
+
+Let a code in the set have minimum distance \(n\). Dividing inner
+products by \(n\), the part from the orthogonal complement gives a
+positive semidefinite kernel \(B\) with diagonal at most \(bA+\eta\).
+For different words, the distance identity gives
+\[
+ B(x,y)+\sum_j\sqrt{\mathcal E_j(x)\mathcal E_j(y)}\,t_j(x,y)
+                \le bA+\eta-\tfrac12 .
+\]
+Take \(\eta\) smaller than all \(b\lambda_j\).
+Replacing each geometric mean by \(b\lambda_j\) costs at most
+\(\eta\) per term. The right hand side after subtracting
+\(\sum b\lambda_j\rho_j\) is at most
+\(-(1-bC_*)/2+(k+1)\eta\).
+For small enough fixed \(\eta\) this gives \eqref{pk:off}
+with coefficients \(b\lambda_j\).
+By Lemma~\ref{pk:multi}, \eqref{pk:vol} and Stirling,
+\(\log D\le1-h-\log b+R_*\).
+Let \(b\) increase to \(1/C_*\).
+\end{proof}
+
+\section{A rational certificate}\label{pk:certificate}
+
+Write \(L_j\) for the Legendre polynomial with \(L_j(1)=1\).
+The reference choice \(2f=W=1\) gives the logistic law.
+We perturb it by even polynomials. Set
+\[
+  2f=1+d,\quad W=1+w,\qquad
+  d=10^{-6}\sum_{i=1}^4 D_i L_{2i},\quad
+  w=10^{-6}\sum_{i=1}^4 W_i L_{2i},
+\]
+\[
+ \begin{array}{c|rrrr}
+ i&1&2&3&4\\ \hline
+ D_i&182221&22553&4612&1392\\
+ W_i&99187&11612&2667&849
+ \end{array}
+\]
+Both perturbations have absolute value below \(1/4\).
+Indeed \(|L_j|\le1\) follows since the derivative of
+\((1-z^2)(L_j')^2+j(j+1)L_j^2\) is \(2z(L_j')^2\).
+Use \(k=16\), with parameters \(u_j\) specified by the following
+array, read across the rows.
+\[
+ \begin{array}{c|rrrr}
+  j &\multicolumn{4}{c}{10^7u_j}\\\hline
+  1\text{--}4&1435820&266810&105317&55104\\
+  5\text{--}8&33448&22277&15808&11750\\
+  9\text{--}12&9046&7161&5797&4781\\
+  13\text{--}16&4004&3399&2918&2526
+ \end{array}
+\]
+The following choices make the degree ratio rational as well.
+\[
+ \rho_j=\frac{2u_j}{1+u_j^2},\qquad
+ a_j=\frac{u_j^2}{1-u_j^2},\qquad
+ r_j=\frac{a_j}{1-\sum_{i=1}^{16}a_i}
+                   \quad (1\le j\le16).
+\]
+Set \(r_0=1\), \(r_{16q+s}=r_{16}^q r_s\) for \(0\le s<16\).
+Monotonicity and supermultiplicativity reduce to the sixteen
+successive comparisons and the \(16^2\) pairs of residues. We have
+\(Z_*=(1+\sum_{j=1}^{15}r_j)/(1-r_{16})\).
+
+Define \(\Gamma=h-(2-\log 2)-\log C_*-R_*\).
+The rational bounds used in Theorem~\ref{pk:transfer} are
+\[
+\begin{array}{lr}
+\toprule
+ h-(2-\log 2)&>0.0573650818\\
+ A&<0.5308055170\\
+ C_*&<0.8955240772\\
+ \sum_j\pkL(\rho_j)&>0.1101781570\\
+ R_*&<0.1097157445\\
+ \Gamma&>0.0579955084\\
+\bottomrule
+\end{array}
+\]
+We give the calculation rules to make these inequalities
+reproducible independently of the companion Python script
+\texttt{check\_polynomial\_packing.py}.
+
+\begin{enumerate}
+\item All polynomial integrals below are from \(-1\) to \(1\).
+Use \(L_0=1,L_1=z\) and
+\((j+1)L_{j+1}=(2j+1)zL_j-jL_{j-1}\).
+Odd powers integrate to zero and \(z^{2i}\) to \(2/(2i+1)\).
+One has
+\[
+ h-(2-\log 2)=
+   10^{-6}\sum_{i=1}^{4}\frac{2D_i}{2i(2i+1)}
+      -\int f\bigl(\log(1+d)+\log(1+w)\bigr).
+\]
+Indeed, for even \(j>0\),
+\(\int L_j\log(1-z^2)=-4/(j(j+1))\).
+Integrate the Legendre equation
+\(((1-z^2)L_j')'=-j(j+1)L_j\) by parts. The boundary
+term with the logarithm vanishes, and \(\int zL_j'=2\).
+Use degree 20 for each logarithm series, with absolute remainder
+at most \(v^{21}/(21(1-v))\), where \(v\) is the corresponding
+sum of absolute Legendre coefficients of the perturbation.
+\item The quotient \(p=F(1-F)/(1-z^2)\) is a nonnegative
+polynomial. Integrate \(p\sum_{j=0}^{16}(-w)^j\).
+The error in \(A\) is at most \(v^{17}\int p/(1-v)\) for
+\(v=10^{-6}\sum W_i\).
+\item Obtain \(Y_j\) by starting at \(z^j\), subtracting
+\(\sum_{i<j}[z^j,Y_i]Y_i/M_i\) and centering.
+All \(\lambda_j\) are rational. Use the resulting upper bound
+on \(A\) to bound \(C_*\) from above.
+\item For every remaining logarithm, reduce by powers of two to
+\(1\le u\le2\). Round \(u\) down to a multiple \(v\) of
+\(2^{-84}\), which changes the logarithm by at most \(2^{-84}\).
+For \(y=(v-1)/(v+1)\) use
+\(2\sum_{i=0}^{25}y^{2i+1}/(2i+1)\),
+with remainder at most \(2y^{53}/(1-y^2)\).
+Use the same bounds for \(\log 2\).
+\end{enumerate}
+
+It follows that \(\log D\le\log 2-1-\Gamma\), giving the
+first assertion of Theorem~\ref{sch:packing-main}.
+In particular the rational bound \(\Gamma>0.05799\)
+suffices for all our stated headline constants.
+
+\section{From the packing base to primitive triples}\label{pk:abc}
+
+We give a direct version of Bright's lattice argument.
+For a full-rank lattice $\Lambda$ in dimension $d$ with shortest
+nonzero $\ell_1$ length $\lambda$, balls of radius $\lambda/2$
+about its points form a translative packing. Consequently
+\begin{equation}\label{sch:packing-lattice}
+             \lambda\le
+                (d!\Delta_d)^{1/d}(\det\Lambda)^{1/d}.
+\end{equation}
+This shows why the relevant reciprocal constant in
+Bright's normalization is arbitrarily close to $e/D$.
+
+Let $p_1,\ldots,p_n$ be the first $n$ odd primes and set
+\[
+       m=\left\lceil
+            \frac{\sum_{i=1}^n\log p_i+2n}{\log 2}
+         \right\rceil .
+\]
+Take the kernel of the homomorphism
+$\mathbb Z^n\to(\mathbb Z/2^m\mathbb Z)^\times$ sending
+$(z_i)$ to $\prod p_i^{z_i}$. Its index is at most $2^{m-1}$.
+For $(z_i)$ in this kernel and $k\in\mathbb Z$ form the lattice
+in dimension $n+1$ of vectors
+\[
+       \left(z_1\log p_1,\ldots,z_n\log p_n,\
+                      \sum_i z_i\log p_i+k n^3\right).
+\]
+Its determinant is at most $2^{m-1}n^3\prod_i\log p_i$ by
+triangularity.
+
+The prime number theorem in the form $p_i\sim i\log i$ implies
+\[
+ \frac1n\sum_i\log p_i
+      =\log n+\log\log n-1+o(1),\qquad
+ \frac1n\sum_i\log\log p_i=\log\log n+o(1).
+\]
+Indeed use Stirling for $\sum\log i$ and note that
+$\log\log i=\log\log n+o(1)$ uniformly for
+$n/(\log n)^2\le i\le n$. Earlier terms contribute $o(1)$
+after division by $n$, omitting $i=1$ wherever needed.
+Thus the $(n+1)$-st root of the determinant is at most
+$(e+o(1))n(\log n)^2$. By \eqref{sch:packing-lattice}
+the shortest vector has length at most
+$(D+o(1))n^2(\log n)^2$.
+Its last integer $k$ is zero, since the norm dominates
+$|k|n^3$ by the triangle inequality.
+
+Write $\prod_i p_i^{z_i}=u/v$ in lowest terms. Unique
+factorization gives $u\ne v$ and the kernel condition gives
+$u\equiv v\bmod 2^m$. Take $b=\min(u,v)$, $c=\max(u,v)$,
+$a=c-b$. These are primitive triples and the lattice length
+is $\log u+\log v+|\log(u/v)|=2\log c$.
+Since $\pkRad(a)\le2a/2^m$ and $\pkRad(bc)\le\prod_i p_i$,
+\[
+  \log\frac{c}{\pkRad(abc)}\ge 2n-\log2,\qquad
+  2\log c\le (D+o(1))n^2(\log n)^2 .
+\]
+In particular $c\to\infty$.
+For any $D'>D$, the eventual monotonicity of $\sqrt t/\log t$
+and the second inequality imply
+\[
+       \frac{\sqrt{\log c}}{\log\log c}
+         \le \left(\frac12\sqrt{D'/2}+o(1)\right)n .
+\]
+Hence every constant strictly below $4\sqrt{2/D'}$ is
+admissible. The certified logarithmic inequalities allow a
+choice of $D'>D$ with $4\sqrt{2/D'}>6.7889$.
+This completes the proof of Theorem~\ref{sch:packing-main}.
+
+\clearpage
+\section{Uniform lower bounds for the optimal constants}\label{pk:uniform}
+
+For \(s>1\) and \(m>0\) put \(P=\rad(abc)\),
+\(K(s)=\sup c/P^s\) and \(s_m=\sup\log(c/m)/\log P\),
+over positive primitive triples. Lower bounds on the suprema
+follow from the construction alone. The same choice of \(n\)
+works at every sufficiently small increment without having to
+interpolate a sparse sequence of heights.
+
+\begin{cor}\label{pk:limits}
+One has
+\[
+ \begin{aligned}
+ \liminf_{u\downarrow0} u(\log(1/u))^2 \log K(1+u)&\ge e^{1.05799},\\
+ \liminf_{m\to\infty}
+    (\log m)(\log\log m)^2 (s_m-1)&\ge e^{1.05799}.
+ \end{aligned}
+\]
+In each case \(e^{1.05799}>2.88057\).
+\end{cor}
+
+\begin{proof}
+Put \(D_0=2\exp(-1.05799)\). The construction supplies for
+each sufficiently large \(n\) a triple with
+\(H=\log c\le (D_0/2+o(1))n^2(\log n)^2\)
+and \(E=\log(c/P)\ge2n-\log2\).
+In \(\log K(1+u)\ge (1+u)E-uH\) take
+\[
+             n=\left\lfloor\frac{2}{D_0u(\log(1/u))^2}\right\rfloor .
+\]
+Then \(\log n\sim\log(1/u)\) and the first lower bound is \(2/D_0\).
+For the second take \(n=\lceil\log m\rceil\).
+The numerator in
+\(s_m-1\ge(E-\log m)/(H-E)\) is at least \(n-O(1)\). The positive denominator is at most \(H\).
+This gives the same constant.
+\end{proof}
+\endgroup
+
+\paragraph{Scope and acknowledgment.}
+The rational certificate checks the numerical portion of the
+written proof. The asymptotic argument requires mathematical
+review. AI systems assisted with the mathematical work, verification
+and writing. We compare with the cited estimates and leave
+bibliographic priority open.
+
+\end{document}

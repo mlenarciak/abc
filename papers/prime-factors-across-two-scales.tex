@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Prime factors across two scales},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} PRIME FACTORS ACROSS TWO SCALES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 50 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Prime factors across two scales}
+
+\begin{abstract}
+Let $1+a/M$ and $1+b/D$ represent the same nonzero rational squareclass. When $\log D$ is small compared with $\log M$ and $a$ has small height, we bound the size of the numerator $b$ from below using the distribution of prime powers shared by $M$ and $D$. The area of a polygon of monomials gives the main term. A Wronskian in the slower variable controls the error. For convergents to $\sqrt m$ we can assign most of the logarithm of each numerator and denominator to a separate set of primes. For $mp^2=1+169\cdot29^{2n}$ we deduce estimates for $|A^2-mB^2|$ and a lower bound of order $\sqrt{n/(\sqrt n+\log m)}$ for the least number of signed powers of $29$ summing to $p$.
+\end{abstract}
+
+\section{The squareclass bound}
+
+For $M,D\in\Z_{\ge2}$ write $N=\log M$, $J=\log D$ and, for each prime $\ell$,
+\[
+ f_\ell=\frac{v_\ell(M)\log\ell}{N},\qquad
+ g_\ell=\frac{v_\ell(D)\log\ell}{J},\qquad
+ \Xi(M,D)=\sum_{\ell,k}\min(f_\ell g_k,g_\ell f_k).
+\]
+Here and below $\ell,k$ need run only over the primes dividing $MD$.
+Both vectors are probability distributions. In particular
+\[
+  \left(\sum_\ell\min(f_\ell,g_\ell)\right)^2\le\Xi(M,D)\le1
+\]
+by termwise comparison. All logarithms are natural. Use $h(u/v)=\log\max(|u|,|v|)$ for coprime integers $u,v$ with $v\ne0$.
+
+
+\begin{theorem}\label{main}
+Let $a\in\Q^\times$ and $b\in\Z\setminus\{0\}$. If $(1+a/M)/(1+b/D)$ is a nonzero rational square, then
+\begin{equation}\label{bound}
+       \frac{\log|b|}{J}
+        \ \ge\ \frac{\Xi(M,D)}2
+          - C\left(J^{-1/3}+\frac{J+h(a)}{N}\right)
+\end{equation}
+for an absolute constant $C$.
+\end{theorem}
+
+For example, take $M=q^n,D=q^j$ with $q\ge2$ fixed. If $j\to\infty$, $j=o(n)$ and $h(a)=o(n)$, the theorem gives $|b|\ge q^{(1/2-o(1))j}$.
+The same exponent holds for $D=d q^j$ with $\log d=o(j)$ since the two probability distributions then differ by $o(1)$ in the sum norm.
+
+\section{A polygon for common denominators}
+
+Let $\mathcal P$ be the set of nonnegative points lying coordinatewise below a point in the Minkowski sum of the segments joining $(0,f_\ell)$ to $(g_\ell,0)$. Thus one chooses one point per segment and sums the chosen points. This is a convex polygon in the unit square with $(0,1)$, $(1,0)$ and the origin among its points. Let $A$ be its area, and use $h_{\mathcal P}(s,t)=\max_{(u,v)\in\mathcal P}(su+tv)$. Then
+\begin{equation}\label{area}
+      \sum_\ell h_{\mathcal P}(f_\ell,g_\ell)
+                    =2-\Xi(M,D)=2A .
+\end{equation}
+Indeed, for nonnegative $s,t$ the support function equals $\sum_k\max(sg_k,tf_k)$. This gives the first equality by summing and using $\min+\max$.
+
+
+For the second equality trace the upper and right boundary from $(0,1)$ to $(1,0)$ using steps $(g_\ell,-f_\ell)$ in order of increasing $f_\ell/g_\ell$ with vertical steps last. The segment for $\ell$ attains the support function at $(f_\ell,g_\ell)$, since each earlier step has already moved to its maximizing endpoint and each later step starts there. The chain is monotone and has the full unit horizontal span. The triangle from the origin to this step has area $h_{\mathcal P}(f_\ell,g_\ell)/2$ by its determinant. These triangles partition the polygon up to their boundaries, proving \eqref{area} also for parallel steps.
+
+Put $L=N/J$. For $K\ge1$, consider all nonnegative integers $u,v$ with $(u,v/L)\in K\mathcal P$. The least common multiple of the integers $M^uD^v$ in this region has logarithm at most
+\begin{equation}\label{lcm}
+       KN\sum_\ell h_{\mathcal P}(f_\ell,g_\ell)=2AKN
+\end{equation}
+by bounding each valuation separately. We will also use $u+v/L\le2AK$ on this region, by summing $f_\ell u+g_\ell v/L\le K h_{\mathcal P}(f_\ell,g_\ell)$.
+
+\section{An auxiliary polynomial}
+
+Suppose there is no absolute constant in Theorem~\ref{main}. Choose a sequence for which
+\[
+ t=a/M,\qquad x=b/D,\qquad
+ \sigma=-\log|x|/J,\qquad
+ \epsilon=\sigma-A>0,\qquad
+ \frac{J^{-1/3}+(J+h(a))/N}{\epsilon}\longrightarrow0.
+\]
+This is possible since $\Xi/2=1-A$. In particular $1/2\le A<\sigma\le1$, $J,L\to\infty$ and $t,x$ both tend to zero.
+
+
+Take $K=\lceil C_0/\epsilon\rceil$ with $C_0$ a sufficiently large absolute constant. Then
+\begin{equation}\label{parameters}
+         K^3=o(J),\qquad K=o(L),\qquad K h(a)=o(N).
+\end{equation}
+Use the power series $S(T,X)=(1+T)^{1/2}(1+X)^{-1/2}$ with constant term one, taking the positive real branches at $(t,x)$. The number $S(t,x)$ is rational of denominator at most $\exp(N/2+o(N))$. In fact, for $a=a_1/a_2$ in lowest terms, the denominator of its square divides $|a_2| M |D+b|$.
+
+Choose an unknown polynomial
+\[
+             Q(T,X)=\sum_{(u,v/L)\in K\mathcal P} c_{uv} T^u X^v,
+\]
+with $u,v$ nonnegative integers. Require the coefficients of $QS$ at all indices satisfying
+\[
+             (u,v/L)\notin K\mathcal P,\qquad
+                  u+\sigma v/L\le 2AK+1
+\]
+to be zero. The number of unknowns and equations are respectively
+\[
+       B=A K^2 L+O(KL),\qquad
+       B'=\frac{(2AK+1)^2L}{2\sigma}-B+O(KL).
+\]
+Indeed the polygon lies inside the indicated triangle. Both counts follow by summing vertical slices of decreasing length. The difference between the sum of lengths and the area is bounded by the longest slice, $O(KL)$, and rounding contributes $O(K)$ more. All constants are absolute. Consequently
+\[
+             B-B'=\frac{2A}{\sigma}\epsilon K^2 L+O(KL)
+                      \gg \epsilon K^2 L
+\]
+for the chosen $C_0$.
+
+
+Every entry in the coefficient system has absolute value at most one, with a common denominator $\exp(O(KL))$. This follows from
+$4^i\binom{\pm1/2}{i}\in\Z$ and $\left|\binom{\pm1/2}{i}\right|\le 1$, using the central binomial coefficients for $-1/2$ and multiplication by $1+X$ for $1/2$. We can therefore choose $Q\ne0$ with integral coefficients bounded by $\exp(O(K^2 L))$. Indeed, clear the system to an integral matrix with entries bounded by $H_0=\exp(O(KL))$. For integral vectors with entries from $0$ to $H=\lceil\exp(C_1 K^2 L)\rceil$ there are at most $(1+2 B H H_0)^{B'}$ images. Since $(B-B')/B\gg 1/K$, this is less than $(H+1)^B$ for large absolute $C_1$. Subtract two such vectors with the same image.
+
+Let $P$ consist of the terms of $QS$ at $(u,v/L)\in K\mathcal P$. The coefficients of $P$ are bounded by $\exp(O(K^2 L))$ and have common denominator $\exp(O(KL))$. By construction the series
+\begin{equation}\label{error}
+                  E(T,X)=Q(T,X)S(T,X)-P(T,X)
+\end{equation}
+has no terms at $u+\sigma v/L\le 2AK+1$.
+
+\section{Vanishing derivatives}
+
+For $0\le r\le L/4$ an integer, write $M_r=X^r\partial_X^r/r!$.
+We claim that
+\begin{equation}\label{jets}
+                 (1+x)^r (M_r E)(t,x)=0 .
+\end{equation}
+The coefficients of $E$ are bounded by $\exp(O(K^2L))=\exp(o(N))$ by \eqref{parameters}. The operator $M_r$ multiplies the coefficient at $(u,v)$ by $\binom{v}{r}$, of absolute value at most $2^v$.
+
+
+Consequently the expression in \eqref{jets} has absolute value at most
+\[
+  \exp(o(N))\sum_{u+\sigma v/L>2AK+1}
+                   |t|^u(2|x|)^v
+                      \le \exp\bigl(-(2AK+1)N+o(N)\bigr).
+\]
+For the last inequality take $\delta=h(a)/N+2/J$ so that $\delta K=o(1)$ and $\delta J\ge2$.
+Then $|t|\le\exp(-(1-\delta)N)$ and $2|x|\le\exp(-(1-\delta)\sigma J)$.
+Extract $\exp(-(1-2\delta)(2AK+1)N)$ and sum two geometric series in the remaining factors.
+
+For the denominator, the product rule gives
+\[
+ (1+X)^r M_r(QS)=
+   S\sum_{k=0}^r\binom{-1/2}{k}
+      X^k(1+X)^{r-k} M_{r-k}Q .
+\]
+Thus $(1+X)^r M_r E$ is $S$ times a polynomial minus another polynomial. Both polynomials have a common coefficient denominator $\exp(O(KL))$. At $(t,x)$ the monomial denominators are cleared by the least common multiple of \eqref{lcm}, multiplied by $D^r |a_2|^{K}$ for the extra powers of $X$ and the denominator of $a$. Using the denominator of $S(t,x)$ and \eqref{parameters}, the rational in \eqref{jets} has denominator at most
+\[
+           \exp\bigl((2AK+3/4)N+o(N)\bigr).
+\]
+This proves \eqref{jets}. Since $x\ne0,-1$, the function $E(t,X)$ has a zero at $X=x$ of order at least $\lfloor L/4\rfloor+1$ unless identically zero.
+
+
+\section{The Wronskian in the slower variable}
+
+Write $Q=\sum_u T^u Q_u(X)$ and $P=\sum_u T^u P_u(X)$. With $t$ fixed, $E(t,X)$ lies in the constant linear span of the at most $2K+2$ analytic functions
+\[
+             P_u(X),\qquad (1+X)^{-1/2} Q_u(X).
+\]
+Choose a maximal independent subset over $\mathbb C$, say $f_1,\ldots,f_b$ with $1\le b\le 2K+2$, using $b$ locally for the dimension. Its Wronskian
+\[
+         W(X)=\det(f_i^{(r)}(X))_{0\le r<b,\ 1\le i\le b}
+\]
+is not identically zero. Indeed division of all functions by $f_1$ divides the determinant by $f_1^b$ by the product rule. Expand along the first column and apply induction to the derivatives of the ratios, which are still independent since a function with zero derivative on a connected open disk is constant. One may work on a smaller disk where $f_1\ne0$.
+
+Multiply each column from $Q_u$ by $(1+X)^{b-1+1/2}$. After clearing constant denominators the resulting determinant is a nonzero polynomial $W_*\in\Z[X]$ with coefficients of size $\exp(O(K^3 L))$. Indeed the cleared entries are polynomials of degree $O(KL)$ with coefficient sum norms bounded by
+\[
+             \exp\bigl(O(K^2 L+K\log(2KL))\bigr).
+\]
+Taking $O(K)$ derivatives of the polynomials contributes at most $(O(KL))^{O(K)}$ to the norm, and the same type of bound suffices for the falling factorials from $(1+X)^{-1/2}$, the remaining binomial factors and their denominators. A common denominator $\exp(O(KL))$ also clears the original coefficients. Expand the determinant of size $O(K)$ for the asserted bound.
+
+
+The reduced denominator $b_x$ of $x$ is at least $|x|^{-1}\ge\exp(J/2)$. If $x=a_x/b_x$ is a root of $W_*$ of multiplicity $e$, then $(b_xX-a_x)^e$ divides $W_*$ in $\Z[X]$ by Gauss's lemma. Therefore $b_x^e$ divides its leading coefficient and
+\[
+                  \ord_x W=\ord_x W_*=O(K^3 L/J)=o(L).
+\]
+If $E(t,X)$ were not identically zero, replace a column in $W$ by the column of its successive derivatives, choosing the replaced column with nonzero coefficient in the representation of $E(t,X)$. This multiplies $W$ by a nonzero constant. The new column vanishes to order at least $\lfloor L/4\rfloor+1-(b-1)$ at $x$, a contradiction since $b=O(K)=o(L)$.
+
+Thus $P(t,X)=Q(t,X) S(t,X)$ identically in $X$. But $Q(t,X)$ is nonzero as a polynomial. Some coefficient of $Q$ in $X$ is a nonzero integral polynomial in $T$ with coefficients bounded by $\exp(O(K^2 L))$. A nonzero rational root of this polynomial must have reduced denominator at most $\exp(O(K^2 L))=\exp(o(N))$, whereas that of $t$ is at least $|t|^{-1}=\exp(N+o(N))$. Squaring the identity now gives
+\[
+                  (1+X) P(t,X)^2=(1+t)Q(t,X)^2 ,
+\]
+which has incompatible vanishing orders at $X=-1$. This proves Theorem~\ref{main}. \qed
+
+\section{Applications to Pell equations}
+
+For each positive integer $D>1$ let $\mu_D$ denote the probability vector $(v_\ell(D)\log \ell/\log D)_\ell$. Use $\|\cdot\|_1$ for the sum norm.
+
+
+\begin{cor}\label{overlap}
+Let $m,A,B,A',B'$ be positive integers, allowed to vary. Suppose $A\to\infty$, $\log A=o(\log A')$, and the nonzero integers
+\[
+           b=mB^2-A^2,\qquad a=m(B')^2-(A')^2
+\]
+satisfy $\log |b|=o(\log A)$ and $\log |a|=o(\log A')$.
+Then for every choice $D\in\{A^2,mB^2\}$, $M\in\{(A')^2,m(B')^2\}$ one has
+\[
+              \sum_\ell\min(\mu_D(\ell),\mu_M(\ell))=o(1),
+              \qquad \|\mu_D-\mu_M\|_1=2-o(1).
+\]
+\end{cor}
+\begin{proof}
+For these choices $1\pm b/D$ and $1\pm a/M$, with signs chosen accordingly, all have rational squareclass $m$. Also $\log D\sim2\log A$ and $\log M\sim2\log A'$. Apply \eqref{bound} and the lower bound for $\Xi$.
+\end{proof}
+
+\subsection{Disjoint sets of primes for selected convergents}
+
+\begin{cor}
+Fix $0<\delta<1$. Suppose $m\ge2$ is nonsquare, $H>0$ and $H/\log(2m)\to\infty$.
+One can select $\gg_\delta \log(H/\log(2m))$ convergents $A_i/B_i$ of $\sqrt m$ with $\log A_i\le H$, and pairwise disjoint sets of primes, one for each of the $2s$ integers $A_i,B_i$ where $s$ is the number selected, such that in every integer the assigned primes account for at least $1-\delta$ of its logarithm.
+The logarithms $\log A_i$ lie within $O(\log(2m))$ of successive terms of a geometric progression of ratio depending only on $\delta$.
+\end{cor}
+
+\begin{proof}
+Put $h=\log(2m)$, and choose a large fixed $R>1$ depending on $\delta$.
+Take
+\[
+           s=\left\lfloor\frac{\log(H/h)}{3\log R}\right\rfloor,
+          \qquad J_i=\sqrt{Hh}\,R^i,\quad 0\le i<s.
+\]
+There are convergents with $\log A_i=J_i+O(h)$, $A_i\sim B_i\sqrt m$ and $|A_i^2-mB_i^2|\le 3\sqrt m$. Indeed the convergent inequality $|A_i-B_i\sqrt m|\le1/B_i$ gives the norm bound. The same inequality with the next denominator on the right, $|A_i-B_i\sqrt m|\le 1/B_{\rm next}$, and the nonzero integral norm, bound the next denominator by $3\sqrt m\,B_i$. Thus consecutive logarithms have gaps $O(h)$. The largest prescribed logarithm is $o(H)$.
+
+Take $i<j$. The argument of Corollary~\ref{overlap}, now using the error term, bounds the overlap $\sum_\ell\min(\mu_D(\ell),\mu_M(\ell))$ by
+\[
+             O\left(R^{-(j-i)/2}+
+                        \sqrt{h/J_i}+J_i^{-1/6}\right)
+\]
+for either choice $D=A_i^2,mB_i^2$ and $M=A_j^2,mB_j^2$.
+The $\mu$ vectors for $A_i^2$ and $A_i$ coincide, and replacing $mB_i^2$ by $B_i$ changes the vector by $O(h/J_i)$ in sum norm. The analogous conclusions hold at $j$.
+The two vectors at a common index have disjoint support by coprimality.
+
+Assign each prime in the union of the supports to an integer whose vector has largest entry there. The lost mass in each vector is bounded by the sum of its overlaps with all other vectors. This sum is
+\[
+        O\left(\frac1{\sqrt R-1}
+           +s\sqrt{h/J_0}+s J_0^{-1/6}\right).
+\]
+Choose $R$ large and then let $H/h$ tend to infinity. The sum is below $\delta$, which gives the claim.
+\end{proof}
+
+\subsection{A bound at the prime 29}
+
+\begin{cor}\label{pell}
+Suppose $U=13\cdot29^n$ and $m,p$ are positive integers satisfying $mp^2=1+U^2$, with $n\ge1$. For any positive integers $A,B$ put $H=\log(2+A+B\sqrt m)$. Then
+\begin{equation}\label{norm}
+          \log |mB^2-A^2|
+           \ \ge\ v_{29}(AB)\log 29
+                 - C'\left(H^{2/3}+\frac{H^2}{n}\right)
+\end{equation}
+for an absolute constant $C'$.
+\end{cor}
+
+
+\begin{proof}
+The difference is nonzero since $U^2+1$ is strictly between consecutive squares. Remove the common power of $29$ from $A,B$. This subtracts the same quantity from the two main terms and only decreases the error bound. If $29\nmid AB$ the result follows from integrality. Otherwise take $D=A^2$ if $29\mid A$, and $D=mB^2$ if $29\mid B$. In either case $D>1$ and $v_{29}(D)=2v_{29}(AB)$ since $29\nmid m$. Put $M=U^2$. The two squareclasses agree as in Corollary~\ref{overlap}, with $a=1$. The diagonal term of $\Xi$ at $\ell=k=29$ gives
+\[
+  \frac{\Xi J}{2}
+    \ge\left(1-\frac{2\log13}{N}\right)
+                 v_{29}(AB)\log 29 .
+\]
+Apply \eqref{bound}, using $J\le 2H$, $N\asymp n$ and $v_{29}(AB)\log29\le2H$.
+\end{proof}
+
+In particular suppose $R=c\,29^j$ with $c>0$ rational, $h(c)=o(j)$, $j\to\infty$ and $j=o(n)$. Then uniformly over $B\in\Z_{>0}$ one has
+\[
+               |B\sqrt m-R|\ge R^{-o(1)} .
+\]
+Indeed assume the difference has absolute value less than one, clear the denominator of $c$ in $R$ and $B$, and apply \eqref{norm}. The logarithm of the absolute norm after clearing denominators is at least $j\log29-o(j)$. Removing the denominators and dividing by $B\sqrt m+R$ gives the claim.
+
+\section{Signed digits}
+
+Let $w_{29}(p)$ be the minimum number of terms $\pm29^e$, $e$ a nonnegative integer, summing to $p$, with repetitions allowed.
+
+
+\begin{cor}\label{digits}
+In the notation of Corollary~\ref{pell},
+\[
+                   w_{29}(p)\gg
+                    \sqrt{\frac{n}{\sqrt n+\log m}}
+\]
+with an absolute constant.
+\end{cor}
+\begin{proof}
+If this fails, take a sequence on which the ratio of the two sides tends to zero. Set $Z=\sqrt n+\log m$ and $Y=\sqrt{nZ}$. Necessarily $Z=o(n)$, $n\to\infty$ and $Z=o(Y)$. Let $j$ be any integer in $[Y,2Y]$ and let $B$ be the nearest integer to $p/29^{n-j}$. With $A=13\cdot29^j$ we have
+\[
+             \frac p{29^{n-j}}=\frac A{\sqrt m}\sqrt{1+U^{-2}}.
+\]
+Thus $A/\sqrt m\to\infty$, $B>0$, $B\sqrt m\sim A$ and $H=O(j)$ in \eqref{norm}, uniformly throughout the interval. Since
+\[
+               j^{2/3}\ll (nZ)^{1/3}\le Z,\qquad
+                  j^2/n\ll Z,
+\]
+we get $|mB^2-A^2|\ge A\exp(-O(Z))$. Dividing by $\sqrt m(B\sqrt m+A)$ shows $|B-A/\sqrt m|\ge\exp(-O(Z))$. The difference between $A/\sqrt m$ and $p/29^{n-j}$ is $O(A/U^2)=\exp(-\Omega(n))$. Hence some absolute $C''$ gives
+\[
+                    \left|B-\frac p{29^{n-j}}\right|
+                            \ge\exp(-C''Z).
+\]
+
+
+Take a minimal signed expansion, with $w=w_{29}(p)\le n$ by our contradiction assumption. For an integer $G=\lceil C''' Z\rceil$ with sufficiently large absolute $C'''$, each interval
+\[
+                        [n-j-G,n-j)
+\]
+must contain an exponent of this expansion. Otherwise dividing by $29^{n-j}$ leaves an integer plus an error of absolute value at most $w29^{-G}$, which contradicts the preceding bound since $\log n=o(Z)$. Choosing $\gg Y/G$ values of $j$ spaced by $G$ gives disjoint intervals, forcing $w\gg Y/Z=\sqrt{n/Z}$, the desired contradiction.
+\end{proof}
+These results restrict prime powers in separated solutions and the expansion of a square divisor. They leave open whether the cofactor $m$ itself must grow as a positive power of $29^n$.
+
+\section{Fixed higher powers}
+
+The same proof works for a fixed integer $k\ge2$.
+If $(1+a/M)/(1+b/D)$ is a nonzero rational $k$th power, then
+\[
+           \frac{\log |b|}J\ \ge\
+           1-\frac{2-\Xi(M,D)}k
+             -C_k\left(J^{-1/3}+\frac{J+h(a)}{N}\right)
+\]
+for a constant depending only on $k$.
+
+Here are the changes in the proof. Use $\sigma=-\log|x|/J$ as before,
+$\epsilon=\sigma-2A/k>0$, so $1/k\le \sigma\le1$.
+Set $S(T,X)=(1+T)^{1/k}(1+X)^{-1/k}$, taking the positive root near the origin. Replace $QS$ by
+\[
+                     \sum_{i=1}^{k-1}Q_i S^i
+\]
+with each $Q_i$ supported on the same polygon. The number of unknowns is now $(k-1)B$, and its excess over the number of equations is
+\[
+               \frac{kA}{\sigma}\epsilon K^2 L +O_k(KL).
+\]
+The coefficient and denominator bounds apply to each power. Indeed
+$|\binom{\pm i/k}{j}|\le1$ and $k^{2j}\binom{\pm i/k}{j}$ is integral. At a prime $\ell\nmid k$ one may approximate $\pm i/k$ by positive integers modulo arbitrarily large powers of $\ell$ and apply the binomial polynomial. At a prime $\ell\mid k$ the denominator valuation is bounded by $jv_\ell(k)+v_\ell(j!)\le2jv_\ell(k)$.
+
+Take $r\le L/(2k)$ and use $\delta=h(a)/N+k/J$ in estimating the tail.
+All $S(t,x)^i$ have common denominator at most $\exp((k-1)N/k+o(N))$ by taking the $(k-1)$st power of the denominator of $S(t,x)$. The total denominator exponent in the derivative argument is therefore at most
+\[
+                 \left(2AK+1-\frac1{2k}\right) N+o(N).
+\]
+The Wronskian uses at most $k(K+1)$ columns, with each column from $Q_i$ multiplied by $(1+X)^{b-1+i/k}$ if the chosen independent subset has size $b$. The same bounds hold with constants depending on $k$.
+
+Finally at least one $Q_i(t,X)$ remains nonzero by the rational root argument. An identity in $X$ would give a nontrivial dependence of $1,S(t,X),\ldots,S(t,X)^{k-1}$ over $\mathbb C(X)$. These powers are independent since the reciprocal of $S(t,X)$ satisfies the Eisenstein polynomial $Z^k-(1+X)/(1+t)$ at $X=-1$. This proves the claimed extension.
+
+\paragraph{Verification.}
+\texttt{TwoScalePolygon.lean} proves the finite support identities,
+the overlap inequality and the leading dimension comparison.
+The accompanying Python script checks finite profiles, areas,
+denominators and binomial coefficients. The approximation theorem
+and its consequences are written proofs.
+
+\end{document}

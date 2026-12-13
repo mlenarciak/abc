@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The prime above 29 and primitive norms in a Pell family},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} PRIMITIVE NORMS AND CLASS ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 03 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{The prime above 29 and primitive norms\\[3pt] in a Pell family}
+
+\begin{abstract}
+Let \(U=13\cdot29^n\) and \(g^2m=U^2+1\). We bound the order of the class of a prime over 29 in \(\Z[\sqrt m]\) and the part of a primitive norm that lies outside 13 and 29. A relation with the ramified prime over 2 turns the two split valuations and the real imbalance into a simultaneous approximation problem. Its exact solution needs only 23 positive multipliers. At \(\log g/\log U\to3/4\) this gives a lower bound of order \(n^2\) for the class order, with an explicit coefficient.
+\end{abstract}
+
+\section{Statements}
+
+Let \(n\ge1\) and
+\[
+ U=13\cdot29^n,\qquad U^2+1=g^2m,\qquad g,m\in\mathbf Z_{>0}.
+\]
+The square divisor is arbitrary. Put
+\[
+ \mathcal O=\Z[\sqrt m],\quad T=g\sqrt m,\quad \varepsilon=U+T,\quad
+ R=\log\varepsilon,\quad u=\log U,\quad
+ M_0=\tfrac12\log(m/2).
+\]
+Here \(m\) is nonsquare, \(g\) is odd, \(m\equiv2\bmod 8\), and \(13\cdot29\) is coprime to \(mg\). Use ordinary invertible ideal classes of \(\mathcal O\). For \(q=13,29\) write
+\[
+ \mathfrak p_q=(q,T-1),\qquad h_q=\ord [\mathfrak p_q].
+\]
+The order need not be maximal.
+
+For \(\beta=r+s\sqrt m\) with coprime integers \(r,s\), let \(A=|\mathrm N\beta|\) and put
+\[
+ \begin{gathered}
+ E=v_{\mathfrak p_{29}}(\beta)-v_{\bar{\mathfrak p}_{29}}(\beta),\qquad
+ F=v_{\mathfrak p_{13}}(\beta)-v_{\bar{\mathfrak p}_{13}}(\beta),\qquad
+ \\
+ B=\frac{A}{29^{|E|}13^{|F|}},\qquad W=\log B+|F-E/n|\log13 .
+\end{gathered}
+\]
+Thus \(B\) is the entire part of the norm away from 13 and 29. Define
+\[
+ C=\frac R{80}-2\max(0,R/4-M_0).
+\]
+
+\begin{theorem} If \(E\ne nF\), then
+\[
+       W\ \ge\ \max\left(C,\frac{19M_0^3}{27Ru}\right).
+       \tag{1}
+\]
+In particular, for \(0<e=v_{29}(A)<n\), the same lower bound holds for \(\log(A/29^e)+(e/n)\log13\). We also have
+\[
+ h_{29}\ \ge\ \max\left(\frac{nC}{\log13},
+             \frac{19M_0^3}{27R\log13\log29}\right).
+       \tag{2}
+\]
+\end{theorem}
+
+The constants involving \(C\) use elementary estimates and a finite covering. The cubic terms use the optimal lattice packing density of the regular octahedron. Replacing \(19/27\) by \(2/3\) only needs disjoint interiors. The estimates hold without assuming that \(\varepsilon\) is fundamental.
+
+\begin{cor}
+Suppose \(\log g/u\to3/4\) as \(n\to\infty\). For any primitive norm \(1<A<m\) divisible by 29,
+\[
+ \frac A{29^{v_{29}(A)}}\ge U^{1/80-o(1)},\qquad
+ h_{29}\ge \left(\frac{\log29}{80\log13}-o(1)\right)n^2.
+ \tag{3}
+\]
+The class estimate holds independently of the choice or existence of such a norm.
+\end{cor}
+\begin{proof}
+We have \(M_0/R\to1/4\) and \(R/u\to1\), hence \(C/u\to1/80\). Since \(m=U^{1/2+o(1)}\), we have \(v_{29}(A)<n\) eventually. The term \((e/n)\log13\) is bounded.
+\end{proof}
+
+A motivation is the question of finiteness of primes \(p\) satisfying \(p^2\mid 1+169\cdot29^{2n}\), \(p^4\ge29^{3n}\) and \(n\equiv227\bmod256\). The choice \(g=p\) gives \(m\le170\cdot29^{n/2}\). The corollary tests sequences at the boundary of this size constraint. It does not show that they are finite.
+
+\section{A relation with a factor of 2}
+
+At \(q=13,29\), the roots of \(T^2=1+U^2\) congruent to \(1,-1\bmod q\) lift to \(\mathbf Z_q\) and differ by a unit. Evaluation identifies \(\mathcal O\otimes\mathbf Z_q\) with \(\mathbf Z_q\times\mathbf Z_q\), since \(g\) is a \(q\)-unit. In particular these primes are invertible, and the minimum of the two valuations equals the minimum valuation of the two coefficients in the integral basis \(1,\sqrt m\) of the order. For primitive \(\beta\) this minimum is zero, proving the description of \(B\).
+
+Write \(\mathfrak p_2=(2,\sqrt m)\), of norm two and square \((2)\). The element
+\[
+       \rho=U-1+T,\qquad \mathrm N\rho=-2U,\qquad
+       \rho^2=2\varepsilon(T-1)
+\]
+satisfies
+\[
+       (\rho)=\mathfrak p_2\mathfrak p_{13}\mathfrak p_{29}^{\,n}.
+       \tag{4}
+\]
+Indeed \(T-1\) has valuation \(2v_q(U)\) on the first branch and zero on the second, and \(\rho\in\mathfrak p_2\). The norms agree. Thus \(\rho\) gives the step \((1,n)\) in the two split valuations at a cost of at most one factor of 2, however many times we take that step.
+
+When \(5\mid m\), in particular when \(g=p\) in the motivating question, \([\mathfrak p_2]\) is outside the cyclic subgroup generated by \([\mathfrak p_{29}]\). Otherwise an integral principal ideal \(\mathfrak p_2\mathfrak p_{29}^j\), \(j\ge0\), gives a norm \(\pm2\cdot29^j\), a nonsquare modulo 5. All norms are squares modulo 5 in this case. The subgroup generated by the two split classes then has order \(2h_{29}\), and
+\[
+          h_{13}=\lcm(2,h_{29}/\gcd(n,h_{29})).
+\]
+In every case \(h_{29}\) is even, since odd norms are \(1\) or \(7\bmod 8\) whereas \(\pm29^j\) for odd \(j\) is \(5\) or \(3\bmod 8\).
+
+\section{Clearing denominators}
+
+Write \(z(\alpha)=\tfrac12\log|\alpha/\bar\alpha|\), \(z=z(\beta)\), and \(G=\log(U/(T+1))\). We have \(u+|G|=\log(T+1)\le R\), \(z(\varepsilon)=R\), and
+\[
+           z(\rho)=(R+G)/2
+\]
+by squaring \(\rho\) and using \((T-1)(T+1)=U^2\).
+
+Let \(d\ge1,\ j,k\in\Z\). Use \(\rho^{[k]}=\rho^k\) for \(k\ge0\), and \(\rho^{[k]}=\bar\rho^{-k}\) for \(k<0\). In
+\[
+                    \beta^d\varepsilon^j\rho^{[k]}
+\]
+divide out \(2^{\lfloor |k|/2\rfloor}\), allowed by (4), and the powers of 13 and 29 given by the minimum of the two respective valuations. By the local description the result is in \(\mathcal O\). Its absolute norm and logarithmic imbalance are
+\[
+  2^{|k|\bmod2} B^d\,13^{|dF+k|}29^{|dE+nk|},
+  \qquad dz+jR+k(R+G)/2.
+\]
+At least one split difference is nonzero by \(E\ne nF\). Thus the element is irrational and its largest absolute conjugate is at least \(\sqrt m\) by taking the difference of the two conjugates. Taking logarithms gives
+\[
+ M_0\le \frac{d\log B}{2}
+    +\frac{|dF+k|}{2}\log13+\frac{|dE+nk|}{2}\log29
+    +|dz+jR+k(R+G)/2| .
+    \tag{5}
+\]
+With \(y=E/(2n)\), splitting off \(d(F-E/n)\) in the first absolute value yields
+\[
+ M_0\le \frac{dW}{2}
+    +|dz+jR+k(R+G)/2|+u|dy+k/2| .
+    \tag{6}
+\]
+
+The restriction matters. For \(\beta=\rho\) one has \(E=n,\ F=1,\ B=2\). The right side in (1) is unbounded on \(g=1,\ n\to\infty\), while \(W=\log2\). In fact (6) with \(d=1,j=0,k=-1\) would give \(M_0\le(\log2)/2\).
+
+\section{A sharp covering of the square}
+
+Write \(\|a\|\) for distance to the nearest integer and set
+\[
+                  \mathcal D=\{1,2,\ldots,21,27,29\}.
+\]
+\begin{lem}
+For every \(X,Y\in\mathbf R\), some \(d\in\mathcal D\) satisfies
+\[
+           160\max(\|dX\|,\|dY\|)+d\le40 .
+           \tag{7}
+\]
+Every set of positive integers that works for all \(X,Y\) contains \(\mathcal D\). At \((X,Y)=(39/160,47/480)\) the reverse inequality holds for every positive integer \(d\).
+\end{lem}
+
+\begin{proof}
+Fold each coordinate into \([0,1/2]\) by integral translations and sign changes. For \(d\in\mathcal D\) and \(0\le i\le\lfloor d/2\rfloor\) take the closed interval
+\[
+ I_{d,i}=\left[(i-1/4)/d+1/160,\ (i+1/4)/d-1/160\right].
+\]
+The 250 distinct endpoints in the half-interval, including 0 and \(1/2\), divide it into 249 closed subintervals. For each subinterval retain the set of \(d\) such that some \(I_{d,i}\) contains it. Every two retained sets intersect, so their subintervals have a common multiplier. Here is the full finite check in Python with rational arithmetic.
+
+{\small\begin{verbatim}
+from fractions import Fraction as Q
+D = list(range(1,22)) + [27,29]
+a, h = Q(1,4), Q(1,160)
+I = [((i-a)/d+h, (i+a)/d-h, d)
+     for d in D for i in range(d//2+1)]
+E = sorted({0, 2*a} | {z for l,r,d in I for z in (l,r)
+                       if 0 < z < 2*a})
+S = [{d for l,r,d in I if l <= x and y <= r}
+     for x,y in zip(E,E[1:])]
+assert len(S) == 249 and all(s & t for s in S for t in S)
+\end{verbatim}}
+
+To see necessity, restrict \((X,Y)\) to the grid with denominator 273. Every \(d\in\mathcal D\) occurs as the unique solution at some grid point. A multiplier above 40 can never satisfy (7). For the final assertion use the grid with denominator 480. The check continues as follows.
+
+{\small\begin{verbatim}
+def cost(m,x,y,d):
+    return 160*max(min(d*t % m,-d*t % m) for t in (x,y))+d*m
+only = set()
+for x in range(137):
+    for y in range(x,137):
+        A = [d for d in range(1,41) if cost(273,x,y,d)<=40*273]
+        if len(A)==1:
+            only.add(A[0])
+assert only == set(D)
+assert min(cost(480,117,47,d) for d in range(1,41)) == 40*480
+\end{verbatim}}
+\end{proof}
+
+\paragraph{Application.} Let \(x=(z-yG)/R\). In (6) the last two terms are at most
+\[
+\begin{aligned}
+ &R(|dx+j+k/2|+|dy+k/2|)\\
+ &\quad=R\max\big(|d(x+y)+j+k|,\ |d(x-y)+j|\big).
+\end{aligned}
+\]
+Here we used \(u+|G|\le R\), then the identity \(|a|+|b|=\max(|a+b|,|a-b|)\). The integers \(j+k,j\) are independently selectable. Apply (7) to \(x+y,x-y\). We obtain
+\[
+ M_0\le dW/2+(40-d)R/160,\qquad
+ W\ge R/80+2(M_0-R/4)/d\ge C .
+\]
+The inequality for \(A/29^e\) follows from \(|F-E/n|\le|F|+e/n\). For the first part of (2) take a generator \(\beta\) of \(\mathfrak p_{29}^{h_{29}}\). It is primitive, since its principal ideal has only one prime factor and omits the conjugate branch. It has \(E=h_{29},F=0,B=1\).
+
+\section{All sizes of the cofactor}
+
+Map \((d,j,k)\in\Z^3\) to the vector
+\[
+   \left(dW/2,\ dz+jR+k(R+G)/2,\ u(dy+k/2)\right).
+\]
+Its determinant in absolute value is \(WRu/4>0\). Every nonzero vector has \(\ell^1\) norm at least \(M_0\). This is (6) for \(d>0\), and follows by symmetry for \(d<0\). At \(d=0\) the norm is at least \(u\ge M_0\). Indeed \(|k|\ge2\) suffices by the last coordinate, \(k=0\) leaves \(|j|R\), and \(|k|=1\) gives at least \((R-|G|+u)/2\).
+
+Closed octahedra of radius \(M_0/2\) centred at lattice points therefore have disjoint interiors. Each has volume \(M_0^3/6\). Their lattice packing density is at most \(18/19\) by the regular octahedron packing theorem \cite[p.~178]{BM}. Thus \(WRu/4\ge19M_0^3/108\), proving (1). The bound is trivial if \(M_0=0\).
+
+For (2), use the same generator as in Section~4 and keep the two split coordinates separate in (5). The new lattice is given by
+\[
+   \left(k(\log13)/2,\ (dh_{29}+nk)(\log29)/2,\ dz+jR+k(R+G)/2\right).
+\]
+At \(d=0\) the split coordinates have total absolute value \(|k|u/2\) as before. The determinant is \(Rh_{29}\log13\log29/4\), giving the remaining assertion.
+
+\section{Small discriminants and a failed extension}
+
+The first rows below can be checked in PARI/GP by reducing indefinite forms of discriminant \(4m\). The unit \(\varepsilon\) has norm minus one, so ordinary and narrow classes coincide. The last column gives the size of the subgroup generated by the two split classes.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(n\)&\(g\)&\(m\)&\(h_{29}\)&\(h_{13}\)&Subgroup size\\
+\midrule
+1&1&142130&4&4&8\\
+2&1&119530490&218&218&436\\
+3&1&100525141250&2288&2288&4576\\
+3&5&4021005650&2288&2288&4576\\
+3&25&160840226&1144&1144&1144\\
+4&1&84541643790410&361712&90428&723424\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fifth row shows why the condition on 5 in Section~2 merits attention. When \(n=3,\ g=25\), the class of the ramified prime over 2 is the 572nd power of \([\mathfrak p_{29}]\). The subgroup then has size \(h_{29}\).
+
+\paragraph{Verification.}
+The accompanying Lean 4 file \texttt{TwoCoordinateCover.lean} proves (7) for the full range \(1\le d\le29\), sharpness of the constant 40, and the transfer from (6) to \(W\ge C\). The minimal set of multipliers uses the exact checks given here. The quadratic-order argument and the packing step are written proofs.
+
+\begin{thebibliography}{1}
+\bibitem{BM} I. B\'ar\'any and J. Matou\v{s}ek,
+\href{https://doi.org/10.1007/s00454-007-1332-9}{Packing cones and their negatives in space},
+\emph{Discrete Comput. Geom.} \textbf{38} (2007), 177--187.
+\end{thebibliography}
+\end{document}

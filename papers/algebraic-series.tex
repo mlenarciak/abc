@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Rational values of algebraic series on two scales},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ALGEBRAIC SERIES ON TWO SCALES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 42 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Rational values of algebraic series on two scales}
+
+\begin{abstract}
+Let $\Phi(T,X)$ be an algebraic power series with rational coefficients,
+convergent near $(0,0)$. For an integer $q\ge2$ we prove that rational
+values at $(q^{-n},q^{-m})$ along $m\to\infty$, $m=o(n)$ force
+$\Phi$ to be a rational function. We impose simultaneous gaps in
+Taylor series and propagate exact identities by a Wronskian argument.
+Combining this with a theorem of Corvaja and Zannier gives a
+description by finitely many lines on the full two-dimensional grid.
+We classify infinite families of rational solutions to
+$P(y)=a q^{-n}+b q^{-m}$ when every real zero of $P$ is rational and simple.
+\end{abstract}
+
+\section{Main result}
+
+Fix $q\ge2$ integral. Write
+\[
+  \Phi(T,X)=\sum_{j\ge0}T^j h_j(X)\in\Q[[T,X]],\qquad
+  t=q^{-n},\quad x=q^{-m}
+\]
+for positive integers $n,m$. Assume $\Phi$ is algebraic over
+$\Q(T,X)$ and converges on a neighborhood of $(0,0)$.
+\begin{theorem}\label{main}
+If $\Phi(t,x)\in\Q$ along a sequence with $m\to\infty$ and
+$m=o(n)$, then $\Phi\in\Q(T,X)$. If in addition the denominators
+divide $d q^{an}$ for fixed integers $a\ge0$, $d\ge1$, then
+$\Phi$ is a polynomial in $T$ of degree at most $a$ over $\Q(X)$.
+\end{theorem}
+\begin{cor}\label{grid}
+If $\Phi$ is not rational, there are an integer $N_0$ and finitely
+many affine lines in the $(n,m)$-plane, possibly none, such that
+for $n,m\ge N_0$ the value $\Phi(t,x)$ is rational exactly on their
+union. The lines may be chosen with positive rational slopes, and
+the restriction to each corresponding monomial curve is rational
+over $\Q$. If $\Phi$ is rational all values with $n,m$ sufficiently
+large are rational.
+\end{cor}
+
+For comparable exponents the growth condition (2) of
+Corvaja and Zannier \cite[Theorem 1]{CZ} holds. Here that condition
+would require $n+m=O(\min(n,m))$, so a separate argument is needed
+for Theorem~\ref{main}. We use a polynomial multiplier in the smaller
+exponent variable $X$. It produces gaps in several series at once,
+at positions roughly $n/m$ apart. The proof uses rational coefficients to turn small values into exact identities.
+Section 8 gives an obstruction for algebraic coefficients.
+
+\section{Reduction to a finite expansion}
+
+We prove the assertion with the denominator hypothesis first.
+Write $y=\Phi(t,x)$ and fix $J=a$. Our main task is to prove
+\begin{equation}\label{finite}
+             y=\sum_{j=0}^J t^j h_j(x)
+\end{equation}
+eventually. Every $h_j$ is algebraic over $\Q(X)$. Indeed the
+constant term of an algebraic series in $T$ satisfies an algebraic
+equation obtained by clearing denominators and removing common
+powers of $T$ before specializing. Subtract that term and divide
+by $T$ to continue.
+
+Assume \eqref{finite}. Any first nonzero remaining $h_{j'}$ would
+have size $\gg x^c$ at $x$ for some fixed integer $c\ge0$. This
+overwhelms the higher terms after division by $t^{j'}$, since
+$m=o(n)$ and $\Phi$ converges. Thus the series terminates. The
+$h_j(x)$ have bounded algebraic degrees and absolute logarithmic
+heights $O(m)$ by their fixed equations. Every nonzero difference
+between such a value and a conjugate has magnitude at least $e^{-O(m)}$
+by the product formula. Subtracting a conjugate of \eqref{finite}
+and considering the first differing term shows that every $h_j(x)$
+is rational for large pairs in the sequence.
+
+We use the following elementary observation also for Corollary~\ref{grid}.
+An algebraic series $f\in\Q[[X]]$ convergent near zero with infinitely
+many rational values at $q^{-m}$ is in $\Q(X)$. Multiply $f$ by an
+integral polynomial so that the resulting series satisfies a monic
+equation over $\Z[X]$, using the leading coefficient of an equation
+for $f$. Rational values of the new series have denominators dividing
+$q^{cm}$, where $c$ bounds the degrees of the coefficients of the
+monic equation. Indeed scaling the root by $q^{cm}$ gives a rational
+algebraic integer. The Taylor polynomial through degree $c$ differs
+from the value by $O(q^{-(c+1)m})$ with denominator dividing a
+fixed multiple of $q^{cm}$. Hence they agree along the sequence,
+and the series is that polynomial by analyticity. Applying this
+to every $h_j$ proves the stronger assertion.
+Finally, for unrestricted rational values of $\Phi$ multiply by a
+polynomial in $\Z[T,X]$ to get a monic equation over that ring.
+As $m\le n$ eventually, the same scaling argument gives denominators
+dividing $q^{an}$ with $a$ bounding the total degrees of its
+coefficients. The stronger assertion gives the general one.
+
+\section{Divided derivatives}
+
+Take the finite extension of $\Q(X)$ generated by $h_0,\dots,h_J$.
+Choose a basis $h$ written as a column of $d_0$ analytic series
+with rational coefficients, for instance monomials in the generators.
+Write $h_j=C_j h$ with rational function rows $C_j$, and $h'=Mh$
+for a rational function matrix $M$, by separability. Set
+$\nabla=\partial_X-M$. Let $H$ have as columns the conjugates of $h$
+over $\Q(X)$, starting with $h$. This matrix is invertible by
+separability. On a small positive interval we can work with analytic
+branches of these algebraic functions away from singularities.
+At zero they and the entries of $H^{-1}$ have at most fixed
+power growth, by the root bound for a polynomial equation.
+
+\begin{lem}\label{div}
+There are a nonzero $\Delta\in\Z[X]$ and a constant $c_0$ such that
+for any polynomial column $P$ of degree $\le D$ and any $r\ge0$,
+\begin{equation}\label{op}
+       \Delta^{r+1}\nabla^r P/r!
+       =\Delta^{r+1}[Z^r] H(X)H(X+Z)^{-1}P(X+Z)
+\end{equation}
+is a polynomial column of degree $\le D+c_0(r+1)$.
+It preserves any common integral denominator of $P$ and increases
+its coefficient sum norm by at most $\exp(c_0(D+r+1))$.
+The same estimates hold after applying any $\Delta C_j$,
+and for the scalar ordinary derivative with factor $\Delta^{r+2}$.
+\end{lem}
+\begin{proof}
+The formula follows from $\nabla P=H(H^{-1}P)'$.
+The entries of $H(X)H(X+Z)^{-1}$ are algebraic in $X,Z$ and have
+Taylor expansions in $Z$ over $\Q(X)$. Indeed the simultaneous
+Galois permutations of the columns cancel, since the Galois action
+commutes with differentiation.
+
+For an algebraic $f\in\Q(X)[[Z]]$, the coefficient of $Z^r$ can be
+written with denominator $\Delta_1(X)^{r+1}$ and integral numerator
+of degree $O(r+1)$ and coefficient sum norm $\exp(O(r+1))$,
+for a fixed nonzero $\Delta_1\in\Z[X]$. To verify this choose a
+polynomial equation $F(Z,f)=0$ with $F_Y(Z,f)$ nonzero of
+$Z$-order $e$. Substitute the degree $e$ Taylor polynomial plus
+$Z^{e+1}g$. After division by $Z^{2e+1}$ the equation is polynomial,
+with constant-in-$Z$ part affine linear in $g$ of nonzero slope.
+Thus $w=g-g(0)$ satisfies $w=Z R(Z,w)$ with $R$ polynomial in
+$Z,w$ over $\Q(X)$. The coefficient recursion has at most
+exponentially many summands at order $r$, each a product of at
+most $r$ coefficients of $R$. For the count replace every nonzero
+coefficient by $1$ and use the analytic implicit function theorem
+at zero. Clearing a common denominator of $R$ in every factor proves
+the estimate, enlarging $\Delta_1$ for the initial terms.
+The same reasoning without $X$ bounds the size and common denominator
+of the series coefficients of $h$ through index $r$ by $\exp(O(r+1))$.
+
+Take $\Delta$ a common multiple of the finitely many $\Delta_1$ and
+of integral denominators of the rows $C_j$. In \eqref{op} each
+coefficient of order $v\le r$ from the matrix series uses only
+$\Delta^{v+1}$, and the shifted polynomial costs at most $2^D$
+in coefficient sum norm. This proves all assertions.
+\end{proof}
+
+\section{Simultaneous gaps}
+
+Let
+\[
+  L=\lfloor n/(10m)\rfloor,\quad \tau=\lfloor(J+1/2)n\rfloor,
+       \qquad K_j=\lfloor(\tau-jn)/m\rfloor .
+\]
+Thus $L\to\infty$ and $4L<K_j=O(L)$. Choose a sufficiently small
+fixed $\delta>0$ depending on $J,d_0$ and let $B=\lfloor\delta L\rfloor$.
+There exists a nonzero $A\in\Z[X]$ of degree at most $L$ and
+coefficient sum norm $\exp(O(L))$ such that $Ah$ has zero coefficients
+in every interval $[K_j-B,K_j+B]$. Indeed these are at most $L/2$
+linear equations in $L+1$ variables with integral entries of size
+$\exp(O(L))$ after clearing denominators. For a sufficiently large
+constant $C$, there are more integral vectors with entries from
+$0$ to $\lfloor\exp(CL)\rfloor$ than possible images.
+Take the difference of two with the same image.
+
+Let $P_j$ be the Taylor polynomial column of $Ah$ through $K_j$.
+Its degree is at most $K_j-B$, its error has order $>K_j+B$,
+and all these columns have a common denominator and sum norms
+bounded by $\exp(O(L))$. Form the column $V$ by stacking
+$P_0,\dots,P_J,A$. Extend $\nabla$ to these blocks, using ordinary
+derivative on the last block. Define the row
+\[
+             \mathcal L=(C_0(x),t C_1(x),\dots,t^J C_J(x),-y).
+\]
+We claim for some fixed $c_1>0$ and all sufficiently large pairs that
+\begin{equation}\label{jets}
+         \mathcal L\,(\nabla^r V)(x)=0\qquad(0\le r\le c_1 L).
+\end{equation}
+
+Multiply the left side by $\Delta(x)^{r+2}/r!$. For $c_1$ small,
+Lemma~\ref{div} makes each term $t^j$ multiply a polynomial in $x$
+of degree at most $K_j$ and denominator $\exp(O(L))$ common to the
+blocks. The term $-y$ multiplies a polynomial of degree at most
+$2L$. Hence after multiplication by $q^\tau$ the result is rational
+with denominator at most $\exp(O(L))$, using $2Lm+an\le\tau$ eventually.
+
+The scaled error from replacing $P_j$ by $Ah$ in each block
+before the factors $t^j,q^\tau$ is bounded by
+$\exp(O(L))x^{K_j+B/2}$. Indeed $\nabla$ lowers the order at zero
+by at most a fixed constant each time by the pole orders of $M$.
+Thus the scaled error has order at least $K_j+\lceil B/2\rceil$
+for sufficiently small $c_1$. It is analytic on a fixed disk by
+Lemma~\ref{div} and $\nabla(Ah)=A'h$. On the boundary of a smaller
+fixed disk its magnitude is bounded by $\exp(O(L))$ by the lemma
+and the ordinary binomial estimate on $A^{(r)}/r!$. Divide out
+the prescribed power of $X$ and use the maximum principle.
+
+After the replacement the expression before multiplication by
+$q^\tau$ is
+\[
+  \Delta(x)^{r+2}\frac{A^{(r)}(x)}{r!}
+       \left(\sum_{j=0}^J t^j h_j(x)-y\right)
+                    =O\big(\exp(O(L))t^{J+1}\big).
+\]
+Consequently the rational with denominator at most $\exp(O(L))$
+has magnitude bounded by
+\[
+       \exp(O(L))\left(q^{-m(B/2-1)}+q^{-n/2}\right).
+\]
+As $m\to\infty$ and $B\asymp L$ this forces zero.
+Since $\Delta(x)\ne0$ eventually, \eqref{jets} follows.
+
+\section{Specializing the differential span}
+
+Let $U$ be the column stacking $J+1$ copies of $h$ and the scalar
+$1$. We claim that $U$ lies in the span over algebraic functions of
+$V,\nabla V,\nabla^2V,\dots$. Apply $H^{-1}$ to each nonscalar block
+and denote the resulting columns by $U_*,V_*$. The first is constant.
+The second differs from $A U_*$ by entries
+$O(X^{\min K_j-O(1)})$ as $X\to0^+$ by the fixed growth of $H^{-1}$.
+Since $\ord_0 A\le L$, every constant linear relation among the
+entries of $V_*$ holds among those of $U_*$. The first $b$ derivative
+columns of $V_*$, starting with order zero, span the subspace given
+by these relations, where $b$ is the dimension of the constant span
+of its entries. Indeed a maximal constant-independent set of entries
+has nonzero Wronskian. This follows by induction after dividing
+the functions by the first one, expanding down the constant column
+and using independence of the derivatives of the other quotients.
+Undoing the transformation proves the claim with the first $b$
+columns.
+
+Choose a nonzero minor of size $b$ in these columns. Its denominator
+can be cleared by constants and fixed powers of $\Delta$ to give
+a nonzero integral polynomial $D$ of sum norm $\exp(O(L))$, since
+$b\le (J+1)d_0+1$ is bounded. Indeed clear each column separately
+by the common coefficient denominator and $\Delta^{r+1}$ in
+Lemma~\ref{div}. The order $r_0$ of $D$ at $x=q^{-m}$ satisfies
+$r_0=O(L/m)=o(L)$, since $(q^mX-1)^{r_0}$ divides $D$ in $\Z[X]$
+and its leading coefficient divides that of $D$. By Cramer's rule
+\[
+           D U=\sum_{v=0}^{b-1} c_v \nabla^v V
+\]
+with $c_v$ analytic at $x$, using the same cleared determinants
+with a column replaced by $U$ and restoring that column's
+clearing factor. Applying $\nabla^{r_0}$ at $x$ gives
+$D^{(r_0)}(x) U(x)$ as a combination of derivatives of $V$ through
+order $b-1+r_0<c_1 L$. Thus \eqref{jets} gives $\mathcal L U(x)=0$.
+This is \eqref{finite}, proving Theorem~\ref{main}. \qed
+
+\section{The full grid}
+
+Suppose $\Phi$ is not rational. If its rational-value pairs with
+$n,m$ sufficiently large cannot be covered by finitely many rational
+affine lines, choose pairs with $\min(n,m)\to\infty$ successively
+avoiding the first $k$ lines of an enumeration. Theorem~\ref{main}
+in either order excludes ratios tending to zero or infinity on a
+subsequence, so $n,m$ are comparable. Pass to a subsequence
+with $m=e b+r$ for fixed $e\in\{1,2\}$, $0\le r<e$, and
+$|n-b|\gg n$. One of $m,\lfloor m/2\rfloor$ has this separation.
+Multiply $\Phi$ as in Section 2 to obtain a monic equation and
+substitute $X=q^{-r}Z^e$. At $(q^{-n},q^{-b})$ the resulting
+series has rational values integral outside the primes dividing
+$q$ and of logarithmic height $O(n)$ by the monic equation.
+Apply \cite[Theorem 1]{CZ} at infinity over $\Q$, with $S$ containing
+infinity and the primes dividing $q$. Both coordinates are $S$-units.
+Condition (2) holds by comparability and conditions (3), (4) by
+the value bounds, since the projective height is $|n-b|\log q$.
+The theorem gives finitely many torus cosets on which the series is
+polynomial. None can be the whole torus, since a polynomial in
+$T,Z$ involving only powers of $Z^e$ would give rationality of $\Phi$.
+Each occupied proper coset imposes a nontrivial monomial equation,
+hence a rational affine line in $(n,b)$ and in $(n,m)$, a contradiction.
+
+Discard lines on which $\min(n,m)$ is bounded for the rational-value
+pairs. The others have positive rational slope, and the lattice points
+in the positive direction are parametrized by
+$(n,m)=(n_0,m_0)+k(b,c)$ with $b,c>0$ integral and coprime.
+Then $\Phi(q^{-n_0}Z^b,q^{-m_0}Z^c)$ is algebraic over $\Q(Z)$.
+Indeed take a polynomial equation with relatively prime coefficients
+in $\Q[T,X]$. They cannot all vanish on this monomial curve, whose
+defining ideal is generated by a single irreducible binomial.
+The univariate observation of Section 2 gives rationality of the
+restriction, whence every sufficiently late pair on this line works.
+Finally if $\Phi=P/Q$ is rational over $\Q$ then all rational points
+sufficiently near the origin yield rational values. At a zero of $Q$
+differentiate $Q\Phi=P$ by a partial derivative of lowest total order
+nonzero on $Q$ there. This proves Corollary~\ref{grid}. \qed
+
+\section{Two terms in a polynomial value}
+
+Fix $P\in\Q[Y]$ of degree $k\ge2$ and $a,b\in\Q^\times$.
+Suppose every real zero of $P$ is rational and simple. Consider
+\begin{equation}\label{value}
+        P(y)=a q^{-n}+b q^{-m},\qquad y\in\Q,\quad n,m\ge1 .
+\end{equation}
+\begin{theorem}\label{two}
+Apart from finitely many solutions, every solution belongs to one of the
+following explicit families. We allow interchange of $(a,n)$ and $(b,m)$.
+\begin{enumerate}
+\item The two terms cancel and $P(y)=0$.
+\item For a root $z$ one has $P(z+W)=cW+eW^k$, with $ce\ne0$, and
+\[
+             q^{m-kn}=\frac{bc^k}{ea^k},\qquad
+             y=z+\frac{a}{c}q^{-n}.
+\]
+\item The exponent $n$ is fixed with $P(Y)-a q^{-n}=e(Y-z)^k$
+for some $e,z\in\Q$, $e\ne0$. Take $y=z+w$ for all rational $w$
+with $w^k=bq^{-m}/e$.
+\end{enumerate}
+Each displayed prescription gives solutions whenever its conditions hold.
+\end{theorem}
+
+\begin{proof}
+First suppose $\min(n,m)\to\infty$ through solutions outside the list.
+The values $y$ are bounded, so on a subsequence they tend to a real
+zero $z$ of $P$. The branch of $P(Y)=aT+bX$ at $z$ is analytic
+with rational Taylor coefficients by recursive inversion using
+$P'(z)\ne0$. It is not a rational function. A rational root of this
+monic equation after division by the leading coefficient would be
+polynomial by integral closure, impossible by degree.
+
+By Corollary~\ref{grid}, a line carrying infinitely many of these
+solutions gives a rational function $R(Z)$, with $R(0)=z$, such that
+\[
+    P(R(Z))=A Z^u+B Z^v,\qquad
+    A=a q^{-n_0},\quad B=b q^{-m_0}.
+\]
+Here $(n,m)=(n_0,m_0)+j(u,v)$ and $u,v$ are coprime and positive.
+Again $R$ is polynomial. When $u=v$ both are $1$, so cancellation
+is necessary by degree. Otherwise take $u<v$.
+
+The nonzero critical points of $G(Z)=AZ^u+BZ^v$ are simple zeros
+of $G'$ and have pairwise distinct nonzero values. Indeed they satisfy
+$Z^{v-u}=-uA/(vB)$ and $G(Z)=(1-u/v)AZ^u$ there.
+The polynomial $P$ has a critical point $\alpha$ with $P(\alpha)\ne0$.
+It has at least two distinct roots because $z$ is simple, so the roots
+of $P$ account for at most $k-2$ of the $k-1$ zeros of $P'$, counted
+with multiplicity. Every root of $R-\alpha$ gives a critical point of $G$
+with the same nonzero value. A multiple root would give multiplicity
+at least four in $G-P(\alpha)$, whereas the multiplicity is two.
+Thus $R-\alpha$ has only one root and it is simple. Write
+$R=z+\lambda Z$. Comparing the first and last powers gives $u=1$,
+$v=k$, $c\lambda=A$, $e\lambda^k=B$ and the second family.
+
+It remains to consider a fixed $n$, after interchange if necessary.
+If $P(Y)-a q^{-n}$ has only one distinct complex root, comparison
+of its leading two coefficients gives the third family with $z$ rational.
+Otherwise take distinct roots $\alpha,\beta$ in a splitting field.
+Choose a fixed set $S$ of places including infinity and all places
+needed to make $q,b$ and the leading coefficient units, and all
+roots integral, outside $S$. The equation implies integrality of $y$
+there and makes the product of the differences from the roots a unit.
+Thus $y-\alpha,y-\beta$ are $S$-units. Their difference is the fixed
+nonzero number $\beta-\alpha$. The $S$-unit theorem
+\cite[Theorem 1.1]{ESS} gives only finitely many pairs, hence finitely
+many $m$. This exhausts the alternatives.
+\end{proof}
+
+For instance, if $P$ has $k\ge3$ distinct rational roots, the third
+case is impossible by Rolle's theorem. The second requires $k=3$
+and three equally spaced roots, since $c+eW^{k-1}$ has at most two
+real zeros. Thus $y^3-y=q^{-n}+q^{-m}$ has only finitely many
+rational solutions, while $y^3-y=q^{-3n}-q^{-n}$ has the family
+$y=q^{-n}$. The finite exception set in Theorem~\ref{two} is ineffective.
+
+\section{An obstruction for coefficients in a number field}
+
+Allow the coefficients of $\Phi$ to lie in a fixed number field,
+keeping algebraicity and convergence. Put
+\[
+  D=[\Q(T,X,\Phi):\Q(T,X)],\quad
+  L=\Q(X)(h_0,h_1,\ldots),\quad L_0=L\cap\Q((X)).
+\]
+\begin{prop}\label{fields}
+If $\Phi(t,x)\in\Q$ along a sequence as in Theorem~\ref{main}, then
+$[L:\Q(X)]=D$ and $L_0=\Q(X)$.
+\end{prop}
+\begin{proof}
+Every finite initial segment of the $h_j$ generates an extension of
+degree at most $D$. Indeed each embedding over $\Q(X)$ extends to the
+whole algebraic coefficient field $L$, and distinct embeddings of the
+initial segment give distinct roots of the equation for $\Phi$ by
+acting coefficientwise in $T$. Thus these fields stabilize. Write
+$d'=[L:\Q(X)]$, $d_0=[L_0:\Q(X)]$.
+
+Multiply $\Phi$ by a nonzero polynomial in $\Z[T,X]$ to get a monic
+equation as in Section 2. This changes neither $D$ nor $L$, by formal
+division over $\Q(X)$. The resulting rational values have denominators
+dividing $q^{an}$ for fixed $a$. Keep the symbol $\Phi$ for this series.
+Suppose $d'-d_0<D-1$. Fix an integer $A>(D-1)a+1$ and a sufficiently
+large integer $J$. Seek a polynomial $P(T,Y)$ over $\Q(X)$ of degrees
+at most $J-A$ in $T$ and $D-1$ in $Y$ with every coefficient of
+$P(T,\Phi)$ through $T^J$ in $L_0$. This costs at most
+$(d'-d_0)(J+1)$ homogeneous linear conditions, fewer than the
+$(D-1)(J-A+1)$ coefficients of the positive powers of $Y$.
+Choose a nonzero solution using only these powers and clear
+denominators to take $P\in\Z[X,T,Y]$.
+
+Then $\Psi=P(T,\Phi)$ has rational Taylor coefficients in $X$ through
+the block $T^J$, and $\Psi(t,x)$ has denominator dividing $q^{Jn}$
+eventually, since $m=o(n)$. Sections 2--5 use rationality of the
+coefficients only through this block. The higher blocks enter first
+through the analytic tail estimate, then through the argument that
+a first nonzero remaining block cannot vanish against the tail.
+Thus $\Psi\in\Q(X)[T]$. This contradicts the minimal degree $D$.
+Consequently $d'-d_0=D-1$, giving both conclusions.
+\end{proof}
+
+This necessary condition still allows algebraic branches of degree
+greater than one when the Taylor coefficients are not all rational.
+
+\paragraph{Verification.}
+The file \texttt{SeparatedAlgebraicSeries.lean} proves the differential
+specialization step given the cleared identity, the leading coefficient
+bound after divisibility and the clearing budget. It also checks
+the critical-value separation and the two-term substitution.
+The file \texttt{separated\_algebraic\_series.py} checks exact Taylor
+gaps and specialization, including vanishing initial rows.
+The asymptotic results and the classification are written proofs.
+
+\begin{thebibliography}{9}
+\bibitem{CZ}
+P.~Corvaja and U.~Zannier,
+\href{https://www.numdam.org/item/10.1016/j.ansens.2004.09.003.pdf\#page=3}
+{$S$-unit points on analytic hypersurfaces},
+Ann. Sci. \'{E}cole Norm. Sup. (4) \textbf{38} (2005), 76--92,
+Theorem 1, p.~78.
+\bibitem{ESS}
+J.-H.~Evertse, H.~P.~Schlickewei and W.~M.~Schmidt,
+\href{https://arxiv.org/pdf/math/0409604\#page=2}{Linear equations
+in variables which lie in a multiplicative group},
+Ann. of Math. (2) \textbf{155} (2002), 807--836,
+Theorem 1.1, p.~808.
+\end{thebibliography}
+\end{document}

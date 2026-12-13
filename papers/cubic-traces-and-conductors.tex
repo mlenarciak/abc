@@ -1,0 +1,749 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A sublinear conductor bound for the logarithmic discriminant of an elliptic curve},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FRACTIONAL IDEALS AND CUBIC TRACES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 14 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\log^*}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\aaI}{\mathfrak a}
+\newcommand{\bbI}{\mathfrak b}
+\newcommand{\wt}{\widetilde}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{A sublinear conductor bound for the logarithmic\\[3pt]discriminant of an elliptic curve}
+
+\begin{abstract}
+Let \(E/\Q\) have conductor \(N\) and minimal discriminant \(\Delta_E\).
+We give an elementary argument for \(\log|\Delta_E|\ll_\epsilon N^{3/4+\epsilon}\). A further use of Burgess's estimate lowers \(3/4\) to \(1/2+1/(2+2\sqrt e)=0.68877\ldots\). With the Riemann hypothesis for real primitive Dirichlet characters as an explicit input the exponent becomes \(9/14\). The same bounds hold for the logarithmic sizes of the minimal invariants \(c_4,c_6\). Our starting point is Pasten's determinant for the \(abc\) problem. A number field argument with fractional ideals gives a bound for the logarithmic height of \(z\) in which the square root of the discriminant occurs once and the product of the norms of the primes supporting \(z\) and \(1-z\) occurs to an arbitrarily small positive power. For a cubic trace we obtain a second estimate by matching ideals in the cubic field before taking ratios in its splitting field. We give applications to Mordell equations with variable prime powers and primitive values of binary cubics.
+\end{abstract}
+
+\section{Results}
+
+All logarithms are natural. For \(u\ge100\) put
+\[
+             \mathcal E(u)=u\frac{\log\log u}{\log u}.
+\]
+Throughout the paper a field discriminant denotes its absolute value. For a number field \(L\) of degree \(d\) and discriminant \(D_L\), define
+\[
+      U_L(z)=100+\log D_L+
+           \sum_{\substack{v\nmid\infty\\ \ord_v z\ne0\ {\rm or}\ \ord_v(1-z)\ne0}}
+                     \log\Nm v,\qquad z\in L\setminus\{0,1\}.
+\]
+Here \(\Nm v\) is the absolute norm of the prime, and the valuation has value group \(\Z\). Write \(h\) for the absolute logarithmic Weil height.
+
+\begin{theorem}\label{general}
+Uniformly in \(L,z\) with \(d\) bounded above by \(d_0\),
+\[
+             \log\max(2,h(z))
+             \le \tfrac12\log D_L+O_{d_0}(\mathcal E(U_L(z))).
+\]
+\end{theorem}
+
+For a fixed field this is a subexponential dependence on the product of the norms. Over \(\Q\), Pasten \cite[Theorem 1.1]{Det} has the sharper error \(O(u/\log u)\). He uses a separate upper bound for the product of the exponents. In the error term we use the elementary estimate for the number of primes in the support instead. Our application to varying cubic fields uses both the discriminant term and the uniformity of the error.
+
+\begin{theorem}\label{elliptic}
+Let \(E/\Q\) have a global minimal Weierstrass equation with invariants \(c_4,c_6,\Delta_E\) and conductor \(N\). Then
+\[
+      \log\max(2,|c_4|,|c_6|,|\Delta_E|)
+              \le N^{3/4}\exp\!\big(O(\mathcal E(100+\log N))\big).
+\]
+If \(E\) has a rational point of order two, or the field of definition of all two-torsion has degree three, one may replace \(3/4\) by \(1/2\).
+\end{theorem}
+
+For general \(E\) we also prove the sharper bound
+\[
+  \log\max(2,|c_4|,|c_6|,|\Delta_E|)
+              \ll_\epsilon N^{\vartheta+\epsilon},\qquad
+  \vartheta=\frac12+\frac1{2(1+\sqrt e)}.
+\]
+It follows from Theorem~\ref{shortideal} in place of Theorem~\ref{trace} in the same transfer. A second version with exponent \(9/14+\epsilon\) uses Corollary~\ref{char}. We keep the real-character hypothesis explicit to distinguish the analytic input needed for this last version.
+
+For comparison, Pasten \cite[Corollary 1.2]{Height} gives an upper bound of order \(N\log\log N\) for the logarithm of the minimal discriminant. Theorem~\ref{elliptic} still falls short of a bound of order \(\log N\). In particular the estimates below do not prove the \(abc\) conjecture.
+
+The determinant in Section~\ref{grid} is adapted from \cite[\S\S2--4]{Det}. Our modifications are the use of homogeneous rows, simultaneous finite and archimedean conditions, and two ways of choosing approximants. The first uses all lattice points of many fractional ideals. The second matches small residual ideals and archimedean offsets in a cubic field. The latter reduces the discriminant cost but reintroduces a residue count at one prime. Combining the estimates gives the exponent \(3/4\). The cubic reduction is related to Pasten's use of ratios of conjugates in \cite{Pasten}.
+
+\section{A determinant with homogeneous rows}\label{grid}
+
+For \(a\in L^\times\) put
+\[
+  \ell_v(a)=
+  \begin{cases}
+     d_v\log|\sigma_v(a)|/d & v\mid\infty,\\
+     -\ord_v(a)\log\Nm v/d & v\nmid\infty ,
+  \end{cases}
+\]
+where \(d_v=1,2\) at real and complex places respectively. Thus \(\sum_v\ell_v(a)=0\), and \(h(a)=\sum_v\max(0,\ell_v(a))\).
+
+We recall the grid of \cite[Lemma 2.1]{Det}. Take \(r\ge2\), a prime \(q\), and integers \(v_i\equiv i\bmod r,\ |v_i|\le rq/2\), indexed by \(0\le i<r\). Set
+\[
+ \begin{split}
+ D_0&=(r+1)q,\qquad K_0=(r+2)q,\\
+ \mathcal V&=\{(x,y)\in\Z\times\Z_{\ge0}^r:
+                 |y|\le K_0,\quad 0\le rq x+v\cdot y<K_0\},\\
+ \mathcal S&=\mathcal V\cup(\mathcal V+(1,0)).
+ \end{split}
+\]
+Here \(|y|=\sum y_i\). Evaluation on \(\mathcal V\) is injective on the polynomials of weighted degree less than \(D_0\), with weight \(q\) on \(x\) and 1 on each \(y_i\).
+
+We give the argument of Pasten for clarity. It suffices by scalar extension to work over \(\Q\). If a nonzero polynomial \(P\) of the stated degree vanishes on \(\mathcal V\), scale it to have integral values on the larger set \(y\ge0,\ rq x+v\cdot y\ge0\), at least one of them prime to \(q\). This is possible by clearing denominators, Zariski density of the larger set and division by a common power of \(q\). On \(\F_q[u,T_0,\ldots,T_{r-1}]\) define a linear functional by assigning to \(u^jT^y\) the value \(P((j-v\cdot y)/(rq),y)\bmod q\) when \(j\equiv v\cdot y\bmod rq\), and zero otherwise. Take \(a_i\ge0\) congruent to \(v_i\bmod rq\). Multiplication by \((u^r-1)^q\) or \(u^{a_i}T_i-1\) preserves the congruence and acts on evaluations by a difference lowering weighted degree by at least \(q\) or 1 respectively. This follows by taking the differences over \(\Q\) before reducing their integral values. Consequently the functional kills \(I^{K_0}\) for \(I=(u^r-1,u^{a_i}T_i-1:0\le i<r)\), since rounding the exponent of \(u^r-1\) down to a multiple of \(q\) loses at most \(q-1\). Equivalently \(I\) is generated by \(T_0-1\) and \(uT_i-T_{i-1}\) with cyclic indices. Both presentations give \(u^r=1,\ T_i=u^{r-i}\) and no further relations in the quotient. The \(T_i\) therefore span the quotient by \(I\). By successive reduction, products of one \(T_i\) and fewer than \(K_0\) generators in the second presentation span modulo \(I^{K_0}\). Every monomial in these products has \(j<K_0,\ |y|\le K_0\), so the functional vanishes on all of them. This contradicts the choice of scale.
+
+\begin{lem}\label{det}
+Let \(z\in L\setminus\{0,1\}\), let \(A,r\) be positive integers with \(r\ge2\), and take \(J\subset[1,A/4]\cap\Z\) with \(|J|\ge C r^3\log(2A)\) for a sufficiently large absolute constant \(C\). Put \(\lambda_j=j/A\). Choose a nonzero integral ideal \(\mathfrak Q\), possibly the unit ideal, and a set \(\mathcal A\) of archimedean places with numbers \(p_v\ge0\). Suppose
+\[
+   z\equiv1\bmod\mathfrak Q^A,\qquad
+   |1-\sigma_v z|\le e^{-A p_v},\quad
+   \tfrac12\le|\sigma_v z|\le2\quad(v\in\mathcal A).
+\]
+All congruences are local. Assume \(T_j\in L^\times\) for \(j\in J\) are integral at the primes of \(\mathfrak Q\) with the same residue modulo \(\mathfrak Q\). Let \(C_v\) be real numbers of finite support on the places, with \(C_v=0\) for \(v\mid\mathfrak Q\), and \(B=\sum_v C_v\ge0\). Assume there is a real \(\lambda_0\in[0,1]\) such that
+\begin{align*}
+ \ell_v(T_j)&\le(\lambda_j-\lambda_0)\ell_v(z)+C_v
+                  &&(v\notin\mathcal A,\ v\nmid\mathfrak Q),\\
+ |\sigma_v T_j|&\le M_v,\quad
+ |\sigma_v(T_j-T_k)|\le M_v e^{-p_v},
+                   \quad M_v=2\exp(dC_v/d_v)
+                  &&(v\in\mathcal A)
+\end{align*}
+for all \(j,k\in J\). Then
+\[
+   P:=\frac1d\left(\log\Nm\mathfrak Q+
+                    \sum_{v\in\mathcal A}d_v p_v\right)
+          \le B+O\left(\frac{h(z)/A+B}{r}+r2^r\right).
+\]
+\end{lem}
+
+\begin{proof}
+We select a prime \(A/2<q\le A\) such that the \(qj/A\bmod1,\ j\in J\), meet each arc of radius \(1/(4r)\) at least twice. Here is a short variant of \cite[Lemma 4.1]{Det}. For a triangular function \(f\) supported on an arc of radius \(\xi=1/(4r)\), linear on either side of its central peak 1, the constant Fourier coefficient is \(\xi\), and the others have absolute values at most \(\min(\xi,1/(b^2\xi))\) for indices \(b\ne0\). This follows by convolving the indicators of intervals of length \(\xi\) and dividing by \(\xi\). If an arc contains at most one point, then
+\[
+   |J|\xi-1\le 2\sum_{b\ge1}\min(\xi,1/(b^2\xi))
+                 \left|\sum_{j\in J}e^{2\pi i bqj/A}\right|.
+\]
+Summing the square of the right side over all integers \(1\le q\le A\) gives \(O(A|J|/\xi)\). Indeed the inner sum has squared norm at most \(A|J|\gcd(A,b)\) by orthogonality, and \(\sum_{b\ge1}\min(\xi,1/(b^2\xi))\sqrt b\ll\xi^{-1/2}\). Thus there are \(O(Ar^3/|J|)\) exceptions. The prime number theorem gives the desired prime if \(C\) is large enough.
+
+Fix \(j_*\in J\) and take a further \(j_i\in J\) in each of the disjoint arcs centred at \(qj_*/A+i/r\). This gives \(v_i\equiv i\bmod r,\ |v_i|\le rq/2\) with
+\[
+    \left|\lambda_{j_i}-\lambda_{j_*}-\frac{v_i}{rq}\right|
+                             \le\frac{1}{4rq}.
+\]
+Use the grid above and abbreviate \(T_{j_*},T_{j_i}\) by \(T_*,T_i\). With \(n=x+\lceil K_0/2\rceil\) we have \(0\le n\ll D_0\) on \(\mathcal S\). Using componentwise powers and binomial coefficients, define
+\[
+ \begin{split}
+ A_{a,\nu}(s)&=\binom na\binom y\nu
+                  \qquad(qa+|\nu|<D_0),\\
+ C_\beta(s)&=\binom y\beta z^n T_*^{K_0-|y|}T^{y-\beta}
+                  \qquad(|\beta|<D_0/2).
+ \end{split}
+\]
+The second expression is zero unless \(y\ge\beta\). The rows are jointly independent. A relation gives
+\(F(x,y)+z^n T_*^{K_0-|y|}T^y G(y)=0\) on \(\mathcal S\). Subtracting \(z\) times this relation from its translate by one in \(x\) gives \(F(x+1,y)-z F(x,y)=0\) on \(\mathcal V\). This is a polynomial identity by injectivity. Comparing top weighted parts gives \(F=0\), and hence \(G=0\) by the same injectivity. The binomial polynomials in each family are independent.
+
+Write \(N_0,N_1\) for the respective row counts and \(N'=N_0+N_1\). We have \(N_0\le(r+1)2^rN_1\) by writing \(\nu=2\beta+\eta,\ \eta_i\in\{0,1\}\). Moreover \(\log N'\ll D_0\) by counting multi-indices. Fix a nonzero square minor using all rows.
+
+At the selected places expand the second family homogeneously as
+\[
+ C_\beta=\sum_{\substack{a\ge0,\ \nu\ge\beta\\|\nu|\le K_0}}
+    A_{a,\nu}\binom\nu\beta (z-1)^a
+            (T-T_*)^{\nu-\beta}T_*^{K_0-|\nu|}.
+\]
+This is finite on the columns by the binomial theorem. Subtract the terms of weight \(qa+|\nu|<D_0\) using the first family. At \(v\mid\mathfrak Q\), the remaining entries have order at least \((D_0-|\beta|)\ord_v\mathfrak Q\), even for nonunit common residue. At \(v\in\mathcal A\) their moduli are at most
+\[
+        M_v^{K_0-|\beta|}\exp\!\left(O(D_0)-(D_0-|\beta|)p_v\right).
+\]
+Indeed the absolute binomial factors sum to at most \(2^n3^{|y|}\). The first family has integral entries bounded by \(\exp(O(D_0))\).
+
+At every remaining place use the original rows. For \(C_\beta\) define
+\[
+  \Lambda_\beta(s)=n+K_0(\lambda_{j_*}-\lambda_0)
+       +\sum_i y_i(\lambda_{j_i}-\lambda_{j_*})
+       -\sum_i\beta_i(\lambda_{j_i}-\lambda_0).
+\]
+For fixed \(\beta\) its absolute value is \(O(D_0)\), and its range on the grid has length at most four. Indeed \(x+v\cdot y/(rq)\) lies between 0 and \(2+2/r\), and the approximation error is at most \(K_0/(4rq)\) in either direction. On the nonzero entries we have
+\[
+    \ell_v(C_\beta(s))\le\Lambda_\beta(s)\ell_v(z)
+                        +(K_0-|\beta|)C_v
+                        +O(D_0)\mathbf1_{v\mid\infty}\frac{d_v}{d}
+\]
+with the last term interpreted as zero at finite places. The sum over all places of \(\max_s\Lambda_\beta(s)\ell_v(z)\) is at most \(4h(z)\) by the product formula. Omitting the selected places increases it by at most \(O(D_0)\) since \(z\) is a unit at the selected finite primes and its archimedean logarithms are bounded at the selected infinite places.
+
+Apply the product formula to the minor, using the row maxima and \(\log(N'!)\ll N'D_0\) at infinity. We obtain
+\[
+  \sum_\beta (D_0-|\beta|)P
+     \le\sum_\beta (K_0-|\beta|)B+4N_1 h(z)+O(N'D_0).
+\]
+Subtract \(\sum_\beta (D_0-|\beta|)B\) from both sides and use \(K_0-D_0=q,\ D_0-|\beta|>D_0/2,\ q>A/2\). This proves the lemma.
+\end{proof}
+
+\section{Choosing fractional powers in a number field}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Write \(h=h(z)\). Suppose that
+\[
+  \frac{\log h-\frac12\log D_L}{\mathcal E(U_L(z))}
+                   \longrightarrow\infty
+\]
+along a sequence. Put \(U=\max(U_L(z),\sqrt{\log h})\), ignoring any initial terms with \(h<1\). The divergence persists with \(U\) in the denominator since if the maximum enlarges \(U_L(z)\), the numerator is asymptotic to \(\log h\). Now \(U\to\infty\), and \(\log h\le U^2\). Put
+\[
+  A=\left\lfloor\frac{h}{10U}\right\rfloor,\quad
+  r=\lfloor\log U\rfloor,\quad
+  G=\min\left(U,\frac{\log A-\frac12\log D_L}{4d}\right).
+\]
+Thus \(G/\mathcal E(U)\to\infty\), \(A\) exceeds every fixed power of \(U\), and \(r2^r=o(U/\log U)\).
+
+At finite primes \(v\) write \(w_v=\log\Nm v\), \(b_v=\ord_v(1-z)\). Define
+\[
+   \mathfrak Q=\prod_{\substack{v\nmid\infty\\b_v>0}}
+                         v^{\lfloor b_v/A\rfloor},\qquad
+   \mathcal A=\{v\mid\infty:|1-\sigma_v z|<1/2\},\qquad
+   p_v=-\frac{\log|1-\sigma_v z|}{A}\quad(v\in\mathcal A).
+\]
+These data satisfy the conditions on \(z\) in Lemma~\ref{det}. Its parameter \(P\) satisfies \(8U\le P\le12U\) for large \(U\). Indeed \(h(1-z)=h+O(1)\). Evaluate it using the negative local logarithms and divide by \(A\). The omitted archimedean places cost at most \((\log 2)/A\), and rounding at finite primes costs at most \(U/d\).
+
+For each \(1\le j\le A/4\) put \(\lambda_j=j/A\) and define
+\[
+ e_v=\ord_v z,\qquad
+ \theta_{jv}=\{\lambda_j e_v\},\qquad
+ \mathfrak a_j=\prod_{v\nmid\infty}v^{\lfloor\lambda_j e_v\rfloor},
+ \qquad
+ c_j=\frac1d\sum_{v\nmid\infty}\theta_{jv}w_v.
+\]
+Braces denote fractional parts. Negative orders are allowed in the ideals. The exponent of \(\mathfrak a_j\) at every prime of \(\mathfrak Q\) is zero, since there \(z\) is a unit. Partition the vectors \((\theta_{jv})_{e_v\ne0}\) into boxes of side \(1/r\), using \(r\) bins in each coordinate. There are \(\exp(O_{d_0}(\mathcal E(U)))\) boxes, since the number of supporting primes is \(O_{d_0}(U/\log U)\). This last estimate follows from the factorial lower bound on the product of distinct rational primes and the degree bound. In each occupied box put \(c_*=\min c_j\) there. Thus \(c_j-c_*\le U/r\).
+
+Set \(H=P-G\). For each \(j\) use every nonzero \(T\in\mathfrak a_j\) with
+\[
+           |\sigma_v T|\le e^{H-c_j}|\sigma_v z|^{\lambda_j}
+                                               \quad(v\mid\infty).
+\]
+The product of these radii with multiplicities \(d_v\) equals \(e^{dH}\Nm\mathfrak a_j\) by the product formula. The fractional ideal lattice has covolume \(2^{-r_2}\sqrt{D_L}\Nm\mathfrak a_j\) in real and complex coordinates, where \(r_2\) counts the complex places. Thus there are \(\gg_{d_0} e^{dH}/\sqrt{D_L}\) choices. Indeed some translate of the product of intervals and discs with all radii halved contains at least its volume divided by the covolume in lattice points, by averaging. Subtracting one of the points from the others gives the result, since the ratio tends to infinity.
+
+Group the pairs \((j,T)\) by the box for \(j\), the local residue of \(T\bmod\mathfrak Q\), and the following archimedean boxes. For \(v\in\mathcal A\), normalize by \(M_v=2e^{H-c_*}\), so \(|\sigma_v T|/M_v\le1\). Partition the real or complex unit disc into \(O(e^{d_v p_v})\) sets of diameter at most \(e^{-p_v}\), and use the set containing \(\sigma_v T/M_v\). The number of combined groups is at most \(\exp(dP+O_{d_0}(\mathcal E(U)))\).
+
+No group contains two elements with the same \(j\). A nonzero difference would belong to \(\mathfrak Q\mathfrak a_j\), so its absolute norm would be at least \(\Nm\mathfrak Q\Nm\mathfrak a_j\). The upper bound from the radii and boxes is
+\[
+     \Nm\mathfrak a_j\cdot
+          \exp\left(dH-\sum_{v\in\mathcal A}d_v p_v+
+                                      O_{d_0}(1+U/r)\right).
+\]
+Here at each selected archimedean place we used
+\(M_v e^{-p_v}\le4e^{H-c_j}|\sigma_v z|^{\lambda_j}\exp(-p_v+U/r)\).
+This contradicts \(d(H-P)=-dG\) and \(G/\mathcal E(U)\to\infty\).
+
+One group therefore supplies a set \(J\) of distinct indices with
+\[
+   \log|J|\ge\log A-\tfrac12\log D_L-dG-O_{d_0}(\mathcal E(U)).
+\]
+In particular \(\log|J|/\mathcal E(U)\to\infty\), sufficient for Lemma~\ref{det} since \(\log A\le U^2\). Use its elements \(T_j\) and take \(\lambda_0=0\). The hypotheses on local sizes hold with
+\[
+      C_v=
+      \begin{cases}
+           d_v(H-c_*)/d &v\mid\infty,\\
+           (w_v/d)\max_{j\in J}\theta_{jv}&v\nmid\infty .
+      \end{cases}
+\]
+In the finite formula \(\max\theta_{jv}\) is at most the corresponding fractional part at an index attaining \(c_*\), plus \(1/r\) on the support. Hence \(H\le B\le H+U/r\). The lemma gives \(P\le H+O_{d_0}(U/\log U)\), a contradiction to \(P-H=G\).
+\end{proof}
+
+\section{Primitive cubic traces}
+
+Let \(K\) be an \'etale cubic \(\Q\)-algebra of absolute discriminant \(D\), taken in its maximal order, and \(L\) its splitting field. We include products of fields, so \(d=[L:\Q]\) can be \(1,2,3\) or \(6\). Let \(\omega\in\OO_K\) be integral, primitive in the sense that \(\omega\notin p\OO_K\) for any rational prime, of trace zero and nonzero norm. Write \(\omega_i=\sigma_i\omega\) for its three images in \(L\). Set
+\[
+  W=\log\max(2,\max_i|\omega_i|),\qquad M=|\Nm_{K/\Q}\omega|,
+  \qquad R=\prod_{\substack{p\mid M\\p\nmid D}}p,\qquad
+  U=100+\log(DR).
+\]
+In this section write \(Y=\mathcal E(U)\). For \(p\mid R\) set
+\[
+    P(p)=
+    \begin{cases}
+        p^{1-1/d}& p\text{ splits completely in }L,\\
+        p&\text{otherwise},
+    \end{cases}
+    \qquad P_*=\max(\{1\}\cup\{P(p):p\mid R\}).
+\]
+
+\begin{theorem}\label{trace}
+With this notation
+\[
+   W\le\exp(O(Y))\min\{\sqrt{D_L},\sqrt D\,P_*\}
+      \le (DR)^{3/4}\exp(O(Y)).
+\]
+If \(d<6\), one has \(W\le\sqrt D\exp(O(Y))\). If every prime of \(R\) splits completely in \(L\), the exponent \(3/4\) can be replaced by \(15/22\).
+\end{theorem}
+
+We record local facts used in both bounds. One has
+\[
+                         D_L\ll D^3.
+\]
+At primes greater than 3 ramification is tame and an inertia generator permutes the embeddings as a transposition or three-cycle when ramified. In the first case the discriminant exponent of \(K\) is one and that of \(L\) is \(d/2\le3\). In the second the exponents are two and \(2d/3\le4\), respectively. This follows from the tame different exponent \(e-1\). The wild exponents at 2 and 3 are absolutely bounded in degree at most six, for instance by Mahler's bound as given in the proof of \cite[Lemma 2.3]{Pasten}. If \(d<6\), then \(D_L=D\) since \(K\) is split, a product of \(\Q\) with a quadratic field, or cyclic cubic.
+
+At any prime of \(L\) over \(p\), use the valuation \(v_p\) normalized by \(v_p(p)=1\) and order the three values \(v_p(\omega_i)\) decreasingly. The two smaller values agree by the trace relation. Their common value \(l_p\) is less than one by primitivity, since the embeddings account for all primes of \(K\) above \(p\). It is zero at unramified primes. These unordered valuations are independent of the prime of \(L\) over \(p\). If one value is at least one, its embedding is unique and the decomposition group fixes it. Thus the group is trivial or interchanges the other two embeddings. At a ramified prime in this situation inertia interchanges them.
+
+For \(z=-\omega_2/\omega_3\) we have \(z\ne0,1\) and \(1-z=-\omega_1/\omega_3\). Then \(U_L(z)\ll U\) and
+\[
+                    W-\log D-O(1)\le h(z)\le W.
+\]
+Indeed the homogeneous coordinates \((-\omega_2,\omega_3)\) give the upper bound. The projective height of \((\omega_1,\omega_2,\omega_3)\) is at most \(h(z)+\log 2\). At every archimedean place its local maximum is obtained from the same three absolute values up to permutation, and the total finite loss is \(\sum_p l_p\log p\le\log D\). This proves the lower bound. Theorem~\ref{general} now gives \(W\le\sqrt{D_L}\exp(O(Y))\), including the claimed assertion for \(d<6\).
+
+\subsection{Matching before taking ratios}
+
+It remains to obtain the second bound when \(d=6\). In this case \(K\) is a field. Suppose along a sequence that
+\[
+           \frac{\log W-\frac12\log D-\log P_*}{Y}
+                                      \longrightarrow\infty .
+\]
+By the first bound \(U\to\infty\), \(\log W\ll U\), and \(W\) exceeds every fixed power of \(U\). Set
+\[
+       A=\left\lfloor\frac W{100U}\right\rfloor,\qquad
+       r=\lfloor\log U\rfloor,\qquad \lambda_j=j/A\quad(1\le j\le A/4).
+\]
+Keep the numbering of the three embeddings fixed. All auxiliary ideals in this subsection are in \(K\). For a finite prime \(\mathfrak l\) of \(K\) put \(e_\mathfrak l=\ord_\mathfrak l\omega\), and let
+\[
+ \aaI_j=\prod_\mathfrak l \mathfrak l^{\lfloor\lambda_j e_\mathfrak l\rfloor},
+ \qquad
+ c_j=\tfrac13\sum_\mathfrak l \{\lambda_j e_\mathfrak l\}\log\Nm\mathfrak l.
+\]
+Use the lattice argument of Section 3 to choose a single nonzero \(\beta_j\in\aaI_j\) such that at every archimedean embedding
+\[
+       |\sigma\beta_j|\le C D^{1/6}e^{-c_j}
+                                      |\sigma\omega|^{\lambda_j}.
+\]
+An absolute constant \(C\) suffices since the product of the three bounds is \(C^3\sqrt D\Nm\aaI_j\). Therefore \(\mathfrak c_j=(\beta_j)\aaI_j^{-1}\) is integral of norm at most \(C^3\sqrt D\). There are \(O(\sqrt D(1+\log D)^2)\) possible ideals. Indeed the number of ideals of norm \(n\) is at most the ternary divisor function, by comparison of the local power series with \((1-X)^{-3}\). Summing this function up to \(x\) gives \(O(x(1+\log x)^2)\) by the harmonic sum.
+
+The offsets \(\log|\sigma\beta_j|-\lambda_j\log|\sigma\omega|\) are \(O(U)\) in absolute value. The upper bound is immediate and the sum over the embeddings is \(-3c_j+\log\Nm\mathfrak c_j\ge-3c_j\ge-3U\), since \(\sum_{e_\mathfrak l\ne0}\log\Nm\mathfrak l\le3U\). Group indices by their residual ideal \(\mathfrak c_j\), their offsets in intervals of length one, and their fractional parts \(\{\lambda_j e_\mathfrak l\}\) in intervals of length \(1/r\). The latter partition costs \(\exp(O(Y))\) as in Section 3. Thus there is a group \(J_0\) with
+\[
+                \log|J_0|\ge\log A-\tfrac12\log D-O(Y).
+\]
+Fix a reference index \(j'\in J_0\) and define
+\[
+       w_j=\frac{\sigma_2(\beta_j/\beta_{j'})}
+                  {\sigma_3(\beta_j/\beta_{j'})},\qquad \lambda_0=\lambda_{j'}.
+\]
+With \(C_v^0=\max_{j\in J_0}|\ell_v(w_j)-(\lambda_j-\lambda_0)\ell_v(z)|\), we have
+\[
+                         \sum_v C_v^0\ll1+U/r=o(Y).             \tag{1}
+\]
+At infinity the offsets for each embedding differ by at most one. At finite places the residual ideals cancel exactly. The error in the valuation of \(\beta_j/\beta_{j'}\) relative to \((\lambda_j-\lambda_0)e_\mathfrak l\) is at most \(1/r\) at each supporting prime and zero elsewhere. For each of the two embeddings, summing over the primes of \(L\) extending a prime of \(K\) contributes at most \(\log\Nm\mathfrak l/(3r)\), by the sum of local degrees.
+
+\subsection{Where the norm can be concentrated}
+
+First suppose \(\log M\le W/2\). Some image then has modulus at most \(e^{W/6}\). Since the Galois group is \(S_3\), an archimedean place \(v\) can be chosen so that the numerator of \(1-z=-\omega_1/\omega_3\) is a smallest image and its denominator a largest. Thus \(|1-\sigma_v z|\le e^{-5W/6}\le e^{-AY}\). Take \(\mathcal A=\{v\},\ p_v=Y,\ \mathfrak Q=(1)\). By (1) the moduli of \(\sigma_v w_j\) are at most \(M_v=2\exp(dC_v^0/d_v)\). Partition their ratios to \(M_v\) into sets of diameter \(e^{-Y}\) as before. This costs \(\exp(O(Y))\) groups. The largest one still has more than \(C r^3\log(2A)\) indices by the assumed divergence. Apply Lemma~\ref{det} with \(T_j=w_j,\ C_v=C_v^0\) at all places. The right side is \(o(Y)\) by (1), \(h(z)\le W\) and \(W/A\ll U\). The left side is at least \(Y/d\), a contradiction.
+
+Thus \(\log M>W/2\). For each \(p\) having a value \(h_p=\max_i v_p(\omega_i)\ge1\), choose a prime \(\mathfrak P_p\) of \(L\) above it such that the high embedding is \(\sigma_1\), possible by transitivity. At this prime define
+\[
+ a_p=\ord_{\mathfrak P_p}(1-z)\ge h_p-l_p,\qquad
+ b_p=\lfloor a_p/A\rfloor.
+\]
+We have
+\[
+              \sum_p b_p\log p\ge
+             \frac{\log M-O(\log D)}{A}-U\ge 40U
+\]
+for large \(U\), where the sums are over the chosen primes. Indeed the loss before rounding is at most \(3\log D\) from the low values and primes with all values below one. Every \(w_j\) is a unit at \(\mathfrak P_p\), and \(C_{\mathfrak P_p}^0=0\). For unramified \(p\) the orders of the two low images of \(\omega\) are zero, so the matched ideal quotient \(\aaI_j/\aaI_{j'}\) has order zero there. At a ramified \(p\) the two low images are interchanged by inertia, so their ratio for any element of \(K^\times\) has order zero. In either case \(\ord_{\mathfrak P_p}z=0\).
+
+If all primes with \(b_p\ge1\) have \(\log p<2dY\), choose \(0\le k_p\le b_p\) by accumulating one factor at a time until
+\[
+              Y\le\sum_p k_p\log p\le(1+2d)Y .
+\]
+Use \(\mathfrak Q=\prod_p\mathfrak P_p^{k_p}\), \(\mathcal A=\varnothing\). Grouping the \(w_j\) by residue costs at most \(\Nm\mathfrak Q=\exp(O(Y))\). Lemma~\ref{det} again gives a contradiction as \(P\ge Y/d\) and (1) applies.
+
+It remains that some \(p\) with \(b_p\ge1\) has \(u=\log p\ge2dY\). Take \(\mathfrak Q=\mathfrak P_p,\ \mathcal A=\varnothing\). If the decomposition group is nontrivial, its involution takes each \(w_j\) to \(w_j^{-1}\). At a ramified prime the involution acts trivially on residues, leaving at most two possibilities. At an unramified prime it acts by the \(p\)-th power map, giving at most \(p+1\) possible residues. Thus grouping by residue costs at most \(2P_*\) groups. This still leaves sufficiently many indices and gives the same contradiction as before.
+
+If \(p\) splits completely, put \(t=u/d-Y>0\). For each \(j\in J_0\) use all products \(\rho w_j\) with \(1\le\rho\le e^t\) integral. Their residues are distinct for fixed \(j\), since \(e^t<p\). Among the \(p-1\) possible residues, one occurs for a set \(J\) of indices satisfying
+\[
+  \log|J|\ge\log|J_0|+t-u-O(1)
+      \ge\log A-\tfrac12\log D-\log P_*-O(Y).
+\]
+Choose the corresponding \(T_j=\rho_j w_j\). The correction factors can only decrease finite logarithms, and cost at most \(t\) at infinity in the normalized sum. Thus Lemma~\ref{det} applies with \(C_v=C_v^0\) at finite places and \(C_v=C_v^0+d_v t/d\) at infinity. It gives \(u/d\le t+o(Y)\), again impossible. This proves \(W\le\sqrt D\,P_*\exp(O(Y))\).
+
+Finally \(P_*\le R\) and \(D_L\ll D^3\). Raising the first bound of the minimum to \(1/4\) and the second to \(3/4\) gives the desired exponent \(3/4\) on \(DR\). When all primes of \(R\) split, use \(P_*\le R^{5/6}\) and weights \(2/11,\ 9/11\) to obtain \(15/22\). This proves Theorem~\ref{trace}.
+
+\section{A further saving from small ideals}
+
+In this section put
+\[
+            \vartheta=\frac12+\frac1{2(1+\sqrt e)}.
+\]
+We prove the following refinement of Theorem~\ref{trace} for every fixed \(\epsilon>0\).
+\begin{theorem}\label{shortideal}
+For the primitive traces of Theorem~\ref{trace},
+\[
+                      W\ll_\epsilon (DR)^{\vartheta+\epsilon}.
+\]
+\end{theorem}
+Thus the exponent \(3/4\) can be replaced by \(\vartheta\) in the applications, allowing a fixed positive error in the exponent. The additional ingredient is Burgess's character sum bound. The proof uses no hypothesis on zeros of \(L\)-functions.
+
+\subsection{Small primitive ideals}
+
+An integral ideal of a cubic field is called primitive here if no rational prime divides it as an ideal. In the following lemma, \(p\) serves only as a size parameter.
+\begin{lem}\label{rough}
+Suppose \(K\) runs through cubic fields with splitting group \(S_3\) and \(p\) runs through primes tending to infinity. Suppose
+\(\log D/\log p\to a\) with \(0\le a<\sqrt e\). Set \(\theta_a=1/6\) for \(a\le1\) and \(\theta_a=1/8\) otherwise. For each fixed \(\epsilon>0\), there exists a fixed \(0<\delta<1/4\) such that \(K\) has at least \(p^{\theta_a-\epsilon}\) primitive ideals of norm at most \(p^\delta\) for all sufficiently large members.
+\end{lem}
+
+\begin{proof}
+Write \(u=\log p\). Let \(\chi\) be the primitive quadratic character of the quadratic resolvent. Its conductor \(m\) divides \(D\), by the discriminant square class. At any prime \(\ell\nmid D\) with \(\chi(\ell)=-1\), Frobenius is a transposition, so there is a degree-one prime in \(K\) above \(\ell\).
+
+Choose constants \(x>\max(1,a)/4,\ \delta<1/4\) with \(x\) sufficiently close to \(\max(1,a)/4\) and \(\delta\) sufficiently close to \(1/4\) that
+\[
+ \log(x/\delta)+
+    \begin{cases}
+        \log(4/3),&a\le1,\\
+        0,&a>1
+    \end{cases}
+          < 1/2.
+\]
+This is possible since \(\log a<1/2\) if \(a>1\). Shrink the gaps further if necessary so that \(2\delta/3>\theta_a-\epsilon/3\) for \(a\le1\), or \(\delta/2>\theta_a-\epsilon/3\) otherwise. Set \(X=p^x,\ Y_0=p^\delta,\ Z_0=u^H\), with \(H\) a sufficiently large fixed constant. Call an integer rough if it has no prime divisor \(\le Z_0\), and put \(V=\prod_{\ell\le Z_0}(1-1/\ell)\).
+
+For any fixed \(c>0\) the first two of the following three estimates hold uniformly for \(p^c\le T\le X\), while the last one is used at \(X\) alone.
+\begin{align*}
+ \#\{n\le T:n\text{ rough}\}&=(1+o(1))TV,\\
+ \sum_{n\le T,\ n\ {\rm rough}}\frac1n&=(1+o(1)) V\log T,\\
+ \sum_{n\le X,\ n\ {\rm rough}}\chi(n)&=o(XV).
+\end{align*}
+To verify them, truncate inclusion-exclusion at \(k=\lceil 20\log u\rceil\) prime factors. The products \(d\) used have size \(u^{O_H(\log u)}=p^{o(1)}\), with at most this many terms. The absolute truncation error for each integer divisible by \(s\) distinct primes \(\le Z_0\) is at most \(\binom{s}{k+1}\) by the binomial identity. Thus the counting error, also for the signed sum, is at most
+\[
+          T\frac{(\sum_{\ell\le Z_0}1/\ell)^{k+1}}{(k+1)!}
+           =o(TV).
+\]
+Here and below we use the elementary Mertens estimates
+\(\sum_{\ell\le Z_0}1/\ell=\log\log Z_0+O(1)\),
+\(V\asymp1/\log Z_0\). The identical comparison with an extra \(1+\log T\) handles harmonic weights. For counting, inserting \(T/d+O(1)\) gives the first assertion. For harmonic weights, the additional error from replacing each harmonic sum by \(\log T\) is
+\[
+    \ll (1+k\log Z_0)\prod_{\ell\le Z_0}(1+1/\ell)
+       =o(V\log T).
+\]
+For the signed sum use Burgess's bound \cite{Burgess} for a nonprincipal character with cube-free modulus in its usual interval form
+\[
+      \left|\sum_{n\in I}\chi(n)\right|
+           \ll_{b,\eta}|I|^{1-1/b}m^{(b+1)/(4b^2)+\eta},
+\]
+where \(b\) is a positive integer and \(\eta>0\). Here \(I\) is an interval of consecutive integers. For a statement at the origin and the extension up to a factor of eight see \cite[Theorem 2 and the following paragraph]{Sift}. The possible factor 8 of a fundamental discriminant causes no problem. Split into residue classes modulo 8, translate the odd character modulo its odd squarefree conductor using the inverse of 8, and use periodicity if the odd character is trivial. In the latter case the original nonprincipal character has conductor at most eight. Since \(x>a/4\), choosing \(b\) large and \(\eta\) small gives a fixed power saving in the sums of length \(X/d=p^{x-o(1)}\). Multiplicativity and the preceding inclusion-exclusion prove the third assertion.
+
+The proportion among rough \(n\le X\) divisible by any prime \(>Y_0\) is at most \(\log(x/\delta)+o(1)\). Indeed for primes up to \(X/p^\gamma\) use the first estimate on the cofactor and sum reciprocals. Here \(0<\gamma<x-\delta\) is arbitrary and fixed. For the larger primes the count is at most
+\[
+    \sum_{h\le p^\gamma,\ h\ {\rm rough}}\pi(X/h)
+       \le (1+o(1))XV\frac{\gamma}{x-\gamma}
+\]
+by the prime number theorem and the harmonic estimate. Let \(\gamma\) decrease to zero. If \(a\le1\) also discard rough integers having a prime divisor in \((Y_0^{1/2},Y_0^{2/3}]\), losing a proportion at most \(\log(4/3)+o(1)\) by the first estimate. Finally the proportion divisible by a prime of \(D\) is \(o(1)\) since those primes must exceed \(Z_0\) and \(\log D=O(u)\).
+
+Half of the rough integers have character \(-1\), up to a relative \(o(1)\). Consequently a fixed positive proportion remain with character \(-1\) after all exclusions. Each has a prime divisor \(\ell\) in the allowed range \((Z_0,Y_0]\) with \(\ell\nmid D,\ \chi(\ell)=-1\). The sum of reciprocals of these allowed primes is \(\gg 1\), by the first estimate applied to the cofactor of each \(\ell\). Some dyadic block with upper endpoint \(R_0\) therefore contains \(\gg R_0/u\) such primes. Blocks are taken downward from \(Y_0\), or, when using the additional exclusion, separately downward from \(Y_0^{1/2}\) and \(Y_0\), truncating at the lower endpoints.
+
+Choose \(k_0=\lfloor\log Y_0/\log R_0\rfloor\) distinct primes from this block. Products of the corresponding degree-one ideals are primitive, distinct, and have norm at most \(Y_0\). The logarithm of their count is at least
+\[
+             k_0(\log R_0-2\log u-O(1)),
+\]
+using \(\binom{n}{k}\ge(n/k)^k\) and \(k_0\le u\). Since \(R_0\ge u^H\), the loss is an arbitrarily small proportion if \(H\) is large. Always \(k_0\log R_0\ge\tfrac12\log Y_0\). When \(a\le1\), either \(R_0>Y_0^{2/3}\) or \(k_0\ge2\), giving \(k_0\log R_0\ge\tfrac23\log Y_0\). This proves the lemma.
+\end{proof}
+\subsection{Concentration at one prime}
+
+We argue by contradiction along a sequence with \(W>(DR)^{\vartheta+\epsilon}\). Write \(U=100+\log(DR)\) and \(Y=\mathcal E(U)\) as before. By Theorem~\ref{trace}, \(U\to\infty\), \(\log W\ll U\), and the case \(d<6\) is excluded. We explain how its matching proof gives a single unramified prime \(p\mid R\) with
+\[
+           u=\log p\asymp U,\qquad
+           B=v_p(\omega_1)\in\Z,\qquad Bu=(3+o(1))W,           \tag{S1}
+\]
+choosing the prime \(\mathfrak P\) above \(p\) so that \(\omega_1\) is the high image.
+
+In the matching argument take \(A=\lfloor W/(C U)\rfloor\) with a large fixed constant \(C\) and \(r=\lfloor\log U\rfloor\). It gives \(\log|J_0|\ge\log W-\tfrac12\log D-O_C(Y)\) and the errors of (1). In particular \(\log|J_0|\gg U\). Any archimedean gap of size at least \(\eta W\), with \(\eta>0\) fixed, between the largest and smallest log moduli gives \(|1-\sigma_v z|\le e^{-\eta W}\le e^{-AY}\) at a suitable place, exactly as in the archimedean case there. The same determinant contradiction therefore gives
+\[
+                       \log M=(3+o(1))W .
+\]
+For every prime with \(a_\ell=\ord_{\mathfrak P_\ell}(1-z)\ge A\) and a high image, we may use the single prime modulus there whenever \(\log\ell\gg U\). The nontrivial inertia case then gives a contradiction since there are at most two residue classes. For an unramified such prime, the residue count or split correction gives
+\[
+            \log W\le \tfrac12\log D+\log P(\ell)+O_C(Y).      \tag{S2}
+\]
+Indeed otherwise grouping by residue leaves more than enough indices, and Lemma~\ref{det} contradicts the height bound there. More explicitly the same argument works already for \(\log\ell\ge 2dY\), since a split correction leaves a margin \(Y\) and the other cases have margin at least \(Y\). The \(O_C(Y)\) is uniform in the chosen prime. Two such unramified primes would give \(W\le\sqrt{DR}\exp(O_C(Y))\) by multiplying (S2), which is impossible.
+
+For primes with \(\log\ell<2dY\), the sum of \(\lfloor a_\ell/A\rfloor\log\ell\) is less than \(Y\), or else one uses the small composite modulus of Theorem~\ref{trace} on just these primes. Thus, writing \(h_\ell,l_\ell\) for the high and low values of the normalized valuations, outside the possible single large prime one has
+\[
+   \sum_{\ell\ {\rm high}}(h_\ell-l_\ell)\log\ell
+                     \le A(Y+U)\le(1+o(1))W/C .
+\]
+This uses \(a_\ell\ge h_\ell-l_\ell\), and rounding loses at most \(U\) before multiplication by \(A\). All low values together with the primes having no high image cost \(O(\log D)\). Hence the single prime must exist, and its contribution to \(\log M\) is at least \((3-1/C-o(1))W\). Choose the prime with largest contribution to \(\log M\), which is this same prime for each fixed \(C\) and all sufficiently large members. Letting \(C\) increase proves (S1). Also (S2) implies \(u\gg U\).
+
+If \(p\) splits completely, (S2) and the first bound of Theorem~\ref{trace} give \(W\le (DR)^{15/22+o(1)}\) by the same weighted product, contradicting the assumed growth. Thus the residue degree is two. After passing to a subsequence assume \(\log D/u\to a\ge0\). By (S2) and \(pD\le DR\), the case \(a\ge\sqrt e\) gives
+\[
+      \limsup\frac{\log W}{\log(DR)}
+           \le\frac{a/2+1}{a+1}\le\vartheta .
+\]
+It remains that \(0\le a<\sqrt e\).
+
+\subsection{Matching with integral ideal factors}
+
+We claim
+\[
+              \limsup\frac{\log W-\tfrac12\log D}{u}
+                                 \le 1-\theta_a .                \tag{S3}
+\]
+If false, choose a fixed \(\eta>0\) so the quotient exceeds \(1-\theta_a+3\eta\) on a subsequence. Use Lemma~\ref{rough} with error \(\eta\) to choose a set \(\mathcal C\) of at least \(p^{\theta_a-\eta}\) primitive ideals of norm \(\le p^\delta\), with \(\delta<1/4\) fixed. All are prime to \(p\).
+
+In the matching proof now take \(A=B\) of (S1), so \(\lambda_j=j/B\). For each pair \((j,\mathfrak c)\), \(1\le j\le B/4,\ \mathfrak c\in\mathcal C\), use the fractional ideals \(\mathfrak a_j\) of that proof. Choose one \(\beta_{j,\mathfrak c}\in\mathfrak a_j\mathfrak c\setminus\{0\}\) with
+\[
+  |\sigma\beta_{j,\mathfrak c}|
+     \le C_0 D^{1/6}(\Nm\mathfrak c)^{1/3}
+                e^{-c_j}|\sigma\omega|^{\lambda_j}
+\]
+at all archimedean embeddings, by the same lattice argument. Group by residual ideal \((\beta_{j,\mathfrak c})/(\mathfrak a_j\mathfrak c)\) of norm at most \(C_0^3\sqrt D\), by the three archimedean offsets \(\log|\sigma\beta_{j,\mathfrak c}|-\lambda_j\log|\sigma\omega|\) in intervals of length one, and by the fractional parts as for (1), in intervals of length \(1/\lfloor\log U\rfloor\). All offsets are \(O(U)\) as before. This gives a group of size at least
+\[
+              B\,|\mathcal C|\,D^{-1/2}\exp(-O(Y)).
+\]
+Choose a reference pair in this group with generator \(\beta_0\) and parameter \(\lambda_0\), and put \(w_{j,\mathfrak c}=\sigma_2(\beta_{j,\mathfrak c}/\beta_0)/
+\sigma_3(\beta_{j,\mathfrak c}/\beta_0)\). These are units at \(\mathfrak P\), as both low images of \(\omega\) are units and the residual ideals cancel. Their residues belong to the norm-one group of order \(p+1\).
+
+For fixed \(j\) no two pairs have the same residue. Otherwise the quotient \(\gamma=\beta_{j,\mathfrak c}/\beta_{j,\mathfrak c'}\) has ideal \(\mathfrak c/\mathfrak c'\) and all archimedean log moduli bounded by one. Thus \(h(\gamma)\le\delta u/3+1\). If \(\sigma_2\gamma/\sigma_3\gamma\ne1\), subtracting 1 gives a nonzero element of height at most \(2\delta u/3+O(1)\), yet of height at least \(2u/6\) by the order at \(\mathfrak P\). This is impossible. Equality of the two images forces \(\gamma\in\Q\) since \(K\) has prime degree. The two primitive integral ideals differing by a rational factor must be equal, as is seen prime by prime. Therefore grouping by residue leaves at least \(p^\eta\) distinct indices for large \(p\). We write \(w_j,\mathfrak c(j)\) for their assigned values.
+
+For any two indices \(j_*,j_1\) from this last group there are real \(C_v\) of finite support with \(C_{\mathfrak P}=0\) such that, for both indices,
+\[
+   \ell_v(w_j)\le(\lambda_j-\lambda_0)\ell_v(z)+C_v,\qquad
+                0\le \sum_v C_v\le 2\delta u/3+o(u).            \tag{S4}
+\]
+Indeed at infinity and for the fractional-part errors use (1). For a fractional ideal \(\mathfrak c\) write
+\(E_v(\mathfrak c)=\ell_v(\sigma_2\mathfrak c)-\ell_v(\sigma_3\mathfrak c)\)
+at finite places, using the normalized log of its extended ideal. The common contribution from the reference ideal is \(-E_v(\mathfrak c(0))\), of sum zero. For each of the two integral ideals \(\mathfrak c(j)\), bound \(E_v(\mathfrak c(j))\) by \(-\ell_v(\sigma_3\mathfrak c(j))\). Each such upper bound sums over finite places to \((\log\Nm\mathfrak c(j))/3\). This proves (S4). Here \(\mathfrak c(0)\) denotes the reference ideal regardless of its index.
+\subsection{Two directions and a long interval}
+
+Keep the two auxiliary directions \(r=2\), but allow a longer interval in the first variable. Fix a large integer \(J\), a small \(0<\xi<1/10\), and \(0<\zeta<1/10\). By the arc estimate in Lemma~\ref{det} and the prime number theorem choose a prime \((1-\zeta)B<q\le B\) and indices \(j_*,j_1\) whose \(qj/B\) differ by \(1/2\) modulo 1 to within \(\xi\). This is possible since the exceptional count is \(O_\xi(Bp^{-\eta})=o(B/\log B)\). Use \(j_0=j_*,\ v_0=0\) and choose \(v_1\) odd with
+\[
+       |\lambda_{j_1}-\lambda_{j_*}-v_1/(2q)|\le\xi/q,\qquad
+                  |v_1|\le q .
+\]
+In Lemma~\ref{det} take the single ideal \(\mathfrak Q=\mathfrak P\) and no archimedean places. Put \(T_*=T_0=w_{j_*},\ T_1=w_{j_1}\). The repetition is harmless, as the row independence uses only the shift in \(x\) and \(z\ne1\).
+
+Use \(D_0=Jq,\ K_0=(J+1)q\) in the grid and restrict the second family of rows to \(|\beta|<\xi D_0\). The injectivity argument applies verbatim because it needs only \(K_0=D_0+q\) to absorb the rounding loss. Both families have order \(q^2\) rows, with constants depending on \(J,\xi\). The width of each \(\Lambda_\beta\) is at most
+\[
+          L_J=1+(J+1)/2+2\xi(J+1),
+\]
+since \(x+v\cdot y/(2q)\) lies between zero and \(1+K_0/(2q)\). All binomial estimates still have cost \(O_J(D_0)\), and \(n=x+\lceil K_0/2\rceil\) remains nonnegative. Replacing the width four by \(L_J\) in the penultimate inequality of Lemma~\ref{det}, and using (S4), gives
+\[
+  (1-\xi)D_0\,\frac u3
+      \le K_0(2\delta u/3+o(u))+L_J h(z)+O_{J,\xi}(D_0).
+\]
+Here \(\log\Nm\mathfrak P/d=2u/6\) and
+\(\ord_{\mathfrak P}(1-z)=B\ge q\).
+By \(h(z)\le W\) and (S1), division by \(D_0u/3\) and passage to the limit yield
+\[
+      1-\xi\le 2\delta(1+1/J)+\frac{L_J}{J(1-\zeta)} .
+\]
+First let \(\xi,\zeta\) tend to zero and then \(J\) to infinity. This gives
+\(1\le 2\delta+1/2\), contradicting \(\delta<1/4\). Thus (S3) holds.
+
+For \(a\le1\), combine (S3) with the first bound of Theorem~\ref{trace}, using \(D_L\ll D^3\), to obtain the exponent \(15/22\) as in its split case. For \(1<a<\sqrt e\) we obtain
+\[
+       \limsup\frac{\log W}{\log(DR)}
+               \le\frac{a/2+7/8}{a+1}\le\frac{11}{16}
+               <\vartheta .
+\]
+Both cases contradict the initial assumption. This proves Theorem~\ref{shortideal}.
+\qed
+
+\subsection{The improvement using real Dirichlet characters}
+
+\begin{cor}\label{char}
+Under the Riemann hypothesis for real primitive Dirichlet characters one has
+\[
+                        W\ll_\epsilon (DR)^{9/14+\epsilon}.
+\]
+\end{cor}
+
+\begin{proof}
+Suppose this estimate fails with a fixed positive error in the exponent. The argument giving (S1) works unchanged for this exponent above \(1/2\), but we keep the split case as well. At a split prime write \(\tau\) for the transposition interchanging the two low images. Take \(\mathfrak Q=\mathfrak P\,\tau\mathfrak P\). Since decomposition at \(\mathfrak P\) is trivial, these are distinct primes and \(\log\Nm\mathfrak Q=2u\), just as for one prime in residue degree two. We have \(\tau z=z^{-1}\), and every \(w_{j,\mathfrak c}\) is inverted by \(\tau\). Thus the congruence at the second prime follows from that at the first, which has at most \(p-1\) nonzero residues. The same inversion shows that the distinctness argument for fixed \(j\) works at both primes together, with the same lower height \(2u/6\).
+
+For every fixed \(0<\delta<1/4\), we have \(p^{\delta-o(1)}\) available primitive ideals of norm \(\le p^\delta\). Indeed, put \(X=p^\delta\) and take the primitive quadratic character \(\chi\) of the resolvent with conductor \(m\mid D\). Lemmas 2.2 and 2.3 of \cite{LLS} give
+\[
+    \left|\sum_{n\le X}\Lambda(n)\chi(n)\log(X/n)\right|
+                      \ll (\sqrt X+1)\log^2(2mX)=o(X)
+\]
+since \(\log D=O(u)\). Here the real character permits taking real parts, and Lemma 2.3 at a fixed sufficiently large argument bounds \(|\Re B(\chi)|\ll\log(2m)\). The unsigned sum has main term \(X\) by the prime number theorem. Prime powers of exponent at least two contribute \(O(\sqrt X\log^3 X)\), and primes dividing \(D\) contribute \(O(\log D\log X)\) among the first powers. Thus \(\gg X/\log^2 X\) unramified primes up to \(X\) have Frobenius a transposition, each supplying a degree-one prime in \(K\).
+
+Consequently (S3) holds with \(\theta_a=1/4\) for every finite \(a\), in both splitting cases. This gives
+\[
+           W\le\min(D^{3/2},D^{1/2}p^{3/4})(DR)^{o(1)}
+                     \le (DR)^{9/14+o(1)}
+\]
+by taking the two bounds to powers \(1/7\) and \(6/7\), a contradiction.
+\end{proof}
+
+
+\section{Mordell equations and elliptic curves}
+
+Call an integral pair \((x,y)\) minimal for scaling if there is no prime \(p\) with \(p^2\mid x,\ p^3\mid y\). For \(k\in\Z\setminus\{0\}\) put
+\[
+           D_2(k)=\prod_p p^{\min(2,v_p(k))}.
+\]
+
+\begin{cor}\label{mordell}
+Let \((x,y)\) be minimal for scaling and satisfy \(y^2=x^3+k\) with \(k\ne0\). Put \(X=D_2(k)\), or \(X=\rad(k)\) if \(x,y\) are coprime. Then
+\[
+          \log\max(2,|x|,|y|)
+                \le X^{3/4}\exp(O(\mathcal E(100+\log X))).
+\]
+The same bound with \(1/2\) holds if the splitting field of \(f(T)=T^3-3xT-2y\) has degree less than six.
+\end{cor}
+
+\begin{proof}
+Put \(K=\Q[T]/(f)\) and let \(r\) be the class of \(T\). The discriminant of \(f\) is \(\Delta=-108k\). Write \(r_i\) for the three roots and set
+\[
+             \omega_0=\Delta/f'(r),\qquad
+             (\omega_0)_i^2=\Delta(r_j-r_l)^2
+                  \quad(\{i,j,l\}=\{1,2,3\}).
+\]
+The identity follows by cancelling factors in the discriminant and proves integrality. The trace is zero by Lagrange interpolation of the constant polynomial, and the absolute norm is \(|\Delta|^2\). Divide by the largest positive integer \(g\) giving an integral \(\omega=\omega_0/g\). Thus the primes of \(M\) in Theorem~\ref{trace} divide \(6k\).
+At a finite prime \(p\) set \(d_p=\min_{i<j}v_p(r_i-r_j)\ge0\). Since the sum of the roots is zero, \(v_p(r_i)\ge d_p-v_p(3)\) for all \(i\). Hence
+\[
+    v_p(3x)\ge2(d_p-v_p(3)),\qquad
+    v_p(2y)\ge3(d_p-v_p(3)).
+\]
+By minimality \(d_p<1\) when \(p>3\), and \(d_p<3\) otherwise. Also \(d_p=0\) for \(p\nmid\Delta\). Thus
+\[
+        v_p(g)\le v_p(\Delta)/2+d_p,\qquad
+        g\ll |\Delta|^{1/2}\rad(\Delta).
+\]
+At infinity the identity for \((\omega_0)_i\) gives \(\max|r_j-r_l|\ll \rad(\Delta)\exp W\). The root sum is zero, so the same bound holds for every root. The coefficients therefore satisfy
+\[
+             \log\max(2,|x|,|y|)\ll W+\log(2\rad(k)).           \tag{2}
+\]
+For \(p>3\), the discriminant exponent of \(K\) is at most two by tameness, and at most \(v_p(k)\) by the discriminant of the displayed order. This gives \(DR\ll D_2(k)\). Moreover, at any prime \(p>3\) dividing \(k\) but not \(x\), there is a double root \(-y/x\) and a distinct simple root \(2y/x\) modulo \(p\). The simple root lifts, and the discriminant of the remaining quadratic factor differs from \(\Delta\) by a unit square over \(\Q_p\). Its field discriminant exponent is \(v_p(k)\bmod 2\), since \(p\) is odd. Thus \(DR\ll\rad(k)\) in the coprime case. Apply Theorem~\ref{trace} and (2).
+\end{proof}
+
+Using Theorem~\ref{shortideal} gives \(X^{\vartheta+\epsilon}\) up to an \(\epsilon\)-dependent constant in this corollary. Corollary~\ref{char} gives \(X^{9/14+\epsilon}\) under its hypothesis. The comparison with \cite[Theorems 1.1 and 1.3]{Pasten} depends on the prime powers in \(k\). The exponent \(1/2\) there is better in terms of \(|k|\) itself. The truncated bound there also contains a factor \(\log(2|k|)\). The point of the estimate above is uniformity when the support is prescribed and the exponents are unrestricted, under the stated minimality condition.
+
+For instance, for coprime \(x,y\) with \(y^2=x^3+a z^2\) and fixed \(a\ne0\), \(z\ne0\), the same proof gives
+\[
+            \log\max(2,|x|,|y|)
+                \le \exp\big(O_a(\mathcal E(100+\log\rad z))\big).
+\]
+Indeed \(D\) is bounded in terms of \(a\), so use the first term of the minimum in Theorem~\ref{trace}.
+
+\begin{proof}[Proof of Theorem~\ref{elliptic}]
+Use \(c_6^2=c_4^3-1728\Delta_E\) and choose \(s\) maximal with \(s^2\mid c_4,\ s^3\mid c_6\), so \(s^6\mid1728\Delta_E\). The short model with coefficients \(-c_4/48,-c_6/864\) shows that \(v_p(s)\le1\) for \(p\ge5\), and \(v_2(s)\le3,\ v_3(s)\le2\). Otherwise dividing its coefficients by \(p^4,p^6\) gives an integral model of smaller discriminant valuation. Thus \(\log s\ll\log N\).
+
+Use the proof of Corollary~\ref{mordell} on \(x=c_4/s^2,\ y=c_6/s^3,\ k=-1728\Delta_E/s^6\). The cubic algebra is that of the three nonidentity points of order two. Scaling preserves the algebra, and before scaling
+\[
+ (12T+b_2)^3-3c_4(12T+b_2)-2c_6
+                  =432(4T^3+b_2 T^2+2b_4T+b_6)
+\]
+in the usual Weierstrass notation. The primes of \(M\) and \(D\) divide \(6N\). At multiplicative primes \(p>3\), \(c_4\) is a unit, so the discriminant exponent of \(K\) is at most one by the quadratic factor argument. At additive primes \(p>3\) the exponent is at most two, and the conductor exponent is two. We use here the standard reduction and conductor formulas \cite[III.1 and VII.5]{Sil}, \cite{Conductor}. The exponents of \(D\) at 2 and 3 are absolutely bounded. Consequently \(DR\ll N\). Use (2), Theorem~\ref{trace} and the bound on \(\log s\) to conclude. With the same \(DR\ll N\), Theorem~\ref{shortideal} and Corollary~\ref{char} give the refinements stated in Section 1. A rational point of order two gives a reducible cubic, hence splitting field of degree at most two.
+\end{proof}
+
+\section{Primitive values of binary cubics}
+
+\begin{cor}
+Let \(F\) be an integral binary cubic of discriminant \(\Delta\ne0\) and coefficient bound \(H\ge2\). Write \(D\) for the discriminant of the maximal order of the associated cubic algebra and \(D_L\) for the discriminant of its splitting field. Given coprime integers \(x,y\) with \(m=F(x,y)\ne0\), put
+\[
+           X=D\prod_{\substack{p\mid\Delta m\\p\nmid D}}p.
+\]
+Then
+\[
+  \log\max(2,|x|,|y|)
+      \ll \log H+\min\{\sqrt{D_L},X^{3/4}\}
+                         \exp(O(\mathcal E(100+\log X))).
+\]
+In particular for fixed \(F\) the bound depends only on the radical of \(m\), with subexponential growth in that radical.
+\end{cor}
+
+\begin{proof}
+
+By a unimodular substitution of bounded size arrange \(a=F(1,0)\ne0\), since a nonzero cubic cannot vanish at all four points \((1,j)\) for \(0\le j\le3\). Write \(f(T)=aT^3+bT^2+cT+d=F(T,1)\), and let \(r\) be the class of \(T\) in \(K=\Q[T]/(f)\). The abelian group spanned by \(1,ar,w_0=ar^2+br\) is an order because
+\[
+ (ar)^2=aw_0-b(ar),\quad (ar)w_0=-c(ar)-ad,\quad
+ w_0^2=-cw_0-d(ar)-bd.
+\]
+Its discriminant is \(a^4\) times the power-basis discriminant, hence \(\Delta\). By Lagrange interpolation the traces of \(r^j/f'(r)\), \(0\le j\le3\), are \(0,0,1/a,-b/a^2\).
+Consequently \((x-ry)/f'(r)\) is in the trace dual of this order, with pairings \(0,-y,x\) against the displayed basis. Inverting the trace matrix gives
+\[
+ \omega_0=\frac{\Delta(x-ry)}{f'(r)}\in\OO_K,\qquad
+ \Tr\omega_0=0,\qquad |\Nm\omega_0|=|\Delta|^2|m|.
+\]
+For the last equality use \(\Nm(x-ry)=F(x,y)/a\) and \(|\Nm f'(r)|=|\Delta/a|\).
+
+Take the largest positive integer \(g\) with \(\omega=\omega_0/g\) integral. The trace pairings give \(g\mid\Delta\) since \(x,y\) are coprime. Thus
+\[
+ |x|=\left|\frac{g}{\Delta}\Tr(\omega w_0)\right|,\qquad
+ |y|=\left|\frac{g}{\Delta}\Tr(\omega ar)\right|.
+\]
+The root bound gives \(\log\max(2,|x|,|y|)\ll W+\log H\). The primes of \(M\) divide \(\Delta m\), so \(DR\le X\) in Theorem~\ref{trace}, which proves the corollary.
+\end{proof}
+
+\section{Checks and scope}
+
+Four Lean 4 files accompany this paper. \texttt{HomogeneousTraceRows} proves the homogeneous row expansion and the divisibility of its remainder. \texttt{HomogeneousTraceDet} uses a block matrix to pass from these remainders to the ideal containing the determinant. Both statements allow a nonunit common residue. \texttt{TraceIdealBounds} checks numerical inequalities in the exponent comparisons. \texttt{CubicTraceTransfer} proves the polynomial identities for the trace, norm, discriminant, double root, two-torsion polynomial and trace dual over arbitrary commutative rings. The rank, height, ideal matching, prime estimates and the remaining parts of the conductor transfer are written arguments.
+
+An exact arithmetic test covers 32 grids, including repeated parameters and nonunit residues. A separate PARI/GP test uses 1,372 nonsingular integral models, with splitting field degrees \(1,2,3,6\) all represented. It checks the cubic trace and norm identities, primitivity after division and that \(DR\) divides \(N\) away from 2 and 3. These finite tests do not establish the asymptotic estimates.
+
+\paragraph{Draft status.} This manuscript was prepared with AI assistance, including the mathematical arguments and checks. It is circulated for independent verification.
+
+\begin{thebibliography}{99}
+\bibitem{Det}
+H.~Pasten.
+\emph{A bound related to the abc conjecture}.
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, 2026.
+
+\bibitem{Height}
+H. Pasten.
+\emph{Improved bounds for Szpiro's conjecture}.
+\href{https://arxiv.org/abs/2609.17390}{arXiv:2609.17390}, 2026.
+\bibitem{Pasten}
+H. Pasten.
+\emph{Power-saving bounds for Thue--Mahler and Mordell equations}.
+\href{https://arxiv.org/abs/2608.23559v2}{arXiv:2608.23559v2}, 2026.
+
+\bibitem{Sil}
+J. H. Silverman. \emph{The Arithmetic of Elliptic Curves}, 2nd edition, Springer, 2009.
+
+\bibitem{Conductor}
+The LMFDB Collaboration.
+\href{https://www.lmfdb.org/knowledge/show/ec.conductor}{Conductor of an elliptic curve}, reviewed entry.
+
+\bibitem{Burgess}
+D.~A.~Burgess.
+\emph{On character sums and L-series. II}.
+Proceedings of the London Mathematical Society (3) 13 (1963), 524--536.
+\href{https://doi.org/10.1112/plms/s3-13.1.524}{DOI 10.1112/plms/s3-13.1.524}.
+
+\bibitem{Sift}
+J.-C. Schlage-Puchta.
+\href{https://www.mathematik.uni-rostock.de/storages/uni-rostock/Alle_MNF/Mathematik/Struktur/Lehrstuehle/Algebra/papers/Bianchi.pdf}{\emph{Sifted character sums and free quotients of Bianchi groups}}, Theorem 2, pp.~1--2.
+\bibitem{LLS}
+Y.~Lamzouri, X.~Li, K.~Soundararajan.
+\emph{Conditional bounds for the least quadratic non-residue and related problems}.
+\href{https://arxiv.org/abs/1309.3595}{arXiv:1309.3595}.
+\end{thebibliography}
+\end{document}

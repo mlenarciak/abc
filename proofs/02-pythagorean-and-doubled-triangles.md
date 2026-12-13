@@ -11,7 +11,7 @@ For fixed $ε>0$, set $δ=ε/(4+3ε)$. For a primitive positive sum $a+b=c$, wri
 2. For each, use one ordering $(u,v)$ of $(a,b)$ with $v$ odd. Either ordering is available for even $c$ and the even summand must be $u$ for odd $c$.
 3. Require $(c^2+u^2)^2≤C_ε\operatorname{rad}(xyz)^{1+δ}$ for the selected triangle $(x,y,z)=(v(c+u),2cu,c^2+u^2)$.
 
-The triple is the Euclidean construction in the original transfer. This test generates at most $X^{2/(3(1+ε))+o(1)}$ sources up to $c≤X$ for fixed $ε$, and does not require the radical of the remaining third entry to generate them. It is an infinite sufficient test. The uniform estimate in step 3 remains open. [Kernel-checked sufficient theorem](../lean/TransferPairs.lean) · [Earlier unrestricted triangle equivalence](../lean/PythagoreanABC.lean)
+The triple is the Euclidean construction in the original transfer. This test generates at most $X^{2/(3(1+ε))+o(1)}$ sources up to $c≤X$ for fixed $ε$, and does not require the radical of the remaining third entry to generate them. It is an infinite sufficient test. The unrestricted triangle equivalence and [integer abc](00-effective-abc.md) now give step 3. [Kernel-checked sufficient theorem](../lean/TransferPairs.lean) · [Earlier unrestricted triangle equivalence](../lean/PythagoreanABC.lean)
 
 ## Why the filter works
 

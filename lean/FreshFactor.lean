@@ -28,11 +28,17 @@ theorem extract {B C : ℕ} (hB : 0 < B) (hC : 0 < C)
   have pos := hp.factorization_pos_of_dvd hf hf'
   omega
 
-/-- The arithmetic squarefree kernel, used only at positive inputs. -/
-noncomputable def sf (n : ℕ) : ℕ := Classical.choose (Nat.sq_mul_squarefree n)
+theorem square_decomposition (n : ℕ) : ∃ d z : ℕ, z^2 * d = n ∧ Squarefree d := by
+  by_cases hn : n = 0
+  · exact ⟨1, 0, by simp [hn], squarefree_one⟩
+  obtain ⟨d, z, _, _, h, hs⟩ := Nat.sq_mul_squarefree_of_pos (Nat.pos_of_ne_zero hn)
+  exact ⟨d, z, h, hs⟩
 
-private theorem repr (n : ℕ) : ∃ z, z^2 * sf n = n ∧ Squarefree (sf n) :=
-  Classical.choose_spec (Nat.sq_mul_squarefree n)
+/-- The arithmetic squarefree kernel, used only at positive inputs. -/
+noncomputable def sf (n : ℕ) : ℕ := Classical.choose (square_decomposition n)
+
+theorem repr (n : ℕ) : ∃ z, z^2 * sf n = n ∧ Squarefree (sf n) :=
+  Classical.choose_spec (square_decomposition n)
 
 theorem kernel_of_repr {n d z : ℕ} (hn : 0 < n) (hs : Squarefree d) (he : z^2*d=n) :
     sf n = d := by

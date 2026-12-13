@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Interpolation and the mean exponents of large primes in abc triples},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} MEAN EXPONENTS IN ABC TRIPLES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 22 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\newcommand{\R}{\mathbb R}
+\heading{Interpolation and the mean exponents\\[3pt]of large primes in abc triples}
+
+\begin{abstract}
+Let \(a+b=c\) be a primitive positive triple, \(U=\log\rad(abc)\) and \(T=\log\log c\). We study sequences for which \(T\log T/U\) has a positive limit. A fractional choice of interpolation parameters gives an exponential bound for the share of the height carried by primes of small logarithm relative to \(U\). At the upper limit \(1/3\), one or two primes account for almost the entire log radical of each side. A second interpolation region forces the three arithmetic means of their exponents to agree exactly.
+\end{abstract}
+
+\section{Results}
+
+All logarithms are natural. Put \(\rad(m)=\prod_{p\mid m}p\). We work with sequences of coprime positive integers \(a,b\), \(c=a+b\to\infty\), and set
+\[
+  H=\log c,\quad T=\log H,\quad U=\log\rad(abc),\quad e_p=v_p(abc).
+\]
+Assume that \(T\log T/U\to\alpha>0\). Then \(U\sim T\log T/\alpha\). For any prime divisor of \(abc\) put \(t_p=(\log p)/U\) and \(s_p=Ue_p/H\). Thus \(t_p s_p\) measures its contribution to the logarithm of its side divided by \(H\).
+
+\begin{theorem}\label{atom}
+If \(p\) varies along the sequence with \(s_p\to s>0\) and \(t_p\to t\), then \(t>0\) and
+\[
+        \alpha\le\inf_{\xi\ge0}
+                 \left(t\xi+\frac1s\frac{\xi}{e^\xi-1}\right).     \tag{A}
+\]
+The quotient at \(\xi=0\) is one. For each fixed \(0<\delta\le\alpha/2\),
+\[
+ \limsup\sum_{\substack{p\mid abc\\ \log p\le\delta U}}
+               \frac{e_p\log p}{H}
+       \le \frac{\alpha}{\delta^2}\exp(1-\alpha/\delta).          \tag{B}
+\]
+\end{theorem}
+
+For example, ordering all primes of the triple by decreasing size, the total contribution after the first \(m\) has upper limit at most \(\alpha m^2\exp(1-\alpha m)\) for \(m\ge2/\alpha\). Indeed all these primes have \(\log p\le U/m\).
+
+\begin{theorem}\label{mean}
+If \(\alpha=1/3\), for each side \(Z=a,b,c\) put
+\[
+               S_Z=\{p\mid Z:\log p\ge U/8\},\qquad d_Z=\#S_Z .
+\]
+Then eventually \(d_Z\in\{1,2\}\) and, with \(P_0=U/3\),
+\[
+ \log p\sim P_0/d_Z,\qquad v_p(Z)\sim H/P_0\quad(p\in S_Z),
+ \qquad
+ \sum_{\substack{p\mid Z\\p\notin S_Z}}\log p=o(P_0).              \tag{C}
+\]
+Moreover, for all sufficiently late triples there is exact equality
+\[
+  \frac1{d_a}\sum_{p\in S_a}v_p(a)
+   =\frac1{d_b}\sum_{p\in S_b}v_p(b)
+   =\frac1{d_c}\sum_{p\in S_c}v_p(c).                            \tag{D}
+\]
+\end{theorem}
+
+The existence of a sequence with \(\alpha>0\) is open. The abc conjecture would exclude every such sequence. Pasten \cite[Theorem 1.1]{Grid} obtains \(T\ll U/\log U\). Research Note 18 \cite[Theorem 1]{Earlier} gives the upper limit \(1/3\) for \(T\log U/U\), which has the same limit as \(T\log T/U\) here. We will use two other estimates from that note, its Proposition 4 and Corollary 5 in Section 6. In the present range \(T/\sqrt{U\log U}\to\infty\) they give
+\[
+   \log Z\sim H,\qquad
+   \max_{p\mid abc} e_p\le(1+o(1))\frac{H}{T\log T},\qquad
+   e_p>\frac H{U\log U}\ \Longrightarrow\ \log p\ge(1-o(1))T.
+\]
+We also use Pasten's bound \(\sum_{p\mid abc}\log e_p\le(8/3+o(1))U\) from \cite[Theorem 1.10]{Shimura}. We give details of both new interpolation arguments. The first proves (A) and the second is used for (D).
+
+\section{Interpolation with fractional steps}
+
+For \(y\in\Z_{\ge0}^r\) write \(|y|=\sum y_i\). A grid interpolates a polynomial space if restriction to that grid is injective.
+
+
+Let \(r\ge1\) and let \(a\ge1\) be an integer. Let \(\delta\ge0\). Fix integers
+\[
+  0=g_0<g_1<\cdots<g_r=M,\quad
+  h_i=g_i-g_{i-1}\le a+\delta g_{i-1}\quad(1\le i\le r).
+\]
+Use any field \(k_0\), \(R=k_0[u,Y_0,\dots,Y_{r-1}]\), and put \(Y_r=1\).
+Define
+\[
+             I=(u^M-1,u^{g_i}Y_i-1:0\le i<r).
+\]
+For each integer \(L\ge1\) the quotient \(R/I^L\) is spanned by the monomials
+\[
+       u^kY^y,\qquad
+       0\le k<a L+(r+2)M,\qquad |y|\le(1+\delta)L+r+1.
+                                                               \tag{1}
+\]
+The bound does not require \(M\) to be prime to the characteristic.
+\begin{proof}
+Write \(G_i=u^{g_i}Y_i-1\) for \(0\le i\le r\). Work in
+the quotient by \(I^L\), where \(u\) is a unit since \((u^M-1)^L=0\).
+In particular products involving negative powers of \(u\) make sense.
+For \(i>0\) put \(\alpha_i=\max(0,g_i-a)\) and \(\alpha_0=0\).
+For \(m\ge0\), modulo the earlier generators \(G_0,\ldots,G_{i-1}\)
+we have
+\[
+  u^{-\alpha_i m}G_i^m
+   = \sum_{j=0}^m(-1)^{m-j}\binom mj
+  u^{(g_i-\alpha_i)j+w}Y_i^jY_{i-1}^\ell,                       \tag{2}
+\]
+where \(\ell=\lceil \alpha_i(m-j)/g_{i-1}\rceil\),
+\(w=\ell g_{i-1}-\alpha_i(m-j)\). If \(i\le1\) take \(\ell=w=0\)
+and omit the last factor. This follows by the binomial theorem and
+\(Y_{i-1}=u^{-g_{i-1}}\). We have \(0\le w\le M\) and
+\(\ell\le(1+\delta)(m-j)+1\), so the polynomial on the right, denoted
+\(H_{i,m}\), has \(u\)-degree at most \(am+M\) and \(Y\)-degree at most
+\((1+\delta)m+1\).
+
+Let \(V\) be the span in (1). We prove \(G^n R\subset V\) modulo \(I^L\)
+by descending lexicographic induction on \(n=(n_0,\ldots,n_r)\) with
+\(|n|<L\), ordering \(n_0\) first. Larger total degrees at least \(L\)
+already give zero. In \(\prod_{i=0}^r H_{i,n_i}\) use (2).
+Every error has a first factor \(i\) where an earlier generator
+occurs. All preceding factors are unchanged up to powers of the unit \(u\),
+so this error lies in a lexicographically larger monomial ideal.
+The terms without errors give a unit power of \(u\) times \(G^n\).
+Products of the displayed polynomial by \(1,u,\dots,u^{M-1}\) lie in
+\(V\) by the degree estimates. The powers with the common unit shift
+still span \(R/I\). Hence all of \(G^n R\) lies in \(V\) since the remaining
+multiples \(G^n I\) are in larger monomial ideals. The case \(n=0\)
+proves the claim.
+\end{proof}
+The useful explicit choice is \(h_i=a+\lfloor\delta g_{i-1}\rfloor\).
+For \(a>1\) and \(\delta>0\),
+\[
+  (a-1)\frac{(1+\delta)^r-1}{\delta}\le M
+         \le a\frac{(1+\delta)^r-1}{\delta}.                       \tag{3}
+\]
+The value for \(\delta=0\) is \(ar\).
+\begin{lem}\label{fractional}
+Let \(q\) be a prime, \(D\) a positive integer and \(L=D+q-1\). Suppose
+\(v_i\equiv g_i\bmod M\) for \(0\le i<r\). The integer grid
+\[
+     y\ge0,\quad |y|\le(1+\delta)L+r+1,\qquad
+     0\le Mq x+v\cdot y<a L+(r+2)M
+                                                               \tag{4}
+\]
+interpolates all polynomials over \(\Q\) of weighted degree
+\(<D\), with \(x\) of weight \(q\) and each \(y_i\) of weight one.
+\end{lem}
+\begin{proof}
+We adapt the argument of Pasten \cite[Lemma 2.1]{Grid}.
+A nonzero polynomial \(F\) vanishing on the grid can be scaled to take integral
+values on all of \(\Z\times\mathbb N^r\), at least one value prime
+to \(q\), by Zariski density. On \(\F_q[u,Y]\) attach to \(u^jY^y\) the value
+\(F((j-v\cdot y)/(Mq),y)\) modulo \(q\) if \(j\equiv v\cdot y\bmod Mq\),
+zero otherwise. We can allow all \(j\in\Z\).
+For any nonnegative \(b_i\equiv v_i\bmod Mq\),
+\[
+           I=(u^M-1,u^{b_i}Y_i-1:0\le i<r).
+\]
+A factor \(u^{b_i}Y_i-1\) applies a difference in \(x,y_i\) lowering
+weighted degree by at least one, and \((u^M-1)^q=u^{Mq}-1\)
+a difference lowering it by \(q\). Both preserve the congruence.
+Rounding the exponent of \(u^M-1\) down to a multiple of \(q\)
+loses at most \(q-1\) factors, so the functional annihilates \(I^{L}\),
+including arbitrary Laurent monomial multiples.
+This argument takes differences of integral values over \(\Q\)
+before reducing. By (1) and the assumption on the grid the functional
+is zero, a contradiction.
+\end{proof}
+
+\section{Contribution of a single prime}
+
+Assume \(s_p\to s>0\) and \(t_p\to t\). Take \(X\) to be the side divisible by \(p\). For \(X=a,b,c\) respectively take \(z=b/c,a/c,-a/b\). Put
+\[
+  A=e_p,\quad Q=p,\quad P=\log Q,\quad B=H/A .
+\]
+Then \(\log A\sim T\), \(z\equiv1\bmod Q^A\), \(P\ge(1-o(1))T\), \(P\le B\sim U/s\). We write \(\ell_l(z)=-v_l(z)\log l\) for any prime \(l\) and \(\ell_\infty(z)=\log|z|\). Thus \(h(z)=\sum_v\max(0,\ell_v(z))\le H\).
+
+Fix \(0<\lambda<1\). There exist \(\gg\exp(c_0T)\) distinct indices \(j\le A/4\), for some fixed \(c_0>0\), and nonzero rationals \(T_j\) with common integral residue modulo \(Q\), such that
+\[
+    \ell_v(T_j)\le (j/A)\ell_v(z)+C_v,\qquad
+    C_p=0,\quad C_v\ge0,\quad B_*=\sum_v C_v=P-\lambda T+o(1).
+\]
+Here is a direct construction. Fix \(\lambda<\sigma<\sigma'<1\). At the \(O_{\sigma'}(U/T)\) primes with \(|v_l(z)|>H^{1-\sigma'}\), by the exponent product bound in Section 1, partition the fractional parts of \(jv_l(z)/A\) into intervals of length \(U^{-2}\) for \(1\le j\le H^\sigma\). There are \(\exp(o(T))\) records. Subtract the smallest index in a largest class from all the others. This leaves \(\exp((\sigma-o(1))T)\) distinct positive indices with errors from integers at most \(U^{-2}\) at every prime, since the remaining primes have \(j|v_l(z)|/A\ll U H^{\sigma-\sigma'}\).
+Take \(t_j\) with the nearest integral valuations and positive sign. For each such \(j\) use all \(T_j=\rho t_j\) with \(1\le\rho\le e^{P-\lambda T}\) integral. Group the pairs by residue modulo \(Q\). Each \(t_j\) is a \(Q\)-unit and the multiplier range has length below \(Q\), so the indices in each group are distinct. The largest group works with \(C_l=U^{-2}\log l\) on the support of \(z\), zero elsewhere at finite places, and \(C_\infty=P-\lambda T+U^{-1}\) by the product formula.
+
+We prove for each \(\xi\ge0\), using the continuous value at zero,
+\[
+ \lambda\le \frac1\alpha\left(t\xi+\frac1s\frac{\xi}{e^\xi-1}\right).
+                                                               \tag{5}
+\]
+Choose fixed \(0<b_0<1,\ 0<\epsilon<1/2\) and put
+\[
+ r=\left\lfloor\frac{(1-\epsilon)\log T}{\log(1/b_0)}\right\rfloor,\quad
+  \delta=\xi/r,\qquad a_0=r .
+\]
+Use \(a=a_0\) in (3), so \(M/(a_0r)\to(e^\xi-1)/\xi\), with limit one for \(\xi=0\). There exists a prime \((1-\epsilon)A<q\le A\) such that every arc of radius \(\epsilon/M\) in \(\R/\Z\) contains at least two visits of \(qj/A\) counted by index. Indeed \cite[Section 2.1]{Earlier} bounds the number of exceptional integers by \(O_\epsilon(A M^3/\#\{j\})=o(A/\log A)\) by Fourier orthogonality and the triangular function. The prime number theorem suffices since \(\log A\sim T\).
+Choose \(j_*\) and distinct further indices \(j_i\), \(0\le i<r\), using arcs centered at \(qj_*/A+g_i/M\). This gives
+\[
+    \lambda_i=(j_i-j_*)/A,\qquad v_i\equiv g_i\bmod M,\qquad
+                  |q\lambda_i-v_i/M|\le\epsilon/M .
+\]
+Set \(T_*=T_{j_*}\), \(W_i=T_{j_i}\), \(D=r^2q\), \(L=D+q-1\) and \(K=\lfloor(1+\delta)L+r+1\rfloor\). Take grid (4) and its translate by one in \(x\). The width \(w\) of \(x+\sum_i\lambda_i y_i\) is bounded by
+\[
+     w\le 1+\frac{a_0L+(r+2)M+2\epsilon K}{Mq},\qquad
+                   \limsup\frac{w q r}D\le\frac{\xi}{e^\xi-1}.
+\]
+
+Put \(n=x+3K\), so \(0\le n\le 6K\). Use columns indexed by this union and the two families of rows
+\[
+ \binom n a\binom y\nu\quad (qa+|\nu|<D),
+       \qquad
+ \binom y\beta z^n T_*^{K-|y|}W^{y-\beta}
+                                     \quad(|\beta|<b_0D).
+\]
+Binomials and powers of tuples are products. The second row is zero unless \(y\ge\beta\) componentwise. In a relation, subtracting \(z\) times the relation on the original grid from its translate shows the polynomial part \(F\) satisfies \(F(x+1,y)=z F(x,y)\) identically by Lemma~\ref{fractional}. As \(z\ne1\), comparison in the highest power of \(x\) gives \(F=0\). Dividing out the common exponential and applying the lemma again shows that the second family is independent. The row counts satisfy
+\[
+ \frac{N_0}{N_1}
+    \le r^2\binom{D+r}r\bigg/\binom{\lceil b_0D\rceil-1+r}r
+    \le(1+o(1))r^2 b_0^{-r}=o(T),\qquad \log(N_0+N_1)=O(K).
+\]
+The ratio follows by multiplying \(r\) factors, since \(r^2/D\to0\).
+
+Choose a nonzero minor using all rows. At \(p\) expand the second family in the first binomial basis. For \(a\ge0\) and \(\nu\ge\beta\) the coefficient is
+\[
+     \binom\nu\beta (z-1)^a (W-T_*)^{\nu-\beta} T_*^{K-|\nu|},
+                            \qquad |\nu|\le K .
+\]
+After subtracting terms of weight \(<D\), the remaining entries are divisible by \(Q^{D-|\beta|}\) locally since \(A\ge q\). At all other places the coefficient of \(\ell_v(z)\) in a nonzero entry's upper bound is
+\[
+       n+K j_*/A+\sum_i\lambda_i y_i-\sum_i\beta_i j_i/A .
+\]
+Its width is \(w\) and \(\ell_p(z)=0\), so its contribution after summing local maxima is at most \(wH\) per exponential row by the product formula. The other contributions are at most \((K-|\beta|)B_*+O(K)\) per such row. Binomials and determinant permutations cost \(O(K)\) per row because all upper arguments have total \(O(K)\). The product formula for the determinant gives
+\[
+    (1-b_0)D(P-B_*)\le (K-D) B_* + wH + O((1+N_0/N_1)K).
+\]
+Divide by \((1-b_0)DT\), using \((K-D)r/D\to\xi\), \(H/q\le B/(1-\epsilon)\), \(U/(T\log T)\to 1/\alpha\). Take the upper limit, then let \(\epsilon\downarrow0\) and \(b_0\uparrow1\), using \(\log(1/b_0)/(1-b_0)\to1\). This proves (5).
+
+\subsection{Consequences for small and large primes}
+
+Take \(\lambda\uparrow1\) in (5). If \(t=0\) the right side tends to zero as \(\xi\to\infty\), a contradiction. This proves (A). For \(0<t\le\alpha/2\), set \(a_1=\alpha/t\ge2\) and substitute \(\xi=a_1-1\) into (A). We get
+\[
+      ts\le\frac{a_1-1}{\exp(a_1-1)-1}\le a_1\exp(1-a_1),
+\]
+where the second inequality follows from \(\exp(a_1-1)\ge a_1\). Hence \(s\le(\alpha/t^2)\exp(1-\alpha/t)\), an increasing function of \(t\) for \(0<t\le\alpha/2\). The \(s_p\) are bounded by Section 1. Along a subsequence realizing the upper limit of their maximum over \(t_p\le\delta\), take a maximizing prime and pass to limits, treating the empty maximum as zero. A positive limiting maximum is bounded by the value at \(\delta\), by the argument just given. Since \(\sum_{p\mid abc}t_p=1\), this proves (B) and Theorem~\ref{atom}.
+
+Suppose now that \(\alpha=1/3\). On each side \(Z\), we have
+\(\sum_{p\mid Z}t_p s_p\to1\), and every \(s_p\le3+o(1)\). It follows that \(\sum_{p\mid Z}t_p\to1/3\) for each side, since the total is one. Subtracting these relations gives
+\[
+                 \sum_{p\mid Z}t_p|s_p-3|\longrightarrow0.
+\]
+Thus any prime with \(t_p\to t>0\) has \(s_p\to3\). Expanding \(\xi/(e^\xi-1)=1-\xi/2+O(\xi^2)\) at zero in (A) gives \(t\ge1/6\). The largest \(t_p\) outside \(S_Z\) therefore tends to zero. Apply (B) and let \(\delta\downarrow0\) to see that these remaining primes have total \(t_p s_p=o(1)\), hence total \(t_p=o(1)\). Each side now has either one prime of limiting weight \(1/3\) or two of weight \(1/6\), along any subsequence with convergent weights and fixed counts. This proves (C).
+
+\section{Interpolation in a triangular region}\label{triangle}
+
+Fix a large integer \(r\). Put
+\[
+  M=100r^3,\quad h=1200r^2,\quad
+  \omega=h/M=12/r,\quad \delta=1/(100r),\quad
+  \chi=1+\delta-\omega.
+\]
+One can choose integers \(0=g_0<\cdots<g_r=M\) satisfying
+\(g_i\le h+\chi g_{i-1}\) by taking
+\(g_i=\lfloor M(1-\chi^i)/(1-\chi^r)\rfloor\).
+Indeed \(r(1-\chi)=11.99\) and \(11.99/(1-e^{-11.99})<12\).
+Hence the slack at each step is \(\gg M/r\), and the increments before
+rounding are also \(\gg M/r\).
+
+In the polynomial ring from Section 2, take \(Y_r=1\) and
+\(G_i=Y_i-u^{g_i}\) for \(0\le i\le r\). Their ideal is
+\(\mathfrak I=(u^M-1,u^{b_i}Y_i-1:0\le i<r)\) whenever
+\(b_i\equiv-g_i\bmod M\), \(b_i\ge0\). This follows immediately by
+working modulo \(u^M-1\) where \(u\) is a unit.
+For every \(L\ge1\), a spanning set modulo \(\mathfrak I^L\) is given by
+\[
+        u^jY^y,\qquad 0\le j<hL+(r+2)M,\qquad
+                   |y|+j/M\le(1+\delta)L+r+2.                     \tag{6}
+\]
+To see this compress \(G_i^m\) modulo the earlier generators. Each
+term is, up to its signed coefficient,
+\(Y_i^{m-k}u^{g_i k}\), \(0\le k\le m\). Set
+\(n=\lfloor(g_i-h)_+ k/g_{i-1}\rfloor\), taking \(n=0\) if
+\(i\le1\). Replace this monomial by
+\[
+          Y_i^{m-k}Y_{i-1}^{n} u^{g_i k-n g_{i-1}}
+\]
+with the middle factor omitted for \(i=0\). The exponent of \(u\) is
+between zero and \(hk+M\), and \(n\le\chi k\). Thus the weighted total
+in (6) is at most \(m-k+\chi k+\omega k+1\le(1+\delta)m+1\).
+Products of the compressed polynomials multiplied by
+\(1,u,\ldots,u^{M-1}\) give the claim by the same descending
+lexicographic induction as in Section 2. The first
+error increases an earlier exponent, and all products of at least
+\(L\) generators are already zero.
+
+Let \(q\) be a prime, \(D=r^2q\), \(L=D+q-1\). Given integers
+\(v_i\equiv-g_i\bmod M\), the integer grid
+\[
+    y_i\ge0,\quad j=M q x+v\cdot y,\quad
+    0\le j<hL+(r+2)M,\quad |y|+j/M\le(1+\delta)L+r+2             \tag{7}
+\]
+interpolates weighted degree \(<D\) over \(\Q\), with \(x\) of
+weight \(q\). This follows from (6) and the difference argument in
+Lemma~\ref{fractional}, taking \(b_i\equiv v_i\bmod M q\).
+
+\section{An exact condition on the means}
+
+Suppose (D) fails infinitely often. After passing to a subsequence
+choose two sides \(B,C\) with different means, and let \(X\) be the
+third side. Choose \(z=B/C\) or \(z=-B/C\) so that \(|1-z|=X/C\).
+As before, \(\ell_l(t)=-v_l(t)\log l\) and \(\ell_\infty(t)=\log|t|\).
+Write
+\[
+  A=\min_{p\in S_X}v_p(X),\quad Q=\prod_{p\in S_X}p,\quad
+          P=\log Q\sim P_0,\quad G=T/2,\quad \eta=1/1000.
+\]
+We have \(z\equiv1\bmod Q^A\), \(H/A\sim P\) and \(h(z)\le H\).
+
+One can choose \(\lambda\in[0,1)\) for each triple so that
+\[
+  0<\{\lambda v_l(Z)\}<\eta\quad(l\in S_Z,\ Z=B,C),\qquad
+  \frac1{d_C}\sum_{l\in S_C}\{\lambda v_l(C)\}
+    -\frac1{d_B}\sum_{l\in S_B}\{\lambda v_l(B)\}\ge \gamma         \tag{8}
+\]
+for a fixed \(\gamma>0\). Here is an elementary construction. Put \(E=H/P_0\) and
+\[
+       \Delta=d_B\sum_{l\in S_C}v_l(C)-d_C\sum_{l\in S_B}v_l(B)\ne0.
+\]
+Take \(N=\lceil 4/\eta\rceil\) and \(m=N(N^4+1)>N^4\). For \(i=0,\ldots,m-1\) take the fractional parts of \(i v_l(Z)/(m|\Delta|)\) for the at most four primes. Two points lie in the same box of side \(1/N\). Subtracting gives a parameter \(\lambda_0=(i-i')/(m|\Delta|)\) and representatives \(u_l\) of \(\lambda_0 v_l(Z)\) modulo one with \(|u_l|<\eta/4\). The signed difference
+\[
+           d_B\sum_{S_C} u_l-d_C\sum_{S_B}u_l
+                \equiv \operatorname{sgn}(\Delta)(i-i')/m\bmod1
+\]
+has absolute value at least \(1/m\). Reverse the subtraction if needed to make it positive. Add \(\eta/(2E)\) to \(\lambda_0\) and reduce modulo one. Since \(v_l(Z)/E=1+o(1)\) on these primes, the representatives all move by \(\eta/2+o(1)\) into \((0,\eta)\). The difference of their block averages changes by \(o(1)\), proving (8) with \(\gamma=1/(8m)\).
+
+Set
+\[
+       V=\prod_l l^{\lfloor\lambda v_l(z)\rfloor},\qquad
+       E_l=\{\lambda v_l(z)\}\log l,\qquad
+       C_0=\sum_l E_l .
+\]
+Thus \(\ell_l(V)=\lambda\ell_l(z)+E_l\) and
+\(\ell_\infty(V)=\lambda\ell_\infty(z)-C_0\).
+All the \(E_l\) are nonnegative and zero at the primes of \(Q\).
+At every \(l\in S_C\), \(E_l\ge(1-\eta)\log l\).
+Moreover (C) and (8) give
+\[
+                C_0\le (1-\gamma+o(1))P.                          \tag{9}
+\]
+This is where it matters that the denominator uses negative valuations.
+
+\subsection{A small common residue}
+
+There are \(\gg\exp(T/5)\) distinct \(j\le H^{3/4}\), a single positive
+integer \(c_*\le 8e^G\), and signed integers \(0<|\rho_j|\le e^{P-G}\)
+with \(T_j=\rho_j V t_j\equiv c_*\bmod Q\), where
+\[
+      \ell_l(t_j)\le(j/A)\ell_l(z)+\epsilon_l,\quad
+      \ell_\infty(t_j)\le(j/A)\ell_\infty(z)+\epsilon_\infty,\qquad
+              \epsilon_v\ge0,\quad\sum_v \epsilon_v=o(1).                       \tag{10}
+\]
+Indeed use \cite[Theorem 1.10]{Shimura}
+to count \(O(U/T)\) primes with \(|v_l(z)|>H^{1/8}\).
+Partition the fractional parts \(jv_l(z)/A\bmod1\) at these primes
+into intervals of length \(U^{-2}\) for \(1\le j\le H^{3/4}\).
+The number of records is \(\exp(o(T))\). Subtract the least index in
+a largest class from every larger one in that class. The new indices
+have errors at most \(U^{-2}\) from integral values at those primes, and
+elsewhere the errors are at most \(H^{7/8}/A=o(U^{-2})\).
+Taking \(t_j\) to be the product with the nearest exponents gives
+(10) with \(\epsilon_l=U^{-2}\log l\) on the support of \(z\), \(\epsilon_l=0\)
+elsewhere, and \(\epsilon_\infty=U^{-1}\).
+
+For each of those \(\exp((3/4-o(1))T)\) indices, pigeonhole
+\(\rho V t_j-u\bmod Q\) with \(0\le \rho\le e^{P-G}\),
+\(0\le u\le8e^G\). Subtract two pairs in one residue class, choosing
+the sign to make the new \(u>0\). This is possible since \(\rho<Q\)
+and \(V t_j\) is a \(Q\)-unit. Also \(u<Q\), so the new \(\rho\) is nonzero.
+A second pigeonhole in \(u\) gives the asserted count. Denote the common \(u\) by \(c_*\). All the
+\(c_*,T_j\) are \(Q\)-units as each \(p\mid Q\) exceeds \(8e^G\) by (C).
+
+Set \(F_l=E_l+\epsilon_l\), \(F_\infty=P-G-C_0+\epsilon_\infty\). These are
+nonnegative by (9) and
+\[
+    \sum_v F_v=P-G+o(1),\quad
+     \ell_v(T_j)\le (\lambda+j/A)\ell_v(z)+F_v,\qquad
+                         \ell_v(c_*)\le F_v .                       \tag{11}
+\]
+In the last bound we used \(F_\infty\gg P\gg G\).
+
+\subsection{Vertical differences and the determinant}
+
+Take \(r=\lfloor\log T\rfloor\) and the labels from Section~\ref{triangle}.
+The triangular Fourier arc bound in Section 3
+gives a prime \((1-\eta)A<q\le A\) such that every arc of radius
+\(1/(4M)\) contains at least two visits \(qj/A\bmod1\) of the above
+index set. Indeed there are \(O(A M^3 e^{-T/5})=o(A/\log A)\)
+exceptional integers. Choose distinct indices \(j_i\) and integers
+\(v_i\equiv-g_i\bmod M\) with
+\[
+        \lambda_i=\lambda+j_i/A,\quad
+          |q\lambda_i-v_i/M|\le1/(4M).
+\]
+Use arcs centered at \(-g_i/M-q\lambda\), which are disjoint.
+Put \(W_i=T_{j_i}\), \(D=r^2q\), \(L=D+q-1\) and \(K=\lceil(1+\delta)L+r+2\rceil+q\).
+
+On the grid (7) and its translate by \(1\) in \(x\), put \(n=x+3K\),
+so \(0\le n\le 6K\) for large \(T\). Take the polynomial rows and
+the homogeneous exponential rows
+\[
+       \binom n a\binom y\nu\quad(qa+|\nu|<D),\qquad
+       \binom y\beta z^n c_*^{K-|y|}W^{y-\beta}
+                                            \quad(|\beta|<D/2).
+\]
+The usual convention sets the second expression to zero unless
+\(y\ge\beta\) componentwise. To see joint independence, consider a relation with polynomial part \(F\). Subtraction on the translate
+gives \(F(x+1,y)=z F(x,y)\) on (7), hence identically by interpolation.
+As \(z\ne1\), the polynomial is zero by comparing leading coefficients
+in \(x\). Interpolation after dividing out the common exponential
+gives independence for the second family. The row counts satisfy
+\(N_0/N_1\le(1+o(1))r^2 2^r=o(T)\).
+
+For fixed \(y\) with a nonempty fiber of (7), the combined fiber
+runs through consecutive integers from
+\(x_0=\lceil-v\cdot y/(M q)\rceil\) to its endpoint including the
+translate. Apply the triangular invertible column transformation
+taking the forward differences in \(x\) of orders \(d=0,1,\ldots\)
+at \(x_0\). With \(n_0=x_0+3K\) each exponential entry becomes
+\[
+              \binom y\beta z^{n_0}(z-1)^d
+                         c_*^{K-|y|}W^{y-\beta}.                   \tag{12}
+\]
+The essential consequences of (7) are
+\[
+   |y|+qd\le K,\quad
+   d\le d_{\max}\le 12r+O(1),\quad
+      0\le x_0+v\cdot y/(M q)<1,\quad
+                       x_0+\sum_i\lambda_i y_i=O(1).               \tag{13}
+\]
+The last claim uses \(K/(Mq)=O(r^2/M)=o(1)\). Choose a nonzero
+minor using all rows \emph{after} this transformation.
+
+At each \(p\mid Q\), expand the exponential rows in \(z-1,W_i-c_*\)
+before the column transformation. As the column operation is integral,
+the same polynomial-row subtractions after transformation leave each
+exponential row divisible by \(Q^{D-|\beta|}\) locally. This is precisely
+the finite-place degree calculation of Section 3,
+since \(q\le A\). Polynomial entries are integral everywhere finite.
+
+At every other place the slope coefficient of \(\ell_v(z)\) in (12) is
+\[
+                  n_0+\sum_i\lambda_i(y_i-\beta_i),
+\]
+of width \(O(1)\) by (13), so its summed contribution is \(O(H)\) by
+the product formula (the omitted primes have \(\ell_p(z)=0\)).
+At each place separately we bound the remaining contribution by
+\[
+    (K-|y|)\ell_v(c_*)+(|y|-|\beta|) F_v+d\ell_v(z-1).
+\]
+Here (11) alone is insufficient to combine (13) with the \(d\) term.
+At finite places \(\ell_l(c_*)\le0\), so the bound is at most
+\[
+            (K-|\beta|)F_l+
+                d_{\max}\big(\ell_l(z-1)-q F_l\big)_+ .
+\]
+At infinity simply use (11) to obtain the analogous bound with
+\(d_{\max}(\ell_\infty(z-1))_+\) as the last term. Thus the sum of
+these last terms divided by \(d_{\max}\) is at most
+\[
+    \sum_{l\in S_C}
+           \big(v_l(C)-q(1-\eta)\big)_+\log l
+      +\sum_{l\mid C,\,l\notin S_C}v_l(C)\log l
+      +\big(\log(X/C)\big)_+
+          \le (2\eta+o(1))H.                                      \tag{14}
+\]
+The last inequality uses (C) and \(q\ge(1-\eta)A\). Binomials,
+column differences of the polynomial rows and permutations cost
+\(O(K)\) per row at infinity.
+
+Consequently the product formula on the minor yields
+\[
+     \tfrac12 D G
+      \le (K-D)P+d_{\max}(2\eta+o(1))H
+                    +O(H)+O((1+N_0/N_1)K).
+\]
+Divide by \(DT\) and let \(T\to\infty\). Since \(K/D=1+1/(100r)+O(1/r^2)\)
+and \(H/(qT)\le(1+o(1))r/(1-\eta)\), this gives
+\[
+                    \frac14\le\frac1{100}
+                              +\frac{24\eta}{1-\eta},
+\]
+a contradiction. This proves (D) and finishes Theorem~\ref{mean}.
+
+\section*{Scope of verification}
+
+This paper was prepared with AI assistance. The Lean files
+\texttt{FractionalInterpolation} and \texttt{TriangularInterpolation}
+prove the interpolation calculations in a dual formulation. They include
+the loss of \(q-1\) powers under reduction and the vanishing result for
+integer-valued weighted polynomials in characteristic zero.
+The theorem \texttt{ExponentPhases.short\_return} proves the integer
+pigeonhole step of (8) for an arbitrary nonzero integral linear form.
+The use of these calculations in the determinants and the estimates on
+limits remain written proofs for independent verification.
+The conditions (C) and (D) are necessary for attaining the stated
+constant. A sequence satisfying both is still to be ruled out.
+
+\begin{thebibliography}{9}\small
+\bibitem{Grid}
+H.~Pasten, \emph{A bound related to the abc conjecture},
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, Lemma 2.1 and Theorem 1.1.
+\bibitem{Shimura}
+H.~Pasten, \emph{Shimura curves and the abc conjecture},
+\href{https://arxiv.org/abs/1705.09251}{arXiv:1705.09251},
+Theorem~1.10, p.~8.
+\bibitem{Earlier}
+M.~Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/6dccf91fca3c696fea2a15f4b9b4e218a5f864d4/papers/small-radicals-large-exponents.pdf}{Small radicals and large exponents in abc triples}, Research Note 18, 2026.
+\end{thebibliography}
+\end{document}

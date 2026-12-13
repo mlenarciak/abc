@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Squarefree parts of sums of two squares with fixed prime support},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SQUAREFREE PARTS AND CLASS ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 17 \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 12 December 2026}\end{center}}
+\begin{document}
+
+\heading{Squarefree parts of sums of two squares\\[3pt]with fixed prime support}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\cl}{\mathrm{Cl}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Hg}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+
+\begin{abstract}
+Let \(u,v\) be coprime positive integers supported on a fixed finite set \(S\) of primes. Write \(u^2+v^2=DY^2\) with \(D\) squarefree, and set \(M=\log(2\max(u,v))\). We prove \(D\gg_S M^4/\log^2(2M)\). For \(u=13\cdot29^n,\ v=1\), the order of either prime above 29 in the ordinary class group of \(\Q(\sqrt D)\) is at least a constant times \(n\). The argument uses two independent elements close to one at a common place. A weighted second moment over the primes permits interpolation with arbitrarily slowly growing sets of indices.
+\end{abstract}
+
+\section{Results}
+
+The squarefree part of a positive integer \(m\) means its unique squarefree divisor \(D\) with \(m/D\) a square. Thus primes of even multiplicity do not contribute. Write \(\omega(D)\) for the number of distinct prime divisors.
+
+\begin{theorem}\label{legs}
+Fix a finite set \(S\) of rational primes. Suppose \(u,v\) are coprime positive integers with every prime divisor of \(uv\) in \(S\). Put
+\[
+           u^2+v^2=DY^2,\qquad
+           M=\log(2\max(u,v)),\qquad B=2^{\omega(D)}M^2 ,
+\]
+where \(D\) is squarefree. Then
+\[
+             \sqrt D\log(2D)\gg_S B,\qquad
+             D\gg_S \frac{B^2}{\log^2(2+B)}
+                  \gg \frac{M^4}{\log^2(2M)} .                  \tag{1}
+\]
+\end{theorem}
+
+For a real quadratic field \(K\), let \(R_K\) denote its ordinary regulator, the log of its fundamental unit greater than one. For a finite prime \(\pp\) let \([\pp]\) be its ordinary ideal class.
+
+\begin{theorem}\label{benchmark}
+Fix an integer \(a\ge1\) and an odd prime \(p\nmid a\). Take
+\[
+              U=ap^n,\qquad U^2+1=DY^2,\qquad n\ge1
+\]
+with \(D\) squarefree. Then \(D>1\), \(p\) splits in \(K=\Q(\sqrt D)\), and for either prime \(\pp\) above \(p\),
+\[
+             \ord[\pp]\,R_K\gg_{a,p} n^2,\qquad
+             \ord[\pp]\gg_{a,p} n .                             \tag{2}
+\]
+In particular every \(g\ge1\) with \(g^2\mid U^2+1\) satisfies
+\[
+                g\ll_{a,p} U\frac{\log(2n)}{n^2}.              \tag{3}
+\]
+\end{theorem}
+
+For \(a=13,\ p=29\) these statements apply at every \(n\), including \(227+256j\). Here \(U+\sqrt{U^2+1}\) is the fundamental unit \cite{Pell}, so \(R_K\gg n\). This alone yields \(D\gg (n/\log(2n))^2\) by the class number formula. We use both the regulator and the class order, and do not need the unit to be fundamental. The target of excluding all sufficiently large \(n\) with a prime square divisor at least \(29^{3n/2}\) in that progression remains open. Estimate (3) saves a power of \(n\) in a quantity of size comparable to \(29^n\).
+
+The two near-unit values used here are \(1+t\) and \(1-t\), where \(t\) solves
+\(t-t^{-1}=2u/v\). For general fixed \(S\) the place at which \(t\) is small may be finite. For (2) it can always be taken real. We first prove a general estimate on the volume of a lattice of logarithms. We use Pasten's determinant method \cite{Pasten} with several independent exponents. The prime-selection step has to work even if there are far fewer than \(\log n\) available indices.
+
+\section{A prime for a sparse set of indices}\label{select}
+
+Write \(\ee(x)=\exp(2\pi i x)\), and use distance to the nearest integer on \(\R/\Z\). For vectors use the maximum of the coordinate distances.
+
+\begin{lem}\label{selection}
+Fix \(k,r\ge1,\ r\ge2\), and \(C_0>0\). Let \(A\to\infty\) through integers and let \(J\subseteq[-C_0 A,C_0 A]^k\cap\Z^k\) satisfy \(|J|\to\infty\). Either for every sufficiently large \(A\) in the sequence there is a prime \(A/2<q\le A\) for which the points \(qj/A\bmod\Z^k,\ j\in J\), visit every box of radius \(1/(4r)\) at least twice, counted by index, or else on a subsequence
+\[
+          \#\{j\in J:h\cdot j=b\}\gg_{k,r,C_0}|J|               \tag{4}
+\]
+for a fixed nonzero \(h\in\Z^k\) and possibly varying integer \(b\). The possible \(h\) belong to a finite set depending only on \(k,r\).
+\end{lem}
+
+\begin{proof}
+Put \(R=\lfloor A^{1/8}\rfloor\) and let
+\[
+ c_d(n)=\sum_{\substack{a\bmod d\\(a,d)=1}}\ee(an/d),\qquad
+ w(n)=\sum_{d\le R}\frac{\mu(d)}{\varphi(d)}c_d(n),\qquad
+ G=\sum_{d\le R}\frac{\mu(d)^2}{\varphi(d)}.
+\]
+At every prime \(q>R\) we have \(w(q)=G\), by the Chinese remainder theorem and \(c_\ell(q)=-1\) for primes \(\ell\le R\). Also \(G\gg\log R\) by comparison with the harmonic sum over squarefree integers. A positive proportion are squarefree by the union bound \(\sum_{j\ge2}j^{-2}<1\).
+
+In the expansion of the real square \(w(n)^2\) in rational frequencies, the coefficient at the reduced fraction \(a/b\bmod1\) is zero unless \(b\le R^2\) is squarefree. Its absolute value is at most
+\[
+                    G\,\frac{3^{\omega(b)}}{\varphi(b)}
+                          \ll G/\sqrt b.                         \tag{5}
+\]
+Indeed, write each reduced frequency of squarefree denominator as a sum of nonzero prime components \(a_\ell/\ell\) modulo one. For each \(\ell\mid b\) the prescribed nonzero component of the sum can occur only in the first summand, only in the second, or as the sum of two nonzero components. After including the totient weights these possibilities cost
+\(2/(\ell-1)+(\ell-2)/(\ell-1)^2\le3/(\ell-1)\).
+A prime outside \(b\) occurring in either denominator must occur in both, with opposite components, at cost \(1/(\ell-1)\). The product of such common primes is at most \(R\), so summing their costs gives at most \(G\). For the last inequality in (5) use \(3/(\ell-1)\le1/\sqrt\ell\) for all sufficiently large primes.
+
+For \(t\bmod A\) let \(a/b\) be a closest reduced fraction of denominator at most \(R^2\) to \(-t/A\) modulo one. The separation of these fractions is at least \(R^{-4}\). Summing geometric progressions using (5) gives
+\[
+ \left|\sum_{n\le A} w(n)^2\ee(nt/A)\right|
+ \ll G\left(\frac{\min(A,\|t/A+a/b\|^{-1})}{\sqrt b}
+                          +R^4\log(2R)\right).                  \tag{6}
+\]
+The inverse distance at zero means infinity. After the closest fraction the \(i\)-th distance is \(\gg i/R^4\), which gives the second term. For fixed \(T\ge2\), the right side is \(O(G A/\sqrt T)\) for all large \(A\) except possibly at \(O(T^3)\) residues \(t\). Indeed one needs \(b\le T\) and distance at most \(T/A\) for an exception. At every residue the bound is \(O(GA)\).
+
+For nonzero \(h\in\Z^k\) set
+\[
+   S_h(q)=\sum_{j\in J}\ee(qh\cdot j/A),\qquad
+   m_h=\max_b\#\{j\in J:h\cdot j=b\}.
+\]
+The nonnegative majorant and (6) imply
+\[
+ \frac1{|J|^2}\sum_{\substack{A/2<q\le A\\q\ {\rm prime}}}|S_h(q)|^2
+  \ll_{k,h,C_0}\frac{A}{G}
+                        \left(T^{-1/2}+T^3\frac{m_h}{|J|}\right). \tag{7}
+\]
+Indeed multiply the left side by \(G^2\), extend the weighted sum to all \(n\le A\), and expand the square. For fixed \(j'\) any residue of \(h\cdot(j-j')\bmod A\) allows only \(O_{k,h,C_0}(1)\) integer values of \(h\cdot j\).
+
+Take the product of triangular functions of height one supported on the intervals of radius \(1/(4r)\) about the coordinates of a box center. Its mean is \((4r)^{-k}\) and its Fourier series converges absolutely with a tail bound independent of translation, since the one-variable coefficients are \(O_r((1+|j|)^{-2})\). Truncate so the uniform error is less than one quarter of the mean. Thus some fixed finite list of nonzero frequencies and some \(\delta>0\), depending only on \(r,k\), suffice. If \(|S_h(q)|\le\delta|J|\) on this list, every box has at least \(|J|/(2(4r)^k)\) visits.
+
+If no prime works on a subsequence, the sum of the left sides in (7) over the list is \(\gg_{r,k} A/\log A\) by the prime number theorem. Since \(G\gg\log A\), choosing \(T\) sufficiently large and fixed gives (4) for a member of the list. Pass to a further subsequence to fix that member.
+\end{proof}
+
+\section{Interpolation in several coordinates}
+
+\begin{lem}\label{strip}
+Fix \(r\ge\max(2,k)\) and write \(\mathcal G=(\Z/r\Z)^k\). Let \(q\) be prime and take \(v_g\in\Z^k\) with \(v_g\equiv g\bmod r\) for \(g\in\mathcal G\). Put
+\[
+  D_0=rq,\quad K_0=(r+k)q,\quad
+  \VV=\left\{(x,y)\in\Z^k\times\Z_{\ge0}^{\mathcal G}:
+       |y|\le K_0,\quad 0\le rq x+\sum_g v_g y_g<K_0\right\},
+                                                                  \tag{8}
+\]
+where \(|y|=\sum_g y_g\) and vector inequalities are coordinatewise. Evaluation on \(\VV\) is injective on polynomials of weighted degree less than \(D_0\), giving each \(x_i\) weight \(q\) and each \(y_g\) weight one, over every characteristic-zero field.
+\end{lem}
+
+\begin{proof}
+This is a several-variable version of \cite[Lemma 2.1]{Pasten}. By scalar extension it suffices to work over \(\Q\). Suppose a nonzero polynomial \(F\) of the stated weight vanishes on (8). Scale it to have integral values on the larger set obtained by removing both upper bounds, at least one value prime to \(q\). Indeed clear denominators and divide by a common power of \(q\). Some value is nonzero since we may first vary each \(x_i\) freely above a lower bound for fixed \(y\), then vary \(y\).
+
+On \(\F_q[u_1,\dots,u_k,T_g:g\in\mathcal G]\) define a linear functional by assigning to \(u^jT^y\) the value
+\[
+           F\left((j-\textstyle\sum_g v_g y_g)/(rq),y\right)
+                    \bmod q
+\]
+when \(j\equiv\sum_g v_g y_g\bmod rq\), and zero otherwise. Choose nonnegative integer vectors \(a_g\equiv v_g\bmod rq\). The functional kills \(I^{K_0}\) for
+\[
+  I=(\,u_i^r-1,\ u^{a_g}T_g-1:\ 1\le i\le k,\ g\in\mathcal G\,).
+\]
+Indeed \((u_i^r-1)^q=u_i^{rq}-1\) corresponds to a unit difference in \(x_i\), lowering weight by \(q\). The second type of generator gives a simultaneous translation difference in \(y_g\) and \(x\), lowering weight by at least one. Both shifts preserve the congruence, and one takes differences of the integral values in characteristic zero before reduction. In each product of \(K_0\) generators, round the exponent of each \(u_i^r-1\) down to a multiple of \(q\), treating the discarded factors as part of the polynomial multiplier. The loss is at most \(k(q-1)\), leaving more than enough differences.
+
+A second presentation is
+\[
+                   I=(\,T_0-1,\ u_i T_g-T_{g-e_i}:i,g\,).
+\]
+In each quotient the relations are exactly \(u_i^r=1,\ T_g=u^{-g}\). In the second, iterate around the coordinate cycles starting with \(T_0=1\). Hence the \(T_g\) span the quotient by \(I\). By successive reduction, products of one \(T_g\) and fewer than \(K_0\) generators of the second presentation span modulo \(I^{K_0}\). Each monomial in them has \(j_i<K_0,\ |y|\le K_0\), so the functional vanishes identically. This contradicts the choice of scale.
+\end{proof}
+
+\section{An approximation lemma}\label{approx}
+
+Let \(F\) be a number field of degree \(d\) bounded by a fixed constant. Write \(\ell_v(u)=-(\ord_v u)\log\Nm v/d\) at finite places and \(\ell_v(u)=d_v\log|\sigma_v u|/d\) at infinity, with \(d_v=1,2\) at real and complex places. Thus \(\sum_v\ell_v(u)=0\), and \(h(u)=\sum_v\ell_v(u)^+\) is absolute logarithmic height. For tuples \(Z=(Z_i)_{1\le i\le k}\) use componentwise logs and \(Z^a=\prod_i Z_i^{a_i}\).
+
+\begin{lem}\label{approxlemma}
+Consider sequences of real \(C\to\infty\), positive integers \(A\to\infty\), \(Z\in(F^\times)^k\), and sets \(J\subseteq[-C_0 A,C_0 A]^k\cap\Z^k\) of cardinality tending to infinity. Assume
+\[
+  \sum_i h(Z_i)\le L AC,\qquad
+  Z^e\ne1\text{ eventually for every fixed }0\ne e\in\Z^k ,
+\]
+where \(L,C_0\) are fixed. Suppose elements \(\gamma_j\in F^\times\), \(j\in J\), satisfy
+\[
+  \sum_v\left|\ell_v(\gamma_j/\gamma_l)-
+                  \frac{j-l}{A}\cdot\ell_v(Z)\right|\le L_0
+                                      \qquad(j,l\in J)           \tag{9}
+\]
+for a fixed \(L_0\). The following two situations are each impossible.
+\begin{enumerate}
+\item At a single infinite place,
+\[
+  |1-\sigma_v Z_i|\le e^{-AC},\qquad
+             |1-\sigma_v(\gamma_j/\gamma_l)|\le e^{-C}
+                                             \quad(i,j,l).
+\]
+\item At a single finite prime \(\pp\) and a positive integer \(m\) with \(m\log\Nm\pp\ge C\),
+\[
+             Z_i\equiv1\bmod\pp^{Am},\qquad
+             \gamma_j/\gamma_l\equiv1\bmod\pp^m
+                                             \quad(i,j,l).
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Argue by induction on \(k\). Fix \(r\) large in terms of \(k,L\) and the degree bound, as specified below. If the required prime in Lemma~\ref{selection} fails on a subsequence, pass to the large subset in (4). In dimension one this is impossible. Otherwise choose a fixed integral basis matrix \(B_0\) of the lattice \(\ker h\cap\Z^k\). Write \(j=j_0+B_0 j'\) on the subset, with \(j_0\) one of its members. The new indices have size \(O(A)\), remain distinct and have cardinality tending to infinity. Replace \(Z\) by the products with exponents the columns of \(B_0\), keeping the corresponding \(\gamma_j\). Then (9) holds exactly as before. No fixed nonzero relation can arise since \(B_0\) is injective. The heights still have a fixed bound times \(AC\). At the finite place the same congruences persist. At infinity a fixed monomial changes the \(Z_i\) error by at most a bounded factor, so replace \(C\) by \(C/2\) and enlarge \(L\). This contradicts induction in dimension \(k-1\).
+
+Take a successful \(q\), fix \(j_*\in J\), and choose further distinct \(j_g\) using the boxes centered at \(qj_*/A+g/r\). This gives
+\[
+  \lambda_g=(j_g-j_*)/A,\qquad
+     \|\lambda_g-v_g/(rq)\|_\infty\le1/(4rq),
+       \qquad v_g\equiv g\bmod r.
+\]
+Use \(\VV\) in (8) and its translate by one in \(x_1\). Translate \(x\) by an integral vector of size \(O_{r,k,C_0}(q)\) to get \(n\ge0\). Then each \(n_i=O_{r,k,C_0}(q)\), and each component of \(n+\sum_g y_g\lambda_g\) has width at most four. The strip gives at most two, the translate costs one and the error on each point is at most \(K_0/(4rq)\le1/2\).
+
+Let \(T_g=\gamma_{j_g}/\gamma_{j_*}\). On the union of the two grids form the rows
+\[
+ \begin{aligned}
+   A_{a,\nu}&=\binom na\binom y\nu
+                       &&(q|a|+|\nu|<D_0),\\
+   C_\beta&=\binom y\beta Z^n T^y
+                       &&(|\beta|<D_0/2),
+ \end{aligned}
+\]
+using products of binomial coefficients. In a relation write the polynomial part as \(G(x,y)\). Subtracting \(Z_1\) times the relation from its translate gives \(G(x+e_1,y)-Z_1G(x,y)=0\) on \(\VV\), hence identically by Lemma~\ref{strip}. Comparison of leading coefficients in \(x_1\) forces \(G=0\) since \(Z_1\ne1\) eventually. Dividing by the nonzero exponential and applying the lemma again shows that the remaining polynomial is zero. Independence of binomial polynomials now proves joint row independence.
+
+Choose a nonzero square minor using all rows. Both row counts are of order \(q^{r^k}\) for fixed \(k,r\), since \(|a|<r\). Expand at the chosen place,
+\[
+       C_\beta=T^\beta\sum_{a\ge0,\ \nu\ge\beta} A_{a,\nu}
+                \binom\nu\beta (Z-1)^a(T-1)^{\nu-\beta}.
+\]
+Here \(T^\beta\) is a unit at the chosen prime in the finite case and has absolute value at most \(\exp(O(q))\) at the chosen embedding in the infinite case. The sum is finite on the grid, with the same formula defining higher \(A_{a,\nu}\). Subtract the terms of weight below \(D_0\) using the first rows. In the finite case the remaining entries have order at least \((D_0-|\beta|)m\), since \(A\ge q\). At the chosen infinite place in the first case their absolute value is at most
+\(\exp(-(D_0-|\beta|)C+O(q))\).
+Indeed the sums of binomial coefficients in each expansion are \(\exp(O(q))\), since every coordinate is \(O(q)\) and there are a fixed number of coordinates. The first rows are integral of absolute value at most \(\exp(O(q))\).
+
+At the other places use (9) for the finitely many \(j_g,j_*\). The errors contribute \(O(q)\) to the sum of local upper bounds per exponential row, by summing the errors for these fixed pairs and using \(y_g\le K_0\). The main terms have summed row maximum at most \(4\sum_i h(Z_i)+O(q)\), by the width bound and product formula. Omitting the chosen place costs at most \(O(q)\) since the logs there are zero or bounded. The binomials and determinant permutations cost \(O(q)\) per exponential row since the ratio of row counts is bounded for fixed \(k,r\). All constants here may depend on \(r,k,C_0,L_0\) and the degree bound, independently of \(A,C\).
+
+The product formula applied to the determinant and divided by the number of exponential rows gives in either case
+\[
+             \frac{rq C}{2d}\le4\sum_i h(Z_i)+O(q)
+                                       \le 8LqC+O(q).            \tag{10}
+\]
+Taking \(r>16dL\) uniformly over the allowed degrees contradicts \(C\to\infty\). This proves the lemma.
+\end{proof}
+
+\section{A lower bound for a logarithm lattice}
+
+For \(a\in F^\times\) put \(\ell(a)=(\ell_v(a))_v\), a real vector with finite support. Its norm \(\|\ell(a)\|_1\) is \(2h(a)\). Let \(\Gamma\subset F^\times\) be a finitely generated subgroup, let \(\Lambda=\ell(\Gamma)\) and let \(V\) be its real span. The lattice \(\Lambda\) is discrete. Indeed nonzero log vectors have norm bounded below in bounded degree, by Northcott's finiteness theorem. For this use only, one can bound the integer coefficients of the primitive minimal polynomial at bounded height by expanding it in its roots, using the height formula for the leading coefficient times the product of \(\max(1,|\sigma a|)\). There are then only finitely many possible nonzero lengths below any fixed bound.
+
+Define the normalized covolume
+\[
+             \mathcal R(\Gamma)=
+       \frac{\covol_V(\Lambda)}
+            {\vol_V\{x\in V:\|x\|_1\le1\}} .
+\]
+The ratio is independent of the Lebesgue measure and is taken to be one in dimension zero. In bounded dimension and degree it is bounded below by a positive constant. Indeed a fixed small ball injects into the quotient by the lattice.
+
+\begin{theorem}\label{volume}
+Fix the degree bound, a bound on \(\dim V\), an integer \(k\ge1\), constants \(c>0,\ L_0>0\), and a finite set \(S\) of rational primes. Suppose \(Z_i\in F^\times\), \(1\le i\le k\), are multiplicatively independent, and for some \(H\ge1\)
+\[
+     h(Z_i)\le H,\qquad
+     \operatorname{dist}_1(\ell(Z_i),V)\le L_0 .
+\]
+Suppose there is one place at which either
+\[
+ \begin{aligned}
+       &|1-\sigma_v Z_i|\le e^{-cH}
+              &&\text{for all }i\text{ at infinity},\quad\text{or}\\
+       &(\ord_{\pp}(1-Z_i))\log\Nm\pp\ge cH
+              &&\text{for all }i\text{ at a prime over }S.
+ \end{aligned}
+\]
+Then \(H^k\ll\mathcal R(\Gamma)\), with constant depending only on the fixed data. The same conclusion holds along a sequence with \(H\to\infty\) if every fixed nonzero multiplicative relation is eventually absent.
+\end{theorem}
+
+\begin{proof}
+Suppose \(H^k/\mathcal R(\Gamma)\to\infty\) along a sequence. Then \(H\to\infty\). Put
+\[
+ C=\sqrt{\log(H^k/\mathcal R(\Gamma))},\qquad
+                       A=\lfloor cH/(4C)\rfloor .
+\]
+We have \(C\to\infty\) and \(C=O(\sqrt{\log H})\). Choose \(u_i\in V\) with \(\|\ell(Z_i)-u_i\|_1\le L_0+1\).
+
+The torus \(V/\Lambda\) can be covered by \(O(\mathcal R(\Gamma))\) balls of fixed radius. Indeed take a maximal collection of points separated by a small fixed distance less than half the uniform minimum length. Balls at half this distance are disjoint and inject from \(V\), giving the count by volume. Balls at the full distance cover. Assign to each \(j\in\{1,\dots,A\}^k\) a ball containing the reduction of \(A^{-1}\sum_i j_i u_i\), and retain one group of at least a constant times \(A^k/\mathcal R(\Gamma)\) indices. Lift its center to \(V\). For each \(j\) in the group choose \(\gamma_j\in\Gamma\) so that subtracting \(\ell(\gamma_j)\) puts the vector within the fixed radius of that lift. By subtraction, (9) holds with a uniform constant, since \(|j_i-l_i|\le A\).
+
+We record how to match values at the chosen place, at a cost of \(\exp(O(C))\) groups. At infinity the logs of the absolute values of \(\sigma_v\gamma_j\) lie in an interval of bounded length by (9) and the exponentially small log moduli of the \(Z_i\) there. Partition that interval and the arguments modulo \(2\pi\) into cells of diameter at most \(e^{-2C}\). In a cell, \(|1-\sigma_v(\gamma_j/\gamma_l)|\le e^{-C}\) eventually. At the finite place all \(Z_i\) are units, so the orders of the \(\gamma_j\) take only boundedly many values by (9). Within each value divide by the same uniformizer power and group the resulting units modulo \(\pp^m\) with
+\[
+                    m=\lceil C/\log\Nm\pp\rceil .
+\]
+This costs at most \(\exp(C+O(1))\) since the norm is bounded. We have \(Am\log\Nm\pp\le cH\) eventually. Thus the hypotheses at the chosen place in Lemma~\ref{approxlemma} hold after this grouping. In the infinite case the bound \(AC\le cH\) suffices.
+
+The logarithm of the number of retained indices in a largest group is at least
+\[
+            \log(H^k/\mathcal R(\Gamma))-k\log C-O(C+1)
+                          \longrightarrow\infty .
+\]
+Also \(\sum_i h(Z_i)\ll AC\). Lemma~\ref{approxlemma} gives the contradiction.
+\end{proof}
+
+\subsection{The lattice of units outside fixed primes}
+
+For a fixed finite set \(S\) let \(S_F\) denote all finite primes over \(S\). Let \(G_S\subseteq\cl(F)\) be the subgroup generated by their classes. For the group \(\Gamma\) of elements which are units outside \(S_F\),
+\[
+                        \mathcal R(\Gamma)\asymp |G_S| R_F,     \tag{11}
+\]
+with constants depending only on \(S\) and the degree bound. Here \(R_F\) is the ordinary regulator, equal to one for unit rank zero. To verify (11), use all the \(S_F\)-coordinates and omit one infinite coordinate, which is determined by the product formula. The projection of the order vectors into \(\Z^{S_F}\) is the kernel of the map to \(G_S\) taking a vector to its ideal class, of index \(|G_S|\). In the finite log coordinates the scale factors are \(\log\Nm\pp/d\), bounded above and below by positive constants. The kernel of the order map consists of ordinary units. Their log covolume after deleting one infinite coordinate is \(R_F/d^{r_1+r_2-1}\), by the unit theorem with the indicated weights \cite[Theorem 14.8 and Definition 14.10]{Units}. Lift a basis of the order lattice and adjoin a basis of the unit lattice. The determinant is block triangular. The projected unit ball for the one-norm has volume bounded above and below in these bounded dimensions. This proves (11).
+
+In particular, for fixed distinct nonzero rationals \(\alpha_1,\dots,\alpha_k\), suppose \(t,1-\alpha_1t,\dots,1-\alpha_kt\) are all units outside \(S_F\). Then
+\[
+                         h(t)^k\ll |G_S| R_F .                  \tag{12}
+\]
+Indeed \(h(1-\alpha_i t)=h(t)+O(1)\). A bounded number of places account for the negative log mass \(h(t)\), so at some such place all the \(1-\alpha_i t\) satisfy the required approximation, for large height. A fixed nontrivial multiplicative relation among these linear functions can hold only at finitely many \(t\), by their distinct zeros. Apply Theorem~\ref{volume} along any sequence contradicting (12), with \(H=h(t)+O(1)\). The bounded-height case is covered by the uniform lower bound for (11).
+
+\section{Sums of two squares}
+
+\begin{proof}[Proof of Theorem~\ref{legs}]
+Adjoin 2 to \(S\) if necessary. Let
+\[
+           K=\Q(\sqrt D),\qquad
+           t=\frac{u+Y\sqrt D}{v},\qquad t-t^{-1}=2u/v .
+\]
+Both \(t\) and its inverse are integral outside \(S_K\), by the monic quadratic equation and its constant coefficient \(-1\). Since \((t-1)(t+1)=(2u/v)t\), both \(1-t\) and \(1+t\) are units there. We have
+\[
+     \log\max(u,v)=h(u/v)\le 2h(t)+O(1).
+\]
+Using (12) with \(\alpha_1=1,\alpha_2=-1\) gives
+\[
+                           M^2\ll_S |G_S|R_K .                  \tag{13}
+\]
+If \(D=1\), this already bounds \(M\), so suppose \(D>1\).
+
+We include the elementary class group argument for the factor \(2^{\omega(D)}\). For each prime dividing \(D\) the unique prime above it is ramified and has square a rational principal ideal. The classes of these primes generate a group of exponent dividing two and order at least \(2^{\omega(D)}/4\). Indeed if the product for a subset is principal, with generator \(\beta\) and rational product \(d\) of the primes in that subset, then \(\beta^2/d\) is a totally positive unit. These units give at most two classes modulo squares of units by the rank-one unit theorem. If two subsets give the same unit class, the ratio of their \(d\)'s is a square in \(K\). A rational number square in \(K\) is a rational square or \(D\) times a rational square, by expanding \((a+b\sqrt D)^2\). Thus each unit class accounts for at most two subsets, proving the count.
+
+The group \(G_S\) has at most \(|S|\) generators, since conjugate split primes have inverse classes and inert primes are principal. Hence \(|G_S[2]|\le2^{|S|}\). The image of the ramified subgroup in the quotient by \(G_S\) gives
+\[
+              h_K=|\cl(K)|\ge 2^{\omega(D)-2-|S|}|G_S|.
+\]
+For \(D_K=|\operatorname{disc}K|\le4D\), Dirichlet's class number formula \cite[p.~267]{Class} gives
+\[
+              2h_KR_K=\sqrt{D_K}\,L(1,\chi_{D_K})
+                              \ll\sqrt D\log(2D).
+\]
+For the last inequality, sum to \(D_K\) trivially and apply partial summation to the tail using cancellation on complete periods. Together with (13) this proves the first assertion of (1). When \(D<B^2\), use \(\log(2D)\le3\log(2+B)\). When \(D\ge B^2\) the second assertion is immediate after adjusting an absolute constant. The last inequality follows from monotonicity of \(x/\log(2+x)\) and \(M\ge\log2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{benchmark}]
+The integer \(U^2+1\) lies strictly between consecutive squares, so \(D>1\). Since \(DY^2\equiv1\bmod p\) and \(p\) is odd, \(p\) splits. The element \(\lambda=U+Y\sqrt D\) is an integral unit of norm \(-1\), and its other real image is \(-1/\lambda\). Consider
+\[
+      Z_1=1+\lambda,\qquad Z_2=1-\lambda,\qquad
+        \Nm Z_1=2U,\qquad \Nm Z_2=-2U .
+\]
+The two elements have no common prime over \(p\) since their sum is 2. At the two primes above \(p\) their valuations are therefore \((n,0)\) and \((0,n)\) in some order. This proves multiplicative independence. The other finite valuations have total absolute normalized log at most \(\tfrac12\log(2a)\) for each element.
+
+Take \(\Gamma\) to be the group of elements of \(K\) which are units outside the primes over \(p\). Its log span consists of all vectors supported on those two finite places and the two real places with sum zero, by the basis argument in (11). The distance from each \(\ell(Z_i)\) to this subspace is at most \(\log(2a)\), by deleting the other finite components and compensating at one infinite coordinate. Both heights are \(O_{a,p}(n)\) and their differences from 1 at the smaller real embedding have absolute value \(1/\lambda\le p^{-n}\). Thus Theorem~\ref{volume} gives
+\[
+        n^2\ll_{a,p}\mathcal R(\Gamma)
+                         \asymp_p\ord[\pp]\,R_K,
+\]
+by (11) and the inverse classes over \(p\). Since \(R_K\le\log\lambda\ll_{a,p}n\), (2) follows. Finally \(g\mid Y\) by squarefreeness of \(D\), and (1) gives
+\(Y=\sqrt{U^2+1}/\sqrt D\ll_{a,p} U\log(2n)/n^2\).
+\end{proof}
+
+\section*{Checks and scope}
+
+The arithmetic checks include the Fourier coefficients in (5), the prime-selection weights, finite interpolation matrices, and the two norms and ideal factorizations for \(U=13\cdot29^n\) through \(n=12\). The observed orders at the first six indices are \(4,218,1144,361712,840866,84371122\). Only the first three class group computations use \texttt{bnfcertify}. The Lean companion checks algebraic identities and finite inequalities, including the passage from a discriminant bound to a bound on every square divisor. The determinant, prime selection and lattice arguments are written proofs. No estimate here forces a fixed positive power of \(U\) as a lower bound for \(D\).
+
+\begin{thebibliography}{9}
+\bibitem{Pasten}
+H.~Pasten.
+\emph{A bound related to the abc conjecture}.
+\href{https://arxiv.org/abs/2612.02284v1}{arXiv:2612.02284v1}, 2026, \S\S2--4.
+\bibitem{Units}
+A.~V.~Sutherland.
+\emph{Dirichlet's unit theorem}.
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes14.pdf}{MIT 18.785, Lecture 14}, 2015, pp.~6--8.
+\bibitem{Class}
+D.~M.~Bradley, A.~E.~\"Ozl\"uk and C.~Snyder.
+\emph{On a class number formula for real quadratic number fields}.
+\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0281428A50D346C43649541C8232ADC3/S000497270002030Xa.pdf}{Bull.\ Austral.\ Math.\ Soc.\ 65} (2002), p.~267.
+\bibitem{Pell}
+M.~Lenarciak.
+\href{https://github.com/mlenarciak/abc/blob/cde363c25448fe1c89143e9884b0e8181cd02a02/proofs/12-supported-pell-units.md}{The benchmark Pell unit has index one}, proof note 12, 2026.
+\end{thebibliography}
+\end{document}
