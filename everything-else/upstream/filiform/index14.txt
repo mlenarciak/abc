@@ -1,0 +1,8 @@
+Filiform
+  Search indices for d = 11, 16, 64, 101, 128, 1001
+  14 20 70 108 136 1039
+  Cost between consecutive towers for the listed d and index
+  (8, 13) (10, 13) (11, 14) (16, 20) (64, 70) (101, 108) (128, 136)
+  Sharp factors with first witness above the floor at d = 1014937/100000
+  9846 46397 50968
+All rational interval checks passed.

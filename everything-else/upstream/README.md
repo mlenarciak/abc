@@ -20,7 +20,7 @@ For [sharp width](width/README.md) use `--width`. The [finite-list version](choi
 
 Use `--advances` for [clipped counts, moving square divisors and Witt carries](advances/README.md). This adds 65 modules to the quality-record proofs.
 
-For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), choose one of [`--jet`](jet/README.md), [`--mixed`](mixed/README.md), [`--bezout`](bezout/README.md) or [`--widecap`](widecap/README.md). These variants use different parameters in some modules with the same name. The manifests select the appropriate version and the verifier builds each graph in a separate directory. [MomentThreshold](moments/README.md) is a standalone Mathlib proof.
+For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), choose one of [`--jet`](jet/README.md), [`--mixed`](mixed/README.md), [`--bezout`](bezout/README.md), [`--widecap`](widecap/README.md) or [`--filiform`](filiform/README.md). These variants use different parameters in some modules with the same name. The manifests select the appropriate version and the verifier builds each graph in a separate directory. [MomentThreshold](moments/README.md) is a standalone Mathlib proof.
 
 ## Reproduction on Linux
 

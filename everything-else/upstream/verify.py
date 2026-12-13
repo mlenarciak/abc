@@ -41,8 +41,99 @@ SCHEDULES = {
         "ABCWideCap", 680, 514, "ee8bc6a273b6fafc89ae103bf28712aca1c71dfb02613ecc89ca59e7cbab68db",
         ("widecap", "bezout", "mixed", "jet",),
     ),
+    "filiform": (
+        "ABCFiliform", 719, 511, "6b923498fcfc2b485f1df28784c7f3fa69728669900226fdd17d08cac4420998",
+        ("filiform", "widecap", "bezout", "mixed", "jet",),
+    ),
 }
 SCHEDULE_CHECKS = {
+    "ABCFiliform": {
+        "ABCHeight.Certified.improved_bezout",
+        "ABCHeight.Certified.improved_bezout_exact",
+        "ABCHeight.Digits.bezout_range",
+        "ABCHeight.Digits.feasible_iff",
+        "ABCHeight.Digits.logarithmic_cost",
+        "ABCHeight.Filiform.Box.far_match",
+        "ABCHeight.Filiform.Hermite.established",
+        "ABCHeight.Filiform.Tiny.word",
+        "ABCHeight.Filiform.exists_word",
+        "ABCHeight.Filiform.packet_spec",
+        "ABCHeight.Joint.every_expanded_defect",
+        "ABCHeight.Joint.expanded_10",
+        "ABCHeight.Joint.expanded_101",
+        "ABCHeight.Joint.expanded_11",
+        "ABCHeight.Joint.expanded_128",
+        "ABCHeight.Joint.expanded_16",
+        "ABCHeight.Joint.expanded_64",
+        "ABCHeight.Joint.expanded_8",
+        "ABCHeight.Joint.expanded_cost_108",
+        "ABCHeight.Joint.expanded_cost_13",
+        "ABCHeight.Joint.expanded_cost_136",
+        "ABCHeight.Joint.expanded_cost_13_ten",
+        "ABCHeight.Joint.expanded_cost_14",
+        "ABCHeight.Joint.expanded_cost_20",
+        "ABCHeight.Joint.expanded_cost_70",
+        "ABCHeight.Joint.expanded_gt_107",
+        "ABCHeight.Joint.expanded_gt_12",
+        "ABCHeight.Joint.expanded_gt_12_ten",
+        "ABCHeight.Joint.expanded_gt_13",
+        "ABCHeight.Joint.expanded_gt_135",
+        "ABCHeight.Joint.expanded_gt_19",
+        "ABCHeight.Joint.expanded_gt_69",
+        "ABCHeight.Joint.expanded_main",
+        "ABCHeight.Joint.expanded_tower",
+        "ABCHeight.Joint.improved_bezout",
+        "ABCHeight.Joint.improved_bezout_exact",
+        "ABCHeight.Joint.quartic_136",
+        "ABCHeight.Joint.quartic_136_odd",
+        "ABCHeight.Mixed.Row.large_potentials",
+        "ABCHeight.Mixed.linear_large",
+        "ABCHeight.Mixed.scalar_cost",
+        "ABCHeight.Mixed.shared_input",
+        "ABCHeight.Mixed.shared_polar",
+        "ABCHeight.Shift.Setup.bezout_labels",
+        "ABCHeight.Shift.bezout_below",
+        "ABCHeight.Shift.bezout_master",
+        "ABCHeight.Shift.cost_532",
+        "ABCHeight.Shift.cost_66",
+        "ABCHeight.Shift.cost_range",
+        "ABCHeight.Shift.floor_lower",
+        "ABCHeight.Shift.from_bezout",
+        "ABCHeight.Shift.from_bezout_exact",
+        "ABCHeight.Units.certify",
+        "ABCHeight.Units.deg_residual_cheaper",
+        "ABCHeight.Units.extract",
+        "ABCHeight.Units.jet_substitute",
+        "ABCHeight.Units.jets",
+        "ABCHeight.WideCap.affine_comparison",
+        "ABCHeight.WideCap.bestPower_spec",
+        "ABCHeight.WideCap.compare_search",
+        "ABCHeight.WideCap.comparison",
+        "ABCHeight.WideCap.global_comparison",
+        "ABCHeight.WideCap.greatest",
+        "ABCHeight.WideCap.index_ok",
+        "ABCHeight.WideCap.limit_le_search",
+        "ABCHeight.WideCap.localize",
+        "ABCHeight.WideCap.mem_maximizers",
+        "ABCHeight.WideCap.positive",
+        "ABCHeight.WideCap.ratio_strict",
+        "ABCHeight.WideCap.search_ok",
+        "ABCHeight.WideCap.sharp_comparison",
+        "ABCHeight.WideCap.sharp_floor",
+        "ABCHeight.WideCap.sharp_search",
+        "ABCHeight.WideCap.shifted",
+        "ABCHeight.WideCap.signed",
+        "ABCHeight.WideCap.signed_above",
+        "ABCHeight.WideCap.signed_power",
+        "ABCHeight.WideCap.signed_search",
+        "ABCHeight.WideCap.signed_strict",
+        "ABCHeight.WideCap.signed_tenths",
+        "ABCHeight.WideCap.signed_uniform",
+        "OAI.NumberTheory.ABC.DigitTransport.Cost.TiltRate.budget",
+        "OAI.NumberTheory.ABC.DigitTransport.Fold.expand",
+        "OAI.NumberTheory.ABC.Transport.Delayed.delayed_schedule",
+        "OAI.NumberTheory.ABC.Transport.Delayed.prepend",
+    },
     "ABCJet": {
         "ABCHeight.Direct.positive",
         "ABCHeight.Direct.signed",
@@ -699,7 +790,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             switches: bool = False, advances: bool = False,
             width: bool = False, choice: bool = False, jet: bool = False,
             mixed: bool = False, bezout: bool = False,
-            widecap: bool = False) -> dict[str, set[str]]:
+            widecap: bool = False, filiform: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
@@ -707,7 +798,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
     generated: dict[str, bytes] = {}
     # Resolve each supplemental proof before falling back to --advances.
     active = [k for k, yes in (("jet", jet), ("mixed", mixed),
-                               ("bezout", bezout), ("widecap", widecap)) if yes]
+                               ("bezout", bezout), ("widecap", widecap),
+                               ("filiform", filiform)) if yes]
     if len(active) > 1:
         raise ValueError("Select exactly one digit schedule")
     extra = {}
@@ -949,6 +1041,7 @@ def main() -> None:
     variant.add_argument("--jet", action="store_true", help="check the derivative estimate")
     variant.add_argument("--mixed", action="store_true", help="check the shared interpolation estimate")
     variant.add_argument("--bezout", action="store_true", help="check the multiplicative correction")
+    variant.add_argument("--filiform", action="store_true", help="check the filiform mask construction")
     variant.add_argument("--widecap", action="store_true", help="check the enlarged interpolation budget")
     variant.add_argument("--choice", action="store_true", help="check the 271-module finite-list criterion")
     variant.add_argument("--width", action="store_true", help="check the 267-module sharp width proof")
@@ -980,7 +1073,8 @@ def main() -> None:
                         direct=args.direct, comparison=args.comparison, optimal=args.optimal,
                         switches=args.switches, advances=args.advances, width=args.width,
                         choice=args.choice, jet=args.jet, mixed=args.mixed,
-                        bezout=args.bezout, widecap=args.widecap)
+                        bezout=args.bezout, widecap=args.widecap,
+                        filiform=args.filiform)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

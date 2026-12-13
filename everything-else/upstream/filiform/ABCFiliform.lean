@@ -1,0 +1,93 @@
+import ExpandedExamples
+import WideCapCommon
+
+/-!
+Effective conversion for filiform masks and a larger interpolation budget.
+The same height threshold works for signed abc and the exact search.
+-/
+
+#print axioms ABCHeight.Certified.improved_bezout
+#print axioms ABCHeight.Certified.improved_bezout_exact
+#print axioms ABCHeight.Digits.bezout_range
+#print axioms ABCHeight.Digits.feasible_iff
+#print axioms ABCHeight.Digits.logarithmic_cost
+#print axioms ABCHeight.Filiform.Box.far_match
+#print axioms ABCHeight.Filiform.Hermite.established
+#print axioms ABCHeight.Filiform.Tiny.word
+#print axioms ABCHeight.Filiform.exists_word
+#print axioms ABCHeight.Filiform.packet_spec
+#print axioms ABCHeight.Joint.every_expanded_defect
+#print axioms ABCHeight.Joint.expanded_10
+#print axioms ABCHeight.Joint.expanded_101
+#print axioms ABCHeight.Joint.expanded_11
+#print axioms ABCHeight.Joint.expanded_128
+#print axioms ABCHeight.Joint.expanded_16
+#print axioms ABCHeight.Joint.expanded_64
+#print axioms ABCHeight.Joint.expanded_8
+#print axioms ABCHeight.Joint.expanded_cost_108
+#print axioms ABCHeight.Joint.expanded_cost_13
+#print axioms ABCHeight.Joint.expanded_cost_136
+#print axioms ABCHeight.Joint.expanded_cost_13_ten
+#print axioms ABCHeight.Joint.expanded_cost_14
+#print axioms ABCHeight.Joint.expanded_cost_20
+#print axioms ABCHeight.Joint.expanded_cost_70
+#print axioms ABCHeight.Joint.expanded_gt_107
+#print axioms ABCHeight.Joint.expanded_gt_12
+#print axioms ABCHeight.Joint.expanded_gt_12_ten
+#print axioms ABCHeight.Joint.expanded_gt_13
+#print axioms ABCHeight.Joint.expanded_gt_135
+#print axioms ABCHeight.Joint.expanded_gt_19
+#print axioms ABCHeight.Joint.expanded_gt_69
+#print axioms ABCHeight.Joint.expanded_main
+#print axioms ABCHeight.Joint.expanded_tower
+#print axioms ABCHeight.Joint.improved_bezout
+#print axioms ABCHeight.Joint.improved_bezout_exact
+#print axioms ABCHeight.Joint.quartic_136
+#print axioms ABCHeight.Joint.quartic_136_odd
+#print axioms ABCHeight.Mixed.Row.large_potentials
+#print axioms ABCHeight.Mixed.linear_large
+#print axioms ABCHeight.Mixed.scalar_cost
+#print axioms ABCHeight.Mixed.shared_input
+#print axioms ABCHeight.Mixed.shared_polar
+#print axioms ABCHeight.Shift.Setup.bezout_labels
+#print axioms ABCHeight.Shift.bezout_below
+#print axioms ABCHeight.Shift.bezout_master
+#print axioms ABCHeight.Shift.cost_532
+#print axioms ABCHeight.Shift.cost_66
+#print axioms ABCHeight.Shift.cost_range
+#print axioms ABCHeight.Shift.floor_lower
+#print axioms ABCHeight.Shift.from_bezout
+#print axioms ABCHeight.Shift.from_bezout_exact
+#print axioms ABCHeight.Units.certify
+#print axioms ABCHeight.Units.deg_residual_cheaper
+#print axioms ABCHeight.Units.extract
+#print axioms ABCHeight.Units.jet_substitute
+#print axioms ABCHeight.Units.jets
+#print axioms ABCHeight.WideCap.affine_comparison
+#print axioms ABCHeight.WideCap.bestPower_spec
+#print axioms ABCHeight.WideCap.compare_search
+#print axioms ABCHeight.WideCap.comparison
+#print axioms ABCHeight.WideCap.global_comparison
+#print axioms ABCHeight.WideCap.greatest
+#print axioms ABCHeight.WideCap.index_ok
+#print axioms ABCHeight.WideCap.limit_le_search
+#print axioms ABCHeight.WideCap.localize
+#print axioms ABCHeight.WideCap.mem_maximizers
+#print axioms ABCHeight.WideCap.positive
+#print axioms ABCHeight.WideCap.ratio_strict
+#print axioms ABCHeight.WideCap.search_ok
+#print axioms ABCHeight.WideCap.sharp_comparison
+#print axioms ABCHeight.WideCap.sharp_floor
+#print axioms ABCHeight.WideCap.sharp_search
+#print axioms ABCHeight.WideCap.shifted
+#print axioms ABCHeight.WideCap.signed
+#print axioms ABCHeight.WideCap.signed_above
+#print axioms ABCHeight.WideCap.signed_power
+#print axioms ABCHeight.WideCap.signed_search
+#print axioms ABCHeight.WideCap.signed_strict
+#print axioms ABCHeight.WideCap.signed_tenths
+#print axioms ABCHeight.WideCap.signed_uniform
+#print axioms OAI.NumberTheory.ABC.DigitTransport.Cost.TiltRate.budget
+#print axioms OAI.NumberTheory.ABC.DigitTransport.Fold.expand
+#print axioms OAI.NumberTheory.ABC.Transport.Delayed.delayed_schedule
+#print axioms OAI.NumberTheory.ABC.Transport.Delayed.prepend

@@ -1,0 +1,8 @@
+PASS 36 paired words and congruence repairs, s = 2,...,10
+PASS negative-binomial actions, integer UT embeddings, both-prefix conjugations, central rescaling, boundary words
+PASS 210 exact Witt cells, hidden corrections and normalized central translates
+PASS exact constants in mask, tail, decoder and schedule estimates
+PASS 270 projected cells, completions and center readers over Z/(p^s)
+PASS divisors at p = 5 for 12 pairs (direction,e)
+PASS divisors at p = 7 for 18 pairs (direction,e)
+PASS simultaneous nonzero jets at p = 7

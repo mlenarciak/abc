@@ -1,0 +1,1132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Filiform masks for effective abc},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} FILIFORM MASKS FOR EFFECTIVE ABC}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00X \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+\heading{Filiform masks for effective $abc$}
+\begin{abstract}
+A two-generator nilpotent group replaces the full unitriangular
+group in the decoder from OpenAI's proof of $abc$. The change
+reduces the number of free coordinates from cubic to quadratic
+in the Witt length $s$. In the resulting height estimate the
+power of $s$ falls from $19$ to $14$. At exponent $11/10$ the
+sufficient index for the signed inequality falls from $18$ to $14$.
+We prove a matching power lower bound within a specified model
+of the construction costs and explain how a Pascal matrix realizes
+the new group in Lean.
+\end{abstract}
+
+\section{The signed bound}
+Write $\rad(n)$ for the product of the distinct prime divisors of
+$|n|$. Use natural logarithms and exact decimal constants. For
+$j\ge1$ put
+\[
+  T_j=2^{(2^{2^{50j}})^3}.
+\]
+This is the function applied to the logarithm of the height in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean\#L31-L48}{OpenAI's effective estimate}.
+For $d>1$ define
+\[
+  f(d)=1.034124 d+0.259686\log d+1.9025,\qquad
+  J(d)=\max\{13,\lceil f(d)\rceil\}.
+\]
+\begin{theorem}\label{fil:signed}
+For $\delta>0$ put $d=1+1/\delta$. If $z_1,z_2,z_3$ are
+nonzero integers with sum zero and no common prime divisor,
+let $Z=\max_i|z_i|$ and $P=\rad(z_1z_2z_3)$. Then
+\[
+  Z<3^{T_{J(d)}}P^{1+\delta},\qquad
+  \log Z\ge T_{J(d)}\quad\Longrightarrow\quad Z<P^{1+\delta}.
+\]
+\end{theorem}
+
+At $\delta=1/10$ the second inequality gives $Z^{10}<P^{11}$
+once $\log Z\ge T_{14}$. This threshold remains far beyond
+exhaustive computation. Section~\ref{fil:invert} proves
+Theorem~\ref{fil:signed}. Section~\ref{fil:max} locates every
+maximizer of the optimal multiplier in a finite search.
+
+We use \emph{A multiplicative correction for effective $abc$}
+(Paper~00V) as the companion paper for this note. Its inputs
+include the clipped count in Paper~00O and the shared degree
+argument in Paper~00U. Paper~00W increases the allowed degree.
+All these arguments use OpenAI's construction. We retain the
+arithmetic and analytic estimates from those papers and change
+the group, its action on the decoder, and the parameter bounds
+that depend on them.
+
+\section{Replacing the triangular mask group}
+\label{thin:sec}
+
+The input and output mask counts and the dimension of the packet
+are controlled by the same quantity in the unitriangular model,
+\[
+      \sum_{j=1}^s j(s+1-j)=\binom{s+2}{3}.
+\]
+We give an alternative realization where this quantity is
+\[
+      d_s=1+\sum_{j=1}^s j=1+\frac{s(s+1)}2.
+\]
+Section~\ref{thin:correspondence} gives the connection with
+the Lean proof. Local file names refer to the \texttt{filiform}
+proof in the accompanying archive.
+References to \path{Decoder}, \path{Witt}, \path{Transport}
+and \path{Effective} refer to the subdirectories of
+\path{OAI/NumberTheory/ABC} there, from OpenAI's
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{\texttt{openai/math}, revision \texttt{0a7d702}}.
+Our argument takes the larger shared degree in its final version.
+We start with a more conservative degree allowance to exhibit the
+effect of the change in the group alone.
+
+\begin{theorem}\label{thin:result}
+Let $s\ge10^{10}$ be an integer and $100\le W\le s$. Put
+$L=\log s+2.7868$. For any positive primitive sum $a+b=c$ set
+$H=\log c$ and $R=\log\operatorname{rad}(abc)$. Then
+\begin{align*}
+ H\ge\exp\exp\big(14\cdot10^{32}s^{14}W^4\log s\big)
+ \quad\Longrightarrow\quad
+ \left(1-\frac{1.28}{L}\right)(H-R)
+  <\left(\frac{2.56}{L}+\frac{58}{W}\right)H .
+\end{align*}
+\end{theorem}
+
+\subsection{Integer and Witt coordinates}
+
+Write $R_s=\mathbb Z[X]/(X^s)$ as an additive group. The integer
+mask group $\Gamma_s=R_s\rtimes\mathbb Z$ has law
+\[
+ (v,z)(w,t)=\bigl(v+(1+X)^z w,\ z+t\bigr).
+\]
+Its two elementary lines and central translation are
+\[
+  A(u)=(u,0),\qquad B(u)=(0,u),\qquad
+  C(u)=(uX^{s-1},0).
+\]
+The commutator with $B(1)$ multiplies a vector by $X$. Thus
+$C(1)$ is a commutator of length $s$ and the group has class
+exactly $s$. We give the $z$ coordinate weight one and the
+coefficient $v_j$ of $X^j$ weight $j+1$, for $0\le j<s$.
+
+Let $p>s$ be the auxiliary prime in the packet construction.
+For an $\mathbb F_p$-algebra $S$, write $\mathcal W=W_s(S)$ for
+the $p$-typical Witt ring of length $s$. In the Witt calculation
+use
+\[
+ \mathcal G_s(S)=\mathcal W[T]/(T^s)\rtimes\mathcal W,\qquad
+ (v,z)(w,t)=\big(v+e^{zT} w,\ z+t\big),\qquad
+ e^{zT}=\sum_{j=0}^{s-1}\frac{z^jT^j}{j!}.
+\]
+All indicated factorials are units in $\mathcal W$. There is a
+homomorphism
+\[
+        \iota(v,z)=\big(v(e^T-1),z\big).
+\]
+Indeed $(1+(e^T-1))^z=e^{zT}$ also for negative $z$.
+Since $(e^T-1)^{s-1}=T^{s-1}$, the central parameter in $\iota C(u)$
+is exactly $u$. Both elementary lines become their namesakes with
+Witt entries. We may handle $p\le s$ by the constant one-dimensional
+packet with frame $1$. Its line property holds with constant
+polynomials. Decoding is required only for sufficiently large $p$.
+
+\subsection{A cell with \texorpdfstring{$d_s$}{d} coordinates}
+
+Write $I_j$ for the ideal of Witt vectors whose first $j$ slots
+are zero. The elementary depth identity
+$I_j I_k\subseteq I_{\min(s,j+k)}$ holds in characteristic $p$
+by the Witt single-slot multiplication formula. We use the subgroup
+\[
+ \mathcal H=\{(v,z):\ z\in I_1,\ v_j\in I_{j+1}\text{ for }0\le j<s\}.
+\]
+Indeed each product term $z^{j-i}w_i/(j-i)!$ in coordinate $j$
+has depth at least $j-i+i+1=j+1$. The inverse is
+$(-e^{-zT}v,-z)$ and obeys the same condition.
+
+Every left coset $g\mathcal H$ has a unique representative
+$N(g)=(b,t)$ with $t$ supported on slot zero and $b_j$ on slots
+$0,\ldots,j$. To see this, write $g=(v,z)=(b,t)(a,h)$.
+Take $t$ to be the Teichm\"uller lift of the base of $z$ and
+$h=z-t$. For $j=0,\ldots,s-1$ compute
+\[
+ r_j=v_j-\sum_{i<j}\frac{t^{j-i}}{(j-i)!}a_i,\qquad
+ b_j=(r_j)_{<j+1},\qquad a_j=r_j-b_j ,
+\]
+where the subscript keeps just the indicated slots.
+All operations are polynomial on the slots and commute with
+ring maps. The cell of representatives has $d_s$ free coordinates.
+For $g\in\Gamma_s$ its action is
+\[
+                 P_g(U)=N(\iota(g)U).
+\]
+Here and below $U$ is the generic representative.
+Uniqueness gives $P_gP_h=P_{gh}$ by composition.
+
+\begin{lem}\label{thin:orbit}
+With the two elementary lines $A,B$, this cell satisfies the
+degree, triangularity, center and line assertions of
+\path{Decoder/Orbit.lean}, lines 40--62, with the following
+weights. In a coordinate of weight $j$ the free slot $i<j$ has
+small weight $p^i$ and Carnot weight $jp^i$.
+\end{lem}
+
+\begin{proof}
+We use two elementary Witt estimates. Under a weighted degree
+bound, if slot $i$ has degree at most $c p^i$, sum and difference
+preserve the bound, and products add the constants $c$.
+For minimum weight the same rules hold with lower bounds. They
+follow from homogeneity of addition in the slot weights and
+separate homogeneity of multiplication, as in
+\path{Witt/Bounds.lean}. Slot truncation preserves both statements.
+
+The group product, inverse and normal form respect the Carnot
+bounds because a term $t^{j-i}a_i$ has degree parameter at most
+$j-i+i+1=j+1$. The factorial divisors are constants.
+To prove triangularity, replace $\iota(g)=(v,z)$ by
+$(\sum_j \xi^{j+1}v_j T^j,\xi z)$ with $\xi=[u]$ the
+Teichm\"uller lift of a free variable of weight one.
+The same estimates apply. At $u=0$ the action is the identity.
+At $u=1$ the difference from the identity on any monomial has
+strictly lower Carnot degree, since every term in the difference
+before specialization contains $u$.
+
+For the center, take $\theta_g(U)$ equal to the last vector
+coordinate of $P_{g^{-1}}(U)$. Its degree parameter is at most
+$s$. Substituting $P_{gC(y)}$ gives $U_{s-1}+y$, since the last
+coordinate retains all $s$ slots and central translation affects no
+other coordinate.
+
+For the line assertion let $\Lambda$ denote either $A$ or $B$.
+For a fixed integer anchor $t$, use the Witt polynomial in a
+weight-one variable $u$ given by
+\[
+           q_t(u)=t+[u-\bar t].
+\]
+Bars denote reduction modulo $p$ and integers outside brackets
+are mapped into the Witt ring. The path
+$N(\iota(g)\Lambda(q_t(u))U)$ satisfies the Carnot degree
+bounds and passes through $P_{g\Lambda(t)}(U)$ at $u=\bar t$.
+At any integer $x$ write
+\[
+    q_t(\bar x+v)=x+[v]+\eta,\qquad \eta\in I_1 .
+\]
+Then $h=\Lambda(\eta)$ belongs to $\mathcal H$. Put
+\[
+        U'=N\big(\Lambda([v])\,hUh^{-1}\big).
+\]
+Right multiplication by $h$ does not change $N$, so the translated
+path equals $P_{g\Lambda(x)}(U')$ exactly. We check that $U'$ has
+the required small-weight lower bounds. Matrix-free conjugation
+has the formula
+\[
+    (a,z)(b,t)(a,z)^{-1}
+           =\big(e^{zT}b+(1-e^{tT})a,\ t\big).
+\]
+For $h=(a,z)$, every term of this expression has a factor from
+the cell $U=(b,t)$. This gives small weight at least $p^i$ in
+each slot $i$, even though some higher slots of $h$ can have
+nonzero constant terms. Multiplication by $\Lambda([v])$ on
+the left preserves the lower bounds, since $v$ also has small
+weight one. The recursion for $N$ preserves them at every step.
+\end{proof}
+
+\subsection{Consequences for the frame and the decoder}
+
+For clarity we detail where the group enters the packet argument.
+Put $P_0=p^{s-1}$. The ambient basis uses monomials of Carnot weight
+at most $4s^2qP_0$, the aperture those of small weight at most
+$\alpha qP_0$. Write $\mathcal V,\mathcal B$ for these two sets.
+For $0<\alpha\le1/4$ and $q\ge s^3$,
+\begin{equation}\label{thin:aspect}
+ \frac{|\mathcal V|}{|\mathcal B|}
+       \le (8s^2/\alpha)^{d_s},\qquad
+ |\mathcal V|\le(4s^2 q p^s+1)^{d_s}.
+\end{equation}
+Indeed a unit cube based at an integer point of the ambient set
+lies in the positive simplex of small-weight budget
+$(4s^2q+d_s)P_0$, while the cubes at aperture points cover the
+small-weight simplex of budget $\alpha qP_0$ up to its boundary.
+Each variable has small weight at most $P_0$. The volume ratio
+proves the first inequality and the coordinate bounds give the
+second. Likewise for $0<\sigma\le\alpha/(2s^3)$ and $s^3\le\sigma q$,
+enlarging the aperture to $\alpha+\sigma$ increases its cardinality
+by a factor at most
+$(1+2\sigma/\alpha)^{d_s}\le1+4s^3\sigma/\alpha$.
+This is the count in \path{Decoder/Count.lean} with the actual
+cardinality in place of the old cubic bound.
+
+For each mask $g$ and aperture monomial $m$ take the functional
+$F\mapsto [U^m]F(P_g(U))$ on the ambient space.
+The matrix of these functionals on the aperture monomials is
+unitriangular by Lemma~\ref{thin:orbit}. Invert it to obtain a
+frame with common projection the restriction to the aperture.
+The enlarged aperture gives the common space of the Taylor
+coefficients of the frame on both lines. Indeed, replacing $P_g$
+by the anchored path gives a polynomial in $u$ of degree at most
+$4s^2qP_0$. Lower its degree by the Cartier operator of
+\path{Decoder/PacketCartier.lean} at the anchor $t$,
+\[
+ f\longmapsto
+  \sum_{j\ge0} [u^{(j+1)P_0-1}]\big((u-\bar t)^{P_0-1} f(u)\big)\,u^j .
+\]
+This gives degree at most $4s^2q$ and preserves evaluation at
+the anchor. At $x$ the $j$-th Taylor coefficient uses only
+orders $<(j+1)P_0$ before lowering. If $j+1\le\sigma q$, the
+change of variables in Lemma~\ref{thin:orbit} therefore puts
+the coefficient in the span at aperture $\alpha+\sigma$.
+Apply the same linear combinations as in the frame at the
+anchor. This proves both Hermite line estimates with one common
+space, as required in \path{Decoder/PacketStrong.lean}.
+
+In the decoding argument the only other group input is the center
+reader. Here is the full check of the weight budgets for that
+argument. Write $n$ for the number of channels. The shared
+polarization in \path{MixedResolve.lean} transfers a polynomial
+of degree $\le nqP_0/10000$ to one with degree $\le qP_0$ in
+each channel. In channel $j$ substitute the vector $\theta_{g_j}$
+of Lemma~\ref{thin:orbit}. The Carnot degree in that channel
+is at most $sqP_0$. Multiplying by any aperture monomial stays
+in the ambient set. Evaluate the resulting coefficient arrays
+against tensor products of frame columns. On the good channels
+at mask $g_jC(y_j)$ this extracts combinations of coefficients
+of small weight at most $\alpha qP_0$ by the construction of
+the frame. The center reader gives $y_j+U_{s-1}$ exactly.
+On an unrestricted channel, even after this translation, only
+the degree $qP_0$ in the central slots can contribute to
+the jet order of the transferred residual. This is because the
+center translation adds a constant Witt vector and the free
+center slots have their original small weights. Thus if at most
+$\beta n$ channels are unrestricted the jet budget is
+$(\alpha+\beta)nqP_0$. The coefficient split between the residual
+and the additional aperture monomial is precisely that in
+\path{MixedResolve.lean} and the capped decoding argument of the
+companion paper. In particular its projection terms are unchanged.
+The resulting frame satisfies the same decoder statement with
+the sharper size bound \eqref{thin:aspect}.
+
+\section{Matching, words and congruence repairs}
+\label{thin:words}
+
+For $Y\ge s^4$ let $M(Y)$ be the set of masks with integer
+coordinates in the half-open intervals
+\[
+  0\le z<e^Y,\qquad 0\le v_j<e^{(j+1)Y}\quad (0\le j<s).
+\]
+Its cardinality satisfies
+\[
+       \log |M(Y)|\le d_sY+(s+1)\log 2\le0.51s^2Y.
+\]
+We say two equal-length lists match with error $\epsilon$ if
+after some permutation at most the proportion $\epsilon$ of their
+entries differ. When a group translation changes coordinate $i$ by
+at most $\epsilon_i$ times the interval length, the two lists
+match with error at most $2\sum_i\epsilon_i$. Indeed, an integer
+shift across either boundary can affect only the initial or final
+strip of that integer width. The translation is injective on the
+part remaining inside the box. Complete the resulting partial
+bijection arbitrarily.
+
+\begin{lem}\label{thin:word}
+Take $Y\ge s^4$ and $Z=(1+1/(8s))Y$. Every $u\in M(Z)$ is a
+product of at most $3\binom{s+3}{4}+1$ letters $A(t),B(t)$ with
+$|t|\le e^{2Y}$. For every prefix $F$ of this word and
+$|h|\le e^{Y/4}$, both lists
+\[
+       \big(gF\Lambda(h): g\in M(Y)\big),\qquad \Lambda=A,B,
+\]
+match $(gF:g\in M(Y))$ with error at most $e^{-Y/16}$.
+\end{lem}
+
+\begin{proof}
+Put $R=\lceil e^Z\rceil$ and $Q(X)=(1+X)^R-1$. Construct the
+vector part by successive elimination of coefficients in increasing
+order $j=0,\ldots,s-1$. If the current coefficient is $m$, write
+$m=\sum_{r=0}^{j}d_rR^r$, taking $0\le d_r<R$ for $r<j$ and
+an unrestricted integer top digit. Subtract the vector
+\[
+             \sum_{r=0}^j d_r Q(X)^r X^{j-r}.
+\]
+It has coefficient $m$ in degree $j$ and vanishes in lower degrees.
+For each $r$ the vector $d_rQ(X)^r X^{j-r}$ is realized as a
+product of triples
+\[
+ B(qR+t)\,
+ A\left((-1)^{j-q-t}\binom{r}{q}\binom{j-r}{t}d_r\right)
+ B(-qR-t),\qquad 0\le q\le r,\quad 0\le t\le j-r,
+\]
+by binomial expansion. The triples have zero total scalar
+coordinate, so their vector contributions add. Finish with one
+$B$ letter. The word length follows from
+$\sum_{j=0}^{s-1}\sum_{r=0}^{j}(r+1)(j-r+1)=\binom{s+3}{4}$.
+
+If all remaining coefficients of degree $i$ are bounded by
+$K R^{i+1}$, the top digit has size at most $(K+1)R$.
+For $i\ge j$ the coefficient of $X^i$ in $Q(X)^r X^{j-r}$ has
+absolute value at most $2^sR^{i-j+r}$ by counting compositions
+of $i-j+r$ into $r$ positive parts, with $r=0$ immediate.
+One can therefore replace $K$ by $2^{3s}(K+1)$ after each
+elimination. Starting at $1$ gives $K\le e^{4s^2}$ throughout.
+All letters have size at most $e^{6s^2}R\le e^{2Y}$.
+A prefix $F=(f,z)$ satisfies $|z|\le2sR$ and
+$|f_i|\le e^{8s^2}R^{i+1}$, by summing the contributions already
+made and using $|\binom{z}{i}|\le(|z|+i)^i$.
+
+For $g=(v,t)$ the translation $g\mapsto gF A(h)F^{-1}$ adds
+$h(1+X)^{t+z}$ to the vector, leaving $t$ fixed.
+For $B(h)$ the same map adds $h$ to the scalar and adds
+\[
+           (1+X)^t\big(1-(1+X)^h\big)f
+\]
+to the vector. In degree $i$ the first shift is bounded by
+$e^{iZ+Y/4+12s^2}$. For the second, expand the two powers and note that the exponent $k$ from
+$1-(1+X)^h$ is at least one, so that
+\[
+    rY+kY/4+(i-r-k+1)Z\le iZ+Y/4 .
+\]
+The remaining binomial bounds, the rounding $R\le2e^Z$,
+the prefix factor $e^{8s^2}$ and at most $s^2$ terms fit in
+$e^{12s^2}$. Relative to $e^{(i+1)Y}$ each shift is at most
+$e^{-Y/2}$, since $i(Z-Y)\le Y/8$ and $Y\ge s^4$.
+The same is true of the scalar shift. The boundary estimate
+and right multiplication by $F$ give the required matches.
+\end{proof}
+
+\begin{lem}\label{thin:ends}
+Let $Z\ge(1+1/(8s))Y$ and $Y\ge s^4$.
+Every left translation by an element of $M(Y)$ matches $M(Z)$
+to itself with error at most $e^{-Z/(32s)}$.
+Left translation by $C(y)$ has error at most $e^{-Z/(16s)}$
+when $|y|\le e^{Z/2}$.
+\end{lem}
+
+\begin{proof}
+For the left translation by $(a,z)$ the change in coordinate $i$
+of the vector is
+$a_i+\sum_{h=1}^i\binom{z}{h}v_{i-h}$.
+The relative size of this change is at most
+$(s+1)2^s e^{Y-Z}$, using $|\binom{z}{h}|\le(2e^Y)^h$.
+The relative scalar change is at most $e^{Y-Z}$.
+Since $Z-Y\ge Z/(8s+1)$, the boundary estimate proves the first
+assertion. The second follows from a relative change of at most
+$e^{-(s-1/2)Z}$ in the last coordinate alone.
+\end{proof}
+
+\subsection{The congruence repairs}
+
+Use the original large scale $X=H^{1/1000}$, distinguished from
+the polynomial variable, and take $X\ge s^{10000}$.
+For a replacement prime $\ell\in[H^{50},H^{100}]$ use componentwise
+reduction modulo $\ell^s$ on $\Gamma_s$. This is a homomorphism
+since each $\binom zh$ has denominator $h!$ prime to $\ell$.
+For $U\ge1$ call a mask tiny at $U$ when all its coordinates
+have absolute value at most $e^U$. Least nonnegative representatives
+of the reduced coordinates are tiny at $X^2$ since
+$s\log\ell\le X^2$.
+Products of masks tiny at $U,V$, in that order, are tiny at
+\[
+           s(U+\log(1+s))+V+\log(s+2).
+\]
+Indeed use the binomial bound in the multiplication formula.
+For inverses use this same bound with $V=U$. In particular,
+if $x,y$ are tiny at $X^{10}$, then the explicit formula
+$x^{-1}y=((1+X_{\rm pol})^{-z_x}(v_y-v_x),z_y-z_x)$
+shows that $x^{-1}y$ is tiny at $X^{12}$.
+
+\begin{lem}\label{thin:repair}
+If $x,y$ as above have equal reduction, $x^{-1}y$ is a product of
+at most $3s^2+1$ elementary letters $A(t),B(t)$ with
+$\ell\mid t$ and $|t|\le e^{X^{20}}$.
+For $Z\ge X^{100}$ right translation by any mask tiny at
+$X^{20}$ matches $M(Z)$ to itself with error at most $X^{-70}$.
+\end{lem}
+
+\begin{proof}
+Write $Q=(1+X_{\rm pol})^\ell-1$ modulo $X_{\rm pol}^s$.
+Every coefficient is divisible by $\ell$ since $\ell>s$.
+Eliminate each vector coefficient of $x^{-1}y$ in order as in
+Lemma~\ref{thin:word}. At degree $j$, the current coefficient
+$m$ is divisible by $\ell^s$. Set $d=m/\ell^j$ and subtract
+$dQ^j$. This clears that coefficient and leaves each residual
+divisible by $\ell^s$. The letter triples for this subtraction
+in the word are
+\[
+       B(r\ell)A\left((-1)^{j-r}\binom{j}{r}d\right)B(-r\ell),
+       \qquad 0\le r\le j .
+\]
+They have the required divisibility, including at $j=s-1$.
+Finish with the scalar translation. The coefficients of $Q^j$
+are bounded by $(2\ell)^s$ in the indicated truncation, so each
+elimination increases the log size by at most
+$\log(1+(2\ell)^s)$. Including $s\log2$ for the letter binomials
+still leaves the log size below $X^{20}$.
+
+For the right translation by $(a,z)$ the vector shift is
+$(1+X_{\rm pol})^t a$ at $(v,t)$. In degree $i$ the relative
+change is at most $(s+1)2^s e^{X^{20}-Z}$.
+The scalar change has relative size at most $e^{X^{20}-Z}$.
+The boundary estimate finishes the proof.
+\end{proof}
+
+Here is how the repair is used in the height estimates. The
+padding labels are
+$M(Z)\times\{0,\ldots,m-1\}\times\{0,\ldots,\nu-1\}$ with
+$X^{100}\le Z\le2X^{100}$. Take $\sigma=X^{-80}$ in
+the Hermite parameter choice of the companion paper,
+$m\le12s^2/\sigma^2$ and $\nu\le\sigma q$.
+We use $H^3\le q\le H^4$ and $\alpha=1/(2\cdot10^6s^2)$
+from now on. Both $m<\ell$ and $s^3\le\sigma q$ hold.
+Shift by a single letter $\Lambda(t)$ from Lemma~\ref{thin:repair},
+temporarily inserting offsets $\Lambda(i)$ for $0\le i<m$.
+The Hermite matrix for passage from the nodes $i$ to $i+t$
+reduces to the identity modulo $\ell$. At these distinct residues
+the confluent interpolation system is invertible, and both
+node lists with their multiplicities coincide modulo $\ell$.
+Its height cost and the rank error are at most
+\[
+  10m\nu\log(2+m+|t|)\le qX^{150},\qquad
+  10s^3\sigma/\alpha\le X^{-70}.
+\]
+Offset insertion and removal each cost at most $X^{-70}$ in rank
+fraction by Lemma~\ref{thin:repair}. The same bound on rematching
+after each letter permits composition by the word argument of
+\path{DigitTransport/Fold/CongruenceBridge.lean}, lines 68--96.
+Including the two endpoint matches therefore costs at most
+$qX^{200}$ and $X^{-50}$, and the composed operator is still
+the identity modulo $\ell$.
+
+In the expansion paths, reduce the mask, the letter parameter
+and each node modulo $\ell^s$ as in
+\path{DigitTransport/Fold/ElementaryMove.lean}, lines 59--100.
+More explicitly, at node $i$ we may use the reduced mask times
+$\Lambda(\widetilde t+i)$ with $\widetilde t$ the representative
+of $t$ and $0\le i<m$. As $m\le e^{X^2}$ in all uses below,
+this product is tiny at $X^{10}$ and agrees with the original
+node modulo $\ell^s$. The unreduced masks in the hub are tiny
+at $X$. Multiplication by $C(y_\ell)$ for
+$|y_\ell|\le e^{X^6}$ keeps them tiny at $X^{10}$. Thus the
+padding construction applies to the two endpoints of the
+folded paths, using $y_\ell\equiv y_0\bmod\ell^s$ for the
+translated one. Its log cardinality is at most $X^{200}$.
+The same common padding is used at every replacement prime.
+
+\section{The parameter calculation}
+
+In addition to $\alpha$ above use the following constants. Here
+$P$ is the aspect scale, distinct from $P_0$ and the maps $P_g$.
+The vertical coordinate is $b_0$.
+\begin{align*}
+ P&=250000000\log s,&
+ \gamma&=\frac1{12000s},&
+ \rho&=\frac1{4W},\\
+ \beta&=\frac1{50000Ws},&
+ \lambda&=\frac1{12s^2},&
+ \kappa&=4608000Ws,\\
+ g&=40000000Ws^3,&
+ b_0&=\frac1{384000000Ws^4},&
+ u&=3s b_0,\\
+ B&=4(384000000)^2 W^3s^{13} P,&
+ V&=\kappa B,&
+ k&=\lceil e^{V+V/s}\rceil .
+\end{align*}
+Use $Q$ the least power of two at least $1+9s(k+1)$ and
+$n=Q^2$. Set
+\[
+ B_*=1.6\cdot10^{25}s^{43}P,\qquad
+ H_0=\left(1+64s\left\lceil e^{40nB_*}\right\rceil\right)^{200}.
+\]
+We first work under $H\ge H_0$. Then $B_*\ge B$,
+$X\ge \exp(s^{300})$ and $k^{10000}\le X$.
+The choice of integral $q,T$ with $T=\gamma nq$ and $H^3\le q\le H^4$
+is as in \path{DigitParameters.lean}, or one can take $q$ the
+next multiple of $12000s$ above $H^3$. The reader and the
+multiplicative correction use
+\[
+ \alpha+\beta\le\gamma\rho,\qquad
+ \gamma\rho-\beta=\frac1{1200000Ws},\qquad
+ \alpha\le\frac1{1200000Ws}
+\]
+by $W\le s$. In particular the shared cap $nqP_0/10000$
+is unchanged.
+
+\subsection{Expansion costs}
+
+Take $F=10^{13}s^{10}$ and $R_0=40s^{5/4}$. The Hermite
+schedule needs $s^3/\alpha\le R_0^4$ and $R_0^8\le F$.
+Both hold, as $40^4=2560000$ and $40^8=6553600000000$.
+Here are the explicit estimates with this floor. For a grid
+$Y_i=A(1+1/(8s))^i$ let $Z=Y_j\ge4sA$, $F\le A\le s^{220}$,
+$Z\le H$. Put $d=e^{-A/16}$ and
+$\sigma_i=e^{-Y_i/16}+d\sqrt{Y_i/Z}$ for $i<j$.
+Then
+\[
+ X^{-510}\le \sigma_i\le2d\le\frac{\alpha}{2s^3},\qquad
+ e^{-Z/(32s)}\le d\sqrt{Y_i/Z},\qquad
+ 12s^2/\sigma_i^2\le e^{Y_i/4}.
+\]
+Indeed $d\ge X^{-1}$ and $Z\le X^{1000}$. For the middle
+bound use $Z\le e^{Z/(64s)}$ and $Z/(64s)\ge A/16$.
+At every step the number of nodes $m_i\le12s^2/\sigma_i^2$
+is also $\le X^{1021}<e^{X^2}$ and
+$\nu_i\le\sigma_i q$, so the replacement matrix costs at most
+$10m_i\nu_i\log(2+m_i+e^{X^2})\le qX^{515}$.
+
+For completeness let $O=\exp(F/(128s))$.
+The sum of $\sqrt{Y_i/Z}$ is at most $32s$ by the geometric
+series. The sum of $e^{-Y_i/16}$ is at most $2d$ since the
+ratio is at most $e^{-A/(128s)}$.
+By Lemmas~\ref{thin:word} and \ref{thin:ends} the proof of
+\path{DelayedRoute.lean} applies with word count
+$N_0=3\binom{s+3}{4}+1$. At step $i$ transport first on the
+word for the next box and apply the path already constructed
+from there to the last box in a translated frame. Remove the
+extra translation only at the last box. Thus this step adds
+at most
+\[
+ N_0(2e^{-Y_i/16}+10s^3\sigma_i/\alpha)+e^{-Z/(32s)}
+       \le O^2\sigma_i
+\]
+to the rank error. Its target height cost is at most
+$10N_0 m_i\nu_i\log(2+m_i+e^{2Y_i})\le
+ O^2q (Z/d)\sqrt{Y_i/Z}$, using
+$Y_i/\sigma_i\le (Z/d)\sqrt{Y_i/Z}$.
+As $O^3\le e^F$ these costs sum to
+\[
+  \text{target charge}\le qZ e^{A/16+F},\qquad
+  \text{error}\le e^{-A/16+F}.
+\]
+Since $j\le16s\log H\le X^2$ the replacement charges sum
+to less than $qX^{610}$, including the two padding connectors
+per letter. The two repairs of the folded representative per letter cost
+at most $4N_0X^{-50}$ in extra error per step, by the construction
+of \path{DigitTransport/Fold/ElementaryMove.lean}, lines 119--165.
+Thus $2e^{-A/16+F}$ covers the total errors, by $d\ge X^{-1}$.
+The log of a common path multiplicity is
+$\le X^{1200}$ by multiplying the box sizes and slot counts,
+since each log box size is at most $XH$.
+These are the bounds used in
+\path{DigitTransport/Fold/BoxExpansion.lean}.
+
+\subsection{Three grid paths}
+
+Use the starting scale $A=3B/(2s^2)$ and take the hub $L_1$
+to be the first grid point above $16V+V/s$. Then
+\[
+ 16V+V/s\le L_1\le16V+4V/s,\qquad
+ \log|M(A)|\le B,\qquad \log|M(L_1)|\le gB,
+\]
+by $\log|M(Y)|\le0.51s^2Y$ and $16\cdot0.51\cdot4608000<40000000$.
+Both scales lie between $F$ and $s^{220}$.
+The first path has error at most $e^{-\lambda B}$ since
+$A/16-\lambda B=B/(96s^2)\ge F+\log2$.
+The remaining paths start at $L_1$, ending respectively
+at grid points in $[10H/k,20H/k]$ and $[X^{100},2X^{100}]$.
+All three expansions satisfy the scale separation by $4s$.
+Since $V/(16s)\ge F+8\log s+\log14$,
+\[
+   e^{L_1/16+F}\le k/s^8,\qquad
+   2e^{-L_1/16+F}\le e^{-V}/7 .
+\]
+The central shift $|y_0|\le e^{3H/k}$ at the far box thus
+costs at most $e^{-V}/7$ in mismatch by Lemma~\ref{thin:ends}.
+The padding connector error $2X^{-50}$ also fits $e^{-V}/7$.
+
+Using the forward and reverse paths and the two connectors
+as in \path{DigitTransport/Fold/NetworkConstruction.lean}
+gives leg error at most $e^{-V}$. The far charge per traversal
+is at most $20qH/s^8$, and the first and padding charges are
+at most $qX^{220} k$. Each is below $TH/(48sn)$. The padding
+charge used unchanged at the replacements, the replacement
+charge $qX^{610}$ of the far path and the connector cost
+$qX^{200}$ are all below $TX^{995}/(48sn)$. Hence the two
+height budgets $TH/(8sn)$ and $TX^{995}/(8sn)$ hold.
+The product of the three path multiplicities and the padding
+list has logarithm less than $H^3$, as required.
+
+\subsection{Pricing the supported tail}
+
+Write
+\[
+  \Delta=nb_0^2 B=4nWs^5P,\qquad
+  m_*=\left\lceil e^{40nB}\right\rceil,\qquad
+  N=\left\lceil e^{42nB}\right\rceil .
+\]
+Denote by $w$ the width of the four sites and by $w_3$ that
+of the three sites $A,M,T$. In distance notation $AT=g+2$.
+The geometry of the companion paper gives
+$w-AT\le b_0^2$ and $w_3-AT\ge b_0^2/10$. In particular
+$w\le g+4\le 41000000Ws^3$. By \eqref{thin:aspect} the log
+packet ratio per channel is at most
+$s^2P/25000000$ since $\log(8s^2/\alpha)\le10\log s$.
+The following comparisons give the budget in
+\path{DigitTransport/Cost/FinalNumbers.lean}.
+\begin{align*}
+  AT\,n\,s^2P/25000000&\le0.60\Delta,&
+  (w_3-AT)\log m_*&\ge4\Delta,\\
+  (w-AT)\log m_*&\le41\Delta\le ns^{10},&
+  300s(w+1)&\le0.02\Delta,\\
+  w\log2&\le0.01\Delta,&
+  1&\le0.01\Delta .
+\end{align*}
+They follow by direct substitution and $W\le s$.
+For the stack estimate charge input and output mask dimensions
+$nB,ngB$ with multipliers $AL-1,MT-g$ respectively.
+These increments are $\le b_0^2/2,b_0^2/(2g)$.
+Also $MT\le g+1\le\Delta/(2n)$.
+These are exactly the three estimates in
+\path{DigitTransport/Cost/StackBoundApply.lean} giving range
+at most $3\Delta$. The short-increment estimate uses
+$6\Delta\le nB$, so it also holds with the new scales.
+
+For the supported expansion put $c_0=\sqrt{u^2+b_0^2}$.
+The label cost is at most $43nB$ as $\log N\le43nB$.
+For support size $j\ge\beta n$ the output mask cost is at
+most $jgB$. We have $\beta\kappa/2=46.08$, covering the labels,
+and $0\le u\le g$. Since $g\beta=800s^2$,
+\[
+ 44c_0+\beta g(c_0-u)
+ \le b_0\left(132s+\frac{44+800s^2}{6s}\right)
+ \le267s b_0,\qquad
+ \beta\lambda/2=320s b_0.
+\]
+In particular $g(c_0-u)-\lambda/2<0$, and we get
+\[
+ B\big(44c_0+(j/n)(g(c_0-u)-\lambda/2)\big)
+ \le -53s b_0B=-81408000000 W^2s^{10}P .
+\]
+The right hand side pays for
+$3+1.6Ws^5P+2w+s^{10}$ per channel.
+Here $1.6Ws^5P$ accounts for the packet ratio with factor
+$g$, and $2w$ allows the full union of ordered pairs of
+subsets. Thus the tail has the required saving $ns^{10}$
+including all supports. This verifies the inequalities of
+\path{DigitTransport/Cost/TiltRate.lean} at the stated scales.
+
+\begin{proof}[Conclusion of Theorem~\ref{thin:result}]
+The pricing, network and reader arguments give the same obstruction
+for the multiplicative correction as in the companion paper.
+Nothing in the line criterion or rational probe construction
+changes, since they use the same $s,k,W,n,q,T$ and the same
+central shift. Applying the clipped supply
+\path{Joint.joint_supply} in \path{JointABC.lean} and the deduction
+\path{Shift.from_bezout_exact} in \path{MaximumTransfer.lean} gives
+\[
+       (1-1.28/L)(H-R)<(2.56/L+2/s+56/W)H
+                     \le(2.56/L+58/W)H
+\]
+for $H\ge H_0$. Here the file names identify the unchanged
+arguments applied to the new transport obstruction.
+Finally $Q\le40sk$ gives
+$\log H_0\le10^{32}s^{51}k^2$.
+As $V=2.717908992\cdot10^{24}W^4s^{14}P$ and
+$k\le e^{1+V+V/s}$,
+\[
+  \log\log H_0\le s^2+2+2V+2V/s
+      \le14\cdot10^{32}W^4s^{14}\log s .
+\]
+In the opposite direction $\log H_0\ge k^2$ gives the leading
+coefficient $2V/(W^4s^{14}\log s)=1.358954496\cdot10^{33}$.
+\end{proof}
+
+\section{A power limit for these budgets}
+
+The following observation describes how much one can gain by
+altering the nilpotent group alone. It uses the actual charges
+in this argument, including independently counted mask boxes,
+the present line restoration and the four-cut estimate with one
+common slope.
+
+\begin{prop}\label{thin:limit}
+Consider a stratified Lie algebra of step $s$ generated by the
+degree-one layer. Put $D=\sum_{j=1}^s j\dim\mathfrak g_j$.
+Use integer boxes with sides $e^{jY}$ in the weight-$j$
+coordinates and one free cell slot per unit of weight, with
+weights as above. Suppose the following budget conditions hold
+with absolute comparison constants.
+\begin{enumerate}
+\item the starting and hub log cardinalities are bounded by
+$B$ and $gB$, the starting scale is at least $16\lambda B$
+and the hub scale at least $16\kappa B$,
+\item $\beta\ll1/(Ws)$, $\beta\kappa\gg1$,
+\item the slanted support estimate at $\beta$ pays its vertical
+term, so
+$44\sqrt{u^2+b_0^2}+\beta g(\sqrt{u^2+b_0^2}-u)\le\beta\lambda/2$,
+\item the aspect premium uses at least a constant multiple
+of $g\log(|\mathcal V|/|\mathcal B|)$ per channel, and is
+paid within $O(b_0^2 B)$, with the same simplex cutoffs,
+$0<\alpha\le1$ and $q\ge D$.
+\end{enumerate}
+Then $\kappa B\gg W^4s^{14}\log s$.
+\end{prop}
+
+\begin{proof}
+The first layer has dimension at least two, as a Lie algebra on
+one generator is abelian. No higher layer through degree $s$
+can be zero. Thus $D\ge d_s$. The box volumes imply
+$\lambda\ll1/D$ and $g\gg D\kappa$.
+The minimum of the left hand side in the third hypothesis over
+$u\ge0$ is
+$b_0\sqrt{44(44+2\beta g)}$ by differentiation.
+In particular $b_0^2\ll\beta^2/D^3$ since $\beta\kappa\gg1$.
+
+The ambient set contains the small-weight simplex lattice
+points with budget $4sqP_0$. An aperture cube is contained
+in the simplex of budget $(\alpha q+D)P_0$.
+The same volume comparison used in \eqref{thin:aspect} gives
+\[
+  \frac{|\mathcal V|}{|\mathcal B|}
+     \ge \left(\frac{4s q}{\alpha q+D}\right)^D\ge(2s)^D.
+\]
+Consequently $\kappa B\gg \kappa g D\log s/b_0^2
+\gg D^5\beta^{-4}\log s\gg W^4s^{14}\log s$.
+\end{proof}
+
+The proof identifies several places where a further power gain
+would change the hypotheses. One could avoid charging for every
+ambient monomial, enlarge the admissible bad-channel fraction,
+or replace the vertical support estimate by a cheaper
+comparison. The dimension argument alone applies only to
+stratified groups and the specified accounting.
+
+\section{Using a larger shared degree}
+
+\begin{cor}\label{thin:wide}
+With the height hypothesis of Theorem~\ref{thin:result}, put
+$U=\min(115W,s)$. Using the widened shared polarization bound
+of \path{MixedCodes.lean} and \path{MixedResolve.lean} in the
+larger-degree variant in Paper~00W, one obtains
+\[
+  (1-1.28/L)(H-R)<(2.56/L+2/s+56/U)H .
+\]
+\end{cor}
+
+\begin{proof}
+The widened input permits total degree $nqP_0/102$ and the
+same per-channel bound $qP_0$. Here its scalar comparison uses
+$999q\le1000(q-s-1)$, which follows from $q\ge s^3$.
+For any $m\le n$ it gives
+\[
+  \frac{nqP_0/102+msP_0}{P_0}
+       \le \frac{n(q-s-1)}{100}
+\]
+by $100s/q\le100/s^2$ and $100/102+100/s^2\le999/1000$.
+This also bounds the rounded integer division in
+\path{Mixed.scalar_cost}. Take
+$\gamma=1/(104s)$, $\tau=1/U$ and $\rho=1/(4U)$.
+Now $(s+3)\gamma\le1/102$ and
+\[
+ \gamma\rho-\beta
+ \ge \left(\frac1{416\cdot115}-\frac1{50000}\right)\frac1{Ws}
+ \ge \frac1{2000000s^2}=\alpha.
+\]
+Use the next multiple of $104s$ above $H^3$ for $q$.
+The number of coordinates is still bounded using
+$\lceil3U\rceil\le3s$, and the two network budgets increase
+with $\gamma$ at fixed $q$. All other estimates hold with
+the original $W$, while the multiplicative correction is now
+used with $U$. This gives the stated loss.
+\end{proof}
+
+\section{Correspondence with Lean}
+\label{thin:correspondence}
+
+In the revised files the sharper loss in Corollary~\ref{thin:wide}
+is \path{ABCHeight.Certified.improved_bezout_exact}, in
+\path{BezoutCertified.lean}. Its height hypothesis is
+$H\ge\mathcal C(s,W)$, where \path{ABCHeight.Digits.bezout_range}
+in \path{BezoutCost.lean} proves
+\[
+ 1358954496\cdot 10^{24}\le
+ \frac{\log\log\mathcal C(s,W)}{s^{14}W^4\log s}
+ \le 1358954500\cdot 10^{24}
+\]
+in the equivalent exponential form. These are bounds on the
+chosen sufficient cutoff. They say nothing about the height
+of the largest exception. The relaxed version
+\path{ABCHeight.Certified.improved_bezout} uses
+$2/s+56/U\le58/U$. Thus either endpoint also gives
+Theorem~\ref{thin:result}, since $U\ge W$ and
+$1358954500\cdot10^{24}<14\cdot10^{32}$.
+
+The formal proof makes three concrete choices relevant to a
+comparison with the calculations above.
+
+\paragraph{Integral coordinates.}
+The formulas with truncated exponentials can be implemented
+integrally before the large auxiliary prime is chosen.
+For $0\le j<s$, put
+\[
+ \mu_j(v)=j![T^j]v(e^T-1)
+   =\sum_{k\le j} v_k\sum_{i=0}^k(-1)^{k-i}
+                          \binom ki i^j .
+\]
+This is the finite difference of a monomial. It vanishes on basis
+vectors $X^k$ for $k>j$ and has diagonal entry $j!$.
+Translation by $(1+X)^z$ acts on these moments by the Pascal matrix
+\[
+ \mu_j((1+X)^zv)=\sum_{i=0}^j\binom ji z^{j-i}\mu_i(v).
+\]
+Reversing the row order gives an upper unitriangular block $D(z)$.
+For any integer $d$, the affine matrix with block $D(z)$
+and last column $d\mu(v)$, in reversed order, represents $(v,z)$.
+It sends $C(y)$ to the ordinary central matrix of parameter
+$d(s-1)!y$. For $p\ge s$, choose $d(s-1)!\equiv1\bmod p^s$.
+The formal decoding argument rescales the input labels by this
+integer product, leaving their images in the Witt ring fixed.
+The same factor passes through every integral channel sum.
+No condition on $d$ is needed for the Hermite line estimates.
+The proofs use \path{PascalAxis.lean}, \path{FilDifference.lean},
+\path{FilEmbedding.lean} and \path{FilPacket.lean}. In particular
+the congruence choice is made for each $p$ separately.
+
+\paragraph{Recovering the last coordinate.}
+The normalizer in the files works on the full unitriangular
+matrix. Write $N_{\rm ut}$ for this normalizer. It retains the
+first $j-i$ slots of the entry in row $i$, column $j$, using
+successive right multiplication by matrices in the depth subgroup.
+With indices $0,\ldots,s$, \path{ThinSlotDefs.lean} retains as
+independent coordinates only the last column of $N_{\rm ut}$ and
+the single slot at $(s-2,s-1)$. Their number is $d_s$.
+The latter slot records the base of the Pascal parameter. A
+section inserts the corresponding Teichm\"uller lift into the
+Pascal block and uses the indicated last column. For a Pascal
+block the readout of the normal form determines the whole
+normal form, by \path{ThinRecover.lean}, theorem \path{N_section}.
+
+There is even a version for a known left multiplier $g$ outside
+the Pascal group. Let $h$ be the recorded scalar slot.
+Rebuild the block from that of $g$ followed by
+$D([h-\bar g_{s-2,s-1}])$, attach the observed last column,
+and normalize again. Indeed the lost block prior to normalization
+equals this one, since a central shift does not affect the block
+and the section used a Teichm\"uller lift. Restoring that block
+while keeping the normalized last column changes the representative
+only by right multiplication in the depth subgroup. This is
+\path{recover_block} and \path{recover_mask} in \path{ThinRecover.lean}.
+The center reader in \path{ThinOrbitProof.lean} therefore strips
+off $g$ exactly. The line path in that file uses $t+[u-\bar t]$.
+This also passes through $t$ at $u=\bar t$ and has base
+$\bar x+v$ at $u=\bar x+v$, so the proof of
+Lemma~\ref{thin:orbit} applies. The implementation charges at
+most $s^2$ coordinates for the dimension estimate and retains
+the looser $s^3$ exponent for the polynomial growth in $p$.
+
+\paragraph{Word length.}
+The formal proof takes a longer word with the same required
+charge. Put $D_m v=((1+X)^m-1)v$. At level $j+1$, write the
+desired leading coefficient as $Rb+c$ and use
+$D_R v+D_1 w$, with $v,w$ leading in degree $j$ and having
+coefficients $b,c$. Each $D_m$ is a commutator with $B(m)$.
+This gives a length at most $8^j$ for producing a leading
+term of degree $j$, since the next cost is at most four times
+the last cost plus four. For repairs one instead uses
+$D_\ell$ repeatedly, increasing the $\ell$-adic divisibility
+of every coefficient at each step. The proof uses
+\path{FilDigit.lean}, \path{FilWords.lean} and
+\path{FilRepair.lean}. The $s$ eliminations and final scalar
+letter use at most $s8^s+1$ letters, padded to the common length
+in \path{FilPrefix.lean}, with total length at most $e^{s^2}$.
+The formal prefix estimate in \path{FilOffset.lean} assumes
+$Y\ge s^6$. The entire expansion grid satisfies the stronger
+lower bound $Y\ge 10^{13}s^{10}$.
+
+The original line and scalar cost arguments are then applied
+with these dimensions. The relevant numerical comparisons are in
+\path{DigitTransport/Fold/NetworkConstruction.lean} and
+\path{DigitTransport/Cost/} at \path{TiltRate.lean},
+\path{StackBoundApply.lean} and \path{FinalNumbers.lean}.
+The lower limit in Proposition~\ref{thin:limit} is a separate
+mathematical statement about a restricted cost model. It is not
+needed by the Lean proof.
+
+\section{Inverting the cost}\label{fil:invert}
+
+\begin{proof}[Proof of Theorem~\ref{fil:signed}]
+Change the overall sign and permute the entries if necessary to
+obtain $a,b,-c$ with $a,b,c>0$ and $Z=c$. Any common divisor of
+$a,b$ divides $c$. Write $H=\log c$ and $R=\log P$.
+First let $d\ge8$ and $\eta=1/d$. Set
+\[
+ t=\max\{23.026,\,2.56d-1.299\},\qquad
+ s=\lceil e^t\rceil,\qquad W=\frac{20}3d^2.
+\]
+We have $s\ge10^{10}$, $100\le W$ and $115W\le s$. For the
+last bound use $2.56d\le t+1.299$ and the monotonicity of
+$e^t/(t+1.299)^2$ for $t\ge23$.
+Consequently $U=(2300/3)d^2$ in Corollary~\ref{thin:wide}.
+We have $L\ge 2.56d+1.4878$ and
+\[
+ \frac{2300}3(1.4878-1.28)>58\left(2.56+\frac{1.4878}{8}\right).
+\]
+It follows that
+\[
+  \frac{2.56+1.28\eta}{L}+\frac{58}{U}\le\eta .
+\]
+Thus $H\ge\mathcal C(s,W)$ gives $(1-\eta)H<R$ by
+Section~\ref{thin:correspondence}.
+
+Here is the comparison with the tower. We use
+\[
+ \log\log T_j=3\cdot 2^{50j}\log 2+\log\log 2
+             \ \in\ (2.05\cdot2^{50j},3\cdot2^{50j}).
+\]
+Since $t\le\log s\le t+10^{-4}$ and
+$\log(1358954500\cdot10^{24}/2.05)+14\cdot10^{-4}<75.59$,
+it suffices that
+\begin{equation}\label{fil:cost}
+    14t+4\log W+\log(t+10^{-4})+75.59\le50j\log 2.
+\end{equation}
+For $t=23.026$ one has $d<10$, and $j=13$ suffices. Otherwise
+$t+10^{-4}\le 2.56d$, and the left side of~\eqref{fil:cost}
+divided by $50\log 2$ is at most
+\[
+  \frac{35.84d+9\log d+4\log(20/3)+\log 2.56+75.59-14\cdot1.299}
+       {50\log 2}<f(d).
+\]
+Compare the three coefficients separately, using
+$\log 2.56=8\log2-2\log10$,
+$0.6931471803<\log2<0.6931471808$,
+$\log3>1.0986122884$ and $2.30258<\log10<2.30259$.
+Hence $J(d)$ suffices. For $1<d<8$ apply the result at
+$d=8$, since $J(d)=J(8)=13$ and $1-1/d<1-1/8$.
+Now $1-1/d=1/(1+\delta)$. If $H<T_{J(d)}$, then
+$Z<e^{T_{J(d)}}<3^{T_{J(d)}}$ and $P\ge1$.
+\end{proof}
+
+The table gives adjacent towers for the indicated choices of
+$s$ and $W$. Every column satisfies
+$T_{j-1}<\mathcal C(s,W)\le T_j$. The lower inequality follows
+from the lower bound in Section~\ref{thin:correspondence} and
+$\log\log T_{j-1}<3\cdot 2^{50(j-1)}$. The last row evaluates
+the index in Paper~00W for the same $d$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$d$&8&10&11&16&64&101&128\\
+\midrule
+$t$&23.026&24.301&26.861&39.661&162.541&257.261&326.381\\
+$3W$&1280&2000&2420&5120&81920&204020&327680\\
+$j=J(d)$&13&13&14&20&70&108&136\\
+Paper 00W&16&17&18&25&93&145&183\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The maximum and all ties}\label{fil:max}
+
+For $\delta>0$ consider the set of ratios $c/\rad(abc)^{1+\delta}$
+over primitive positive sums $a+b=c$. Put $x=d+10^{-6}$.
+If $c\ge3^{T_{J(x)}}$, the logarithmic inequality at defect
+$1/x$ yields
+\[
+  H-(1+\delta)R<-\frac{\delta H}{10^6 x}<-\delta\log2.
+\]
+Indeed $J(x)\ge x$ and $T_j>10^6(j+1)$ for $j\ge1$.
+Thus every sum there loses strictly to $1+1=2$. This gives
+a finite maximum and retains every tie.
+
+For positive integers $p,q$ with $\delta=p/q$ let $h$ be
+the least integer such that $2^h p\ge p+q$. Define
+\[
+ \begin{aligned}
+ A(d)&=1.059772d+2.243991,\\
+ B(d,h)&=1.034124d+0.180002h+1.9025,\\
+ I(p,q)&=\max\{13,\lceil\min\{A(d),B(d,h)\}\rceil\}.
+ \end{aligned}
+\]
+Then $J(d)\le J(x)\le I(p,q)$. For the affine part take
+the tangent to $\log$ at $81/8$ and use
+$2.31500760<\log(81/8)<2.31500763$. For $d\le8$ this gives
+$J(x)=13$. Otherwise $h\ge4$, $\log x\le h\log2+10^{-6}/8$ and
+\[
+   10^{-6}(1.034124+0.259686/8)
+    <4(0.180002-0.259686\log 2),
+\]
+which proves the binary part as well. The bound $3^{T_{I(p,q)}}$
+and the comparisons of $c^q/\rad(abc)^{p+q}$ use only integer
+arithmetic. The larger cutoff still contains all ties.
+
+\begin{prop}
+Write $O(v)=\lceil64000v\rceil$. For $m=J(d),J(x)$ or,
+at rational increments, $I(p,q)$, we have
+\[
+\begin{array}{ll}
+ d>2:&9846m<O(d),\\
+ d>1:&9846m<O(d+1),\\
+ m>13:&46397m<O(d),\qquad 50968m<O(d+1).
+\end{array}
+\]
+All four integer factors are sharp for these comparisons.
+\end{prop}
+
+\begin{proof}
+At the minimum $m=13$ use $9846\cdot13=127998$. If $m\ge14$,
+then $m<A(d)+1$, so for $b=0,1$,
+\[
+ \frac{64000(d+b)}{m}>
+ \frac{64000}{1.059772}\left(1-\frac{3.243991-1.059772 b}{m}\right).
+\]
+The right side is increasing in $m$. At $14$ it exceeds $46397$
+for $b=0$ and $50968$ for $b=1$. At $d=2.00001$ and $1.00001$
+the corresponding former index is $128001$ and $m=13$.
+At $d=10.14937$ one has $O(d)=649560$, $O(d+1)=713560$
+and $m=14$ for all three choices. For the last check use
+$\log d\ge\log(81/8)+1-81/(8d)$ in $f(d)$ and the affine
+upper bound on $f(x)$. These examples rule out each increase by one.
+\end{proof}
+
+\paragraph{Verification.}
+The \texttt{filiform} source set contains 719 modules. The entry
+file \path{ABCFiliform.lean} collects the axiom reports.
+\path{ExpandedExamples.lean} checks both inequalities for each
+column of the table. The namespace \path{ABCHeight.WideCap}
+contains \path{signed_strict}, \path{signed_uniform},
+\path{signed_tenths} and \path{signed_search}.
+The script \path{index14.py} recomputes the table with rational
+intervals. The source set uses the underlying theorems from OpenAI's
+proof. AI systems assisted with proofs, implementation, review
+and writing.
+\end{document}
