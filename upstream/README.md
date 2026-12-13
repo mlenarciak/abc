@@ -4,6 +4,8 @@
 
 The two inputs are OpenAI's [classical inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L46-L56) and [strict logarithmic bound](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L29). See also the [published scope](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md). The verifier follows the imports of the actual proof modules. It uses no files from the challenge statement directory.
 
+Add `--refined` to include the [smaller cutoffs](refinements/README.md), their [endpoint theorems](refinements/ABCRefined.lean) and [verification record](refinements/VERIFICATION.txt). This uses the same pins and checks all the direct transfers as well.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.
@@ -18,6 +20,8 @@ git clone --branch v4.34.1 --depth 1 https://github.com/leanprover-community/mat
 (cd "$work/mathlib4" && lake exe cache get)
 python3 -B -u verify.py --openai "$work/math" --mathlib "$work/mathlib4" --workers 3
 ```
+
+The [direct verification record](VERIFICATION.txt) includes a successful empty-environment replay of `ABCChecked`. This was a separate run of `leanchecker --verbose --fresh ABCChecked` on the same 613 compiled modules, with all 613 sources checked against the manifest. It uses the Lean kernel used in compilation. The [refinement record](refinements/VERIFICATION.txt) reports the checks for the larger graph separately.
 
 The check prints a summary to standard output and progress on standard error. Add `--fresh` to replay the aggregate from an empty environment as well. This goes through **all imports including Mathlib** and can take substantially longer. To keep peak memory down, use `--workers 1`. The two source dependencies remain under `$work` for repeated checks. The script compiles into a separate temporary directory each time.
 

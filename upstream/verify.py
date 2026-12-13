@@ -38,6 +38,47 @@ REQUIRED = {
     "CheckedABC.exact_quartic_search",
     "WeightedABC.example_exception",
 }
+REFINED = {
+    "ABCHeight.feasible_iff",
+    "ABCHeight.benchmark_sharp",
+    "ABCHeight.benchmark_minimal",
+    "ABCHeight.benchmark_bound",
+    "ABCHeight.sharp_scale",
+    "ABCHeight.inverted",
+    "ABCHeight.Digits.feasible_iff",
+    "ABCHeight.Digits.floor_minimum",
+    "ABCHeight.Digits.floor_cost",
+    "ABCHeight.Envelope.lower",
+    "ABCHeight.Envelope.sharp",
+    "ABCHeight.Envelope.coefficient_bounds",
+    "ABCHeight.Envelope.standard_floor",
+    "OAI.NumberTheory.ABC.DigitTransport.target_floor",
+    "OAI.NumberTheory.ABC.Count.Sharp.calls",
+    "ABCHeight.Sharp.signedLine",
+    "ABCHeight.Sharp.weighted_radical",
+    "ABCHeight.Sharp.general_unconditional",
+    "ABCHeight.Sharp.smooth_sixteenth_unconditional",
+    "ABCHeight.Powers.mass_of_powers",
+    "ABCHeight.Powers.two_powers",
+    "ABCHeight.Refined.main",
+    "ABCHeight.Refined.smooth",
+    "ABCHeight.Refined.weighted",
+    "ABCHeight.Refined.mordell_40",
+    "ABCHeight.Refined.mordell_57",
+    "ABCHeight.Refined.benchmark",
+    "ABCHeight.Refined.divisor_40",
+    "ABCHeight.Refined.divisor_57",
+    "ABCHeight.Refined.kernel_40",
+    "ABCHeight.Refined.kernel_57",
+    "ABCHeight.Refined.kernel_threshold",
+    "ABCHeight.Refined.quartic_594",
+    "ABCHeight.Refined.quartic_region",
+    "ABCHeight.Refined.quartic_exact",
+    "ABCHeight.Refined.benchmark_exact",
+    "ABCHeight.Refined.integer_defect",
+    "ABCHeight.Refined.smooth_defect",
+    "ABCHeight.Refined.quartic_defect",
+}
 IMPORT = re.compile(
     r"^[ \t]*(?:(?:public|private|meta|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)",
     re.MULTILINE,
@@ -85,22 +126,31 @@ def relative(module: str) -> Path:
     return Path(*module.split(".")).with_suffix(".lean")
 
 
-def sources(upstream: Path, build: Path) -> dict[str, set[str]]:
+def sources(upstream: Path, build: Path, refined: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
+
+    generated: dict[str, bytes] = {}
+    if refined:
+        # The generator checks both its input from openai/math and its output.
+        from refinements.digit_sources import digit_sources
+        generated = digit_sources(upstream)
 
     def add(module: str) -> None:
         if module in graph:
             return
         path = relative(module)
-        if module.startswith("OAI."):
-            file = upstream / path
+        if module in generated:
+            data = generated[module]
+        elif module.startswith("OAI."):
+            data = (upstream / path).read_bytes()
         elif (HERE / path).is_file():
-            file = HERE / path
+            data = (HERE / path).read_bytes()
+        elif refined and (HERE / "refinements" / path).is_file():
+            data = (HERE / "refinements" / path).read_bytes()
         else:
-            file = HERE.parent / "lean" / path
-        data = file.read_bytes()
+            data = (HERE.parent / "lean" / path).read_bytes()
         files[module] = data
         imports = set(IMPORT.findall(data.decode()))
         graph[module] = {
@@ -109,7 +159,14 @@ def sources(upstream: Path, build: Path) -> dict[str, set[str]]:
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCChecked")
+    add("ABCRefined" if refined else "ABCChecked")
+    if refined:
+        expected = set(generated) | {
+            p.stem for p in (HERE / "refinements").glob("*.lean")
+        }
+        missing = expected - graph.keys()
+        if missing:
+            raise RuntimeError(f"Unverified refinement modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
     if len(oai) != 585 or digest != OAI_DIGEST:
@@ -131,7 +188,7 @@ def sources(upstream: Path, build: Path) -> dict[str, set[str]]:
 def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) -> None:
     def compile_one(module: str) -> str:
         src = relative(module)
-        flags = ["-DautoImplicit=false"] if module.startswith("OAI.") else []
+        flags = ["-DautoImplicit=false"] if module.startswith(("OAI.", "DigitTransport.")) else []
         report = command(
             "lean", "-DwarningAsError=true", *flags, "-R", ".",
             "-o", src.with_suffix(".olean"), src, cwd=build, env=env,
@@ -164,7 +221,11 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
                 if len(finished) % 50 == 0:
                     print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
     report = finished["ABCChecked"]
-    missing = REQUIRED - {name for name, _ in AXIOMS.findall(report)}
+    needed = REQUIRED
+    if "ABCRefined" in graph:
+        report += finished["ABCRefined"]
+        needed = REQUIRED | REFINED
+    missing = needed - {name for name, _ in AXIOMS.findall(report)}
     if missing:
         raise RuntimeError(f"Missing axiom checks {sorted(missing)}")
     print(f"Compiled {len(finished)} modules with -DwarningAsError=true")
@@ -179,10 +240,11 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        output = command("leanchecker", "--verbose", "--fresh", "ABCChecked", cwd=build, env=env)
-        if "replaying ABCChecked with --fresh" not in output:
+        target = "ABCRefined" if "ABCRefined" in graph else "ABCChecked"
+        output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
+        if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
-        print("leanchecker --fresh replayed ABCChecked and all imported declarations", flush=True)
+        print(f"leanchecker --fresh replayed {target} and all imported declarations", flush=True)
 
 
 def main() -> None:
@@ -190,6 +252,7 @@ def main() -> None:
     parser.add_argument("--openai", type=Path, required=True, help="root of openai/math")
     parser.add_argument("--mathlib", type=Path, required=True, help="built mathlib4 checkout")
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--refined", action="store_true", help="also check the quantitative refinements")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
     if args.workers < 1:
@@ -211,7 +274,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="abc-verify-") as tmp:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
-        graph = sources(upstream, build)
+        graph = sources(upstream, build, args.refined)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

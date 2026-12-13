@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Smaller explicit bounds for effective abc},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SMALLER THRESHOLDS FOR ABC}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00A \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.08}\selectfont
+\heading{Smaller explicit bounds for effective \(\boldsymbol{abc}\)}
+
+\begin{abstract}
+We refine the quantitative constants in OpenAI's Lean proof of \(abc\).
+For \(a+b=c\) with positive coprime summands, put \(H=\log c\),
+\(R=\log\rad(abc)\) and \(L=\log\log\log H\). For \(H>e\) and \(L\ge1380\)
+we prove \((H-R)(L+130)<192.93 H\).
+When \(a=1\) and \(\log\rad(b)\le100\), we obtain
+\((H-R)(L+1.9)<123.428 H\).
+We give explicit consequences for square divisors of
+\(169\cdot29^{2j}+1\) and for the quartic radical criterion for integer \(abc\).
+The bounds remain far beyond exhaustive computation.
+\end{abstract}
+
+\section{Scale and attribution}
+
+All logarithms are natural, and all terminating decimals in inequalities
+are exact. Write \(\rad n\) for the product of the distinct primes dividing
+a positive integer \(n\). Our starting point is OpenAI's proof
+\cite{openai}. We use its Witt vectors, interpolation, transport and
+one-target contradiction. This paper and its two companions explain
+the local changes of estimates. We use no input from a proposed
+proof of Corollary 3.12 of inter-universal Teichmüller theory.
+
+To compare bounds using one yardstick put
+\[
+  \mathcal T(m)=2^{k_m^3},\qquad k_m=2^{(2^m)^{50}}.
+\]
+The published Lean theorem \cite{lean} gives \(R>(1-\eta)H\) if
+\(0<\eta<1/2\) and \(H\ge\mathcal T(\lceil64000/\eta\rceil)\).
+In particular, when \(j\ge0\), \(F_j=169\cdot29^{2j}+1\) and \(h\) is
+a positive integer,
+\begin{equation}\label{oldhit}
+ h^2\mid F_j,\quad h^4\ge29^{3j}
+ \quad\Longrightarrow\quad 6j<\mathcal T(170667)
+\end{equation}
+by the direct transfer in \cite{direct}. We obtain three ways to bound
+the same search. Each row gives a sufficient index.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Construction & \(m\) in \(6j<\mathcal T(m)\)\\
+\midrule
+Direct application of the stated theorem & \(170667\)\\
+Least feasible parameters at the original loss & \(92333\)\\
+Revised count, probe degrees and digit sizes & \(40\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows concern particular parameter constraints. A smaller
+index is a better height bound. A change of index does not change the
+number of iterated exponentials.
+
+\newpage
+\section{What can be gained by rounding alone?}
+
+Fix \(0<\eta\le1\). In the original effective proof take the internal
+error parameter \(\eta/100\) and write
+\[
+ s_*=\left\lceil e^{4000/\eta}\right\rceil,\qquad
+ k_*=2^{\left\lceil s_*^{300}/\log 2\right\rceil},\qquad
+ H_*=\exp(1000 k_*^{10000}).
+\]
+
+\begin{prop}\label{original}
+The original parameter record with \(40\le(\eta/100)\log s\) is
+feasible at log-height \(H\) exactly when \(H\ge H_*\). At these
+heights \(R>(1-\eta)H\). Furthermore,
+\[
+ 0<\log\log\log H_*-\frac{1200000}{\eta}-\log10000
+    \le 302e^{-4000/\eta}.
+\]
+\end{prop}
+\begin{proof}
+The length must satisfy \(s\ge s_*\), the digit count is a power of
+two at least \(\exp(s^{300})\), and \(H=X^{1000}\) with
+\(X\ge\exp(k^{10000})\). These force the lower bound. Conversely use
+\(s_*,k_*\), set \(X=H^{1/1000}\), take \(q=s_*^3\lceil H^3\rceil\)
+and use the integral degree \(k_*^6q/s_*^3\).
+Since \(H\ge2s_*^3\), the interval \(H^3\le q\le H^4\) is respected.
+A failure of the strict inequality gives an instance of the original
+\texttt{Case}. Its construction \cite{case} yields the forbidden
+one-target example.
+
+For the rounding error, let \(v=4000/\eta\).
+Then \(v\le\log s_*\le v+e^{-v}\) and
+\(s_*^{300}\le\log k_*<s_*^{300}+1\).
+Take the logarithm of \(\log1000+10000\log k_*\), using
+\(\log(1+x)\le x\) for \(x\ge0\).
+The correction to \(300\log s_*+\log10000\) is positive and at most
+\(2s_*^{-300}\), as claimed.
+\end{proof}
+
+Since
+\(\log\log\mathcal T(m)=3\cdot 2^{50m}\log 2+\log\log 2\),
+it suffices that \(50m\log2\ge1200000/\eta+11\). Conversely
+\(50m\log2\le1200000/\eta\) puts the tower strictly below \(H_*\).
+Indeed, the triple logarithm of \(\mathcal T(m)\) is between
+\(50m\log2\) and \(50m\log2+\log3\).
+For the lower comparison one may use the stronger strict error
+bound in Proposition~\ref{original}, since \(\log10000>\log3\).
+For \(\eta=64000/170667\) these tests give
+\[
+ \mathcal T(92332)<H_*\le\mathcal T(92333).
+\]
+The lower comparison holds for every \(0<\eta\le3/8\).
+This identifies a limitation of optimizing the existing parameter
+record. The next step is to change the inequalities that the record
+has to satisfy.
+
+\newpage
+\section{Combining the two changes}
+
+Put \(a\le b\), \(A=\log a\), and
+\[
+  U=\sum_{n\in(a,b,c)}\max\{0,2\log\rad n-\log n\}.
+\]
+An entry of valuation \(e\) contributes \(2-e\) copies of \(\log p\)
+before taking the positive part. Thus \(U\) is a lower bound for
+the log mass of primes occurring exactly once. For integers \(s\ge10^{10}\)
+put
+\begin{align*}
+ K(s)&=110000000(s^{59}+s^{58}),&
+ k(s)&=2^{\left\lceil K(s)/\log2\right\rceil},\\
+ H_0(s)&=\exp\!\left(1000\,k(s)^7\right).
+\end{align*}
+
+\begin{lem}\label{grant}
+If \(H\ge H_0(s)\), \(0<\eps\le1/8\) and
+\(\eps(\log s+2.568)\ge1\), then
+\begin{equation}\label{weight}
+ R>(1-3.182\eps-42/s)H-0.088\eps A+1.09\eps U .
+\end{equation}
+\end{lem}
+\begin{proof}
+Here we state explicitly how the two companion arguments fit together.
+In the notation of \cite{geo}, \(\theta=\eps/2\),
+\(D=(T-2)p^{s-1}\), \(E=\theta D\). That count uses the geometric
+weight at scale
+\[
+ Z=(D/2-2E)/h,\qquad h=\sum_{i=1}^{s-1}1/i .
+\]
+Keeping the displacement in this formula is useful. Precisely,
+\(Z\le E\) means \(1/2\le\theta(h+2)\).
+As \(h\ge\log s+0.568\), our hypothesis suffices.
+Also \(200(\log s+2.568)\le s\) for \(s\ge10000\), so
+\(\theta s\ge100\). The finite estimate for the mean excess of a
+tail above a threshold gives a test cost at most \(1.332 E\) in
+each of three directions. Their total is less than the \(4E\) available.
+The signed order estimate and the increased allowance for the first
+degree in \cite{geo} consequently apply.
+
+Use the transport in \cite{digits} with \(X=H^{1/1000}\),
+\(q=12000s\lceil H^3\rceil\), \(T=k(s)^6\lceil H^3\rceil\),
+Taylor radius fraction \(\rho=s^{-2}\) and \(\tau=s\rho=s^{-1}\).
+The proof in \cite{geo} gives total error \(2/s+40\tau=42/s\)
+with these choices. Its leading terms are
+\[
+ 1.002\eps(H-A)+1.09\eps(A+2H-U)
+     =3.182\eps H+0.088\eps A-1.09\eps U .
+\]
+Failure of \eqref{weight} therefore supplies the required divisibility
+saving for the one-target argument with the revised parameters.
+The contradiction is the last step of \texttt{WideSigned.lean}.
+\end{proof}
+
+\newpage
+\section{Specializing the prime masses}
+
+For a real parameter \(t\ge23\), set \(s(t)=\max(10^{10},\lceil e^t\rceil)\)
+and \(v=t+2.568\).
+
+\begin{theorem}\label{general}
+Let \(\eta>0\). Under \(H\ge H_0(s(t))\), each of the following
+conditions suffices for \(R>(1-\eta)H\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\eta(t+2.564)\ge3.27\).
+\item \(a=1\), \(\log\rad(b)\le100\), and \(\eta(t+0.384)\ge2.092\).
+\item \(c\) and one summand are \(d\)-th powers, \(d\ge1\), and
+\(\eta(t+0.384)\ge2.18+4.36/d\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{grant} with \(\eps=1/v\). In all cases \(\eta v\ge2\).
+We can absorb the smaller error terms using
+\begin{equation}\label{overs}
+ 43/s(t)\le\eta/(250v).
+\end{equation}
+Indeed \(v\le5t/4\) and
+\(23^8\ge 2\cdot43\cdot125\cdot10!\), so
+\(43\cdot125 v^2\le t^{10}/10!\le e^t\).
+For (i), use \(A\le H\), \(U\ge0\), and
+\(3.27+0.004\eta\le\eta v\).
+
+For (ii), \(A=0\) and the last summand of \(U\) gives
+\(U\ge2R-H-200\). The error \(218\eps\) is at most \(H/s(t)\)
+since \(H\ge100s(t)\).
+After moving the term involving \(R\) to the left, its coefficient
+is \(1-2.18\eps>0\). The sufficient inequality is
+\[
+  (2.092+2.18\eta)/v+43/s(t)\le\eta ,
+\]
+which follows from (ii) and \eqref{overs}.
+
+For (iii), each perfect power has log radical at most \(H/d\).
+The remaining entry alone gives \(U\ge2R-(1+4/d)H\).
+This time use \(A\le H\) and the sufficient inequality
+\[
+  (2.18+4.36/d+2.18\eta)/v+43/s(t)\le\eta .
+\]
+This follows in the same way.
+\end{proof}
+
+The gain in (iii) comes from an uneven distribution of prime factors.
+For example, at \(d=8\) it replaces the uniform coefficient \(3.27\)
+by \(2.725\) before the allowance proportional to \(\eta\).
+
+For (ii) the assumption on the second summand is only a bound on
+its radical. Its exponents can grow without restriction. This is
+why a uniform argument works for \(169\cdot29^{2j}\), even when
+the other side of the equation has a large and changing set of
+prime divisors.
+
+\newpage
+\section{Inverting the height function}
+
+Put \(L(H)=\log\log\log H\) for \(H>e\). Remember that \(H=\log c\),
+so this is the fourth iterated logarithm of \(c\). We have
+\begin{equation}\label{compare}
+ L(H_0(s(t)))\le 59\max(23.026,t)+20.74.
+\end{equation}
+Indeed, \(\log k(s)\le K(s)+1\). Hence
+\(\log1000+7\log k(s)\le10^9s^{59}\) on \(s\ge10^{10}\).
+Also \(\log s(t)\le\max(23.026,t)+0.0001\), by
+\(\log(1+e^{-t})\le e^{-t}\).
+This gives \eqref{compare}, since \(9\log 10+0.0059<20.74\).
+
+In particular, \(H_0(s(t))\le\mathcal T(m)\) whenever the right side
+of \eqref{compare} is at most \(50m\log2\).
+This follows from \(\log\log\mathcal T(m)\ge2^{50m}\).
+At the smallest length, the comparison works with \(m=40\).
+For \(s\ge10^{10}\) one has \(2^{50\cdot39}\le s^{59}\le\log k(s)\),
+so \(\mathcal T(39)<H_0(s)\) for every such length.
+This last assertion concerns only the height function above.
+
+\begin{cor}\label{inverse}
+For \(H>e\), \(L=L(H)\ge1380\), the following bounds hold.
+\begin{align*}
+ (H-R)(L+130)&<192.93 H,\\
+ (H-R)(L+1.9)&<123.428 H
+      &&\text{if } a=1,\ \log\rad(b)\le100 .
+\end{align*}
+\end{cor}
+\begin{proof}
+Use \(t=(L-20.74)/59\ge23.026\) in \eqref{compare}.
+In Theorem~\ref{general}(i) take \(\eta=192.93/(L+130)\).
+In (ii) take \(\eta=123.428/(L+1.9)\).
+The numerical checks are \(59\cdot3.27=192.93\),
+\(59\cdot2.092=123.428\), \(59\cdot2.564-20.74\ge130\)
+and \(59\cdot0.384-20.74\ge1.9\).
+\end{proof}
+
+For comparison, Proposition~\ref{original} by itself gives
+\[
+  (H-R)(L-10)<1200000 H\qquad (L\ge1200010).
+\]
+Here one can use \(\eta=1200000/(L-10)\), since
+\(\log10000+302e^{-4000/\eta}<10\) for \(0<\eta\le1\).
+Thus the reduction in the coefficient and the earlier starting point
+in Corollary~\ref{inverse} have separate explanations. The factor \(59\) in the new numerator
+comes from the power of \(s\) in the digit schedule. The other factor
+comes from the directional count and the distribution of valuations.
+The additive correction \(2.568\) in Lemma~\ref{grant} changes the
+constant in the denominator even when the leading coefficient
+is held fixed.
+
+\newpage
+\section{All square divisors in the Mordell family}
+
+Let \(j\ge0\), \(x=29^j\) and \(F_j=169x^2+1\).
+Here \(H=\log F_j\ge6j\), the smaller summand is \(1\), and
+\(\rad(169x^2)\le377\). The following inequalities permit the prime
+support of every factor to vary with \(j\).
+
+\begin{theorem}\label{kernel}
+Suppose \(h^2\mid F_j\). In the last column take any representation
+\(F_j=DY^2\) by positive integers.
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+\text{Range}&\text{Every square divisor}&\text{Every representation}\\
+\midrule
+ 6j\ge\mathcal T(40)& h^{11}<377^{11}F_j & F_j^9<377^{22}D^{11}\\
+ 6j\ge\mathcal T(57)& h^{16}<377^{16}F_j & F_j^{14}<377^{32}D^{16}\\
+\bottomrule
+\end{array}
+\]
+In the first range \(D^2>170^2x\) and \(h^4<x^3\).
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{general}(ii) with the following choices.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(t\)&\(\eta\)&\(\eta(t+0.384)\)&
+\(59\max(23.026,t)+20.74\)\\
+\midrule
+\(23.025\)&\(1/11\)&\(23.409/11\)&\(1379.274\)\\
+\(33.1\)&\(1/16\)&\(33.484/16\)&\(1973.64\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is below \(50m\log2\) for \(m=40,57\), respectively.
+At a prime with \(e=v_p(F_j)\ge1\) one has \(v_p(h)+1\le e\),
+whence \(h\rad F_j\le F_j\). Thus
+\[
+  h\exp(R)\le377 F_j,\qquad h<377 F_j^\eta .
+\]
+This proves the middle column. Apply it to \(h=Y\), square and
+use \(F_j=DY^2\) to obtain the last column.
+
+For the first range use \(2\log x\le H\), \(2\log x\ge H-\log170\)
+and \(H\ge 2^{24}\). Then
+\[
+  2\log D>\tfrac{18}{11}H-4\log377>2\log170+\log x,
+  \qquad
+  4\log h<4\log377+\tfrac4{11}H<3\log x .
+\]
+This proves the claims and improves \eqref{oldhit}.
+\end{proof}
+The argument does not require \(D\) to be squarefree, \(h\) to be prime,
+or \(j\) to lie in the progression \(227\bmod256\).
+
+\paragraph{Finite rows.}
+In particular the result controls a varying cofactor \(F_j/h^2\)
+without first identifying its prime divisors. The threshold is an
+asymptotic statement with an explicit starting point. The proof does
+not decide particular rows far below it, such as \(j=483\) or
+\(j=739\).
+
+\newpage
+\section{A finite search for a moving quartic kernel}
+
+Take odd coprime \(r>z>0\) with \(3\nmid rz\), and define
+\[
+  J=\rad\!\bigl(rz(r-z)(r+z)\bigr),\quad r^4+z^4=D y^2,\quad W=J\sqrt D
+\]
+where \(D\) is squarefree. In this section \(H=8\log r\).
+
+\begin{cor}\label{quartic}
+Let \(p,q\) be positive integers, \(\delta=p/q\), and
+\[
+  m=\max\!\left(40,\left\lceil\frac{12862000q}{346573p}\right\rceil\right).
+\]
+If \(W\le r^{4-\delta}\), then \(r^8<3^{\mathcal T(m)}\).
+At \(\delta=1/16\) the index is \(594\).
+For \(H>e\) and \(L=L(H)\ge1380\) there is also a pointwise inequality
+\[
+  (4\log r-\log W)(L+1.9)<1286.2\log r.
+\]
+\end{cor}
+
+\begin{proof}
+Use \(z^8+(r^8-z^8)=r^8\). The radical is at most \(r^4W\)
+by the odd radical estimate \cite{direct}. Indeed the prime 2 is
+already included in \(J\). The odd parts of the two remaining factors
+contribute at most \((r^2+z^2)/2\) and \(Dy/2\), respectively.
+Their product is at most \(r^4\sqrt D\).
+Thus \(W\le r^{4-\delta}\) implies \(R\le(1-\delta/8)H\).
+
+Apply Theorem~\ref{general}(iii) with \(d=8\) and \(\eta=\delta/8\).
+Any such pair must satisfy \(H<H_0(s(t))\) for
+\(t=\max(23.026,21.8/\delta-0.384)\).
+For the second argument of the maximum, \(59t+20.74\) is
+\(1286.2/\delta-1.916\). The definition of \(m\) and
+\(50\log2>34.6573\) now give \(H<\mathcal T(m)\), which suffices
+since \(\log3>1\).
+For the pointwise assertion, set \(t=(L-20.74)/59\) and take
+the real loss \(\delta=1286.2/(L+1.9)\).
+The same argument before rounding \(m\) excludes \(W\le r^{4-\delta}\).
+\end{proof}
+
+For the strict search one tests the integer inequality
+\((J^2D)^q r^{2p}<r^{8q}\) and only needs
+\(r\le 3^{\lceil\mathcal T(m)/8\rceil}\).
+Similarly the prime search for \(j=227+256n\) can stop as soon
+as \(6j\ge\mathcal T(40)\). Neither termination proof supplies
+a practical enumeration of all exceptions.
+
+\paragraph{A computable box.}
+At \(\delta=1/16\) the test simplifies to \((J^2D)^8<r^{63}\).
+For \(r\le32768\), a sieve over the four eighth roots of unity of
+exact order eight modulo each prime \(p\equiv1\bmod8\) finds
+830 strict exceptions among \(54\,397\,479\) pairs. The largest
+ratio \(r^{63/16}/W\) in this box occurs at \((15859,17)\), with
+\(J=1007776014\), \(D=2004907538\), \(y=5617\). The code and the
+integer check of the comparison accompany this note.
+
+\newpage
+\section{Verification guide}
+
+The proofs in \texttt{upstream/refinements/} use Lean 4.34.1.
+The original modules remain pinned at \texttt{0a7d702}. The local
+transport changes are applied to a separate namespace by
+\texttt{digit\_sources.py}. For a combined check run the verifier
+described in \texttt{upstream/README.md} with \texttt{--refined}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean source\\
+\midrule
+Proposition~\ref{original} & \texttt{OptimalCaseHeight}, \texttt{LogHeightDefect}\\
+Comparison with \(92333\) & \texttt{OptimalTower}\\
+Lemma~\ref{grant} & \texttt{WideSigned}, \texttt{SignedSpecialize}\\
+Mass on two powers & \texttt{PowerMass}\\
+Theorem~\ref{general} & \texttt{MasterLength}, \texttt{RefinedABC}, \texttt{PowerMass}\\
+Corollary~\ref{inverse} & \texttt{RefinedDefect}\\
+Theorem~\ref{kernel} & \texttt{RefinedABC}, \texttt{RefinedKernel}\\
+Corollary~\ref{quartic} & \texttt{QuarticMass}, \texttt{RefinedSearch}, \texttt{RefinedDefect}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script checks the axiom reports at the named endpoints in
+\texttt{ABCRefined.lean}. The parameter-dependent proof in
+\texttt{PowerMass} is combined with \texttt{at\_length} and the
+arithmetic in \texttt{MasterLength} for part (iii). The kernel checks
+refer to the formal statements. The manuscript and the exact search
+experiments require their own review.
+
+\paragraph{Scope and credit.}
+OpenAI proved the underlying \(abc\) theorems. This article reports
+quantitative refinements and applications of that construction.
+AI assistants contributed to the mathematics, formalization,
+computation and writing. No claim of priority for individual estimates
+is intended.
+
+\begin{thebibliography}{9}\small
+\bibitem{openai}
+OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The \(abc\) conjecture}}.
+December 11, 2026 edition, especially \S\S3--13.
+
+\bibitem{lean}
+OpenAI. \emph{Effective \(abc\) in Lean}, revision \texttt{0a7d702}.
+See \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean#L31-L48}{\texttt{Statement.lean}, lines 31--48}
+and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L24-L29}{\texttt{Main.lean}, lines 24--29}.
+
+\bibitem{case}
+OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Params.lean#L20-L35}{\emph{Parameters}}
+and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean#L143}{\emph{Deduction from a counterexample}},
+same revision. See also
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/OneTarget.lean#L10-L12}{\texttt{OneTarget.lean}, lines 10--12}.
+
+\bibitem{direct}
+M.~Lenarciak. \href{https://github.com/mlenarciak/abc/blob/622cd2bfa1eda3132f2b94e5467286ddaffdedbf/papers/effective-abc-and-the-mordell-benchmark.pdf}{\emph{Effective \(abc\), moving squarefree kernels and the Mordell benchmark}}.
+Research Note 00, 2026. See also
+\href{https://github.com/mlenarciak/abc/blob/622cd2bfa1eda3132f2b94e5467286ddaffdedbf/lean/WeightedOddRadical.lean}{\texttt{WeightedOddRadical.lean}}.
+
+\bibitem{geo}
+M.~Lenarciak. \emph{A stop-loss estimate for effective radical bounds}.
+Companion Research Note 00B, 2026.
+
+\bibitem{digits}
+M.~Lenarciak. \emph{A smaller digit parameter for effective \(abc\)}.
+Companion Research Note 00C, 2026.
+\end{thebibliography}
+\end{document}

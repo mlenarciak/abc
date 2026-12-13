@@ -22,3 +22,4 @@ Compiled 613 modules with -DwarningAsError=true
 'CheckedABC.weighted_region' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CheckedABC.benchmark_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker replayed 613 modules against their imports
+leanchecker --fresh replayed ABCChecked and all imported declarations

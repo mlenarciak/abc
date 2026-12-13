@@ -2,6 +2,8 @@
 
 [Paper 00](../papers/effective-abc-and-the-mordell-benchmark.pdf) · [TeX](../papers/effective-abc-and-the-mordell-benchmark.tex) · [Endpoint theorems](../upstream/ABCChecked.lean) · [Combined build instructions](../upstream/README.md) · [Replay](../upstream/VERIFICATION.txt)
 
+For the smaller cutoffs obtained by changing the counting and digit arguments inside the proof, see [Note 00A](00a-refining-effective-abc.md). This page records the direct application.
+
 ## What supplies the proof of abc
 
 **OpenAI proved the two results we use.** The [pinned source](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) gives, for positive coprime $a+b=c$ and $R=\operatorname{rad}(abc)$,

@@ -1,5 +1,9 @@
 # Integer abc, the Mordell benchmark and moving squarefree kernels
 
+**[Smaller explicit bounds for effective abc](papers/refining-effective-abc.pdf)** · [TeX](papers/refining-effective-abc.tex) · [Results and scope](proofs/00a-refining-effective-abc.md) · [Lean verification](upstream/refinements/README.md)
+
+For positive coprime $a+b=c$ write $H=\log c$, $R=\log\operatorname{rad}(abc)$ and $L=\log\log\log H$. At $H>e$, $L\ge1380$ we obtain $(H-R)(L+130)<192.93H$. These refinements of OpenAI's construction give a [smaller starting point](upstream/refinements/RefinedKernel.lean) for the bound on **every square divisor** in the Mordell family. The [directional count](papers/geometric-stop-losses.pdf) and the [digit estimates](papers/smaller-digits.pdf) are separate companion papers.
+
 **[Effective abc and the Mordell benchmark](papers/effective-abc-and-the-mordell-benchmark.pdf)** · [TeX](papers/effective-abc-and-the-mordell-benchmark.tex) · [Proof and scope](proofs/00-effective-abc.md) · [Reproduce the combined Lean build](upstream/README.md)
 
 The [December 12 OpenAI release](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) supplies the proofs of classical and effective abc used here. We connect those theorems to the existing LANA definitions of positive and signed integer abc, prove the benchmark for all exponents and square divisors, and give complete finite searches for two exceptional sets. **The proof of abc is OpenAI's.** Our contribution is the transfer, the explicit bounds and the applications. The separate [Corollary 3.12 route](proofs/15-integer-abc-and-finite-exceptions.md#a-separate-conditional-deduction-through-iut) remains conditional.
@@ -10,13 +14,14 @@ The [December 12 OpenAI release](https://github.com/openai/math/commit/0a7d702ba
 | Mordell benchmark | Finitely many $b\ge0$ admit any $h^2\mid 169\cdot29^{2b}+1$ with $h^4\ge29^{3b}$ | [`TwoNorms.Benchmark.index_bound`](upstream/OAIHeightBridge.lean) |
 | Moving kernel | Beyond the cutoff, every $169\cdot29^{2b}+1=DY^2$ satisfies $D^2>170^2\cdot29^b$ | [`CheckedABC.large_kernel`](upstream/ABCChecked.lean) |
 | Quartic exceptions | Row 21 holds at every positive loss, with all prime factors free to vary | [`CheckedABC.quartic`](upstream/ABCChecked.lean) |
+| Smaller cutoffs | The same finite searches with the revised parameters | [`ABCRefined`](upstream/refinements/ABCRefined.lean) |
 | Exact searches | The benchmark and the quartic test at every positive rational loss | [`exact_benchmark_search` and `exact_quartic_search`](upstream/ABCChecked.lean) |
 
-The cutoff is too large for full enumeration. At loss $1/16$, independent programs count **127 exceptions among 202,930 admissible pairs** with $r\le 2000$. Finiteness alone does not decide the individual benchmark rows 483 and 739.
+The cutoff is too large for full enumeration. At loss $1/16$, independent programs count **127 exceptions among 202,930 admissible pairs** with $r\le 2000$. Extending the [exact sieve](upstream/refinements/checks/quartic_sieve.cpp) through $r\le32768$ gives **830 among 54,397,479**. Finiteness alone does not decide the individual benchmark rows 483 and 739.
 
 The [combined build](upstream/VERIFICATION.txt) compiles the necessary OpenAI sources and our transfers together on Lean 4.34.1. The [standalone catalog](VERIFICATION.txt) retains Lean 4.32.0 with Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`. In that catalog the transfers take the external inequalities as explicit hypotheses. Both builds use warnings as errors and kernel replay.
 
-The [research papers](papers/README.md) include earlier approaches and separate results for review. In notes written before December 13, references to unresolved abc or benchmark estimates describe the state of those arguments at the time. The [current result](proofs/00-effective-abc.md) uses the later external proof.
+The [research papers](papers/README.md) include earlier approaches and separate results for review. In notes written before December 13, references to unresolved abc or benchmark estimates describe the state of those arguments at the time. The [direct transfer](proofs/00-effective-abc.md) and [smaller bounds](proofs/00a-refining-effective-abc.md) use the later external proof.
 
 ---
 
@@ -300,4 +305,4 @@ python3 scripts/verify_arithmetic.py
 
 ## License
 
-Apache 2.0 (see [`LICENSE`](LICENSE)). `lean/Iut/Abc/Classical.lean` is from the LANA Project (Apache 2.0).
+Apache 2.0 (see [`LICENSE`](LICENSE)). `lean/Iut/Abc/Classical.lean` is from the LANA Project (Apache 2.0). The [adapted sources](upstream/refinements/README.md#source-modifications) use OpenAI's construction under the [same license](upstream/refinements/LICENSE-openai).

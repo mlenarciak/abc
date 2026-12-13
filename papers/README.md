@@ -4,6 +4,8 @@ These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments beh
 
 Start with [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) and the [combined Lean build](../upstream/README.md). OpenAI's December 12 proof of abc supplies the inputs to our application. Paper 00 gives the benchmark and quartic consequences, explicit cutoffs, and a guide to the proof it invokes. The earlier drafts preserve the questions and limitations of each approach as written. Consult [Note 00](../proofs/00-effective-abc.md) for the current status.
 
+Papers 00A, 00B and 00C give the smaller bounds. Read 00A for the main statements, 00B for the directional count and 00C for the digit schedule. Their [Lean entrypoint](../upstream/refinements/ABCRefined.lean) includes the direct application from Paper 00.
+
 For the integer equivalences start with paper 01. On the benchmark, paper 03 treats local orders and papers 04, 05 and 11 restrict the form of a large square divisor. Papers 06 and 07 give mean and pointwise bounds for elliptic gcds. Papers 08–13 treat sparse representations. Paper 12 strengthens the uniform estimate in paper 10, and paper 13 gives explicit constants in the five-digit case. Paper 14 gives three bounds for the logarithmic discriminant of an elliptic curve and specifies the analytic inputs for each. Paper 15 works out a finite interpolation problem with four directions. Paper 16 proves a general interpolation theorem and the strongest conductor estimates of the three. It uses Paper 14 and is independent of the numerical rank in Paper 15.
 
 Paper 17 proves a lower bound for the covolume of a lattice of logarithms. It applies the result to ideal class orders and squarefree parts of sums of two squares.
@@ -67,6 +69,9 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | Paper | Article (PDF) | Source | Proof notes |
 | --- | --- | --- | --- |
 | 00 | [Effective abc, moving squarefree kernels and the Mordell benchmark](effective-abc-and-the-mordell-benchmark.pdf) | [TeX](effective-abc-and-the-mordell-benchmark.tex) | [00](../proofs/00-effective-abc.md) · [Verification](../upstream/VERIFICATION.txt) |
+| 00A | [Smaller explicit bounds for effective abc](refining-effective-abc.pdf) | [TeX](refining-effective-abc.tex) | [00A](../proofs/00a-refining-effective-abc.md) · [Verification](../upstream/refinements/README.md) |
+| 00B | [A stop-loss estimate for effective radical bounds](geometric-stop-losses.pdf) | [TeX](geometric-stop-losses.tex) | [00A](../proofs/00a-refining-effective-abc.md) · [Verification](../upstream/refinements/README.md) |
+| 00C | [A smaller digit parameter for effective abc](smaller-digits.pdf) | [TeX](smaller-digits.tex) | [00A](../proofs/00a-refining-effective-abc.md) · [Verification](../upstream/refinements/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
