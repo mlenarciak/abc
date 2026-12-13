@@ -16,7 +16,7 @@ Papers 00H, 00J and 00K study [ordinary determinants and placewise low-rank appr
 
 [Paper 00I](the-optimal-abc-multiplier.pdf) uses a strict margin to bound the height of every maximizer for the best uniform multiplier. The [Lean proof](../upstream/optimal/README.md) compares the indices in the same tower.
 
-[Paper 00L](quality-records-and-transcendental-exponents.pdf) studies maximum quality, prescribed multipliers, and switches of winning pair. The [Lean guide](../upstream/switches/README.md) separates the height and transcendence inputs.
+[Paper 00L](quality-records-and-transcendental-exponents.pdf) studies maximum quality, prescribed multipliers, and switches of winning pair. The [Lean guide](../upstream/records/README.md) separates the height and transcendence inputs.
 
 [Paper 00G](from-local-savings-to-integer-abc.pdf) isolates the comparison that converts local savings into a contradiction. See the [Lean derivation](../upstream/direct/README.md) for a separate, smaller graph using OpenAI's proof machinery.
 
@@ -98,7 +98,7 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00I | [The optimal abc multiplier](the-optimal-abc-multiplier.pdf) | [TeX](the-optimal-abc-multiplier.tex) | [00I](../proofs/00i-optimal-multiplier.md) · [Verification](../upstream/optimal/README.md) |
 | 00J | [Entropy and placewise rank approximation](entropy-and-placewise-rank.pdf) | [TeX](entropy-and-placewise-rank.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
 | 00K | [Integer matrices near the entropy bound](integer-matrices-near-the-entropy-bound.pdf) | [TeX](integer-matrices-near-the-entropy-bound.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
-| 00L | [Quality records and transcendental exponents](quality-records-and-transcendental-exponents.pdf) | [TeX](quality-records-and-transcendental-exponents.tex) | [00L](../proofs/00l-quality-and-switches.md) · [Verification](../upstream/switches/README.md) |
+| 00L | [Quality records and transcendental exponents](quality-records-and-transcendental-exponents.pdf) | [TeX](quality-records-and-transcendental-exponents.tex) | [00L](../proofs/00l-quality-and-switches.md) · [Verification](../upstream/records/README.md) |
 | 00M | [Packing cross-polytopes and constructing large abc ratios](packing-and-extreme-abc-triples.pdf) | [TeX](packing-and-extreme-abc-triples.tex) | [00M](../proofs/00m-packing-and-extreme-abc-triples.md) · [Certificate](../proofs/checks/check_polynomial_packing.py) |
 | 00N | [Sharp width in placewise tensor approximation](sharp-width-in-placewise-approximation.pdf) | [TeX](sharp-width-in-placewise-approximation.tex) | [Guide](../proofs/00n-sharp-width.md) · [Verification](../upstream/width/README.md) |
 | 00O | [A clipped count for the uniform radical estimate](clipped-count.pdf) | [TeX](clipped-count.tex) | [Guide](../proofs/00o-clipped-count-and-square-divisors.md) · [Verification](../upstream/advances/README.md) |

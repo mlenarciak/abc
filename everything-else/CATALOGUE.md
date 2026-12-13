@@ -14,9 +14,9 @@
 * [Exact matrix loss](proofs/00r-matrix-loss.md). The rank ratio, two exceptional intervals and the rational endpoints.
 * [Bonferroni remainder](mathlib/README.md). A separate Mathlib contribution on a review branch.
 
-**[Quality records and transcendental exponents](proofs/00l-quality-and-switches.md)** · [Paper](papers/quality-records-and-transcendental-exponents.pdf) · [Lean](upstream/switches/README.md)
+**[Quality records and transcendental exponents](proofs/00l-quality-and-switches.md)** · [Paper](papers/quality-records-and-transcendental-exponents.pdf) · [Lean](upstream/records/README.md)
 
-The highest abc quality exists and is transcendental. The winning pairs for the optimal multiplier change infinitely often near one. The four exponentials theorem is used for uniqueness and for counting ties.
+The highest abc quality exists and is transcendental. Dyadic powers of Bonse’s example give a smaller finite list for every prescribed positive integer multiplier. The winning pairs for the optimal multiplier change infinitely often near one. The four exponentials theorem is used for uniqueness and for counting ties.
 
 **[The optimal abc multiplier](proofs/00i-optimal-multiplier.md)** · [Paper](papers/the-optimal-abc-multiplier.pdf) · [Lean](upstream/optimal/README.md)
 

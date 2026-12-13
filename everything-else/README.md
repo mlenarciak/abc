@@ -6,7 +6,7 @@
 | --- | --- |
 | Smaller cutoffs for integer abc | [Compare five estimates](proofs/00t-smaller-integer-abc-cutoffs.md) · [Index 14](papers/filiform-masks.pdf) · [Rigidity](upstream/rigidity/README.md) |
 | The Mordell benchmark | [Effective abc](proofs/00-effective-abc.md) · [Moving square divisors](proofs/00o-clipped-count-and-square-divisors.md) |
-| The optimal multiplier and its ties | [Finite search](proofs/00i-optimal-multiplier.md) · [Records](proofs/00l-quality-and-switches.md) |
+| The optimal multiplier and its ties | [Finite search](proofs/00i-optimal-multiplier.md) · [Records](proofs/00l-quality-and-switches.md) · [Prescribed multipliers](upstream/records/README.md) |
 | Determinants, ranks and the tensor argument | [Determinants](proofs/00h-comparison-and-rank.md) · [Sharp width](proofs/00n-sharp-width.md) · [Matrix loss](proofs/00r-matrix-loss.md) |
 | Large abc ratios | [Packing in Lean](upstream/packing/README.md) · [Larger examples and counts](proofs/00z-large-abc-ratios.md) |
 | Further Lean proofs and earlier approaches | [Lean 4.34.1](upstream/README.md) · [Lean 4.32](VERIFICATION.txt) |

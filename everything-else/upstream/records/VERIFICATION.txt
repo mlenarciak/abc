@@ -1,0 +1,35 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 e2a5d02ae6715a3f9f6b57c712b533816a6a1459d0a5eb434e7c4785afac1e4a
+Verified 659 module sources. Neither upstream Main is imported.
+Reuse 652 strictly compiled modules matching byte for byte with every project import.
+Rebuild 7 modules including the entry file and every changed dependency.
+Rebuild list ABCChanges ABCOptimal ABCRecords ABCStandalone AllTies DyadicSeed RecordLimits
+Compiled 7 modules with -DwarningAsError=true
+'ABCHeight.Direct.Dyadic.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.bonse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Dyadic.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Ties.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.maximizing_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.inverse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.inverse_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.same_quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.quality_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.unique_quality_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.adjusted_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.adjusted_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.adjusted_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.adjusted_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.least_adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.next_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.locally_finite_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.switch_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 659 modules against their imports
+leanchecker --fresh replayed ABCRecords and all imported declarations

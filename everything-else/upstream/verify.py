@@ -25,6 +25,10 @@ MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
 # module can have different contents, so select a source by the exact
 # SHA-256 in the requested manifest. No patching of either checkout.
 SUPPLEMENTS = {
+    "records": (
+        "ABCRecords", 659, 519, "e2a5d02ae6715a3f9f6b57c712b533816a6a1459d0a5eb434e7c4785afac1e4a",
+        ("records",),
+    ),
     "rigidity": (
         "AuditRigidity", 24, 13, "ca0518c28ea61a30ebeca8cda3665c2178e4d2fd9338ebe28692e99d47bf6944",
         ("rigidity", "filiform",),
@@ -55,6 +59,32 @@ SUPPLEMENTS = {
     ),
 }
 SUPPLEMENT_CHECKS = {
+    "ABCRecords": {
+        "ABCHeight.Direct.Dyadic.amplify",
+        "ABCHeight.Direct.Dyadic.witness",
+        "ABCHeight.Direct.Dyadic.bonse",
+        "ABCHeight.Direct.Dyadic.power_test",
+        "ABCHeight.Direct.Dyadic.start",
+        "ABCHeight.Direct.Dyadic.lower",
+        "ABCHeight.Direct.Dyadic.finite",
+        "ABCHeight.Direct.Dyadic.strict",
+        "ABCHeight.Direct.Ties.classify",
+        "ABCHeight.Direct.maximizing_score",
+        "ABCHeight.Direct.inverse_tail",
+        "ABCHeight.Direct.inverse_limit",
+        "ABCHeight.Direct.same_quality",
+        "ABCHeight.Direct.quality_transcendental",
+        "ABCHeight.Direct.unique_quality_record",
+        "ABCHeight.Direct.adjusted_irrational",
+        "ABCHeight.Direct.adjusted_attained",
+        "ABCHeight.Direct.adjusted_transcendental",
+        "ABCHeight.Direct.adjusted_unique",
+        "ABCHeight.Direct.least_adjusted",
+        "ABCHeight.Direct.next_switch",
+        "ABCHeight.Direct.locally_finite_switches",
+        "ABCHeight.Direct.switch_value",
+        "ABCHeight.Direct.exactly_two",
+    },
     "AuditRigidity": {
         "ABCHeight.Filiform.Rigidity.center_div",
         "ABCHeight.Filiform.Rigidity.scalar_div",
@@ -821,7 +851,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             width: bool = False, choice: bool = False, jet: bool = False,
             mixed: bool = False, bezout: bool = False,
             widecap: bool = False, filiform: bool = False,
-            packing: bool = False, rigidity: bool = False) -> dict[str, set[str]]:
+            records: bool = False, packing: bool = False, rigidity: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
@@ -831,7 +861,7 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
     active = [k for k, yes in (("jet", jet), ("mixed", mixed),
                                ("bezout", bezout), ("widecap", widecap),
                                ("filiform", filiform), ("packing", packing),
-                               ("rigidity", rigidity)) if yes]
+                               ("rigidity", rigidity), ("records", records)) if yes]
     if len(active) > 1:
         raise ValueError("Select exactly one supplemental proof")
     extra = {}
@@ -1077,6 +1107,7 @@ def main() -> None:
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
+    variant.add_argument("--records", action="store_true", help="check the prescribed multiplier and general ties")
     variant.add_argument("--packing", action="store_true", help="check the lower bounds from cross-polytope packing")
     variant.add_argument("--rigidity", action="store_true", help="check the stabilizer and exact orbit count")
     variant.add_argument("--jet", action="store_true", help="check the derivative estimate")
@@ -1116,7 +1147,7 @@ def main() -> None:
                         choice=args.choice, jet=args.jet, mixed=args.mixed,
                         bezout=args.bezout, widecap=args.widecap,
                         filiform=args.filiform, packing=args.packing,
-                        rigidity=args.rigidity)
+                        rigidity=args.rigidity, records=args.records)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

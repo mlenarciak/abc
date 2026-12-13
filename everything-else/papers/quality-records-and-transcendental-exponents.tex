@@ -51,7 +51,9 @@
 Let \(P=\rad(abc)\) for a positive primitive triple \(a+b=c\).
 For each integer \(m\ge1\) the least exponent \(s_m\) for which
 \(c\le mP^{s_m}\) always holds is attained and transcendental.
-The exponents decrease strictly to one and \(s_m>1+1/(10m)\).
+The exponents decrease strictly to one. Powering both odd terms of
+a triple of Ralf Bonse gives \(s_m>1+735000000/m\) whenever
+\(m\ge108780000000\).
 These results use \(abc\) and Gelfond--Schneider.
 With the four exponentials theorem of OpenAI, the pair
 \((P,c)\) attaining \(s_m\) is unique and can be found by a
@@ -84,9 +86,10 @@ Throughout, uniqueness means uniqueness of the numerical pair
 of \((78,13)\), even disregarding order.
 
 \begin{theorem}\label{qr:main}
-For every positive integer \(m\), the maximum \(s_m\) is attained,
+For every positive integer \(m\), the maximum \(s_m\) is attained.
+With \(g\) as in Lemma~\ref{qr:explicit},
 \[
-  1+\frac{1}{10m}<s_m,\qquad K(s_m)=m,\qquad
+  1+g(m)<s_m,\qquad K(s_m)=m,\qquad
   s_{m+1}<s_m,\qquad \lim_{m\to\infty}s_m=1.
 \]
 Every such \(s_m\) is transcendental. Assuming the four exponentials
@@ -129,28 +132,77 @@ using the same underlying polynomial, transport and tensor theorems.
 Any effective strict bound with a computable threshold for each
 positive rational \(u\) suffices for the algorithm below.
 
-\begin{lem}\label{qr:explicit}
-For \(m\ge1\) integral, take \(u=1/(10m)\).
-There is a triple with \(c>mP^{1+u}\). All triples with
-\(q_m\ge1+u\) occur on the finite list
+\begin{lem}\label{qr:dyadic}
+Suppose \((a,b,c)\) is a primitive triple, \(2\mid b\), and
 \[
-             a+b=c < 3^{T(j(u))}.
+ P\le R,\qquad 2MR\le b,\qquad c\le2^L
+\]
+for positive \(M,L\). For every integer \(m\ge1\), one of the
+triples \((a^t,c^t-a^t,c^t)\), where \(t\) is a power of two, has
+\[
+      q_m>1+\frac{M}{L\max(m,M)}.
 \]
 \end{lem}
 
 \begin{proof}
-Choose the least power \(2^k\ge3m\), so \(k\ge2\) and
-\(2^k<6m\). Let \(c=3^{2^k}\) and take \(a=1\), \(b=c-1\).
-Starting with \(3^2-1=8\), repeated difference of squares gives
-\(2^{k+2}\mid c-1\). Hence
+Put \(w=\max(m,M)\) and choose \(w/M\le t<2w/M\).
+By successive squaring \(c^t-a^t=bth\) for a positive integer \(h\).
+In fact doubling \(t\) introduces \(c^t+a^t\), which is even.
+Since \(a,c\) are coprime the new triple is primitive. Its radical
+\(P_t\) divides \(Ph\), since the only prime factor that \(t\)
+can contribute already divides \(b\). Thus
 \[
-       P\le\frac{3(c-1)}{2^{k+1}},\qquad
-       \frac cP>\frac{2^{k+1}}3\ge 2m,\qquad
-       P^u<c^u<3^{3/5}<2 .
+    \frac{c^t}{P_t}>\frac{bt}{R}\ge2Mt.
 \]
-This proves the claimed lower bound. If \(c\) is outside the list
-then \(\log 3>1\) allows us to apply \eqref{qr:shift}, giving
-\(q_m<1+u\).
+With \(x=Mt/w\) we have \(1\le x<2\). Concavity of the logarithm
+on \([2,4]\) gives \(\log(2x)\ge x\log 2\). It follows that
+\[
+  \log\frac{c^t}{mP_t}>\log(2x)\ge\frac{Mt}{w}\log 2
+     \ge \frac M{Lw}\log(c^t)>\frac M{Lw}\log P_t ,
+\]
+where the last step uses \(2Mt\ge 2w\ge2\).
+Dividing by \(\log P_t\) proves the claim.
+\end{proof}
+
+We apply this lemma to the triple of Ralf Bonse (2011) recorded
+by \href{https://arxiv.org/pdf/1409.2974\#page=22}{Martin and Miao, p.~22}.
+Set
+\begin{align*}
+ a&=2543^4\cdot182587\cdot2802983\cdot85813163,\\
+ b&=2^{15}\cdot3^{77}\cdot11\cdot173,\qquad
+ c=5^{56}\cdot245983,\\
+ R&=2543\cdot182587\cdot2802983\cdot85813163
+       \cdot2\cdot3\cdot11\cdot173\cdot5\cdot245983 .
+\end{align*}
+The check \(abc\mid R^{77}\) implies \(P\le R\) without
+any primality tests on the displayed factors.
+
+\begin{lem}\label{qr:explicit}
+Put \(M=108780000000\) and define
+\[
+ g(m)=\begin{cases}
+  1/3 & m=1,\\
+  1/4 & 2\le m\le 1024,\\
+  735000000/\max(m,M)&m>1024.
+ \end{cases}
+\]
+There is a triple with \(c>mP^{1+g(m)}\). Every triple with
+\(q_m\ge1+g(m)\) is on the finite list
+\[
+             a+b=c < 3^{T(j(g(m)))}.
+\]
+\end{lem}
+
+\begin{proof}
+In Bonse's example the integer comparisons
+\[
+   R^4<c^3,\quad 1024^4R^5<c^4,\quad 2MR<b,\quad c<2^{148}
+\]
+hold by direct multiplication. The first two inequalities give
+the initial two ranges of \(g\). For the third, apply
+Lemma~\ref{qr:dyadic} with \(L=148\), so \(M/L=735000000\).
+Finally, \(\log 3>1\) and \eqref{qr:shift} give \(q_m<1+g(m)\)
+outside the stated list.
 \end{proof}
 
 Consequently \(s_m\) is the maximum over the list in
@@ -163,9 +215,18 @@ shows that all sufficiently large heights have \(q_m<1+u\)
 uniformly in \(m\ge1\). At the remaining finitely many triples
 \(q_m\to-\infty\). This proves \(s_m\to1\).
 
-For \(m=1\) the smaller cutoff \(c<3^{T(38)}\) suffices.
-Indeed \(j(1/8)=38\), and \((1,8,9)\) has
-\(9^8>6^9\). The cutoffs are far too large to search in practice.
+At \(m=10^{12}\), the new value \(u=147/200000\) gives
+\(j(u)=5657\). The previous elementary witness with
+\(u=1/(10m)\) required \(41549687944535\) for the same
+cutoff formula. With the estimate of the companion paper
+\emph{Filiform masks for effective \(abc\)} one may replace
+\(j(u)\) in Lemma~\ref{qr:explicit} by
+\[
+  \max\{13,\lceil1.034124d+0.259686\log d+1.9025\rceil\},
+        \qquad d=1+1/u .
+\]
+This gives \(1412\) in the same example and \(13\) at \(m=1\).
+Even these smaller cutoffs are far too large to search in practice.
 
 \section{Radicals as binary vectors}\label{qr:binary}
 
@@ -404,6 +465,12 @@ transcendence. The names are in the Lean namespace
 Claim and input & Representative declarations\\ \midrule
 Existence using effective \(abc\) & \texttt{quality\_finite}, \texttt{quality\_attained},
  \texttt{adjusted\_attained}, \texttt{least\_adjusted} \\
+Dyadic powers and cutoffs &
+\texttt{Dyadic.amplify}, \texttt{Dyadic.bonse},
+ \texttt{Dyadic.lower}, \texttt{Dyadic.finite} \\
+Strict decrease and limit &
+\texttt{Dyadic.strict}, \texttt{maximizing\_score},
+ \texttt{inverse\_limit} \\
 Valuations and Gelfond--Schneider &
 \texttt{quality\_transcendental}, \texttt{adjusted\_transcendental}, \texttt{transcendental\_tie} \\
 Finite intersections using \(abc\) &
@@ -411,7 +478,7 @@ Finite intersections using \(abc\) &
  \texttt{infinitely\_many\_switches}\\
 Deductions using four exponentials &
 \texttt{algebraic\_pair}, \texttt{same\_quality}, \texttt{exactly\_two},
- \texttt{switch\_value}, \texttt{adjusted\_unique}\\
+ \texttt{Ties.classify}, \texttt{adjusted\_unique}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -424,11 +491,12 @@ See also M.~Karatarakis and F.~Wiedijk,
 The four exponentials statement is an explicit hypothesis
 \texttt{Four} in the deduction files. This keeps the arithmetic
 and the external proof independently inspectable.
-The Lean statements on switches concern \(1<s<2\) for the
-transcendence and multiplicity conclusions. The general
-nonintegral case, the numerical seed in Lemma~\ref{qr:explicit},
-the interval algorithm and Section~\ref{qr:integer} are written
-arguments here.
+The 659-module proof with entry point \texttt{ABCRecords}
+includes the general tie theorem for every nonintegral \(s>1\)
+and the dyadic bound. The interval algorithm and
+Section~\ref{qr:integer} are written arguments here.
+The later improvement to the cutoff uses the separate Lean
+development \texttt{ABCFiliform}.
 
 \paragraph{Acknowledgment.}
 AI systems assisted with the arguments, formalization and writing.
