@@ -1,0 +1,140 @@
+>>> check_cauchy.py
+toy u=3 n=1: common rank 1, lifted cheap rank 18/18, heights via z=34409
+decoder u=3 n=1 k=0: 3 output words, all targets
+toy u=4 n=1: common rank 1, lifted cheap rank 32/32, heights via z=70857
+decoder u=4 n=1 k=0: 4 output words, all targets
+toy u=5 n=1: common rank 1, lifted cheap rank 50/50, heights via z=119785
+decoder u=5 n=1 k=0: 5 output words, all targets
+toy u=7 n=1: common rank 1, lifted cheap rank 98/98, heights via z=276945
+decoder u=7 n=1 k=0: 7 output words, all targets
+toy u=9 n=1: common rank 1, lifted cheap rank 162/162, heights via z=505873
+decoder u=9 n=1 k=0: 9 output words, all targets
+toy u=3 n=2: common rank 1, lifted cheap rank 162/162, heights via z=206097
+decoder u=3 n=2 k=0: 9 output words, all targets
+kernel u=3 n=2 k=0: relative codimension 5/9, no coordinate line
+decoder u=3 n=3 k=0: 27 output words, all targets
+kernel u=3 n=3 k=0: relative codimension 19/27, no coordinate line
+decoder u=3 n=5 k=1: 243 output words, all targets
+kernel u=3 n=5 k=1: relative codimension 131/243, no coordinate line
+decoder u=3 n=8 k=2: 5 output words, all targets
+central Hermite selector p=3 d=6 centres=3: rank 21
+central Hermite selector p=5 d=8 centres=4: rank 36
+central Hermite selector p=7 d=17 centres=5: rank 90
+central Hermite selector p=10007 d=4 centres=8: rank 40
+integer minor: 120 nonzero, residual rank cost exact inequality with gcd(C,P)=6
+two-sided projection D=3 copies=1: equality with T=3
+two-sided projection D=5 copies=2: equality with T=5
+two-sided projection D=8 copies=3: equality with T=8
+support code n=2 k=0: minimum 9 among 2 words
+support code n=2 k=1: minimum 3 among 242 words
+support code n=3 k=1: minimum 9 among 2186 words
+support code n=4 k=1: minimum 27 among 19682 words
+ALL CHECKS PASSED
+>>> check_decoder.py
+cuts, including intersections 42
+marked-space dimensions 184
+shared-label identities 5214
+PASS
+>>> check_grouped.py
+transport and graph checks: 100
+scalar checks and branches: (8880, [2317, 643])
+gaps past threshold: (Fraction(277, 500050), Fraction(150381, 5000500))
+PASS
+>>> check_rank_one.py
+Hadamard core, n = 23   z = 283737570
+det = 1   sup(C) = 54   sup(X) = 13186176976467777614637574967059047791635918162437911376720896773662668903132608367745109375752713612153441310457508711167806040591311861652289869366676991531522325661588447528406284510706885760676248390246964992731627770816
+sha256(X) = 436ecf00b610f3c43354ad7adf03e3511aa557a2183f6731e0f30aa391a1ed60
+floor(10^12 n^8 sup(X-Y)) = 999992554343
+floor(10^12 M/M0) = 1000164086509
+det = 1   sup(C) = 54   sup(X) = 13184017817057973015518224479376196692027846795863268032475600611345003631096983088438628147714429238869341765340789564864850308052857814605285011057960619005111743578533192820108727140313887156421575518051308064957866396800
+sha256(X) = 9deec43d89f71c2dc0167d97370ddafa042590a11509dd3e7eca38f3b4193ebf
+floor(10^12 n^8 sup(X-Y)) = 999999997841
+floor(10^12 M/M0) = 1000000315485
+PASS
+>>> check_rational_all.py
+PASS  rational rectangular completion, shifts and integral shears
+PASS  k=23/1  N=518144  d=22528  32 unrounded signed columns
+PASS  k=47/2  N=4331520  d=184320  64 unrounded signed columns
+PASS  k=71/3  N=926976  d=39168  24 unrounded signed columns
+PASS  k=116/5  N=4120320  d=177600  40 unrounded signed columns
+PASS  k=117/5  N=4193280  d=179200  40 unrounded signed columns
+PASS  k=137/6  N=6891648  d=301824  48 unrounded signed columns
+PASS  208 additional scalar and fractional power checks
+>>> check_rational_ratios.py
+q= 6, h=2, m=32, L= 24, direct columns=6  PASS
+q= 8, h=2, m= 8, L= 32, direct columns=6  PASS
+q=22, h=2, m=16, L= 88, direct columns=0  PASS
+q=24, h=2, m= 8, L= 96, direct columns=0  PASS
+q=32, h=2, m= 4, L=128, direct columns=0  PASS
+q=11, h=4, m= 4, L=176, direct columns=0  PASS
+q=27, h=4, m= 8, L=432, direct columns=0  PASS
+q=23, h=16, seed Hadamards, shifts, Laurent shear and scale checks PASS
+q from 22 through 200, shifts and scale bounds only PASS
+PASS
+>>> check_sign_rigidity.py
+PASS  16909 parity inequalities, exhaustive after normalization at N=2,3
+PASS  both exact sign identities at N=320, d=64
+PASS  two-sided support inequalities for one-sign changes
+PASS  exact inverse identities at compression ranks 4,3,2
+PASS  integral bordered determinants at ranks 1,2,3,4
+>>> check_spread.py
+PASS  N=2, C^2=0, CC^t+C^tC=2NI, full rational lift
+PASS  N=18, C^2=0, CC^t+C^tC=2NI, full rational lift
+PASS  q=3, N=162, all 10 slopes and both character signs
+PASS  N=162, C^2=0, CC^t+C^tC=2NI, full rational lift
+PASS  q=5, N=1250, all 26 slopes and both character signs
+PASS  N=1250, C^2=0, CC^t+C^tC=2NI
+PASS  q=7, N=4802, all 50 slopes and both character signs
+PASS  q=9, N=13122, all 82 slopes and both character signs
+PASS  q=11, N=29282, all 122 slopes and both character signs
+PASS  q=13, N=57122, all 170 slopes and both character signs
+PASS  q=25, N=781250, all 626 slopes and both character signs
+PASS  q=27, N=1062882, all 730 slopes and both character signs
+>>> check_transport.py
+Taylor matrix inverse and row bounds 230
+Frobenius blocks at shifts qP and 3sqP [429612, 429612]
+Characteristic-zero and finite-field ranks 18
+Witt normal-form apertures and off-block counts qP [(46, 0), (105, 687), (105, 0), (88, 0), (343, 5506)]
+Witt normal-form apertures and off-block counts 3sqP [(46, 0), (105, 0), (105, 0), (88, 0), (343, 5506)]
+Separated rank-one displacement tests 15
+PASS
+>>> check_weighted.py
+cycle witnesses: 81
+tag witnesses: 209
+support comparisons: 23040
+finite scalar inequalities: 1944
+vertical sector ranks / D^m, actual and ideal, m = 2 (27, 36)
+vertical sector ranks / D^m, actual and ideal, m = 3 (189, 324)
+vertical sector ranks / D^m, actual and ideal, m = 4 (1215, 2592)
+vertical sector ranks / D^m, actual and ideal, m = 5 (7533, 19440)
+PASS
+>>> conference_check.py
+q=23, k=24, N=5, primitive g=(1, 1), n=96, Q=720763100725056
+phases [None, 23, 22, 21, 20, 43, 18, 17, 40, 39, 14, 37, 12, 11, 10, 9, 32, 31, 6, 5, 4, 27, 2, 25]
+certified entropy slack below 8.82907e-12
+illustration only: zeta=0.9327018807, limiting bound=23.9392841389
+PASS for six prime fields and thirty parameter choices
+>>> cyclic_bases.py
+PASS binary divisors 1023 cyclic ranks modulo 1009 127
+PASS finite field 4 Walsh coefficients 64
+PASS finite field 8 Walsh coefficients 512
+PASS finite field 16 Walsh coefficients 4096
+PASS finite field 32 Walsh coefficients 32768
+PASS finite field 2 Walsh coefficients 8
+PASS 64 by 64 trial, rank pair (64, 32) modulo 1009, both norms exact
+>>> finite_576.py
+PASS n = 576 entries = 331776 rank = 24 det(X) = 1
+M = 3101966855931646153048391494306264972948850215148192773133313816439926538420165258915012261263535596202336395601412144644890502140603569135603476791599951803464033880369475298329923867852932153088210281580131004169677104540539148870159512765866273800007471680672744296943268709610072848898138171604932778199371166561812750382818730276875368293737796252410750094532861697250287971786776879812304214456290486185333127645138022870877536078402520273831965877589840440535581688930
+error numerator over 24*Q^23 = 294923761845943426579599900968347912445990772720022440856935725945942779720957459616060901140006209228909410055174531894351689210876414316721695069293094813638684786993826025979968748431133598746305417078021630714005873036022984207683646008253586697704210713297821256095766782532802406263796644419724525715588035122422441124176103783191667147724496688952491489297715102683456631052346856063936143568304412355713728287807612768269149821349681042567496466480
+rank quotient minus limiting envelope = 1/120
+>>> panel_bounds.py
+96 configurations with overlapping contents and moduli
+36 sharp examples
+64 additional rank configurations
+12 pairs of equal rank profiles, 144 rational flattenings
+>>> support_check.py
+PASS: chirp autocorrelations at orders 1 through 69
+PASS: support and parameter inequalities at 135 choices, k = 23 through 67
+>>> tapped_check.py
+PASS: 73 reduced rank ratios, denominators 2 through 17
+Verified single signed cycles at 0, degree gaps and exact transfer at 2, -3

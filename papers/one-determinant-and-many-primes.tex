@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={One determinant, many local choices},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ONE DETERMINANT, MANY LOCAL CHOICES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00H \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.08}\selectfont
+\heading{One determinant, many local choices}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bnd}[1]{\lVert #1\rVert_\infty}
+\newcommand{\PV}[1]{\texttt{ProbeVolume.#1}}
+\newcommand{\Pp}{\mathcal P}
+\begin{abstract}
+Local divisibility can come from different integer matrices at different primes.
+An additional family of primes can provide congruent replacements for their
+differences. We show how to count both kinds of divisibility on a single
+nonzero determinant, even when the primes overlap. A second determinant
+uses the ranks of both the image of the differences and their common
+kernel. Its leading powers are attained by polynomial remainders for
+every number of alternatives. As an application we give an obstruction to
+polynomial interpolation with ordinary Taylor coefficients. The bound
+locates a difficulty in simplifying the comparison used in OpenAI's proof
+of \(abc\).
+\end{abstract}
+
+\section{The local choice}
+
+For a nonzero integral matrix \(S\) let \(\cont S\) be the positive gcd of
+all entries and use the maximum entry norm at every place of \(\Q\),
+with \(|p|_p=p^{-1}\). If \(S_0,\dots,S_h\) have the same size, put
+\[
+  M=\min_i\bnd{S_i},\qquad C=\lcm_i\cont S_i .
+\]
+Then
+\begin{equation}\label{min}
+   \prod_v\min_i\|S_i\|_v=M/C .
+\end{equation}
+At each prime the minimum chooses the largest valuation of the contents.
+Even the two scalars \(2,3\) give a product of \(1/3\). A product less
+than one is compatible with every alternative being nonzero.
+
+A relation between the alternatives changes what is possible. Take one
+integral column from each of \(w\) independent old directions, giving a
+matrix \(W\), and set
+\[
+  E=[S_1-S_0,\dots,S_h-S_0],\qquad
+  k=\rk[W,E]-w,\quad t=\rk[W,E,S_0]-w-k .
+\]
+Here and below brackets concatenate columns and all ranks are over \(\Q\).
+When \(k=0\), projecting away the old directions makes all the alternatives
+agree. The integer cost of this projection must be included. We also want
+a useful statement when \(k>0\).
+
+For a positive integer \(p\), call an integral column \(u\)
+\emph{replaceable modulo \(p\)} if \(u-w'\in p\Z^m\) for some
+\(w'\) in the rational span of \(W\), where \(m\) is the ambient
+dimension. Thus \(w'\) is itself integral, but its coefficients need not
+be. This condition makes sense for composite moduli.
+
+\newpage
+\section{Two sources of divisibility}
+
+We state the bounds with \(S_0\) distinguished. From now on \(M\)
+can be any upper bound for \(\bnd{S_0}\). Let \(B\) bound the norms
+of all the alternatives and \(A\ge1\) those of the old columns.
+Choose \(k\) actual columns of \(E\) independent modulo \(W\), giving
+\(U\). Choose \(t\) column indices of \(S_0\) independent modulo
+\([W,U]\), and write \(J_i\) for these columns of \(S_i\).
+Put \(P=\lcm_{p\in\Pp}p\) for a finite set of positive moduli,
+with \(P=1\) if the set is empty.
+
+\begin{theorem}\label{ordinary}
+Suppose every column of \(U\) is replaceable modulo every \(p\in\Pp\).
+For \(n_0=w+k+t\), each \(n_0\)-row minor \(D\) of \([W,U,J_0]\)
+satisfies
+\[
+  C^t P^k\mid D .
+\]
+At least one such minor is nonzero. Consequently
+\begin{equation}\label{ordinary-cost}
+  C^t P^k \le n_0!\, A^w(2B)^k M^t .
+\end{equation}
+If \(P\ge2B\) and \(B,M>0\), this gives \((C/M)^t\le n_0! A^w\).
+\end{theorem}
+\begin{proof}
+Replace \(J_0\) by \(J_i\). The determinant is unchanged, since
+\(J_i-J_0\) has every column in the span of \([W,U]\). Then subtract
+old combinations from the \(k\) selected differences for one fixed
+modulus \(p\). This again leaves the determinant unchanged. The resulting
+matrix is integral, with \(t\) columns divisible by \(\cont S_i\) and
+\(k\) other columns divisible by \(p\). Therefore
+\[
+   (\cont S_i)^t p^k\mid D
+   \qquad\text{for every \(i\) and \(p\).}
+\]
+For an empty set of moduli use the singleton \(\{1\}\).
+At each prime the two maxima can be taken independently since all pairs
+are available. Their valuations add even when both are positive.
+The rank choice gives a nonzero minor. Bound its expansion term by term
+before making any replacements to get \eqref{ordinary-cost}.
+\end{proof}
+
+\paragraph{A common prime can contribute twice.}
+Take \(W=e_1\), \(S_0=2e_3\) and \(S_1=(6,12,6)^{\mathsf T}\).
+The column \(U=S_1-S_0\) is congruent to \(6e_1\) modulo \(4\).
+The absolute determinant of \([W,U,S_0]\) is \(24=6\cdot4\).
+Using only \(\lcm(6,4)\) would lose one factor of two.
+
+\paragraph{Projection cost.}
+When \(\Pp\) is empty and \(t>0\), \eqref{ordinary-cost} says that
+a large \(\log(C/M)\) consumes either new difference directions or
+height in the old ones. There is a second constraint when all the
+differences share a large kernel.
+
+\newpage
+\section{Using the common kernel}
+
+Let \(h\ge1\). There are unique rational matrices \(L_i,V_i\) with
+\[
+  D_i=J_i-J_0=W L_i + U V_i,\qquad
+  V=\begin{bmatrix}V_1\\ \vdots\\ V_h\end{bmatrix},\quad
+  v=\rk V .
+\]
+Thus the common kernel has dimension \(t-v\) after quotienting by the
+old directions. Put
+\[
+   R=(h+1)t-v,\qquad N=(h+1)w+hk+R .
+\]
+\begin{theorem}\label{both}
+Suppose every column of \(U,D_1,\dots,D_h\) is replaceable modulo
+each \(p\in\Pp\). Then
+\begin{equation}\label{block-cost}
+    C^R P^{hk}\le N!\,A^{(h+1)w}(2B)^{hk} M^R .
+\end{equation}
+\end{theorem}
+
+For example, with two alternatives and no old directions or moduli,
+\(v\le k\). If \(k\le t\), \(M\) is the smallest norm and \(C\ge M\),
+then
+\[
+  (2t-k)\log(C/M)\le k\log(2B)+\log N! .
+\]
+For \(h>1\) the difference between \eqref{ordinary-cost} raised to the
+\(h\)-th power and \eqref{block-cost} includes \(t-v\) further powers
+of \(C/M\). The extra copy of \(W\) has a cost, so either estimate
+can be used.
+
+\begin{proof}[Proof of Theorem~\ref{both}]
+Choose \(hk-v\) distinct coordinate columns making a matrix \(F\) such
+that \([V,F]\) has rank \(hk\). Write \(F_i\) for its \(i\)-th group
+of \(k\) rows. Let \(V'\) be any \(v\) independent rows of \(V\).
+Use \(h\) upper groups of rows and one lower group. Before selecting
+rows, the nonzero blocks of the matrix are as follows. The first entry
+in the second column of the table belongs to a different set of
+\(w+t\) private columns for each \(i\).
+\[
+\begin{array}{c|c|c|c|c}
+&\text{private columns}& \text{shared }(t) &\text{extra }(hk-v)&
+     \text{last }(w)\\ \hline
+i\le h & [W,J_0]\text{ in group }i &D_i &U F_i&0\\
+\text{lower} &0&J_0&0&W
+\end{array}
+\]
+
+In each upper group take the same \(w+k+t\) rows on which
+\([W,U,J_0]\) is invertible. Below, take \(w+t-v\) rows of
+\([J_0,W]\) which together with \([V',0]\) make an invertible square
+matrix. This is possible since \([J_0,W]\) has full column rank.
+There are \(N\) rows and \(N\) columns.
+
+\newpage
+In each upper group change to the basis given by the selected rows of
+\([W,U,J_0]\). Expanding out the private columns leaves, up to a
+fixed sign, the determinant of
+\[
+  \begin{bmatrix}
+     V & F & 0\\
+     J_0 & 0 & W
+  \end{bmatrix}
+\]
+times the \(h\) upper basis determinants. Here and below the lower
+entries denote their restrictions to the selected rows. The row space
+of \([V,F]\) contains every \((u,0)\) with \(u\) in the row space of
+\(V\). Indeed projection onto the last \(hk-v\) coordinates has
+kernel of dimension \(v\) in that row space, and the first coordinates
+of the kernel lie in the \(v\)-dimensional row space of \(V\).
+Eliminating the extra columns therefore leaves the chosen lower
+matrix with the rows \([V',0]\), up to invertible row operations.
+The determinant is nonzero.
+
+Replace \(J_0\) in every private occurrence by \(J_j\), keeping the
+\(D_i\) fixed. The upper basis determinants are unchanged, as are the
+coordinates of \(D_i\) and \(UF_i\), which use only \(W,U\).
+In the lower occurrence the replacement adds \(WL_j+UV_j\).
+The first term is removed by the last \(w\) columns. The second term
+is removed by row combinations of the upper part of the displayed
+matrix, by the row-space property just proved. Thus a simultaneous
+change to \(J_j\) leaves the determinant unchanged.
+
+Return to the original coordinates with these replacements in place.
+For a given \(p\in\Pp\) subtract combinations of the private \(W\)
+columns from the upper \(D_i,UF_i\) to make all their entries divisible
+by \(p\). This only affects the specified upper group. In each nonzero
+permutation term every upper group supplies \(w+t\) private entries
+and exactly \(k\) entries from these modified blocks. The last columns
+use \(w\) lower rows, leaving \(t-v\) lower entries from \(J_j\).
+Hence there are exactly
+\[
+  ht+t-v=R\quad\text{entries from }J_j,\qquad
+  hk\quad\text{entries divisible by \(p\) in the other blocks}.
+\]
+It follows that \((\cont S_j)^R p^{hk}\) divides the determinant.
+Taking the two maxima independently gives \(C^R P^{hk}\).
+In the initial matrix the same counts bound each term by
+\(A^{(h+1)w}M^R(2B)^{hk}\). Summing proves \eqref{block-cost}.
+\end{proof}
+
+All operations with rational coefficients were used to compare determinants
+of integral matrices. There is no cost for clearing the coordinates in
+\(L_i,V_i\). A basis of a saturated lattice is not required.
+
+\newpage
+\section{An extremal family from remainders}
+
+The extra information in \(v\) can be used without losses in the leading
+powers. Take fixed positive integers \(h,L\), \(t=hL\), \(k=1\),
+\(w=0\) and \(P=1\). Choose \(a_i=i\) for \(1\le i\le h\), and define
+\[
+  f_i(X)=X^L-a_i,\quad f(X)=\prod_i f_i(X),\quad
+  u_r=q^r\quad (0\le r\le t).
+\]
+
+Here \(q\) tends to infinity through integers. For \(0\le j<t\) put
+\[
+  (S_0)_{rj}=(X^{r+j}\bmod f)(q),\qquad
+  v_{ij}=(X^j\bmod f_i)(q),\qquad S_i=S_0-u v_i .
+\]
+All remainders are polynomial remainders before evaluation.
+
+\begin{prop}\label{attain}
+For this family, \(v=h\) and
+\[
+ C\asymp q^t,\quad M\asymp q^{t-1},\quad
+ B\asymp q^{t+L-1},\quad
+ R=(h+1)t-h=h(t+L-1).
+\]
+Thus \(R\log(C/M)\) and \(hk\log B\) agree up to a bounded
+additive error.
+For a choice of rows in Theorem~\ref{both} the absolute determinant is
+\[
+ |f(q)|^R\prod_{1\le i<j\le h}(a_j-a_i).
+\]
+\end{prop}
+\begin{proof}
+The first matrix has content one and maximum entry comparable to
+\(q^{t-1}\), since every entry has degree below \(t\) and one is
+\(q^{t-1}\). The entries of \(S_i\) are divisible by \(f_i(q)\).
+For \(h>1\) the entry \((0,L)\) equals \(f_i(q)\).
+For \(h=1\) use \((t,0)\), with the opposite sign. The contents
+are therefore \(q^L-a_i\) for large \(q\). Pairwise common divisors
+divide the fixed differences \(a_j-a_i\), giving the bound on \(C\).
+At \((t,L-1)\) the subtracted term \(q^{t+L-1}\) dominates.
+The rows \(v_i\) have a Vandermonde minor in columns \(j=0,L,\ldots,
+(h-1)L\).
+
+Take \(U=-u\), which is the first column of every \(S_i-S_0\).
+To compute the absolute determinant of \([u,S_0]\), subtract \(q^ju\)
+from column \(j\) of \(S_0\). The first row there becomes zero.
+After extracting \(-f(q)\) from each such column, the remaining
+\(t\)-row block consists of the quotients in the divisions of
+\(X^{r+j}\) by \(f\), evaluated at \(q\). These vanish for \(r+j<t\)
+and equal one for \(r+j=t\). The absolute determinant is \(|f(q)|^t\).
+This also proves the required rank assertions.
+
+\newpage
+Use all upper rows, and below take the rows of \(S_0\) numbered
+\(1\le r<t\) with \(L\nmid r\). There are \(t-h\) of them.
+Every row with \(L\mid r\) lies in the span of the \(v_i\). Indeed
+in column \(j=uL+b\), \(0\le b<L\), such a row is \(q^b\) times
+a quantity depending only on \(u\). The stated Vandermonde minor
+gives exactly this space.
+
+In descending order of \(r\), subtract \(q\) times row \(r-1\)
+from each selected lower row, using the \(v_i\) if necessary.
+Writing \([X^a]\) for coefficient extraction, the resulting entry
+in column \(j\) equals
+\[
+   -f(q)\,[X^{t-1}](X^{r-1+j}\bmod f).
+\]
+Indeed multiplication of a remainder by \(X\) can require at most
+one subtraction of a scalar multiple of \(f\). The coefficient
+vanishes unless \(r+j\equiv0\bmod L\), vanishes when \(r+j<t\),
+and equals one for \(r+j=t\).
+
+Expanding on the columns divisible in index by \(L\) gives the
+Vandermonde factor. Reversing the other columns leaves a triangular
+matrix with constant diagonal \(-f(q)\). The lower determinant
+contributes the power \(t-h\), and the \(h\) upper determinants
+contribute \(ht\) more.
+\end{proof}
+
+\paragraph{Example.}
+Take \(h=2,L=2\). There are three \(5\)-by-\(4\) alternatives.
+Their contents are \(1,q^2-1,q^2-2\). The common kernel has dimension
+two. There are ten factors of the content in the second determinant,
+and its absolute value is precisely \(((q^2-1)(q^2-2))^{10}\).
+The two expensive entries in each term have size \(O(q^5)\).
+Neither the exponent ten nor the cost of the two expensive entries
+can be improved in leading order with the other quantities held fixed.
+
+\paragraph{Disjoint supports and more directions.}
+Put the \(h+1\) alternatives in separate copies of the row space.
+For each coordinate include in \(W\) its difference between copy
+zero and each other copy. The quotient adds the copies, restoring
+the original ranks and kernel, and the old columns have norm one.
+The contents and the norms of the alternatives are unchanged. Direct
+sums of identical examples give arbitrary \(k\) and scale \(t,v,R\)
+by \(k\), with no change to the contents or maximum norms.
+These claims concern the leading exponents for fixed dimensions.
+
+\newpage
+\section{An application to ordinary jets}
+
+Here is a setting in which the first determinant removes a single
+target with many replacements. All polynomials use ordinary total
+degree in \(f\) variables. A jet of order \(\omega\) in this section
+consists of the coefficients of total degree strictly below \(\omega\)
+after translation. No derivatives with factorial denominators are needed.
+
+Let a target point \(z\in\Z^f\) have nonzero integral alternatives
+\(S_i\) of size \(r\)-by-\(d\), numbered \(0\le i\le h\).
+Use \(S_0\) of smallest norm \(M\), let \(B\) be the largest norm,
+and define \(C\) as in \eqref{min}. Each \(p\in\Pp\) has a point
+\(z_p\) with alternatives \(S_{p,i}\) of the same size, with
+\[
+  z_p\equiv z\bmod p,\qquad S_{p,i}\equiv S_i\bmod p .
+\]
+For \(D\ge0,\ \omega\ge1\) set
+\[
+  L=D+\omega-1,\qquad n=r\binom{L+f}{f},\qquad
+  t=d\binom{\omega-1+f}{f},\quad
+  K=(2\max(1,\bnd z))^L .
+\]
+Let \(A\ge1\) bound all the quantities
+\[
+  (2\max(1,\bnd{z_p}))^L\,\bnd{S_{p,i}-S_{p,0}}.
+\]
+\begin{theorem}\label{jets}
+Suppose there is a \(d\)-by-\(r\) polynomial matrix \(G\) of degree
+at most \(D\) with the following properties.
+\begin{enumerate}
+\item All \(GS_i\) have the jet of \(I_d\) at \(z\).
+\item All \(G(S_{p,i}-S_{p,0})\) have zero jet at \(z_p\).
+\end{enumerate}
+The same conclusion holds if such a \(G\) exists over a characteristic
+zero field or over fields of arbitrarily large prime characteristic,
+with \(D,\omega\) and the integer data fixed.
+
+Then \(t\le n\), and if \(P\ge 2KB\),
+\begin{equation}\label{ordinary-jet}
+  \log(C/M)\le \log K+\frac{n-t}{t}\log A+
+                              \frac{\log(n!)}t .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+These conditions are a fixed finite system of linear equations in
+the coefficients of \(G\), with integral coefficients and right side.
+If inconsistent over \(\Q\), a rational row combination would give
+\(0=1\). Clearing denominators excludes every characteristic except
+possibly the prime divisors of one nonzero integer. We may work over
+\(\Q\).
+
+\newpage
+Consider rows \(g\) of \(r\) polynomials of degree at most \(L\),
+a space of dimension \(n\). Represent a linear functional by its
+column in the dual monomial basis. For each label, form one column for
+each coordinate of the jet of \(gS_i\) at that label, using its own
+matrix and point. At the target denote the resulting \(n\)-by-\(t\)
+matrices by \(J_i\). Their entries, with the convention that the
+expression vanishes unless \(\gamma\le\mu\) componentwise, have the form
+\[
+  \binom{\mu}{\gamma}z^{\mu-\gamma}(S_i)_{ab},
+  \qquad |\mu|\le L,\quad |\gamma|<\omega .
+\]
+They are integral and have absolute value at most \(K\bnd{S_i}\).
+The content of \(S_i\) divides every entry.
+
+Take for \(W\) a maximal independent set of columns of the differences
+at all replacement points. They have norm at most \(A\). Let \(U\)
+consist of \(k\) actual columns of the target differences independent
+and maximal modulo \(W\). The congruences imply that each such column
+is replaceable at every indicated modulus, because the corresponding
+replacement column lies in the span of \(W\).
+
+For each row of \(G\) multiply by every monomial
+\((X-z)^\gamma\) with \(|\gamma|<\omega\). The resulting \(t\)
+rows belong to the space under consideration. They annihilate
+\([W,U]\) since vanishing to a given order is preserved under
+multiplication by a polynomial. Their evaluations on \(J_0\)
+form the identity matrix up to ordering. Thus the \(t\) columns of
+\(J_0\) are independent modulo \([W,U]\). If \(w\) is the number
+of old columns, \(w+k+t\le n\).
+
+Apply Theorem~\ref{ordinary} to the jet matrices, with bounds \(KB\)
+and \(KM\). We obtain
+\[
+  C^t P^k\le n!\, A^w (2KB)^k (KM)^t .
+\]
+Cancel the expensive factor and use \(w\le n-t\) to prove
+\eqref{ordinary-jet}.
+\end{proof}
+
+\paragraph{How large must the replacement family be?}
+Suppose \(H\) tends to infinity, \(P\ge2KB\), \(n/t=O(1)\),
+and \(\log A+\log K+\log n=o(H)\). The right side of
+\eqref{ordinary-jet} is \(o(H)\). A saving
+\(\log(C/M)\ge\zeta H\) for any fixed \(\zeta>0\) is therefore
+impossible. The same proof allows parameter-dependent ratios provided
+the displayed right side stays below the required saving. Only the
+target needs an identity jet.
+
+\newpage
+\section{What changes in the proof of \texorpdfstring{\(abc\)}{abc}}
+
+In the \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Criterion.lean}{one-target criterion} of OpenAI the probe matrices are
+fixed, but the decoding test has weighted degree proportional to
+\(Tp^{s-1}\), with \(p\) the residue characteristic. Its tests use
+Witt addition at the marked coordinates. The order tested grows on
+the same scale. In that proof the letter \(p\) has a different role
+from the moduli in Theorem~\ref{jets}.
+
+A rank argument over infinitely many fields is decisive for a fixed
+integral system. It need not say anything when the system varies.
+Even a one-row equation \(p x=1\) has different solvability over
+\(\Q\) and its indicated residue field, and \(0=p\) reverses the
+example. The proof of Theorem~\ref{jets} gives no single minor when
+the coefficient spaces themselves change. To extend it one would
+need a common rational representation with enough independent tests,
+cheap changes of basis and controlled errors.
+
+The effective proof achieves a comparison through transport and a
+geometric functional of tensors. See
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/OneTarget.lean}{\texttt{Effective/OneTarget.lean}},
+the \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Cost/FinalAssembly.lean\#L45-L91}{price increment}
+and Note 00G. The ordinary determinant comparison is a separate
+result and is not an input to that proof.
+
+\paragraph{Verification.}
+The Lean files \texttt{ProbeVolume.lean} and
+\texttt{ProbeReplacement.lean} prove the single-minor estimates
+after selecting the rows and columns. They include determinant
+invariance for changes by rational combinations and simultaneous
+divisibility for overlapping primes. The files
+\texttt{TwoSidedVolume.lean} and \texttt{PanelReplacement.lean}
+formalize the weighted estimates on a determinant with the stated
+block counts and equal-determinant representatives. The choice of
+the block matrix and its invertibility, the extremal construction and
+the application to jets are mathematical proofs in this note.
+
+The companion script \texttt{panel\_bounds.py} uses exact rational
+ranks and integer determinants. It checks the power and Vandermonde
+factor in 36 examples, the determinant invariances on a further 64
+configurations, and examples with overlapping contents and moduli.
+These calculations test the formulas on small inputs.
+
+\paragraph{Acknowledgment.}
+The ordinary polynomial test was suggested in a collaborative review
+using Fable. The two determinant constructions grew out of that
+comparison. The underlying application and the geometric comparison
+being studied are due to OpenAI.
+
+\end{document}

@@ -135,6 +135,90 @@ COMPACT = {
     "ABCHeight.Asym.kernel_38",
     "ABCHeight.Asym.kernel_threshold",
 }
+COMPARISON = {
+    "ABCHeight.Tangent.lower",
+    "ABCHeight.CutArc.centre_max",
+    "ABCHeight.CutArc.tag_no_gain",
+    "ABCHeight.CutArc.strict_crossing",
+    "ABCHeight.CutPrice.incidence",
+    "ABCHeight.CutPrice.Law.linear_price",
+    "ABCHeight.CutPrice.RankRule.classification",
+    "ABCHeight.CutPrice.Law.single_cut",
+    "ABCHeight.CutDual.Family.finite_cover",
+    "ABCHeight.CutDual.Family.dual_iff",
+    "ABCHeight.Cyclic.all_ranks",
+    "ABCHeight.Cyclic.factor_rank",
+    "ABCHeight.Cyclic.sharp_scalars",
+    "ABCHeight.Decoder.small_marked",
+    "ABCHeight.Decoder.eliminate",
+    "ABCHeight.Decoder.marked_gain",
+    "ABCHeight.Decoder.threshold",
+    "ABCHeight.Cyclic.legal_height",
+    "ABCHeight.Cyclic.size_exp",
+    "ABCHeight.Cyclic.scalar_size",
+    "ABCHeight.Cyclic.scalar_error",
+    "ABCHeight.Cyclic.excess",
+    "ABCHeight.Cuts.fork_band",
+    "ABCHeight.Cuts.distinguish_cuts",
+    "ABCHeight.Cuts.no_profile_menu",
+    "ABCHeight.Cuts.spread_eventually",
+    "ABCHeight.Cuts.not_rank_only",
+    "ABCHeight.Cuts.no_plane_menu",
+    "ABCHeight.Cuts.no_planar_rank_menu",
+    "ABCHeight.Cuts.profile_both",
+    "ABCHeight.Cuts.profile_ghz",
+    "ABCHeight.Cuts.no_three_wire_menu",
+    "ABCHeight.Grouped.alternatives",
+    "ABCHeight.Grouped.hit_budget",
+    "ABCHeight.Grouped.benchmark_scale",
+    "ABCHeight.PolarMargin.affine",
+    "ABCHeight.PolarMargin.critical",
+    "ABCHeight.PolarMargin.boundary",
+    "ABCHeight.PolarMargin.nine_percent",
+    "ABCHeight.Ratio.Overlap.arch",
+    "ABCHeight.Ratio.Menu.overlap_balance",
+    "ABCHeight.Ratio.Menu.strict_entropy",
+    "ABCHeight.Ratio.Overlap.tangent_exp",
+    "ABCHeight.Ratio.Overlap.balance",
+    "ProbeVolume.two_sided_replacement",
+    "ABCHeight.Stability.single_iff_euclidean",
+    "ABCHeight.Minors.rank_loss",
+    "ABCHeight.Minors.minor_dvd",
+    "ABCHeight.Cuts.no_menu",
+    "ABCHeight.Stability.sharp",
+    "ABCHeight.Stability.arch_iff_single",
+    "ABCHeight.Minors.four_sites",
+    "ABCHeight.Stability.arch_iff_uniform",
+    "ProbeVolume.combined",
+    "ProbeVolume.one_target",
+    "ProbeVolume.budget",
+    "ProbeVolume.rank_budget",
+    "ABCHeight.Displacement.taylor_bound",
+    "ABCHeight.Displacement.rank_displacement",
+    "ABCHeight.Displacement.projected_displacement",
+    "ABCHeight.Displacement.translation_bound",
+    "ABCHeight.Displacement.degree_floor",
+    "ABCHeight.Displacement.fixed_block",
+    "ABCHeight.Displacement.triangular_choice",
+    "ABCHeight.Displacement.transport_choice",
+    "ABCHeight.Displacement.transport_bound",
+    "ABCHeight.Ratio.arch_log",
+    "ABCHeight.Ratio.cost_entropy",
+    "ABCHeight.Ratio.Menu.rank_bound",
+    "ABCHeight.Ratio.Menu.entropy_balance",
+    "ABCHeight.Ratio.finite_log",
+    "ABCHeight.Ratio.Data.balance",
+    "ABCHeight.Ratio.gram_log",
+    "ABCHeight.Ratio.rank_eventually",
+    "ABCHeight.Ratio.limiting_le",
+    "ABCHeight.Ratio.choose_rotation",
+    "ABCHeight.Ratio.energy_scale",
+    "ProbeVolume.two_sided",
+    "ABCHeight.CutDual.finite_actual",
+    "ABCHeight.CutDual.midpoint_cap",
+    "ABCHeight.CutDual.long_mask",
+    "ABCHeight.CutDual.mixed_cover",
+}
 IMPORT = re.compile(
     r"^[ \t]*(?:(?:public|private|meta|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)",
     re.MULTILINE,
@@ -183,13 +267,14 @@ def relative(module: str) -> Path:
 
 
 def sources(upstream: Path, build: Path, refined: bool = False, *,
-            compact: bool = False, direct: bool = False) -> dict[str, set[str]]:
+            compact: bool = False, direct: bool = False,
+            comparison: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
-    compact = compact or direct
+    compact = compact or direct or comparison
     if compact and refined:
         raise ValueError("The two digit schedules use different source graphs")
     layer = HERE / ("compact" if compact else "refinements")
@@ -206,7 +291,9 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
-        elif direct and (HERE / "direct" / path).is_file():
+        elif comparison and (HERE / "comparison" / path).is_file():
+            data = (HERE / "comparison" / path).read_bytes()
+        elif (direct or comparison) and (HERE / "direct" / path).is_file():
             data = (HERE / "direct" / path).read_bytes()
         elif (HERE / path).is_file():
             data = (HERE / path).read_bytes()
@@ -224,7 +311,9 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCStandalone" if direct else "ABCCompact" if compact else "ABCRefined" if refined else "ABCChecked")
+    add("ABCComparison" if comparison else
+        "ABCStandalone" if direct else "ABCCompact" if compact else
+        "ABCRefined" if refined else "ABCChecked")
     if direct:
         manifest = (HERE / "direct" / "sources.json").read_bytes()
         if hashlib.sha256(manifest).hexdigest() != MANIFEST:
@@ -239,6 +328,14 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
                 raise RuntimeError("Unexpected dependency " + excluded)
     elif refined or compact:
         expected = set(generated) | {p.stem for p in layer.glob("*.lean")}
+        if comparison:
+            filenames = {p.name for p in (HERE / "comparison").glob("*.lean")}
+            for path in (layer, HERE / "direct", HERE.parent / "lean", HERE):
+                overlap = filenames & {p.name for p in path.glob("*.lean")}
+                if overlap:
+                    raise RuntimeError(f"Duplicate module names {sorted(overlap)}")
+            expected |= {p.stem for group in ("comparison", "direct")
+                         for p in (HERE / group).glob("*.lean")}
         missing = expected - graph.keys()
         if missing:
             raise RuntimeError(f"Unverified local modules {sorted(missing)}")
@@ -312,6 +409,10 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
     if "ABCCompact" in graph:
         report += finished["ABCCompact"]
         needed = REQUIRED | COMPACT
+    if "ABCComparison" in graph:
+        report += finished["ABCChecked"]
+        report += finished["ABCComparison"]
+        needed |= DIRECT | COMPARISON
     missing = needed - {name for name, _ in AXIOMS.findall(report)}
     if missing:
         raise RuntimeError(f"Missing axiom checks {sorted(missing)}")
@@ -327,7 +428,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in ("ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -343,6 +444,7 @@ def main() -> None:
     variant.add_argument("--refined", action="store_true", help="check the first quantitative refinements")
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
+    variant.add_argument("--comparison", action="store_true", help="check the price and rank comparisons")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
     if args.workers < 1:
@@ -364,7 +466,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="abc-verify-") as tmp:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
-        graph = sources(upstream, build, args.refined, compact=args.compact, direct=args.direct)
+        graph = sources(upstream, build, args.refined, compact=args.compact,
+                        direct=args.direct, comparison=args.comparison)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

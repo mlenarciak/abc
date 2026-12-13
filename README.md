@@ -1,5 +1,11 @@
 # Integer abc, the Mordell benchmark and moving squarefree kernels
 
+> *stay kind, stay humble, stay curious. its a brave new world.*
+
+**[A determinant comparison and its limits](proofs/00h-comparison-and-rank.md)** · [One determinant](papers/one-determinant-and-many-primes.pdf) · [Sharp rank bound](papers/entropy-and-placewise-rank.pdf) · [Rational examples](papers/integer-matrices-near-the-entropy-bound.pdf) · [Lean and tests](upstream/comparison/README.md)
+
+A single matrix can approach the entropy bound even over the rationals. A further improvement by this route would need to use extra structure. These companion results are separate from the signed derivation.
+
 **[From local savings to integer abc](papers/from-local-savings-to-integer-abc.pdf)** · [TeX](papers/from-local-savings-to-integer-abc.tex) · [The comparison step](proofs/00g-from-local-savings-to-integer-abc.md) · [Lean derivation](upstream/direct/README.md)
 
 A 624-module check derives the signed integer inequality and the moving-square result starting below OpenAI's two final abc theorems. It uses their comparison theorem for tensors. The paper explains how a different local choice at each prime yields one global bound.

@@ -10,6 +10,8 @@ Use `--compact` for the [asymmetric count and two-degree method](compact/README.
 
 Use `--direct` for the [624-module derivation](direct/README.md) of signed integer abc from the shifted estimate. This graph omits both upstream main theorem modules and derives its results using the underlying polynomial and tensor theorems. See [the comparison step](../proofs/00g-from-local-savings-to-integer-abc.md).
 
+Use `--comparison` for [ordinary determinants and sharp rank bounds](comparison/README.md), including the compact and standalone derivations and the older transfers. Its [entrypoint](comparison/ABCComparison.lean) lists the additional statements.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.

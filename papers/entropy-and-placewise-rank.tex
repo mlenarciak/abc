@@ -1,0 +1,1155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Entropy and placewise rank approximation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ENTROPY AND PLACEWISE RANK}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00J \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\heading{Entropy and placewise rank approximation}
+\newcommand{\file}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{abstract}
+Let one integral matrix admit low-rank approximations chosen separately
+at the places of a number field. Under a negative mean bound for the
+logarithmic errors we give a rank inequality with a binary entropy
+term, and a strict correction at finite height. The limiting rank
+ratio for a fixed saving fraction \(\zeta\) is exactly
+\((16/15)(1+20/\zeta)\), even over the rationals. A rational example
+already exceeds this limiting expression at rank \(23\), the first
+possible rank. We also obtain absolute error tending to zero in the
+entropy inequality along sequences at every rational rank ratio
+greater than \(112/5\). These results describe one matrix in the
+height comparison used in OpenAI's proof of \(abc\).
+\end{abstract}
+
+One matrix flattening already exhibits a sharp entropy correction.
+We prove the upper bound over all number fields, then construct
+families attaining it with vanishing absolute error.
+
+\section{The upper bound}
+Let $X$ be an $m\times n$ matrix over a number field, of rank $r>0$.
+Use Euclidean absolute values at infinity, the normalized product
+formula from \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/HeightPrice/Spec.lean\#L24}{\texttt{HeightPrice.Menu}},
+and the largest entry absolute value for matrix size. At every
+place $v$ let $Y_v$ be a matrix over the field and put
+$d=\max_v\operatorname{rank}Y_v$. Assume
+$\|X-Y_v\|_v\le\exp(g_v)$ and
+\[
+  0<\zeta\le1,\quad \zeta h\ge16,\quad
+  \log(mn)\le\zeta h/8,\quad
+  \operatorname{mean}(g)\le-\zeta h/2 .
+\]
+Here $g$ has finite support and the place weights are normalized
+so the infinite places have total weight one.
+Assume $X$ is integral at finite places and
+$\|X\|_v\le\exp(10h)$ at infinity. All logarithms are natural.
+
+\begin{theorem}\label{ent:upper}
+Then $d>0$. Put
+$\mathcal E(r,d)=r\log r-d\log d-(r-d)\log(r-d)$ for $0<d<r$.
+In this range
+\begin{equation}\label{ent:eq1}
+\frac{15}{32}r\zeta h
+   \le d(10+\zeta/2)h+\frac12\mathcal E(r,d).
+\end{equation}
+For all $d$ one has
+\begin{equation}\label{ent:eq2}
+\frac rd\le
+    \frac{10+\zeta/2}{15\zeta/32-(\log 2)/(2h)} .
+\end{equation}
+Consequently the limiting upper bound when $h\to\infty$ and
+$\zeta\to\zeta_0>0$ is $(16/15)(1+20/\zeta_0)$.
+\end{theorem}
+
+\begin{proof}
+Fix a nonsingular $r$-minor and use $X,Y_v$ also for these
+restricted matrices. Suppose $d\le r$. At finite places
+$\log|\det X|_v\le(r-d)g_v$. Indeed if $g_v<0$, the approximant
+is integral at $v$ and expansion by rows leaves at least $r-d$
+error rows in every nonzero determinant. The other case follows
+from integrality of $X$.
+
+At any infinite place work over $\mathbb C$. Choose a unitary
+matrix $O$ whose last $r-d$ columns lie in $\ker Y_v$.
+Given real $a,b$, scale the first $d$ columns of $XO$ by
+$\exp(a-10h)$ and the rest by $\exp(b-g_v)$ to form $C$.
+The sum of squared entries in absolute value is at most
+$r^2(e^{2a}+e^{2b})$, by unitarity applied separately to $X$
+and $X-Y_v$. Compare the product of the eigenvalues of $C^*C$
+to their arithmetic mean to obtain
+\[
+ \log|\det X|_v \le 10dh+(r-d)g_v+
+   \frac r2\log\big(r(e^{2a}+e^{2b})\big)-da-(r-d)b .
+\]
+Use $a=b=0$ for \eqref{ent:eq2} and $e^{2a}=d,\ e^{2b}=r-d$ for \eqref{ent:eq1}.
+In either case sum over the places. The product formula gives zero
+on the left, while $r^2\le mn$ gives $\log r\le\zeta h/16$.
+This proves the claims.
+The denominator in \eqref{ent:eq2} is positive, which also rules out $d=0$.
+When $d>r$ the ratio is already at most one.
+\end{proof}
+
+\section{A positive gap at finite height}
+
+\begin{prop}\label{ent:overlap}
+Under the hypotheses of Theorem~\ref{ent:upper}, for $0<d<r$ set
+$x=\exp(-(20+\zeta)h)$. Then
+\[
+  \frac{15}{32}r\zeta h
+   < d(10+\zeta/2)h+\frac12\mathcal E(r,d)+\frac d2\log(1-x).
+\]
+\end{prop}
+
+\begin{proof}
+Put $n_0=r-d$, $t=-\zeta h/2$, $M=e^{10h}$ and
+\[
+ A=d/(1-x),\qquad B=r-A .
+\]
+Then $0<B<n_0$ since $rx<1$, and $n_0-B=Ax$.
+Repeat the proof of Theorem~\ref{ent:upper}, forming $C$ this time
+with the first $d$ columns scaled by $\sqrt A/M$, the last
+$n_0$ by $\sqrt{n_0}\exp(-t-(B/n_0)(g_v-t))$.
+The square of this last factor satisfies
+\[
+ n_0 e^{-2t-2(B/n_0)(g_v-t)}
+       \le (n_0-B)e^{-2t}+B e^{-2g_v}=A/M^2+B e^{-2g_v}
+\]
+by convexity. Consequently the sum of the squared moduli in $C$
+is at most $r^2(A+B)=r^3$. Indeed the first term $A/M^2$ applies
+to all columns of the original matrix, and the second term to
+the last columns of the error. The same eigenvalue argument gives
+\[
+ \log|\det X|_v \le
+   r\log r -\tfrac12(d\log A+n_0\log n_0)
+    +10dh+n_0t+B(g_v-t).
+\]
+At a finite place we have
+$\log|\det X|_v\le\min(0,n_0g_v)\le B g_v$. Summing gives
+the stated bound with a weak inequality. In particular even this
+weak form excludes equality in the original entropy bound.
+
+Suppose equality held in the corrected bound. We must have
+$r>2d$, since otherwise the left side is at most $15dh/16$
+while $x<1/2$ and $h\ge16$ give a right side greater than $9dh$.
+Every inequality at every infinite place must be an equality.
+Strict convexity and the nonzero last columns give $g_v=t$.
+Equality in the first energy sum forces every entry of the chosen
+minor, at every embedding, to have modulus $M$. Equality in the
+eigenvalue comparison gives $C^*C=r^2 I$.
+
+Thus at every embedding the two eigenvalues of $X^*X$ are
+\[
+  \alpha=r^2 M^2/A \quad(d\text{ times}),\qquad
+  \beta=r^2 e^{2t}/n_0\quad(n_0\text{ times}).
+\]
+Here $\alpha>1$ and
+$\beta\le e^{-7\zeta h/8}<1$, since $2\log r\le\zeta h/8$.
+To compare embeddings, divide the minor by one of its entries $z$
+to obtain $R=X/z$. All entries of $R$ have modulus one at all
+embeddings. Thus entrywise complex conjugation on $R$ is
+entrywise inversion and commutes with every embedding. It follows
+that the characteristic polynomial of $R^*R$ is fixed by all
+automorphisms of a normal closure, since at every embedding its roots
+are $\alpha/M^2$ and $\beta/M^2$ with the same multiplicities.
+Since $d\ne n_0$, the distinct roots cannot be exchanged by these
+automorphisms. In particular $\beta/M^2\in\mathbb Q$.
+
+Now $\beta$ is a nonzero algebraic integer, being an eigenvalue of
+the matrix $X^*X$ with algebraic integer entries. Yet
+$\beta=(\beta/M^2)z\overline z$, and every conjugate of $z$ and of
+$\overline z$ has modulus $M$. Every conjugate of $\beta$ therefore
+has modulus $\beta<1$, contradicting integrality of its nonzero norm.
+\end{proof}
+
+The correction in Proposition~\ref{ent:overlap} tends to zero even
+in absolute value along the examples below, because $d\le r$
+and $\log r\le\zeta h/16$. The distinction is relevant to any
+claim of exact equality at a finite height. The normalization by
+an entry is important here. For an arbitrary number field the
+matrix $X^*X$ itself need not commute with the action on embeddings.
+
+\section{A sequence on a finite projective line}
+
+Let $q$ be an odd prime power and $k=q+1$. Put
+$\xi=\exp(\pi\mathrm i/k)$ and $\omega=\xi^2$.
+Choose a primitive element $\gamma\in\mathbb F_{q^2}^{\times}$ and a
+nonzero $\tau$ of trace zero over $\mathbb F_q$. Let $\chi$ be the
+quadratic character on $\mathbb F_q$ with $\chi(0)=0$. Write
+\[
+   v_j=\chi(\operatorname{Tr}(\tau\gamma^j))\,\xi^{-j}.
+\]
+
+\begin{lem}\label{ent:seq}
+The sequence has period $k$, vanishes at $0\bmod k$ and has
+absolute value one elsewhere. Under every embedding of $\mathbb Q(\xi)$,
+\[
+  \left|\sum_{j=0}^{k-1} v_j\omega^{u j}\right|=\sqrt{k-1}
+             \qquad(u\in\mathbb Z).
+\]
+\end{lem}
+
+\begin{proof}
+The element $\gamma^k$ generates $\mathbb F_q^\times$, so its character
+value and $\xi^{-k}$ are both $-1$. The form
+$\ell(x)=\operatorname{Tr}(\tau x)$ is nonzero and its kernel
+is exactly $\mathbb F_q$. Thus $\ell(\gamma^j)=0$ exactly when $k\mid j$.
+For $k\nmid h$ the two forms $\ell(x),\ell(\gamma^h x)$ have
+different kernels, and their ratio defines a bijection of projective
+lines. Consequently
+\[
+  \sum_{j=0}^{k-1}v_{j+h}\overline{v_j}
+   =\xi^{-h}\!\!\sum_{[x]\in\mathbb P^1(\mathbb F_q),\,\ell(x)\ne0}
+       \chi\!\left(\frac{\ell(\gamma^h x)}{\ell(x)}\right)
+   =\xi^{-h}\sum_{a\in\mathbb F_q}\chi(a)=0 .
+\]
+At $h=0$ the sum is $k-1$. Expand the squared Fourier modulus.
+The same proof works with any conjugates of $\xi,\omega$.
+\end{proof}
+
+\section{Integral examples at every integer ratio}
+
+Call a unitary matrix of size $m$ \emph{flat} when its entries all
+have modulus $m^{-1/2}$. The following three conditions on $q=k-1$
+unitaries $U_j$ of order $d=t^2$ suffice for the construction.
+Work over a number field containing the entries and a primitive
+$k$-th root $\omega$. Require the same properties at every embedding.
+\begin{enumerate}
+\item[(i)] $t U_j$ has algebraic integer entries.
+\item[(ii)] $U_1\cdots U_q$ is flat.
+\item[(iii)] Every entry of $\sum_{j=1}^q \omega^{uj} U_j^*$ has
+  modulus $\sqrt q/t$ for all $u\in\mathbb Z$.
+\end{enumerate}
+For odd prime powers $q$ and $t$ a power of two, take the normalized
+Walsh matrix $W$ of order $t^2$ and $U_j=W/v_j$ from
+Lemma~\ref{ent:seq}. Indeed, $W^2=I$, $q$ is odd, and
+$U_j^*=v_jW$. Here the field $\mathbb Q(\xi)$ suffices.
+
+\begin{lem}\label{ent:support}
+For every integer $q\ge2$ and every multiple $t=qs$ with $s\ge1$,
+such matrices exist.
+\end{lem}
+
+\begin{proof}
+Write $F_m=(\exp(2\pi\mathrm i xy/m)/\sqrt m)_{x,y\in\mathbb Z/m}$.
+Any positive number $L$ of flat Fourier-type factors of order $m$
+can have flat product, even with arbitrary fixed translations
+$x\mapsto x+c$ between them. For odd $L$ use only $F_m$.
+For even $L$ insert a diagonal chirp
+\[
+  D_{xx}=\exp(\pi\mathrm i\alpha x^2/m),\qquad
+  \alpha=1\ \text{if }m\text{ is even},\quad
+  \alpha=2\ \text{otherwise},
+\]
+between the first two factors, absorbing it into a neighboring one.
+The chirp is periodic and its periodic autocorrelations off zero
+vanish by summing $\exp(2\pi\mathrm i\alpha hx/m)$ over $x$. Hence
+$F_mD F_m$ is flat. Since $F_m^2$ is reversal, the assertion
+without translations follows. Translations commute through $F_m$
+as diagonal characters and conversely. They commute through $D$
+up to diagonal characters and scalar phases, so their presence
+does not affect flatness. This argument works at every embedding,
+since the Fourier roots remain primitive and $\sqrt m$ changes
+at most by sign.
+
+On the factors of dimensions $q,q,s^2$, put
+\[
+  U_j(e_x\otimes e_y\otimes w)=
+     e_{y+j}\otimes B_j e_x\otimes G_j w ,
+\]
+where $B_j,G_j$ have orders $q,s^2$ respectively and are chosen
+as above. In the product the two $q$-dimensional factors alternate
+between translation and Fourier steps. Each meets a positive
+number of Fourier steps, and the two lists of $B_j$ are disjoint.
+Choose these two lists and the list of $G_j$ independently to make
+all three products flat. A final swap of factors preserves flatness.
+Each nonzero entry of $U_j$ is a root of unity divided by $s\sqrt q$.
+Thus $tU_j$ has integral entries, and the supports partition the
+matrix since the first output index determines $j$ from the second
+input index. Consequently each entry in (iii) has precisely one
+summand, of modulus $1/(s\sqrt q)=\sqrt q/t$. Adjoining the displayed
+roots of unity and square roots to $\mathbb Q$ suffices.
+\end{proof}
+
+\begin{theorem}\label{ent:lower}
+For every $k\ge23$ and every $t\ge2$ as above, put $d=t^2$
+and $N=kd$. There exist $N$-by-$N$ matrices satisfying
+Theorem~\ref{ent:upper} with $r=N$, all finite approximants zero, and
+\begin{equation}\label{ent:eq3}
+0\le d(10+\zeta/2)h+\tfrac12\mathcal E(N,d)-\tfrac{15}{32}N\zeta h
+      < \frac{2}{\sqrt{k-1}\,k^5t^{12}}.
+\end{equation}
+In each example $k>(16/15)(1+20/\zeta)$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+ Q_0=\sqrt{k-1}\, k^7 t^{15},\qquad
+ Q=kt\big(\lceil Q_0/(kt)\rceil+1\big),\qquad
+ A_j=Q U_j\quad(1\le j<k).
+\]
+Set $C_0=I$, $C_j=A_1\cdots A_j$. For $0\le i,j<k$ define
+$Y^0_{ij}=C_i^{-1} C_j$ and take $X^0$ equal to $Y^0$ on and
+above the block diagonal and zero below. The matrix $Y^0$ factors
+through a $d$-space and has an identity block, so has rank $d$.
+The block triangular $X^0$ has determinant one.
+
+Let $P=(\omega^{ij})_{0\le i,j<k}$ and conjugate both matrices
+by $P\otimes I_d$, obtaining $X,Y$. Since $Q/t$ is a multiple
+of $k$, (i) shows that each entry of $X^0-I$ is $k$ times an
+algebraic integer. As $P^{-1}=\overline P^{\,t}/k$, every entry
+of $X$ and of each conjugate is an algebraic integer. No denominator condition is imposed
+on $Y$, which we only use at infinity.
+
+At every embedding the corner block of $X^0$ at $(0,k-1)$
+contributes absolute value $Q^{k-1}/(kt)$ to every entry of $X$,
+by (ii). Each shorter diagonal of length difference $j$
+contributes at most $Q^j$. Hence
+\[
+ \|X\|_\infty\le M:=\frac{Q^{k-1}}{kt}+2Q^{k-2}.
+\]
+The first lower diagonal of $Y^0-X^0$ consists of
+$U_j^*/Q$ at $(j,j-1)$. After conjugation the block at $(a,b)$
+from this diagonal alone is
+\[
+  \frac{\omega^b}{kQ}\sum_{j=1}^{k-1}U_j^*\omega^{(a-b)j}.
+\]
+The remaining diagonals contribute at most $\sum_{j\ge2} Q^{-j}$.
+By (iii),
+\[
+  \|X-Y\|_\infty\le \frac{\sqrt{k-1}}{ktQ}+\frac2{Q^2}
+                      \le N^{-8}.
+\]
+Indeed $Q-Q_0\ge kt$ and $2N^8/Q\le 2kt/\sqrt{k-1}\le kt$.
+
+Use $h=(\log M)/10$, $\zeta h=16\log N$.
+At every infinite place take $Y_v=Y$, $g_v=-8\log N$.
+At every finite place take $Y_v=0$, $g_v=0$. Thus the mean saving
+and the dimension constraint hold with equality.
+Put $E_k=k\log k-(k-1)\log(k-1)$. Direct substitution gives
+\[
+  \log M_0:=\log\frac{Q_0^{k-1}}{kt}
+       =\frac{15k-16}{2}\log N-\frac12 E_k .
+\]
+In particular $E_k\le1+\log k$ and $k\ge23$ give $M\ge N^{160}$,
+so $0<\zeta\le1$.
+
+The slack in \eqref{ent:eq1} is exactly $d\log(M/M_0)$. Using
+$Q-Q_0<2kt$ and $\log(1+x)\le x$ for $x\ge0$ bounds it by
+\[
+   d\left((k-1)\frac{2kt}{Q_0}+\frac{2kt}{Q}\right)
+   \le \frac{2}{\sqrt{k-1}\,k^5 t^{12}} .
+\]
+This is smaller than $d E_k/2$, so dropping the entropy term
+fails. Equivalently $\log M<((15k-16)/2)\log N$, which gives
+the asserted strict inequality for the finite quotient.
+\end{proof}
+
+For each fixed $k$ the saving fractions tend to $320/(15k-16)$
+as $t\to\infty$. The examples show sharpness to vanishing
+\emph{absolute} error in the logarithmic determinant balance.
+They do not give equality at fixed finite dimension, or an example
+for every prescribed fixed saving fraction.
+
+\section*{A matrix of order 96}
+Take $q=23$, $k=24$, $t=2$. In $\mathbb F_{23}[w]/(w^2-5)$ take
+$\tau=w$ and $\gamma=1+w$. Then $Q=720763100725056$.
+The phases $v_j=\xi^{b_j}$ for $1\le j\le23$ are given by
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ j &1&2&3&4&5&6&7&8&9&10&11&12\\
+ b_j&23&22&21&20&43&18&17&40&39&14&37&12\\ \midrule
+ j&13&14&15&16&17&18&19&20&21&22&23\\
+ b_j&11&10&9&32&31&6&5&4&27&2&25
+\end{array}
+\]
+The rank quotient is $24$ and the leading expression evaluated at
+this finite $\zeta$ is approximately $23.93928$. The slack in \eqref{ent:eq1}
+is less than $9\cdot10^{-12}$.
+
+\section{Rational ratios with vanishing absolute error}
+
+\begin{theorem}\label{ent:frac}
+Let $b/a>112/5$ be in lowest terms with $a\ge2$.
+There are examples of Theorem~\ref{ent:upper} with $r=N\to\infty$,
+$d=aN/b$, and all finite approximants zero, for which
+\begin{equation}\label{ent:eq4}
+0\le d(10+\zeta/2)h+\tfrac12\mathcal E(N,d)-\tfrac{15}{32}N\zeta h
+      =O_{a,b}(N^{-3/8}).
+\end{equation}
+The finite ratio strictly exceeds $(16/15)(1+20/\zeta)$
+for sufficiently large $N$.
+\end{theorem}
+
+Write $c=b-a$, $s=\lceil a/4\rceil$ and
+$c=ma+\lambda$ with $a<\lambda<2a$. Thus $m\ge20$.
+The construction balances two different leading degrees, $a$ and
+$c$, in a polynomial matrix and its inverse. Crucially, every
+nonconstant entry used to build the matrix starts in degree at least
+$s$, and every lower-order term stays at least $s$ degrees below
+its leading scale. This lets us clear denominators while keeping a
+small absolute error even for large $a$.
+
+\begin{lem}\label{ent:pencil}
+There is a matrix $Z$ of size $b$ over $\mathbb Z[T]$ with determinant
+one, whose constant term $P$ is a signed permutation with one cycle.
+Let $U$ project onto the first $c$ coordinates and $L=I-U$.
+For $|T|$ sufficiently large there is a matrix $E_0$ with
+$\operatorname{rank}(Z^{-1}-E_0)=a$ and
+\[
+   Z^{-1}=T^c L+O(|T|^{c-s}),\qquad
+   E_0=T^{-a}U+O(|T|^{-a-s}).
+\]
+No entry of $Z$ or $Z^{-1}$ has a term of degree $1,\ldots,s-1$.
+\end{lem}
+
+\begin{proof}
+Use linear systems over $\mathbb Q(T)$ of the form
+$Wx=B u$, $v=Cx+D u$, where $u,v$ have size $a$. Their
+input-output matrix is $C W^{-1}B+D$. Connect systems in series
+by using the output of one as the next input. The combined $W$ is
+block lower triangular, and the input-output matrices multiply.
+
+The main system has $\lambda$ internal coordinates. Let
+$W=T^a I-J$, where $J$ shifts a basis vector one step forward
+and kills the last one. Write $S$ for the same shift of size $a$.
+
+For $1\le i,j\le a$ put
+\[
+\begin{aligned}
+ p_i&=\lambda-\lfloor(i-1)\lambda/a\rfloor,&
+ \delta_i&=(i-1)\lambda\bmod a,\\
+ q_j&=1+\lfloor(a-j)\lambda/a\rfloor,&
+ \eta_j&=(a-j)\lambda\bmod a.
+\end{aligned}
+\]
+Initially take $B$ with column $j$ equal to $T^{\eta_j}e_{q_j}$,
+$C$ with row $i$ equal to $T^{\delta_i}e_{p_i}^t$, and $D=-S$.
+Then for $p_i\ge q_j$,
+\[
+  (CW^{-1}B)_{ij}
+  =T^{\delta_i+\eta_j-a(p_i-q_j+1)}
+  =T^{-(j-i+1)\lambda}.
+\]
+The entry is zero if $p_i<q_j$. The first case holds precisely
+for $i\le j+1$. Indeed the exponent identity forces $p_i\ge q_j$
+for $i\le j$, and for $i=j+1$ one has $\delta_i+\eta_j=a$ by
+coprimality. For $i\ge j+2$ the required exponent would exceed
+the maximum $a-2$. Thus $D$ cancels the first subdiagonal and the
+input-output matrix becomes
+\[
+  M_{ij}=\begin{cases}
+  T^{-(j-i+1)\lambda}, & i\le j,\\
+  0, & i>j.
+  \end{cases}
+  \qquad M^{-1}=T^\lambda I-S^t.
+\]
+
+We now move the nonzero exponents into $[s,a-s]$.
+For $0\le x<a$ define $\epsilon(x)=-s$ if $0<x<s$,
+$\epsilon(x)=s$ if $x>a-s$, and zero otherwise. Then
+$x-\epsilon(x)$ is either zero at $x=0$ or in $[s,a-s]$, since
+$3s\le a+1$. Replace all $\delta_i,\eta_j$ by these adjusted values.
+Let $D_1,D_2$ be diagonal with respective entries
+$T^{\epsilon(\eta_j)}$ and $T^{\epsilon(\delta_i)}$.
+Since $\epsilon(\eta_j)=-\epsilon(\delta_{j+1})$ for $j<a$,
+the new input-output matrix is $D_2^{-1} M D_1^{-1}$, with the
+direct term $-S$ unchanged.
+
+Each of $T^{-a}D_1,T^{-a}D_2$ can be realized using $a$ internal
+coordinates. Pair opposite nonzero exponents arbitrarily in $D_1$,
+using the same pairs shifted by one in $D_2$. Such pairs exist because
+each residue occurs exactly once. For a pair in the order $s,-s$,
+write $z=T^s$ and use
+\[
+ \begin{pmatrix}z&1\\-1&0\end{pmatrix}
+ \begin{pmatrix}T^a&T^{a-s}\\0&T^a\end{pmatrix}^{-1}
+ \begin{pmatrix}1&0\\z&1\end{pmatrix}
+ =T^{-a}\begin{pmatrix}z&0\\0&1/z\end{pmatrix}.
+\]
+Use the scalar system $W=T^a,B=C=1,D=0$ on unpaired coordinates.
+
+Connect the following systems in order, specified by their
+input-output matrices.
+\[
+  T^{-a}D_1,\quad T^{-a} I,\quad D_2^{-1} M D_1^{-1},
+  \quad T^{-a} I,\quad T^{-a}D_2,
+  \quad \underbrace{T^{-a} I,\ \ldots,\ T^{-a} I}_{m-4}.
+\]
+Each $T^{-a}I$ uses $a$ scalar systems. Denote the combined system
+by $W_*,B_*,C_*,D_*=0$. It has $ma+\lambda=c$ internal coordinates,
+and
+\[
+  H=C_* W_*^{-1} B_* =T^{-ma} M,\qquad
+  H^{-1}=T^c I-T^{ma}S^t .
+\]
+Set
+\[
+  Z=\begin{pmatrix}W_*&-B_*\\ C_*&0\end{pmatrix},\qquad
+  E_0=\begin{pmatrix}W_*^{-1}&0\\ 0&0\end{pmatrix}.
+\]
+The determinant of $W_*$ is $T^{ac}$ by its diagonal blocks,
+so $\det Z=\det W_*\det H=1$. The two scalar-system layers
+beside the main system ensure no two positive-degree coupling
+coefficients multiply when writing the combined system. In fact
+only the direct term $-S$ skips a layer, between two constant
+couplings. Thus $Z-T^a U$ contains only terms of degree zero or
+in $[s,a-s]$. The adjugate formula proves polynomiality of $Z^{-1}$
+and the gap at degree zero. From $W_*^{-1}=T^{-a}I+O(|T|^{-a-s})$
+we get $W_*^{-1}B_*,C_*W_*^{-1}=O(|T|^{-s})$. Block inversion gives
+\[
+ Z^{-1}-E_0=
+ \begin{pmatrix}W_*^{-1}B_*\\ I\end{pmatrix}
+ H^{-1}
+ \begin{pmatrix}-C_*W_*^{-1}& I\end{pmatrix}.
+\]
+This proves the rank and leading-term assertions.
+
+At $T=0$ each ordinary layer passes the coordinate straight
+through, up to sign. A paired layer swaps its paired coordinates.
+In the main layer the only surviving input into the chain is
+from coordinate $a$, entering its first node, and the only
+surviving output is from its last node to coordinate $1$.
+The other coordinates go from $j$ to $j+1$ by $-S$.
+The two paired layers perform the same swaps with indices shifted
+by one, so their permutations cancel through this shift. Thus, ignoring signs, each input goes to the next cyclic
+output and every internal coordinate lies on one such path.
+This proves the assertion about $P$.
+\end{proof}
+
+\section*{Spreading both leading coefficients}
+
+Let $B=5^u$ for positive integers $u$, $t=B^s$, $D=ac t^2$
+and $N=bD$. Write $\pi$ for the cycle underlying $P$.
+Replace each scalar by a block of order $D$ by tensoring with $I_D$.
+Conjugate first by a block diagonal unitary with blocks $J_i$,
+then by the normalized Fourier matrix of order $b$ on the block
+indices. Write $\mathcal C$ for this operation. We arrange that
+\begin{equation}\label{ent:eq5}
+|\mathcal C(P L)_{xy}|=\gamma_a,\quad
+  |\mathcal C(P U)_{xy}|=\gamma_c,\qquad
+  \gamma_j=\frac{\sqrt j}{b\sqrt D}.
+\end{equation}
+As before, all claims about moduli hold at every embedding.
+
+First work on the factor of order $ac$. Prescribe the successive
+transitions $J_{\pi(i)} J_i^*$ on this factor as follows, writing
+$S_m$ for cyclic translation by one on $m$ letters:
+\[
+  \begin{array}{ll}
+   i\in U:& S_c^j\otimes A_j \quad(0\le j<c),\\
+   i\in L:& B_j\otimes S_a^j \quad(0\le j<a).
+  \end{array}
+\]
+Use each $j$ once per list. Here the $A_j,B_j$ are flat unitaries
+of orders $a,c$. Choose them so that all transitions around the
+cycle multiply to the identity. In each factor the translations
+can be absorbed into adjacent flat matrices. It therefore suffices
+to realize the identity as the product of any number $m\ge2$ of
+flat matrices. For even $m$ use Fourier inverse pairs. For odd
+$m$ use one triple $F,DF,(FDF)^*$ with $F$ Fourier and $D$
+the chirp in Lemma~\ref{ent:support}, and pair the remaining factors.
+Hence the transitions determine consistent labels around the cycle.
+Within each list their supports partition the $ac$-by-$ac$ matrix.
+
+For the factor of order $t^2$, properly color the cycle with
+three colors $z=0,1,2$ and take the labels
+\[
+ V_z=\left(F_5\operatorname{diag}
+     (\exp(2\pi\mathrm i z x^2/5))_{x\in\mathbb Z/5}\right)^{\otimes 2su}.
+\]
+For $z\ne z'$ each entry of $V_z V_{z'}^*$ is a root of unity
+divided by $t$. Indeed, complete the square in the Fourier sum.
+The remaining Gauss sum has squared modulus $5$ by the
+autocorrelation calculation in Lemma~\ref{ent:support}, and is real
+since $-1=2^2\bmod5$. This also verifies the claim under conjugation.
+
+Take $J_i$ to be the tensor product of the two constructions.
+For $P U$, each final entry in a Fourier block receives precisely
+one nonzero contribution from the $c$ transitions, of modulus
+$1/(b\sqrt a t)=\gamma_c$. Similarly for $P L$ the modulus is
+$1/(b\sqrt c t)=\gamma_a$. This proves \eqref{ent:eq5}. Moreover there is
+an integer $C_0$ independent of $B$ such that $C_0 t J_iJ_j^*$
+has algebraic integer entries for all $i,j$, since the first
+factor has finitely many fixed entries and the second uses at
+most the denominator $t$.
+
+\begin{proof}[Proof of Theorem~\ref{ent:frac}]
+Set $X=\mathcal C(P Z^{-1})$ and $Y=X-\mathcal C(P E_0)$.
+By Lemma~\ref{ent:pencil} and \eqref{ent:eq5}, for large $|T|$ we have
+\[
+ \|X\|\le\gamma_a|T|^c(1+C_1t/|T|^s),\qquad
+ \|X-Y\|\le\gamma_c|T|^{-a}(1+C_1t/|T|^s).
+\]
+Indeed the error terms before tensoring have fixed matrix size.
+Tensoring by the identity and unitary conjugation preserve their
+operator norm, and $\gamma_a,\gamma_c\asymp1/t$.
+Choose positive algebraic $T$ by
+\[
+ T_0^a=\gamma_c N^8,\qquad
+ R=bC_0 B,\qquad
+ T=R\sqrt[a]{\left\lceil(T_0/R)^a(1+C_1 t/T_0^s)\right\rceil}.
+\]
+All conjugates of $T$ have the same modulus. Since
+$T_0\asymp t^{15/a}$ and $a/4\le s\le a/2$,
+$(R/T_0)^a=O(t^{-11})$ and $T/T_0=1+O(t/T_0^s)$.
+The constant term of $P Z^{-1}$ is $I$, and every other term
+has degree at least $s$. Thus the factor $R^s$ clears both
+$C_0t$ and the Fourier denominator $b$ in their product. Since
+$T/R$ is an algebraic integer, every entry of $X$ and of each
+conjugate is integral.
+
+Set $M=\gamma_a T^c(1+C_1t/T^s)$, $h=(\log M)/10$,
+$\zeta h=16\log N$, and use the same local choices as in
+Theorem~\ref{ent:lower}. In particular $\|X-Y\|\le N^{-8}$.
+With $M_0=\gamma_a T_0^c$, substitution gives
+\[
+  a\log M_0=(15b/2-8a)\log N-
+             (b\log b-a\log a-c\log c)/2.
+\]
+Thus $b/a>112/5$ ensures $\zeta\le1$ for large $N$.
+The entropy slack is
+$d\log(M/M_0)=O(t^3/T_0^s)=O(t^{-3/4})$, as claimed.
+Since $\mathcal E(N,d)$ is a positive constant times $N$, the strict
+comparison follows.
+\end{proof}
+
+\section{Scope and verification}
+The result covers every admissible limiting ratio strictly above
+$112/5$ that is rational. Indeed the examples in
+Theorems~\ref{ent:lower} and~\ref{ent:frac} satisfy
+\[
+  \zeta\ \longrightarrow\ \frac{320}{15(r/d)-16}.
+\]
+The right side equals one at the boundary $r/d=112/5$.
+For this exact ratio the condition $\zeta\le1$ alone leaves
+slack at least $\mathcal E(r,d)/2$, so the strict inequality in the
+construction is necessary. For arbitrary $\zeta_0\in(0,1]$ one
+can choose rational ratios above $112/5$ tending to
+$(16/15)(1+20/\zeta_0)$ and then take sufficiently large examples
+for each. This gives $\zeta\to\zeta_0$ and absolute entropy slack
+tending to zero.
+
+The examples permit the field and the saving fraction to vary.
+They do not give sharpness for every prescribed fixed field,
+saving fraction or finite dimension. The determinant argument
+concerns one matrix flattening and does not provide the simultaneous
+tensor price used in the full number-theoretic proof.
+
+\paragraph{Verification.}
+{\raggedright
+The upper bound is formalized over number fields in Lean~4.34.1
+in namespace \texttt{ABCHeight.Ratio} via
+\texttt{Menu.entropy\_balance},
+\texttt{Menu.rank\_bound} and \texttt{limiting\_le}.
+The corrected estimate follows in weak form from
+\texttt{Menu.overlap\_balance}. The theorem \texttt{Menu.strict\_entropy}
+proves strictness of \eqref{ent:eq1}. All twelve Lean modules compile with
+warnings as errors and pass kernel replay. The nonattainment
+of the corrected bound and both lower constructions are written proofs.
+The companion script \texttt{conference\_check.py} verifies the
+autocorrelations and Fourier energies by integer arithmetic at
+all conjugates for six prime fields, and checks the parameter
+inequalities for thirty examples. The script \texttt{tapped\_check.py}
+checks the signed cycle, degree gaps and exact input-output matrices
+at $T=2,-3$ for 73 reduced ratios. These finite checks complement
+the written proofs. The upstream dependency is
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC}{OpenAI/math \texttt{0a7d702}}.\par}
+
+\section{Holding the field and the saving fraction fixed}\label{cyc:main}
+
+Sharpness can refer to several different questions. One can ask for
+the best limit of the rank quotient with a prescribed saving fraction,
+or for the loss in a determinant inequality at a given finite size.
+In the first problem even the field \(\Q\) suffices for every fixed
+saving fraction. We give an elementary construction, then turn to
+the second question.
+
+\begin{theorem}\label{cyc:sharp}
+Fix \(0<\zeta\le1\) and put
+\[
+            K(\zeta)=\frac{16}{15}\left(1+\frac{20}{\zeta}\right).
+\]
+In the setting of Theorem~\ref{ent:upper}, take the field \(\Q\).
+There is a sequence with \(h\to\infty\) for which \(r/d\to K(\zeta)\)
+at this same \(\zeta\). The matrices \(X\) are square and integral of
+determinant one, and all finite-place approximations can be zero.
+Consequently this is the exact limiting supremum over \(\Q\).
+\end{theorem}
+
+\subsection{Choosing the rank by binary expansion}
+
+Let \(b=2^m\) and \(1\le a\le b/2\). Form the polynomial
+\[
+ W(Z)=\prod_{\substack{0\le i<m\\\text{bit }i\text{ of }b-a\text{ equals }1}}
+                   (1+Z^{2^i}) .
+\]
+Write \(w_j\) for its coefficients in positions \(0,\ldots,b-1\)
+extended periodically with period \(b\). Uniqueness of binary
+expansions gives coefficients in \(\{0,1\}\), with
+\[
+ w_0=w_{b-a}=1,\qquad
+ w_{-1}=\cdots=w_{-(a-1)}=0 .
+\]
+For \(a=1\) the string of zeros is empty. Furthermore \(W\) divides
+\(Z^b-1\) by successive differences of squares.
+The circulant \((w_{j-i})_{0\le i,j<b}\) has rank exactly \(a\).
+Indeed, its transpose represents multiplication by \(W\) in
+\(\Q[Z]/(Z^b-1)\) in the monomial basis. On \(\Q[Z]\) the kernel
+of multiplication followed by reduction is the ideal generated by
+\((Z^b-1)/W\). The image therefore has dimension \(a\).
+
+\subsection{Distributing entries among rational bases}
+
+Take \(t=2^u\ge b\). We first need \(b\) real orthogonal matrices
+of size \(t^2\), with rational entries, such that the change between
+any two different bases has all entries of modulus \(1/t\).
+Use the field \(\F_t\) and its nontrivial additive character
+\(\chi(z)=(-1)^{\operatorname{Tr}_{\F_t/\F_2}(z)}\). Define
+\[
+  H_{(x,y),(p,q)}=t^{-1}\chi(px+qy),\qquad
+  (D_z)_{(x,y),(x,y)}=\chi(zxy),
+\]
+with \(D_z\) diagonal. Use \(I\) and the matrices \(D_z H\)
+for distinct \(z\). Character orthogonality gives \(H^{\mathsf T}H=I\). For two distinct parameters the relevant entries are
+\[
+ \frac{1}{t^2}\sum_{x,y\in\F_t}\chi(\lambda xy+P x+Q y),
+              \qquad \lambda\ne0 .
+\]
+Summing first over \(y\) leaves only \(x=-Q/\lambda\). This gives
+the stated magnitude and proves the assertion.
+
+Set \(d_0=t^{2a}\). Construct \(O_0,\ldots,O_{b-1}\) as tensor
+products of \(a\) of these matrices. Start with the identity in
+every factor. At step \(j\) use a fresh matrix in factor
+\(1+((j-1)\bmod a)\), leaving all the other factors unchanged.
+Between steps \(i,j\) exactly \(\min(|j-i|,a)\) factors have changed.
+Consequently
+\begin{equation}\label{cyc:entries}
+ O_i^{\mathsf T} O_j\ \text{has entries in}\
+   \big\{0,\ \pm t^{-\min(|j-i|,a)}\big\}.
+\end{equation}
+There is a nonzero entry in every row.
+
+\subsection{Truncating the lower triangle}
+
+Put \(q=t^{15} b^8\). The following formulas specify \(d_0\)-square
+blocks of two rational matrices of order \(r=bd_0\).
+\[
+ Y_{ij}=w_{j-i}\,q^{j-i}O_i^{\mathsf T}O_j,\qquad
+ X_{ij}=\begin{cases}Y_{ij}&j\ge i,\\0&j<i.\end{cases}
+\]
+Equation~\eqref{cyc:entries} shows integrality of \(X\) since
+\(t\mid q\), and the diagonal blocks are identities. Invertible
+row and column operations on the block factors take \(Y\) to the
+circulant tensored with \(I_{d_0}\). Hence \(d=\operatorname{rank}Y
+=a d_0\).
+
+The farthest nonzero upper diagonal has offset \(b-a\).
+Below the diagonal the first nonzero offset in absolute value is
+\(a\). As \(q>t\), the two maxima are therefore
+\[
+  \log\|X\|_{\max}=(b-a)\log q-a\log t,\qquad
+  \log\|X-Y\|_{\max}=-a(\log q+\log t).
+\]
+Choose \(Y\) at infinity, zero at the finite places, and take
+\(h=2a(\log q+\log t)/\zeta\). The error bound has the required
+mean. Also
+\[
+ \log(r^2)=2\log b+4a\log t
+ \le 2a\log b+4a\log t=\zeta h/8 .
+\]
+The remaining size condition \(\log\|X\|_{\max}\le10h\) is equivalent to
+\[
+        \frac ba\le\left(1+\frac{20}{\zeta}\right)
+              \left(1+\frac{\log t}{\log q}\right).
+\]
+For \(b\) fixed, the right side tends to \(K(\zeta)\) as \(u\)
+tends to infinity.
+
+\begin{proof}[Conclusion of Theorem~\ref{cyc:sharp}]
+For each sufficiently large \(m\) take
+\(a=\lfloor 2^m/K(\zeta)\rfloor+1\). This gives \(b/a<K(\zeta)\)
+and the ratios converge to \(K(\zeta)\). For each such \(m\)
+choose \(u\) large enough for the size condition and \(h\ge m\).
+This gives the lower construction. Equation~\eqref{ent:eq2}
+bounds the limiting supremum from above.
+\end{proof}
+
+\subsection{An integral example with a strict finite excess}
+
+Here is a second rational construction. It provides a small example
+where the entropy term cannot be dropped. Its leading inverse
+contributions have disjoint supports. The next section gives an
+example with the least possible numerator in the rank quotient.
+
+Take \(k=24,\ N=k^2,\ Q=k^{15}+2k\) and a real Hadamard matrix
+\(P\) of order \(k\). The construction from quadratic residues
+modulo \(23\) appears in Corollary~\ref{sch:finite}.
+Let \(S\) be cyclic translation on \(k\) positions. Let \(J\)
+be translation by \(k/2\), with one sign positive and the other
+negative on each transposed pair. Thus \(J^2=-I\).
+For \(A_1,\ldots,A_{22}\) use \(QS^j\) in order for
+\(1\le j<k,\ j\ne12\). Put
+\[
+  A_{23}=\frac Q2(I+J),\qquad C_0=I,\quad C_i=A_1\cdots A_i .
+\]
+Then \(Q A_i^{-1}\) consists of the inverse shifts for \(i\le22\)
+and \(I-J\) for the final index. The supports of these 23 matrices
+partition the \(k^2\) entry positions. All their nonzero entries
+are signs.
+
+Define \(Y^0_{ij}=C_i^{-1}C_j\) on indices \(0\le i,j<24\).
+Keep the diagonal and upper blocks to form \(X^0\).
+Conjugate both by \(P\otimes I_k\) to produce \(Y,X\).
+The inverse conjugating matrix is \(P^{\mathsf T}\otimes I_k/k\).
+Every arrow \(A_i\) is a multiple of \(k\) over the integers.
+Therefore \(X\) is integral, with determinant one by triangularity
+before conjugation. Factoring \(Y^0\) through \(k\) coordinates
+and using its identity blocks gives rank \(k\).
+
+After conjugation the first omitted diagonal contributes exactly
+\(1/(kQ)\) in absolute value at every position, by disjointness.
+On an omitted diagonal at distance \(l\ge2\) each inverse product
+has entries of modulus at most \(Q^{-l}\), since the exceptional
+factor occurs at most once. The \(1/k\) in the conjugation
+compensates for at most \(k\) terms per diagonal. Hence
+\[
+  \|X-Y\|_{\max}\le\frac{1}{24Q}+\frac{1}{Q(Q-1)}<N^{-8}.
+\]
+In the forward direction the farthest block has nonzero entries
+of modulus \(Q^{23}/2\) before conjugation. Each of the remaining
+diagonals at distance \(l\le22\) contributes at most \(Q^l\)
+per entry after conjugation. Thus
+\[
+  \|X\|_{\max}\le\frac{Q^{23}}{48}+\frac{Q^{23}}{Q-1}
+       <\frac35 N^{172}<N^{172-1/16}.
+\]
+All three strict inequalities are rational comparisons, the last
+after taking sixteenth powers.
+Use \(\zeta=2560/2751,\ h=16\log N/\zeta\). Now \(10h\) equals
+\((172-1/16)\log N\). With the same choice at finite places this
+is admissible and
+\[
+                 \frac{N}{k}-K(\zeta)=\frac{1}{120}.
+\]
+
+\paragraph{Scope of the checks.}
+In namespace \file{ABCHeight.Cyclic} the formal lemmas
+\file{factor_rank}, \file{all_ranks} and \file{sharp_scalars}
+prove the rank formula in the quotient ring, the existence of
+the binary polynomials and the choices of parameters.
+The finite scalar estimates are verified in \file{FiniteScale.lean}.
+The matrix constructions and the passage to the real bases are
+written arguments. The script \file{finite_576.py} checks all
+\(331{,}776\) entries by integer arithmetic.
+
+
+\section{A rational example in the least possible dimension}\label{sch:main}
+
+Consider an integral $n$-by-$n$ matrix $X$ of full rank and a
+rational matrix $Y$ of rank at most one. For matrix size we use the
+largest absolute entry, denoted by $\|\cdot\|_{\max}$. Put
+\[
+ e=n^{-8},\qquad M=\|X\|_{\max},\qquad
+ M_0=\frac{n^{8n-9}}{(n+1)^{(n-1)/2}} .
+\]
+We seek small $M$ subject to $\|X-Y\|_{\max}\le e$. The optimization
+concerns an approximation at infinity only. At every finite place we
+will take the approximant zero.
+
+\begin{theorem}\label{sch:bounds}
+For every odd $n\ge23$, every such pair satisfies
+\[
+       M\ge M_0\big(1-n^{-15n/2}\big)-e.
+\]
+If there is a real Hadamard matrix of order $n+1$, one can take
+$X$ unimodular and $Y$ rational of rank one with
+\[
+       M\le M_0\exp(2n^{-5/2})<1.001M_0 .
+\]
+A real Hadamard matrix of order $l$ is a sign matrix $H$ with
+$HH^{\mathsf T}=lI$.
+\end{theorem}
+
+\begin{cor}\label{sch:finite}
+In the placewise matrix problem, the limiting expression
+$(16/15)(1+20/\zeta)$ fails as a finite upper bound over $\mathbb Q$
+already at dimension $23$. This is the least possible rank of the
+matrix being approximated.
+\end{cor}
+\begin{proof}
+For odd $n\ge23$ with the Hadamard hypothesis, take
+\[
+       \zeta=\frac{320}{15n-17},\qquad h=\frac{16\log n}{\zeta}.
+\]
+Thus $0<\zeta\le1$, $\zeta h\ge16$ and $\log(n^2)=\zeta h/8$.
+Since $(1+1/n)^{(n-1)/2}>1.001$, Theorem~\ref{sch:bounds} gives
+\[
+  M< n^{(15n-17)/2}=\exp(10h).
+\]
+Use $Y$ at infinity with error bound $\exp(-\zeta h/2)=e$ and zero
+at every finite place with error bound one. Integrality suffices at
+all those places. The sum of the log error bounds is $-\zeta h/2$.
+The rank quotient is $n$, whereas the limiting expression is
+$n-1/15$.
+
+For $n=23$ let $A_{ij}=\chi(i-j)$ with indices in $\mathbb F_{23}$,
+where $\chi$ is the quadratic character with $\chi(0)=0$.
+Let $\mathbf1$ be the column of ones and $J=\mathbf1\mathbf1^{\mathsf T}$.
+Then $A\mathbf1=0$, $A^{\mathsf T}=-A$ and
+$AA^{\mathsf T}=23I-J$. Indeed, for $a\ne0$ the sum of
+$\chi(x)\chi(x+a)$ is $-1$, by the bijection
+$x\mapsto x/(x+a)$ from the complement of $-a$ to the complement
+of $1$. Thus adjoining a first row and column of ones to $A-I$
+gives a Hadamard matrix of order $24$. Here $\zeta=40/41$ and
+$344/15<23$. Finally for $0<\zeta\le1$ the limiting expression
+is at least $112/5$. A rank quotient with a positive integer
+denominator cannot exceed $112/5$ if its numerator is at most $22$.
+\end{proof}
+
+\subsection{The coefficient of a rank-one perturbation}
+
+\begin{lem}\label{sch:border}
+For odd $n\ge3$ let $W$ be a real $n$-by-$n$ matrix, and $u,v$ real
+columns of length $n$, all entries of modulus at most one. Then
+\[
+  \left|\det\begin{pmatrix}0&v^{\mathsf T}\\u&W\end{pmatrix}\right|
+         \le n(n+1)^{(n-1)/2}.
+\]
+When a Hadamard matrix of order $n+1$ exists, replacing its top left
+entry by zero attains equality.
+\end{lem}
+\begin{proof}
+By multilinearity the maximum is attained with every free entry a
+sign. Put $l=n+1$. The first row has squared norm $n$, the other
+rows have squared norm $l$ and their inner products with the first
+row are odd. If the last $n$ rows are mutually orthogonal, projecting
+the first row off their span bounds the squared determinant by
+$l^n(n-n/l)=n^2l^{n-1}$. This gives equality for the modified
+Hadamard matrix.
+
+Otherwise project the last $n$ rows off the first. Each projected
+squared norm is at most $a=l-1/n$. If any inner product with the
+first row had modulus at least three, one squared norm is at most
+$a-8/n$. If all had modulus one, a nonorthogonal pair among the
+last $n$ rows has original inner product of modulus at least two,
+by parity. Its projected inner product has modulus at least $2-1/n$.
+Estimate the area of that pair first and bound all remaining lengths
+separately. In either case the squared determinant is at most
+\[
+       n a^n(1-l^{-2}),
+\]
+since $8/(na)\ge l^{-2}$ and $(2-1/n)^2/a^2\ge l^{-2}$.
+For $x=1/(nl)$ we have
+\[
+ \frac{n^2l^{n-1}}{n a^n}
+   =\frac{1-nx}{(1-x)^n}
+   \ge 1-\frac{\binom n2 x^2}{1-nx}
+   =1-\frac{n-1}{2n^2l}\ge1-l^{-2}.
+\]
+The intermediate bound follows from
+$(1-x)^n\le1-nx+\binom n2 x^2$. This proves the lemma.
+\end{proof}
+
+Write $X=eW+\sigma uv^{\mathsf T}$ where $\sigma=\|Y\|_{\max}\le M+e$
+and all entries of $W,u,v$ have modulus at most one. This is possible
+by normalizing the two factors of $Y$ separately. Multilinearity of
+the determinant in the rank-one term, Lemma~\ref{sch:border} and
+Hadamard's inequality give
+\[
+  1\le|\det X|
+  \le e^n n^{n/2}+(M+e)e^{n-1}n(n+1)^{(n-1)/2}.
+\]
+This proves the lower bound in Theorem~\ref{sch:bounds}.
+
+\subsection{An integral completion}
+
+\begin{lem}\label{sch:completion}
+Let $D$ be an integral $n$-by-$n$ matrix with left and right kernels
+spanned by $\mathbf1$, and $\|D\|_{\max}\le(n+1)/2$. There is an
+integral matrix $C$ with $\|C\|_{\max}\le n^2$ such that
+$\det(C+zD)$ is identically $1$ or identically $-1$.
+\end{lem}
+\begin{proof}
+Write $d_i$ for the columns of $D$. Its first $n-1$ columns are
+independent. Let $\Lambda_j$ be the integer points of the rational
+span of $d_1,\ldots,d_j$ for $0\le j<n$. For $1\le j<n$ the quotient
+$\Lambda_j/\Lambda_{j-1}$ is free of rank one. Indeed its rank is
+one and it is torsion-free since $\Lambda_{j-1}$ consists of all
+integer points in a subspace. Lift a generator to $u_j$, choosing
+the sign so that $d_j$ represents a positive multiple $a_j$ of it.
+Thus
+\[
+       u_j=a_j^{-1}d_j+\sum_{i<j}c_i d_i .
+\]
+We can take $|c_i|\le1/2$ by adding integral combinations of the
+earlier columns. This gives
+$\|u_j\|_{\max}\le n(n+1)/4$. Append $u_n=e_1$, the first coordinate
+vector. The resulting matrix $U$ is unimodular, since the first $n-1$
+columns generate all integral vectors of sum zero.
+
+Take $V$ with first column $\mathbf1$ followed in order by
+$e_1+\cdots+e_j$ for $1\le j<n$. The rows of $V^{-1}$ are
+$e_n^{\mathsf T}$ followed by $(e_j-e_{j+1})^{\mathsf T}$.
+Now $U^{-1}DV$ is strictly upper triangular, because the first
+column vanishes and column $j+1$ is supported on the first $j$ rows.
+Set $C=UV^{-1}$. Each column uses at most two of the $u_i$ with
+coefficients of modulus one. The size bound follows, as does the
+determinant identity by factoring out $U$ and $V^{-1}$.
+\end{proof}
+
+\subsection{The inverse on the sum-zero space}
+
+Normalize the Hadamard matrix so its first row and column consist
+of ones, and let $B$ be the remaining $n$-by-$n$ block. Its row
+and column sums are $-1$ and
+$BB^{\mathsf T}=B^{\mathsf T}B=(n+1)I-J$. Put
+\[
+ \Pi=I-J/n,\qquad
+ D=(nB^{\mathsf T}+J)/2,\qquad
+ \lambda=\frac{n\sqrt{n+1}}2,\qquad a=\frac{2}{n(n+1)}.
+\]
+The oddness of $n$ makes $D$ integral. Direct multiplication gives
+\[
+ DD^{\mathsf T}=D^{\mathsf T}D=\lambda^2\Pi,\qquad
+ D^{\mathsf T}/\lambda^2=a(B+J/n).
+\]
+Thus the inverse of $D$ on $\mathbf1^\perp$, extended by zero on
+$\mathbf1$, is the last displayed matrix. Choose $C$ by
+Lemma~\ref{sch:completion} and set
+\[
+ z_0=a n^8,\qquad z=\lceil z_0\rceil+4n^2,\qquad
+ Z=zD+C,\qquad X=Z^{-1}.
+\]
+In particular $X$ is integral and unimodular.
+For the Euclidean operator norm $\|\cdot\|_2$,
+$\|C\|_2\le n^3$. Write
+\[
+ \xi=\frac{n^3}{\lambda z}
+      \le\frac{\sqrt{n+1}}{n^5}
+      \le\frac{21}{20}n^{-9/2}.
+\]
+The compression $\Pi Z\Pi$ on $\mathbf1^\perp$ is invertible.
+Let $E$ be its inverse there, extended by zero on $\mathbf1$.
+This matrix is rational, for instance by
+$E=(\Pi Z\Pi+J/n)^{-1}-J/n$. The geometric series for the inverse gives
+\begin{align*}
+ \|E\|_2&\le\frac{1}{\lambda z(1-\xi)},\\
+ \|E-a(B+J/n)/z\|_2
+    &\le \frac{n^3}{\lambda^2 z^2(1-\xi)}
+     \le\frac az\frac{3n^2}z .
+\end{align*}
+Here $\lambda^2 a=n/2$ and $\xi\le1/3$.
+
+The matrix $X-E$ has rank one. More precisely, set
+\[
+   u=(I-EC)\mathbf1,\qquad v^{\mathsf T}=\mathbf1^{\mathsf T}(I-CE).
+\]
+In the orthogonal decomposition
+$\mathbb R\mathbf1\oplus\mathbf1^\perp$, inversion using the bottom
+right block gives
+\[
+             X-E=\frac{\mathbf1^{\mathsf T}X\mathbf1}{n^2}\,uv^{\mathsf T}.
+\]
+Indeed the Schur complement on the first factor is a nonzero scalar.
+The residual column and row after eliminating the second factor
+are $u/\sqrt n$ and $v^{\mathsf T}/\sqrt n$, and the inverse of the
+complement is $\mathbf1^{\mathsf T}X\mathbf1/n$.
+
+The inverse on the sum-zero space has a small unwanted $J/n$ term.
+Absorb it by changing the scalar on this same rank-one matrix. Define
+\[
+         Y=X-E+\frac{a}{nz}uv^{\mathsf T}.
+\]
+Both $u$ and $v$ differ from $\mathbf1$ entrywise by at most
+$2\sqrt n\,\xi\le4n^2/z<1$. Hence
+$\|uv^{\mathsf T}-J\|_{\max}\le12n^2/z$. As each entry of $B$ is a sign,
+\[
+ \|X-Y\|_{\max}
+ \le \frac az\left(1+\frac{3n^2}z+\frac{12n}z\right)
+ \le \frac az\left(1+\frac{4n^2}z\right)\le\frac{a}{z_0}=e.
+\]
+In particular $Y\ne0$ since $X$ is nonzero and integral.
+
+\subsection{The size of the integral inverse}
+
+Every cofactor of $D$ has modulus $\lambda^{n-1}/n$.
+Indeed its adjugate is a multiple of $J$ by the two kernel identities.
+On adjoining $J/n$ to $D$, the modulus of the determinant is
+$\lambda^{n-1}$ by the orthogonal decomposition, fixing the multiplier.
+Expand each cofactor of $Z$ by columns. The term from $zD$ alone is
+known exactly. Every term using $j\ge1$ columns of $C$ has modulus
+at most $(\lambda z)^{n-1-j}(n^3)^j$ by the column norm bound.
+Thus
+\[
+ M\le\frac{(\lambda z)^{n-1}}n
+         \left(1+n\big((1+\xi)^{n-1}-1\big)\right).
+\]
+Now $(\lambda z_0)^{n-1}/n=M_0$. Since $n\xi<1/100$,
+\begin{align*}
+ (n-1)\log(z/z_0)&\le n(4n^2+1)/z_0\le3n^{-3},\\
+ n\big((1+\xi)^{n-1}-1\big)
+        &\le n^2\xi/(1-n\xi)\le(11/10)n^{-5/2}.
+\end{align*}
+Adding shows $\log(M/M_0)\le2n^{-5/2}$.
+Since $2\cdot23^{-5/2}<1/1001\le\log(1.001)$, this finishes the
+proof of Theorem~\ref{sch:bounds}.
+
+\paragraph{Exact check.}
+The accompanying standard-library script \path{check_rank_one.py}
+performs the construction for $n=23$ by integer elimination, shortening
+and rational inversion. With $z=283737570$ the resulting $C$ has
+largest entry modulus $54$, and
+\[
+ \lfloor10^{12} M/M_0\rfloor=1000164086509,\qquad
+ \lfloor10^{12} n^8\|X-Y\|_{\max}\rfloor=999992554343 .
+\]
+For this same $C$ the smaller $z=283735458$ also works and gives
+$M/M_0<1.00000032$. The smaller choice uses the exact check.
+The general proof uses the larger value.
+
+\paragraph{Acknowledgment.}
+AI systems assisted with proofs, verification and exposition.
+This draft is for review.
+\end{document}
