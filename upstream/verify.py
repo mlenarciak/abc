@@ -21,6 +21,30 @@ LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
+SWITCHES_MANIFEST = "bc3fb4788f53ea754ec604d543c0ca3e151b1a0514ce43b23583e646607de8e0"
+SWITCHES = {
+    "Setup.gelfondSchneider",
+    "ABCHeight.Direct.quality_transcendental",
+    "ABCHeight.Direct.algebraic_pair",
+    "ABCHeight.Direct.same_quality",
+    "ABCHeight.Direct.quality_finite",
+    "ABCHeight.Direct.quality_attained",
+    "ABCHeight.Direct.quality_one_score",
+    "ABCHeight.Direct.record_transcendental",
+    "ABCHeight.Direct.unique_quality_record",
+    "ABCHeight.Direct.switch_value",
+    "ABCHeight.Direct.three_logs_independent",
+    "ABCHeight.Direct.no_three",
+    "ABCHeight.Direct.exactly_two",
+    "ABCHeight.Direct.transcendental_tie",
+    "ABCHeight.Direct.large_quotient",
+    "ABCHeight.Direct.beats_height",
+    "ABCHeight.Direct.locally_finite_switches",
+    "ABCHeight.Direct.next_switch",
+    "ABCHeight.Direct.switches_near_one",
+    "ABCHeight.Direct.infinitely_many_switches",
+    "ABCHeight.Direct.switch_transcendental",
+}
 OPTIMAL_MANIFEST = "c5c95edb6fffffffadf311212f505bd86c7ea2968f20605442588f633f342591"
 OPTIMAL = {
     "ABCHeight.Direct.same_tower",
@@ -297,12 +321,14 @@ def relative(module: str) -> Path:
 
 def sources(upstream: Path, build: Path, refined: bool = False, *,
             compact: bool = False, direct: bool = False,
-            comparison: bool = False, optimal: bool = False) -> dict[str, set[str]]:
+            comparison: bool = False, optimal: bool = False,
+            switches: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
+    optimal = optimal or switches
     direct = direct or optimal
     compact = compact or direct or comparison
     if compact and refined:
@@ -321,6 +347,8 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
+        elif switches and (HERE / "switches" / path).is_file():
+            data = (HERE / "switches" / path).read_bytes()
         elif optimal and (HERE / "optimal" / path).is_file():
             data = (HERE / "optimal" / path).read_bytes()
         elif comparison and (HERE / "comparison" / path).is_file():
@@ -343,12 +371,16 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCOptimal" if optimal else "ABCComparison" if comparison else
+    add("ABCChanges" if switches else "ABCOptimal" if optimal else
+        "ABCComparison" if comparison else
         "ABCStandalone" if direct else "ABCCompact" if compact else
         "ABCRefined" if refined else "ABCChecked")
     if direct:
-        layer_name = "optimal" if optimal else "direct"
-        count, digest_pin = (637, OPTIMAL_MANIFEST) if optimal else (624, MANIFEST)
+        layer_name, count, digest_pin = (
+            ("switches", 654, SWITCHES_MANIFEST) if switches else
+            ("optimal", 637, OPTIMAL_MANIFEST) if optimal else
+            ("direct", 624, MANIFEST)
+        )
         manifest = (HERE / layer_name / "sources.json").read_bytes()
         if hashlib.sha256(manifest).hexdigest() != digest_pin:
             raise RuntimeError("Manifest mismatch")
@@ -437,6 +469,9 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
         if "ABCOptimal" in graph:
             report += finished["ABCOptimal"]
             needed = needed | OPTIMAL
+        if "ABCChanges" in graph:
+            report += finished["ABCChanges"]
+            needed = needed | SWITCHES
     else:
         report = finished["ABCChecked"]
         needed = REQUIRED
@@ -465,7 +500,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in ("ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -482,6 +517,7 @@ def main() -> None:
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
+    variant.add_argument("--switches", action="store_true", help="check the quality and switch results")
     variant.add_argument("--comparison", action="store_true", help="check the price and rank comparisons")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
@@ -505,7 +541,8 @@ def main() -> None:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
         graph = sources(upstream, build, args.refined, compact=args.compact,
-                        direct=args.direct, comparison=args.comparison, optimal=args.optimal)
+                        direct=args.direct, comparison=args.comparison, optimal=args.optimal,
+                        switches=args.switches)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

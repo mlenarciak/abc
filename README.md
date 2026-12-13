@@ -2,6 +2,10 @@
 
 > *stay kind, stay humble, stay curious. its a brave new world.*
 
+**[Quality records and transcendental exponents](proofs/00l-quality-and-switches.md)** · [Paper](papers/quality-records-and-transcendental-exponents.pdf) · [Lean](upstream/switches/README.md)
+
+The highest abc quality exists and is transcendental. The winning pairs for the optimal multiplier change infinitely often near one. The four exponentials theorem is used for uniqueness and for counting ties.
+
 **[The optimal abc multiplier](proofs/00i-optimal-multiplier.md)** · [Paper](papers/the-optimal-abc-multiplier.pdf) · [Lean](upstream/optimal/README.md)
 
 The extra margin in the shifted estimate retains every maximizing triple. The smaller finite search has the same optimal multiplier as the original effective specification.

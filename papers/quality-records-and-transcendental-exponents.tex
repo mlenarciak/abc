@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Quality records and transcendental exponents},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} QUALITY RECORDS AND TRANSCENDENTAL EXPONENTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00L \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.04}\selectfont
+\heading{Quality records and transcendental exponents}
+\begin{abstract}
+Let \(P=\rad(abc)\) for a positive primitive triple \(a+b=c\).
+For each integer \(m\ge1\) the least exponent \(s_m\) for which
+\(c\le mP^{s_m}\) always holds is attained and transcendental.
+The exponents decrease strictly to one and \(s_m>1+1/(10m)\).
+These results use \(abc\) and Gelfond--Schneider.
+With the four exponentials theorem of OpenAI, the pair
+\((P,c)\) attaining \(s_m\) is unique and can be found by a
+terminating algorithm. In particular \(s_1\) is the highest \(abc\)
+quality. More generally, distinct numerical pairs always have
+different qualities. We also show that every change of optimal
+pair at a nonintegral exponent has exactly two winning pairs,
+and that both the exponent and the optimal multiplier there
+are transcendental.
+\end{abstract}
+
+\section{Two ways of fixing the inequality}\label{qr:two}
+
+Take \(a,b,c\) positive integers with \(a+b=c\) and
+\(\gcd(a,b)=1\). We call \(c\) the height and write \(P=\rad(abc)\)
+for the product of the distinct primes in \(abc\).
+The quality is \(\log c/\log P\). With the coefficient fixed at
+\(m>0\) the relevant function is
+\[
+ q_m(a,b,c)=\frac{\log(c/m)}{\log P}.
+\]
+With the exponent fixed at \(s>1\) it is
+\(k_s(a,b,c)=c/P^s\). Define
+\[
+       s_m=\sup q_m,\qquad K(s)=\sup k_s,
+\]
+taking both suprema over primitive triples.
+Throughout, uniqueness means uniqueness of the numerical pair
+\((P,c)\). For example \(1+12=4+9=13\) exhibits two decompositions
+of \((78,13)\), even disregarding order.
+
+\begin{theorem}\label{qr:main}
+For every positive integer \(m\), the maximum \(s_m\) is attained,
+\[
+  1+\frac{1}{10m}<s_m,\qquad K(s_m)=m,\qquad
+  s_{m+1}<s_m,\qquad \lim_{m\to\infty}s_m=1.
+\]
+Every such \(s_m\) is transcendental. Assuming the four exponentials
+statement in Section~\ref{qr:four}, just one numerical pair
+attains \(s_m\). There is a terminating algorithm to find it.
+\end{theorem}
+
+\begin{theorem}\label{qr:ties}
+Assume the same four exponentials statement.
+Two primitive triples of equal quality have equal heights and radicals.
+For any nonintegral \(s>1\), at most two distinct numerical pairs
+can have the same \(k_s\). In case of equality for two distinct
+pairs, both \(s\) and their common score are transcendental.
+\end{theorem}
+
+The second theorem is about arbitrary triples, with no hypothesis
+of optimality. Its proof uses no bound for \(c\) in terms of \(P\).
+The first theorem requires a uniform upper bound to turn the
+supremum into a finite maximum. No computation in this paper
+identifies the maximizing triple for \(m=1\).
+
+\section{An explicit finite search}\label{qr:cutoff}
+
+We use the following quantitative consequence of the proof of \(abc\).
+For \(u>0\), put
+\[
+  j(u)=\max\left(38,\left\lceil
+         \frac{1440000+1235716u}{346573u}\right\rceil\right),
+       \qquad T(j)=2^{(2^{2^{50j}})^3}.
+\]
+The shifted estimate of the companion paper
+\emph{The optimal \(abc\) multiplier}, Section 3, gives
+\begin{equation}\label{qr:shift}
+   \log c\ge T(j(u))\quad\Longrightarrow\quad
+   \log c < (1+u)\log P .
+\end{equation}
+This refines the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean\#L31-L48}{logarithmic estimate of OpenAI}
+using the same underlying polynomial, transport and tensor theorems.
+Any effective strict bound with a computable threshold for each
+positive rational \(u\) suffices for the algorithm below.
+
+\begin{lem}\label{qr:explicit}
+For \(m\ge1\) integral, take \(u=1/(10m)\).
+There is a triple with \(c>mP^{1+u}\). All triples with
+\(q_m\ge1+u\) occur on the finite list
+\[
+             a+b=c < 3^{T(j(u))}.
+\]
+\end{lem}
+
+\begin{proof}
+Choose the least power \(2^k\ge3m\), so \(k\ge2\) and
+\(2^k<6m\). Let \(c=3^{2^k}\) and take \(a=1\), \(b=c-1\).
+Starting with \(3^2-1=8\), repeated difference of squares gives
+\(2^{k+2}\mid c-1\). Hence
+\[
+       P\le\frac{3(c-1)}{2^{k+1}},\qquad
+       \frac cP>\frac{2^{k+1}}3\ge 2m,\qquad
+       P^u<c^u<3^{3/5}<2 .
+\]
+This proves the claimed lower bound. If \(c\) is outside the list
+then \(\log 3>1\) allows us to apply \eqref{qr:shift}, giving
+\(q_m<1+u\).
+\end{proof}
+
+Consequently \(s_m\) is the maximum over the list in
+Lemma~\ref{qr:explicit} and satisfies the stated lower bound. At
+\(s=s_m\) the inequality \(c\le mP^s\) holds for every triple with
+equality at a maximizing triple, which proves \(K(s_m)=m\).
+For a maximizer at \(m+1\), its value of \(q_m\) is strictly
+larger, proving \(s_m>s_{m+1}\). For each fixed \(u>0\), \eqref{qr:shift}
+shows that all sufficiently large heights have \(q_m<1+u\)
+uniformly in \(m\ge1\). At the remaining finitely many triples
+\(q_m\to-\infty\). This proves \(s_m\to1\).
+
+For \(m=1\) the smaller cutoff \(c<3^{T(38)}\) suffices.
+Indeed \(j(1/8)=38\), and \((1,8,9)\) has
+\(9^8>6^9\). The cutoffs are far too large to search in practice.
+
+\section{Radicals as binary vectors}\label{qr:binary}
+
+We will use the
+\href{https://www.cambridge.org/core/books/abs/irrational-numbers/gelfondschneider-theorem/BEB195D155B5E21FC90467893CFBEE6E}{Gelfond--Schneider theorem}
+(I.~Niven, \emph{Irrational Numbers}, Theorem~10.1).
+In the form needed here, for a positive algebraic number
+\(A\ne1\) and a real algebraic irrational \(s\), the quantity
+\(A^s\) is transcendental.
+
+\begin{lem}\label{qr:irr}
+If \(m\ge1\) is an integer and \(ab>1\), every positive \(q_m\)
+is transcendental. The only triple with \(ab=1\) is \((1,1,2)\).
+\end{lem}
+
+\begin{proof}
+Suppose \(q_m=p/q>0\) with \(p,q\) positive integers.
+Then \(c^q=m^qP^p\). A prime dividing \(ab\) divides \(c\),
+contrary to pairwise coprimality. For algebraic irrational \(q_m\), the equation
+\(P^{q_m}=c/m\) contradicts Gelfond--Schneider.
+\end{proof}
+
+Every maximizing triple has \(q_m>1\), whereas the base triple
+\((1,1,2)\) has \(q_m\le1\). This proves the transcendence
+assertion in Theorem~\ref{qr:main}.
+
+\begin{lem}\label{qr:ind}
+If \(1\le A<B<C\) are squarefree, then
+\(\log(B/A)\) and \(\log(C/A)\) are linearly independent over
+\(\Q\). In particular \(\log B\) and \(\log C\) are independent
+for \(1<B<C\) squarefree.
+\end{lem}
+
+\begin{proof}
+A dependence would give \(q\log(C/A)=p\log(B/A)\) with
+integers \(p>q>0\). At a prime \(\ell\) where \(A,B\) differ
+we get
+\[
+ q\bigl(v_\ell(C)-v_\ell(A)\bigr)
+   =p\bigl(v_\ell(B)-v_\ell(A)\bigr).
+\]
+The right hand side has absolute value \(p\), whereas the
+left hand side has absolute value at most \(q\).
+For the last assertion take \(A=1\).
+\end{proof}
+
+Geometrically, a line through two different vertices of a binary
+cube meets no third vertex. Here a radical is a vertex, specified
+by the exponents \(0,1\) at all primes in the finite family.
+
+\section{How four exponentials enter}\label{qr:four}
+
+We use the following statement from the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/build/main.tex\#L281-L321}{four exponentials corollary}
+of OpenAI's \emph{Schanuel's conjecture}, also given as a
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean\#L30-L35}{separate Lean theorem}.
+If each of the pairs \(x_1,x_2\) and \(y_1,y_2\) is linearly
+independent over \(\Q\), at least one of the four numbers
+\(\exp(x_i y_j)\) is transcendental. Only the real case with
+\(y_1=1\) is needed here.
+
+\begin{prop}\label{qr:uniquealg}
+Fix a real irrational \(s\). Among all primitive triples
+for which \(k_s\) is algebraic, there is at most one radical.
+\end{prop}
+\begin{proof}
+For two distinct radicals \(B<C\), the logarithms are independent
+by Lemma~\ref{qr:ind}. Take the two rows to be
+\(\log B,\log C\) and the columns \(1,s\). The first column
+exponentiates to integers. If both scores are algebraic, then
+\(B^s=c_B/k_s(B)\) and \(C^s=c_C/k_s(C)\) are algebraic as well,
+a contradiction. Here \(k_s(B)\) denotes the score of the
+selected triple of radical \(B\).
+\end{proof}
+
+For the adjusted maximum all the maximizing scores at \(s_m\)
+are \(m\). Proposition~\ref{qr:uniquealg} therefore gives the same
+radical, and \(c=mP^{s_m}\) gives the same height.
+More generally, any common positive value of \(q_m\) for two
+nontrivial triples gives the same conclusion by Lemma~\ref{qr:irr}.
+At \(m=1\) the base triple has quality one and no other triple
+does. This proves the first assertion of Theorem~\ref{qr:ties}.
+
+\begin{proof}[Proof of the score assertion in Theorem~\ref{qr:ties}]
+Distinct pairs with equal scores necessarily have different radicals.
+If \(s=p/q\) is nonintegral in lowest terms, the identity
+\(c_1^qP_2^p=c_2^qP_1^p\) at a prime distinguishing the two
+radicals gives \(q\mid p\), a contradiction. If \(s\) is
+algebraic irrational, then \((P_2/P_1)^s=c_2/c_1\) contradicts
+Gelfond--Schneider. Thus \(s\) is transcendental. The common
+score must also be transcendental by Proposition~\ref{qr:uniquealg}.
+
+Suppose there were three such pairs, in increasing order of radicals
+\(A<B<C\). The array
+\[
+  \begin{pmatrix}
+  \exp(\log(B/A)) & \exp(s\log(B/A))\\
+  \exp(\log(C/A)) & \exp(s\log(C/A))
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+       B/A & c_B/c_A\\
+       C/A & c_C/c_A
+  \end{pmatrix}
+\]
+has rational entries. By Lemma~\ref{qr:ind} its row parameters
+are independent. The column parameters \(1,s\) are independent,
+which contradicts four exponentials.
+\end{proof}
+
+
+\section{Locating the record and the switches}\label{qr:algorithm}
+
+\begin{proof}[Completion of Theorem~\ref{qr:main}]
+Enumerate the list in Lemma~\ref{qr:explicit}, computing \(P\) by
+trial division. Keep only the pairs with \(c>mP\). This exact
+integer test retains every maximizer. Merge duplicate pairs, storing
+the decompositions if desired. Any two remaining distinct pairs
+have different \(q_m\) by the preceding argument.
+For each pair refine rational enclosures for \(q_m\) until
+the intervals for all distinct pairs are disjoint.
+
+To see effectivity directly, for each positive rational \(z\) put
+\(w=(z-1)/(z+1)\). Then
+\[
+  \left|\log z-2\sum_{j=0}^{n-1}\frac{w^{2j+1}}{2j+1}\right|
+  \le \frac{2|w|^{2n+1}}{(2n+1)(1-w^2)}.
+\]
+Integrate the geometric series for \(2/(1-w^2)\).
+The denominator interval for \(\log P\) eventually lies strictly
+above zero. Finiteness and distinctness ensure termination of the
+comparison procedure. Return the pair with the largest interval
+in this ordering and its value in logarithms.
+\end{proof}
+
+This argument provides no uniform bound on the number of interval
+refinements. It is separate from primitive recursion for the exact
+optimal multiplier at a fixed rational exponent, where comparison
+uses integer powers alone.
+
+For clarity, call \(s>1\) a \emph{switch} if two pairs with
+different radicals attain \(K(s)\). Local finiteness follows from
+the finite search. In detail, by the companion paper, Section 3,
+on \(s\ge1+\varepsilon\) the logarithm of \(K\) is the upper
+envelope of a single finite list of lines
+\(\log c-s\log P\). Ties between two distinct slopes occur at most once.
+For \(s\) increasing through such a tie, the winning radical decreases.
+By Lemma~\ref{qr:explicit} the optimum is unbounded as \(s\downarrow1\).
+Finitely many switches near one would leave a single line just
+above one, giving a bounded limit. Thus infinitely many switches
+occur between one and two, and one is the only accumulation point.
+At every nonintegral switch there are exactly two winning pairs,
+by Theorem~\ref{qr:ties}. These switches and their values of \(K\)
+are transcendental.
+
+An alternative proof of the existence of the next switch, used in
+Lean, starts at a winner \(t\) at \(s\). Choose \(s'<s\) where
+some score exceeds the height of \(t\). On the finite list for
+\(s'\), take the largest intersection parameter of the line of
+\(t\) with lines having larger radical. It lies in \((s',s]\).
+At that parameter, competitors with smaller or equal radical still
+lose or tie by the slope comparison. All the others lose or tie by
+the choice of the largest intersection.
+
+\section{Where multiplicity survives}\label{qr:integer}
+
+\paragraph{Equal numerical pairs.}
+For each integer \(x\ge1\),
+\[
+  1+2x(x+1) = x^2+(x+1)^2 .
+\]
+Both decompositions are primitive. Since \(x(x+1)\) is even,
+the two products of summands have the same prime divisors.
+For \(x>1\) the decompositions differ even up to permutation.
+
+\paragraph{Nine equal scores.}
+The exclusion of integral exponents from Theorem~\ref{qr:ties}
+is essential. In each row of the table \(a+b=r^2\),
+\(\gcd(a,b)=1\) and \(\rad(ab)=210\). The nine values of \(r\)
+are primes above seven, so the common score at \(s=2\) is
+\(r^2/(210r)^2=1/44100\).
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+\(r\)&\(a\)&\(b\)&\(r\)&\(a\)&\(b\)&\(r\)&\(a\)&\(b\)\\ \midrule
+11&21&100&19&105&256&31&336&625\\
+13&64&105&23&49&480&37&144&1225\\
+17&100&189&29&400&441&41&1&1680\\
+\bottomrule
+\end{tabular}
+\end{center}
+The score is strictly below \(1/2\), the value of the base
+triple \((1,1,2)\) at \(s=2\).
+
+\begin{prop}\label{qr:many}
+At \(s=2\) there are infinitely many common scores each realized
+by at least two different pairs. The ratios of their heights
+can be taken to tend to four.
+\end{prop}
+\begin{proof}
+Take odd \(x>1\) for which \(2x+1\) and \(x+2\) are squarefree.
+Then
+\[
+  1+4x(x+1)=(2x+1)^2,\qquad
+  x^2+4(x+1)=(x+2)^2.
+\]
+Both decompositions are primitive. Write \(R=\rad(x(x+1))\).
+The full radicals are \(R(2x+1)\) and \(R(x+2)\).
+Thus both scores equal \(1/R^2\) and their height ratio tends to four.
+
+Here is an elementary count. Among odd \(x\le X\) there are at
+least \((X-1)/2\) candidates. For each odd prime \(p\), at most two
+classes modulo \(p^2\) are forbidden. For odd representatives that
+excludes at most \(X/p^2+2\) integers. It suffices to check
+\(p\le\sqrt{2X+1}\) for \(X\ge1\). Also
+\[
+  \sum_{p\ge3}\frac1{p^2}
+  \le \sum_{j\ge1}\frac1{(2j+1)^2}
+  < \sum_{j\ge1}\frac1{4j(j+1)}=\frac14 .
+\]
+This leaves more than \(X/4-O(\sqrt X)\) admissible odd values.
+For any bound \(R\le B\), the integer \(x\) has all its prime
+factors at most \(B\). There are at most
+\((1+\log_2 X)^{\pi(B)}\) such \(x\le X\), by counting the possible
+exponents. Hence \(R\) is unbounded on the chosen set.
+\end{proof}
+
+\section{Proof dependencies and checks}\label{qr:checks}
+
+The following table distinguishes the two external inputs bearing on
+transcendence. The names are in the Lean namespace
+\texttt{ABCHeight.Direct}.
+\begin{center}\small
+\begin{tabular}{@{}p{0.375\linewidth}p{0.57\linewidth}@{}}
+\toprule
+Claim and input & Representative declarations\\ \midrule
+Existence using effective \(abc\) & \texttt{quality\_finite}, \texttt{quality\_attained},
+ \texttt{adjusted\_attained}, \texttt{least\_adjusted} \\
+Valuations and Gelfond--Schneider &
+\texttt{quality\_transcendental}, \texttt{adjusted\_transcendental}, \texttt{transcendental\_tie} \\
+Finite intersections using \(abc\) &
+\texttt{next\_switch}, \texttt{locally\_finite\_switches},
+ \texttt{infinitely\_many\_switches}\\
+Deductions using four exponentials &
+\texttt{algebraic\_pair}, \texttt{same\_quality}, \texttt{exactly\_two},
+ \texttt{switch\_value}, \texttt{adjusted\_unique}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Gelfond--Schneider we adapted the
+\href{https://github.com/mkaratarakis/mathlib4/tree/9710b82b966813f7664819bc5d25b82d209a05e7/Mathlib/NumberTheory/Transcendental/GelfondSchneider}{modular Lean sources}
+of M.~Karatarakis to the pinned Mathlib version.
+See also M.~Karatarakis and F.~Wiedijk,
+\href{https://arxiv.org/abs/2603.24823}{\emph{A formalization of the Gelfond--Schneider theorem}}.
+The four exponentials statement is an explicit hypothesis
+\texttt{Four} in the deduction files. This keeps the arithmetic
+and the external proof independently inspectable.
+The Lean statements on switches concern \(1<s<2\) for the
+transcendence and multiplicity conclusions. The general
+nonintegral case, the numerical seed in Lemma~\ref{qr:explicit},
+the interval algorithm and Section~\ref{qr:integer} are written
+arguments here.
+
+\paragraph{Acknowledgment.}
+AI systems assisted with the arguments, formalization and writing.
+This draft is for review.
+\end{document}

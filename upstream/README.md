@@ -14,6 +14,8 @@ Use `--comparison` for [ordinary determinants and sharp rank bounds](comparison/
 
 Use `--optimal` for the [optimal multiplier](optimal/README.md). It builds on the direct derivation and recovers the original effective specification using the smaller cutoff.
 
+Use `--switches` for [quality records and changes of winning pair](switches/README.md). It checks Gelfond–Schneider. The deductions using four exponentials state that theorem as a hypothesis.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.
