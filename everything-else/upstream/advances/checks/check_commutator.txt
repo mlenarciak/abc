@@ -1,0 +1,13 @@
+PASS p 3 pairs 4 supersingular ratios with multiplicity 2 and 25 mixture ranks
+PASS p 5 pairs 16 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 7 pairs 36 supersingular ratios with multiplicity 18 and 25 mixture ranks
+PASS p 11 pairs 100 supersingular ratios with multiplicity 30 and 25 mixture ranks
+PASS p 13 pairs 144 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 17 pairs 256 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 19 pairs 18 supersingular ratios with multiplicity 3 and 25 mixture ranks
+PASS p 23 pairs 22 supersingular ratios with multiplicity 9 and 25 mixture ranks
+PASS p 29 pairs 28 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 31 pairs 30 supersingular ratios with multiplicity 9 and 25 mixture ranks
+PASS p 37 pairs 36 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 41 pairs 40 supersingular ratios with multiplicity 0 and 25 mixture ranks
+PASS p 43 pairs 42 supersingular ratios with multiplicity 3 and 25 mixture ranks

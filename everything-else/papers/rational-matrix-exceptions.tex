@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Rational exceptions in placewise approximation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} RATIONAL MATRIX EXCEPTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00S \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.055}\selectfont
+\heading{Rational exceptions in\\placewise approximation}
+
+\begin{abstract}
+A determinant bound in the approximation of a matrix at all places
+can lose a factor of two in rank. Over the rationals we find the
+exact endpoint for this exception. A single integral matrix with
+determinant 62 suffices. For the exceptional ratio \(3/2\) we locate
+the endpoint to within \(9.3\cdot10^{-8}\) and reduce the exact
+value to a finite maximum over integral matrices of order three.
+The proof separates a finite-place divisibility condition from an
+ordinary problem of approximation by matrices of smaller rank.
+\end{abstract}
+
+\begingroup
+\newcommand{\qrat}{\sigma_{\mathrm{I}}}
+\newcommand{\qthree}{\sigma_{\mathrm{II}}}
+\newcommand{\qfro}{\mathrm F}
+\newcommand{\qmax}{\mathcal C}
+\section{Which exceptions survive over the rationals?}
+\label{rmt:first}
+
+Use the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L3661-L3717}{placewise choice hypotheses of OpenAI, \emph{The \(abc\) conjecture}, \S9}
+for matrices over \(\Q\). Thus \(X\ne0\) is rational and at each place
+\(v\) we choose \(X=E_v+Y_v\) from a finite list of rational
+decompositions, with \(E_v\ne0\). Write \(s_v=F_v(E_v)\),
+\(y_v=F_v(Y_v)\), using the Frobenius norm at infinity and the
+largest entry in absolute value at a finite place.
+
+
+Put \(t=\exp(10h)\), where \(h,\sigma>0\). The conditions are
+\begin{equation}\label{rmt:conditions}
+ t^{\sigma/10}>4,\qquad
+ \prod_v s_v\le t^{-\sigma/10},\qquad
+ \prod_v\max(1,s_v)\le t,\qquad
+ \prod_v\max(1,y_v)\le t .
+\end{equation}
+
+Write \(r=\operatorname{rank}X,\ d=\max_v\operatorname{rank}Y_v\).
+By the product formula \(d\ge1\). The companion paper
+\emph{The exact matrix loss in placewise approximation}, Theorem 1,
+gives the limiting supremum \(1+20/\sigma\) over \(\Q\) as
+\(h\to\infty\). At finite height only \((r,d)=(2,1),(3,2)\) can
+exceed this. For clarity, the upper bound there when \(e=r-d>0\)
+is
+\[
+ t^{(e\sigma-20d)/10}\le
+ \left(\frac{1+x}{\sqrt d}\right)^d
+ \left(\frac{\sqrt{1-x^2}}{\sqrt e}\right)^e,
+ \qquad x=\frac d{d+e}.
+\]
+It follows by expanding a nonzero minor at the finite places and
+applying Hadamard's inequality to the \(d\) active and \(e\) kernel
+columns separately at infinity. Only the two displayed pairs give
+a right side greater than one.
+
+\begin{theorem}\label{rmt:main}
+For \(\sigma>20\), the rank pair \((2,1)\) occurs over \(\Q\)
+exactly when
+\begin{equation}\label{rmt:one}
+  \sigma < \qrat
+       =\frac{10}{\log 3}\log
+       \frac{62}{\sqrt{245-108\sqrt2-18\sqrt{10}}}.
+\end{equation}
+We have \(21.3412044608<\qrat<21.3412044609\).
+
+
+For \(\sigma>40\) there is a threshold \(\qthree\) for the pair
+\((3,2)\). The pair occurs below the threshold and is impossible
+above it. We have
+\begin{equation}\label{rmt:two}
+ 40.0584663063<\qthree<40.05846639861 .
+\end{equation}
+Only the finite budgets \((137,136)\), defined in
+\eqref{rmt:budgets}, can improve the example used in the lower
+bound. Formula~\eqref{rmt:finite} gives a finite expression for
+\(\qthree\).
+\end{theorem}
+
+For the first threshold we decide equality using rationality at
+infinity. For the second we leave attainment open. The
+corresponding endpoints over varying number fields in the
+companion paper are about \(24.65246\) and \(41.02423\).
+
+\section{The arithmetic of a nearly sharp minor}\label{rmt:reduction}
+Assume \(r=d+1\), \(d\in\{1,2\}\), \(\sigma>20d\). Put
+\begin{equation}\label{rmt:budgets}
+ P=\prod_{p<\infty}\max(1,s_p),\qquad
+ D=\prod_{p<\infty}\max(1,y_p),\qquad n=\max(P,D).
+\end{equation}
+Both are positive integers and \(n\le t\).
+Choose an invertible submatrix \(X_0\) of order \(r\) and set
+\(A=PD X_0,\ N=|\det A|\). The ultrametric inequality gives
+\(A\in M_r(\Z)\).
+
+\begin{lem}\label{rmt:int}
+\(P,D\) are coprime. The finite-place constraints imply
+\[
+  D\mid N,\quad (N,P)=1,\quad
+  \gcd(\text{all minors of order }d\text{ of }A)=1,\qquad
+  \prod_{p<\infty}s_p=\frac{PD}{N}.
+\]
+Conversely, these divisibilities suffice to realize this finite
+product with the prescribed \(P,D\).
+\end{lem}
+
+\begin{proof}
+Expand the determinant in columns to get
+\[
+  |\det X_0|_p
+  \le s_p\max(s_p,y_p)^d
+  \le s_p\max(1,s_p)^d\max(1,y_p)^d .
+\]
+The ratio of the last expression to the first is a nonnegative
+integral power of \(p\). Let \(J\) be the product of these ratios.
+By the product formula,
+\(\prod_{p<\infty}s_p=JPD/N\). Keeping this slack in the
+determinant bound of Section~\ref{rmt:first} gives
+\[
+ Jt^{(\sigma-20d)/10}\le
+ \begin{cases}3\sqrt3/4&d=1,\\25\sqrt5/54&d=2.\end{cases}
+\]
+Indeed the only change is the finite product of the inequalities
+just displayed. Hence \(J=1\). If a prime divided \(P,D\), the
+second inequality at that prime would be strict.
+
+At \(p\mid P\), equality gives \(v_p(N)=0\).
+At \(p\nmid P\) it gives \(k=v_p(N)=v_p(D)-\log_p s_p\ge v_p(D)\).
+The scaled error \(PD E_p\) is entrywise divisible by \(p^k\).
+If \(k>0\), the reduction of \(A\) has rank at least \(d\).
+In fact if its rank were smaller, the restricted \(PDY_p\)
+would have every minor of order \(d\) divisible by \(p\).
+In the determinant expansion using \(A=PD(Y_p+E_p)_0\),
+terms with exactly one error column would be divisible by
+\(p^{k+1}\) and terms with at least two by \(p^{2k}\).
+The term with no error columns vanishes, a contradiction.
+This proves the assertion about the gcd.
+
+Conversely, Smith normal form yields
+\(A=U\operatorname{diag}(1,\ldots,1,N)V\) for integral
+unimodular \(U,V\).
+
+
+Use \(X=A/(PD)\). At \(p\mid P\), take \(Y_p=0\). Elsewhere take
+\(Y_p\) given by changing the last Smith entry to zero before
+division by \(PD\). Unimodular matrices preserve the finite
+maximum norm. Since \(D\mid N\) and \((N,P)=1\), this gives the
+required budgets and product, with just two finite choices.
+\end{proof}
+
+Let \(\beta>0\) be the smallest singular value of \(A\). Let
+\(\alpha\) be the Euclidean norm of the other \(d\) singular values.
+Define
+\[
+  M(t)=\sqrt{\beta^2+(\alpha-Pt)_+^2},
+  \qquad
+  \qmax_d(P,D)=\max_{0\le u\le1}
+       \left(\frac{P+uD}{\sqrt d}\right)^d\sqrt{1-u^2}.
+\]
+The maximizer of the last expression is
+\(u=2dD/(P+\sqrt{P^2+4d(d+1)D^2})\), by differentiation.
+
+\begin{lem}\label{rmt:arch}
+Necessarily \(M=M(t)\le Dt\) and
+\begin{equation}\label{rmt:scale}
+ t^{\sigma/10}\le\frac NM\le
+ t^d\qmax_d(P,\nu D),\qquad \nu=\frac{M}{Dt}.
+\end{equation}
+Given the divisibilities of Lemma~\ref{rmt:int}, if
+\(t\ge n,\ t^{\sigma/10}>4\) and both
+\(M<Dt,\ t^{\sigma/10}<N/M\) hold, there are rational witnesses.
+\end{lem}
+\begin{proof}
+The minimum Frobenius error for approximating \(A\) by a real
+matrix of rank at most \(d\) and norm at most \(Pt\) is \(M(t)\).
+Indeed choose a unit vector in the kernel of the approximant.
+
+
+If \(A\) maps it to a vector of length \(w\ge\beta\), the squared
+error is at least
+\[
+  w^2+\big(\sqrt{\|A\|_{\qfro}^2-w^2}-Pt\big)_+^2 .
+\]
+This is increasing with \(w\). Equality is possible by removing
+a last singular component and scaling down the remaining part
+if necessary. The actual restricted real approximant \(PD(Y_\infty)_0\)
+has norm at most \(Pt\). Hence \(M\le PDs_\infty\le Dt\).
+Lemma~\ref{rmt:int} now gives the lower bound on \(N/M\).
+Use \(N\le(\alpha/\sqrt d)^d\beta\),
+\(u=(\alpha-Pt)_+/M\), and \(\beta=M\sqrt{1-u^2}\)
+for the other inequality. To see the sufficiency, shrink an
+optimal real approximant slightly if necessary. Approximate
+its two low-rank factors by rational matrices while keeping
+the strict inequalities.
+\end{proof}
+
+Here \(n=1\) is impossible. Otherwise \(t^{2d}<N/M\le
+t^d\qmax_d(1,1)\), so \(N/M<\qmax_d(1,1)^2<4\).
+For \(n\ge2\), coprimality gives
+\begin{equation}\label{rmt:n}
+ n^{\sigma/10-2d}\le\frac{\qmax_d(P,D)}{n^d}
+                  \le\frac{\qmax_d(n,n-1)}{n^d}.
+\end{equation}
+The last step uses \(P+uD\le n+u(n-1)\) for \(0\le u\le1\).
+
+\section{The determinant 62}\label{rmt:firstproof}
+
+Take \(d=1\) and \(\sigma\ge21.34\).
+For \(n\ge8\), \(n^{0.134}>3\sqrt3/4\). For \(n=4,5,6,7\)
+substitution in \eqref{rmt:n} rules out each value. The following
+table uses strict bounds.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\)&\(a<n^{0.134}\)&
+\(b>\qmax_1(n,n-1)/n\)&\(P\)&\(D\)&range of \(N\)\\
+\midrule
+2&1.097&1.101&2&1&\(8<N<9\)\\
+3&1.1585&1.162&3&2&\(60<N<64\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row \(\qmax_1(n-1,n)\) and
+\(\qmax_1(n,0.97(n-1))\) are less than \(na\).
+This forces the indicated order of the budgets, \(D=n-1\)
+and \(\nu>0.97\) by \eqref{rmt:scale}.
+Also \(t^{1.134}\le nb\), so \(t<nb/a<n+0.01\).
+The last column follows from
+\[
+  0.97 D n^3a<N<D(n+0.01)^2 nb .
+\]
+The complete arithmetic of the table is checked in
+\texttt{check\_rational\_endpoints.py}.
+Since \(D\mid N\), only \(N=62\) with \(P=3,D=2\) remains.
+
+Let \(L=\|A\|_{\qfro}^2\), an integer. We have
+\(\alpha\le(P+D)t<16\), hence \(\beta=62/\alpha>3.8\).
+
+
+For \(3\le x\le t\), logarithmic differentiation gives
+\[
+ -\frac{x M'(x)}{M(x)}=\frac{3x(\alpha-3x)_+}
+    {\beta^2+(\alpha-3x)_+^2}\le\frac{3x}{2\beta}<2.
+\]
+Thus \(x^{\sigma/10}M(x)\) is strictly increasing on this interval.
+In particular \(M(3)\le62/3^{2.134}<5.946\).
+This also forces \(\alpha>9\), since \(\alpha\le9\) would
+give \(\beta\ge62/9\). Consequently
+\begin{equation}\label{rmt:L}
+ M(3)^2=L+81-18\sqrt{\frac{L+\sqrt{L^2-4\cdot62^2}}2}.
+\end{equation}
+The right side is convex on \(L\ge124\), since
+\(\sqrt{L^2-4\cdot62^2}\) is concave there and the outer square
+root is increasing and concave. It exceeds \(5.946^2\) at
+\(L=158,165\) and lies below that value at \(164\). Thus
+\(159\le L\le164\).
+Both \(L+124\) and \(L-124\) must be sums of two integral squares,
+by expanding \((a\pm d')^2+(b\mp c)^2\) for the four entries
+\(a,b,c,d'\) of \(A\). Only \(164\) works. Indeed for \(L=159\)
+through \(163\), the numbers \(L+124=283,284,285,286,287\) have
+respectively a factor \(283,71,3,11,7\) congruent to \(3\bmod4\)
+to an odd power.
+Substituting \(164\) in \eqref{rmt:L} gives \eqref{rmt:one}
+as the upper threshold.
+
+
+At equality we would need \(t=3\) and a rational approximation
+with squared error exactly \(M(3)^2\). The latter is irrational
+since \(1,\sqrt2,\sqrt{10}\) are linearly independent over \(\Q\).
+Thus equality is excluded.
+Conversely take
+\[
+  A=\begin{pmatrix}7&9\\-3&5\end{pmatrix},\qquad X=A/6,
+   \qquad t=3,\quad P=3,\quad D=2.
+\]
+We have \(N=62,L=164,M(3)<6\), and the divisibilities of
+Lemma~\ref{rmt:int} hold. Lemma~\ref{rmt:arch} gives every
+\(20<\sigma<\qrat\). This proves the first assertion.
+
+\section{A window for the second endpoint}\label{rmt:secondproof}
+Now \(d=2\). Take
+\[
+  P=t=137,\qquad D=136,\qquad
+  A=\begin{pmatrix}
+       22040&0&0\\0&1215&22004\\0&-13908&381
+     \end{pmatrix}.
+\]
+The lower block has determinant \(K=306494547\) and squared norm
+\(L_0=679229866\). Its entries have gcd one and \(K\) is coprime
+to \(22040\). Thus the minors of order two have gcd one,
+and \(N=22040 K\) is divisible by \(136\) and coprime to \(137\).
+The smaller singular value of the block is below \(22040\), so
+\[
+ \beta^2=\frac{L_0-\sqrt{L_0^2-4K^2}}2,
+ \qquad \alpha^2=22040^2+L_0-\beta^2 .
+\]
+This gives \(18631.99923<M(137)<18632=Dt\) and
+\[
+  40.0584663063<\frac{10\log(N/M(137))}{\log137}
+                   <40.0584663064 .
+\]
+
+For the upper bound assume \(\sigma\ge40.05846630\).
+For \(n\ge500\), \(n^{0.005846630}>25\sqrt5/54\).
+For \(2\le n<500\), the explicit inequality
+\[
+  \log\big(\qmax_2(n,n-1)/n^2\big)
+                          \ \ge\ 0.005846630\log n
+\]
+holds only at \(137\). Both \(\qmax_2(137,135)\) and
+\(\qmax_2(136,137)\) fail the same test there.
+This leaves the single pair \((P,D)=(137,136)\). Finally
+\[
+  40+\frac{10\log(\qmax_2(137,136)/137^2)}{\log137}
+  <40.05846639861 .
+\]
+This proves the claimed interval.
+
+\subsection{The remaining finite maximum}
+Fix \(P=137,D=136,d=2\). For any integral \(A\) of order three
+satisfying Lemma~\ref{rmt:int} with \(N>0\), let
+\(t_A\) be the smallest \(t\ge P\) with \(M(t)\le Dt\).
+It exists by continuity and monotonicity. Write
+\[
+  G_A(t)=\frac{10\log(N/M(t))}{\log t}.
+\]
+Then the second threshold is
+\begin{equation}\label{rmt:finite}
+ \boxed{\quad\qthree=\max_A G_A(t_A),\qquad
+          \|A\|_{\qfro}\le 2P(P+D).\quad}
+\end{equation}
+The maximum includes the preceding example. To justify the size
+restriction, any improving example has
+\(t^2\le\qmax_2(P,D)<4P^2\), and the triangle inequality gives
+\(\|A\|_{\qfro}\le(P+D)t\).
+
+
+It remains to justify the choice of \(t_A\).
+If \(G_A(t)>40\), then \(-tM'(t)/M(t)<4\). Indeed, putting
+\(u=(\alpha-Pt)_+/M(t)\), failure would imply
+\(Pt u/M(t)\ge4\), hence \(M(t)\le Pt u/4\). This would give
+\[
+  \frac{N}{M(t)t^4}
+  \le \frac{P^2}{2t^2}(1+u^2/4)^2\sqrt{1-u^2}\le1,
+\]
+a contradiction. The last inequality follows already from
+\((5/4)^2<2\). Thus \(G_A'(t)<0\) wherever \(G_A(t)>40\).
+By continuity every value above 40 on \(t\ge t_A\) is bounded
+by \(G_A(t_A)\). Conversely take \(t\) just above \(t_A\)
+and use the strict part of Lemma~\ref{rmt:arch}.
+This proves \eqref{rmt:finite} and Theorem~\ref{rmt:main}.
+
+\paragraph{Reproducibility and scope.}
+The accompanying \texttt{check\_rational\_endpoints.py} checks
+the finite search over \(n\), the two matrices and all numerical
+bounds by integer square roots and rational arithmetic.
+It reduces logarithms to \([1,2]\) and uses the first 20 terms of
+\(2\sum_{j\ge0} y^{2j+1}/(2j+1)\), \(y=(x-1)/(x+1)\),
+with a geometric bound on the tail. It does not evaluate the
+large maximum \eqref{rmt:finite}. The analytic arguments are
+written proofs. These rational examples measure the sharpness
+of one matrix comparison. They give no corresponding lower
+bound for the cost of the full integer \(abc\) proof.
+AI systems assisted with proofs, implementation and writing.
+\endgroup
+\end{document}

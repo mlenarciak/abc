@@ -1,0 +1,5 @@
+order 2 threshold in ('24.65245813', '24.65245814')
+order 3 threshold in ('41.02422590', '41.02422591')
+rational order 2 sigma 20.67 squared norms 211105/219024 54289/54756
+rational order 3 sigma 40.02 squared norms 2257034033/2259100900 1128960009/1129550450
+PASS

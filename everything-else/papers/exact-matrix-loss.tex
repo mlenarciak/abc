@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The exact matrix loss in placewise approximation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} EXACT MATRIX LOSS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00R \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.056}\selectfont
+\heading{The exact matrix loss in\\placewise approximation}
+
+\begin{abstract}
+We determine the supremum of the rank ratio in the norm version
+of OpenAI's placewise choice proposition, over all number fields.
+At fixed saving \(\sigma\), the answer is \(1+20/\sigma\) except
+in two explicit open intervals. The exceptional values \(2\) and
+\(3/2\) come from matrices of orders two and three. Both exceptions
+already occur over the rationals. A binary circulant construction
+gives the limiting value for every fixed \(\sigma\) over the
+rationals. For tensors on any finite set of sites we give a strict
+improvement of the entropy cost with the same hypotheses as the
+written proposition.
+\end{abstract}
+
+\begingroup
+\newcommand{\rarepre}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L#1}{#2}}
+\newcommand{\rareavg}[1]{\left\langle #1\right\rangle}
+\newcommand{\rareH}{\mathcal H}
+\newcommand{\rareR}{\mathcal R}
+\newcommand{\rareL}{\mathcal L}
+\newcommand{\rarefile}[1]{\texttt{\detokenize{#1}}}
+
+\section{The choice of norm}\label{rare:start}
+
+Let \(K\) be a number field. Use the usual absolute values extending
+those on \(\Q\). Real and complex absolute values are unsquared.
+Write
+\[
+  \rareavg{b}=\sum_v n_v b_v,\qquad
+  n_v=[K_v:\Q_{v_0}]/[K:\Q],
+\]
+where \(v_0\) is the place under \(v\). In particular the infinite
+places have total weight one. Logarithms are natural, with
+\(\log^+x=\log\max(1,x)\) for \(x\ge0\).
+For a finite array \(T\), let \(F_v(T)\) be the Euclidean norm of
+its entries at infinite places and their largest absolute value
+at finite places.
+
+Choose a nonzero array \(T\) over \(K\) and at every place write
+\(T=E_v+Y_v\), with \(E_v\ne0\), from a finite list over \(K\).
+Let \(\sigma>0,\ \sigma h>2\log 2\). The three assumptions are
+\begin{equation}\label{rare:prem}
+ \rareavg{\log F_v(E_v)}\le-\sigma h,\qquad
+ \rareavg{\log^+F_v(E_v)}\le10h,\qquad
+ \rareavg{\log^+F_v(Y_v)}\le10h.
+\end{equation}
+These are the conventions of
+\rarepre{3491}{OpenAI, \emph{The \(abc\) conjecture}, \S9}
+and its \rarepre{3661}{placewise choice proposition}. They differ
+from the entry bounds in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/HeightPrice/Spec.lean\#L22-L36}{\rarefile{HeightPrice.Menu}}.
+In particular \(T\) may have denominators. A choice can be different
+at every prime dividing a denominator.
+
+
+\begin{theorem}[Exact rank loss]\label{rare:main}
+For matrices of arbitrary size write
+\(r=\operatorname{rank}T\) and \(d=\max_v\operatorname{rank}Y_v\).
+Then \(d\ge1\). Let \(\rareR(\sigma)\) be the supremum of \(r/d\)
+over all admissible data, including all \(h\) and number fields.
+Set
+\begin{align*}
+ c_1&=3\sqrt3/4,& c_2&=25\sqrt5/54,&
+ \sigma_d&=\frac{20d}{1-\log c_d/(2\log2)}\quad(d=1,2).
+\end{align*}
+Then
+\begin{equation}\label{rare:law}
+ \boxed{\quad\rareR(\sigma)=
+ \begin{cases}
+  2 & 20<\sigma<\sigma_1,\\
+  3/2 & 40<\sigma<\sigma_2,\\
+  1+20/\sigma & \text{otherwise.}
+ \end{cases}\quad}
+\end{equation}
+Here \(24.65245813<\sigma_1<24.65245814\) and
+\(41.02422590<\sigma_2<41.02422591\).
+For \(h\to\infty\) the limiting supremum is \(1+20/\sigma\) in
+all cases, already over \(\Q\).
+\end{theorem}
+
+On two sites at distance \(w>0\), the geometric price of a
+nonzero matrix is \(w\log r\), as follows by reducing to an
+identity matrix with padding. The best uniform additive loss under
+\eqref{rare:prem} is therefore \(w\log\rareR(\sigma)\).
+The proof of \eqref{rare:law} requires only the product formula,
+linear algebra and the explicit examples below. We treat general
+tensors in Section~\ref{rare:tensors}.
+
+\section{An archimedean correction with only two positive cases}
+\label{rare:almost}
+
+If \(d=0\) then \(E_v=T\) everywhere. Applying the product formula
+to any nonzero entry gives \(\rareavg{\log F_v(E_v)}\ge0\), a
+contradiction. Assume \(r>d\), put \(e=r-d\), and define
+\[
+  C_{d,e}=
+     \left(\frac{1+x}{\sqrt d}\right)^d
+     \left(\frac{\sqrt{1-x^2}}{\sqrt e}\right)^e,\qquad
+                 x=\frac{d}{d+e}.
+\]
+
+\begin{lem}\label{rare:local}
+For a fixed nonzero \(r\)-minor \(M\) of \(T\),
+write \(s=F_v(E_v)>0,\ t=F_v(Y_v)\). At every place
+\[
+ |\det M|_v\le
+ s^e \max(1,s)^d\max(1,t)^d
+ \begin{cases}
+       C_{d,e},&v\mid\infty,\\
+       1,&v\nmid\infty.
+ \end{cases}
+\]
+\end{lem}
+\begin{proof}
+Restrict to the same rows and columns in both summands. At a finite
+place expand in columns. A term with more than \(d\) columns of
+\(Y_v\) vanishes. The ultrametric inequality bounds the remainder
+by \(s^e\max(s,t)^d\).
+
+At infinity change the domain by a real orthogonal or complex unitary
+matrix so the last \(e\) columns of the restricted \(Y_v\) vanish.
+This preserves the modulus of the determinant and both restricted
+Euclidean norms. Let \(us\), \(0\le u\le1\), be the norm of the
+first \(d\) columns together of the restricted, transformed \(E_v\).
+The corresponding part of \(M\) has norm at most \(t+us\).
+The last \(e\) columns have norm at most \(s\sqrt{1-u^2}\).
+Hadamard's inequality and the arithmetic-geometric mean inequality
+within each group give
+\[
+   |\det M|_v\le
+        \left(\frac{t+us}{\sqrt d}\right)^d
+        \left(\frac{s\sqrt{1-u^2}}{\sqrt e}\right)^e .
+\]
+Use \(t+us\le(1+u)\max(1,s)\max(1,t)\).
+The logarithmic derivative of the factor depending on \(u\)
+in the resulting bound is \((d-(d+e)u)/(1-u^2)\).
+Its maximum occurs at \(x\).
+\end{proof}
+
+
+\begin{cor}\label{rare:upper}
+For \(1\le d<r\),
+\begin{equation}\label{rare:num}
+             (e\sigma-20d)h\le\log C_{d,e}.
+\end{equation}
+Only \((d,e)=(1,1),(2,1)\) can have \(r/d>1+20/\sigma\).
+\end{cor}
+\begin{proof}
+Sum the logarithms in Lemma~\ref{rare:local} and use the product
+formula and \eqref{rare:prem}. For \(d\ge4\), already
+\(2^d d^{-d/2}\le1\). For \(d=1,2,3\) the same expression is
+at most two, and \(e^{-e/2}\le1/2\) if \(e\ge2\).
+When \((d,e)=(3,1)\), substitution gives \(C_{3,1}^2<1\).
+The remaining values are \(C_{d,1}=c_d\), \(d=1,2\).
+\end{proof}
+
+If \(r/d>1+20/\sigma\), we have \(e=1\) and
+\[
+ 20d<\sigma,\qquad
+       (\sigma-20d)\frac{2\log2}{\sigma}<\log c_d .
+\]
+Equivalently \(20d<\sigma<\sigma_d\). This proves the claimed upper
+bound, including the values at the right endpoints. Since the only
+positive corrections are bounded, \eqref{rare:num} also gives the
+limiting upper bound as \(h\) tends to infinity.
+
+\section{The limiting value over the rationals}\label{rare:cyclic}
+
+The lower construction uses a cyclic matrix, a triangular truncation
+and a global scalar. The scalar divides the cost between the two
+positive-part budgets.
+
+Fix \(b=2^m\) and \(1\le a<b\) such that \(b/a<1+20/\sigma\).
+Let \(W(Z)\) be the product of \(1+Z^{2^i}\) over the set bits
+\(i\) of \(b-a\). Its coefficients \(w_j\) are zero or one, by
+binary uniqueness. Extend them periodically from
+\(j=0,\ldots,b-1\). Then \(w_0=w_{b-a}=1\) and
+\(w_{b-a+1}=\cdots=w_{b-1}=0\). Successive differences of squares
+show \(W\mid Z^b-1\). The circulant \((w_{j-i})\) has rank \(a\),
+since its transpose represents multiplication by \(W\) in
+\(\Q[Z]/(Z^b-1)\) and the image has basis \(Z^iW\) for \(0\le i<a\).
+
+Let \(q\) tend to infinity through squares of integers. Define, for
+\(0\le i,j<b\) and \(m_0=q^{(b-a)/2}\),
+\[
+  Y_{ij}=m_0^{-1}q^{j-i}w_{j-i},\qquad
+  T_{ij}=\mathbf1_{j\ge i}Y_{ij}.
+\]
+Take \(Y_v=Y\) at infinity and zero elsewhere.
+The ranks are \(d=a\) by diagonal scaling and \(r=b\) by triangularity.
+The farthest positive offset is \(b-a\), and the closest negative
+one with nonzero coefficient is \(-a\). Hence
+\[
+ F_\infty(Y)\le b m_0,\qquad
+ 0<F_\infty(T-Y)\le bq^{-a}/m_0 .
+\]
+The integral matrix \(m_0T\) has diagonal one, so
+\(\sum_{p<\infty}\log F_p(T)=\sum_{p<\infty}\log^+ F_p(T)=\log m_0\).
+Take \(10h=\log(b m_0)\). For large \(q\), both log-positive
+bounds hold. The remaining condition follows from
+\[
+  \rareavg{\log F_v(E_v)}\le \log b-a\log q\le-\sigma h,
+\]
+because \(a>\sigma(b-a)/20\). The lower triangular entry at offset
+\(-a\) ensures the error at infinity is nonzero.
+Let \(b\) increase through powers of two and take
+\(a=\lfloor b/(1+20/\sigma)\rfloor+1\), choosing \(q\) large
+enough at each step. This proves sharpness in the limit.
+
+
+\section{Attaining the two exceptional ranks}\label{rare:exceptions}
+
+Let \(d=1\) or \(2\) and \(20d<\sigma<\sigma_d\).
+Put \(x=d/(d+1)\), \(A=(1+x)/\sqrt d\), \(B=\sqrt{1-x^2}\).
+Then \(A^d B=c_d\). Choose \(h\) such that
+\begin{equation}\label{rare:room}
+       2\log2<\sigma h,\qquad
+       (\sigma-20d)h<\log c_d ,
+\end{equation}
+which is possible precisely because \(\sigma<\sigma_d\).
+Write \(t=\exp(10h)\).
+
+First we describe the choice of approximants for diagonal data.
+Let \(P,D,a_1,\ldots,a_d,z\) be greater than one, each a positive
+rational power of a different rational prime.
+Use a number field containing all of them. At each infinite place
+the absolute value of each quantity is the same as its positive
+real value. Set
+\[
+  T=\operatorname{diag}\left(
+   \frac{a_1}{PD},\ldots,\frac{a_d}{PD},\frac zP\right).
+\]
+At infinity let \(Y_v\) keep the first \(d\) entries multiplied
+by \(1/(1+x)\), with last entry zero. The finite-place choices are
+as follows. A place over a prime under a quantity \(P,D,a_i,z\)
+is indicated by that quantity.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Place & \(Y_v\) & \(F_v(E_v)\) & \(F_v(Y_v)\)\\
+\midrule
+\(P\) & zero & \(P\) & \(0\)\\
+\(D\) & keep the first \(d\) entries & \(1\) & \(D\)\\
+\(a_i\) & keep all except entry \(i\) & \(1/a_i\) & \(1\)\\
+\(z\) & keep the first \(d\) entries & \(1/z\) & \(1\)\\
+Other finite & zero & \(1\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at a place over the prime under \(D\) the last entry
+is a unit and each top entry has absolute value \(D\). The place
+weights above a rational prime sum to one. Thus the finite
+contributions to the two positive parts are \(\log P,\log D\),
+and the finite contribution to the error mean is
+\(\log P-\sum_i\log a_i-\log z\).
+
+We want \(P,D\) just below \(t\), and the top and bottom magnitudes
+just below \(A,B\), respectively. These choices require target
+numerators \(At^2,Bt>1\). The first follows from \(A>1\). For the
+second, \eqref{rare:room} gives \(t^{2d}>4/c_d\), and direct
+substitution gives \(4B^{2d}>c_d\) in both cases.
+Positive rational powers of any given prime are dense above one.
+We can therefore approach these targets from below, first choosing
+\(P,D<t\), then \(a_i<APD,\ z<BP\), using distinct primes.
+
+At infinity the norms of \(Y_v,E_v\) are at most one, since their
+limiting squares are respectively
+\[
+      d\left(\frac{A}{1+x}\right)^2=1,\qquad
+      d\left(\frac{xA}{1+x}\right)^2+B^2=1 .
+\]
+Thus both log-positive conditions hold. As we approach the targets,
+the full mean error tends to
+\[
+    \log t-d\log(At^2)-\log(Bt)
+       =-20d h-\log c_d<-\sigma h.
+\]
+We can take all the approximations sufficiently close to obtain
+\eqref{rare:prem}. This example has \(r=d+1\) and maximum
+approximant rank \(d\). It proves the remaining lower bounds of
+Theorem~\ref{rare:main}.
+
+
+\subsection{Two rational examples}
+
+The same calculation works for pairwise coprime integers
+\(P,D,a_1,\ldots,a_d,z\). In the finite table use the exact
+prime-power part at each prime dividing one of the integers.
+After summing, the log formulas are unchanged. Here are two
+choices over \(\Q\), with \(t=\max(P,D)\) and \(h=(\log t)/10\).
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(d\)&\(P\)&\(D\)&\(a_1\)&\(a_2\)&\(z\)&\(\sigma\)\\
+\midrule
+1&13&12&233&---&11&20.67\\
+2&98&97&11201&11199&73&40.02\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the two rows respectively the squared norms
+\((F_\infty(E)^2,F_\infty(Y)^2)\) are
+\[
+  \left(\frac{211105}{219024},\frac{54289}{54756}\right),
+  \qquad
+  \left(\frac{2257034033}{2259100900},
+            \frac{1128960009}{1129550450}\right).
+\]
+All four are below one. For each row
+\[
+  F_\infty(E)^2\left(\frac{P}{z\prod_i a_i}\right)^2
+    <t^{-\sigma/5},\qquad 16<t^{\sigma/5}.
+\]
+These two rational-power comparisons give the strict error
+inequality and the strict lower bound on \(\sigma h\).
+The script \rarefile{check_matrix_choice.py} checks them by clearing
+powers. It also checks the stated intervals for \(\sigma_d\)
+by enclosing \(\log(c_d^2)\) and \(\log 2\) by the first 48 terms
+of \(2\sum_{j\ge0} y^{2j+1}/(2j+1)\), \(y=(x-1)/(x+1)\) for
+\(\log x\), and a geometric tail.
+
+The construction in Section~\ref{rare:exceptions} lets the field
+vary. The two examples show that neither exception can simply be
+deleted when restricting the problem to \(\Q\). They leave the
+exact endpoints over \(\Q\) undetermined.
+
+
+\section{A stronger inequality for arbitrary placed tensors}
+\label{rare:tensors}
+
+Let \(S\) be a finite nonempty set of sites in the plane with
+width \(w>0\), half the perimeter of its convex hull. At every site
+group together all tensor indices located there. Write \(\Phi\)
+for a geometric tensor functional in
+\rarepre{3430}{OpenAI's sense}, with \(\Phi(0)=-\infty\).
+It is additive under tensor products, is unchanged by nonzero scalar
+multiplication and cannot increase under linear maps at individual
+sites. We use its sum inequality
+\[
+ e^{\Phi(\sum_i V_i)/w}\le\sum_i e^{\Phi(V_i)/w}.
+\]
+The existence and arithmetic properties of \(\Phi\) are the
+substantial imported inputs in this section.
+
+\begin{theorem}\label{rare:choice}
+Put \(\rareH(u)=-u\log u-(1-u)\log(1-u)\) and
+\(\alpha=\sigma/(2(\sigma+20))\). In the setting of
+\eqref{rare:prem}, one can choose a single functional obeying
+OpenAI's product formula such that
+\begin{equation}\label{rare:choose}
+  \Phi(T)\le\max_v\Phi(Y_v)+w\frac{\rareH(\alpha)}{\alpha}.
+\end{equation}
+One can replace \(\alpha\) by any \(0<\theta\le1/2\) for which
+\begin{equation}\label{rare:best}
+         (\sigma+20)\theta h+\rareH(\theta)<\sigma h .
+\end{equation}
+For every \(\sigma>0\) the displayed loss in \eqref{rare:choose}
+is strictly smaller than the original
+\(w\log(3/(2^\alpha-1))\).
+\end{theorem}
+
+\begin{proof}
+Put \(A_v=\log F_v(E_v)\) and
+\(B_v=\max(A_v,0)+\log^+ F_v(Y_v)\). Both have finite support,
+\(\rareavg{A}\le-\sigma h,\ \rareavg{B}\le20h\), and
+\(B_v\ge A_v\). Some \(Y_v\ne0\) by the product formula on an entry.
+Write \(p=\max_v\Phi(Y_v)\).
+
+The external input is the
+\rarepre{3605}{tensor-power height estimate}. It excludes
+decompositions \(T^{\otimes n}=U_v+V_v\) for every sufficiently
+large \(n\), at all places, with
+\[
+       F_v(U_v)\le\exp(n b_v),\qquad
+       \Phi(V_v)\le n(\Phi(T)-\delta)
+\]
+for a fixed \(\delta>0\) and fixed finitely supported \(b\)
+of negative mean. One may clear the entries of \(T\) by a single
+nonzero scalar \(c\). Adding \(\log|c|_v\) to \(A_v,B_v\) preserves
+both means and the ordering, and the geometric prices do not change.
+This gives the integral version required by the formal height lemma.
+
+Suppose that \eqref{rare:choose} with \(\theta\) fails.
+Expand \((E_v+Y_v)^{\otimes n}\), taking words with fewer than
+\(n\theta\) letters \(Y_v\) for \(U_v\), the others for \(V_v\).
+Each first-group word has log norm at most
+\(n((1-\theta)A_v+\theta B_v)\). At infinity allow
+\(\exp(n\rareH(\theta))\) for their number. Indeed under independent
+Bernoulli trials of parameter \(\theta\le1/2\), each such word has
+probability at least \(\exp(-n\rareH(\theta))\). At finite places
+the ultrametric inequality has no summation cost. The mean log
+bound per letter is at most
+\[
+               -(1-\theta)\sigma h+20\theta h+\rareH(\theta)<0 .
+\]
+
+For \(V_v\) re-expand \(E_v=T-Y_v\). Collect equal words in \(T,Y_v\).
+No word has lost any of its original \(Y_v\) positions. Each
+nonzero integer coefficient is immaterial to the geometric price.
+With \(x=\exp((p-\Phi(T))/w)\), for every \(t\ge1\)
+\[
+ \exp((\Phi(V_v)-n\Phi(T))/w)
+  \le \sum_{j\ge n\theta}\binom nj x^j
+  \le\left(\frac{1+tx}{t^\theta}\right)^n .
+\]
+Our strict assumption is \(\rareH(\theta)+\theta\log x<0\).
+Thus \(t=\theta/((1-\theta)x)>1\), and the logarithm of the
+base on the right is \(\rareH(\theta)+\theta\log x<0\),
+uniformly in \(v\). This contradicts the height estimate.
+
+At \(\theta=\alpha\), condition~\eqref{rare:best} follows from
+\(\rareH(\alpha)\le\log2<\sigma h/2\). Finally
+\[
+ \frac{\rareH(\alpha)}{\alpha}
+   \le\log\frac{\exp(1)}{\alpha}
+   <\log\frac3{2^\alpha-1},
+\]
+using \(-(1-\alpha)\log(1-\alpha)\le\alpha\),
+\(2^\alpha\le1+\alpha\) and \(\exp(1)<3\).
+\end{proof}
+
+
+\section{How far from sharp is the tensor bound?}\label{rare:width}
+
+For a fixed set \(S\) of \(k+1\) sites, \(k\ge1\), let
+\(\rareL(S,\sigma)\) be the supremum of
+\(\Phi(T)-\max_v\Phi(Y_v)\) over the data in \eqref{rare:prem}
+for functionals as in Theorem~\ref{rare:choice}. Then
+\[
+ \frac{20}{k}\ \le\
+   \liminf_{\sigma\downarrow0}\sigma\exp(\rareL(S,\sigma)/w)
+   \ \le\
+   \limsup_{\sigma\downarrow0}\sigma\exp(\rareL(S,\sigma)/w)
+   \ \le\ 20\exp(1).
+\]
+In fact the two limits for \(k=1\) are both 20 by
+Theorem~\ref{rare:main}. For the upper estimate take any fixed
+\(0<\lambda<1\) and put \(\theta=\lambda\sigma/(\sigma+20)\).
+Then \(\rareH(\theta)\to0\) while
+\((1-\lambda)\sigma h>2(1-\lambda)\log2\).
+Use \eqref{rare:best} and let \(\lambda\uparrow1\).
+
+For the lower estimate put \(N=\lceil20/(k\sigma)\rceil-1\).
+Assume \(N\ge1\). On \(0\le x_0,\ldots,x_k\le N\) write
+\(a(x)=\sum_{j=1}^k x_j-kx_0\).
+Take \(q\) a large square and set
+\[
+  Y_\infty(x)=q^{a(x)-kN/2},\qquad
+  T(x)=\mathbf1_{a(x)\ge0}Y_\infty(x),\qquad Y_p=0.
+\]
+We work over \(\Q\). With \(D=(N+1)^{k+1}\) and
+\(10h=(kN/2)\log q+\tfrac12\log D\),
+the two positive-part bounds hold for large \(q\). Indeed
+\(q^{kN/2}T\) is integral and has entries one on its diagonal,
+\(F_\infty(Y_\infty)\le\sqrt D\, q^{kN/2}\), and
+\(0<F_\infty(E_\infty)\le\sqrt D\,q^{-1-kN/2}\).
+The total mean error is at most \(-\log q+\tfrac12\log D\).
+This is at most \(-\sigma h\) for large \(q\) by \(kN\sigma<20\).
+
+The tensor \(Y_\infty\) is simple and has price zero.
+In \(T^{\otimes l}\) at each site restrict to the same set of words
+having fixed sum of squared letters, of size at least
+\((N+1)^l/(1+lN^2)\).
+For a nonzero entry, at each coordinate
+\(\sum_{j=1}^k x_j^2\ge kx_0^2\) by the support and
+Cauchy--Schwarz. Equality holds after summation over coordinates,
+so all the words must agree. The resulting array is a nonzero
+scalar times the shared diagonal, of price \(w\) times the logarithm
+of its size. Divide by \(l\) and take the limit to obtain
+\(\Phi(T)\ge w\log(N+1)\), as required.
+
+\paragraph{Verification.}
+The general tensor proof uses OpenAI's price theorem at
+\href{https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1}{revision \rarefile{0a7d702}}.
+The modules \rarefile{SeparateNorm}, \rarefile{WrittenChoice} and
+\rarefile{FiniteChoice} prove the separate norm estimate,
+\eqref{rare:choose} and the strict improvement in Lean 4.34.1.
+The exact matrix law and the exceptional constructions are written
+proofs. The rational checks certify the displayed numerical comparisons.
+AI systems assisted with proofs, implementation, review and writing.
+Bibliographic priority remains open.
+\endgroup
+\end{document}

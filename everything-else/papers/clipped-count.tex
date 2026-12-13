@@ -1,0 +1,787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A clipped count for the uniform radical estimate},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} CLIPPED COUNTS AND RADICALS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00O \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\oaifile}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Prb}{\mathbb P}
+\heading{A clipped count for the uniform radical estimate}
+
+\begin{abstract}
+We bound the simultaneous coefficient equations for the three
+directions in the effective Witt construction. Exact clipping by
+the degree in the second coordinate reduces the calculation to
+a pair of integrals involving the distribution of a maximum of
+independent exponentials. With the arithmetic transfer in the
+companion integer $abc$ package, the coefficient of $1/\log s$
+in the uniform radical error drops from $8/3$ to $2.544$.
+We give integer arithmetic for the integral enclosure. A second
+proof uses only finite sums, gives $2.56$, and has been replayed
+in the Lean kernel. It yields an explicit threshold at every
+positive real defect and a smaller search for the optimal multiplier.
+\end{abstract}
+
+\section{The uniform estimate}
+Use the digit length $s$, the cost function $\operatorname{cost}(s)$,
+and the transfer $\texttt{Setup.wideBuild}$ of the companion
+integer $abc$ package [I]. We retain the full cost function.
+Set
+\[
+ L=\log s,\qquad
+ \alpha=0.536,\quad \beta=0.636,\quad \gamma=2.730,\qquad
+ \lambda=1-\frac{2\beta}{L+\gamma}.
+\]
+\begin{theorem}\label{arith}
+Suppose $a+b=c$ are coprime positive integers. Let $H=\log c$,
+$R_0=\log\rad(abc)$, and take an integer $s\ge10^{10}$ with
+$\operatorname{cost}(s)\le H$. Then
+\[
+ \lambda(H-R_0)<\left(\frac{2.544}{L+2.730}+
+                      \frac{58}{s}\right)H.
+\]
+In particular
+\[
+     \frac{H-R_0}{H}
+       <\frac{2.544+58(L+2.730)/s}{L+1.458}.
+\]
+\end{theorem}
+The previous leading coefficient was $8/3$. The theorem changes
+the bound at each sufficiently large length, leaving the number
+of iterated logarithms unchanged. The new argument is a written
+proof with an exact numerical certificate. It uses the framework
+of OpenAI's effective proof. The Lean files of [I] and the present add-on cover the
+arithmetic transfer. Sections~6--10 give the finite variant.
+
+For the auxiliary polynomial work over a perfect field $K$ of
+characteristic $p$ and let $W_s(K)$ be the truncated Witt ring.
+Give the slot variables of two Witt vectors $X,Y$ weight $p^j$
+and energy $jp^j$ at slot $0\le j<s$. The $X$-weight counts
+only the weight in $X$. For each of three matrices $c_i$ over
+$W_s(K)$ write $f_i$ for the pullback of a slot polynomial $f$
+by the Witt-linear map with matrix $c_i$.
+\newpage
+\section{List of equations}
+Let $s\ge10^{10}$, $T\ge s^3$ be integers and put
+\[
+ P=p^{s-1},\qquad D=TP,\qquad
+ E=\frac{D}{L+\gamma},\qquad R=E/2,\qquad \delta=\beta-\alpha=0.1.
+\]
+\begin{theorem}\label{line}
+There is a nonzero polynomial $f$ homogeneous of weight $D$
+such that every $f_i$ has $X$-weight at least
+$A=D/2-\alpha E$. For all $e\ge2$ every term in $f_i(X^e,Y)$
+has exponent of $X_0$ at least
+$B_e=(e-1)(D/2-\beta E)$. The power is taken in the Witt ring.
+\end{theorem}
+
+Fix an energy threshold $l$. Use all weight-$D$ monomials of energy
+at most $l$ as variables. Both substitutions preserve this energy
+upper bound by
+\oaifile{Count/PullBounds}{26}{Count.PullBounds} and
+\oaifile{Count/Recipe}{62}{Count.energy\_pow}.
+We first set to zero coefficients of terms with $X$-weight
+below $A$ in each $f_i$. It then suffices for power $e$ to kill
+coefficients of terms of $X$-weight at least $eA$ with base
+exponent below $B_e$.
+
+Fix the exponents on the positive slots. Denote the weights
+on these slots by $U,V$ and write $x=(U-D/2)/E$,
+$y=(V-D/2)/E$. Define
+\[
+\begin{aligned}
+ I(x,y)&=(-x-y)_+,\\
+ C_1(x,y)&=(-x-\max\{y,\alpha\})_+,\\
+ C_e(x,y)&=\left(\min\left\{\frac{x+\beta}{e}-\delta,\,
+                           \alpha-y\right\}\right)_+\quad(e\ge2).
+\end{aligned}
+\]
+There are at least $E I(x,y)$ input monomials, by distributing
+$D-U-V$ over the two base slots when this amount is nonnegative.
+The number of first equations per system is at most $E C_1+1$,
+since the base exponent $v$ satisfies $0\le v<A-U$ and
+$v\le D-U-V$. For power $e\ge2$ the two base exponents $v,w$
+must satisfy
+\[
+ U+v+e(V+w)=eD,\qquad eA-U\le v<B_e.
+\]
+Thus $v$ lies in one residue class modulo $e$ and must also
+satisfy $v\le eD-U-eV$. The number of choices is at most
+\[
+             E C_e+\mathbf1_{x>\delta e-\beta}.
+\]
+Indeed the two widths after division by $e$ are exactly
+$E((x+\beta)/e-\delta)$ and $E(\alpha-y)$, before imposing $v\ge0$.
+This latter width is the extra clipping that we shall use.
+
+For a fixed positive part only finitely many powers can contribute.
+If a strict excess of variables holds, a nonzero kernel vector
+proves Theorem~\ref{line}. In what follows we select $l$ by averaging.
+\newpage
+\section{Independent exponentials}
+Give every tuple of positive exponents mass proportional to
+$\exp(-l_0/R)$, where $l_0$ is its energy. This is a product of
+geometric laws. Write $\mathbb E_s$ for expectation in this law.
+For $U$ one has the representation
+\[
+ U/R=\sum_{j=1}^{s-1}h_j\lfloor Y_j/h_j\rfloor,\qquad
+ h_j=p^j/R,\qquad Y_j\ \text{independent of law }\operatorname{Exp}(j).
+\]
+Here the parameter of an exponential is the rate. The sum
+$S=\sum_j Y_j$ has the law of the maximum of $n=s-1$ independent
+exponentials of rate one. Indeed their ordered values have density
+$n!\exp(-\sum_i u_i)$ on $0<u_1<\cdots<u_n$, which factors into
+exponential densities of rates $n,n-1,\ldots,1$ on the successive
+spacings. The rounding loss is at most $2P/R$.
+
+Put $Z=-n\log(1-\exp(-S))$. Then $Z$ is exponential of rate
+one and
+\[
+   \log n-\log Z\le S\le \log n-\log Z+Z/n
+\]
+by $v e^{-v}\le1-e^{-v}\le v$ for $v>0$.
+Consequently $x=(U/R-L-\gamma)/2$ couples to
+$X=(-\log Z-\gamma)/2$ with
+\[
+ \mathbb E|x-X|\le\frac1n+\frac{2(L+\gamma)}T<\frac{2}{s}.
+\]
+We use the same construction independently for $y,Y$. The common
+distribution function of $X,Y$ is
+$F(t)=\exp(-\exp(-2t-\gamma))$.
+
+The maximum representation also gives for every real $t$
+\[
+ \Prb(x>t)\le\exp(-2t-\gamma)
+\]
+by the union bound. Hence the expected number of rounding units
+in the list for one direction is bounded by
+$1+\exp(2\beta-\gamma)\sum_{e\ge2}\exp(-2\delta e)\le7$.
+For $e>80$ the same inequality gives
+\[
+ \sum_{e>80}\mathbb E_s C_e\le
+ \sum_{e>80}\frac{\exp(2\beta-\gamma-2\delta e)}{2e}
+ <10^{-7}.
+\]
+Each of $I,C_1,\ldots,C_{80}$ is Lipschitz with constant one
+for the sum norm on $\RR^2$. Thus
+\[
+\begin{aligned}
+ \mathbb E_s\!\left[I-3\sum_{e\ge1}C_e\right]-21/E
+ \ \ge\ &\mathbb E\!\left[I(X,Y)-3\sum_{e=1}^{80}C_e(X,Y)\right]\\
+ &{}-\frac{4(1+240)}s-3\cdot10^{-7}-21/E .
+\end{aligned}
+\]
+The three subtracted terms sum to less than $10^{-6}$.
+\newpage
+\section{A rational certificate}
+Write $K(t)=F(t)F(-t)$. By integrating interval lengths,
+\[
+\begin{aligned}
+ \mathbb E I(X,Y)&=\int_{\RR} K(t)\,dt,\\
+ \mathbb E C_1(X,Y)&=\int_{\alpha}^{\infty}K(t)\,dt,\\
+ \mathbb E C_e(X,Y)&=\int_{-\infty}^{\alpha} F(t)
+        \big(1-F(e(\beta-t)-\beta)\big)\,dt \qquad(e\ge2).
+\end{aligned}
+\]
+For the last identity integrate the event that the clipped cost
+exceeds $v>0$ and substitute $t=\alpha-v$. For the first two
+count the interval between $Y$ and $-X$, with the additional lower
+cutoff $\alpha$ in the second case. Thus the desired difference is
+\[
+  2\int_0^\alpha K(t)\,dt-\int_\alpha^\infty K(t)\,dt
+  -3\int_{-\infty}^\alpha F(t)
+        \sum_{e=2}^{80}\big(1-F(e(\beta-t)-\beta)\big)\,dt.      \tag{1}
+\]
+Use the grid of mesh $1/20000$ on $[-8,8]$. The even function
+$K(t)=\exp(-2e^{-\gamma}\cosh(2t))$ decreases on the positive
+half-line, so take right endpoints on $[0,\alpha]$ and left
+endpoints on $[\alpha,8]$. The last integrand is increasing, so
+take right endpoints on $[-8,\alpha]$. Replacing arguments of
+$F$ in $1-F$ by their minimum with $8$ preserves the lower bound
+on (1). The total omitted tails cost less than $10^{-5}$.
+Indeed $F(-t)\le\exp(\gamma-2t)$ for $t\ge8$, and for $t<-8$
+each summand in the last integral is at most
+$\exp(2\beta-\gamma-2e(\beta-t))$.
+
+The accompanying script \texttt{clipped\_surplus.py} evaluates
+the grid bound with rational endpoints. For $0\le z\le 2^{34}=m$
+it applies
+\[
+    (1-z/m)^m\le\exp(-z)\le(1+z/m)^{-m}.
+\]
+It rounds outwards to denominator $2^{100}$ at each squaring.
+Positive exponentials use reciprocals. The script checks every
+argument against the domain of the inequalities. The lower bound
+before subtracting the tails is at least $346\cdot10^{-6}$
+after downward rounding to a millionth. In particular (1) exceeds
+$1/4000$.
+
+\begin{proof}[Conclusion of Theorem~\ref{line}]
+Multiplying the resulting positive surplus by $E$ and the
+partition sum gives a lower bound on the integral of the
+unweighted excess against $\exp(-l/R)\,dl/R$ on $l\ge0$.
+This follows by integrating the indicator $l\ge l_0$ of each tuple.
+The separate sums converge by the preceding estimates. At some
+finite $l$ the number of variables therefore exceeds the number
+of equations, as required.
+\end{proof}
+\newpage
+\section{Transfer and formal scope}
+
+\begin{proof}[Proof of Theorem~\ref{arith}]
+The starting polynomial of Theorem~\ref{line} has
+$A\ge\lambda D/2$ and $B_e=\lambda(e-1)D/2$.
+The condition $e=1$ on the base slot at this nominal degree
+is automatic. Thus it gives the \texttt{Supply} hypothesis of
+\texttt{ABCHeight.Shift.from\_supply} in \texttt{MaximumTransfer}.
+
+Here is the parameter calculation. The realization in
+\texttt{DigitParameters} gives a setup of length $s$ for the
+triple after reordering $a,b$ so that $a\le b$.
+Write $T_0\ge s^3+2$ for the probe degree, and use
+$T=T_0-2$ in Theorem~\ref{line}. The specialization argument of
+\texttt{ShiftSpecialize} gives a polynomial nonzero at the target,
+of degree at most $T_0P$, with nominal degree $\lambda T_0P$
+and loss $6P$. This is
+\texttt{ABCHeight.Shift.witness\_of\_supply}.
+The argument uses the original eventual span theorem in the
+auxiliary prime and the bound $\lambda\le1$ for the two units of
+degree padding.
+
+Set $u=3\beta/(2(L+\gamma))\le1/8$.
+Then $\lambda=1-4u/3$, as required by the nominal degree
+in \texttt{ShiftNominal}. If
+\[
+        (8u/3+58/s)H\le(1-4u/3)(H-R_0),
+\]
+the proposition \texttt{Setup.wideDeficit} holds. The witness
+then triggers \texttt{Setup.wideBuild}, contradicting the
+single-target theorem of digit transport.
+Since $8u/3=2.544/(L+\gamma)$, the result follows.
+\end{proof}
+
+\paragraph{References to the source files.}
+The package [I] uses
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC}{OpenAI/math revision \texttt{0a7d702}}
+and local digit, cost and transfer modules.
+The length cost denoted $\operatorname{cost}(s)$ here is exactly
+\texttt{ABCHeight.Digits.cost}. In [I] the degree computation
+is in \texttt{ShiftNominal}, the deficit and divisibility in
+\texttt{ShiftProbe}, and the final implication in
+\texttt{ShiftTarget}. The original bound appears in
+\texttt{ShiftConfirmed}. In the add-on \texttt{MaximumTransfer}
+the only input to the transfer from the new count is a nonzero
+initial polynomial for every sufficiently large integer degree
+$T\ge s^3$, with the prescribed homogeneous weight and the two
+families of orders.
+
+\paragraph{Two levels of verification.}
+The integral argument of Sections~2--4 uses the exact script
+described above. The next section gives a second calculation
+fully formalized in Lean, including the coefficient count.
+Its leading coefficient is slightly larger.
+\newpage
+\section{A finite comparison with kernel replay}
+
+\begin{theorem}\label{checked}
+Under the hypotheses of Theorem~\ref{arith},
+\[
+  \left(1-\frac{1.28}{L+2.7868}\right)(H-R_0)
+     <\left(\frac{2.56}{L+2.7868}+\frac{58}{s}\right)H.
+\]
+\end{theorem}
+
+We give details of a direct finite proof. We use both tails
+of the positive weight on a finite box. The two sides of the
+box are independent. This allows products of one-dimensional
+probabilities to pay for each of the clipping corrections.
+The Lean package covers the calculation through the arithmetic conclusion.
+
+\paragraph{Maximum comparison on the box.}
+Take exponents at each positive slot from $0$ to $sD$, with
+probability proportional to $\exp(-l_0/R)$ for any $R>0$.
+Let $U$ again be the total positive weight in $X$. Then
+\[
+       \Prb(U\ge t)\le 1-(1-\exp(-t/R))_+^{s-1}.              \tag{2}
+\]
+To see this using only finite sums, put
+$F_j(u)=1-(1-\exp(u/R))_+^j$ for $j\ge1$ and
+$F_0(u)=\mathbf1_{u\ge0}$. These functions are increasing.
+For $d>0$, set $z=\exp(u/R)$ and $q=\exp(-d/R)$. Then
+\[
+ (1-q^{j+1})F_j(u)+q^{j+1} F_{j+1}(u+d)\le F_{j+1}(u).
+\]
+For $j=0$ this follows from $F_1(u)=\min(1,z)$.
+For $j\ge1$, the case $z\ge1$ is immediate. Otherwise
+$q\le z\cdot1+(1-z)(q-z)_+/(1-z)$, and convexity gives
+\[
+ q^{j+1}\le z+(1-z)\left(\frac{(q-z)_+}{1-z}\right)^{j+1}.
+\]
+Rearrangement proves the recursion. In slot $j+1$ take
+$d=p^{j+1}$. Substitute $u+id$ successively, multiply by
+$q^{(j+1)i}$ and telescope over $0\le i\le sD$. Monotonicity
+at the upper endpoint shows that the normalized geometric
+average of $F_j(u+id)$ is at most $F_{j+1}(u)$.
+Apply this one slot at a time starting at $F_0(U-t)$ to prove (2).
+See \texttt{maximum} in \texttt{MaximumLaw}, namespace
+\texttt{OAI.NumberTheory.ABC.Count.Maximum}.
+
+For $z_t=s\exp(-t/R)\le0.19$, (2) gives the bound
+$z_t-7z_t^2/15$. Indeed we may increase the exponent $s-1$ to $s$
+and bound $1-(1-v)^s$ above by its cubic Taylor polynomial at
+zero for $v=\exp(-t/R)$. The inequality follows since
+$(1-1/s)(1/2-0.19/6)>7/15$ for $s\ge10000$.
+\newpage
+With $\Phi(z)=z-7z^2/30$ we obtain
+\[
+      \mathbb E(U-t)_+\le R\Phi(z_t)\qquad(z_t\le0.19).         \tag{3}
+\]
+This follows by integrating the tail bound. The proof of
+\texttt{calls2} in \texttt{MaximumCurve} works entirely on the finite support.
+Between successive strikes $t\le v$ the expected payout drops by
+$(v-t)\Prb(U\ge v)$. The decrease of $R\Phi(z_t)$ is at least
+$(v-t)(z_v-7z_v^2/15)$, using $x\le\sinh x$ at $x=(v-t)/R$.
+Induct from the largest strike.
+
+\paragraph{A lower comparison.}
+For $0<R\le D$ a converse with explicit rounding loss holds,
+\[
+  F_{s-1}(-t-sP)-1/s\le\Prb(U\ge t),\qquad P=p^{s-1}.       \tag{4}
+\]
+For $j\ge1$ put $d=p^j$, $q=\exp(-d/R)$ and $r=q^j$. Then
+\[
+  F_j(u-d)\le(1-r)F_{j-1}(u)+rF_j(u).
+\]
+The case $j=1$ follows directly from $F_1$. For $j\ge2$,
+write $z=\exp(u/R)$. The inequality is immediate if $z\ge1$.
+Otherwise it is
+\[
+ (1-z)^{j-1}(1-q^j z)
+     \le \big(1-z+(1-q)z\big)^j,
+\]
+by $1-q^j\le j(1-q)$ and the first two binomial terms.
+
+The discrete geometric tail in this slot has mass $r^{sD+1}$
+beyond $sD$. Its contribution on truncation is at most
+\[
+ \frac{r}{(1-r)sD}
+ \le\frac{R}{sDjp^j}\le\frac1{s\,j(j+1)},
+\]
+by the mean of the geometric distribution and $p^j\ge j+1$.
+Summing the recursion first over the full geometric law gives
+$\mathbb E F_{j-1}(u+id)\ge F_j(u-d)$. Conditioning on
+$i\le sD$ subtracts at most the tail mass from this lower
+bound, since $0\le F_{j-1}\le1$.
+The Lean lemma \texttt{reverse\_peel} in \texttt{ReverseLaw}
+proves the same estimate by finite summation by parts, subtracting
+the affine correction $i/(sD)$ at the boundary.
+Summing the errors and the shifts over the $s-1$ slots gives (4).
+\newpage
+\section{A finite grid of coupled tests}
+
+For the proof of Theorem~\ref{checked}, introduce the scale and
+normalized variables
+\[
+ H_s=\sum_{1\le j<s}1/j,\qquad
+ R=\frac{D}{2(H_s+2.21)},\qquad
+ x=\frac{U-D/2}{R},\qquad y=\frac{V-D/2}{R}.
+\]
+In this section all widths are in units of $R$.
+We use
+\[
+  L+0.5768\le H_s\le L+0.582,\qquad
+  R\ge 10^5sP,\qquad
+  -2.2101\le\mathbb E x\le-2.21.                            \tag{5}
+\]
+The harmonic bounds follow by starting at $128$ and comparing
+$1/j-\log(1+1/j)$ with the differences of reciprocals, with
+lower coefficient $1/2$ and upper coefficient $1$. For the
+middle bound, $H_s+2.21\le s/200$ and $D\ge s^3P$ suffice.
+For the mean, the untruncated slot of weight $d=p^j$ contributes
+$d/(\exp(jd/R)-1)$, between $R/j-d$ and $R/j$. The truncated
+mean loses $(sD+1)d/(\exp((sD+1)jd/R)-1)$ per slot, at most
+$2R^2/((sD+1)j^2d)$ by the quadratic exponential bound.
+This proves (5). The equivalent Lean estimate \texttt{mean\_floor}
+in \texttt{JointRaw} uses the finite summation by parts bound of [I].
+
+\paragraph{Counting the equations.}
+Impose $X$-weight $A=D/2-1.08999R$ and base exponent
+$B_e=(e-1)(D/2-1.28R)$. Set $a=1.08998$ locally and
+\[
+  B_e^*(x)=\frac{(x+1.28-0.19e)_+}{e},\qquad
+  C(x,y)=\min\{(-x-a)_+,(-x-y)_+\}
+   +\sum_{e=2}^J\min\{B_e^*(x),(1.09-y)_+\}.
+\]
+There are at least $R(-x-y)_+$ inputs and at most
+$RC(x,y)+1$ equations per direction. Indeed for $e=1$ use
+the first count of Section~2. For $e\ge2$ label the exponent
+$v$ by
+\[
+           1+\left\lfloor\frac{v-(eA-U)}e\right\rfloor.
+\]
+It is injective by the residue class condition of Section~2.
+The two widths follow from $v<B_e$ and $v\le eD-U-eV$,
+respectively. Rounding is absorbed by $0.00001R\ge1$.
+Take $J\ge17$ large enough to include all nonempty tests in
+the finite box.
+\newpage
+\paragraph{A first estimate before clipping.}
+Define
+\[
+   C^*(x)=(-x-a)_++\sum_{e=2}^J B_e^*(x).
+\]
+The first term is at most $-x-a+B_1^*(x)$. For the threshold
+$t=D/2-(1.28-0.19e)R$ the parameter in (3) is bounded by
+\[
+ z_t\le z q^e,\qquad z=0.22166,\quad q=0.82697 .
+\]
+Indeed $z\ge\exp(-1.5068)$ and $q\ge\exp(-0.19)$ by
+(5), and $zq<0.19$. As $\Phi$ increases on $[0,0.19]$,
+\[
+ \mathbb E C^*(x)
+ \le 1.12012 - z\log(1-q)
+           -\frac7{30}z^2\sum_{e=1}^{16}\frac{q^{2e}}e
+ \le 1.49587 .
+\]
+Here $-\log(1-q)\le1.7544$ and the finite sum is at least
+$1.146$. This leaves a shortfall of $3(1.49587)-4.42=0.06761$
+per unit of $R$ before rounding.
+
+\paragraph{What clipping recovers.}
+For the inputs and first equations the gain is
+\[
+ F(x,y)=(x+y)_+
+       +3\big((-x-a)_+-\min\{(-x-a)_+,(-x-y)_+\}\big).
+\]
+Write $M=(\min(x,a)+\min(y,a))_+$ and
+$S(x,y)=\min\{(x-a)_+,(-y-a)_+\}$. Then
+\[
+   \mathbb E F=2\,\mathbb E (x-a)_+
+                +\mathbb E M+\mathbb E S(x,y).
+\]
+To see this, the difference of the two first charges equals
+$S(y,x)$. We also have
+\[
+  (x+y)_++S(x,y)+S(y,x)=(x-a)_++(y-a)_++M
+\]
+by splitting at $x=a$ and $y=a$. Now use symmetry. Higher
+equations save the additional amount
+\[
+          3\sum_{e=2}^J \mathbb E\, (B_e^*(x)-(1.09-y)_+)_+ .
+\]
+The central point is that the factors in each two-variable
+test below belong to independent halves of the box.
+The finite proof \texttt{avg\_independent} in \texttt{JointLaw}
+exchanges the $Y$-coordinates in two copies of the box.
+This bijection preserves product mass.
+\newpage
+\paragraph{Tail bounds used by the grid.}
+The following are consequences of (2), (4) and (5).
+\[
+\begin{array}{ll}
+ \Prb(x\ge v)\ge0.0555\,e^{-v}       &(-1.09\le v\le5),\\
+ \Prb(x\ge1.09+u)\ge0.0202\,e^{-u}   &(0\le u\le8),\\
+ \Prb(y<-1.09-u)\ge1-0.184\,e^u      &(0\le u\le1.6).
+\end{array}                                                       \tag{6}
+\]
+Take $t=D/2+vR$. Then $(s-1)\exp(-(t+sP)/R)$ is at least
+$0.06125\,e^{-v}$. For $v=1.09+u$ it is at least
+$0.0205\,e^{-u}$. These bounds follow from $sP/R\le10^{-5}$,
+$e^{-2.7921}\ge0.06126$ and $e^{-3.8821}\ge0.02051$.
+For either stated lower value $w$,
+(4) gives probability at least $w-w^2/2-1/s$.
+Use $\exp(1.09)\le3$ and $\exp(-8)\ge0.0003$.
+The last line of (6) follows by (2) and the union bound,
+since $\exp(-1.6968)\le0.184$.
+
+\paragraph{Grid principle.}
+Set $d=1/200$. If tests $T_j$ for $1\le j\le n$
+satisfy $G\ge(j-i+1)d'$ whenever $i\le j$ and both
+$T_i,T_j$ hold, then $G\ge d'\sum_j\mathbf1_{T_j}$ for
+$G\ge0$. Use the first and last successful test.
+We shall use the sum bound
+\[
+   d\sum_{j=1}^n\exp(-jd)\ge0.995\,(1-\exp(-nd)),
+\]
+obtained by telescoping using $\exp(-d)\ge1-d$.
+
+\begin{itemize}
+\item For $(x-a)_+$ test $x\ge1.09+jd$ for $1\le j\le1600$.
+With $d'=d$, (6) gives expectation at least
+$0.0202\cdot0.995(1-0.001)\ge0.02007$.
+\item For $S$ impose also $y<-1.09-jd$ and take $n=320$.
+The expectation is at least
+$0.0202(0.995(1-0.203)-1.6\cdot0.184)\ge0.010$,
+using $\exp(-1.6)\le0.203$.
+\item For $M$ use $n=432$ and require
+$x\ge-1.08+jd$, $y\ge1.08-(j-1)d$. Both thresholds
+are at most $a$. The expectation is at least
+$2.16\cdot0.0555^2\cdot0.995\ge0.0066$.
+\end{itemize}
+\newpage
+\paragraph{Tests after a higher power.}
+For $1\le m\le16$, set $e=m+1$ and $d'=d/m$.
+Use $432$ tests with the paired thresholds
+\[
+      x\ge -1.09+0.19m+(m+1)jd',\qquad
+      y\ge 1.09-(j-1)d'.
+\]
+A success at $j$ implies $B_e^*(x)\ge jd'$. A success at
+$i\le j$ gives $(1.09-y)_+\le(i-1)d'$.
+Thus the grid applies to $(B_e^*(x)-(1.09-y)_+)_+$.
+For $m\le8$ and $m\ge8$ separately, substitution shows that
+both thresholds lie in $[-1.09,5]$. Their sum is
+$0.19m+jd+d'$. By independence and (6) the probability of
+each test is at least
+\[
+             0.0555^2\cdot 0.826^m\cdot0.995\,\exp(-jd).
+\]
+Since $\exp(-2.16)\le0.116$, the resulting expectation
+for power $e$ is at least $0.00269\cdot0.826^m/m$.
+Sum over $m=1,\ldots,16$ and use
+$\sum_{m=1}^{16}0.826^m/m\ge1.73$.
+The expectation summed over the higher equations is at least
+$0.00465$ per direction.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{checked}]
+The total expected gain is at least
+\[
+      2\cdot0.02007+0.010+0.0066+3\cdot0.00465=0.07069.
+\]
+It exceeds the shortfall by $0.00308$, and $0.00308R>3$ pays
+the remaining rounding. A positive weighted surplus gives an
+energy sublevel with strictly more variables than equations,
+by summation by parts as in Section~4. Capping the level at $sD$ is harmless since
+energy above $sD$ implies $U+V>D$.
+
+The resulting polynomial supplies
+$\lambda'=1-1.28/(L+2.7868)$. Indeed $R\le D/(2(L+2.7868))$
+by (5), so $A\ge\lambda'D/2$ and
+$B_e\ge\lambda'(e-1)D/2$. Apply Section~5 with
+$u=0.96/(L+2.7868)$.
+\end{proof}
+\begingroup\small\raggedright
+The central declarations are \texttt{good} in \texttt{JointGood},
+\texttt{gain\_floor} in \texttt{JointCredit},
+\texttt{sublevel} in \texttt{JointBudget}, and
+\texttt{count} in \texttt{JointCount}. All belong to
+\texttt{OAI.NumberTheory.ABC.Count.Joint}.
+The arithmetic conclusion is \texttt{ABCHeight.Joint.improved}.\par\endgroup
+\newpage
+\section{Two explicit thresholds}
+Use the height notation of [I],
+\[
+  \mathcal T_m=2^{(2^{2^{50m}})^3},\qquad
+  s(t)=\max\{10^{10},\lceil e^t\rceil\}.
+\]
+The following statements concern $H=\log c$ or $8\log r$,
+so there is another exponential to convert the threshold to a
+bound on the integers.
+
+\begin{cor}
+For a primitive positive sum $a+b=c$, one has
+$\tfrac{15}{16}\log c<\log\rad(abc)$ whenever
+$\log c\ge\mathcal T_{64}$.
+\end{cor}
+
+\begin{cor}
+Let $r>v>0$ be odd coprime integers. Write
+\[
+  W(r,v)=\rad(rv(r-v)(r+v))\sqrt{\sfk(r^4+v^4)},
+\]
+where $\sfk$ is the squarefree kernel, keeping primes of odd
+valuation. If $W(r,v)\le r^{4-1/16}$ then $8\log r<\mathcal T_{511}$.
+Theorem~\ref{arith} gives $8\log r<\mathcal T_{508}$.
+\end{cor}
+
+\begin{proof}[Proof of the corollaries]
+Take $t\ge23$ and order loss $\eta>0$. At length $s=s(t)$ the
+sufficient conditions for $(1-\eta)H<R_0$ are respectively
+\[
+ \eta(t+1.5067)\ge 2.56,\qquad
+ \eta(t+1.4579)\ge 2.544 .
+\]
+Indeed $s\ge e^t\ge326250(t+3)^2$ by retaining $t^{17}/17!$
+and using $(t+3)^2\le2t^2$. Thus
+$58/s\le 0.0001\,\eta/(t+3)$ in either case. Apply the corresponding
+theorem using $L\ge t$. The digit cost is at most $\mathcal T_m$
+for the entries below by \texttt{master\_fits} in \texttt{ShiftCost}, since
+$54t+73.51\le 50m\log2$.
+\[
+ \begin{array}{c|cc|cc}
+     &\multicolumn{2}{c|}{\text{Theorem~\ref{checked}}}
+     &\multicolumn{2}{c}{\text{Theorem~\ref{arith}}}\\
+   \eta&t&m&t&m\\\hline
+   1/16&39.454&64&39.247&64\\
+   1/128&326.174&511&324.175&508
+ \end{array}
+\]
+For the second row, apply the radical inequality to
+$v^8+(r^8-v^8)=r^8$. The upper bound
+$\rad(v^8(r^8-v^8)r^8)\le r^4 W(r,v)$ is
+\texttt{odd\_radical} in \texttt{WeightedOddRadical} of [I].
+This contradicts the strict lower bound when
+$W(r,v)\le r^{4-1/16}$.
+\end{proof}
+\begingroup\small\raggedright
+The thresholds $64,511$ are \texttt{sixteenth\_64} and
+\texttt{quartic\_511\_odd} in \texttt{ABCHeight.Joint}.
+The index $508$ uses the written proof with the integer script.\par\endgroup
+
+\newpage
+\section{Every real defect}
+
+\begin{theorem}\label{uniform}
+For every $\eta>0$ define
+\[
+   m(\eta)=\max\left(38,\left\lceil
+               \frac{3.988764}{\eta}-0.22655\right\rceil\right).
+\]
+Every primitive positive sum with $H\ge\mathcal T_{m(\eta)}$
+satisfies $(1-\eta)H<R_0$.
+More precisely, at any fixed integer $m\ge38$, it suffices to have
+\[
+       H\ge\mathcal T_m,\qquad 3.988764\le\eta(m+0.226554).
+\]
+\end{theorem}
+\begin{proof}
+Choose $t=(50m\log2-73.51)/54$. Since $m\ge38$, one has
+$t\ge23.026$. Hence $\operatorname{cost}(s(t))\le\mathcal T_m$
+by \texttt{master\_fits}. The lower bound $\log2>0.693147180$
+gives
+\[
+      2.56(m+0.226554)\le3.988764(t+1.5067).
+\]
+Apply Section~8. Rounding up gives the first assertion.
+\end{proof}
+
+For the same real defect $0<\eta<1/2$, the original
+\oaifile{Effective/Statement}{32}{Effective.heightThreshold}
+is exactly $\mathcal T_{m_0(\eta)}$ for
+$m_0(\eta)=\lceil 64000/\eta\rceil$. The following comparisons
+are for the integer indices inside this tower.
+\begin{itemize}
+\item For $m=m(\eta)>38$ the inequalities are
+\[
+   15726m<m_0(\eta),\qquad 16045m<m_0(\eta)+12411 .
+\]
+Indeed $m<3.988764/\eta+0.77345$ and
+$16045\cdot3.988764<64000$. Now use $m\ge39$.
+\item On the entire interval $0<\eta<1/2$ one has
+$3368m<m_0(\eta)$, including $m=38$.
+\item When $0<\eta\le1/10$ one has
+\[
+      3.988764-0.22655\eta\le\eta m
+       <3.988764+0.77345\eta.
+\]
+Thus $m_0(\eta)/m(\eta)$ tends to $64000/3.988764$
+as $\eta$ decreases to zero.
+\end{itemize}
+The finite inequalities are in \texttt{JointUniform}.
+The resulting thresholds still grow extremely rapidly.
+
+\newpage
+\section{Search for the optimal multiplier}
+
+Fix $\delta>0$. For a primitive positive triple define
+\[
+    B_\delta(a,b,c)=\frac{c}{\rad(abc)^{1+\delta}},\quad
+    n(\delta)=\max\left(38,\left\lceil
+          \frac{3.988764}{\delta}+3.762214\right\rceil\right),
+    \quad C_\delta=3^{\mathcal T_{n(\delta)}}.
+\]
+\begin{theorem}
+All triples with $c\ge C_\delta$ satisfy
+$B_\delta(a,b,c)<B_\delta(1,1,2)=2^{-\delta}$.
+The largest value on $c<C_\delta$ is therefore attained,
+is the least valid multiplier, and equals the optimum
+in \oaifile{Effective/Statement}{68}{Effective.optimum}.
+This smaller range contains all maximizing triples.
+\end{theorem}
+\begin{proof}
+The rounding gives $n(\delta)=m(\delta/(1+\delta))$.
+To obtain strict comparison with the seed, spend a small part
+of the constant term in Theorem~\ref{uniform}. Put $n=n(\delta)$,
+$\eta=\delta/(1+1.000001\delta)$. Then
+\[
+ \eta(n+0.226554)\ge 3.988764,
+\]
+because $0.226554-0.22655>10^{-6}\cdot3.988764$.
+Also $\mathcal T_n\ge10^6(n+1)$ by $n+1\le 2^n$
+and $2^{49}>10^6$. For $c\ge C_\delta$ we have
+$H\ge\mathcal T_n$ since $\log3>1$, and $H\eta/10^6>\log 2$.
+The theorem gives
+\[
+    \log B_\delta < H-(1+\delta)(1-\eta)H
+           =-\delta H\eta/10^6<-\delta\log2 .
+\]
+The window is finite and contains the seed. It lies inside
+the original cutoff by the comparison in Section~9
+since $\delta/(1+2\delta)<\delta/(1+\delta)$ and $m$ decreases
+weakly in the defect.
+\end{proof}
+
+For $\delta=p/q$ with $p,q$ positive integers one computes
+$n(\delta)$ by taking the larger of $38$ and
+\[
+    \left\lfloor
+       \frac{3988764q+3762214p+10^6p-1}{10^6p}
+    \right\rfloor .
+\]
+The file \texttt{JointSearch} proves the exact integer cutoff,
+enumeration of all maximizers, the rational value of the
+$q$-th power of the optimum, and dyadic decoding using
+the comparisons of \oaifile{Effective/Search}{66}{Effective.Search}.
+No large tower is evaluated.
+
+\begingroup\small\raggedright
+All 21 add-on modules compiled with Lean~4.34.1,
+warnings as errors, and passed individual \texttt{leanchecker} replay.
+See \texttt{upstream/advances} for the sources and replay record.\par\endgroup
+
+\end{document}

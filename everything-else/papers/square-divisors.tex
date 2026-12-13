@@ -1,0 +1,880 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Square divisors and asymmetric Witt orders},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SQUARE DIVISORS AND WITT ORDERS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00P \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\oaifile}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Prb}{\mathbb P}
+\heading{Square divisors and asymmetric Witt orders}
+
+\begin{abstract}
+Let $\Delta_j(n)=\sum_p(v_p(n)-j)_+\log p$. We bound
+$\Delta_1$ and $\Delta_2$ simultaneously for a chosen member of an
+integer $abc$ triple. Two separate degree limits force large
+base exponents after aligned changes of variables. We combine
+a quadratic estimate for the number of admissible inputs with
+the exact stride of the coefficient equations. This gives
+an explicit bound on all square divisors of $1+169\cdot29^{2n}$
+at an extremely large height threshold. We determine the
+limiting square coefficient in a specified counting model.
+\end{abstract}
+
+\section{The estimate}
+Write $r(n)=\log\rad(n)$, using natural logarithms. Then
+\[
+  \Delta_1(n)=\log n-r(n),\qquad \Delta_2(n)=\Delta_1(n/\rad(n)).
+\]
+For an integer $M\ge10^{16}$ set
+\[
+ L=\log M,\quad k=\lceil L\rceil,\quad u=1/M,\quad
+ g=\frac{1}{12}-\frac{\log(4k)}{12L}-\frac u2,\quad
+ \mathcal H(M)=\exp(\exp(145\cdot10^{30} M^{54})).
+\]
+In particular $1/16\le g<1/12$. The numerical thresholds are very large.
+
+\begin{theorem}\label{main}
+Let $a+b=c$ with $0<a\le b$ coprime integers and
+$H=\log c\ge\mathcal H(M)$. Choose one entry $x$ and denote by
+$y,z$ the other two. Then
+\[
+ \mathbf1_{x=a}\,g(H-\log a)+\frac{\log k}{13 k}\Delta_1(x)
+       +\frac{\Delta_2(x)}{32}
+ < \frac12 r(yz)+\frac{12H}{M}.                         \tag{1}
+\]
+\end{theorem}
+
+For example, $F_n=1+169\cdot29^{2n}$ has $r(yz)\le\log377$
+when $x=F_n$. Hence, if $d^2\mid F_n$ and $w^3\mid F_n$,
+\[
+  \frac{\log k}{13 k}\log d+\frac{\log w}{32}
+       < 12.02\,\frac{\log F_n}{M}
+         \qquad(\log F_n\ge\mathcal H(M)).
+\]
+The two divisors can share prime factors. The estimate holds
+regardless of the remaining factorization, even when the primes
+in the divisors vary with $n$. Indeed $\log d\le\Delta_1(F_n)$ and
+$\log w\le\Delta_2(F_n)$ by comparing valuations prime by prime.
+The term $\tfrac12\log 377$ fits inside $0.02H/M$ since
+$H\ge\mathcal H(M)$ implies $H/M\ge10000$.
+
+This note uses the effective proof machinery of OpenAI together
+with our earlier arithmetic specialization. The change concerns the
+count of simultaneous vanishing conditions. The proof
+of the arithmetic estimate depends on OpenAI's formalism
+throughout. Section~6 treats the cost of the square test separately,
+including a converse for the counting procedure.
+\newpage
+\section{Input and output energies}
+For a prime $p\ge2k$, Witt length $s=M$ and integer $T\ge s^3$ set
+\[
+  D=Tp^{s-1},\quad E=uD,\quad R=D/(6L),\quad
+  A=(2g+u)D,\quad \theta=1-2/k,\quad t=\frac{\log k}{6k}.
+\]
+Work over a field $K$ of characteristic $p$. In the slot polynomial
+ring on two truncated Witt vectors $X,Y$, give slot $j$ the weight
+$p^j$ for $0\le j<s$. Write $W$ for weight in $X$ and $v$ for the
+exponent of $X_0$. In addition to ordinary energy $U_j=jp^j$,
+use two additive energies on monomials. Each table entry below
+is the energy divided by $p^j$.
+\[
+ \begin{array}{c|ccc}
+ &j=0&j=1&j\ge2\\\hline
+ V\text{ on either variable}&0&1-\theta&j-2\theta\\
+ V_*\text{ on }Y&0&1-\theta&j-2\theta\\
+ V_*\text{ on }X&0&1-\theta&j-\theta
+ \end{array}
+\]
+Upper bounds in $U,V$ survive constant Witt-linear changes of
+variables by monotonicity of the rates and triangularity of
+the Witt operations. See \texttt{pull\_energy} in \texttt{SeparateEnergy} and
+\oaifile{Count/PullBounds}{27}{Count.PullBounds}. An individual term
+in slot $j$ of $X^e$ has $W=ep^j$ and $U\le jp^j$. The second
+fact follows by decomposing each Witt vector as the sum of its
+single-slot terms. In characteristic $p$ multiplying entries $a,b$
+at slots $i,h$ gives $a^{p^h}b^{p^i}$ in slot $i+h$, interpreted as
+zero past the truncation. Addition preserves the slot bounds.
+See \oaifile{Witt/Energy}{80}{Witt.Energy}.
+
+\begin{lem}\label{shift}
+Assume the terms of a polynomial satisfy $V\le l$, $W\ge A_0$
+and $v\ge J$. Replace $X$ by its Witt power $X^e$, $e\ge2$.
+Any output term with $v\le B$ then satisfies
+\[
+ V_*\le l-\theta\big((e-2)A_0-B+2J\big).
+\]
+\end{lem}
+\begin{proof}
+Introduce the signed weight $V_*+\theta((1-2/e)W-v)$.
+On the $X$ slots this equals $U-2\theta W/e$, including at $X_0$.
+Every term in slot $j$ of $X^e$ has signed weight at most
+$(j-2\theta)p^j\le V_j$. At $j=0$ the precise upper bound is
+$-2\theta$, gaining $2\theta$ per copy of the input base slot.
+The $Y$ slots are unchanged. Thus the signed weight on the
+output is at most $l-2\theta J$, while $W\ge e A_0$.
+Since $1-2/e\ge0$, rearrangement proves the bound.
+\end{proof}
+The term $2J$ is the main improvement. It uses the order on a
+single coordinate. That order can be bounded independently for
+each aligned direction.
+See \texttt{violation\_shift} in \texttt{SeparateEnergy}, under
+\texttt{ABCHeight.Separate}.
+\newpage
+\section{The coefficient count}
+Let $c_i$, $i=0,1,2$, be two-by-two matrices over $W_s(K)$.
+Assume a simultaneous invertible left change makes
+$(c_0)_{01}=(c_1)_{11}=0$. This holds for the three rational
+directions with any one placed last, as follows. Start with
+\[
+  \begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+  \begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+  \begin{pmatrix}1&-1\\0&1\end{pmatrix}.
+\]
+Exchanging positions $0,2$ requires the left change adding row two
+to row one. Exchanging $1,2$ requires adding row one to row two.
+The original list needs no change. See \texttt{compatible} in \texttt{QuadCount}.
+
+\begin{theorem}\label{count}
+There exists a nonzero polynomial homogeneous of weight $D$
+whose pullback along each $c_i$ has $W\ge A_i$ and, after
+$X\mapsto X^e$, $v\ge B_{i,e}$ for all $e\ge1$, where
+\[
+ \begin{array}{c|cc}
+     i&A_i&B_{i,e}/D\\ \hline
+     0,1&D/2-E&(1/2-2u)e-1\\
+     2&A&t(e-1)+(e-2)/14 .
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Fix the exponents on all positive slots and denote their two
+weights by $x,y$. For $\max(x,y)\le 4D/9$ use all terms
+with $X_0$ exponent $\lfloor D/2\rfloor-x+j$,
+$0\le j\le\lfloor E\rfloor$, and $Y_0$ exponent fixed by total
+weight. Use no other inputs. Each coordinate has weight at least
+$D/2-E$, and each base exponent is at least $D/18-E$.
+
+In the first aligned pullback the entire first coordinate uses
+only $X$. Its slot $j$ is homogeneous in $X$ of weight $p^j$,
+and its base slot is a constant multiple of $X_0$. The same
+holds for the second coordinate in the second aligned pullback.
+Consequently these pullbacks satisfy $W\ge D/2-E$ and
+$v\ge J=D/18-E$. This argument includes zero pullbacks.
+
+Impose the third first-weight test, costing at most $(A+1-x)_+$
+equations per positive part. The base tests at $e=1$ are automatic.
+For $e=n+2$, an output term is determined by the positive part
+and $v$, since the other base exponent $w$ satisfies
+$x+v+e(y+w)=eD$. Only failures with $x+v\ge eA_i$ need be counted.
+By Lemma~\ref{shift}, each such failure has $V_*\le l-\delta$.
+The number of possible $v$ and the shift admit these bounds.
+\[
+\begin{array}{c|cc}
+ &\text{number at most }F_n&\delta\\ \hline
+0,1\ \text{combined}&2x/(n+2)&D/10+(n+1)E/2\\
+2,\ n=0&51tD/100&-\theta tD\\
+2,\ n\ge1&D/10&\theta(nA-(n+1)tD-nD/14).
+\end{array}
+\]
+For the aligned orders the shift in Lemma~\ref{shift} is
+$\theta(D/9+eE)$, which suffices since $\theta\ge17/18$.
+The eligible values of $v$ lie in one residue class modulo $e$.
+If there is any such value, the number in one direction is at most
+\[
+  1+\frac{B_{i,e}+x-eA_i}e
+      =1+\frac xe-\frac De-E\le\frac xe .
+\]
+This converts a sum of growing widths to a harmonic sum.
+For direction $2$ take $J=0$ and use the same stride to obtain
+at most $1+B_{2,e}/e$ values. Here $tD\ge400$, $k\ge36$ and
+$t\le1/60$, since $10\log k\le k$ for $k\ge36$.
+\newpage
+We use $l\le sD$. For $n\ge1$ the shift in direction $2$ is at
+least $nD/54$ by $A\ge D/8$, $t\le1/60$ and $\theta\ge17/18$.
+All shifts are at least $-D$. Since positive slots have energy
+at least $3$, the box $[0,sD]$ in each positive exponent covers
+all relevant tests. Apart from the square case the shifts are at
+least $(n+1)E/2$, so $n<2s^2$ suffices.
+
+\paragraph{Counting the inputs by a quadratic bound.}
+Give the box probability mass proportional to $e^{-V/R}$ and let
+$Z$ be the sum of these weights. The coordinates are independent
+truncated geometric variables. On one side put
+$z_j=V_j/p^j$, $w_j=p^j$, and
+$\mu_j=(e^{z_j w_j/R}-1)^{-1}$. These are the means of the
+exponents before truncation. Define
+\[
+  C=\sum_{j=1}^{s-1}w_j\mu_j,\qquad
+  P=\sum_{j=1}^{s-1}w_j^2\mu_j(1+\mu_j).
+\]
+Using $e^v-1\ge v$ and $2\sinh(v/2)\ge v$ for $v\ge0$ gives
+\[
+ \begin{aligned}
+ C&\le R\sum_j1/z_j\le R(3k/4+1+L)\le3D/10,\\
+ P&\le R^2\sum_j1/z_j^2\le R^2(5k^2/16+2)\le3D^2/320 .
+ \end{aligned}
+\]
+Indeed $z_1=2/k$, $z_2=4/k$ and $z_j\ge j-2$ thereafter.
+Use $\sum_{i\ge1}i^{-2}\le2$, $kR\le6D/35$ and $R\le D/210$.
+
+The truncated law satisfies $\mathbb E x\le C$ and
+$\mathbb E(x-C)^2\le P$. To see the second assertion, write $a$
+for the exponents and $m(a)=e^{-V(a)/R}$. For a fixed $j$
+consider
+\[
+ G(a)=m(a)(1+\mu_j)a_j(x-C+w_j\mu_j).
+\]
+A direct subtraction gives
+\[
+ G(a)-G(a+\mathbf e_j)
+  = m(a)\big((a_j-\mu_j)(x-C)-w_j\mu_j(1+\mu_j)\big).
+\]
+The lower boundary term is zero and the upper one is nonnegative
+because $x\ge sD$ there. Sum over the box, multiply by $w_j$
+and add over $j$. For the mean one can use the same identity
+with test function one, or monotonicity under truncation of each
+independent coordinate.
+
+On a pair of positive parts credit
+\[
+ E\left(1-\frac{(x-C+D/16)^2+(y-C+D/16)^2}{(13D/64)^2}\right)
+\]
+variables. This is at most $E$, and nonpositive if either weight
+exceeds $4D/9$. Its mean is at least
+\[
+ E\left(1-\frac{2(3/320+1/256)}{(13/64)^2}\right)\ge7E/20,
+\]
+by the preceding two estimates and symmetry. See
+\texttt{QuadMean} and \texttt{QuadCredit}.
+\newpage
+\paragraph{Two applications of a finite geometric sum.}
+For a positive $X$ slot put $w=p^j/R$, $z=z_j$. If $0<h\le k$ then
+$(z+h)w\le1/(8s)$ and $Dzw\ge8$, by $s\ge16384k$ and $T\ge s^3$.
+Hence
+\[
+ \frac{\sum_{a=0}^{sD}\exp(-(z+h)wa)}
+      {\sum_{a=0}^{sD}\exp(-zwa)}
+ \le e^{1/(4s)}\frac z{z+h}.
+\]
+Indeed the infinite-sum quotient is at most
+$e^{(z+h)w}z/(z+h)$, and truncation introduces at most
+$(1-e^{-8s})^{-1}\le e^{1/(8s)}$.
+
+First take $h=k$ on all positive $X$ slots.
+Since $z_j\le j$, multiplication gives
+$\mathbb E e^{-kx/R}\le e^{1/4} k!/s^k$.
+Using $h_+\le e^{h-1}$ we obtain
+\[
+  \mathbb E(A+1-x)_+
+     \le \frac Rk\exp\!\left(\frac{k(A+1)}R-1+1/4\right)
+             \frac{k!}{s^k}
+     \le \frac{E}{64},
+\]
+since $A/R=L-\log(4k)$, $4k\le R$, $k!\le k^k$ and $M\le4^k$.
+
+Next let $Z_*$ be the sum of the weights $e^{-V_*/R}$ on
+the same box. Apply the geometric bound with $h=\theta$
+on $X$ slots $j\ge2$. The first slot and all $Y$ slots cancel.
+With $i=j-1$ we find
+\[
+ \begin{aligned}
+ \frac{Z_*}{Z}
+ &\le e^{1/4}\prod_{i=1}^{s-2}\frac{i-1+4/k}{i+2/k}\\
+ &\le e^{1/4+(2/k)\sum_{i=1}^{s-2}1/i}
+             \frac{4/k}{s-2+4/k}\le\frac{44}{s k}.
+ \end{aligned}
+\]
+In the second line insert $i+4/k$ in both numerator and denominator,
+telescope, and use $(i+4/k)/(i+2/k)\le e^{2/(ki)}$.
+The exponential factor is at most $e^{7/3}<21/2$ and
+$s-2\ge21s/22$, proving the last bound.
+
+\paragraph{Orders after substitution.}
+Charge each row of the table its expected width under
+$e^{-V_*/R}/Z_*$, multiply by $e^{-\delta/R} Z_*/Z$, and sum
+over $n<2s^2$. The new mean of $x$ is at most $D$, since its
+rates only increase. In the aligned rows
+$e^{-\delta/R}\le M^{-1/2}\le10^{-6}$ and
+$\sum_n 2/(n+2)\le6k$. Their combined cost is therefore at most
+$(Z_*/Z)kD/32768\le44E/32768$.
+
+For the third direction the square case $n=0$ has
+\[
+ e^{-\delta/R}F_0
+ \le \frac{51}{100} tD e^{\theta\log k}
+ = \frac{51}{100}kD\,t e^{-12t}
+ \le\frac{17kD}{2400}.
+\]
+Indeed $te^{-12t}\le t/(1+12t)\le1/72$.
+For $n\ge1$ use $\delta\ge nD/54$ and $F_n=D/10$.
+As $q=e^{-L/9}\le1/32$, the rest of the sum is at most
+$Dq/(10(1-q))\le D/310$. Together these are at most
+$9kD/1250$ for $k\ge36$, or $396E/1250$ after multiplication
+by the partition ratio. The surplus is positive because
+\[
+     1/64+44/32768+396/1250<7/20 .
+\]
+
+\newpage
+To recover an unweighted count, attach every credit or cost to the
+cutoff at which it appears, $V$ for variables and first tests,
+$V_*+\delta$ for higher tests. The weighted surplus times the
+partition sum is the integral of the unweighted cumulative surplus
+against $e^{-l/R}\,dl/R$ on the whole real line. This follows by integrating the
+indicator of each cutoff event, a finite sum. Negative cutoffs have no positive credit, so some
+nonnegative cutoff has strictly positive surplus. It remains so upon truncating $l$ at $sD$, since beyond
+that point $x+y>D$ and no new positive credit occurs.
+This gives a homogeneous linear system with more variables than
+constraints. Apply the simultaneous invertible change to the resulting
+nonzero polynomial to undo the alignment.
+\end{proof}
+
+\section{Preserving the second layer under grouping}
+
+A grouped factorization of $n>0$ consists of positive integers $G_e$
+indexed by $1\le e\le m$ with $\prod_e G_e^e=n$. We allow common
+factors. Put $U=\prod_e G_e$ and $V=\prod_{e\ge2}G_e$.
+The overhead is $\kappa=\log U-r(n)\ge0$.
+In the digit construction one can arrange
+$\kappa\le(\log n)/m$ by
+\oaifile{Rational/ProbesGrouping}{86}{Probes.exists\_factors}.
+
+\begin{lem}\label{grouping}
+For every such grouping,
+\[
+   \sum_e(e-1)\log G_e=\Delta_1(n)-\kappa,\qquad
+   \sum_e(e-2)_+\log G_e\ge\Delta_2(n)-2\kappa .
+\]
+\end{lem}
+\begin{proof}
+The first identity is immediate. The second sum is
+$\log n-\log U-\log V$. Now $V\mid U$ and $UV\mid n$,
+so $V\mid n/\rad(n)$. Since $\Delta_1$ is monotone under divisibility,
+\[
+  \log V=r(V)+\Delta_1(V)\le r(n/\rad(n))+\Delta_1(U)
+          =r(n/\rad(n))+\kappa .
+\]
+Subtraction gives the claim. The factor two can occur.
+For $G_2=p^j$, $j\ge2$, and all other $G_e=1$, the second sum
+vanishes, while $\Delta_2(p^{2j})=(2j-2)\log p$ and
+$\kappa=(j-1)\log p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} using the cited formal lemmas]
+Use the digit schedule of Note~00F, \emph{The height cost of a compact digit schedule}, at $s=M$, with $\tau=1/s$, $t'=12t/13$,
+and place $x$ in the third direction. The formal application of
+\texttt{Digits.realize} and \texttt{Digits.cost\_upper} is in
+\texttt{at\_height} in \texttt{QuadRate}. Apply
+Theorem~\ref{count} with $T-2\ge s^3$ in place of $T$, and restore
+a nonvanishing value at the target. For $1\le e<p$ and all
+sufficiently large $p$ the restored orders in units of $D=Tp^{s-1}$
+are at least
+\[
+ \begin{array}{c|cc}
+     &A'_i/D&B'_{i,e}/D\\ \hline
+     y,z&1/2-2u&(1/2-3u)e-1\\
+     x&2g&t'(e-1)+(1/14-t'/2)(e-2).
+ \end{array}
+\]
+Indeed the loss in base order is at most $5esp^{s-1}$. The difference
+between the initial and restored weak orders absorbs this loss using
+$t'((T-2)/12-2)\ge20s$ and $t'T/2\ge1/7$. At $e=1$ the stated
+base lower bounds are nonpositive.
+
+After allowing $ueD$ for jets, take the nonnegative part of
+$\lfloor N_i((e-1)/2-2\delta_i e)\rfloor$ with
+\[
+ (N_{y,z},\delta_{y,z})=(2T,1/8+u),\qquad
+ (N_x,\delta_x)=(\lfloor 2T/7\rfloor,1/8-7t'/8+7u/4).
+\]
+The second expression before rounding, with $2T/7$ in place of
+$\lfloor 2T/7\rfloor$, is exactly
+$T\big(t'(e-1)+(1/14-t'/2)(e-2)-ue\big)$.
+
+\newpage
+For the weak block, let $J$ be the jet index with $3J+1\le\tau T$.
+Rounding and differentiation leave at least
+\[
+ T\left(t'(e-1)+\frac{(e-2)_+}{16}
+                  -ue-2\tau e\right)
+\]
+undifferentiated copies of $G_e$. For $e=1$ the right side is
+nonpositive. For $e\ge2$ use $1/14-t'/2\ge1/16$.
+Rounding $2T/7$ loses at most $e/2$ when the rate is positive,
+while the quota floor and derivatives cost at most $1+3J$.
+Since $\tau T\ge1$, the stated allowance suffices.
+
+By Lemma~\ref{grouping}, with $m$ chosen so that $1/m\le\tau/3$,
+the resulting log divisibility divided by $T$ is at least
+\[
+ t'\Delta_1(x)+\frac{\Delta_2(x)}{16}-(u+3\tau)\log x.
+\]
+For each $v=y,z$ the nominal degree $2T$ gives
+$2T((e-1)/2-2(1/8+u)e)=T((1/2-4u)e-1)$.
+The charge is nonnegative, so each quota is at most $Te$.
+This preserves the original degree bound of the encoded probe,
+as verified in \texttt{QuadBudget}. The strong block in \texttt{QuadGain}
+then gives $(1/2-4u-3\tau)\log v-r(v)$.
+Including $\tau H$ for the required saving at the original label,
+the archimedean cost in these units is at most
+\[
+ (H+\log a)/2+\lambda(H-\log a)+5\tau H ,
+ \qquad
+ \lambda=\begin{cases}1/2-2g& x=a,\\2u& x\ne a.\end{cases}
+\]
+Substituting $\log b\ge H-\tau H$ shows that if (1) fails, the sum
+of the lower bounds covers this cost since $9u+15\tau=24/M$. This contradicts
+\texttt{DigitTransport.OneTarget}. See \texttt{QuadCert},
+\texttt{QuadBlock}, \texttt{QuadGain} and \texttt{QuadBuild} for
+the formal transfer.
+\end{proof}
+
+\section{Effective inversion and gaps}
+For $H=\log F_n\ge\mathcal H(10^{16})$ put
+$Y=(\log\log H/(145\cdot10^{30}))^{1/54}$, $M=\lfloor Y\rfloor$.
+Write $Q(z)=z/\log z$, increasing on $z\ge32$. Then
+$1/M\le1.00001/Y$, $k\le1+\log Y$, and (1) gives
+\[
+  \frac{\Delta_1(F_n)}{13 Q(1+\log Y)}
+    +\frac{\Delta_2(F_n)}{32}<12.021\,\frac{H}{Y}.
+\]
+In particular $\log d<156.273\, Q(1+\log Y)H/Y$ when $d^2\mid F_n$.
+For any powerful divisor the same estimate holds with $312.546$,
+since $\log d\le 2\Delta_1(F_n)$ if $\rad(d)^2\mid d\mid F_n$.
+
+For coprime $0<b<c$ with $H=\log c\ge\mathcal H(M)$ let
+$d=c-b$. Apply (1) to $x=d$ after sorting the summands. When
+$d>b$, $g\log(c/d)\le\log(2)/12$ fits inside $H/(100M)$.
+Thus
+\[
+ g\log(c/d)+\frac{\Delta_1(d)}{13Q(k)}+\frac{\Delta_2(d)}{32}
+ <\frac12 r(bc)+12.01\,\frac HM .
+\]
+The two entries $b,c$ can have unrelated prime supports and
+exponents.
+\newpage
+\section{The limiting square coefficient with separate degree bounds}
+\label{limiting}
+
+Here we consider a precise model of the count in Section~3. We impose no
+upper bound on the mean over the entire exponent box. The input may be
+concentrated on a set of arbitrarily small probability, and
+we retain the exact degree, parity and weight conditions on the
+two output tests. The conclusion concerns the size of a list of
+equations. It gives no lower bound for their rank.
+
+Fix a real number $1/4\le\rho<1/2$ and let $s\to\infty$.
+Take $L=\log s$, $k=\lceil L\rceil$, any prime $p\ge k$ and
+$D=Tp^{s-1}$, $T\ge s^3$, $E=D/s$. Put $n=s-1$, $N=sD+1$,
+$w_j=p^j$, $1\le j\le n$. For $d,f$ in the box
+$\mathcal B=\{0,\ldots,N-1\}^n$ use the notation
+\[
+  x=x(d)=\sum_j w_jd_j,\quad y=x(f),\quad
+  a[d]=\sum_j a_jw_jd_j,\quad
+  Z(a)=\sum_{d\in\mathcal B}e^{-a[d]}.
+\]
+Write $Z_\rho(a)$ for the sum restricted to $x\le\rho D$.
+Use positive nondecreasing input rates $a_j$, nonnegative output
+rates $b_j$ and a charge $c_0\ge0$ per base exponent subject to
+\[
+ b_j\le a_j+c_0\quad(1\le j\le n),\qquad
+ b_j+b_1\le a_{j+1}\quad(1\le j<n).                           \tag{2}
+\]
+The constraints are natural for separable energies. If every
+monomial in slot $i$ of the Witt square has output energy minus
+$c_0 v$ at most $a_i p^i$, then the first inequality follows
+from the term $2X_0^{p^i} X_i$. Setting $X_0=0$ and multiplying
+the pure slots $1,j$ gives the second inequality. For $j>1$
+the coefficient is two, since lower-slot carries cannot use
+$X_j$ after setting $X_0=0$. For $j=1$ the coefficient is one.
+
+Consider a first weight $A\ge0$ and a base quota $tD$, $t\ge0$.
+The first test has cost
+\[
+ C_1 =\sum_{d,f}e^{-a[d]-a[f]}
+   \#\{i\in\Z_{\ge0}: x+i<A,\; x+y+i\le D\}.
+\]
+The square test has cost
+\[
+ C_2=\sum_{d,f}\sum_{v\in\mathcal I(d,f)}
+                \exp(c_0v-b[d]-a[f]),
+\]
+where
+\[
+ \mathcal I(d,f)=\left\{v\in\Z:
+ \begin{array}{l}
+ 0\le v<tD,\quad x+v\ge2A,\\
+ x+2y+v\le2D,\quad x+v\equiv0\pmod2
+ \end{array}\right\}.
+\]
+The other base exponent is $(2D-x-2y-v)/2$.
+These are the two charges for the third direction, computed
+with an exponential integral over all real cutoffs. The input
+mass is at most $2E Z_\rho(a)^2$ if both tails are bounded by
+$\rho D$ and each pair admits at most $\lfloor E\rfloor+1$ terms.
+
+\begin{theorem}\label{ob}
+If each of $C_1,C_2$ is at most $2E Z_\rho(a)^2$, then
+\[
+        t\le (2\rho+o(1))\frac{\log L}{L}.
+\]
+The error is uniform in $p,T$ and all the rates. For each fixed
+$\rho$ the constant is optimal. It can be approached even with
+all higher powers and both aligned directions included, for
+aligned base orders $(1/2-2/s)eD-2\rho D$. The same conclusion holds for any weaker aligned base orders,
+including those of Theorem~\ref{count}.
+\end{theorem}
+The following proof works for arbitrary positive input rates
+satisfying the stated monotonicity. In particular it copes with
+small $a_1$, when the full-box ratio $Z(a)/Z(b)$ may be much
+larger than the price of changing rates on the accepted inputs.
+
+\paragraph{First test.}
+Put $\delta=Ds^{-1/4}$. With probabilities proportional to
+$e^{-a[d]}$ on $x\le\rho D$, and an independent identical law on
+$f$, the conditional mean of the number in $C_1$ is at most
+$2E$. Hence $A\le\rho D+2E$, since otherwise every pair has
+more than $2E$ choices for large $s$. In particular
+$A+\rho D<D$. We claim that
+\[
+ z=\sum_{j=3}^n w_jd_j\ \ge A-\delta
+ \quad\text{with probability }1-O(s^{-1/4}).                 \tag{3}
+\]
+To prove (3), condition on all the exponents with $j\ge3$.
+The first two then satisfy $w_1d_1+w_2d_2\le\rho D-z$.
+The conditional probability that both satisfy $w_jd_j\le\delta/4$
+is at least $(\delta/(8D))^2$. Indeed before imposing the sum
+bound, truncate each variable at weight $D$. Monotonicity of its
+masses gives probability at least $\delta/(8D)$ for the small
+interval, by counting lattice points and using $w_j\le D$.
+Conditioning on a decreasing event can only increase the chance
+of another decreasing event in a product law. This last assertion
+follows in one variable by averaging the product of two differences
+at two independent samples, then in two variables by conditioning
+on the first. On $z<A-\delta$ with both slots small, there are
+at least $\delta/2$ choices in $C_1$. This proves (3) by division.
+
+\paragraph{A comparison for restricted mass.}
+Write $x'=\sum_{j=2}^n w_jd_j$ and fix a constant $\sigma>0$
+so small that $4\rho+8\sigma<2$. Let $B$ be any rates satisfying
+\[
+ a_j\le B_j\le a_j+c,\qquad B_j\le a_{j+1}\quad(j<n),          \tag{4}
+\]
+where the first two inequalities include $j=n$, and $c\ge0$.
+Consider the event
+\[
+ \mathcal G=\{x'\ge A-2\delta,\quad x\le(\rho+3\sigma)D\}.
+\]
+We will show, with constants depending only on $\rho,\sigma$,
+\[
+ \sum_{d\in\mathcal G} e^{-B[d]}
+ \gg Z_\rho(a)\max\left\{e^{-c\rho D},\frac1{1+ncD}\right\}.   \tag{5}
+\]
+The first bound follows from (3) restricted to $x\le\rho D$
+and $B[d]\le a[d]+c\rho D$ there.
+
+For the other bound introduce a common shift $\lambda\ge1/D$
+in all rates. For the finite sum $S_N(z)=\sum_{i<N}e^{-iz}$,
+$zS_N(z)$ increases for $z>0$, since both $1-e^{-Nz}$ and
+$z/(1-e^{-z})$ increase. The ratio $P_j$ of partition functions
+for rates $a+\lambda$ and $B+\lambda$ on the first $j$ slots
+therefore satisfies
+\[
+ P_j\le P_{j-1}\frac{B_j+\lambda}{a_j+\lambda},\qquad
+ P_{j-1}\le\frac{a_j+\lambda}{a_1+\lambda}
+\]
+by telescoping. Thus $P_j\le P_{j-1}+cD$ and $P_n\le1+ncD$.
+
+It remains to select $\lambda$. With independent exponentials of
+rates $B_j+\lambda$ let $S_\lambda$ denote their sum over $j\ge2$.
+We use two elementary facts.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The finite geometric law is realized by rounding each
+exponential down to a multiple of $w_j$ and conditioning the
+rounded weight to be less than $Nw_j$. The total rounding loss
+is at most $\sum_jw_j\le D/s^2$, and the discarded probability
+is at most $s e^{-s}$. This also applies with $a$ in place of $B$.
+\item The survival function $F$ of a sum of independent exponentials
+is log-concave, with $F(v)=1$ for $v\le0$. For one variable this
+is immediate. Adding an independent exponential of rate $r$
+changes $F(t)$ to
+$r e^{-rt}\int_{-\infty}^t h(v)\,dv$, with
+$h(v)=e^{rv}F(v)$. If $h$ is positive log-concave, then
+$\int_{-\infty}^t h(v)\,dv/h(t)=\int_0^\infty h(t-z)/h(t)\,dz$
+is increasing. Hence the logarithmic derivative of the integral
+is decreasing, proving the induction. In particular
+$F(t+u)\le F(t)^{1+u/t}$ for $u,t>0$.
+\end{enumerate}
+
+At $\lambda_0=1/D$, (3) remains true for rates $a+\lambda_0$
+on the restricted inputs, since the change of density lies
+between $e^{-\rho}$ and one before normalization. It is also
+true on the full box with these rates. Indeed conditioning on
+$x\le\rho D$ weights the distribution of $z$ by the decreasing
+function $\Prb(w_1d_1+w_2d_2\le\rho D-z)$, so removing that
+condition only increases $z$ stochastically. By (i) and
+$B_j\le a_{j+1}$, it follows that
+$\Prb(S_{\lambda_0}\ge A-\delta)=1-o(1)$. For the comparison
+couple exponentials at the two rates by dividing a common
+rate-one variable by each rate, and ignore the last $B$ slot.
+
+Put $q=\rho+\sigma$. If $\Prb(S_{\lambda_0}\ge qD)\le1/2$,
+take $\lambda=\lambda_0$. With probability at least $1/2-o(1)$,
+$S_\lambda$ then belongs to $[A-\delta,qD]$.
+Otherwise increase $\lambda$ until $\Prb(S_\lambda\ge qD)=1/2$.
+Such a choice exists by the continuous coupling and the limit
+zero as $\lambda\to\infty$. By (ii), the interval
+$[qD,(q+\sigma)D]$ has probability at least
+$1/2-2^{-1-\sigma/q}>0$.
+
+In both cases the independent first exponential is at most
+$\sigma D$ with probability at least $1-e^{-\sigma}$. After
+rounding and truncation the resulting event has probability
+bounded below by a positive constant under $B+\lambda$ and is
+contained in $\mathcal G$. Furthermore $x\ge\rho D$ in the case
+$\lambda>\lambda_0$. Returning to $B$ thus multiplies the mass of
+this event by at least $e^{\lambda\rho D-\rho}$ in both cases.
+Since $Z(a+\lambda)\ge e^{-\lambda\rho D}Z_\rho(a)$,
+the ratio bound on $P_n$ proves (5).
+
+\paragraph{Injection into the square list.}
+Replace $t$ temporarily by $\min(t,\sigma)$, which can only
+decrease the cost. The desired bound for this smaller value
+will eventually be strictly below $\sigma$. Suppose $t\ge1/L$
+and put $\eta=1/\log L$. We take $y\le\rho D$ and
+$d\in\mathcal G$ for rates $B$ to be specified. We construct
+at least $\eta tD/8$ choices of $v$ per pair, each with a
+gain in the exponent relative to $-B[d]-a[f]$ of at least
+$(1-2\eta)ctD$. Since $\delta+p=o(\eta tD)$, the parity
+condition permits this many choices in every interval below.
+
+If $A\le(1-\eta)tD$, choose $B_j=\max(a_j,b_j)$ and $c=c_0$.
+Keep $d$ and take $v\in[(1-\eta/2)tD,tD)$ of parity $x$.
+Then $x+v\ge2A$ by the lower bound on $x'$.
+Also $x+2y+v\le(3\rho+4\sigma)D<2D$, and the gain follows.
+
+Otherwise choose $c=c_0+b_1$, $B_j=\max(a_j,b_j+b_1)$
+and $u_0=(1-3\eta/2)tD$. Both choices of rates satisfy (4) by (2).
+Increase $d_1$ by the least nonnegative integer $h$ with
+$x'+ph+u_0\ge2A$. The map is injective because the shift depends
+only on the remaining coordinates. Choose $v$ in
+$[u_0,(1-\eta)tD)$ of parity $x+ph$.
+The lower bound $x+ph+v\ge2A$ holds by construction.
+Using $x'\ge A-2\delta$ gives $ph\le A+2\delta+p$, so
+\[
+ x+ph+2y+v\le(4\rho+4\sigma)D+2E+2\delta+p<2D.
+\]
+In particular the shifted exponent stays inside the box. The
+gain in the exponent is at least
+\[
+ \begin{aligned}
+ c_0v+\sum_j(B_j-b_j)w_jd_j-b_1ph
+ &\ge c_0u_0+b_1(x'-ph)\\
+ &\ge c_0u_0+b_1(\min\{x',2x'-2A+u_0\}-p)\\
+ &\ge c_0u_0+b_1(u_0-4\delta-p)\\
+ &\ge(1-2\eta)ctD.
+ \end{aligned}
+\]
+Here we used $A\ge u_0$ and $ph\le(2A-u_0-x')_++p$.
+
+Combining the injection, (5), and the upper bound on $C_2$ gives,
+with $v_0=cD$,
+\[
+ s\eta t\exp\!\big((1-2\eta)v_0t\big)
+           \ll \min\{e^{\rho v_0},1+nv_0\}.
+\]
+The first bound forces $v_0\ge (L-O(\log L))/\rho$.
+The second gives $(1-2\eta)v_0t\le\log(CLv_0/\eta)$ with $C$
+depending only on $\rho,\sigma$. The ratio of the right side to
+$v_0$ is decreasing in this range. Substitution of the lower
+bound for $v_0$ proves the upper bound of Theorem~\ref{ob} for
+the truncated $t$, and hence for the original value.
+
+\paragraph{Sharpness with the other directions.}
+Fix $0<\xi<2\rho$ and put
+\[
+ \omega=(\log L)^{-1/4},\quad h=\sqrt{\log L}/L,\quad
+ \theta=1-h,\quad R=(\rho-2\omega)D/L .
+\]
+Use the two energies in Section~2 at this $\theta$, giving
+\[
+ Ra_1=h,\quad Ra_j=j-2+2h\quad(j\ge2),\quad
+ Rb_j=j-1+h,\quad Rc_0=\theta.
+\]
+They satisfy (2). Set
+$A=R(L-\log(4k))$, $t=(2\rho-\xi)\log L/L$,
+$\beta=\rho-4\omega$. These parameters are positive eventually.
+Cap each input weight on the positive slots at
+$(\rho-\omega)D$. The mean on either side under $a$ is at most
+\[
+ R\left(L+1+\frac{3}{2h}\right)
+   \le(\rho-3\omega/2)D
+\]
+eventually. In this limiting argument use the simpler product credit
+$E(1-x/((\rho-\omega)D))_+(1-y/((\rho-\omega)D))_+$.
+Independence gives average $\gg\omega^2 E$.
+For the aligned directions keep $A_i=D/2-E$, and prescribe
+$B_{i,e}=(1/2-2/s)eD-2\rho D$.
+For the third direction prescribe $B_{2,e}=D(t(e-1)+\beta(e-2))$.
+The tests for $e=1$ on the base slot are automatic.
+
+The finite geometric row estimate in Section~3 still applies.
+Indeed $w_j(Ra_j+k)/R\le1/(8s)$ and $Dw_ja_j\ge1024$
+eventually. In particular
+\[
+ \mathbb E_a(A+1-x)_+\le \frac{R}{k4^k}=o(\omega^2 E),
+ \qquad
+ \frac{Z(b)}{Z(a)}
+ \le \frac{2h}{s-2+2h}\exp\!\left(\frac14+h(1+L)\right)
+ =s^{-1} L^{-1+o(1)} .
+\]
+For the square in the third direction, even the unclipped cost
+relative to $Z(a)^2$ is at most
+\[
+ \frac{Z(b)}{Z(a)}2tD e^{\theta tD/R}
+       \le E L^{-\xi/\rho+o(1)}=o(\omega^2 E).
+\]
+For $e\ge3$ the shift is at least
+$\theta(e-2)(A-2tD-\beta D)\ge\omega(e-2)D/2$.
+The sum of the relative costs is thus bounded by
+\[
+  \frac{Z(b)}{Z(a)} D\sum_{e\ge3}2e
+             \exp(-\omega(e-2)D/(2R))=o(\omega^2 E).
+\]
+
+Finally the aligned base order before powering is at least
+$J=(1/2-\rho+\omega)D-E$. Lemma~\ref{shift} gives shift
+at least $\theta(2\omega D+eE)$. The stride bound is still $x/e$
+in each aligned direction. The mean of $x$ under $b$ is at most
+$D$, so the total relative cost is
+$\ll (Z(b)/Z(a))DL\exp(-2\theta\omega D/R)=o(\omega^2 E)$.
+As in Section~3 it suffices to sum up to $2s^2+1$.
+This proves strict positive surplus for the entire count, so
+the same cutoff selection supplies a simultaneous polynomial.
+Since $\xi$ is arbitrary this proves the sharpness assertion
+in Theorem~\ref{ob}.
+\hfill$\square$
+
+\newpage
+\section{Scope and verification}
+
+\paragraph{What the comparison measures.}
+For a cap $\rho D$ it is the mass of the accepted inputs which
+controls the two tests. The proof did not assume any lower bound
+for $Z_\rho(a)/Z(a)$ or any moment condition on the original
+input. The auxiliary shift $\lambda$ lets the argument pay for
+the change of rates inside the bound on $x$, even if the
+unrestricted mass lives at much larger degrees.
+
+\paragraph{Limits of the converse.}
+We counted each distinct admissible monomial separately and
+integrated the list over all real cutoffs. A rank calculation
+could treat dependent equations more economically. Further
+support restrictions or a different choice of how to select
+the cutoff could also change the problem. The leading constant
+$2\rho$ concerns this particular model before transport to the
+integer estimate. In particular the asymptotic construction
+does not replace the explicit constants in Theorem~\ref{main}.
+
+\paragraph{Formal record.}
+{\raggedright
+The 28 modules in the accompanying package compiled under
+Lean~4.34.1 with warnings as errors and passed kernel replay.
+The main endpoints in namespace \texttt{ABCHeight.Quad}
+are \texttt{count\_input}, \texttt{any\_side},
+\texttt{gap} and \texttt{benchmark\_joint\_explicit}.
+The argument of Section~\ref{limiting} is a written proof.
+The script \texttt{quad\_check.py} verifies 103,480 signed-slot
+identities, 62,450 sets of order and jet comparisons, 320,068
+stride calculations, 78,125 prime groupings, 8,807 quadratic
+credit bounds and 6,997 geometric prefix bounds. Its final numerical table does not enter the proof.
+The arithmetic uses
+\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC}{OpenAI/math revision \texttt{0a7d702}}
+and the specialization of Note~00F.\par}
+
+\paragraph{Reproducibility.}
+The files in \texttt{upstream/advances} give a SHA-256 digest
+for each module and the replay record. The command-line flags
+are \texttt{-DwarningAsError=true} for compilation and
+\texttt{--verbose} for \texttt{leanchecker}. The declarations
+printed by the modules report exactly the three standard
+dependencies \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The companion Python check uses integer
+arithmetic for the slot weights, orders and jets, and exact
+rational probabilities for finite geometric sums. It checks
+the ticket assignment on all degrees $10,12,\ldots,54$ and
+powers $2,\ldots,29$ at unit window width. These finite
+calculations illustrate the estimates used in the proof.
+
+\paragraph{Proof guide.}
+The following names refer to the local Lean modules.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Modules\\
+\midrule
+Signed orders and Laplace transform &
+  \texttt{SeparateEnergy}, \texttt{SeparateLaplace}\\
+Quadratic bound on input count &
+  \texttt{QuadMean}, \texttt{QuadCredit}\\
+Partition ratio and harmonic charge &
+  \texttt{QuadPartition}, \texttt{QuadFees}\\
+Unweighted cutoff and admissible terms &
+  \texttt{QuadReserve}, \texttt{QuadInput}\\
+Stride and simultaneous constraints &
+  \texttt{QuadCodes}, \texttt{QuadCount}\\
+Nonvanishing and transport &
+  \texttt{QuadRestore}, \texttt{QuadCert}\\
+Grouping and arithmetic gain &
+  \texttt{QuadBlock}, \texttt{QuadGain}\\
+General theorem and explicit rates &
+  \texttt{QuadEndpoint}, \texttt{QuadInversion}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

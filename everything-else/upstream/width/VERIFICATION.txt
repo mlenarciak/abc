@@ -1,0 +1,25 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 3ed0fa8111690c489b963f88f5fdf073f29fa04b9c8267f1dd5e994bb5122a3d
+Verified 267 module sources. Neither upstream Main is imported.
+Reuse 258 strictly compiled modules matching byte for byte with every project import.
+Rebuild 9 modules including the entry file and every changed dependency.
+Rebuild list ABCSharpWidth CollectBound CollectEntropy CollectMenu CollectPrice CollectProduct CollectWidth FiniteTransfer PriceCollect
+Compiled 9 modules with -DwarningAsError=true
+'ABCHeight.Tilt.cut_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.logarithmic_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.logarithm_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Sphere.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Sphere.corner_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Sphere.sharp_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.cut_price_collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.menu64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.collected_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.collected_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Tilt.Collect.geometric_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed 267 modules against their imports
+leanchecker --fresh replayed ABCSharpWidth and all imported declarations

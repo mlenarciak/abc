@@ -2,7 +2,9 @@
 
 These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../CATALOGUE.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review.
 
-Start with [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) and the [combined Lean build](../upstream/README.md). OpenAI's December 12 proof of abc supplies the inputs to our application. Paper 00 gives the benchmark and quartic consequences, explicit cutoffs, and a guide to the proof it invokes. The earlier drafts preserve the questions and limitations of each approach as written. Consult [Note 00](../proofs/00-effective-abc.md) for the current status.
+For the main result, see the [signed integer abc paper](../../integer-abc.pdf) and [Lean proof](../../lean/IntegerABC.lean). The upper bounds in the main derivation and its refinements use [OpenAI's proof](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1). Earlier drafts preserve the questions and limitations of each approach as written. [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) gives the benchmark and quartic consequences.
+
+[Paper 00N](sharp-width-in-placewise-approximation.pdf) and [Papers 00R–00S](../proofs/00r-matrix-loss.md) give bounds for the tensor and matrix steps. [Papers 00O–00Q](../proofs/00o-clipped-count-and-square-divisors.md) cover the count, square divisors and Witt carries.
 
 [Paper 00M](packing-and-extreme-abc-triples.pdf) bounds the density of translative packings of cross-polytopes. It uses this bound and Bright's lattice construction to give large ratios on the lower-bound side of abc. The [guide](../proofs/00m-packing-and-extreme-abc-triples.md) includes the arithmetic certificate and describes the scope of each check.
 
@@ -14,7 +16,7 @@ Papers 00H, 00J and 00K study [ordinary determinants and placewise low-rank appr
 
 [Paper 00G](from-local-savings-to-integer-abc.pdf) isolates the comparison that converts local savings into a contradiction. See the [Lean derivation](../upstream/direct/README.md) for a separate, smaller graph using OpenAI's proof machinery.
 
-Papers 00D, 00E and 00F give the [strongest cutoffs in this collection](../proofs/00d-asymmetric-radical-bounds.md). Read 00D for the moving square divisors, 00E for general triples and quartic weights, and 00F for the numerical schedule. Their [Lean entrypoint](../upstream/compact/ABCCompact.lean) includes Paper 00.
+Papers 00D, 00E and 00F give the [asymmetric and quartic cutoffs](../proofs/00d-asymmetric-radical-bounds.md). Read 00D for the moving square divisors, 00E for general triples and quartic weights, and 00F for the numerical schedule. Their [Lean entrypoint](../upstream/compact/ABCCompact.lean) includes Paper 00.
 
 Papers 00A, 00B and 00C give the first improvements. Read 00A for the main statements, 00B for the directional count and 00C for the digit schedule. Their [Lean entrypoint](../upstream/refinements/ABCRefined.lean) includes the direct application from Paper 00.
 
@@ -94,6 +96,12 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00K | [Integer matrices near the entropy bound](integer-matrices-near-the-entropy-bound.pdf) | [TeX](integer-matrices-near-the-entropy-bound.tex) | [00H](../proofs/00h-comparison-and-rank.md) · [Verification](../upstream/comparison/README.md) |
 | 00L | [Quality records and transcendental exponents](quality-records-and-transcendental-exponents.pdf) | [TeX](quality-records-and-transcendental-exponents.tex) | [00L](../proofs/00l-quality-and-switches.md) · [Verification](../upstream/switches/README.md) |
 | 00M | [Packing cross-polytopes and constructing large abc ratios](packing-and-extreme-abc-triples.pdf) | [TeX](packing-and-extreme-abc-triples.tex) | [00M](../proofs/00m-packing-and-extreme-abc-triples.md) · [Certificate](../proofs/checks/check_polynomial_packing.py) |
+| 00N | [Sharp width in placewise tensor approximation](sharp-width-in-placewise-approximation.pdf) | [TeX](sharp-width-in-placewise-approximation.tex) | [Guide](../proofs/00n-sharp-width.md) · [Verification](../upstream/width/README.md) |
+| 00O | [A clipped count for the uniform radical estimate](clipped-count.pdf) | [TeX](clipped-count.tex) | [Guide](../proofs/00o-clipped-count-and-square-divisors.md) · [Verification](../upstream/advances/README.md) |
+| 00P | [Square divisors and asymmetric Witt orders](square-divisors.pdf) | [TeX](square-divisors.tex) | [Guide](../proofs/00o-clipped-count-and-square-divisors.md) · [Verification](../upstream/advances/README.md) |
+| 00Q | [A commutator of Witt carries and the Legendre supersingular polynomial](witt-carries.pdf) | [TeX](witt-carries.tex) | [Guide](../proofs/00o-clipped-count-and-square-divisors.md) · [Verification](../upstream/advances/README.md) |
+| 00R | [The exact matrix loss in placewise approximation](exact-matrix-loss.pdf) | [TeX](exact-matrix-loss.tex) | [Guide](../proofs/00r-matrix-loss.md) · [Verification](../upstream/choice/README.md) |
+| 00S | [Rational exceptions in placewise approximation](rational-matrix-exceptions.pdf) | [TeX](rational-matrix-exceptions.tex) | [Guide](../proofs/00r-matrix-loss.md) · [Verification](../upstream/choice/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
@@ -150,4 +158,4 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 
 ## Rebuild
 
-Each TeX file is self-contained. Run `python3 papers/build.py` from the repository root with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.
+Each TeX file is self-contained. Run `python3 papers/build.py` from `everything-else/` with pdfLaTeX, New TX and the standard LaTeX packages installed. To rebuild a single file use its stem, for example `python3 papers/build.py five-digits-any-base`. The script makes two passes with shell escape disabled. It fixes the PDF timestamp and uses a temporary directory for intermediate files. Byte-for-byte comparisons require matching fonts and TeX versions.

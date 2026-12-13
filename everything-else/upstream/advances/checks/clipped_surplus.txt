@@ -1,0 +1,2 @@
+Net before tail subtraction, lower bound in millionths 346
+Certified limiting surplus > 1/4000

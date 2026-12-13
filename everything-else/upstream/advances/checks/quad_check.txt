@@ -1,0 +1,12 @@
+Signed slot comparisons 103480
+Order, cutoff, and jet checks 62450
+Stride and ticket tests 320068
+Prime-layer groupings 78125
+Exact quadratic credit tests 8807
+Finite geometric prefix tests 6997
+log M = 36.84136, k = 37, s Z_*/Z <= 1.07343, weak cost/E <= 0.267129
+log M = 46.05170, k = 47, s Z_*/Z <= 0.809245, weak cost/E <= 0.208700
+log M = 69.31472, k = 70, s Z_*/Z <= 0.547053, weak cost/E <= 0.168043
+log M = 230.25851, k = 231, s Z_*/Z <= 0.164658, weak cost/E <= 0.0714180
+log M = 1386.29436, k = 1387, s Z_*/Z <= 0.0273735, weak cost/E <= 0.0165980
+PASS

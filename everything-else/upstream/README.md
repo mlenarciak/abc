@@ -16,6 +16,10 @@ Use `--optimal` for the [optimal multiplier](optimal/README.md). It builds on th
 
 Use `--switches` for [quality records and changes of winning pair](switches/README.md). It checks Gelfond–Schneider. The deductions using four exponentials state that theorem as a hypothesis.
 
+For [sharp width](width/README.md) use `--width`. The [finite-list version](choice/README.md) uses `--choice` and includes the width proof. The two shorter graphs each use 247 OpenAI modules.
+
+Use `--advances` for [clipped counts, moving square divisors and Witt carries](advances/README.md). This adds 65 modules to the quality-record proofs.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.
@@ -48,4 +52,4 @@ The check prints a summary to standard output and progress on standard error. Ad
 * [OAIHeightBridge](OAIHeightBridge.lean) instantiates the [numerical threshold](../lean/BenchmarkEffective.lean) directly with the published logarithmic theorem. It bounds all qualifying square divisors.
 * [ABCChecked](ABCChecked.lean) specializes the original [quartic endpoint](../lean/WeightedEndpoint.lean), gives the moving-kernel inequality and proves the finite searches agree with their mathematical predicates.
 
-The root [catalog build](../scripts/verify_all.py) checks the repository's 4.32 sources separately. It stops at the typed inputs in `PrimeFactorABC.Uniform` and `TwoNorms.Benchmark.LogRadicalBound`. Use the 4.34.1 build above to follow each result through to the published proof.
+The [archived catalog build](../scripts/verify_all.py) checks the repository's 4.32 sources separately. It stops at the typed inputs in `PrimeFactorABC.Uniform` and `TwoNorms.Benchmark.LogRadicalBound`. Use the 4.34.1 build above to follow each result through to the published proof.

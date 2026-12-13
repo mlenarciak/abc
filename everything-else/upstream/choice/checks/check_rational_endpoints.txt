@@ -1,0 +1,4 @@
+First endpoint in (21.3412044608, 21.3412044609)
+Second endpoint in (40.0584663063, 40.05846639861)
+Only (P,D)=(137,136) can improve this witness
+PASS

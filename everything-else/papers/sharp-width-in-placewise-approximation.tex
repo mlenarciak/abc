@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Sharp width in placewise tensor approximation},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SHARP WIDTH IN PLACEWISE APPROXIMATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00N \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.058}\selectfont
+\heading{Sharp width in placewise\\tensor approximation}
+
+\begin{abstract}
+Let \(w\) be half the perimeter of the convex hull of a fixed set
+of sites in the plane. Under the entrywise hypotheses of
+OpenAI's placewise choice theorem, the geometric tensor functional
+loses at most \(w\log((64+2\zeta)/\zeta)\) at saving fraction \(\zeta\).
+We give an entropy formula for other normalizations.
+On \(k+1\) sites a loss of at least
+\(w\log(1+\lfloor20/(k\zeta)\rfloor)\) can be necessary.
+Thus the leading coefficient of \(\log(1/\zeta)\) is exactly the
+width. This holds over every number field. The lower bound uses
+an integral array, a single simple tensor at infinity and an exact
+diagonal obtained by restricting words of equal sum of squares.
+\end{abstract}
+
+\begingroup
+\newcommand{\tiltcode}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tiltlink}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/#1.lean\#L#2}{\tiltcode{#3}}}
+\newcommand{\tiltpre}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L#1}{#2}}
+
+\section{How much does a change of approximant cost?}\label{tilt:setup}
+
+Let \(K\) be a number field and let
+\(n_v=[K_v:\Q_{v_0}]/[K:\Q]\) at a place \(v\) over \(v_0\).
+Use absolute values extending the usual ones on \(\Q\).
+Write \(\langle a\rangle=\sum_v n_v a_v\) for a finitely supported
+real family and \(\iota_v=\mathbf1_{v\mid\infty}\). Thus
+\(\langle\iota\rangle=1\). All logarithms are natural.
+
+A placed tensor is a finite array whose indices are assigned to a
+finite nonempty set \(S\) of points in the plane. Group all the
+indices at a given point together. Each site can perform a linear
+map on its own index. Tensor products use the product indices
+at each site. Write \(w\) for the width of \(S\), half the perimeter
+of its convex hull. The convention for a segment is its length.
+We write \(\Phi\) for a geometric tensor functional as in
+OpenAI's \tiltpre{3430}{\emph{The \(abc\) conjecture}, \S9}.
+The specific properties needed below are recalled in Section~\ref{tilt:rules}.
+
+Consider a tensor \(T\) on this layout with \(d>0\) entries in \(K\).
+Let \(\|\cdot\|_v\) be the largest absolute value of an entry.
+For parameters \(h,\zeta,p\in\mathbb R\) require
+\begin{align}
+ 0<\zeta\le1,\qquad \zeta h\ge16,\qquad
+ \log d&\le\zeta h/8, \label{tilt:budget}\\
+ \|T\|_v&\le \exp(10h\iota_v). \label{tilt:size}
+\end{align}
+Thus every entry is an algebraic integer.
+At every place allow a different tensor \(Y_v\) over \(K\) of
+the same format. For a finitely supported real family \(a\) suppose
+\begin{equation}\label{tilt:approx}
+ \Phi(Y_v)\le p,\qquad
+ \|T-Y_v\|_v\le e^{a_v},\qquad \langle a\rangle\le-\zeta h/2 .
+\end{equation}
+An approximant may vanish. There is no restriction on the number of
+distinct approximants.
+
+\begin{theorem}\label{tilt:upper}
+For every number field \(K\) one can choose a single \(\Phi\)
+with OpenAI's product-formula comparison such that in
+\eqref{tilt:budget}--\eqref{tilt:approx},
+\[
+                   \Phi(T)\le p+w\log\frac{64+2\zeta}{\zeta}.
+\]
+The same choice works for every layout, height and saving fraction.
+\end{theorem}
+
+\begin{theorem}\label{tilt:lower}
+Fix any \(k+1\) sites, \(k\ge1\), and \(0<\zeta\le1\).
+Even for \(p=0\) the assumptions allow
+\[
+          \Phi(T)\ \ge\ w\log\bigl(1+\lfloor20/(k\zeta)\rfloor\bigr).
+\]
+This holds for every functional with the geometric rules below.
+The entries of \(T\) can be rational integers. One may take
+\(Y_v=0\) at all finite places and use the same simple tensor
+over \(\Q\) at all infinite places.
+\end{theorem}
+
+For the choice in Theorem~\ref{tilt:upper}, let \(C(S,\zeta)\)
+be the smallest uniform loss in \(\Phi(T)\le p+C\), over all
+formats with the given sites. For \(k\ge1\), the two theorems give
+\begin{equation}\label{tilt:sandwich}
+ w\log(1/\zeta)+w\log(20/k)
+  \ \le C(S,\zeta)\le\ w\log(1/\zeta)+w\log 66 .
+\end{equation}
+In particular the leading coefficient is the entire width, even
+when the diameter is smaller. On two sites the difference between
+the two bounds is at most \(w\log(33/10)\). The constants inside the
+logarithms are unlikely to be optimal. If \(S\) has just one
+point, the upper bound gives zero loss, and \(T=Y_v=1\)
+attains zero with \(p=0\) and a sufficiently negative \(a\) at infinity.
+
+\paragraph{Comparison with the source.}
+The assumptions above are those of
+\tiltlink{ABC/HeightPrice/Spec}{24}{HeightPrice.Menu}.
+Its Lean conclusion is \(p+300(w+1)/\zeta\).
+OpenAI's \tiltpre{3661}{written placewise choice proposition}
+already gives logarithmic dependence for a finite list with
+different norm hypotheses. The proof below keeps the soft maximum
+through a binary expansion, using separate exponential weights for
+the price and the norm. This yields the stated constant directly
+in the Lean normalization. The lower bound addresses the dependence
+on the entire configuration. We make no claim of bibliographic
+priority.
+
+\section{The geometric and arithmetic inputs}\label{tilt:rules}
+
+Use \(\Phi(0)=-\infty\), with finite values otherwise.
+The geometric rules we require are the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The value is additive under tensor products, unchanged by
+nonzero scalar multiplication and nonincreasing under linear
+maps at individual sites. A nonzero simple tensor has value zero.
+\item With \(x_j\in\mathbb R\cup\{-\infty\}\), put
+\[
+  \mathcal S_w(x_j)=w\log\sum_j e^{x_j/w}\quad(w>0),
+  \qquad \mathcal S_0(x_j)=\max_j x_j .
+\]
+Then \(\Phi(\sum_j X_j)\le\mathcal S_w(\Phi(X_j))\) for
+arrays on a common layout. This follows by taking a direct sum
+with the summand index at every site and then forgetting the index
+at each site.
+\item The array \(D_S(r)\) on \(r\) symbols with coefficient one
+when all symbols agree and zero elsewhere has value \(w\log r\).
+\end{enumerate}
+See
+\tiltlink{ExtendedRiemannHypothesis/Price/Sum}{44}{val_sum_le_soft}
+and \tiltlink{ExtendedRiemannHypothesis/Price/Sum}{112}{val_shared}.
+
+At an infinite place put \(F_v(X)=(\sum_i |X_i|_v^2)^{1/2}\).
+At a finite place put \(F_v(X)=\|X\|_v\).
+These norms are multiplicative on tensor products. The following
+arithmetic input is the deep theorem used in the upper bound.
+
+\begin{prop}[OpenAI, tensor-power height obstruction]\label{tilt:height}
+One can choose \(\Phi\) as in Theorem~\ref{tilt:upper} so that
+the following holds. Suppose \(T\ne0\) is integral,
+\(\delta>0\), \(b\) has finite support and \(\langle b\rangle<0\).
+For all sufficiently large integers \(n\), it is impossible to have
+simultaneously at all places
+\[
+ T^{\otimes n}=U_v+V_v,\qquad
+ F_v(U_v)\le e^{nb_v},\qquad
+ \Phi(V_v)\le n(\Phi(T)-\delta).
+\]
+\end{prop}
+
+Use \tiltlink{ABC/HeightPrice/Height}{61}{HeightPrice.height}
+and the descent in
+\tiltlink{ABC/HeightPrice/Close}{54}{exists_price}. These ensure
+the height obstruction and the product-formula comparison for
+the same functional over any number field. The source's
+\tiltpre{3605}{height lemma} explains how small local
+parameters combine the two savings. The rest of the proof uses
+only this proposition and the geometric rules.
+
+\section{Two weights for the same binary expansion}\label{tilt:powers}
+
+Fix \(0<\theta<1\). At one place write \(T=E+Y\).
+In \((E+Y)^{\otimes n}\) keep the order of the \(n\) factors.
+Let \(U\) be the sum of the words having \(j<n\theta\) occurrences
+of \(Y\) and \(V\) the sum of the remaining words. Empty sums vanish.
+
+\begin{lem}\label{tilt:price}
+Suppose \(w>0\), \(T\ne0\) and
+\(\Phi(Y)\le\Phi(T)+w\log x\) for \(x>0\).
+For \(t\ge1\),
+\[
+ \Phi(V)\le n\Phi(T)
+      +nw\bigl(\log(1+(1+t)x)-\theta\log t\bigr).
+\]
+\end{lem}
+\begin{proof}
+Divide all exponentiated prices by the corresponding product of
+\(e^{\Phi(T)/w}\). A letter \(Y\) then has weight at most \(x\).
+By the sum rule applied to \(E=T-Y\), a letter \(E\) has weight
+at most \(1+x\). Every retained word has \(t^{j-n\theta}\ge1\).
+Consequently
+\[
+ e^{(\Phi(V)-n\Phi(T))/w}
+ \le t^{-n\theta}
+       \sum_{j=0}^n\binom nj(1+x)^{n-j}(tx)^j
+ =\left(\frac{1+(1+t)x}{t^\theta}\right)^n .
+\]
+This proves the claim, including the zero case.
+\end{proof}
+
+\begin{lem}\label{tilt:norm}
+Suppose \(F_v(E)\le e^a\), \(F_v(T)\le e^b\) and \(a\le b\).
+For \(0\le\theta\le1/25\),
+\[
+       F_v(U)\le
+       \exp\bigl(n((1-\theta)a+\theta b+\iota_v/5)\bigr).
+\]
+\end{lem}
+\begin{proof}
+At a finite place \(F_v(Y)\le e^b\). Each word has norm at
+most \(\exp(n a+j(b-a))\), and the ultrametric inequality
+allows us to keep this bound with \(j=n\theta\).
+At infinity use \(F_v(Y)\le2e^b\). For any \(D\ge1\),
+\(D^{n\theta-j}\ge1\) on the words in \(U\).
+Taking out \(e^{n((1-\theta)a+\theta b)}\) leaves a factor bounded by
+\[
+  \sum_{j<n\theta}\binom nj 2^j
+        \le D^{n\theta}(1+2/D)^n .
+\]
+At \(D=50\) its logarithm divided by \(n\) is at most
+\((\log 50)/25+\log(1+2/50)<4/25+2/50=1/5\).
+\end{proof}
+
+\section{The upper bound}\label{tilt:upperproof}
+
+\paragraph{First bound.}
+For clarity we first prove the estimate with 90 in place of
+\(64+2\zeta\). This step keeps the powers in the original basis.
+\begin{proof}
+Use the functional of Proposition~\ref{tilt:height}.
+Suppose the conclusion fails. Then \(T\ne0\). Put
+\[
+ x=\zeta/90,\quad \theta=\zeta/25,\quad t=7/2,\quad e_0=\zeta h/16,
+ \quad A_v=a_v+\iota_v e_0,\quad B_v=\iota_v(10h+e_0).
+\]
+Since \(\sqrt d\le e^{\zeta h/16}\), the two norm bounds imply
+\(F_v(T-Y_v)\le e^{A_v}\) and \(F_v(T)\le e^{B_v}\).
+At a place with \(A_v>B_v\) use \(U_v=T^{\otimes n}\),
+\(V_v=0\). At every other place split into \(U_v,V_v\) as
+above, using \(E=T-Y_v\). By Lemma~\ref{tilt:norm},
+\(F_v(U_v)\le e^{n b_v}\) in both cases, with
+\[
+ b_v=(1-\theta)A_v+\theta B_v+\iota_v/5 .
+\]
+The mean is strictly negative. In fact
+\begin{align*}
+ \langle b\rangle
+   &\le -7\zeta h/16+\theta(10+\zeta/2)h+1/5\\
+   &\le (-7/16+10.5/25+1/80)\zeta h=-\zeta h/200 .
+\end{align*}
+
+At \(w>0\), our supposition gives
+\(\Phi(Y_v)<\Phi(T)+w\log x\). By Lemma~\ref{tilt:price}
+one can take
+\[
+  \delta=w\bigl(\theta\log(7/2)-\log(1+\zeta/20)\bigr)>0
+\]
+uniformly in \(v\). Indeed \(\log(7/2)>5/4\), as follows from
+\(\exp(5)<(7/2)^4\), and \(\log(1+\zeta/20)\le\zeta/20\).
+At \(w=0\) the sum rule is a maximum, so a word with \(j\ge n\theta\)
+has price at most \(n\Phi(T)-n\theta(\Phi(T)-p)\).
+Use \(\delta=\theta(\Phi(T)-p)>0\) in this case.
+The resulting decompositions for all \(n\) contradict
+Proposition~\ref{tilt:height}.
+\end{proof}
+
+\section{Collecting terms before taking the price}\label{tilt:collect}
+
+The norm and the price can be estimated in different bases of
+the binary expansion. Let
+\(\mathcal H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta)\).
+
+\begin{lem}\label{tilt:reexpand}
+With the hypotheses of Lemma~\ref{tilt:price},
+\[
+ e^{(\Phi(V)-n\Phi(T))/w}
+       \le \left(\frac{1+tx}{t^\theta}\right)^n .
+\]
+\end{lem}
+\begin{proof}
+Expand each remaining factor \(E=T-Y\) in \(V\). Collect terms
+by the subset of positions occupied by \(Y\) in the new expansion.
+Every subset remaining has size \(j\ge n\theta\), since all the
+original occurrences of \(Y\) are still present. Its coefficient is
+an integer. Regardless of its magnitude it costs nothing in the
+geometric functional, which is invariant under nonzero scalar
+multiples. There are at most \(\binom nj\) terms for this \(j\)
+after collection. Now the weight of the other letter, \(T\), is
+exactly one. Sum as in Lemma~\ref{tilt:price}.
+\end{proof}
+
+\begin{prop}[Entropy estimate]\label{tilt:entropy}
+Assume \(\|T\|_v\le\exp(b\iota_v)\) for some real \(b\),
+and retain the price and norm bounds for \(Y_v\) and \(T-Y_v\)
+in \eqref{tilt:approx}. For \(0<\theta\le2/3\), the condition
+\[
+  (1-\theta)\langle a\rangle+\theta b+\tfrac12\log d
+                 +\mathcal H(\theta)+\theta\log2<0
+\]
+implies \(\Phi(T)\le p+w\mathcal H(\theta)/\theta\).
+\end{prop}
+\begin{proof}
+Assume the conclusion fails. As before, pass to \(F_v\) by
+increasing both norm exponents at infinity by \(\tfrac12\log d\).
+Use the norm estimate with
+\(D=2(1-\theta)/\theta\ge1\). Its exact overhead
+\(\theta\log D+\log(1+2/D)\) is
+\(\mathcal H(\theta)+\theta\log2\), so the new mean is negative.
+At places where the error bound is larger than the bound for \(T\),
+take the whole power as \(U_v\) as before.
+For \(w>0\) put \(x=\exp((p-\Phi(T))/w)\) and
+\(t=\theta/((1-\theta)x)\).
+Then \(t>(1-\theta)^{-1/\theta}>1\). The log of the base
+on the right of Lemma~\ref{tilt:reexpand} is
+\(\mathcal H(\theta)+\theta\log x<0\).
+For \(w=0\) use the maximum rule. Either way
+Proposition~\ref{tilt:height} supplies the contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tilt:upper}]
+Use the same expansion with
+\[
+  \theta=\frac{17\zeta}{400+20\zeta},\qquad
+  D=50,\qquad t=\exp(1),\qquad x=\frac{\zeta}{64+2\zeta}.
+\]
+Here \(\theta\le17/420\). The norm overhead is strictly below \(1/5\)
+by \(\log50<3.92\) and \(\log(1+2/50)<2/50\).
+The mean is therefore less than
+\[
+ -7\zeta h/16+\theta(10+\zeta/2)h+1/5
+       =-\zeta h/80+1/5\le0 .
+\]
+For the price estimate \(1+tx<1+\theta+\theta^2/2\le\exp\theta\).
+Indeed, replace \(t\) by \(2.7183\) and multiply
+\(\theta+\theta^2/2-2.7183x\) by
+\((400+20\zeta)^2(64+2\zeta)/\zeta\). The result is
+\[
+                     272+1115.2\zeta-118.32\zeta^2>0 .
+\]
+Consequently Lemma~\ref{tilt:reexpand} gives exponential decay
+if the proposed upper bound fails. Conclude as before.
+\end{proof}
+
+\section{The lower bound at all sites}\label{tilt:sphere}
+
+Choose one of the \(k+1\) indices as the distinguished one and
+number it zero. Use the same alphabet \(\{0,\ldots,N\}\) at every
+site. For \(x=(x_0,\ldots,x_k)\) write
+\[
+           \nu(x)=\sum_{i=1}^{k}x_i-kx_0 .
+\]
+For an integer \(m>1\) consider the tensor
+\begin{equation}\label{tilt:corner}
+ T(x)=
+   \begin{cases}
+     m^{\nu(x)},&\nu(x)\ge0,\\
+     0,&\nu(x)<0 .
+   \end{cases}
+\end{equation}
+The full array \(m^{\nu(x)}\) factors by sites. Its nonintegral
+entries are small at infinity. Deleting those entries raises the
+geometric value by at least the value of a full shared label.
+
+\begin{lem}\label{tilt:diag}
+For the tensor in \eqref{tilt:corner},
+\(\Phi(T)\ge w\log(N+1)\).
+\end{lem}
+\begin{proof}
+At every site of \(T^{\otimes n}\) the index is a word of length
+\(n\) on the alphabet. Partition the words by
+\(\sum_{j=1}^n x_j^2\). The largest class \(C_n\) satisfies
+\[
+                    |C_n|\ge \frac{(N+1)^n}{nN^2+1}.
+\]
+Restrict every site to the same \(C_n\). On a nonzero entry
+write \(x_{ij}\) for the \(j\)-th symbol at site \(i\).
+For each \(j\), the support condition gives
+\[
+ \sum_{i=1}^k x_{ij}^2
+  \ge \frac1k\left(\sum_{i=1}^k x_{ij}\right)^2
+  \ge kx_{0j}^2 .
+\]
+Sum over \(j\). The first and last sums agree by choice of
+\(C_n\). Both inequalities must therefore be equalities at every
+\(j\). The first gives equality among the \(k\) nondistinguished
+symbols and the second identifies them with \(x_{0j}\).
+Every surviving entry has all \(k+1\) words equal. Conversely
+every such entry survives and equals one.
+
+This restriction is exactly \(D_S(|C_n|)\). The geometric
+rules give
+\[
+  n\Phi(T)\ge w\log |C_n|
+       \ge w\bigl(n\log(N+1)-\log(nN^2+1)\bigr).
+\]
+Divide by \(n\) and let \(n\to\infty\). The argument uses only
+coordinate restrictions, so it also allows repeated locations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tilt:lower}]
+Put \(N=\lfloor20/(k\zeta)\rfloor\) and
+\(d=(N+1)^{k+1}\). Choose an integer \(m\) with
+\(\log m>\max(8,4\log d)\), and let \(h=2\log m/\zeta\).
+These choices give \eqref{tilt:budget}. The array is integral,
+and \(kN\log m\le10h\) gives \eqref{tilt:size}.
+At every infinite place use \(Y_v(x)=m^{\nu(x)}\).
+Its price is zero and \(\|T-Y_v\|_v\le1/m\).
+At finite places take \(Y_v=0\). Thus
+\(a_v=-\iota_v\log m\) has mean \(-\zeta h/2\) and
+\eqref{tilt:approx} holds with \(p=0\).
+Apply Lemma~\ref{tilt:diag}.
+\end{proof}
+
+For example, the three-site support for \(N=2\) is described
+by the following three slices. Rows and columns run from 0 to 2.
+A dot denotes a zero.
+\[
+  T_0=\begin{pmatrix}
+  1&m&m^2\\m&m^2&m^3\\m^2&m^3&m^4
+  \end{pmatrix},\qquad
+  T_1=\begin{pmatrix}
+  \cdot&\cdot&1\\\cdot&1&m\\1&m&m^2
+  \end{pmatrix},\qquad
+  T_2=\begin{pmatrix}
+  \cdot&\cdot&\cdot\\\cdot&\cdot&\cdot\\\cdot&\cdot&1
+  \end{pmatrix}.
+\]
+The middle slice contains three entries with exponent zero.
+In particular the unweighted equality \(\nu=0\) alone would
+leave extraneous entries. A common sum of squares removes them.
+
+\section{A bound with a different price at every place}\label{tilt:varying}
+
+The two weights also allow one to retain the distribution of
+the local prices. This version can distinguish places responsible
+for a large part of the saving from the rest.
+
+\begin{prop}\label{tilt:weighted}
+Use the functional of Proposition~\ref{tilt:height}. Let
+\(T\ne0\) be integral, \(w>0\), and suppose \(A,B\) have finite
+support with \(A_v\le B_v\) and
+\[
+ F_v(T)\le e^{B_v},\qquad F_v(T-Y_v)\le e^{A_v} .
+\]
+Put
+\[
+ d_v=B_v-A_v,\quad x_v=e^{(\Phi(Y_v)-\Phi(T))/w},
+ \quad q_v=\min\{1,(18/5)x_v\}.
+\]
+Then
+\begin{equation}\label{tilt:weightedbound}
+             \sum_v n_v (1-q_v)d_v \le \langle B\rangle+\log3 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Suppose \eqref{tilt:weightedbound} fails. At places with \(d_v=0\)
+or \(q_v=1\) take the whole power as \(U_v\). At every other
+place choose \(\theta_v\in(q_v,1)\) close enough to \(q_v\) to
+preserve the strict inequality simultaneously. There are only
+finitely many such places. On them the price bound of
+Lemma~\ref{tilt:reexpand} with \(t=\exp(1)\) gives a positive saving, since
+\[
+  \log(1+\exp(1)x_v)\le \exp(1)x_v <\theta_v .
+\]
+If \(x_v=0\) the high part vanishes. The minimum positive saving on
+the nonzero high parts suffices, with any positive number if all
+high parts vanish.
+For the norm, the proof of Lemma~\ref{tilt:norm} with \(D=1\)
+works for every \(\theta_v\in[0,1]\) at the cost of
+\(\iota_v\log3\). The resulting exponent
+\(B_v-(1-\theta_v)d_v+\iota_v\log3\) has negative mean,
+where the unsplit places use \(\theta_v=1\).
+This contradicts Proposition~\ref{tilt:height}.
+\end{proof}
+
+For example, if
+\(R=-\langle A\rangle-\log3>0\), then
+\(\sum_v n_v q_v d_v\ge R\). For any \(0<\lambda<1\), the places
+with \(x_v\ge\lambda/\exp(1)\) must account for at least
+\[
+              \frac{R-\lambda\langle d\rangle}{1-\lambda}
+\]
+of the weighted gap \(d\). This estimate is useful only when the
+numerator is positive. It uses no information about how often an
+approximant is repeated at distinct primes.
+
+\section{A comparison from a product of moduli}\label{tilt:transfer}
+
+The integer argument needs to replace one tensor by another
+which is congruent to it at a single prime. The next estimate
+uses the logarithm of the product of the available primes.
+It dispenses with the saving fraction and a separate size
+condition on the format.
+
+\begin{theorem}\label{tilt:finite}
+Let \(U\ne0\) be integral, with \(F_v(U)\le e^b\) at every
+infinite place. For each prime \(\ell\) in a nonempty finite set
+\(\mathcal P\) let \(V_\ell\) be integral on the same layout,
+with \(U\equiv V_\ell\bmod\ell\mathcal O_K\) entrywise.
+If \(r\) is a positive integer and
+\[
+             \log M>2rb,\qquad M=\prod_{\ell\in\mathcal P}\ell ,
+\]
+then at least one of these primes satisfies
+\[
+            \Phi(U)\le \Phi(V_\ell)+\frac{w\log4}{r}.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose every replacement fails. Write \(T=U^{\otimes r}\).
+By finiteness there is a real \(p<\Phi(T)-w\log4\) bounding
+\(\Phi(V_\ell^{\otimes r})\) for all \(\ell\).
+This also covers the case when every \(V_\ell\) vanishes.
+
+At a finite place \(v\) above a prime of \(\mathcal P\) use
+\(Y_v=V_\ell^{\otimes r}\). Then \(F_v(T-Y_v)\le|M|_v\)
+since all other factors of \(M\) are units. At the other finite
+places use zero. At each finite place form the binary split of
+\(T^{\otimes n}\) with \(\theta=1/2\).
+A word in the low part contains at least \(n/2\) errors,
+hence the low part has norm at most \(|M|_v^{n/2}\).
+By Lemma~\ref{tilt:reexpand} with \(t=4\), the high part
+has a uniform positive price saving. Indeed at positive width
+\(x=\exp((p-\Phi(T))/w)<1/4\) and \(1+4x<2\).
+At width zero apply the maximum rule.
+
+At every infinite place use \(T^{\otimes n}\) itself as the low
+part. Its log norm is at most \(nrb\), with no overhead.
+The weighted sum of the low-part exponents per factor is
+\(rb-\tfrac12\log M<0\), by the product formula for \(M\).
+This contradicts Proposition~\ref{tilt:height}.
+\end{proof}
+
+For a desired loss \(c>0\) take
+\(r=\max(1,\lceil w\log4/c\rceil)\). The resulting sufficient
+log modulus is at most \(2b(1+w\log4/c)\), with a strict
+inequality required on the supply side.
+Compare
+\tiltlink{ABC/Effective/Price/Transfer}{133}{Effective.Price.transfer},
+which uses the number of primes and a fee \(300(w+1)\)
+before division by the tensor power.
+
+The inverse dependence on \(c\) cannot be removed in general.
+For an \(m\)-by-\(m\) diagonal matrix take \(m\) distinct primes
+in \([L,2L]\) as its diagonal entries. For fixed \(m\ge2\) take
+\(L\) arbitrarily large, by the prime number theorem.
+At each prime replace just its own entry by zero. The price
+loss on two sites a distance \(w>0\) apart is exactly
+\(w\log(m/(m-1))\), since a matrix is locally equivalent to a
+wire of its rank. The ratio \(\log M/\log F_\infty(U)\) tends
+to \(m\). Taking \(c<w\log(m/(m-1))\) arbitrarily close to
+that value and then letting \(m\) tend to infinity proves the
+claim.
+
+\newpage
+\section{Use in integer \texorpdfstring{\(abc\)}{abc} and verification}\label{tilt:status}
+
+In the integer proof the tensor records all possible positions of
+a distinguished probe. At each place the small error comes from
+a probe chosen at that place. Its companion difference has an
+upper price controlled by the stack of differences. It is
+important that the cost here be independent of the number of
+positions. For \(\zeta=1/s\), Theorem~\ref{tilt:upper} changes
+the admissible loss from \(300(w+1)s\) to \(w\log(64s+2)\).
+The position test, the construction of the geometric functional
+and the arithmetic height obstruction are still needed.
+No improvement to the final height threshold is inferred just
+from this substitution.
+
+Theorems~\ref{tilt:upper}, \ref{tilt:lower} and \ref{tilt:finite} have been checked
+in Lean 4.34.1 with warnings as errors and individual kernel
+replay. Relevant modules in the namespace \tiltcode{ABCHeight.Tilt}
+are listed here. The proofs use the sources at
+\href{https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1}{OpenAI revision \tiltcode{0a7d702}}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Result\\
+\midrule
+\tiltcode{PriceTilt}, \tiltcode{NormTilt}& The two binary estimates\\
+\tiltcode{LogPrice}, \tiltcode{LogProduct}& \tiltcode{logarithmic_price}, for all fields\\
+\tiltcode{WireExact}, \tiltcode{PriceStairs}& The two-site example\\
+\tiltcode{LogarithmicOrder}& \tiltcode{logarithm_order}, both bounds for two sites\\
+\tiltcode{EqualEnergy}& \tiltcode{Sphere.identical}, equality of the words\\
+\tiltcode{SharedSlope}, \tiltcode{SharedProduct}& Shared price and the integral example\\
+\tiltcode{SharpWidth}& \tiltcode{Sphere.sharp_width}, arbitrary sites at 90\\
+\tiltcode{PriceCollect}, \tiltcode{CollectBound}& Collected powers and a free norm parameter\\
+\tiltcode{CollectPrice}, \tiltcode{CollectEntropy}& \tiltcode{Collect.entropy_bound}\\
+\tiltcode{CollectMenu}, \tiltcode{CollectProduct}& \tiltcode{Collect.menu64} and product formula\\
+\tiltcode{CollectWidth}& \tiltcode{Collect.collected_width}, both theorems\\
+\tiltcode{FiniteTransfer}& \tiltcode{Collect.geometric_transfer}, Theorem~\ref{tilt:finite}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The collected width theorem uses an index set with one distinguished element
+adjoined to a finite type. Its numerical lower bound for
+\(k\ge1\) is the one in Theorem~\ref{tilt:lower}.
+Proposition~\ref{tilt:weighted} is a written extension. AI systems
+assisted with the proofs, implementation, review and exposition.
+\endgroup
+\end{document}

@@ -14,7 +14,10 @@
 \fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
 \fancyhead[R]{\footnotesize\sffamily\color{blue} FROM LOCAL SAVINGS TO INTEGER ABC}
 \fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00G \enspace / \enspace DRAFT FOR REVIEW}
-\fancyfoot[R]{\sffamily\small\thepage}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength{\parskip}{2pt}
 \setlength{\parindent}{1.1em}
@@ -213,7 +216,10 @@ The hypotheses on \(u\) hold. Two numerical consequences of Notes 00E and 00F ar
  54\max(23.026,t)+73.51\le 50j\log 2,\ j\ge1
    &\quad\Longrightarrow\quad H_0(s)\le\Tw(j).\label{clock}
 \end{align}
-These are \dc{Shift.budget} and \dc{Shift.master\_fits} in the namespace \dc{ABCHeight}. The small margin in \eqref{charge} pays for \(58/s\). Indeed
+In the \dc{ABCHeight.Shift} namespace, see \dc{budget} on line 41 of
+\dc{ShiftABC.lean} and \dc{master\_fits} on line 128 of \dc{ShiftCost.lean}.
+
+The margin in \eqref{charge} pays for \(58/s\). Indeed
 \(s\ge326250(t+3.073)^2\) by the exponential estimate in \dc{ShiftABC.lean}. Thus \(58/s\le\eta/(15000(t+3.073))\), and \(3.073-4/3-1/15000=1.7396\).
 
 \begin{proof}[Proof of Theorem~\ref{signed}]

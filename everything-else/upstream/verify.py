@@ -21,6 +21,105 @@ LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 OAI_DIGEST = "b2e8f2df43d878f974eaa1faca3feae47ea7c9bf9192e7f12ac4ef7a9cae49ab"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 MANIFEST = "31eb69113234a8b7076d18f465242d114cb96c81f0b42c7e46a06112b72a65e7"
+CHOICE_MANIFEST = "1433035f3619fbd77fba0c788937f1a6624ef8b188d19ee039514007feda7ad8"
+CHOICE_EXTRA = {
+    "ABCHeight.Tilt.Collect.separate_norm",
+    "ABCHeight.Tilt.Collect.separate_integral",
+    "ABCHeight.Tilt.Collect.clear_tensor",
+    "ABCHeight.Tilt.Collect.separate",
+    "ABCHeight.Tilt.Collect.entropy_le_log₂",
+    "ABCHeight.Tilt.Collect.entropy_cost",
+    "ABCHeight.Tilt.Collect.choice_entropy",
+    "ABCHeight.Tilt.Collect.entropy_strict",
+    "ABCHeight.Tilt.Collect.local_bound",
+    "ABCHeight.Tilt.Collect.finite_light",
+    "ABCHeight.Tilt.Collect.finite_choice",
+}
+WIDTH_MANIFEST = "3ed0fa8111690c489b963f88f5fdf073f29fa04b9c8267f1dd5e994bb5122a3d"
+WIDTH = {
+    "ABCHeight.Tilt.cut_price",
+    "ABCHeight.Tilt.low_bound",
+    "ABCHeight.Tilt.logarithmic_price",
+    "ABCHeight.Tilt.logarithm_order",
+    "ABCHeight.Tilt.Sphere.identical",
+    "ABCHeight.Tilt.Sphere.corner_lower",
+    "ABCHeight.Tilt.Sphere.sharp_width",
+    "ABCHeight.Tilt.Collect.cut_price_collect",
+    "ABCHeight.Tilt.Collect.variational",
+    "ABCHeight.Tilt.Collect.entropy_bound",
+    "ABCHeight.Tilt.Collect.menu64",
+    "ABCHeight.Tilt.Collect.collected_price",
+    "ABCHeight.Tilt.Collect.collected_width",
+    "ABCHeight.Tilt.Collect.geometric_transfer",
+}
+ADVANCES_MANIFEST = "c634e3376c01d1baaf6811c377696929f7f1f7a72170d6aa10372bd47b3b6469"
+ADVANCES = {
+    "ABCHeight.Tilt.logarithmic",
+    "ABCHeight.Tilt.logarithmic_price",
+    "ABCHeight.Tilt.logarithm_order",
+    "ABCHeight.Tilt.logarithm_needed",
+    "ABCHeight.Tilt.cut_price",
+    "ABCHeight.Tilt.low_bound",
+    "ABCHeight.Tilt.Sphere.shell",
+    "ABCHeight.Tilt.Sphere.identical",
+    "ABCHeight.Tilt.Sphere.corner_lower",
+    "ABCHeight.Tilt.Sphere.on_sites_lower",
+    "ABCHeight.Tilt.Sphere.sharp_width",
+    "ABCHeight.Direct.adjusted_finite",
+    "ABCHeight.Direct.adjusted_attained",
+    "ABCHeight.Direct.adjusted_gt",
+    "ABCHeight.Direct.adjusted_irrational",
+    "ABCHeight.Direct.adjusted_transcendental",
+    "ABCHeight.Direct.adjusted_unique",
+    "ABCHeight.Direct.least_adjusted",
+    "ABCHeight.Cauchy.Residual.carry_kernel_exact",
+    "ABCHeight.Cauchy.Residual.comm_rank",
+    "ABCHeight.Cauchy.Residual.comm_kernel",
+    "OAI.NumberTheory.ABC.Count.Maximum.maximum",
+    "OAI.NumberTheory.ABC.Count.Maximum.calls2",
+    "ABCHeight.Shift.from_supply",
+    "OAI.NumberTheory.ABC.Count.Reverse.lower",
+    "ABCHeight.Joint.joint_supply",
+    "ABCHeight.Joint.improved",
+    "ABCHeight.Joint.main",
+    "ABCHeight.Joint.sixteenth_64",
+    "ABCHeight.Joint.quartic_of_odd",
+    "ABCHeight.Joint.quartic_511",
+    "ABCHeight.Joint.quartic_511_odd",
+    "ABCHeight.Joint.every_index",
+    "ABCHeight.Joint.every_defect",
+    "ABCHeight.Joint.global_comparison",
+    "ABCHeight.Joint.comparison",
+    "ABCHeight.Joint.leading",
+    "ABCHeight.Joint.ratio_strict",
+    "ABCHeight.Joint.localize",
+    "ABCHeight.Joint.greatest",
+    "ABCHeight.Joint.least",
+    "ABCHeight.Joint.index_eq",
+    "ABCHeight.Joint.searchLimit_eq",
+    "ABCHeight.Joint.mem_maximizers",
+    "ABCHeight.Joint.bestPower_spec",
+    "ABCHeight.Separate.violation_shift",
+    "ABCHeight.Quad.partition_bound",
+    "ABCHeight.Quad.credit_mean",
+    "ABCHeight.Quad.count_input",
+    "ABCHeight.Quad.cert_input",
+    "ABCHeight.Quad.second_grouping",
+    "ABCHeight.Quad.cube_charge",
+    "ABCHeight.Quad.cubeful_charge",
+    "ABCHeight.Quad.weak_gain",
+    "ABCHeight.Quad.certificate",
+    "ABCHeight.Quad.any_side",
+    "ABCHeight.Quad.gap",
+    "ABCHeight.Quad.benchmark_joint",
+    "ABCHeight.Quad.benchmark_joint_powers",
+    "ABCHeight.Quad.benchmark_joint_powerful",
+    "ABCHeight.Quad.benchmark_square",
+    "ABCHeight.Quad.benchmark_powerful",
+    "ABCHeight.Quad.benchmark_joint_explicit",
+    "ABCHeight.Quad.benchmark_square_explicit",
+    "ABCHeight.Quad.benchmark_powerful_explicit",
+}
 SWITCHES_MANIFEST = "bc3fb4788f53ea754ec604d543c0ca3e151b1a0514ce43b23583e646607de8e0"
 SWITCHES = {
     "Setup.gelfondSchneider",
@@ -322,12 +421,15 @@ def relative(module: str) -> Path:
 def sources(upstream: Path, build: Path, refined: bool = False, *,
             compact: bool = False, direct: bool = False,
             comparison: bool = False, optimal: bool = False,
-            switches: bool = False) -> dict[str, set[str]]:
+            switches: bool = False, advances: bool = False,
+            width: bool = False, choice: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
+    width = width or choice
+    switches = switches or advances
     optimal = optimal or switches
     direct = direct or optimal
     compact = compact or direct or comparison
@@ -347,6 +449,12 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             data = generated[module]
         elif module.startswith("OAI."):
             data = (upstream / path).read_bytes()
+        elif choice and (HERE / "choice" / path).is_file():
+            data = (HERE / "choice" / path).read_bytes()
+        elif width and (HERE / "width" / path).is_file():
+            data = (HERE / "width" / path).read_bytes()
+        elif (width or advances) and (HERE / "advances" / path).is_file():
+            data = (HERE / "advances" / path).read_bytes()
         elif switches and (HERE / "switches" / path).is_file():
             data = (HERE / "switches" / path).read_bytes()
         elif optimal and (HERE / "optimal" / path).is_file():
@@ -371,12 +479,16 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCChanges" if switches else "ABCOptimal" if optimal else
+    add("ABCWrittenChoice" if choice else "ABCSharpWidth" if width else "ABCAdvances" if advances else
+        "ABCChanges" if switches else "ABCOptimal" if optimal else
         "ABCComparison" if comparison else
         "ABCStandalone" if direct else "ABCCompact" if compact else
         "ABCRefined" if refined else "ABCChecked")
-    if direct:
+    if width or direct:
         layer_name, count, digest_pin = (
+            ("choice", 271, CHOICE_MANIFEST) if choice else
+            ("width", 267, WIDTH_MANIFEST) if width else
+            ("advances", 719, ADVANCES_MANIFEST) if advances else
             ("switches", 654, SWITCHES_MANIFEST) if switches else
             ("optimal", 637, OPTIMAL_MANIFEST) if optimal else
             ("direct", 624, MANIFEST)
@@ -407,14 +519,14 @@ def sources(upstream: Path, build: Path, refined: bool = False, *,
             raise RuntimeError(f"Unverified local modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
-    expected_count = 519 if optimal else 515 if direct else 585
-    if len(oai) != expected_count or (not direct and digest != OAI_DIGEST):
+    expected_count = 247 if width else 519 if optimal else 515 if direct else 585
+    if len(oai) != expected_count or (not (width or direct) and digest != OAI_DIGEST):
         raise RuntimeError(f"Unexpected upstream closure ({len(oai)} modules, {digest})")
     for module, data in files.items():
         dest = build / relative(module)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
-    if direct:
+    if width or direct:
         print("Source manifest SHA256", digest_pin)
         print(f"Verified {count} module sources. Neither upstream Main is imported.")
         return graph
@@ -463,7 +575,13 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
                 schedule.done(module)
                 if len(finished) % 50 == 0:
                     print(f"Compiled {len(finished)} of {len(graph)}", file=sys.stderr)
-    if "ABCStandalone" in graph:
+    if "ABCWrittenChoice" in graph:
+        report = finished["ABCWrittenChoice"]
+        needed = WIDTH | CHOICE_EXTRA
+    elif "ABCSharpWidth" in graph:
+        report = finished["ABCSharpWidth"]
+        needed = WIDTH
+    elif "ABCStandalone" in graph:
         report = finished["ABCStandalone"]
         needed = DIRECT
         if "ABCOptimal" in graph:
@@ -472,6 +590,9 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
         if "ABCChanges" in graph:
             report += finished["ABCChanges"]
             needed = needed | SWITCHES
+        if "ABCAdvances" in graph:
+            report += finished["ABCAdvances"]
+            needed = needed | ADVANCES
     else:
         report = finished["ABCChecked"]
         needed = REQUIRED
@@ -500,7 +621,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = next(x for x in ("ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
+        target = next(x for x in ("ABCWrittenChoice", "ABCSharpWidth", "ABCAdvances", "ABCChanges", "ABCOptimal", "ABCComparison", "ABCStandalone", "ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -517,6 +638,9 @@ def main() -> None:
     variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     variant.add_argument("--direct", action="store_true", help="derive integer abc from the shifted estimate")
     variant.add_argument("--optimal", action="store_true", help="check the smaller exact search")
+    variant.add_argument("--choice", action="store_true", help="check the 271-module finite-list criterion")
+    variant.add_argument("--width", action="store_true", help="check the 267-module sharp width proof")
+    variant.add_argument("--advances", action="store_true", help="check the smaller thresholds and sharp width")
     variant.add_argument("--switches", action="store_true", help="check the quality and switch results")
     variant.add_argument("--comparison", action="store_true", help="check the price and rank comparisons")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
@@ -542,7 +666,8 @@ def main() -> None:
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
         graph = sources(upstream, build, args.refined, compact=args.compact,
                         direct=args.direct, comparison=args.comparison, optimal=args.optimal,
-                        switches=args.switches)
+                        switches=args.switches, advances=args.advances, width=args.width,
+                        choice=args.choice)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

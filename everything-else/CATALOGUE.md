@@ -2,6 +2,15 @@
 
 > *stay kind, stay humble, stay curious. its a brave new world.*
 
+[Signed integer abc](../README.md) · [Topics](README.md) · [Papers](papers/README.md)
+
+## Quantitative and structural results
+
+* [Clipped counts, moving square divisors and Witt carries](proofs/00o-clipped-count-and-square-divisors.md). Includes a bound uniform in every square divisor of $169\cdot 29^{2b}+1$.
+* [Sharp width](proofs/00n-sharp-width.md). A logarithmic loss for tensor approximation with a matching example at leading order.
+* [Exact matrix loss](proofs/00r-matrix-loss.md). The rank ratio, two exceptional intervals and the rational endpoints.
+* [Bonferroni remainder](mathlib/README.md). A separate Mathlib contribution on a review branch.
+
 **[Quality records and transcendental exponents](proofs/00l-quality-and-switches.md)** · [Paper](papers/quality-records-and-transcendental-exponents.pdf) · [Lean](upstream/switches/README.md)
 
 The highest abc quality exists and is transcendental. The winning pairs for the optimal multiplier change infinitely often near one. The four exponentials theorem is used for uniqueness and for counting ties.
