@@ -1,6 +1,6 @@
 # Research papers for review
 
-These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../README.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review.
+These drafts by Max Lenarciak (dltviaggi.it) give the mathematical arguments behind selected entries in the [proof catalog](../CATALOGUE.md). AI assisted with the arguments, writing and checks. Each proof note links to the relevant formal statements or arithmetic tests and describes their scope. The written proofs need independent mathematical review.
 
 Start with [Paper 00](effective-abc-and-the-mordell-benchmark.pdf) and the [combined Lean build](../upstream/README.md). OpenAI's December 12 proof of abc supplies the inputs to our application. Paper 00 gives the benchmark and quartic consequences, explicit cutoffs, and a guide to the proof it invokes. The earlier drafts preserve the questions and limitations of each approach as written. Consult [Note 00](../proofs/00-effective-abc.md) for the current status.
 

@@ -333,4 +333,4 @@ python3 scripts/verify_arithmetic.py
 
 ## License
 
-Apache 2.0 (see [`LICENSE`](LICENSE)). `lean/Iut/Abc/Classical.lean` is from the LANA Project (Apache 2.0). The [adapted sources](upstream/refinements/README.md#source-modifications) use OpenAI's construction under the [same license](upstream/refinements/LICENSE-openai).
+Apache 2.0 (see [`LICENSE`](../LICENSE)). `lean/Iut/Abc/Classical.lean` is from the LANA Project (Apache 2.0). The [adapted sources](upstream/refinements/README.md#source-modifications) use OpenAI's construction under the [same license](upstream/refinements/LICENSE-openai).
