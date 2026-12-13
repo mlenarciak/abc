@@ -79,6 +79,55 @@ REFINED = {
     "ABCHeight.Refined.smooth_defect",
     "ABCHeight.Refined.quartic_defect",
 }
+COMPACT = {
+    "OAI.NumberTheory.ABC.DigitTransport.target_floor",
+    "ABCHeight.Digits.feasible_iff",
+    "ABCHeight.Digits.cost_lower",
+    "ABCHeight.Digits.cost_upper",
+    "ABCHeight.Barriers.fixed_height",
+    "ABCHeight.Barriers.variable_height",
+    "ABCHeight.Barriers.channel_bound",
+    "ABCHeight.Barriers.polynomial_cap",
+    "ABCHeight.PriceFloor.Prices.packet_floor",
+    "ABCHeight.PriceFloor.Prices.logarithmic_floor",
+    "ABCHeight.Shift.affine_unconditional",
+    "ABCHeight.Shift.general_unconditional",
+    "ABCHeight.Shift.main",
+    "ABCHeight.Shift.feasible_iff",
+    "ABCHeight.Shift.optimized",
+    "ABCHeight.Shift.eighth_optimal",
+    "ABCHeight.Shift.sixteenth_optimal",
+    "ABCHeight.Shift.sixtyfourth_optimal",
+    "ABCHeight.Shift.quartic_optimal",
+    "ABCHeight.Shift.eighth_38",
+    "ABCHeight.Shift.sixteenth_66",
+    "ABCHeight.Shift.quartic_all_532",
+    "ABCHeight.Shift.quartic_decomposition",
+    "ABCHeight.Shift.power_kernel",
+    "ABCHeight.Shift.square_divisor",
+    "ABCHeight.Shift.univariate_266",
+    "ABCHeight.Shift.integer_defect",
+    "ABCHeight.Shift.quartic_defect",
+    "ABCHeight.Shift.full_region",
+    "ABCHeight.Shift.no_equality",
+    "ABCHeight.Shift.full_exact",
+    "ABCHeight.Shift.quartic_exact",
+    "ABCHeight.Shift.benchmark_exact",
+    "ABCHeight.Asym.count_input",
+    "ABCHeight.Asym.line_input",
+    "ABCHeight.Asym.cert_input",
+    "ABCHeight.Asym.certificate",
+    "ABCHeight.Asym.sum_bound",
+    "ABCHeight.Asym.successor_bound",
+    "ABCHeight.Asym.defect",
+    "ABCHeight.Asym.smooth_at",
+    "ABCHeight.Asym.smooth_defect",
+    "ABCHeight.Asym.square_tower",
+    "ABCHeight.Asym.benchmark",
+    "ABCHeight.Asym.divisor_38",
+    "ABCHeight.Asym.kernel_38",
+    "ABCHeight.Asym.kernel_threshold",
+}
 IMPORT = re.compile(
     r"^[ \t]*(?:(?:public|private|meta|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)",
     re.MULTILINE,
@@ -126,16 +175,19 @@ def relative(module: str) -> Path:
     return Path(*module.split(".")).with_suffix(".lean")
 
 
-def sources(upstream: Path, build: Path, refined: bool = False) -> dict[str, set[str]]:
+def sources(upstream: Path, build: Path, refined: bool = False, *, compact: bool = False) -> dict[str, set[str]]:
     """Copy the upstream implementation files and our own transitive imports."""
     graph: dict[str, set[str]] = {}
     files: dict[str, bytes] = {}
 
     generated: dict[str, bytes] = {}
-    if refined:
+    if compact and refined:
+        raise ValueError("The two digit schedules use different source graphs")
+    layer = HERE / ("compact" if compact else "refinements")
+    if refined or compact:
         # The generator checks both its input from openai/math and its output.
         from refinements.digit_sources import digit_sources
-        generated = digit_sources(upstream)
+        generated = digit_sources(upstream, compact=compact)
 
     def add(module: str) -> None:
         if module in graph:
@@ -147,7 +199,9 @@ def sources(upstream: Path, build: Path, refined: bool = False) -> dict[str, set
             data = (upstream / path).read_bytes()
         elif (HERE / path).is_file():
             data = (HERE / path).read_bytes()
-        elif refined and (HERE / "refinements" / path).is_file():
+        elif (refined or compact) and (layer / path).is_file():
+            data = (layer / path).read_bytes()
+        elif compact and module == "GeometricBox":
             data = (HERE / "refinements" / path).read_bytes()
         else:
             data = (HERE.parent / "lean" / path).read_bytes()
@@ -159,14 +213,12 @@ def sources(upstream: Path, build: Path, refined: bool = False) -> dict[str, set
         for dep in sorted(graph[module]):
             add(dep)
 
-    add("ABCRefined" if refined else "ABCChecked")
-    if refined:
-        expected = set(generated) | {
-            p.stem for p in (HERE / "refinements").glob("*.lean")
-        }
+    add("ABCCompact" if compact else "ABCRefined" if refined else "ABCChecked")
+    if refined or compact:
+        expected = set(generated) | {p.stem for p in layer.glob("*.lean")}
         missing = expected - graph.keys()
         if missing:
-            raise RuntimeError(f"Unverified refinement modules {sorted(missing)}")
+            raise RuntimeError(f"Unverified local modules {sorted(missing)}")
     oai = sorted(m for m in graph if m.startswith("OAI."))
     digest = hashlib.sha256(b"".join(files[m] for m in oai)).hexdigest()
     if len(oai) != 585 or digest != OAI_DIGEST:
@@ -225,6 +277,9 @@ def build_all(graph: dict[str, set[str]], build: Path, workers: int, env: dict) 
     if "ABCRefined" in graph:
         report += finished["ABCRefined"]
         needed = REQUIRED | REFINED
+    if "ABCCompact" in graph:
+        report += finished["ABCCompact"]
+        needed = REQUIRED | COMPACT
     missing = needed - {name for name, _ in AXIOMS.findall(report)}
     if missing:
         raise RuntimeError(f"Missing axiom checks {sorted(missing)}")
@@ -240,7 +295,7 @@ def replay(graph: dict[str, set[str]], build: Path, env: dict, fresh: bool) -> N
         raise RuntimeError(f"Replay mismatch {sorted(actual ^ set(graph))}")
     print(f"leanchecker replayed {len(actual)} modules against their imports", flush=True)
     if fresh:
-        target = "ABCRefined" if "ABCRefined" in graph else "ABCChecked"
+        target = next(x for x in ("ABCCompact", "ABCRefined", "ABCChecked") if x in graph)
         output = command("leanchecker", "--verbose", "--fresh", target, cwd=build, env=env)
         if f"replaying {target} with --fresh" not in output:
             raise RuntimeError(f"Missing full replay confirmation\n{output}")
@@ -252,7 +307,9 @@ def main() -> None:
     parser.add_argument("--openai", type=Path, required=True, help="root of openai/math")
     parser.add_argument("--mathlib", type=Path, required=True, help="built mathlib4 checkout")
     parser.add_argument("--workers", type=int, default=3)
-    parser.add_argument("--refined", action="store_true", help="also check the quantitative refinements")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--refined", action="store_true", help="check the first quantitative refinements")
+    variant.add_argument("--compact", action="store_true", help="check the compact and asymmetric bounds")
     parser.add_argument("--fresh", action="store_true", help="also replay from an empty environment")
     args = parser.parse_args()
     if args.workers < 1:
@@ -274,7 +331,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="abc-verify-") as tmp:
         build = Path(tmp)
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build, *libraries]))
-        graph = sources(upstream, build, args.refined)
+        graph = sources(upstream, build, args.refined, compact=args.compact)
         sys.stdout.flush()
         build_all(graph, build, args.workers, env)
         env["LEAN_NUM_THREADS"] = str(min(3, args.workers))

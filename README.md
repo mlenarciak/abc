@@ -1,8 +1,12 @@
 # Integer abc, the Mordell benchmark and moving squarefree kernels
 
+**[Asymmetric radical bounds for sums with small support](papers/asymmetric-radical-bounds.pdf)** · [TeX](papers/asymmetric-radical-bounds.tex) · [Results and scope](proofs/00d-asymmetric-radical-bounds.md) · [Verify the Lean proofs](upstream/compact/README.md)
+
+For $F_j=169\cdot29^{2j}+1$ we prove that **every** $h^2\mid F_j$ satisfies $h^{446}<F_j$ when $6j\ge T(38)$, with $T(n)=2^{(2^{2^{50n}})^3}$. Both the prime factors of $h$ and the cofactor can change with $j$. For $c=1+b$ with $\log\operatorname{rad}(b)\le100$, the [relative radical deficit](upstream/compact/AsymDefect.lean) is bounded by $445/(\log\log\log c)^{1/108}$ once $(\log\log\log c)^{1/108}\ge198600$. [Two degrees](papers/two-degrees.pdf) treats unrestricted triples and all coprime quartic pairs. [The digit schedule](papers/compact-height-schedule.pdf) gives the height cost. These results refine OpenAI's construction.
+
 **[Smaller explicit bounds for effective abc](papers/refining-effective-abc.pdf)** · [TeX](papers/refining-effective-abc.tex) · [Results and scope](proofs/00a-refining-effective-abc.md) · [Lean verification](upstream/refinements/README.md)
 
-For positive coprime $a+b=c$ write $H=\log c$, $R=\log\operatorname{rad}(abc)$ and $L=\log\log\log H$. At $H>e$, $L\ge1380$ we obtain $(H-R)(L+130)<192.93H$. These refinements of OpenAI's construction give a [smaller starting point](upstream/refinements/RefinedKernel.lean) for the bound on **every square divisor** in the Mordell family. The [directional count](papers/geometric-stop-losses.pdf) and the [digit estimates](papers/smaller-digits.pdf) are separate companion papers.
+For positive coprime $a+b=c$ write $H=\log c$, $R=\log\operatorname{rad}(abc)$ and $L=\log\log\log H$. At $H>e$, $L\ge1380$ the first refinements give $(H-R)(L+130)<192.93H$. The [new general estimate](upstream/compact/ShiftDefect.lean) gives $(H-R)(L+19.8)<144H$ for $H>e$, $L\ge1318$. The first refinements of OpenAI's construction give a [smaller starting point](upstream/refinements/RefinedKernel.lean) for the bound on **every square divisor** in the Mordell family. The [directional count](papers/geometric-stop-losses.pdf) and the [digit estimates](papers/smaller-digits.pdf) are separate companion papers.
 
 **[Effective abc and the Mordell benchmark](papers/effective-abc-and-the-mordell-benchmark.pdf)** · [TeX](papers/effective-abc-and-the-mordell-benchmark.tex) · [Proof and scope](proofs/00-effective-abc.md) · [Reproduce the combined Lean build](upstream/README.md)
 
@@ -14,10 +18,12 @@ The [December 12 OpenAI release](https://github.com/openai/math/commit/0a7d702ba
 | Mordell benchmark | Finitely many $b\ge0$ admit any $h^2\mid 169\cdot29^{2b}+1$ with $h^4\ge29^{3b}$ | [`TwoNorms.Benchmark.index_bound`](upstream/OAIHeightBridge.lean) |
 | Moving kernel | Beyond the cutoff, every $169\cdot29^{2b}+1=DY^2$ satisfies $D^2>170^2\cdot29^b$ | [`CheckedABC.large_kernel`](upstream/ABCChecked.lean) |
 | Quartic exceptions | Row 21 holds at every positive loss, with all prime factors free to vary | [`CheckedABC.quartic`](upstream/ABCChecked.lean) |
+| Asymmetric estimate | Uniform control of square divisors for successors of numbers with small radicals | [AsymKernel](upstream/compact/AsymKernel.lean) |
+| All coprime pairs | Quartic search without parity or mod 3 restrictions | [ShiftFullSearch](upstream/compact/ShiftFullSearch.lean) |
 | Smaller cutoffs | The same finite searches with the revised parameters | [`ABCRefined`](upstream/refinements/ABCRefined.lean) |
 | Exact searches | The benchmark and the quartic test at every positive rational loss | [`exact_benchmark_search` and `exact_quartic_search`](upstream/ABCChecked.lean) |
 
-The cutoff is too large for full enumeration. At loss $1/16$, independent programs count **127 exceptions among 202,930 admissible pairs** with $r\le 2000$. Extending the [exact sieve](upstream/refinements/checks/quartic_sieve.cpp) through $r\le32768$ gives **830 among 54,397,479**. Finiteness alone does not decide the individual benchmark rows 483 and 739.
+The cutoff is too large for full enumeration. At loss $1/16$, independent programs count **127 exceptions among 202,930 admissible pairs** with $r\le 2000$. Extending the [exact sieve](upstream/refinements/checks/quartic_sieve.cpp) through $r\le32768$ gives **830 among 54,397,479**. Allowing [all coprime pairs](upstream/compact/checks/all_pairs.py) through $r=32768$ gives **2,734 among 326,387,383**. Finiteness alone does not decide the individual benchmark rows 483 and 739.
 
 The [combined build](upstream/VERIFICATION.txt) compiles the necessary OpenAI sources and our transfers together on Lean 4.34.1. The [standalone catalog](VERIFICATION.txt) retains Lean 4.32.0 with Mathlib `81a5d257c8e410db227a6665ed08f64fea08e997`. In that catalog the transfers take the external inequalities as explicit hypotheses. Both builds use warnings as errors and kernel replay.
 

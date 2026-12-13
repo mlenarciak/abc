@@ -13,6 +13,7 @@ import re
 PIN = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 INPUT_SHA256 = "4cac6e868629ea884bf442f0d6a7d2f9b3c6f79692b4a698afab3c2438d9c876"
 OUTPUT_SHA256 = "4866f6d395f7c13fb1651d889ead47093d93763610cf0fda74a6c745ef955704"
+COMPACT_SHA256 = "ea382f1183793958dc0023e52cfb30d516e69c3b6c92f39caa25f2076897aed5"
 ABC = "OAI.NumberTheory.ABC"
 LOCAL = ABC + ".DigitTransport"
 PROGRAM = Path(__file__).with_name("digits.patch")
@@ -91,10 +92,10 @@ def base_sources(files: dict[str, bytes]) -> dict[str, str]:
     return result
 
 
-def apply_patch(base: dict[str, str]) -> dict[str, str]:
+def apply_patch(base: dict[str, str], program: Path) -> dict[str, str]:
     """Accept only exact-context hunks in the bundled unified diff."""
     result = dict(base)
-    for section in PROGRAM.read_text().split("--- ")[1:]:
+    for section in program.read_text().split("--- ")[1:]:
         filename, target, hunks = section.split("\n", 2)
         module = filename.removeprefix("a/").removesuffix(".lean").replace("/", ".")
         if target != "+++ b/" + filename[2:] or module not in base:
@@ -122,19 +123,20 @@ def apply_patch(base: dict[str, str]) -> dict[str, str]:
     return result
 
 
-def materialize(base: dict[str, str]) -> dict[str, bytes]:
+def materialize(base: dict[str, str], program: Path) -> dict[str, bytes]:
     return {
         "DigitTransport." + m: text.replace("module\n", "module\n\n" + NOTICE + "\n", 1).encode()
-        for m, text in apply_patch(base).items()
+        for m, text in apply_patch(base, program).items()
     }
 
 
-def digit_sources(upstream: Path) -> dict[str, bytes]:
+def digit_sources(upstream: Path, *, compact: bool = False) -> dict[str, bytes]:
     """Return Lean module names and source bytes, ready for a scratch build."""
     files = read_abc(upstream)
     if digest(files) != INPUT_SHA256:
         raise ValueError(f"Use lean/ from openai/math {PIN}")
-    result = materialize(base_sources(files))
-    if digest(result) != OUTPUT_SHA256:
+    program = PROGRAM.parent.parent / "compact" / "digits.patch" if compact else PROGRAM
+    result = materialize(base_sources(files), program)
+    if digest(result) != (COMPACT_SHA256 if compact else OUTPUT_SHA256):
         raise ValueError("Unexpected digit source changes")
     return result

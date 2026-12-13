@@ -6,6 +6,8 @@ The two inputs are OpenAI's [classical inequality](https://github.com/openai/mat
 
 Add `--refined` to include the [smaller cutoffs](refinements/README.md), their [endpoint theorems](refinements/ABCRefined.lean) and [verification record](refinements/VERIFICATION.txt). This uses the same pins and checks all the direct transfers as well.
 
+Use `--compact` for the [asymmetric count and two-degree method](compact/README.md), their [endpoint theorems](compact/ABCCompact.lean) and [verification record](compact/VERIFICATION.txt). This includes the direct transfers. Run the two parameter variants separately.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.

@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Asymmetric radical bounds for sums with small support},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} ASYMMETRIC RADICAL BOUNDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00D \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.08}\selectfont
+\heading{Asymmetric radical bounds for sums with small support}
+\newcommand{\src}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\paper}{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026}{OpenAI's proof of $abc$}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Tw}{\mathcal T}
+\begin{abstract}
+For a positive integer \(b\) supported on a fixed set of small primes, we bound the square divisors of \(c=1+b\) by an explicit function of \(c\). At sufficiently large heights, each \(h^2\mid c\) satisfies \(\log h<445\log c/(\log\log\log c)^{1/108}\) when \(\log\rad(b)\le100\). The prime divisors of \(h\) and of \(c/h^2\) are unrestricted. We adapt \paper\ by imposing different multiplicity conditions in its three directions. The leading cost of two conditions then cancels by an exact symmetry of a finite sum. We work out the example \(169\cdot29^{2j}+1\) and give the Lean statements and the numerical threshold.
+\end{abstract}
+
+\section{An inequality for the radical of the sum}
+
+Throughout, \(\rad(n)\) is the product of the distinct primes dividing a positive integer \(n\), with \(\rad(1)=1\). Put \(R(n)=\log\rad(n)\), using natural logarithms. Write
+\[
+  0<a\le b,\qquad (a,b)=1,\qquad a+b=c,\qquad
+  A=\log a,\quad B=\log b,\quad H=\log c .
+\]
+Our result is useful when \(R(ab)\) is small. A method that makes no distinction among the three entries gives a different trade-off, described in Note 00E.
+
+\begin{theorem}\label{main}
+Let \(m\ge100000\) be an integer. If
+\begin{equation}\label{height}
+ H\ge\exp\!\left(\exp(145\cdot10^{30}m^{108})\right),
+\end{equation}
+then
+\begin{equation}\label{sharp}
+ H-R(c)<32R(ab)+\left(\frac{224}{m}+\frac{336}{m^2}\right)H+
+                          \left(\frac{64}{m}+\frac{64}{m^2}\right)A .
+\end{equation}
+In particular the two error terms together are at most \((225H+65A)/m\).
+\end{theorem}
+
+The proof uses the digit parameters of Note 00F. Write \(C(s)\) for its explicit height cost at Witt length \(s\). Theorem~\ref{main} holds already for \(H\ge C(m^2)\), since this smaller threshold supplies all the numerical hypotheses. The upper bound \(C(s)\le \exp\exp(145\cdot10^{30}s^{54})\) gives \eqref{height} as a sufficient condition.
+
+\begin{cor}\label{smooth}
+If \(a=1\), \(H\ge C(m^2)\) and \(6400mR(b)\le H\), then
+\[
+    m\big(H-R(c)\big)<224.01H .
+\]
+The condition holds if \(R(b)\le100\). It also holds for \(b=t^n\) with \(t\ge2\) and \(n\ge6400m\).
+\end{cor}
+\begin{proof}
+Multiply \eqref{sharp} by \(m\). We have \(32/6400+336/100000<0.01\).
+The lower cost bound \(C(s)\ge \exp\exp(10^{32}s^{54})\) implies \(H\ge640000m\). For a power, \(R(t^n)\le\log t<H/n\).
+\end{proof}
+
+\begin{cor}\label{scale}
+Suppose \(H>1,\ \log H\ge1\) and
+\[
+                 V=(\log\log H)^{1/108}\ge198600 .
+\]
+Then \((H-R(c)-32R(ab))V<447H+130A\). If \(a=1\) and \(R(b)\le100\), then
+\begin{equation}\label{defect}
+             (H-R(c))V<445H .
+\end{equation}
+\end{cor}
+\begin{proof}
+Take \(m=\lfloor V/1.986\rfloor\). We have \(m\ge100000\),
+\(1.986^{108}>145\cdot10^{30}\) and \(V<1.986(m+1)\le1.9861m\).
+Apply Theorem~\ref{main} and Corollary~\ref{smooth}. The constants follow from \(225\cdot1.9861<447,\ 65\cdot1.9861<130,\ 224.01\cdot1.9861<445\).
+\end{proof}
+
+\section{Square divisors and the benchmark}
+
+Write
+\[
+  \Tw_n=2^{\left(2^{\,2^{50n}}\right)^3},\qquad
+  \log\log\Tw_n=3\cdot2^{50n}\log 2+\log\log 2 .
+\]
+If \(h^2\mid c\), then \(h\rad(c)\mid c\). Indeed, at each prime dividing \(c\), the valuation of \(h\) is at most \(\lfloor v_p(c)/2\rfloor\le v_p(c)-1\). Thus \eqref{defect} bounds \(\log h\), including when \(h\) is composite.
+
+\begin{theorem}\label{square}
+Let \(c=1+b,\ b\ge1,\ R(b)\le100\), and let \(k,n\) be nonnegative integers. If \(H\ge\Tw_n\) and \(1900+108k\le50n\), then
+\[
+                         h^2\mid c\quad\Longrightarrow\quad h^{446\cdot2^k}<c .
+\]
+\end{theorem}
+\begin{proof}
+Take \(m=100000\cdot2^k\). Then \(145\cdot10^{30}m^{108}<\tfrac53\,2^{1900+108k}\le\tfrac53\,2^{50n}<\log\log\Tw_n\), since \(435\cdot10^{570}<5\cdot2^{1900}\), \(3\log 2>2\) and \(\log\log2>-1\). Corollary~\ref{smooth} and \(446\cdot224.01<100000\) give the conclusion.
+\end{proof}
+
+\begin{cor}\label{benchmark}
+Put \(x=29^j,\ F=169x^2+1\) for \(j\ge0\). If \(6j\ge\Tw_{38}\), then
+\[
+ h^2\mid F\ \Longrightarrow\ h^{446}<F,\qquad
+ F=DY^2\ \Longrightarrow\ F^{222}<D^{223}\ \text{ and }\ 170^2x<D^2 .
+\]
+In particular every \(j\) admitting \(h^2\mid F\) with \(h^4\ge x^3\) satisfies \(6j<\Tw_{38}\).
+\end{cor}
+\begin{proof}
+Here \(R(169x^2)\le\log(13\cdot29)<100\) and \(\log F>6j\). Apply Theorem~\ref{square} with \(n=38,\ k=0\). On substituting \(Y\) we get \(Y^{446}<F\), hence \(F^{222}<D^{223}\). Since \(F>x^2\) this implies \(D^2>F>x^2\), and \(x>170^2\) in the stated range. Finally \(h^4\ge x^3\) would give \(h^{446}\ge h^4\ge x^3>F\).
+\end{proof}
+
+The cutoff is far too large for exhaustive computation. These assertions specify no list of exceptional exponents below it. The factor \(D\) need not be squarefree in Corollary~\ref{benchmark}.
+
+\section{Three different orders on a Witt line}
+
+We give the changes to the count, the specialization and the integer probes in \paper. We use its Witt polynomial and one-target results as inputs. References to its Lean files link to revision \code{0a7d702}. The new results have namespace \code{ABCHeight.Asym} in \code{upstream/compact}. Our use of digits and transport follows Note 00F.
+
+Fix \(m\ge1000,\ s=m^2,\ u=1/m\). Let \(p\) be prime and work over a field of characteristic \(p\). For two Witt vectors \(X,Y\) of length \(s\) use the weights \(p^j\) in slot \(0\le j<s\) and energy weights \(jp^j\). Choose \(T\ge s^3+2\), and set
+\[
+          P=p^{s-1},\qquad D=(T-2)P,\qquad E=uD,\qquad
+          Z=D/(7\log m).
+\]
+Here \(D\) is a polynomial degree. For each of three Witt matrices \(c_i\), pull a polynomial back by \(c_i\) and impose a lower bound \(A_i\) on the \(X\)-weight in every monomial. After \(X=G^e\) impose a lower bound \(B_{ie}\) on the exponent of \(G_0\) for each \(e\ge1\). We choose
+\begin{equation}\label{table}
+\begin{array}{c|cc}
+  i&A_i/D&B_{ie}/D\\\hline
+ 0,1&1/2-u&(1/2-2u)e-1\\
+ 2&1/4&(e-1)/16
+\end{array}
+\end{equation}
+The first two directions will account for the logarithms of \(a\) and \(b\). The third detects a loss in \(R(c)\).
+
+\begin{lem}\label{count}
+There exists a nonzero homogeneous polynomial of weight \(D\) satisfying \eqref{table} simultaneously for all three matrices and all positive exponents.
+\end{lem}
+\begin{proof}
+A tail consists of the exponents in slots \(j\ge1\) of both inputs. Write \(x,y\) for its two weights and \(w\) for its energy. Count in energy sublevels \(w\le L\). Pullback and the power substitution preserve the energy upper bound. After the substitution, homogeneity holds with weights \(p^j\) on \(G_j\) and \(ep^j\) on \(Y_j\), of total weight \(eD\). The lower bound on \(X\)-weight implies \(G\)-weight at least \(eA_i\). These facts are
+\src{Count/PullBounds}{27}{energy\_pull} and
+\src{Count/Recipe}{30}{homog\_pow},
+\src{Count/Recipe}{45}{low\_pow},
+\src{Count/Recipe}{62}{energy\_pow}.
+
+At each input tail there are at least \(D-x-y\) choices for the two base exponents, by \src{Count/Encoding}{140}{inputs}. At each output tail an upper bound on the number of linear equations for \(e=1\) is \(\pos{A_i+1-x}\). For \(e\ge2\) it suffices to kill terms with
+\[
+                   eA_i-x\le\alpha<B_{ie},
+        \qquad\alpha=\deg_{G_0},\quad\beta=\deg_{Y_0}.
+\]
+Indeed the other terms below \(B_{ie}\) disappear by the first condition. Given the tail, \(\alpha+e\beta\) is fixed. The upper bound on the number of equations is thus \(\pos{x-(eA_i-B_{ie})+1}\). In this argument \(\pos{z}=\max(z,0)\).
+
+Put \(K_0=K_1=3D/7,\ K_n=4D/7\) for \(n\ge2\), and
+\[
+ S(x)=\sum_{n\ge0}\pos{x-K_n-nE/2},\qquad
+ U(x)=\pos{D/4+1-x}.
+\]
+For \(e\ge2\) we have
+\(eA_i-B_{ie}\ge K_{e-1}+(e-1)E/2+1\).
+In the strong directions the difference is \(D+eE\). In the third it is \((3e+1)D/16\), for which it suffices to check \(e=2,3\) and the slope, using \(100\le E\le D/1000\). For a strong direction the \(n=0\) term covers the correction
+\[
+ \pos{D/2-E+1-x}\le D/2-E/2-x+\pos{x-3D/7}.
+\]
+Consequently the three directions together cost at most
+\begin{equation}\label{countcost}
+               D-E-2x+3S(x)+U(x)
+\end{equation}
+equations per output tail.
+
+Give every tail in the box \(0\le a_{ij}\le sD\) probability proportional to \(\exp(-w/Z)\). We prove below that
+\begin{equation}\label{two}
+                       \EE S(x)\le E/8,\qquad \EE U(x)\le E/8 .
+\end{equation}
+Exchange of the two sets of slots gives \(\EE(x-y)=0\) exactly. Subtracting \eqref{countcost} from the input lower bound leaves mean at least \(E/2\). This equality of means is the main reason for the different directional orders.
+
+There are only finitely many tails here. Cut the energy off at \(sD\) since \(w>sD\) implies \(x+y>D\), where the input lower bound is negative. All tails of energy \(\le sD\) are in the box. A positive sum against the decreasing weights \(\exp(-w/Z)\) yields a positive unweighted sum on some sublevel by summation by parts. The terms of \(S(x)\) vanish for \(n>2x/E\), so the coefficient conditions on this sublevel are finite as well. The strict dimension surplus gives a nonzero solution. See \code{AsymCodes}, \code{AsymTicketBudget} and \code{count\_input} in \code{AsymCount}.
+\end{proof}
+
+\subsection{Two tail estimates}
+
+We verify \eqref{two} directly at finite mesh. The box distribution is a product. In a slot \(j\ge1\) the random weight is \(p^j\) times a geometric variable of ratio \(\exp(-jp^j/Z)\) truncated at \(sD\). Coupling each variable to the floor of a scaled exponential and then truncating in distribution gives stochastic domination of \(x\) by a sum of independent exponentials of rates \(j/Z\), \(1\le j<s\). That sum has the law of the maximum of \(s-1\) independent exponentials of rate \(1/Z\), by their successive spacings. Integrating the union bound gives
+\[
+            \EE\pos{x-b_0}\le (s-1)Z\exp(-b_0/Z)
+            \qquad (b_0\ge0).
+\]
+Note 00B and \code{GeometricBox.calls} give a finite geometric sum proof used in Lean. For \(n=0,1\) the contribution of each term to \(\EE S(x)\) is at most \(sZ/m^3=Z/m\). The remaining terms together cost at most
+\[
+  \frac{sZ}{m^4}\frac1{1-\exp(-E/(2Z))}\le
+  \frac Z{m^2}\left(1+\frac{2Z}{E}\right)\le Z/m .
+\]
+Thus \(\EE S(x)\le3Z/m\le E/8\), since \(Z\le D/40\).
+
+For the other tail we take the Laplace transform at \(4/Z\). Writing \(v=p^j/Z,\ L_0=sD+1\), the exact slot contribution to \(\EE\exp(-4x/Z)\) is
+\[
+   \frac{1-e^{-jv}}{1-e^{-(j+4)v}}\,
+   \frac{1-e^{-L_0(j+4)v}}{1-e^{-L_0jv}}
+     \le \frac{j}{j+4}\exp\left(\frac1{4s}\right).
+\]
+Indeed, \(ze^{-z}\le1-e^{-z}\le z\) for \(z\ge0\), and
+\((j+4)v\le(s+3)P/Z\le1/(8s)\) by \(T-2\ge s^3\) and \(s=m^2\). The second factor is bounded by
+\(1+1/(e^{sD/Z}-1)\le1+1/(40s)\).
+The product of \(j/(j+4)\) is \(24/[s(s+1)(s+2)(s+3)]\). Using \(\pos{z}\le e^{z-1}\), \(Z\ge16\) and \(s=m^2\), we have
+\[
+  \EE U(x)
+  \le \frac Z4 e^{(D+4)/Z-1}\frac{24e^{1/4}}{s^4}
+  \le \frac{6Z}{m}e^{-1/2}\le\frac{4Z}{m}\le E/8 .
+\]
+These estimates are proved in \code{AsymLaplace} and \code{AsymRates}.
+
+\section{Nonvanishing and integer probes}
+
+We explain how the lower orders \eqref{table} enter the effective proof. They play two distinct roles. Weight controls the degree after substitution and base order controls a common divisor of Taylor coefficients.
+
+\subsection{Specialization with independent affine orders}
+
+Suppose the ground field is perfect, the matrices are invertible, and the target \(z=(x,y)\) has \(y_0\ne0\) and
+\[
+  (c_{i,01})_0-(x_0/y_0)(c_{i,11})_0\ne0
+\]
+for each \(i\), where a subscript zero means the first Witt component.
+We use the span identity of the effective proof, valid for fixed \(s,T\) and all sufficiently large \(p\). We need its specialization with different affine thresholds in each direction.
+
+For one direction write the desired initial weight as \(A_0'\), the base order as \(B'e-C'\), with \(C'>0\). Define
+\[
+       D'=2C',\qquad L'=\frac{4A_0'-3C'-B'}{s-4},
+       \qquad\eps'=\frac{C'-B'-sL'}{2C'} .
+\]
+Then
+\[
+ (1/2-\eps'/4)D'-L'=A_0',\qquad
+ ((e-1)/2-\eps'e)D'-esL'=B'e-C' .
+\]
+These are the two inequalities in the loss condition used in the specialization argument. Here \(L',\eps'\) may be signed. In contrast, the actual degree \(D\) used by the span identity is common to all directions.
+
+More precisely, \code{restore\_affine} in \code{AsymRestore} takes a nonzero homogeneous input of degree \(D\) meeting these conditions for \(1\le e<p\). It returns a polynomial of degree at most \(TP\), nonzero at \(z\), with weight order at least \(A_0'-5P\) and base order at least \(B'e-C'-5esP\) in each direction. The proof uses the product and padding steps of \src{Effective/Line/Specialization}{46}{Specialization}, followed by passage to the base subring and nonvanishing there. In the product step degrees add and each loss inequality is added in its own direction. Padding by the second base coordinate preserves all the lower orders. The derivative step increases loss uniformly, so the same span identity and descent in \src{Effective/Line/DegreeRestoration}{118}{DegreeRestoration} apply with the parameters indexed by \(i\). We use the pointwise lemmas on homogeneous degree and on loss, and prove the indexed product, specialization and descent in \code{AsymRestore}. This use of signed parameters is confined to this re-expression of the vanishing conditions.
+
+Applying the result to Lemma~\ref{count}, we obtain the following orders in units of \(TP\).
+\begin{equation}\label{end}
+\begin{array}{c|cc}
+i&\text{weight}&\text{base order}\\ \hline
+0,1&1/2-2u&(1/2-3u)e-1\\
+2&1/5&(e-1)/32
+\end{array}
+\end{equation}
+For instance the strong weight margin is \(uT-2(1/2-u)-5\ge0\), and the base margin is at least \(e(uT-1-5s)\ge0\). For the third base order use \((e-1)(T-4)/32\ge5es\) when \(e\ge2\), and the automatic lower bound zero for \(e=1\). This is \code{line\_input}.
+
+\subsection{The multiplicities}
+
+From here on \(m\ge100000\). Set \(\tau=1/s,\ \rho=1/s^2\) and \(J=\lfloor\rho T\rfloor\). Use the digit record of \src{Rational/ProbesRecord}{70}{exists\_record}, with \(E_0=3s\) exponents and the compact schedule of Note 00F. Write \(n_0=a,n_1=b,n_2=c\). The record expresses \(n_i\) as \(\prod_{e=1}^{E_0}g_{ie}^e\). At the distinguished label, the factor polynomials \(G_{ie}\) take the positive values \(g_{ie}\). It supplies
+\begin{equation}\label{group}
+             \sum_e\log g_{ie}\le R(n_i)+\tau\log(n_i)/3 .
+\end{equation}
+For example, grouping an exponent \(v\) by quotient and remainder modulo \(E_0\) costs at most \(1+v/E_0\) copies of the prime.
+
+Use the nominal degrees and charges
+\[
+ (U_0,\delta_0)=(U_1,\delta_1)=(2T,1/8+u),
+ \qquad (U_2,\delta_2)=(\lfloor T/16\rfloor,8u).
+\]
+Choose the integer quotas
+\begin{equation}\label{quota}
+ q_{ie}=\left\lfloor U_i\pos{\frac{e-1}{2}-2\delta_i e}\right\rfloor .
+\end{equation}
+For the first two directions the right side before rounding equals \(T\pos{(1/2-4u)e-1}\). For the last it is at most \(T\pos{(e-1)/32-ue}\). Hence \(q_{ie}P\) fits within the positive part of the corresponding base order in \eqref{end} after subtraction of \(es\rho TP\), because \(s\rho\le u\). We may take \(p\) larger than both \(E_0\) and the threshold for the span identity, with all labels fixed before choosing \(p\).
+
+Here are the remaining checks for the one-target argument. Use the polynomial
+\[
+ h_i=\prod_e G_{ie}^{\pos{q_{ie}-2J}} .
+\]
+Let \(K_i\) be the sum of the factor degree budgets weighted by \(e\), \(K\) a common upper bound and \(d_i\) the degree budget for \(h_i\) obtained from the same budgets. Set
+\[
+ \mu_0=(1/2+2u)K+(1/2-2u)K_0,\qquad
+ \mu_1=\mu_2=K,\qquad
+ L_i=\lceil\pos{\mu_iT-d_i}\rceil+T .
+\]
+Block \(i\) of the probe takes the coefficients through total order \(J\) after translating \(h_i\) times each monomial of degree at most \(L_i\) to the label. The three blocks have disjoint row supports. This is the matrix \code{probe} in \code{AsymForm}.
+
+For each label the nonvanishing polynomial from \eqref{end} is used in the three coordinates for the three marked lines. The residual substitution extracts the powers \(q_{ie}P\) through jet order \(\rho TP\). The first weight bound in \eqref{end} saves \((1/2-2u)(K-K_0)T\) in the degree for block zero. The other two blocks can use the full budget \(KT\). Splitting off the Taylor variables uses \(2J\) copies as in \src{Rational/Form}{39}{quota'}. This yields the common certificate with degree allowance \((s+3)TP\) and jet order \(\rho TP\). In \code{AsymCert} the checks are \code{dirQuota}, \code{dirJet}, \code{dirDegree}, \code{mixed} and \code{cert\_input}. The term \(\pos{q_{ie}-2J}\) is essential because the small exponents can have zero quota.
+
+\subsection{The size and divisibility comparison}
+
+Each surviving coefficient after translation has at least \(\pos{q_{ie}-3J}\) copies of \(g_{ie}\) as a factor, simultaneously in \(e\), by the Hasse product formula. Thus the entire distinguished block has a common divisor
+\[
+                    D_i=\prod_e g_{ie}^{\pos{q_{ie}-3J}} .
+\]
+The three \(D_i\) are pairwise coprime. Since \(3J+1\le\tau T\), we have
+\[
+  \pos{q_{ie}-3J}\ge U_i((1/2-2\delta_i)e-1/2)-\tau Te .
+\]
+By \eqref{group} and \(U_i\le2T\),
+\[
+ \log D_i\ge U_i\left(\frac{\log n_i-R(n_i)}2-2\delta_i\log n_i\right)
+                        -2\tau T\log n_i .
+\]
+The resulting three lower bounds for \(T^{-1}\log D_i\) are
+\begin{align}
+ (1/2-4u-2\tau)A-R(a),\qquad
+ (1/2-4u-2\tau)B-R(b),\nonumber\\
+ (H-R(c))/32-uH-3\tau H .\label{lower}
+\end{align}
+The extra \(\tau H\) in the third covers the floor in \(U_2\), using \(\tau T\ge6\). See \code{AsymDivisor} and \code{AsymGain}.
+
+For the size comparison, \(d_i\le \mu_iT\) since \(q_{ie}\le eT\), so \(d_i+L_i\le(\mu_i+2)T\). If the absolute coordinates of the label are at most \(e^w+1\), the logarithmic coefficient bound for the translated polynomials is \((w+3)(\mu_i+2)T\), using the digit bound on the coefficient norms. In particular at the target, block zero has logarithmic bound
+\begin{equation}\label{top}
+ T\left((H+A)/2+2u(H-A)+4\tau H\right).
+\end{equation}
+This is the effect of using the smaller degree budget \(K_0\) in \(\mu_0\). The general target bound is \(3TH\). At the replacement labels the corresponding bound is \(3TX_0^{995}\), with \(X_0=H^{1/1000}\). The row and column counts have logarithms at most \(X_0^5\), and the logarithm of their ratio is at most the square of the number of digit variables. The precise hypotheses and estimates for this schedule are in \code{AsymBudget}, \code{AsymArch}, \code{AsymSize} and \code{SharpScale}. The replacement labels and their congruences are those in Note 00F. The probes preserve congruences because translation and coefficient extraction use integer polynomials.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Suppose \eqref{sharp} fails. We have \(0\le H-B\le\log 2\le\tau H\). As \(R(a)+R(b)=R(ab)\), summing \eqref{lower} and subtracting the bound \eqref{top} divided by \(T\) gives at least
+\begin{align*}
+ &\frac{H-R(c)}{32}-R(ab)-7uH-2uA-\frac{19}2\tau H-2\tau A\\
+ &\hspace{35mm}\ge \tau H .
+\end{align*}
+Thus the product of the three divisors exceeds the coefficient allowance of block zero by a factor at least \(\exp(\tau TH)\). This is the required saving at the distinguished label.
+
+In the notation of the effective proof, the size bounds, disjoint rows, coprime divisors, congruences and certificates now give an \code{Example} over \(\Q\). The construction is \code{build} in \code{AsymBuild}, which uses the compact version of \src{Effective/Rational/Deduction}{31}{from\_integers} in \code{DigitTransport/Rational/Deduction.lean}, line 34. The one-target theorem with the digit parameters of Note 00F excludes precisely such an example. This final contradiction is \code{exact\_at} in \code{AsymRate}, applied with the unconditional \code{certificate} in \code{ABCAsymmetric}.
+\end{proof}
+
+\newpage
+\section{Verification and scope}
+
+The Lean proof depends on OpenAI's formalization of the \(abc\) conjecture. The additional counting, restoration, certificate, height and arithmetic arguments are supplied in this repository. We use a changed digit schedule, generated from the pinned sources. For reproducibility, if \(s=m^2\) the cost used in \code{exact\_at} is given by
+\begin{align*}
+ k&=\left\lceil\exp\left(72\cdot10^{30}(s^{54}+s^{53})\right)\right\rceil,\qquad
+ d=1+9s(k+1),\\
+ Q&=2^{\lceil\log_2 d\rceil},\qquad B_0=16\cdot10^{24}s^{49},\qquad
+ m_*=\left\lceil\exp(40Q^2 B_0)\right\rceil,\qquad
+ C(s)=(1+64s m_*)^{200}.
+\end{align*}
+Here \(d\) counts digit variables and \(T=Q^2\lceil H^3\rceil\). Note 00F proves the cost comparisons used above.
+
+Set the variables \code{OAI} and \code{ML} to the two checkout paths described in \code{upstream/README.md}. From the repository root run
+\begin{center}
+  \footnotesize\verb|python3 upstream/verify.py --compact --openai "$OAI" --mathlib "$ML"|
+\end{center} The compact and earlier refined schedules are built separately. In the compact build, \code{ABCCompact.lean} prints the axioms of the following declarations, among others.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Name in \code{ABCHeight.Asym}\\ \midrule
+Count and nonvanishing & \code{count\_input}, \code{line\_input}\\
+Polynomial certificates & \code{certificate}\\
+Rounded bound in Theorem~\ref{main} & \code{sum\_bound}\\
+Corollaries~\ref{smooth} and~\ref{scale} & \code{smooth\_at}, \code{defect}, \code{smooth\_defect}\\
+Theorem~\ref{square} & \code{square\_tower}\\
+Corollary~\ref{benchmark} & \code{divisor\_38}, \code{kernel\_38}, \code{kernel\_threshold},\\
+ & \code{benchmark}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed coefficient \(32\) is a cost of the different orders. In particular, if \(R(ab)\) is a substantial fraction of \(H\), Theorem~\ref{main} may give no information. For unrestricted triples the symmetric calculation of Note 00E avoids this cost. The present argument proves no optimality claim for the coefficient, the exponent \(1/108\), or the scale at which the bound starts.
+
+\end{document}

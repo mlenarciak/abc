@@ -1,0 +1,775 @@
+--- a/Assembly.lean
++++ b/Assembly.lean
+@@ -18 +18 @@
+-open ABC Decoder Transport ABC.Assembly
++open ABC Decoder Transport DigitTransport.Assembly
+@@ -29,2 +29 @@
+-  · rw [mul_assoc 2, mul_assoc 2, ht]
+-    exact le_mul_of_one_le_left (Nat.cast_nonneg _) (by norm_num)
++  · exact ht.ge
+@@ -41,3 +40,2 @@
+-  · obtain ⟨l, hl⟩ := p.k_pow
+-    exact ⟨l * 3, by rw [Params.Q, hl, pow_mul]⟩
+-  · exact dvd_of_eq (pow_mul _ _ _).symm
++  · exact ⟨_,rfl⟩
++  · exact dvd_refl _
+--- a/Assembly/Decode.lean
++++ b/Assembly/Decode.lean
+@@ -3 +3,2 @@
+-public import OAI.NumberTheory.ABC.Assembly.Estimates
++public import DigitTransport.Assembly.Fit
++import MaskBudget
+@@ -10 +11 @@
+-of the decoder at any `q` with `γ n q ≤ T ≤ 2 γ n q`.
++of the decoder at any `q` with `γ n q = T`.
+@@ -23 +24 @@
+-  have h : σ.Cstar * (2 * σ.gamma) ≤ 1 / 10000 := by
++  have h : σ.Cstar * σ.gamma ≤ 1 / 10000 := by
+@@ -28 +29 @@
+-    _ ≤ σ.Cstar * (2 * σ.gamma * σ.n * q) :=
++    _ ≤ σ.Cstar * (σ.gamma * σ.n * q) :=
+@@ -30 +31 @@
+-    _ = σ.Cstar * (2 * σ.gamma) * (σ.n * (q : ℝ)) := by ring
++    _ = σ.Cstar * σ.gamma * (σ.n * (q : ℝ)) := by ring
+@@ -85 +86 @@
+-    log (Fintype.card P.V) ≤ σ.S^5 + log (Fintype.card P.B) := by
++    log (Fintype.card P.V) ≤ σ.S^4 / 25000000 + log (Fintype.card P.B) := by
+@@ -91 +92 @@
+-  have bound : log (8 * (s : ℝ)^2 / σ.a) ≤ σ.S^2 := by
++  have bound : log (8 * (s : ℝ)^2 / σ.a) ≤ σ.S / 25000000 := by
+@@ -97,2 +98,2 @@
+-          _ ≤ 8 * σ.S^2 * σ.S^7 := by gcongr
+-          _ = 8 * σ.S^9 := by ring
++          _ ≤ 8 * σ.S^2 * σ.S^5 := by gcongr
++          _ = 8 * σ.S^7 := by ring
+@@ -101,2 +102 @@
+-      _ ≤ 10 * σ.S^1 := by rw [pow_one]; linarith [log_le_sub_one_of_pos hS]
+-      _ ≤ _ := σ.mul_power_le (by norm_num) (by decide)
++      _ ≤ _ := packet_log σ.hS
+@@ -107 +107 @@
+-    _ ≤ (s : ℝ)^3 * σ.S^2 := by
++    _ ≤ (s : ℝ)^3 * (σ.S / 25000000) := by
+@@ -109 +109 @@
+-    _ ≤ σ.S^3 * σ.S^2 := by gcongr
++    _ ≤ σ.S^3 * (σ.S / 25000000) := by gcongr
+--- a/Assembly/Fit.lean
++++ b/Assembly/Fit.lean
+@@ -15 +15 @@
+-theorem inv_a (σ : Scale) : 1 / σ.a = σ.S ^ 7 := by
++theorem inv_a (σ : Scale) : 1 / σ.a = σ.S ^ 5 := by
+@@ -27 +27 @@
+-  hi : (T : ℝ) ≤ 2 * σ.gamma * σ.n * q
++  hi : (T : ℝ) ≤ σ.gamma * σ.n * q
+--- a/Assembly/Split.lean
++++ b/Assembly/Split.lean
+@@ -3 +3,2 @@
+-public import OAI.NumberTheory.ABC.Assembly.Network
++public import DigitTransport.ScaleBounds
++public import OAI.NumberTheory.ABC.Transport.Defs
+--- a/Bounds.lean
++++ b/Bounds.lean
+@@ -16,2 +16,2 @@
+-lemma s_pow : (P.s : ℝ) ^ 300 ≤ P.k :=
+-  (le_add_of_nonneg_right zero_le_one).trans ((add_one_le_exp _).trans P.k_lo)
++lemma k_base : exp ((P.s : ℝ) ^ 54) ≤ P.k :=
++  (exp_le_exp.mpr (by linarith only [pow_nonneg P.s_pos.le 54, pow_nonneg P.s_pos.le 53])).trans P.k_lo
+@@ -19,2 +19,2 @@
+-lemma k_pow_le : (P.k : ℝ) ^ 10000 ≤ P.X :=
+-  (le_add_of_nonneg_right zero_le_one).trans ((add_one_le_exp _).trans P.X_lo)
++lemma s_pow : (P.s : ℝ) ^ 54 ≤ P.k :=
++  (le_add_of_nonneg_right zero_le_one).trans ((add_one_le_exp _).trans P.k_base)
+@@ -27,0 +28,31 @@
++
++lemma s_large : (P.s : ℝ)^300 ≤ P.k := by
++  refine le_trans ?_ P.k_base
++  rw [← log_le_iff_le_exp (pow_pos P.s_pos _), log_pow, Nat.cast_ofNat]
++  refine le_trans ?_ (pow_le_pow_right₀ P.one_le_s (by decide : 2 ≤ 54))
++  rw [sq]
++  exact mul_le_mul ((by norm_num : (300:ℝ) ≤ 10^10).trans P.s_lo)
++    (log_le_self P.s_pos.le) (log_nonneg P.one_le_s) P.s_pos.le
++
++lemma width_hyp : 40 * P.s ≤ P.k := by
++  have h : 40 * (P.s:ℝ) ≤ P.k := by
++    refine le_trans ?_ ((pow_le_pow_right₀ P.one_le_s (by decide : 2 ≤ 54)).trans P.s_pow)
++    rw [sq]
++    exact mul_le_mul_of_nonneg_right ((by norm_num : (40:ℝ) ≤ 10^10).trans P.s_lo) P.s_pos.le
++  exact_mod_cast h
++
++lemma Q_lo : P.k ≤ P.Q := k_le_width (NeZero.pos _) _
++lemma Q_hi : P.Q ≤ P.k^2 := by
++  refine le_trans (width_le (NeZero.pos P.s) P.width_hyp) ?_
++  rw [sq]
++  exact Nat.mul_le_mul_right _ (le_trans (by omega) P.width_hyp)
++
++lemma X_base : exp ((P.k:ℝ)^2) ≤ P.X := base_of_gap P.one_le_s P.X_pos P.X_lo
++
++lemma k_pow_le : (P.k : ℝ) ^ 10000 ≤ P.X := by
++  refine le_trans ?_ P.X_base
++  rw [← log_le_iff_le_exp (by have := P.k_pos; positivity), log_pow, Nat.cast_ofNat]
++  rw [sq]
++  exact (mul_le_mul_of_nonneg_left (log_le_self P.k_pos.le) (by norm_num : (0:ℝ) ≤ 10000)).trans
++    (mul_le_mul_of_nonneg_right ((by norm_num : (10000:ℝ) ≤ 10^10).trans
++      (P.s_lo.trans P.s_le_k)) P.k_pos.le)
+@@ -41,2 +72 @@
+-  unfold Q
+-  exact_mod_cast hk.trans (le_self_pow₀ P.one_le_k (show 3 ≠ 0 from by decide))
++  exact Nat.le_trans (by exact_mod_cast hk) P.Q_lo
+@@ -47,3 +77,5 @@
+-  rw [one_le_div (pow_pos P.s_pos _)]
+-  exact (pow_le_pow_left₀ P.s_pos.le P.s_le_k _).trans
+-    (pow_le_pow_right₀ P.one_le_k (by decide))
++  rw [one_le_div (mul_pos (by norm_num) P.s_pos)]
++  refine le_trans ?_ (pow_le_pow_left₀ P.k_pos.le (Nat.cast_le.mpr P.Q_lo) 2)
++  rw [sq]
++  exact mul_le_mul ((by norm_num : (12000:ℝ) ≤ 10^10).trans (P.s_lo.trans P.s_le_k))
++    P.s_le_k P.s_pos.le P.k_pos.le
+@@ -54,2 +86,6 @@
+-  exact (div_le_self (pow_nonneg P.k_pos.le _) (one_le_pow₀ P.one_le_s)).trans
+-    ((pow_le_pow_right₀ P.one_le_k (by decide)).trans (P.k_pow_le.trans P.X_le_H))
++  have hu : (P.Q : ℝ) ≤ (P.k:ℝ)^2 := by exact_mod_cast P.Q_hi
++  refine (div_le_self (pow_nonneg (Nat.cast_nonneg _) _)
++    (one_le_mul_of_one_le_of_one_le (by norm_num) P.one_le_s)).trans ?_
++  refine (pow_le_pow_left₀ (Nat.cast_nonneg _) hu 2).trans ?_
++  rw [← pow_mul]
++  exact (pow_le_pow_right₀ P.one_le_k (by decide)).trans (P.k_pow_le.trans P.X_le_H)
+@@ -69,2 +105,2 @@
+-    exp ((P.s : ℝ) ^ 300) ≤ P.k ∧
+-    exp ((P.k : ℝ) ^ 10000) ≤ P.X ∧
++    exp ((P.s : ℝ) ^ 54) ≤ P.k ∧
++    exp ((P.k : ℝ) ^ 2) ≤ P.X ∧
+@@ -74,3 +110,3 @@
+-    (P.T : ℝ) = (1 / (P.s : ℝ)^3) * (P.k : ℝ)^6 * P.q ∧
+-    P.σ.S = P.s ∧ P.σ.n = P.k ^ 6 ∧ P.Q = P.k ^ 3 :=
+-  ⟨P.s_lo, P.k_lo, P.X_lo, P.H_eq, P.q_lo, P.q_hi, P.T_eq, rfl, rfl, rfl⟩
++    (P.T : ℝ) = (1 / (12000 * (P.s : ℝ))) * (P.Q : ℝ)^2 * P.q ∧
++    P.σ.S = P.s ∧ P.σ.n = P.Q ^ 2 ∧ P.k ≤ P.Q ∧ P.Q ≤ P.k ^ 2 :=
++  ⟨P.s_lo, P.k_base, P.X_base, P.H_eq, P.q_lo, P.q_hi, P.T_eq, rfl, rfl, P.Q_lo, P.Q_hi⟩
+--- a/Cost/Data.lean
++++ b/Cost/Data.lean
+@@ -104 +104 @@
+-  aspect : log (card V) ≤ σ.S ^ 5 + log (card B)
++  aspect : log (card V) ≤ (σ.S ^ 4 / 25000000) + log (card B)
+--- a/Cost/FinalAssembly.lean
++++ b/Cost/FinalAssembly.lean
+@@ -38 +38 @@
+-      σ.n * σ.S ^ 5 + log (Nat.card (Fin σ.n → r.B)) := by
++      σ.n * (σ.S ^ 4 / 25000000) + log (Nat.card (Fin σ.n → r.B)) := by
+--- a/Cost/FinalNumbers.lean
++++ b/Cost/FinalNumbers.lean
+@@ -12 +12 @@
+-Set Δ = n S^120. All comparisons of costs will be relative to the
++Set Δ = n S^13. All comparisons of costs will be relative to the
+@@ -17 +17 @@
+-* Ideal: loss ≤ 3Δ on stack, gain ≥ 10Δ from the AMT bonus over
++* Ideal: loss ≤ 3Δ on stack, gain ≥ 4Δ from the AMT bonus over
+@@ -21 +21 @@
+-* Errors: saving n S^180 overwhelms even paying for m at full width
++* Errors: saving n S^40 overwhelms even paying for m at full width
+@@ -35 +35 @@
+-local notation "Δ" => ((σ.n : ℝ) * σ.S ^ 120)
++local notation "Δ" => ((σ.n : ℝ) * σ.S ^ 13)
+@@ -37,2 +37,5 @@
+-private lemma one : 1 ≤ Δ :=
+-  one_le_mul_of_one_le_of_one_le (by exact_mod_cast σ.hn) (one_le_pow₀ σ.one_le_S)
++private lemma tiny : σ.S^11 ≤ Δ / 100 := by
++  apply (le_div_iff₀ (by norm_num : (0:ℝ) < 100)).mpr
++  rw [mul_comm]
++  exact (σ.mul_power_le (by norm_num) (by decide : 11 < 13)).trans
++    (le_mul_of_one_le_left (pow_nonneg σ.S_pos.le _) (by exact_mod_cast σ.hn))
+@@ -40 +43,3 @@
+-private lemma span : AT + 2 ≤ σ.S ^ 21 := by
++private lemma one : 1 ≤ Δ / 100 := (one_le_pow₀ σ.one_le_S).trans (tiny σ)
++
++private lemma span : AT + 2 ≤ σ.S ^ 10 := by
+@@ -42,3 +47,3 @@
+-  calc
+-    _ ≤ 5 * σ.scene.g := by linarith only [σ.scene.gone]
+-    _ ≤ _ := σ.mul_power_le (by norm_num) (by decide)
++  rw [show σ.scene.g = 13000000 * σ.S^9 from rfl]
++  linarith only [one_le_pow₀ (n := 9) σ.one_le_S,
++    mul_le_mul_of_nonneg_right σ.hS (pow_nonneg σ.S_pos.le 9)]
+@@ -46 +51 @@
+-public lemma width : w + 1 ≤ σ.S ^ 21 := by
++public lemma width : w + 1 ≤ σ.S ^ 10 := by
+@@ -51 +56 @@
+-private lemma fee : markingCost σ ≤ 2 * Δ := by
++private lemma fee : markingCost σ ≤ 2 * (Δ / 100) := by
+@@ -56,4 +61,7 @@
+-    _ ≤ σ.S ^ 21 * 300 * σ.S := by gcongr; exact width σ
+-    _ = 300 * σ.S ^ 22 := by ring
+-    _ ≤ σ.S ^ 120 := σ.mul_power_le (by norm_num) (by decide)
+-    _ ≤ _ := le_mul_of_one_le_left (by positivity) (by exact_mod_cast σ.hn)
++    _ ≤ σ.S ^ 10 * 300 * σ.S := by gcongr; exact width σ
++    _ = 300 * σ.S ^ 11 := by ring
++    _ ≤ _ := by
++      apply (le_div_iff₀ (by norm_num : (0:ℝ) < 100)).mpr
++      rw [mul_right_comm,show (300:ℝ)*100 = 30000 by norm_num]
++      exact (σ.mul_power_le (by norm_num) (by decide : 11 < 13)).trans
++        (le_mul_of_one_le_left (pow_nonneg σ.S_pos.le _) (by exact_mod_cast σ.hn))
+@@ -61 +69 @@
+-private lemma bit : w * log 2 ≤ Δ := by
++private lemma bit : w * log 2 ≤ Δ / 100 := by
+@@ -64 +72 @@
+-    _ ≤ σ.S ^ 21 * 1 := mul_le_mul
++    _ ≤ σ.S ^ 10 * 1 := mul_le_mul
+@@ -68,2 +76,2 @@
+-    _ ≤ σ.S ^ 120 := by rw [mul_one]; gcongr; decide
+-    _ ≤ _ := le_mul_of_one_le_left (by positivity) (by exact_mod_cast σ.hn)
++    _ ≤ σ.S ^ 11 := by rw [mul_one]; gcongr; decide
++    _ ≤ _ := tiny σ
+@@ -72 +80 @@
+-private lemma premium : AT * (σ.n * σ.S ^ 5) ≤ Δ := by
++private lemma premium : AT * (σ.n * (σ.S ^ 4 / 25000000)) ≤ 3/5 * Δ := by
+@@ -75,3 +83,6 @@
+-    _ ≤ σ.S ^ 21 * (σ.n * σ.S ^ 5) := by gcongr; linarith only [span σ]
+-    _ = σ.n * σ.S ^ 26 := by ring
+-    _ ≤ Δ := by gcongr; decide
++    _ ≤ 15000000 * σ.S^9 * (σ.n * (σ.S ^ 4 / 25000000)) := by
++      have h : AT ≤ 15000000 * σ.S^9 := by
++        rw [Scene.dist_AT, show σ.scene.g = 13000000 * σ.S^9 from rfl]
++        linarith only [one_le_pow₀ (n := 9) σ.one_le_S]
++      gcongr
++    _ = 3/5 * (σ.n * σ.S ^ 13) := by ring
+@@ -79 +90 @@
+-private lemma rate : σ.scene.t ^ 2 * σ.B = σ.S ^ 120 := by
++private lemma rate : σ.scene.t ^ 2 * σ.B = σ.S ^ 13 := by
+@@ -81,2 +92,2 @@
+-  change (1 / σ.S ^ 40) ^ 2 * σ.S ^ 200 = _
+-  field_simp
++  change (1 / (4000000000000 * σ.S ^ 18)) ^ 2 * (16000000000000000000000000 * σ.S ^ 49) = _
++  field_simp; ring
+@@ -86 +97 @@
+-    AT * log σ.mstar + 10 * Δ ≤ Flat.width {σ.scene.A, σ.scene.M, σ.scene.T} * log σ.mstar := by
++    AT * log σ.mstar + 4 * Δ ≤ Flat.width {σ.scene.A, σ.scene.M, σ.scene.T} * log σ.mstar := by
+@@ -91 +102 @@
+-    10 * (σ.n : ℝ) * rate σ
++    4 * (σ.n : ℝ) * rate σ
+@@ -94 +105 @@
+-private lemma full : w * log σ.mstar ≤ AT * log σ.mstar + σ.n * σ.S ^ 180 := by
++private lemma full : w * log σ.mstar ≤ AT * log σ.mstar + σ.n * σ.S ^ 40 := by
+@@ -96 +107 @@
+-  have small : 101 * σ.S ^ 120 ≤ σ.S ^ 180 := σ.mul_power_le (by norm_num) (by decide)
++  have small : 41 * σ.S ^ 13 ≤ σ.S ^ 40 := σ.mul_power_le (by norm_num) (by decide)
+@@ -100 +111 @@
+-    101 * (σ.n : ℝ) * rate σ + (σ.n : ℝ) * small
++    41 * (σ.n : ℝ) * rate σ + (σ.n : ℝ) * small
+@@ -104 +115 @@
+-public theorem mismatch {u P v b : ℝ} (hu : u ≤ P) (hv : v ≤ σ.n * σ.S ^ 5 + b) :
++public theorem mismatch {u P v b : ℝ} (hu : u ≤ P) (hv : v ≤ σ.n * (σ.S ^ 4 / 25000000) + b) :
+@@ -108 +119 @@
+-          (P + AT * b - σ.n * σ.S ^ 180 + w * (log σ.mstar + log 2)) +
++          (P + AT * b - σ.n * σ.S ^ 40 + w * (log σ.mstar + log 2)) +
+@@ -110 +121 @@
+-      P - 3 * σ.n * σ.S ^ 120 +
++      P - 3 * σ.n * σ.S ^ 13 +
+@@ -111,0 +123 @@
++  have gap : 0 < Δ := by linarith only [one σ]
+@@ -115,2 +127,2 @@
+-        (P + AT * b - σ.n * σ.S ^ 180 + w * (log σ.mstar + log 2)) ≤
+-      P + AT * b + AT * log σ.mstar + Δ :=
++        (P + AT * b - σ.n * σ.S ^ 40 + w * (log σ.mstar + log 2)) ≤
++      P + AT * b + AT * log σ.mstar + 3/5 * Δ :=
+@@ -119,3 +131,2 @@
+-      (by linear_combination full σ + bit σ)
+-  have gap : 0 < Δ := zero_lt_one.trans_le (one σ)
+-  linear_combination fee σ + upper + 2 * bit σ + one σ + gap + gain σ
++      (by linear_combination full σ + bit σ + (59/100) * gap.le)
++  linear_combination fee σ + upper + 2 * bit σ + one σ + (7/20) * gap + gain σ
+@@ -128 +139,37 @@
+-/-- A price range of at most `3 * σ.n * σ.S ^ 120` forces a small increment.
++open Finset
++open Real (exp)
++
++-- Adapted from ABC/Cost/MarkedTools.lean, markedTensor_pigeonhole.
++private lemma short_pigeonhole {x : ℝ} {N : ℕ}
++    (hx : 1 ≤ x) (hN : exp (42*x) ≤ N)
++    (f : ℕ → ℝ) (hf : f N - f 1 ≤ x) :
++    ∃ i : Fin N, 1 ≤ i.val ∧
++      ∀ k : ℝ, 0 ≤ k → k ≤ 2 * exp (40*x) →
++      k * f (i.val+1) ≤ k * f i.val + 1 := by
++  have hnx : (1 : ℝ) < N := lt_of_lt_of_le
++    ((lt_add_of_pos_left _ (by linarith : 0 < 42*x)).trans_le (Real.add_one_le_exp _))
++    hN
++  have hn : 1 < N := by exact_mod_cast hnx
++  have hxp : 1 ≤ exp (40*x) := Real.one_le_exp (by linarith)
++  have h : (∑ i ∈ Ico 1 N, 2 * exp (40*x) * (f (i+1) - f i)) ≤
++      ∑ _i ∈ Ico 1 N, (1 : ℝ) := by
++    rw [← mul_sum, sum_Ico_sub _ hn.le, sum_const, Nat.card_Ico, nsmul_eq_mul,
++      mul_one, Nat.cast_sub hn.le, Nat.cast_one]
++    calc
++      _ ≤ 2 * exp (40*x) * x := by gcongr
++      _ = (2*x + 1) * exp (40*x) - exp (40*x) := by ring
++      _ ≤ exp (2*x) * exp (40*x) - 1 := by
++        gcongr
++        exact le_trans (by linarith) (Real.add_one_le_exp _)
++      _ ≤ _ := by
++        rw [← Real.exp_add, show 2*x + 40*x = 42*x by ring]
++        gcongr
++  obtain ⟨i,hi,hstep⟩ := exists_le_of_sum_le (nonempty_Ico.mpr hn) h
++  obtain ⟨hip,hin⟩ := mem_Ico.mp hi
++  refine ⟨⟨i,hin⟩,hip,fun k hk hku => ?_⟩
++  rw [← sub_le_iff_le_add', ← mul_sub]
++  rcases le_total 0 (f (i+1) - f i) with hpos|hneg
++  · exact (mul_le_mul_of_nonneg_right hku hpos).trans hstep
++  · exact (mul_nonpos_of_nonneg_of_nonpos hk hneg).trans zero_le_one
++
++/-- A price range of at most `3 * σ.n * σ.S ^ 13` forces a small increment.
+@@ -131 +178 @@
+-    (bd : f σ.N - f 1 ≤ 3 * σ.n * σ.S ^ 120) :
++    (bd : f σ.N - f 1 ≤ 3 * σ.n * σ.S ^ 13) :
+@@ -135 +182 @@
+-  obtain ⟨i, hi, step⟩ := markedTensor_pigeonhole (N := σ.N) σ.one_le_nB
++  obtain ⟨i, hi, step⟩ := short_pigeonhole (N := σ.N) σ.one_le_nB
+@@ -138,2 +185,5 @@
+-        _ ≤ 6 * σ.n * σ.S ^ 120 := by linear_combination 2 * bd
+-        _ ≤ 100 * (σ.n * σ.B) := by rw [← mul_assoc]; unfold Scale.B; gcongr <;> norm_num)
++        _ ≤ 6 * σ.n * σ.S ^ 13 := by linear_combination 2 * bd
++        _ ≤ σ.n * σ.B := by
++          unfold Scale.B
++          rw [mul_comm 6, mul_assoc]
++          gcongr <;> norm_num)
+--- a/Cost/RestoreResult.lean
++++ b/Cost/RestoreResult.lean
+@@ -44,2 +44,2 @@
+-        σ.n * σ.S ^ 180) := by
+-  have hβ : 0 ≤ σ.beta := by unfold Scale.beta; positivity
++        σ.n * σ.S ^ 40) := by
++  have hβ : 0 ≤ σ.beta := by unfold Scale.beta; have hs : 0 ≤ σ.S := (by norm_num : (0:ℝ) ≤ 10^10).trans σ.hS; positivity
+--- a/Cost/RestoreSpec.lean
++++ b/Cost/RestoreSpec.lean
+@@ -40 +40 @@
+-        σ.n * σ.S ^ 180)
++        σ.n * σ.S ^ 40)
+--- a/Cost/Stack.lean
++++ b/Cost/Stack.lean
+@@ -10 +10 @@
+-Definitions for §§11–12. We use one fixed tag space for all stacks
++Definitions for §§11–9. We use one fixed tag space for all stacks
+@@ -20,0 +21,6 @@
++def Scale.priceScene (S : ℝ) (hS : 1 ≤ S) : ABC.Cost.Scene :=
++  have hs : 1 ≤ 4000000000000 * S ^ 18 := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ hS)
++  ⟨13000000 * S ^ 9, 1 / (4000000000000 * S ^ 18), one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ hS),
++    (show 0 ≤ 1 / (4000000000000 * S ^ 18) from by positivity).trans' (by norm_num),
++    (div_le_one (zero_lt_one.trans_le hs)).mpr hs⟩
++
+@@ -22,2 +28,2 @@
+-def Scale.scene (σ : Scale) : Cost.Scene :=
+-  .ofScale σ.S (le_trans (by norm_num : (1 : ℝ) ≤ 10 ^ 10) σ.hS)
++def Scale.scene (σ : Scale) : ABC.Cost.Scene :=
++  Scale.priceScene σ.S (le_trans (by norm_num : (1 : ℝ) ≤ 10 ^ 10) σ.hS)
+--- a/Cost/StackBoundApply.lean
++++ b/Cost/StackBoundApply.lean
+@@ -30 +30 @@
+-    (s : Scene) (hs : s = Scene.ofScale S hS1)
++    (s : Scene) (hs : s = Scale.priceScene S hS1)
+@@ -32,2 +32,2 @@
+-    (ha : Real.log (Nat.card α) ≤ n * S ^ 200)
+-    (hd : Real.log (Nat.card δ) ≤ n * (S ^ 20 * S ^ 200))
++    (ha : Real.log (Nat.card α) ≤ n * (16000000000000000000000000 * S ^ 49))
++    (hd : Real.log (Nat.card δ) ≤ n * (13000000 * S ^ 9 * (16000000000000000000000000 * S ^ 49)))
+@@ -36,6 +36,6 @@
+-      dist s.M s.T * l) ≤ 3 * n * S ^ 120 := by
+-  have ht : s.t = 1 / S ^ 40 := hs ▸ rfl
+-  have hg : s.g = S ^ 20 := hs ▸ rfl
+-  have hscale : s.t ^ 2 * (n * S ^ 200) = n * S ^ 120 := by rw [ht]; field_simp
+-  have hpos : 0 ≤ n * S ^ 200 := mul_nonneg hn (pow_nonneg (zero_le_one.trans hS1) _)
+-  have hin : (dist s.A s.L - 1) * Real.log (Nat.card α) ≤ n * S ^ 120 / 2 := by
++      dist s.M s.T * l) ≤ 3 * n * S ^ 13 := by
++  have ht : s.t = 1 / (4000000000000 * S ^ 18) := hs ▸ rfl
++  have hg : s.g = 13000000 * S ^ 9 := hs ▸ rfl
++  have hscale : s.t ^ 2 * (n * (16000000000000000000000000 * S ^ 49)) = n * S ^ 13 := by rw [ht]; have : 0 < S := zero_lt_one.trans_le hS1; field_simp; ring
++  have hpos : 0 ≤ n * (16000000000000000000000000 * S ^ 49) := mul_nonneg hn (mul_nonneg (by norm_num) (pow_nonneg (zero_le_one.trans hS1) _))
++  have hin : (dist s.A s.L - 1) * Real.log (Nat.card α) ≤ n * S ^ 13 / 2 := by
+@@ -43 +43 @@
+-      _ ≤ (dist s.A s.L - 1) * (n * S ^ 200) :=
++      _ ≤ (dist s.A s.L - 1) * (n * (16000000000000000000000000 * S ^ 49)) :=
+@@ -45 +45 @@
+-      _ ≤ s.t ^ 2 / 2 * (n * S ^ 200) :=
++      _ ≤ s.t ^ 2 / 2 * (n * (16000000000000000000000000 * S ^ 49)) :=
+@@ -47,2 +47,2 @@
+-      _ = n * S ^ 120 / 2 := by rw [← hscale]; ring
+-  have hout : (dist s.M s.T - s.g) * Real.log (Nat.card δ) ≤ n * S ^ 120 / 2 := by
++      _ = n * S ^ 13 / 2 := by rw [← hscale]; ring
++  have hout : (dist s.M s.T - s.g) * Real.log (Nat.card δ) ≤ n * S ^ 13 / 2 := by
+@@ -50 +50 @@
+-      _ ≤ (dist s.M s.T - s.g) * (n * (S ^ 20 * S ^ 200)) :=
++      _ ≤ (dist s.M s.T - s.g) * (n * (13000000 * S ^ 9 * (16000000000000000000000000 * S ^ 49))) :=
+@@ -52,2 +52,2 @@
+-      _ = (dist s.M s.T - s.g) * s.g * (n * S ^ 200) := by rw [hg]; ring
+-      _ ≤ s.t ^ 2 / 2 * (n * S ^ 200) :=
++      _ = (dist s.M s.T - s.g) * s.g * (n * (16000000000000000000000000 * S ^ 49)) := by rw [hg]; ring
++      _ ≤ s.t ^ 2 / 2 * (n * (16000000000000000000000000 * S ^ 49)) :=
+@@ -55,2 +55,2 @@
+-      _ = n * S ^ 120 / 2 := by rw [← hscale]; ring
+-  have hdist : dist s.M s.T ≤ S ^ 120 / 2 := by
++      _ = n * S ^ 13 / 2 := by rw [← hscale]; ring
++  have hdist : dist s.M s.T ≤ S ^ 13 / 2 := by
+@@ -64,6 +64,9 @@
+-      _ ≤ S ^ 20 + 1 := sub_le_iff_le_add'.mp haux
+-      _ ≤ S ^ 21 / 2 := by
+-        linarith only [one_le_pow₀ (n := 20) hS1,
+-          mul_le_mul_of_nonneg_right (show 4 ≤ S by linarith only [hS])
+-            (show 0 ≤ S ^ 20 by positivity)]
+-      _ ≤ S ^ 120 / 2 := by gcongr; norm_num
++      _ ≤ 13000000 * S ^ 9 + 1 := sub_le_iff_le_add'.mp haux
++      _ ≤ S ^ 10 := by
++        linarith only [one_le_pow₀ (n := 9) hS1,
++          mul_le_mul_of_nonneg_right (show 10^10 ≤ S by exact hS)
++            (show 0 ≤ S ^ 9 by positivity)]
++      _ ≤ S ^ 11 / 2 := by
++        linarith only [mul_le_mul_of_nonneg_right (show 2 ≤ S by linarith only [hS])
++          (show 0 ≤ S ^ 10 by positivity)]
++      _ ≤ S ^ 13 / 2 := by gcongr; norm_num
+@@ -147 +150 @@
+-      3 * σ.n * σ.S ^ 120 := by
++      3 * σ.n * σ.S ^ 13 := by
+--- a/Cost/StackBoundInterface.lean
++++ b/Cost/StackBoundInterface.lean
+@@ -25 +25 @@
+-  lower : d.P - 3 * σ.n * σ.S ^ 120 ≤ H.real d.layout (algebraMap (𝓞 K) K ∘ z)
++  lower : d.P - 3 * σ.n * σ.S ^ 13 ≤ H.real d.layout (algebraMap (𝓞 K) K ∘ z)
+--- a/Cost/TailResult.lean
++++ b/Cost/TailResult.lean
+@@ -22 +22 @@
+-private def labelCost := 1001 * σ.n * σ.B
++private def labelCost := 43 * σ.n * σ.B
+@@ -31 +31 @@
+-    thresh σ * (-σ.lam * σ.B) = σ.n * (-(σ.S ^ 185) / 2) := by
++    thresh σ * (-σ.lam * σ.B) = σ.n * (-((16000000000000000000000000 * σ.S ^ 40)) / 300000) := by
+@@ -34,0 +35 @@
++  ring
+@@ -43 +44 @@
+-      σ.n * (1001 * σ.S ^ 200 - σ.S ^ 201 / 2) := by
++      σ.n * (43 * (16000000000000000000000000 * σ.S ^ 49) - 45 * (16000000000000000000000000 * σ.S ^ 49)) := by
+@@ -49,3 +50,2 @@
+-  have mono : σ.S ^ 185 ≤ σ.S ^ 200 := pow_le_pow_right₀ hs (by norm_num)
+-  linarith only [mono, pow_nonneg spos.le 200,
+-    mul_le_mul_of_nonneg_right σ.hS (pow_nonneg spos.le 200)]
++  have mono : σ.S ^ 40 ≤ σ.S ^ 49 := pow_le_pow_right₀ hs (by norm_num)
++  linarith only [mono, pow_nonneg spos.le 40]
+@@ -55 +55 @@
+-    3 - σ.S ^ 185 / 2 + (1002 * σ.S ^ 160 + σ.S ^ 180) + σ.S ^ 25 ≤ -(σ.S ^ 180) := by
++    3 - (16000000000000000000000000 * σ.S ^ 40) / 300000 + (176000000000000 * σ.S ^ 31 + 52000000000000000000 * σ.S ^ 40) + 13/25 * σ.S ^ 13 ≤ -(σ.S ^ 40) := by
+@@ -58,3 +58 @@
+-  linarith only [mono 0 180 (by norm_num), mono 25 180 (by norm_num),
+-    mono 160 180 (by norm_num), mono 181 185 (by norm_num),
+-    mul_le_mul_of_nonneg_right σ.hS (pow_nonneg (zero_le_one.trans hs) 180)]
++  linarith only [mono 0 40 (by norm_num), mono 13 40 (by norm_num), mono 31 40 (by norm_num)]
+@@ -63,2 +61,2 @@
+-    adjust σ + σ.scene.t * vertical σ + log 2 + σ.scene.g * (σ.n * σ.S ^ 5)
+-    ≤ -(σ.n * σ.S ^ 180) := by
++    adjust σ + σ.scene.t * vertical σ + log 2 + σ.scene.g * (σ.n * (σ.S ^ 4 / 25000000))
++    ≤ -(σ.n * σ.S ^ 40) := by
+@@ -66 +64 @@
+-      σ.scene.t * vertical σ = σ.n * (1002 * σ.S ^ 160 + σ.S ^ 180) := by
++      σ.scene.t * vertical σ = σ.n * (176000000000000 * σ.S ^ 31 + 52000000000000000000 * σ.S ^ 40) := by
+@@ -68 +66 @@
+-    change (1 / σ.S ^ 40) * vertical σ = _
++    change (1 / (4000000000000 * σ.S ^ 18)) * vertical σ = _
+@@ -72 +70 @@
+-  rw [adjust, common_rate, short_side, show σ.scene.g = σ.S ^ 20 from rfl]
++  rw [adjust, common_rate, short_side, show σ.scene.g = 13000000 * σ.S ^ 9 from rfl]
+@@ -78 +76 @@
+-private theorem budget (x : ℝ) {b v : ℝ} (haspect : v ≤ σ.n * σ.S ^ 5 + b) :
++private theorem budget (x : ℝ) {b v : ℝ} (haspect : v ≤ σ.n * (σ.S ^ 4 / 25000000) + b) :
+@@ -80 +78 @@
+-      dist σ.scene.L σ.scene.M * x + dist σ.scene.A σ.scene.T * b - σ.n * σ.S ^ 180 := by
++      dist σ.scene.L σ.scene.M * x + dist σ.scene.A σ.scene.T * b - σ.n * σ.S ^ 40 := by
+@@ -123 +121 @@
+-    log (card (Fin σ.n → r.V)) ≤ σ.n * σ.S ^ 5 + log (card (Fin σ.n → r.B)) := by
++    log (card (Fin σ.n → r.V)) ≤ σ.n * (σ.S ^ 4 / 25000000) + log (card (Fin σ.n → r.B)) := by
+@@ -127 +125 @@
+-/-- The tail-saving interface of Section 12.1. -/
++/-- The tail-saving interface of Section 9.1. -/
+@@ -131 +129 @@
+-    one_div_nonneg.mpr (pow_nonneg σ.S_pos.le _)
++    one_div_nonneg.mpr (mul_nonneg (by norm_num) (pow_nonneg σ.S_pos.le _))
+--- a/Cost/TailSpec.lean
++++ b/Cost/TailSpec.lean
+@@ -40 +40 @@
+-        dist σ.scene.A σ.scene.T * log (card (Fin σ.n → r.B)) - σ.n * σ.S ^ 180)
++        dist σ.scene.A σ.scene.T * log (card (Fin σ.n → r.B)) - σ.n * σ.S ^ 40)
+--- a/Fold/BoxExpansion.lean
++++ b/Fold/BoxExpansion.lean
+@@ -8,0 +9 @@
++import DigitSchedule
+@@ -24 +25 @@
+-  (pow_le_pow_right₀ p.one_le_s (by decide : 4 ≤ 300)).trans (p.s_pow.trans p.k_le_X)
++  (pow_le_pow_right₀ p.one_le_s (by decide : 4 ≤ 54)).trans (p.s_pow.trans p.k_le_X)
+@@ -27 +28 @@
+-  (exp_le_exp.mpr h).trans (p.k_lo.trans p.k_le_X)
++  (exp_le_exp.mpr (h.trans (p.s_large.trans (le_self_pow₀ p.one_le_k (by decide))))).trans p.X_base
+@@ -207 +208 @@
+-  have ha : p.σ.a = 1 / (p.s : ℝ) ^ 7 := rfl
++  have ha : p.σ.a = 1 / (p.s : ℝ) ^ 5 := rfl
+@@ -209,2 +210,2 @@
+-    scheduled_with_lower_bound (L := A) hs (a := p.σ.a) (by rw [ha]; positivity)
+-      (le_self_pow₀ p.one_le_s (by decide : 7 ≠ 0)) (by rw [ha, one_div_one_div])
++    DigitTransport.sharp_schedule (L := A) hs (a := p.σ.a) (by rw [ha]; positivity)
++      (by rw [ha, one_div_one_div])
+@@ -240 +241,2 @@
+-    refine add_le_add leak (le_trans ?_ (allowance p high (by linarith only [p.s_lo])))
++    refine add_le_add leak (le_trans ?_ ((allowance p high (d := 16 * p.s)
++      (by linarith only [p.s_lo])).trans (exp_le_exp.mpr (le_add_of_nonneg_right (by positivity)))))
+--- a/Fold/BoxScales.lean
++++ b/Fold/BoxScales.lean
+@@ -7,0 +8 @@
++import DigitSchedule
+@@ -26,2 +27,3 @@
+-    start = 512 * (p.s : ℝ) ^ 196 ∧
+-    (p.s : ℝ) ^ 214 ≤ hub ∧ hub ≤ 2 * (p.s : ℝ) ^ 214 ∧
++    start = 88000000000000000000000000 * (p.s : ℝ) ^ 46 ∧
++    1152000000000000000000000000000000 * (p.s : ℝ) ^ 55 + 72000000000000000000000000000000 * (p.s : ℝ) ^ 54 ≤ hub ∧
++    hub ≤ 1152000000000000000000000000000000 * (p.s : ℝ) ^ 55 + 288000000000000000000000000000000 * (p.s : ℝ) ^ 54 ∧
+@@ -33,4 +35,2 @@
+-  obtain ⟨B, gB, Blo, Bhi⟩ := ABC.Assembly.exists_grid_scale
+-    (u := 512 * (p.s : ℝ) ^ 196) (x := (p.s : ℝ) ^ 214)
+-    p.one_le_s (by have := p.s_pos; positivity) (by scl only [p.s_lo])
+-  have hB : 0 < B := (pow_pos p.s_pos _).trans_le Blo
++  obtain ⟨B,gB,Blo,Bhi⟩ := hub_on_grid (s := p.s) p.s_lo
++  have hB : 0 < B := lt_of_lt_of_le (by have := p.s_pos; positivity) Blo
+--- a/Fold/CongruenceBridge.lean
++++ b/Fold/CongruenceBridge.lean
+@@ -30,0 +31 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+--- a/Fold/ElementaryMove.lean
++++ b/Fold/ElementaryMove.lean
+@@ -21,0 +22 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+@@ -160 +161 @@
+-    change 0 < 1 / (p.s : ℝ) ^ 7 ∧ 1 / (p.s : ℝ) ^ 7 ≤ 1 / 4
++    change 0 < 1 / (p.s : ℝ) ^ 5 ∧ 1 / (p.s : ℝ) ^ 5 ≤ 1 / 4
+--- a/Fold/Encoding.lean
++++ b/Fold/Encoding.lean
+@@ -25,0 +26 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+--- a/Fold/ExpansionBounds.lean
++++ b/Fold/ExpansionBounds.lean
+@@ -62 +62 @@
+-  ∀ (A : ℝ) (j : ℕ) (B : ℝ), (p.s : ℝ)^56 ≤ A → A ≤ (p.s : ℝ)^220 →
++  ∀ (A : ℝ) (j : ℕ) (B : ℝ), (p.s : ℝ)^40 ≤ A → A ≤ (p.s : ℝ)^220 →
+@@ -66,2 +66,2 @@
+-          (labelCost (p.q * B * exp A) (p.q * p.X^610))
+-          (2 * exp (-A / (64 * p.s))) D
++          (labelCost (p.q * B * exp (A / (16 * p.s) + (p.s : ℝ)^40)) (p.q * p.X^610))
++          (2 * exp (-A / (16 * p.s) + (p.s : ℝ)^40)) D
+--- a/Fold/IntegralWord.lean
++++ b/Fold/IntegralWord.lean
+@@ -10,0 +11 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+--- a/Fold/NetworkConstruction.lean
++++ b/Fold/NetworkConstruction.lean
+@@ -4,0 +5,2 @@
++import DigitSchedule
++import MaskBudget
+@@ -13,0 +16 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+@@ -23 +26 @@
+-  labelCost (p.q * B * exp A) (p.q * p.X ^ 610)
++  labelCost (p.q * B * exp (A / (16 * p.s) + (p.s : ℝ)^40)) (p.q * p.X ^ 610)
+@@ -26 +29 @@
+-  2 * exp (-A / (64 * p.s))
++  2 * exp (-A / (16 * p.s) + (p.s : ℝ)^40)
+@@ -46,0 +50 @@
++  have tight := hub_bounds p.s_lo r.bounds.2.1 r.bounds.2.2.1 p.k_lo
+@@ -77 +81 @@
+-        scl only [p.bounds, r.bounds]
++        scl only [p.bounds, r.bounds, tight.1]
+@@ -85,2 +89,22 @@
+-      simp only [e, leak, neg_div, neg_mul]
+-      scl unfold [connectorLeak, Scale.kappa, Scale.B] only [p.bounds, r.bounds]
++      refine ⟨?_,?_⟩
++      · have hk : p.σ.kappa * p.σ.B = 72000000000000000000000000000000 * (p.s : ℝ)^54 := by
++          unfold Scale.kappa Scale.B
++          rw [show p.σ.S = (p.s:ℝ) from rfl]
++          ring
++        unfold e
++        rw [neg_mul,hk]
++        exact tight.2
++      have he : 1 / (p.k : ℝ) ≤ e := by
++        unfold e
++        rw [neg_mul,exp_neg,one_div]
++        apply (inv_le_inv₀ p.k_pos (exp_pos _)).mpr
++        refine (exp_le_exp.mpr ?_).trans p.k_lo
++        unfold Scale.kappa Scale.B
++        rw [show p.σ.S = (p.s:ℝ) from rfl]
++        linarith only [pow_nonneg p.s_pos.le 53]
++      constructor
++      · refine le_trans ?_ (div_le_div_of_nonneg_right he (by norm_num : (0:ℝ) ≤ 7))
++        rw [neg_div]
++        scl only [p.bounds,r.bounds]
++      · refine le_trans ?_ (div_le_div_of_nonneg_right he (by norm_num : (0:ℝ) ≤ 7))
++        scl unfold [connectorLeak] only [p.bounds]
+@@ -95 +119 @@
+-      (bound : (p.s : ℝ) ^ 56 ≤ A ∧ A ≤ (p.s : ℝ) ^ 220 ∧ B ≤ p.X ^ 1000) :
++      (bound : (p.s : ℝ) ^ 40 ≤ A ∧ A ≤ (p.s : ℝ) ^ 220 ∧ B ≤ p.X ^ 1000) :
+@@ -148 +172 @@
+-  · refine (boxTheorems.log_card hs ?_).trans ?_ <;>
++  · refine (box_budget hs ?_).trans ?_ <;>
+@@ -150,2 +174,6 @@
+-  · refine (boxTheorems.log_card hs ?_).trans ?_ <;>
+-      scl unfold [Scale.B, Scale.cmask] only [p.bounds, r.bounds]
++  · refine (box_budget hs ?_).trans ?_
++    · scl only [p.bounds, r.bounds]
++    change _ ≤ 13000000 * (p.s : ℝ)^9 * (16000000000000000000000000 * (p.s : ℝ)^49)
++    linarith only [mul_le_mul_of_nonneg_left r.bounds.2.2.1 (pow_nonneg p.s_pos.le 3),
++      mul_le_mul_of_nonneg_right p.s_lo (pow_nonneg p.s_pos.le 57),
++      pow_nonneg p.s_pos.le 57]
+@@ -157,2 +185,13 @@
+-    · simp only [leak, neg_div, neg_mul]
+-      scl unfold [Scale.lam, Scale.B] only [p.bounds, r.bounds]
++    · have h2 : (2 : ℝ) ≤ exp 1 := by linarith only [add_one_le_exp (1 : ℝ)]
++      unfold leak Scale.lam Scale.B
++      rw [r.bounds.1,show p.σ.S = (p.s : ℝ) from rfl]
++      refine le_trans (mul_le_mul_of_nonneg_right h2 (exp_pos _).le) ?_
++      rw [← exp_add, exp_le_exp]
++      have hp := p.s_pos
++      field_simp
++      have up (i : ℕ) (hi : i < 45) : 10^10 * (p.s : ℝ)^i ≤ (p.s : ℝ)^45 := by
++        have h := mul_le_mul_of_nonneg_right p.s_lo (pow_nonneg hp.le i)
++        refine h.trans ?_
++        rw [← pow_succ']
++        exact pow_le_pow_right₀ p.one_le_s hi
++      linarith only [up 0 (by decide),up 40 (by decide),pow_pos hp 45]
+--- a/Fold/PaddedPath.lean
++++ b/Fold/PaddedPath.lean
+@@ -21,0 +22 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+--- a/Fold/Padding.lean
++++ b/Fold/Padding.lean
+@@ -20,0 +21 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+--- a/Fold/SmallMasks.lean
++++ b/Fold/SmallMasks.lean
+@@ -21,0 +22 @@
++open OAI.NumberTheory.ABC.Effective.Fold
+@@ -113 +114 @@
+-    _ ≤ p.X := (pow_le_pow_right₀ p.one_le_s (by decide)).trans (p.s_pow.trans p.k_le_X)
++    _ ≤ p.X := (pow_le_pow_left₀ p.s_pos.le p.s_le_k _).trans ((pow_le_pow_right₀ p.one_le_k (by decide)).trans p.k_pow_le)
+--- a/Params.lean
++++ b/Params.lean
+@@ -3,0 +4 @@
++public import DigitChannels
+@@ -29,3 +30,3 @@
+-  k_pow : ∃ l : ℕ, k = 2 ^ l
+-  k_lo : exp ((s : ℝ) ^ 300) ≤ k
+-  X_lo : exp ((k : ℝ) ^ 10000) ≤ X
++  k_lo : exp (72000000000000000000000000000000 * ((s : ℝ) ^ 54 + (s : ℝ) ^ 53)) ≤ k
++  X_pos : 0 < X
++  X_lo : gap s k ≤ X^5
+@@ -35 +36 @@
+-  T_eq : (T : ℝ) = (1 / (s : ℝ)^3) * (k : ℝ)^6 * (q : ℝ)
++  T_eq : (T : ℝ) = (1 / (12000 * (s : ℝ))) * (width s k : ℝ)^2 * (q : ℝ)
+@@ -45 +45,0 @@
+-lemma X_pos : 0 < P.X := (exp_pos _).trans_le P.X_lo
+@@ -51 +51,2 @@
+-  exact mul_pos (mul_pos (one_div_pos.mpr (pow_pos P.s_pos _)) (pow_pos P.k_pos _)) P.q_pos
++  have hw : 0 < (width P.s P.k:ℝ) := Nat.cast_pos.mpr (width_pos _ _)
++  exact mul_pos (mul_pos (one_div_pos.mpr (mul_pos (by norm_num) P.s_pos)) (pow_pos hw _)) P.q_pos
+@@ -61 +62 @@
+-def Q : ℕ := P.k ^ 3
++def Q : ℕ := width P.s P.k
+@@ -64,2 +65,2 @@
+-def σ : ABC.Scale :=
+-  ⟨P.s, P.s_lo, P.k ^ 6, pow_pos (NeZero.pos P.k) 6⟩
++def σ : DigitTransport.Scale :=
++  ⟨P.s, P.s_lo, P.Q ^ 2, pow_pos (width_pos _ _) 2⟩
+--- a/Price/Budget.lean
++++ b/Price/Budget.lean
+@@ -18,2 +18,2 @@
+-private lemma mstar : p.σ.mstar ≤ p.X := by
+-  scl unfold [Scale.B] only [p.bounds, p.σ.mstar_le]
++private lemma mstar : p.σ.mstar ≤ p.X^5 :=
++  (tests_le_gap p.one_le_s p.k).trans p.X_lo
+@@ -24,2 +24,3 @@
+-  rw [Params.height, Params.height]
+-  scl unfold [Scale.separation, Scale.zeta] only [p.bounds, mstar p, p.σ.mstar_pos]
++  rw [Params.height, Params.height,p.H_eq,show (1000:ℕ) = 5 + 995 from rfl, pow_add, mul_left_comm]
++  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right p.X_lo
++    (pow_nonneg p.X_pos.le _)) p.T_pos.le
+--- a/Price/RepeatedTarget.lean
++++ b/Price/RepeatedTarget.lean
+@@ -13,0 +14 @@
++open OAI.NumberTheory.ABC.Effective.Price
+@@ -22 +23 @@
+-      benchmark - 3 * σ.n * σ.S ^ 120 ≤ cost n a ∧ cost n a ≤ benchmark)
++      benchmark - 3 * σ.n * σ.S ^ 13 ≤ cost n a ∧ cost n a ≤ benchmark)
+--- a/Rational/Deduction.lean
++++ b/Rational/Deduction.lean
+@@ -7,2 +6,0 @@
+-import OAI.NumberTheory.ABC.Effective.Rational.Estimates
+-import OAI.NumberTheory.ABC.Effective.Rational.ParameterChoice
+@@ -14,0 +13 @@
++open OAI.NumberTheory.ABC.Effective OAI.NumberTheory.ABC.Effective.Rational
+--- a/Scale.lean
++++ b/Scale.lean
+@@ -33 +33 @@
+-def Cstar : ℝ := σ.S ^ 2
++def Cstar : ℝ := σ.S + 3
+@@ -36 +36 @@
+-def rho : ℝ := 1 / σ.S ^ 3
++def rho : ℝ := 1 / σ.S ^ 2
+@@ -42 +42 @@
+-def B : ℝ := σ.S ^ 200
++def B : ℝ := 16000000000000000000000000 * σ.S ^ 49
+@@ -45 +45 @@
+-def mstar : ℕ := ⌈Real.exp (100 * σ.n * σ.B)⌉₊
++def mstar : ℕ := ⌈Real.exp (40 * σ.n * σ.B)⌉₊
+@@ -51 +51 @@
+-def N : ℕ := ⌈Real.exp (1000 * σ.n * σ.B)⌉₊
++def N : ℕ := ⌈Real.exp (42 * σ.n * σ.B)⌉₊
+@@ -54 +54 @@
+-def gamma : ℝ := 1 / σ.S ^ 3
++def gamma : ℝ := 1 / (12000 * σ.S)
+@@ -57 +57 @@
+-def a : ℝ := 1 / σ.S ^ 7
++def a : ℝ := 1 / σ.S ^ 5
+@@ -60 +60 @@
+-def beta : ℝ := 1 / σ.S ^ 10
++def beta : ℝ := 1 / (50000 * σ.S ^ 5)
+@@ -63 +63 @@
+-def lam : ℝ := 1 / σ.S ^ 5
++def lam : ℝ := 1 / (3 * σ.S ^ 4)
+@@ -66 +66 @@
+-def kappa : ℝ := σ.S ^ 11
++def kappa : ℝ := 4500000 * σ.S ^ 5
+@@ -69 +69 @@
+-def cmask : ℝ := σ.S ^ 20
++def cmask : ℝ := 13000000 * σ.S ^ 9
+--- a/ScaleBounds.lean
++++ b/ScaleBounds.lean
+@@ -17 +17 @@
+-theorem Cstar_pos : 0 < σ.Cstar := pow_pos σ.S_pos _
++theorem Cstar_pos : 0 < σ.Cstar := by unfold Cstar; have := σ.S_pos; positivity
+@@ -23 +23 @@
+-theorem B_pos : 0 < σ.B := pow_pos σ.S_pos _
++theorem B_pos : 0 < σ.B := mul_pos (by norm_num) (pow_pos σ.S_pos _)
+@@ -36 +36 @@
+-theorem gamma_pos : 0 < σ.gamma := σ.rho_pos
++theorem gamma_pos : 0 < σ.gamma := by unfold gamma; have := σ.S_pos; positivity
+@@ -38,4 +38,4 @@
+-theorem beta_pos : 0 < σ.beta := one_div_pos.mpr (pow_pos σ.S_pos _)
+-theorem lam_pos : 0 < σ.lam := one_div_pos.mpr (pow_pos σ.S_pos _)
+-theorem kappa_pos : 0 < σ.kappa := pow_pos σ.S_pos _
+-theorem cmask_pos : 0 < σ.cmask := pow_pos σ.S_pos _
++theorem beta_pos : 0 < σ.beta := by unfold beta; have := σ.S_pos; positivity
++theorem lam_pos : 0 < σ.lam := by unfold lam; have := σ.S_pos; positivity
++theorem kappa_pos : 0 < σ.kappa := by unfold kappa; have := σ.S_pos; positivity
++theorem cmask_pos : 0 < σ.cmask := by unfold cmask; have := σ.S_pos; positivity
+--- a/ScaleLogs.lean
++++ b/ScaleLogs.lean
+@@ -28 +28 @@
+-lemma one_le_B : 1 ≤ σ.B := one_le_pow₀ σ.one_le_S
++lemma one_le_B : 1 ≤ σ.B := one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ σ.one_le_S)
+@@ -32 +32 @@
+-lemma mstar_le : σ.mstar ≤ 2 * exp (100 * σ.n * σ.B) :=
++lemma mstar_le : σ.mstar ≤ 2 * exp (40 * σ.n * σ.B) :=
+@@ -35 +35 @@
+-lemma le_log_mstar : 100 * σ.n * σ.B ≤ log σ.mstar :=
++lemma le_log_mstar : 40 * σ.n * σ.B ≤ log σ.mstar :=
+@@ -38 +38 @@
+-lemma log_mstar_le : log σ.mstar ≤ 101 * σ.n * σ.B := by
++lemma log_mstar_le : log σ.mstar ≤ 41 * σ.n * σ.B := by
+@@ -42 +42 @@
+-lemma log_N_le : log σ.N ≤ 1001 * σ.n * σ.B := by
++lemma log_N_le : log σ.N ≤ 43 * σ.n * σ.B := by

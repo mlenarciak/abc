@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The height cost of a compact digit schedule},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} DIGITS AND TRANSPORT}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE 00F \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small dltviaggi.it\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 13 December 2026}\end{center}}
+\begin{document}
+
+\linespread{1.08}\selectfont
+\heading{The height cost of a compact digit schedule}
+\newcommand{\source}[3]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/#1.lean\#L#2-L#3}{\texttt{#1}, ll.~#2--#3}}
+\newcommand{\pinned}{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026}{OpenAI's $abc$ preprint and formalization}}
+\newcommand{\Kco}{72\cdot10^{30}}
+\newcommand{\Bco}{16\cdot10^{24}}
+\newcommand{\gco}{13\cdot10^6}
+\newcommand{\kco}{4{,}500{,}000}
+
+\begin{abstract}
+We recalibrate the inequalities in \pinned, revision \texttt{0a7d702}.
+For Witt length $s$ the revised sufficient lower bound for the logarithm
+of the digit count is $\Kco(s^{54}+s^{53})$ in place of $s^{300}$.
+We also choose the smallest dyadic width covering the digit alphabet
+and attain the height gap prescribed by the price comparison.
+Lower bounds locate the limits of these numerical choices. The explicit heights remain far beyond numerical search.
+\end{abstract}
+
+\section{Statement and scope}
+
+Write $H=\log c$ and $R=\log\rad(abc)$ for positive coprime summands
+$a\le b$ with $a+b=c$. For integral $s\ge10^{10}$ set
+\begin{align*}
+ K&=\Kco(s^{54}+s^{53}), & k&=\lceil e^K\rceil,\\
+ d&=1+9s(k+1), & Q&=2^{\left\lceil\log_2 d\right\rceil},\\
+ n&=Q^2, & B&=\Bco s^{49},\\
+ m_*&=\lceil\exp(40nB)\rceil, & H_0(s)&=(1+64s m_*)^{200}.
+\end{align*}
+Logarithms without a subscript are natural.
+\begin{theorem}\label{main}
+At fixed $s$ the revised numerical parameter record is feasible
+exactly when $H\ge H_0(s)$. Moreover,
+\[
+ 10^{32}s^{54}\le \log\log H_0(s)\le145\cdot10^{30}s^{54}.
+\]
+\end{theorem}
+
+OpenAI proved the underlying radical inequality. Here we change its
+digit, transport and price estimates. The theorem is formalized by
+\texttt{feasible\_iff} in \texttt{DigitParameters.lean} and
+\texttt{cost\_lower}, \texttt{cost\_upper} in \texttt{ChannelCost.lean}.
+The two companion papers apply the same bound to different probes.
+For instance, Note 00E gives
+\[
+  (1-4\eps/3)(H-R)<(8\eps/3+58/s)H
+\]
+when $H\ge H_0(s)$, $0<\eps\le1/8$ and $\eps(\log s+3.073)\ge1$.
+For $a=1$, $\log\rad(b)\le100$, $s=m^2$ with integral $m\ge10^5$
+and $H\ge H_0(s)$, Note 00D gives
+\[
+ m\big(H-\log\rad(c)\big)<224.01 H .
+\]
+These two applications use \texttt{ShiftConfirmed.lean} and
+\texttt{AsymSmooth.lean}, respectively. The second covers
+$b=169\cdot841^j$ for all $j\ge0$. The box counts and the
+transport estimates below are common to both applications.
+
+\newpage
+\section{Channels and heights}
+
+Put $X=H^{1/1000}$, $q=12000s\lceil H^3\rceil$, $T=n\lceil H^3\rceil$,
+$\gamma=1/(12000s)$. Then $H^3\le q\le H^4$, $T=\gamma nq$, and
+$H\ge H_0(s)$ is equivalent to $X^5\ge1+64s m_*$. The choices replace
+the original $Q=k^3$, $n=k^6$ and $X\ge\exp(k^{10000})$
+in \source{Effective/Params}{15}{65}.
+
+\paragraph{Certificate degree and channels.}
+Set $D=Tp^{s-1}$. The mixed factors in \source{Rational/Split}{61}{143}
+have degree at most $(s+2)D$. The jet inverse costs at most $\rho D$
+with $\rho=s^{-2}$, so $(s+3)D$ suffices, sharpening the relaxed degree in
+\source{Rational/Splitting}{17}{19}. The decoder conditions now follow
+from
+\[
+  (s+3)\gamma\le 10^{-4},\qquad
+  a_0+4s^2\beta\le\rho\gamma,\quad
+  a_0=s^{-5},\quad \beta=1/(50000s^5).
+\]
+The probe uses $\tau=s\rho=1/s$, $J=\lfloor \rho T\rfloor$ and cutoff
+$\lceil3/\tau\rceil=3s$, hence its alphabet has exactly $d$ axes.
+For the asymmetric probe, the dimension ratio in \texttt{AsymSize.lean}
+is at most $k^{1+3d}$. Its logarithm is at most
+$(1+3d)k\le d^2\le n$. The sign construction
+(\source{Polar/Moments}{18}{28}) asks for a dyadic $Q\ge d$
+and $Q^2\mid n$. This allows the digit count $k$ itself to be arbitrary.
+
+\paragraph{Height gap.}
+The target and each replacement have allowances $TX^{1000}$ and
+$TX^{995}$. Their required separation is $1+64s m_*$. Thus the fifth
+power of $X$ is the relevant quantity. The remaining comparisons in
+\source{Effective/Price/Budget}{18}{51} still work with $m_*\le X^5$.
+Indeed $e^{k^2}\le X$, so $k^{10000}\le X$ as well.
+At fixed $s$, $Q,n,m_*$ and the gap are nondecreasing in $k$.
+The construction above and the required separation therefore give an
+equivalence between $H\ge H_0(s)$ and admissibility of the revised
+numerical record (\texttt{feasible\_iff}).
+
+For the simpler height bound, $Q<2d\le20sk$ since $40s\le k$. Thus
+\[
+  \log H_0 \le 200\left(129s+40(20sk)^2 B\right)
+     \le 10^{32}s^{51}k^2 .
+\]
+Here $m_*\le 2\exp(40nB)$ and $1+128s\le129s\le e^{129s}$.
+Since $k\le e^{1+K}$, we obtain
+\[
+  10^{32}s^{54} \le \log\log H_0
+        \le s^2+2+2K\le145\cdot10^{30}s^{54}.
+\]
+The lower bound uses $H_0\ge m_*\ge e^{k^2}$ and $2K\ge10^{32}s^{54}$.
+These comparisons are \texttt{cost\_lower} and \texttt{cost\_upper}.
+
+\newpage
+\section{Counting the masks and paying for errors}
+
+For a box of logarithmic size $Y$ the root $(i,j)$, $0\le i<j\le s$,
+has $\lceil e^{(j-i)Y}\rceil$ possible entries. The original upper
+bound in \source{Transport/BoxBoundary}{32}{57} replaces every
+$j-i$ by $s$. We sum the actual superdiagonal numbers.
+\begin{lem}\label{box}
+For $s\ge1000$ and $Y\ge s^4$,
+\[
+ \tfrac16s^3Y\le \log|\operatorname{Box}(s,Y)|\le \tfrac4{23}s^3Y.
+\]
+\end{lem}
+\begin{proof}
+A root and a slot $0\le h<j-i$ correspond bijectively to the
+three-element subset $\{i,i+h+1,j+1\}$ of $\{0,\ldots,s+1\}$.
+Thus the sum of the steps is $\binom{s+2}{3}$. Its product with $Y$
+gives a lower bound. For the upper bound add at most one per root,
+hence at most $s^2$. The conclusion follows from
+$s^2+\binom{s+2}{3}\le4s^3/23$.
+\end{proof}
+Take
+\[
+ \lambda=\frac{1}{3s^4},\quad
+ \kappa=\kco s^5,\quad g=\gco s^9,\quad
+ t=\frac1{4\cdot10^{12}s^{18}},\quad N=\lceil e^{42nB}\rceil.
+\]
+Here $gB$ is the output mask allowance, $g,t$ are the parameters of
+the original four-site geometry, and $N$ is the list length.
+The price unit is $\Delta=nt^2 B=ns^{13}$.
+
+\paragraph{Price increment.}
+Write $x=nB$. Then $6\Delta\le x$, $m_*\le2e^{40x}$ and
+$(2x+1)e^{40x}\le e^{42x}$. Hence $N-1\ge 2xe^{40x}\ge6\Delta m_*$.
+Telescoping over a price range of length $3\Delta$ gives an increment
+at most $1/(2m_*)$ as in \source{Cost/MarkedTools}{24}{50}.
+
+\paragraph{Tail comparison.}
+In \source{Cost/TailResult}{18}{76} use threshold $\beta n/2$.
+The common saving per channel is $\beta\lambda B/2=B/(300000s^9)$.
+Paying for all labels in the other case leaves at least
+$\beta\kappa B/2-43B=2B$. The packet aspect loss per channel is
+at most $s^3\log(8s^2/a_0)\le s^4/(25\cdot10^6)$, by the elementary
+bound $10\log s\le s/(25\cdot10^6)$. Consequently
+\[
+ 3-\frac{B}{300000s^9}
+  + t(44+g)B + \frac{13}{25}s^{13}\le -s^{40}.
+\]
+For example, the coefficient of $s^{40}$ in $tgB$ is $52\cdot10^{18}$,
+below $16\cdot10^{24}/300000$. The term $44tB$ is
+$176\cdot10^{12}s^{31}$.
+
+\paragraph{Final comparison.}
+In \source{Cost/FinalNumbers}{31}{113} the triangle gain is at least
+$4\Delta$, the stack loss is at most $3\Delta$, and the wire premium
+is at most $3\Delta/5$ since $2+g\le15\cdot10^6s^9$. The marking
+fee is at most $2\Delta/100$. Each binary toll and the unit recovery
+charge fit $\Delta/100$. The full-width excess costs at most $41\Delta$,
+which fits the tail saving $ns^{40}$. These bounds leave a strict gap.
+
+\newpage
+\section{Transport with fixed overhead}
+
+We use the charge, fee and admissibility conditions in
+\source{Transport/ExpansionSchedule}{26}{63}.
+For a starting logarithmic box size $L$ and a terminal size $Y=C_j$,
+set
+\[
+  U=s^{40},\quad O=\exp(U/(128s)),\quad d(x)=\exp(-x/(16s)),\quad
+  C_i=\left(1+\frac1{8s}\right)^i L,\quad
+  w_i=\sqrt{C_i/Y}.
+\]
+Suppose $U\le L$. Take
+\[
+  \sigma_i=d(C_i)+d(L)w_i,\qquad
+  h_i=O^2\frac{Y}{d(L)}w_i,\qquad \ell_i=O^2\sigma_i .
+\]
+Then every step $i<j$ is funded in the original sense and
+\begin{equation}\label{eq:sched}
+ \sum_{i<j} h_i\le Y\exp(L/(16s)+U),\qquad
+ \sum_{i<j}\ell_i\le\exp(-L/(16s)+U).
+\end{equation}
+
+\begin{proof}
+Use the auxiliary parameter $1/a_0=s^5$. Its eighth power is $U$.
+The pointwise charge and leakage estimates in
+\source{Transport/ExpansionScheduleProof}{161}{223}
+need only $C_i\ge U$ and $\sigma_i\ge d(C_i)$ for the overhead
+calculation. We keep the original smallness and offset bounds at $L$.
+The charge estimate uses $C_i/\sigma_i\le Yw_i/d(L)$, which follows
+by multiplying through and using $Yw_i^2=C_i$. The original geometric
+sums
+(\source{Transport/ExpansionScheduleProof}{296}{347})
+give $\sum d(C_i)\le2d(L)$ and $\sum w_i\le32s$. As
+$2+32s\le O$ and $O^3\le\exp U$, summation gives
+\eqref{eq:sched}. The corresponding Lean theorem is
+\texttt{sharp\_schedule} in \texttt{DigitSchedule.lean}.
+\end{proof}
+
+Set $E=\kappa B=\Kco s^{54}$. Start at $A=11B/(2s^3)$ and take the
+first geometric grid point $L$ strictly exceeding $(16s+1)E$.
+One grid ratio gives
+\[
+  (16s+1)E\le L\le(16s+4)E .
+\]
+The two box sizes meet $4s^3A/23\le B$ and $4s^3L/23\le gB$ by construction, so Lemma~\ref{box} applies.
+For the common first transport the leakage bound after the elementary
+moves is $2\exp(-A/(16s)+U)\le\exp(-\lambda B)$.
+For the subsequent leg the bounds become
+\[
+  \exp(L/(16s)+U)\le k/s^8,\qquad
+  2\exp(-L/(16s)+U)\le\exp(-E)/7.
+\]
+Indeed $\log k\ge E+E/s$, and the available margins $3E/(4s)$
+and $E/(16s)$ exceed $U+8\log s$ and $U+\log14$ respectively.
+In the target leg the far box has size $10H/k\le F\le20H/k$. Hence
+\[
+  qF\exp(L/(16s)+U)
+     \le 20qH/s^8
+     \le qH/(576000s^2)
+     = \frac{\zeta TH}{48n},\qquad \zeta=1/s .
+\]
+This is the tight comparison in
+\source{Effective/Fold/NetworkConstruction}{65}{92}.
+The remaining comparisons, including the congruence labels, the
+replacement heights and the prime counts, are checked against the
+same parameters by the adapted Lean modules.
+\newpage
+
+\section{How far can these prices be pushed?}
+
+We distinguish lower bounds on this proof format from statements about
+arithmetic triples. All comparisons below keep the indicated budgets.
+
+\paragraph{Channels.}
+Let an $n$ by $d$ sign matrix $A$ satisfy the fourth moment condition
+of \source{Polar/Moments}{18}{23}. Test against one row $v$.
+Then $d^4\le\sum_i(A_i\cdot v)^4\le3nd^2$, so $n\ge d^2/3$.
+Our choice $n<4d^2$ lies within a factor twelve of this lower bound.
+Changing the auxiliary prime range leaves this argument unchanged.
+
+\paragraph{Heights.}
+Even without fixing the replacement height, a winning target label
+with an earlier label has height strictly greater than
+$512s^2 m_*^2$. Indeed the earlier label has height at least
+$8s m_*$ by the marked tensor threshold. Separation then multiplies
+this by $1+64s m_*$. With target height at most $H^6$ this implies
+\[
+ 40 nB<3\log H.
+\]
+Together with $d\ge k$, this rules out $H\le k^a$ for any fixed power
+$a$ and unbounded $k$. The precise hypotheses are those of
+\texttt{DigitBarriers.lean}.
+
+\paragraph{Price scale.}
+Let $B>0$ and $A,L,\gamma,\beta,\lambda,\kappa,g,t\ge0$.
+Retain $\rho=s^{-2}$, the degree and decoder inequalities, the
+input and output mask bounds, and the two leakage comparisons.
+Even dropping the nonnegative overhead terms gives
+\[
+ \beta s^5\le\frac1{40000},\qquad
+ \lambda s^4\le\frac38,\qquad
+ g\ge \frac83s^4\kappa .
+\]
+Indeed the decoder gives $4s^4\beta\le\gamma$ and $s\gamma\le10^{-4}$.
+Lemma~\ref{box} gives $s^3 A/6\le B$ and $s^3 L/6\le gB$.
+The leakage bounds require $A\ge16s\lambda B$, $L\ge16s\kappa B$.
+
+Suppose further that the many-error comparison pays for
+$\log N\ge40nB$ and that the common saving covers the vertical term.
+Thus $\beta\kappa/2\ge40$ and $tg\le\beta\lambda/2$. Consequently
+\[
+ \kappa\ge3{,}200{,}000s^5,\qquad
+ g\ge8{,}000{,}000s^9,\qquad
+ ts^{18}\le(1.6\cdot10^{12})^{-1}.
+\]
+Paying $g s^4/(25\cdot10^6)\le 3t^2B/5$ for the wire now forces
+$B\ge13\cdot10^{23}s^{49}$, hence
+\[
+  \boxed{\quad \kappa B\ge 4\cdot10^{30}s^{54}.\quad}
+\]
+The chosen $\kappa B$ is at most eighteen times this bound. With the
+weaker condition $gs^3\log s\le t^2B$ the same argument gives
+$\kappa B\ge6\cdot10^{37}s^{53}\log s$.
+These implications are \texttt{packet\_floor} and
+\texttt{logarithmic\_floor} in \texttt{PriceFloor.lean}.
+The hypotheses concern the allowances one chooses to pay, with no
+claim that every possible decoder or method must pay them.
+
+\newpage
+
+\section{The final transport step}
+
+The exponential dependence on $E$ has a precise explanation.
+Let $C$ be a logarithmic box size and suppose
+\texttt{Funded}$(s,a_0,C,\sigma,h,\ell)$ holds.
+For $s,a_0>0$ the two budgets necessarily satisfy
+\begin{equation}\label{eq:floor}
+ h\ell\ \ge\ 2400s^5 C\exp(2s^2)/a_0.
+\end{equation}
+Indeed, put $N=\exp(s^2)$, $q'=1$, $m=12s^2/\sigma^2$ and $\nu=\sigma$
+in the universally quantified height comparison. Its logarithmic
+factor satisfies $\log(2+m+\exp(2C))\ge2C$. The leakage comparison
+can discard its nonnegative strip term. Thus
+\[
+  h\ge N\,10m\sigma(2C),\qquad
+  \ell\ge N\,10s^3\sigma/a_0.
+\]
+Multiplication gives \eqref{eq:floor}. The use of real $N$ and $m$
+is legitimate because the certificate is universal over real counts.
+
+\begin{prop}
+If a funded step has $a_0=s^{-5}$, $C\ge5H/k$,
+$h\le H/(576000s^2)$ and $\ell\le\exp(-E)/7$, with $H,k,s>0$, then
+\[
+ k\ \ge\ 48{,}384{,}000{,}000\,s^{12}\exp(E+2s^2).
+\]
+\end{prop}
+\begin{proof}
+Substitute in \eqref{eq:floor} and cancel $H$.
+This is \texttt{target\_floor} in \texttt{FundingFloor.lean}.
+\end{proof}
+The penultimate box before $F$ satisfies $C\ge F/2$. Consequently
+changing only the allocation of the funded costs and leakage cannot
+remove the leading $E$ while retaining these endpoint budgets.
+The proposition leaves open changes to the charge envelope, the
+error split and the price geometry.
+
+\paragraph{Reproducibility and attribution.}
+The underlying proof, transport, tensor bounds and decoder are due to
+OpenAI. The local layer is a quantitative refinement of the pinned
+formalization. The accompanying \texttt{digit\_sources.py} regenerates
+the affected modules from that exact tree using the compact variant of
+\texttt{digits.patch}. The file \texttt{DigitSchedule.lean} reuses
+internal lemmas from the upstream proof. \texttt{DigitParameters.lean} contains the equivalence between
+$H\ge H_0(s)$ and feasibility of the revised numerical record at fixed
+$s$. The equivalence concerns this record and makes no optimality claim
+for the original inequality. All constants here concern $\log c$.
+\end{document}
