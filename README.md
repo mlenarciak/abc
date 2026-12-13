@@ -4,6 +4,10 @@
 
 A 624-module check derives the signed integer inequality and the moving-square result starting below OpenAI's two final abc theorems. It uses their comparison theorem for tensors. The paper explains how a different local choice at each prime yields one global bound.
 
+**[Packing cross-polytopes and constructing large abc ratios](papers/packing-and-extreme-abc-triples.pdf)** · [TeX](papers/packing-and-extreme-abc-triples.tex) · [Proof guide](proofs/00m-packing-and-extreme-abc-triples.md) · [Rational certificate](proofs/checks/check_polynomial_packing.py)
+
+The paper gives a translative packing bound below $0.694306$ for the exponential rate of the density and constructs infinitely many primitive triples with $\log(c/\operatorname{rad}(abc))>6.7889\sqrt{\log c}/\log\log c$. This separate lower-bound argument uses no abc theorem. The finite arithmetic is certified and the proof is for review.
+
 **[Asymmetric radical bounds for sums with small support](papers/asymmetric-radical-bounds.pdf)** · [TeX](papers/asymmetric-radical-bounds.tex) · [Results and scope](proofs/00d-asymmetric-radical-bounds.md) · [Verify the Lean proofs](upstream/compact/README.md)
 
 For $F_j=169\cdot29^{2j}+1$ we prove that **every** $h^2\mid F_j$ satisfies $h^{446}<F_j$ when $6j\ge T(38)$, with $T(n)=2^{(2^{2^{50n}})^3}$. Both the prime factors of $h$ and the cofactor can change with $j$. For $c=1+b$ with $\log\operatorname{rad}(b)\le100$, the [relative radical deficit](upstream/compact/AsymDefect.lean) is bounded by $445/(\log\log\log c)^{1/108}$ once $(\log\log\log c)^{1/108}\ge198600$. [Two degrees](papers/two-degrees.pdf) treats unrestricted triples and all coprime quartic pairs. [The digit schedule](papers/compact-height-schedule.pdf) gives the height cost. These results refine OpenAI's construction.
