@@ -24,6 +24,8 @@ For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), cho
 
 Use [`--rigidity`](rigidity/README.md) for the exact integer orbit size and [`--packing`](packing/README.md) for a separate construction of large abc ratios. The packing proof uses the prime number theorem from a pinned compatibility patch. Its arithmetic constant is 6.78891681. [Three later papers](../proofs/00z-large-abc-ratios.md) give written proofs with stronger estimates.
 
+The [inverse Witt unit bound](witt/README.md) has its own checker. It proves sharpness at every length over Mathlib alone.
+
 ## Reproduction on Linux
 
 Start in this directory with Git, Python 3.11 or newer and the official Lean 4.34.1 distribution including Lake and `leanchecker`. With Elan, this directory's `lean-toolchain` selects that version. Use separate clean checkouts so the existing 4.32 catalog stays intact.

@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 directory = Path(__file__).resolve().parent
+december_fourteen = {"inverse-witt-units"}
 december_thirteen = {"airy-endpoint", "counting-exceptional-abc", "spectral-packing"}
 
 
@@ -16,8 +17,13 @@ def render(tex):
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / tex.name
         shutil.copyfile(tex, source)
-        recent = tex.stem in december_thirteen
-        epoch = "1797192000" if recent else "1797033600"
+        recent = tex.stem in december_thirteen or tex.stem in december_fourteen
+        if tex.stem in december_fourteen:
+            epoch = "1797206400"
+        elif tex.stem in december_thirteen:
+            epoch = "1797192000"
+        else:
+            epoch = "1797033600"
         env = dict(os.environ, SOURCE_DATE_EPOCH=epoch,
                    FORCE_SOURCE_DATE="1", TZ="UTC")
         for _ in range(3 if recent else 2):

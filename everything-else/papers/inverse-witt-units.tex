@@ -1,0 +1,493 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={A sharp degree bound for inverse Witt units},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} INVERSE WITT UNITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{A sharp degree bound for inverse Witt units}
+
+\begin{abstract}
+Let a function on principal units in the length-$s$ Witt ring
+be polynomial both in the coordinates of a unit and in those of
+its inverse. Give coordinate $j$ weight $p^j$, counting from zero.
+If the function has degree $k$ in the last coordinate, the two
+weighted degrees have sum at least $s p^{s-1}k$.
+Every power of the last coordinate attains equality.
+A single finite geometric sum gives the bound at every length
+and every prime, including two. We give a proof in ordinary Witt
+coordinates and a formalization in Lean 4.
+\end{abstract}
+
+\section{The two degrees}\label{wi:start}
+
+Fix an infinite field $K$ of prime characteristic $p$. We use
+$p$-typical Witt vectors and write $U_j$ for coordinate $j$.
+A principal unit of length $s$ has $U_0=1$, so $U_1,\ldots,U_{s-1}$
+are free coordinates. Throughout, $s\ge2$.
+For a polynomial $Q$ in these coordinates put
+\[
+  \deg_p Q
+    =\max\left\{\sum_{j=1}^{s-1}p^j a_j :
+                     [U_1^{a_1}\cdots U_{s-1}^{a_{s-1}}]Q\ne0\right\}.
+\]
+
+\begin{theorem}\label{wi:main}
+Suppose $Q\ne0$ and $Q(U)=R(U^{-1})$ for all principal units.
+If $k=\deg_{U_{s-1}}Q$, then
+\[
+  \boxed{\qquad \deg_p Q+\deg_p R\ \ge\ s\,p^{s-1} k .\qquad}
+\]
+For $Q=U_{s-1}^k$ the degrees are $p^{s-1}k$ and
+$(s-1)p^{s-1}k$, respectively.
+\end{theorem}
+
+For example, at length three the last coordinate of $U^{-1}$
+equals $U_1^{2p}-U_2$ for odd $p$. At $p=2$ there is an
+extra term $U_1^2$. Taking $Q(U)=U_2$ gives degrees $p^2$
+and $2p^2$. The diagonal term $-U_2$ by itself would account
+for only $p^2$ in the inverse chart. At greater lengths,
+several Witt addition terms can contribute to one coefficient.
+An argument that follows just the highest degree in one chart
+must deal with their cancellation in the other.
+
+The problem arose from the polynomial estimates in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L960-L1053}{OpenAI's proof of $abc$}.
+After normalizing a ratio by its first coordinate, interchanging
+numerator and denominator sends the resulting principal unit
+to its inverse. A section with degree budgets $b$ and $d-b$ in
+these two descriptions must therefore have $d\ge s p^{s-1} k$.
+This is a necessary condition on such a section. The argument
+here is algebraic and uses no height inequality.
+
+\paragraph{Finite fields.}
+The result applies over a finite field if equality means
+a polynomial identity, since we can extend the scalars to
+an infinite field. An identity on the finite set of rational
+points is insufficient. For example $U_{s-1}^{p^r}$ and
+$U_{s-1}$ agree on $\F_{p^r}$. To see an actual failure of the
+degree bound, take $s=2$, $Q(U)=U_1^{p^r}$ and $R(U)=-U_1$.
+Then $Q(U)=R(U^{-1})$ pointwise, but the sum of weights is
+$p(p^r+1)<2p^{r+1}$.
+
+\clearpage
+
+\section{A change of coordinates for inversion}\label{wi:chart}
+
+Put $h=s-2$ and let $V$ denote Verschiebung. Write $\varphi$
+for Frobenius and $[x]$ for the Teichm\"uller lift of $x$.
+When convenient we work with infinite vectors and truncate
+when evaluating a polynomial. We use
+\[
+  ([x]Z)_j=x^{p^j}Z_j,\qquad
+  V(A)B=V(A\varphi(B)),\qquad \varphi(V(A))=pA.
+\]
+Over $K$ we also have $\varphi(A)_j=A_j^p$ and
+$V(\varphi(A))=pA$. See the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/WittVector/Identities.html}{Witt vector identities in Mathlib}.
+All inversions with initial coordinate one are polynomial
+in each fixed position. One can expand a geometric series,
+since a product of $j+1$ vectors of initial coordinate zero
+has its first $j+1$ coordinates zero.
+
+Write $U=1+V(Z)$, $U^{-1}=1+V(T)$.
+Then $Z_j=U_{j+1}$ and $T_j=(U^{-1})_{j+1}$. On passing
+to these variables we divide all weights by $p$. Thus $Z_j$
+has weight $p^j$, and the required bound becomes
+\begin{equation}\label{wi:claim}
+ n+m\ \ge\ (h+2)p^h k,
+ \qquad n=\deg_p Q/p,\qquad m=\deg_p R/p .
+\end{equation}
+We use $Q(Z), R(T)$ for the same polynomials with the shifted
+numbering. The equation for the inverse pair is
+\begin{equation}\label{wi:law}
+  Z+T+pZT=0
+\end{equation}
+in length $h+1$. Indeed $V(Z)V(T)=V(pZT)$.
+
+Let $B(W)=(1-V(W))^{-1}$. Its zeroth coordinate is one,
+and $B(W)_{j+1}$ equals $W_j$ plus a polynomial in earlier
+coordinates. To see the coefficient of $W_j$, take vectors $W$
+and $W'$ agreeing below $j$. Their inverses differ by
+$B(W)B(W')V(W-W')$. The first potentially nonzero coordinate
+of this difference, at $j+1$, is $W_j-W'_j$.
+
+Consider the family
+\begin{equation}\label{wi:change}
+    Z=[x] B(W),\qquad T=-[x] B(W-[x^p]).
+\end{equation}
+The equality $p[x]=V([x^p])$ verifies~\eqref{wi:law} by
+multiplying the denominators. In particular $W$ changes by a
+translation in the Witt ring. No coordinatewise rule for
+negation is required.
+
+Write $Q_i$ for the part of $Q$ of weight $i$ in the shifted
+numbering. Then
+\begin{equation}\label{wi:exp}
+ F(x,W)=Q([x]B(W))=\sum_{i=0}^n x^i f_i(W),
+ \qquad f_i(W)=Q_i(B(W)).
+\end{equation}
+For fixed $W$, $F(x,W+[x^p])=R(-[x]B(W))$ has degree at
+most $m$ in $x$, since $-[x]B(W)=[x](-B(W))$.
+
+\paragraph{Why the first coordinate matters.}
+If the original function belongs to a section of degree $d$
+on the Witt projective line, let $u$ be an affine ratio,
+with $u_0\ne0$, and put $U=[u_0^{-1}]u$.
+Writing a section as $\sum_b u_0^b Q_b(U)$ in this chart
+separates the weights because $u_j=u_0^{p^j} U_j$.
+Regularity at $u_0=0$ forces $\deg_p Q_b\le b$.
+Interchanging numerator and denominator replaces the summand by
+$v_0^{d-b} Q_b(( [v_0^{-1}]v )^{-1})$, where $v=u^{-1}$.
+Regularity at $v_0=0$ gives the other bound $d-b$.
+The theorem applies to each nonzero summand independently.
+
+\clearpage
+
+\section{Selecting the terms seen by both charts}\label{wi:ends}
+
+The coordinates $W_0,\ldots,W_{h-1}$ are enough to compute $f_i$.
+The case $h=0$ follows directly from $T_0=-Z_0$, so suppose
+$h\ge1$. The triangular description of $B$ shows that
+$x\ne0$ in~\eqref{wi:change} parametrizes every $Z$ with
+$Z_0\ne0$. Thus $F\ne0$ because $K$ is infinite.
+
+Give $x$ weight one and $W_j$ weight $p^{j+1}$. On a monomial
+$x^i W^e$ of $F$ define its index and the contribution above
+the zeroth coordinate by
+\[
+  D(i,e)=i+\sum_{j=0}^{h-1}p^{j+1} e_j ,
+  \qquad A(e)=\sum_{j=1}^{h-1}p^{j+1}e_j .
+\]
+Let $D$ be the greatest index. Among its terms choose the
+lexicographically greatest tuple $\alpha=(e_{h-1},\ldots,e_1)$
+in that order. Write $A=A(e)$ for this tuple.
+Removing the common factor in $W_j$ for $j>0$ leaves
+\begin{equation}\label{wi:G}
+ G(x,y)=\sum_i c_i x^i y^{(D-A-i)/p},
+ \qquad i_0=\min\{i:c_i\ne0\}.
+\end{equation}
+Only terms with nonzero $c_i$ enter the sum, so all exponents
+are nonnegative integers. The next two sections will give
+\begin{align}
+  D &\ge (h+1)p^h k, \label{wi:floor}\\
+  D+(h+1)A &\le (h+1)i_0 . \label{wi:profile}
+\end{align}
+Together with the following estimate they prove the theorem.
+
+\begin{lemma}\label{wi:endsLemma}
+The two descriptions imply $D+i_0\le n+m+A$.
+\end{lemma}
+\begin{proof}
+The translation $W\mapsto W+[x^p]$ respects the index grading
+because replacing $(x,W)$ by $(t x,[t^p]W)$ commutes with it.
+It also preserves the leading tuple, since each $W_j$ changes
+by a polynomial in earlier slots and $x$. Consequently the
+coefficient selected in the opposite description is
+$G(x,W_0+x^p)$, of degree at most $m$ in $x$.
+This use of coefficients is legitimate over an infinite field
+even though the bound was stated for each fixed $W$.
+
+The polynomial $G(x,1+x^p)$ has order exactly $i_0$ at zero,
+with first coefficient $c_{i_0}$. It also has order at least
+$D-A-n$ at $-1$, since $1+x^p=(1+x)^p$ and $i\le n$.
+The two points are distinct even at $p=2$. Adding their orders
+gives $m\ge i_0+D-A-n$.
+\end{proof}
+
+\paragraph{A degree envelope.}
+For a fixed $Q$ the maximum $D$ gives a second estimate.
+If $d$ is the available sum $n+m$, every monomial of $F$
+lies under
+\[
+  i+p e_0+p^2 e_1+\cdots+p^h e_{h-1}
+       \ \le\ \frac{h+1}{h+2}d .
+\]
+This follows from Lemma~\ref{wi:endsLemma} and
+\eqref{wi:profile} alone. The extra step~\eqref{wi:floor}
+recovers information about the original coordinates.
+
+\paragraph{Example.}
+When $h=1$ and $Q(Z)=Z_1$, $B(W)_1=W_0$ gives
+$F=x^p W_0$. Here $D=2p$, $A=0$ and $i_0=p$.
+The opposite polynomial at $W_0=1$ is $x^p(1+x^p)$.
+Its two zeros absorb exactly its degree $2p$.
+Both index estimates are equalities.
+
+\clearpage
+
+\section{A projective family}\label{wi:curve}
+
+Take a Witt vector $S$ of independent variables and two
+independent scalars $t,u$. In length $h+1$ put
+\[
+  L(t,u,S)=\sum_{j=0}^h p^j[t^{h-j}]+[u]S .
+\]
+The following argument compares the line $t=0$ with the
+substitution $u=t^{h+1} z$.
+For any polynomial $P(t,u)$,
+\begin{equation}\label{wi:rows}
+ \deg_z [t^r]P(t,t^{h+1}z)\le\left\lfloor\frac r{h+1}\right\rfloor,
+ \qquad
+ [t^{(h+1)b}z^b]P(t,t^{h+1}z)=[u^b]P(0,u).
+\end{equation}
+Both statements follow by looking at a single monomial.
+We shall apply them to $P(t,u)=Q_i(L(t,u,S))$.
+
+\begin{lemma}\label{wi:curveLemma}
+Write $S'=[z]S$, $L=L(t,t^{h+1},S')$ and $a=1+tS'_0$.
+Over the fraction field in the parameters, there is a vector
+$Y$ of length $h$ with coordinates regular at $t=0$ such that
+\begin{equation}\label{wi:arc}
+   L=[t^h a]\,B([t^{-p}]Y),\qquad
+   Y(0)=\varphi\!\left(B(\varphi(S'))\right)
+\end{equation}
+in the required lengths.
+\end{lemma}
+
+\begin{proof}
+Tele\-scoping the geometric sum gives
+\[
+  ([t]-p)L=[t^{h+1}]\bigl(1+([t]-p)S'\bigr)
+\]
+because $p^{h+1}=0$ in length $h+1$. Thus
+\[
+ M=[t^{h+1}]L^{-1}=\frac{[t]-p}{1+([t]-p)S'}.
+\]
+The right hand side is regular at zero. Its denominator has
+initial coordinate $a$, a unit at zero.
+Since $M_0=t/a$, there is a unique $Y$ with
+\[
+ V(Y)=[t]-[a]M.
+\]
+It is regular there, as dropping the zero coordinate recovers
+$Y$. At zero we have
+$V(Y(0))=p(1-pS')^{-1}=V(\varphi(B(\varphi(S'))))$.
+Finally $[t]V([t^{-p}]Y)=V(Y)$. Dividing the preceding identity
+by $[t]$ yields $1-V([t^{-p}]Y)=[t^h a]L^{-1}$.
+\end{proof}
+
+Write $f_i=\sum_e b_{ie}W^e$. By~\eqref{wi:arc} and
+homogeneity of $Q_i$ we have an identity of rational functions
+\begin{equation}\label{wi:key}
+ \boxed{\quad
+   t^D Q_i(L(t,t^{h+1} z,S))
+    =t^{(h+1)i} a^i \sum_e b_{ie} t^{D-D(i,e)} Y^e .
+ \quad}
+\end{equation}
+All exponents displayed on the right are nonnegative.
+The finite geometric sum in $L$ is the only special family we
+need. Its two roles are to expose the last variable at $t=0$
+and to turn the highest-index terms into a triangular substitution.
+
+\clearpage
+\section{Reading the two coefficients}\label{wi:read}
+
+\paragraph{The last coordinate.}
+Take a monomial of weight $i$ in $Q$ containing $Z_h^k$.
+At $t=0$ and $S_h=0$ the first $h$ coordinates of $L(0,u,S)$
+are $u^{p^j} S_j$ for $0\le j<h$ and the last is $1$.
+Indeed $p^h$ has its only nonzero coordinate at $h$ in this
+truncation, so there is no overlap in the sum.
+It follows that
+\[
+  [u^{i-p^h k}]Q_i(L(0,u,S))\ne0 .
+\]
+Distinct monomials with the chosen highest exponent leave
+distinct monomials in $S_0,\ldots,S_{h-1}$.
+By~\eqref{wi:rows}, $Q_i(L(t,t^{h+1} z,S))$ has a nonzero
+term of $t$-degree $(h+1)(i-p^h k)$.
+Equation~\eqref{wi:key} requires
+$D+(h+1)(i-p^h k)\ge(h+1)i$.
+This is~\eqref{wi:floor}. The argument in fact applies to
+the exponent of every monomial of $Q$.
+
+\paragraph{The selected tuple.}
+Set $i=i_0$ in~\eqref{wi:key}. The coefficient of $t^{(h+1)i}$
+on the right is
+\begin{equation}\label{wi:profileE}
+ J(S,z)=\sum_{D(i,e)=D} b_{ie}
+       \prod_{j=0}^{h-1} Y_j(0)^{e_j}.
+\end{equation}
+We have $Y_0(0)=1$. For $j\ge1$ the triangular description of $B$
+and the two Frobenius maps give
+\[
+  Y_j(0)=z^{p^{j+1}} S_{j-1}^{p^2}
+         +\text{a polynomial in }z,S_0,\ldots,S_{j-2}.
+\]
+Order the variables $S_{h-2},\ldots,S_0$ in that order.
+The coefficient of their exponent tuple $p^2\alpha$
+in $J$ is $c_{i_0} z^A$. Indeed the earlier slots cannot
+raise any tuple in lexicographic order, and with $i$ and
+$D$ fixed the tuple determines $e_0$. This also works for
+$h=1$, when the tuple is empty and $A=0$.
+
+Thus $J$ is nonzero and has $z$-degree at least $A$.
+By the left hand side of~\eqref{wi:key} it is a coefficient of
+$t$-degree $(h+1)i-D$ in $Q_i(L(t,t^{h+1} z,S))$. This
+degree must be nonnegative and by~\eqref{wi:rows} it is at
+least $(h+1)A$. We have proved~\eqref{wi:profile}.
+
+\paragraph{Conclusion.}
+Combining Lemma~\ref{wi:endsLemma} with the two bounds gives
+\[
+ n+m\ \ge\ D+i_0-A\
+       \ge\ \frac{h+2}{h+1}D\
+       \ge\ (h+2)p^h k .
+\]
+This proves~\eqref{wi:claim}.
+
+\section{Sharpness}\label{wi:sharp}
+
+Take $Q=Z_h^k$. From~\eqref{wi:law}, in length $h+1$ we have
+\[
+  Z=\sum_{j=0}^h p^j(-T)^{j+1}.
+\]
+Taking coordinate $h$ of this polynomial expression and raising
+it to the $k$th power gives the opposite polynomial $R$.
+To bound its weight, substitute $[v^{-1}]T$ for $T$ in the sum
+and multiply the vector by $[v^{h+1}]$. The result
+\[
+  \sum_{j=0}^h [v^{h-j}]\,p^j(-T)^{j+1}
+\]
+is polynomial even at $v=0$. Hence
+$v^{(h+1)p^h k}R([v^{-1}]T)$ is regular there. On a
+monomial of shifted weight $i$, the substitution contributes
+exactly $v^{-i}$. Comparison of coefficients in the independent
+coordinates of $T$ gives $m\le(h+1)p^h k$.
+Since $n=p^h k$, the opposite inequality follows from
+\eqref{wi:claim}. This proves equality in Theorem~\ref{wi:main}.
+
+\clearpage
+
+\section{Verification in Lean}\label{wi:lean}
+
+The files use Mathlib's ordinary Witt coordinates. In the formal
+argument we can take infinite Witt vectors throughout. The condition
+on $Q$ restricts its variables to positions through $h+1$.
+For the lower bound the proof even allows $R$ to use additional
+positions. Only its weight bound and the inverse identity
+are required. The equality examples use the first $h+1$
+positive positions on both sides.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.46\linewidth}p{.47\linewidth}@{}}
+\toprule
+Step & Declaration in \texttt{ABCHeight.WittArc}\\
+\midrule
+Product law and chart~\eqref{wi:change} &
+\texttt{principal\_mul}, \texttt{reciprocal}\\
+Two coordinate descriptions &
+\texttt{chart\_opposite}\\
+Selection and Lemma~\ref{wi:endsLemma} &
+\texttt{leading\_eventually}, \texttt{endpoint}\\
+Lemma~\ref{wi:curveLemma} and \eqref{wi:key} &
+\texttt{curve}, \texttt{curve\_order}\\
+Nonzero boundary term &
+\texttt{boundary\_witness}, \texttt{index\_floor}\\
+Extraction in \eqref{wi:profileE} &
+\texttt{tail\_extraction}, \texttt{index\_ceiling}\\
+Lower bound in both numberings &
+\texttt{sharp}, \texttt{two\_weights}\\
+Reverse scaling and equality &
+\texttt{degree\_by\_reversal}, \texttt{attains}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two choices in the formal proof are helpful for reproducing it.
+First, a sufficiently large integer $N$ separates the finitely
+many tuples by $\sum_{j>0}N^j e_j$. Substitution of powers of an
+auxiliary variable and univariate interpolation then recover
+the selected coefficient. Second, the proof of the projective
+identity clears a power of $a=1+tS'_0$ before evaluating at zero.
+This keeps the argument in polynomial rings and does not change
+the special fiber, since $a(0)=1$.
+
+The source files and instructions are in the
+\href{https://github.com/mlenarciak/abc/tree/integer-abc/everything-else/upstream/witt}{verification directory}.
+Run \texttt{AuditWitt.lean} after building its dependencies to
+inspect the axioms. The development uses Lean 4.34.1 and the
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{pinned Mathlib revision}.
+
+\paragraph{An independent calculation.}
+The accompanying \texttt{check\_witt.py} reconstructs the inverse
+using integral ghost polynomials modulo $p^{j+1}$ in position $j$.
+For each $1\le k\le k_{\max}$ it tests all integer budgets
+$n\le m$ with $n+m=(h+2)p^h k-1$ and $n\ge p^h k$.
+For each allowed monomial the program forms a column of coefficients
+of the inverse substitution above weight $m$. Columns with highest
+exponent $k$ must remain independent modulo those with smaller
+exponent. The test is symmetric, since inversion acts on the last
+variable with coefficient $-1$. The counts below are exact rank
+tests over $\F_p$, separate from the proof.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+$s$&$p$&$k_{\max}$&Tests&$s$&$p$&$k_{\max}$&Tests\\
+\midrule
+3&2&8&36& 4&3&2&27\\
+4&2&5&60& 3&5&5&39\\
+5&2&2&36& 4&5&1&25\\
+3&3&7&44& 3&7&4&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 303 tests checked 78,127 columns, including 6,736
+at exponent $k$. All passed.
+
+\paragraph{Acknowledgment.}
+OpenAI's work on simultaneous vanishing motivated this question.
+AI systems assisted with the arguments, formalization, checks
+and writing. This draft is for review.
+\end{document}
