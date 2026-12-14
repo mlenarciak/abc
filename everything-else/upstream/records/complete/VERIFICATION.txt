@@ -1,0 +1,43 @@
+Quality records with four exponentials
+Verification summary, 14 December 2026
+
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612
+Source manifest SHA256 e2a5d02ae6715a3f9f6b57c712b533816a6a1459d0a5eb434e7c4785afac1e4a
+Verified 659 module sources. Neither upstream Main is imported.
+Four exponentials before the seven adaptations b15675c7129460733907956e25991cd2749828aad43884ada6c65ccfe4486dd4
+Four exponentials after the seven adaptations 99637dc1a0a4895f3f8ede401e43223ca3c9954e4487b1b3df47d57291c94136
+Combined graph of 5288 modules 77ebd6b03bc1226ed0dfca70753cd320db9a48a0742d12e7bc02ce5c03e07d1e
+
+The 659-module arithmetic proof and the 4,807-module proof were compiled
+separately. Their 176 common modules matched in source and compiled data.
+Two imports in the arithmetic proof were then redirected to existing
+modules in the second proof to resolve overlapping declaration names.
+Three modules left the graph. Those changes required rebuilding 52
+modules, including 7 from OpenAI's source tree. We checked the final
+5,288 sources against the combined manifest.
+
+All project sources compiled with -DwarningAsError=true.
+No extra axiom appears in the six reports from ABCRecordsFull.
+
+'ABCHeight.Direct.Records.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Records.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Records.quality_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Records.equal_quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Records.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.Direct.Records.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay against imports
+  141 modules with leanchecker --verbose, including ABCRecordsFull
+  5,140 modules with ReplayModules.lean on their original dependency graph
+  7 modules with ReplayModules.lean after recompilation
+  Total 5,288 modules
+
+The replay helper uses the Lean kernel with exported visibility for the
+imports of files that use Lean's module system. All target declarations,
+including private proofs, are loaded. The checks above use the pinned
+Lean and Mathlib dependencies as the background for replay.
+
+Check script SHA-256 137676c367748a77dbab670eb7435f5c3c1dd43092d5a01dfcf3bb373bc4f643
+Replay helper SHA-256 d312b389873b2c847311c200a342c7b4f153f71ef4590731882e3504614b4fce

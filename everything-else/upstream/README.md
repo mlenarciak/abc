@@ -14,7 +14,7 @@ Use `--comparison` for [ordinary determinants and sharp rank bounds](comparison/
 
 Use `--optimal` for the [optimal multiplier](optimal/README.md). It builds on the direct derivation and recovers the original effective specification using the smaller cutoff.
 
-Use `--switches` for [quality records and changes of winning pair](switches/README.md). It checks Gelfond–Schneider. Use [`--records`](records/README.md) for all prescribed integer multipliers, the new dyadic estimate and arbitrary ties at nonintegral exponents above one. The deductions using four exponentials state that theorem as a hypothesis.
+Use `--switches` for [quality records and changes of winning pair](switches/README.md). It checks Gelfond–Schneider. Use [`--records`](records/README.md) for all prescribed integer multipliers, the new dyadic estimate and arbitrary ties at nonintegral exponents above one. In that shorter build, four exponentials is an explicit hypothesis. The [combined proof](records/complete/README.md) supplies it and checks all six final statements.
 
 For [sharp width](width/README.md) use `--width`. The [finite-list version](choice/README.md) uses `--choice` and includes the width proof. The two shorter graphs each use 247 OpenAI modules.
 

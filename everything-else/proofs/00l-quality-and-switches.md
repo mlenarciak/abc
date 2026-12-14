@@ -34,4 +34,6 @@ The winning pairs change infinitely often as $s$ decreases to one. Any interval 
 
 ## Verification
 
+The [combined Lean proof](../upstream/records/complete/ABCRecordsFull.lean) supplies four exponentials from OpenAI's formalization. Its [six axiom reports](../upstream/records/complete/VERIFICATION.txt) list only Lean's standard axioms. The [verification guide](../upstream/records/complete/README.md) explains the seven source adaptations and two import changes.
+
 The [659-module proof](../upstream/records/README.md) includes the general tie result, the explicit dyadic improvement and the limit. The earlier [654-module deduction](../upstream/switches/README.md) treats the quality record and switches in $1<s<2$. Both include Gelfond–Schneider and take four exponentials as an explicit argument for the results that use it.
