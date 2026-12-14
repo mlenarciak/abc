@@ -1,0 +1,8 @@
+ p length   cap    tuples collisions  higher
+ 2     5    45      6348       4698    2090
+ 2     6    56     15596      12687    7360
+ 3     5   114     18687      12801    5463
+ 5     4   309     56860      34760   12010
+ 7     4   731    248367     162225   70154
+p=5 at length 5 has no collision but has a rival [((0, 0, 0, 10, 0), 25, 5)]
+PASS 345858 227171 97077

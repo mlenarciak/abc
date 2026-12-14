@@ -62,9 +62,9 @@ simultaneous lower bounds for the two weighted degrees in terms of
 several entries of the leading monomial. The two highest entries
 always contribute their full bounds. For the third entry the
 exact uniform threshold is $p^2$. A second residue yields a complete
-classification at length four. Longer tuples admit a sufficient
-carry test. The proofs include characteristic two and are formalized
-in Lean~4.
+classification at length four. An exchange argument extends it
+to length five for $p=2,3$ and length six for $p=2$. All these
+results are formalized in Lean~4.
 \end{abstract}
 
 \section{The leading tuple}
@@ -429,7 +429,7 @@ characteristic $p$.
 \item The bounds~\eqref{mix:price} with $z=a$ hold for every pair
 of opposite polynomials with leading exponent $a$.
 \item There is no collision.
-\item The exponents satisfy
+\item Both tests hold:
 \[
          \boxed{\quad c=0\ \text{or}\ r<p^2,\qquad
                       b=0\ \text{or}\ J<2p^3.\quad}
@@ -518,20 +518,126 @@ $2058-2051=7$. The exact test gives $J=679<686$, proving the
 full lower bound.
 
 \clearpage
+\section{Lowering the index by an exact step}
+
+We first separate one of the two conclusions of~\eqref{mix:price}.
+There is no restriction on $h$ in the following lemma.
+\begin{lemma}\label{ex:tri}
+The largest exponent $a$ of $Q$ is also the largest exponent of
+$R$. Thus $w(a)\le\min(n,m)$ for every leading tuple.
+\end{lemma}
+\begin{proof}
+In coordinate $j$ the term $pZT$ in~\eqref{mix:law} depends only
+on the coordinates strictly below $j$. Addition of Witt vectors
+in that coordinate is ordinary addition plus a polynomial in
+lower entries. Solving in increasing order gives
+\[
+             Z_j=-T_j+P_j(T_0,\dots,T_{j-1}).
+\]
+Consequently the substitution on a monomial preserves the leading
+exponent and multiplies its coefficient by a sign. Lower exponents
+cannot interfere. The polynomial identity follows from equality on
+all $T$ over the infinite field.
+\end{proof}
+
+Define the following finite test on the full tuple $a$.
+Exclude all $e<a$ and $t\in\mathbb Z_{\ge0}$ with
+\begin{equation}\label{ex:cond}
+              A(e)=A(a)+p^2t,\qquad w(e)+p^2t\le w(a).
+\end{equation}
+The case $t=0$ is precisely a collision.
+\begin{proposition}\label{ex:exclude}
+At every length, if~\eqref{ex:cond} has no solution then the sum
+bound $n+m\ge w(a)+A(a)$ holds.
+\end{proposition}
+\begin{proof}
+In the absence of a collision the leading exponent is visible.
+Theorem~\ref{fine:claim} gives $e\le a$ with $A(e)=A(a)+p^2t$
+for some $t\ge0$ and $w(e)+A(e)\le n+m$. Failure of the bound
+would force $e<a$ and $w(e)+p^2t<w(a)$.
+\end{proof}
+
+\begin{theorem}\label{ex:main}
+Suppose $h\le 3$ or $p^{h-3}\le4$. Then the full
+bounds~\eqref{mix:price} with $z=a$ hold for every pair with
+leading exponent $a$ if and only if there is no collision.
+In particular, this covers length five in characteristics two
+and three, and length six in characteristic two.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{mix:obs} gives necessity. For $h\le1$ sufficiency
+follows from Theorem~\ref{mix:main}. For $h\ge2$ we turn each
+solution of~\eqref{ex:cond} into a collision. By Lemma~\ref{ex:tri}
+and Proposition~\ref{ex:exclude} this proves sufficiency.
+
+\clearpage
+Suppose $t>0$. We decrease $A(e)$ by exactly $p^2$ while
+increasing weight by at most $p^2$ and strictly decreasing the tuple.
+This yields another solution with $t$ replaced by $t-1$.
+
+If $e_j>0$ for some $2\le j<h$, replace one $Z_j$ by
+$Z_{j-1}^p$. Weight is unchanged and $A$ drops by $p^j$.
+Write $q=p^{j-2}$. The hypothesis gives $1\le q\le 4$.
+Use the following extra factor to offset $(q-1)p^2$ of the drop.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$q$ & Extra factor & Added weight & Added $A$\\
+\midrule
+1 & $1$ & $0$ & $0$\\
+2 & $Z_0^{p^2}$ & $p^2$ & $p^2$\\
+3 & $Z_1^p$ & $p^2$ & $2p^2$\\
+4 & $Z_2$ & $p^2$ & $3p^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only positions strictly below $j$ occur in this factor.
+
+Otherwise, only positions $0,1,h$ can be occupied. Since
+$e_h\le a_h$, the bottom exponents $(u,v)=(e_0,e_1)$ satisfy
+$u+2pv\ge p^2$. If $u\ge p^2$, subtract $p^2$ from $u$.
+If $u<p^2$, divide $u+2pv-p^2$ by $2p$, obtaining quotient
+$v'<v$ and remainder $u'$. Replace $(u,v)$ by $(u',v')$.
+Weight decreases since
+\[
+  2(u'+pv')=u'+u+2pv-p^2\le 2(u+pv)
+\]
+by $u'<2p\le p^2$. Iterating reaches $t=0$.
+\end{proof}
+
+\paragraph{Why the exchange has a length restriction.}
+In characteristic five at length five take
+\[
+   a=(10,19,22,0,1),\qquad e=(0,0,0,10,0).
+\]
+Then $(w,A)$ equals $(1280,4975)$ and $(1250,5000)$ respectively.
+The solution $e$ of~\eqref{ex:cond} at $t=1$ even has
+$w(e)+A(e)<w(a)+A(a)$. Yet there is no collision. Indeed any
+colliding $f$ with $f_4=1$ would give one for $(10,19,22,0)$,
+excluded by Theorem~\ref{fine:four}. If $f_4=0$, the bounds on
+$A$ and $2w-A$ give
+\[
+                 3f_2+20f_3\le199,\qquad f_2+10f_3\ge97.
+\]
+The first forces $f_3\le9$, whereas combining both forces $f_3\ge10$.
+This example limits the test using just the second residue.
+It leaves the actual degree sum at this tuple undecided.
+
+\clearpage
 \section{Scope and verification}
-The four-slot equivalence is stated for positions $0,1,2,3$.
-The theorem for three adjacent top slots and the carry test
-for an arbitrary number of positions do allow additional lower
-coordinates. For longer full tuples the exact relation between
-the degree bound and the absence of collisions remains open here.
+The exact equivalences in Theorems~\ref{fine:four}
+and~\ref{ex:main} concern the full tuple. The leading prefix test
+allows arbitrary lower terms. For longer full tuples we have the
+necessary collision exclusion and the sufficient
+test~\eqref{ex:cond}. Their gap remains open here.
 
 The first group of formal statements lies in
-\texttt{ABCHeight.InverseWitt.Mixed}. The second residue and
-the four-slot classification are in its \texttt{Fine} namespace.
-The verification uses the nine modules for
-the degree region for inverse Witt units, nine for the mixed
-bound and six for the second residue and its application.
-The calculations use ordinary Witt coordinates throughout.
+\texttt{ABCHeight.InverseWitt.Mixed}. The next groups use its
+\texttt{Fine} and \texttt{Exchange} namespaces.
+The 28-module bundle includes nine modules for the degree region,
+nine for the mixed bound, six for the second residue and four
+for the exchange argument.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
@@ -554,6 +660,12 @@ Statement & Content\\
 \texttt{Fine.fails\_collide} & Explicit two-term counterexamples\\
 \texttt{Fine.four\_iff} & Exact inequalities in four slots\\
 \texttt{Fine.four\_no\_collision} & Equivalent absence of collisions\\
+\midrule
+\texttt{Exchange.leading\_preserved} & Same largest exponent in both charts\\
+\texttt{Exchange.trade} & Exact decrement in a middle slot\\
+\texttt{Exchange.descend} & Iteration to an actual collision\\
+\texttt{Exchange.universal\_of\_no\_rival} & Sufficient test at arbitrary length\\
+\texttt{Exchange.universal\_iff\_no\_collision} & Exact result for $p^{\max(h-3,0)}\le4$\\
 \bottomrule
 \end{tabular}
 \end{center}
