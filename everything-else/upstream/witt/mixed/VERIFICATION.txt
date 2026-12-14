@@ -1,0 +1,30 @@
+Verified the sources of 18 modules, SHA-256 21fffd2c2cb53496ac3d68cb24695ce3dc944cd55a60dc482a28f9f474f2de38
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+'ABCHeight.InverseWitt.Leading.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.plane_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Leading.coeff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Spine.span_of_pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.scaled_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Spine.greedy_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.TopTerm.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.TopTerm.force_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.TopTerm.pure_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.region_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.frontier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.threshold_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.dominance_iff_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.cuts_iff_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.act_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.collision_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.not_universal_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.triple_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiled 18 modules with warnings as errors
+leanchecker replayed 18 modules against their imports
+leanchecker --fresh replayed InverseWittMixedSharp and its imports

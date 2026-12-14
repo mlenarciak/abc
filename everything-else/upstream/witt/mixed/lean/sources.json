@@ -1,0 +1,20 @@
+{
+  "InverseWittBinomial": "35e5c093bb846b4642616ccd7a041f0140629d1b601f7dbb135d8ee25591effb",
+  "InverseWittBoundary": "6451547ae050a7fe624f330f6ceaf40914862f732118b918304bb0249599742d",
+  "InverseWittCharts": "567231af67029be0f71c651efc34a3f58c43ea6f2547e3ac5ab03900f235341e",
+  "InverseWittConstruction": "bc136bc0307826d9f3973c6916f80e1072024824f956a66054b9bbd89c6d14a9",
+  "InverseWittFrontier": "06f3f4e39b1f76d1f291c5925555412d946a955c3dfea35eb9955a6c1abf6b37",
+  "InverseWittLeading": "22cc2eb9ed6bf5d4078fd707b4df168b0c4fe08ec6292a42e6268434296a9ce8",
+  "InverseWittMixed": "1dfbf78d167c0f371ca1cc4acc56126b4c5c98158001c1838f5378dfd3297de6",
+  "InverseWittMixedAction": "29d6529b617d548b7c80c2358d8adbb41f253fa23d565ca831c9029836053d81",
+  "InverseWittMixedBound": "3badc87f08537dcc4b0dcc5c96c110192c67269baf793337a78ce736fb156028",
+  "InverseWittMixedCapacity": "0b407a685b3d747696f22d11bf87c856ff8426f1fc3e69d5d269593a9b4da0d3",
+  "InverseWittMixedDigits": "1650f715bca7c3f253cbb2f48ee414b7613bb1db3334f3a7c489182dbfd41887",
+  "InverseWittMixedLex": "233ccba292429a556b12246ef8faef027f89c7439702ada015e2f6ca85519f0d",
+  "InverseWittMixedPrefix": "3bbbc1be7c77b8ee12f43ca01e9326b77de3c5bbf8e19347d001ddaeaefaa8b2",
+  "InverseWittMixedReversal": "23d2611278b88a712b1a5a43017d1e6e6642d8ba0f2c14d5da0ede313700b4bf",
+  "InverseWittMixedSharp": "cc6aabb5e84c8a74d90e77f992ba6860f632bc67da18f97b991b2b2b13476b62",
+  "InverseWittReversal": "a73cba84cf8c3845f7c163875440e2becfe259e24ca5b75e3efc50db8943b601",
+  "InverseWittScalar": "43c1407445d1cbd609577de6ee34be0c30e92589bc3e72d5874eb966a12a04f9",
+  "InverseWittTranslation": "648bf6aa4d4a760a92f0dbcaf90b63be06e3476ab9a2519f1c4d4898d51560bc"
+}

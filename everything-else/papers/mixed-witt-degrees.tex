@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Mixed degree bounds for inverse Witt units},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} MIXED DEGREE BOUNDS FOR INVERSE WITT UNITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{Mixed degree bounds for inverse Witt units}
+
+\begin{abstract}
+A polynomial in the coordinates of a principal Witt unit has a
+second expression in the coordinates of its inverse. We give
+simultaneous lower bounds for the two weighted degrees in terms of
+several entries of the leading monomial. The two highest entries
+always contribute their full bounds. For the third entry the
+exact uniform threshold is $p^2$. Longer tuples satisfy a
+sufficient test computed by carrying lower digits. The proofs
+work in characteristic two and are formalized in Lean~4.
+\end{abstract}
+
+\section{The leading tuple}
+Let $K$ be an infinite field of prime characteristic $p$. Work with
+ordinary Witt coordinates of length $h+1$, $h\ge0$. The units
+$1+V(Z)$ and $1+V(T)$ of length $h+2$ are inverse precisely when
+\begin{equation}\label{mix:law}
+                           Z+T+pZT=0.
+\end{equation}
+Here $V$ is Verschiebung. Suppose $Q(Z)=R(T)$ on~\eqref{mix:law},
+where the two weighted degrees are at most $n,m$, respectively.
+For an exponent $d$ define
+\[
+  w(d)=\sum_{i=0}^h p^i d_i,\qquad
+  A(d)=\sum_{i=0}^h (i+1)p^i d_i,\qquad
+  w_{<t}(d)=\sum_{i<t}p^i d_i .
+\]
+Compare exponents from slot $h$ down to slot zero. Write $a$ for
+the largest exponent in the support of $Q\ne0$. Let $z$ agree with
+$a$ in positions $i\ge j$ and vanish below $j$.
+
+\begin{theorem}\label{mix:main}
+Suppose every $k$ with $z_k>0$ satisfies
+\begin{equation}\label{mix:test}
+                 \sum_{t<k}p^t\left\lfloor
+                  \frac{w_{<t}(z)}{p^t}\right\rfloor < p^k.
+\end{equation}
+Then
+\begin{equation}\label{mix:price}
+   \boxed{\quad w(z)\le \min(n,m),\qquad
+       \sum_{i=j}^h (i+2)p^i a_i\le n+m.\quad}
+\end{equation}
+This holds unconditionally for the top two slots. For the top
+three slots, if $a_h>0$, the bound holds for every pair with the
+prescribed three exponents exactly when $a_{h-2}<p^2$.
+\end{theorem}
+The test for longer tuples is sufficient. Its failure alone need
+not imply failure of~\eqref{mix:price}.
+
+\clearpage
+\section{A witness from the two charts}
+Call $z$ \emph{visible} if the sum of coefficients in $Q$ of
+all exponents $d$ with $w(d)=w(z)$ and $A(d)=A(z)$ is nonzero.
+For this section $z$ can be any exponent in the support.
+
+\begin{lemma}\label{mix:witness}
+If $z$ is visible, there is an exponent $e\le a$ satisfying
+\[
+ A(e)\ge A(z),\quad w(e)\equiv z_0\pmod p,\quad
+ w(e)\le\min(n,m),\qquad w(e)+A(e)\le n+m .
+\]
+The exponent $e$ can occur after translation.
+\end{lemma}
+
+\begin{proof}
+For $h=0$ take $e=z$, since $T_0=-Z_0$. Assume $h>0$.
+Write $[x]$ for the Teichm\"uller lift of $x$ and $\varphi$
+for Frobenius. The Witt identities used here are
+\[
+ ([x]Z)_i=x^{p^i} Z_i,\qquad
+ \varphi(Z)_i=Z_i^p,\qquad pZ=V(\varphi Z),\qquad
+ V(U)Z=V(U\varphi Z).
+\]
+Put $B(W)=(1-V(W))^{-1}$. Its zeroth entry is one, and entry
+$j+1$ equals $W_j$ plus a polynomial of earlier entries, by
+subtracting two such inverses. Write $Q_i$ for the weight $i$
+part of $Q$. The substitution
+\[
+ Z=[x] B(W),\qquad T=-[x] B(W-[x^p])
+\]
+satisfies~\eqref{mix:law} by multiplication of denominators.
+Thus $F(x,W)=\sum_i x^i Q_i(B(W))$ has degree at most $n$ in
+$x$, and $F(x,W+[x^p])=R([x](-B(W)))$ has degree at most $m$.
+Keep the indices $i\equiv z_0\bmod p$. This just selects that
+residue of the $x$-exponents in both expressions. In particular
+the part $Q_{w(z)}(B(W))$ survives by triangularity and homogeneity.
+
+Give $x$ weight one and $W_j$ weight $p^{j+1}$. Write
+$Q_i(B(W))=\sum_d b_{id}W^d$. Maximize $D=i+p w(d)$ among
+nonzero terms retained, then maximize the tuple
+$\alpha=(d_{h-1},\dots,d_1)$ in descending order of slots,
+and finally minimize $i$. Use an empty tuple when $h<2$.
+Put $T_*=\sum_{j>0}p^j d_j$ and $H=d_0$.
+Witt addition is homogeneous and triangular, so the coefficient
+at weight $D$ and tuple $\alpha$ in the opposite expression,
+evaluated at $W_0=1$, equals
+\[
+  x^i\sum_{s\in S} c_s x^{ps}(1+x^p)^{H-s},
+  \qquad 0\in S\subseteq\{0,\dots,H\},\quad c_s\ne0 .
+\]
+Indeed a smaller tuple cannot contribute and translation preserves
+the leading coefficient at each successive slot. With $s_*=\max S$,
+the degree is at least $i+p(H-s_*)$ by the two relatively prime
+factors $x$ and $1+x^p$. It follows that
+\begin{equation}\label{mix:end}
+             i\le n,m,\qquad n+m\ge 2i+pH=D+i-pT_* .
+\end{equation}
+
+\clearpage
+\noindent\textbf{The plane calculation.}
+For independent Witt coordinates $Y$ put
+\[
+ L(t,u,Y)=\sum_{j=0}^h p^j[t^{h-j}]+[u]Y .
+\]
+For a scalar $v$ substitute $u=t^{h+1}v$, put
+$Y'=[v]Y$, $b=1+tY'_0$, and abbreviate the result by $L'$.
+Using $p^{h+1}=0$ gives, by telescoping,
+\[
+ M=[t^{h+1}](L')^{-1}
+   =\frac{[t]-p}{1+([t]-p)Y'},\qquad M_0=t/b.
+\]
+Define $C$ by $V(C)=[t]-[b]M$. It is regular at zero, with
+$C(0)=\varphi(B(\varphi(Y')))$. This follows from
+$V(C(0))=p(1-pY')^{-1}$. Dividing the defining equation by $[t]$
+gives $L'=[t^h b] B([t^{-p}]C)$. For any retained index $r$,
+\begin{equation}\label{mix:plane}
+ t^D Q_r(L')=t^{(h+1)r} b^r
+       \sum_d b_{rd}\, t^{D-r-pw(d)} C^d .
+\end{equation}
+The right side has no negative powers. These identities can be
+read in the rational function field in $t,v,Y$.
+
+First set $Y=0$ and $r=w(z)$. Each summand $p^j[t^{h-j}]$
+occupies its own slot $j$, with value $t^{(h-j)p^j}$.
+The term with exponent $d$ in $Q_r$ therefore contributes at
+$t^{(h+1)r-A(d)}$. Visibility and~\eqref{mix:plane} imply
+$D\ge A(z)$.
+
+Next take $r=i$. In the coefficient at $t^{(h+1)i}$ on the
+right of~\eqref{mix:plane}, only terms of index $D$ contribute.
+We have $C_0(0)=1$. For $j>0$ the leading term of $C_j(0)$ is
+$v^{p^{j+1}}Y_{j-1}^{p^2}$ plus terms in earlier coordinates.
+Thus the coefficient at
+$(Y_{h-2},\ldots,Y_0)^{p^2\alpha}$ is
+$b_{id}v^{pT_*}$ for the selected exponent. Returning to the
+left side yields a nonzero coefficient at
+\[
+               u^{pT_*}\,t^{(h+1)(i-pT_*)-D}
+                    \quad\text{in } Q_i(L(t,u,Y)).
+\]
+To read it, expand $Q_i(U+Y)$ using Witt addition. All exponents
+$e$ of $U$ are at most $a$ by triangularity. Under
+$U_j=t^{(h-j)p^j}$ and $Y\mapsto[u]Y$, the corresponding powers
+of $u,t$ are $i-w(e)$ and $(h+1)w(e)-A(e)$. Hence some exponent
+$e\le a$ has $w(e)=i-pT_*$ and $A(e)=D$.
+Now~\eqref{mix:end} gives every assertion.
+\end{proof}
+
+\clearpage
+\section{An exact test for strict dominance}
+Say $z$ is \emph{dominant} if for every $e<z$ with $w(e)\le w(z)$
+one has $A(e)<A(z)$. Inequality~\eqref{mix:test} is equivalent
+to dominance.
+
+\begin{proof}
+Put $A_{<k}(d)=\sum_{t<k}(t+1)p^t d_t$.
+For positions below $k$ the greatest possible $A$ at a weight
+budget $r$ is
+\[
+           F_k(r)=\sum_{t<k}p^t\lfloor r/p^t\rfloor.
+\]
+Indeed each unit of weight in slot $s$ contributes once to
+each cut $t\le s$. The weight in slots $s\ge t$ is a multiple of
+$p^t$. Each upper bound is attained simultaneously by writing $r$
+in base $p$ with unrestricted final digit in position $k-1$.
+For $k=0$ the maximum is zero. For $r=w_{<k}(z)$, the actual
+weight at cut $t<k$ is $r-w_{<t}(z)$. Consequently
+\begin{equation}\label{mix:gap}
+ F_k(r)-A_{<k}(z)=
+    \sum_{t<k}p^t\left\lfloor w_{<t}(z)/p^t\right\rfloor .
+\end{equation}
+
+Suppose the highest difference between $e<z$ and $z$ is at
+position $k$. Set $q=z_k-e_k\ge1$. Since $w(e)\le w(z)$, we get
+\begin{align*}
+ A(e)-A(z)
+ &\le F_k(r+qp^k)-A_{<k}(z)-(k+1)qp^k\\
+ &= F_k(r)-A_{<k}(z)-qp^k .
+\end{align*}
+Thus~\eqref{mix:test} implies dominance. Conversely, if the test
+fails at an occupied position $k$, necessarily $k>0$. Reduce
+$z_k$ by one and put weight $r+p^k$ in positions below $k$ by the
+maximizing digit construction. This realizes equality in the last
+display with $q=1$, contrary to dominance.
+\end{proof}
+
+The test admits a convenient sufficient condition. For every $t<h$
+require $w_{<t}(z)<p^{t+1}$. Each floor in~\eqref{mix:test} is at most
+$p-1$, so the sum is at most $p^k-1$. For a leading tuple of arbitrary
+length it suffices to have $z_i\le p^2-p$ at all $i<h-1$, since
+\[
+       w_{<t}(z)\le (p^2-p)\frac{p^t-1}{p-1}<p^{t+1}.
+\]
+The two highest exponents remain free.
+
+\clearpage
+\section{Keeping lower terms}
+The highest positions $i\ge j$ can have coefficient depending on all
+the lower coordinates. We make the term $Z^z$ appear without
+changing either degree bound.
+
+\begin{proof}[Proof of Theorem~\ref{mix:main}, lower bound]
+Use the group law $Z\circ D=Z+D+pZD$, with inverse
+$D'=-D/(1+pD)$. Replacing $(Z,T)$ by $(Z\circ D,T\circ D')$
+preserves~\eqref{mix:law}. Both weighted degree bounds are preserved
+by the substitution. Indeed Witt addition has degree at most $p^i$
+in coordinate $i$ with the given weights on both vectors, and
+multiplication is separately homogeneous of weight $p^i$ in
+each vector. The term $pZD=V(\varphi(ZD))$ involves only lower
+coordinates in slot $i$. Thus the new coordinate there equals
+$Z_i$ plus a polynomial of earlier coordinates.
+This also proves preservation of the order bound $a$ on exponents.
+
+Let $G$ be the nonzero coefficient polynomial of the tuple
+$(a_h,\ldots,a_j)$ in $Q$. No lower tuple can contribute to
+this same tuple under the substitution. For the leading tuple
+the coefficient is $G((Z\circ D)_{<j})$, since each high variable
+enters with coefficient one. Setting the lower coordinates of $Z$
+to zero gives $G(D_{<j})$. Choose $D$ so this is nonzero,
+using infinitude of $K$. Thus $Z^z$ occurs in the transformed
+polynomial.
+
+Any exponent $e$ with $e\le a$ and $w(e)\le w(z)$ must satisfy
+$e\le z$. In fact, a larger exponent would have to agree with
+$z$ at all positions $i\ge j$ and contain some nonzero entry
+below $j$. By dominance, the term $Z^z$ is therefore visible.
+Apply Lemma~\ref{mix:witness} to the transformed polynomial.
+If the witness had $w(e)<w(z)$, it would have $e<z$ and
+$A(e)\ge A(z)$, contrary to dominance. Hence
+$w(z)\le w(e)$, proving~\eqref{mix:price}.
+
+For two highest slots all carries in~\eqref{mix:test} are zero.
+For three highest slots the test holds automatically at the two
+lower positions. At $k=h$ the left hand side reduces to
+$p^{h-1}\lfloor a_{h-2}/p\rfloor$, which is less than $p^h$
+exactly for $a_{h-2}<p^2$.
+\end{proof}
+
+\paragraph{Example.}
+Take $p=3$, $h=4$ and highest exponents $a_4=1$, $a_3=2$,
+$a_2=8$. Here $w(z)=207$ and $A(z)=837$, giving
+$n,m\ge207$ and $n+m\ge1044$. No condition is needed on the
+terms in $Z_1,Z_0$.
+
+\clearpage
+\section{An exact obstruction}
+\begin{proposition}\label{mix:obs}
+Suppose $f<a$, $w(f)\le w(a)$ and $A(f)=A(a)$.
+The polynomial $Z^a-Z^f$ has weighted degree $w(a)$ and admits
+an opposite expression of weight at most $A(a)-1$.
+\end{proposition}
+
+\begin{proof}
+Use $Z=\sum_{i=0}^h p^i(-T)^{i+1}$ in length $h+1$.
+For a vector $U$ substitute $T=[s^{-1}]U$. In position $j$ only
+the summands $i\le j$ matter, and multiplication by $[s^{j+1}]$
+gives the regular vector
+\[
+       \sum_{i=0}^j [s^{j-i}]\, p^i (-U)^{i+1}
+                   \pmod {V^{j+1}}.
+\]
+At $s=0$ its $j$th coordinate is $(-U_0)^{(j+1)p^j}$,
+using $p^j W=V^j(\varphi^j W)$. Thus for any $d$ the opposite
+expression of $Z^d$, multiplied by $s^{A(d)}$ after substitution,
+is regular with constant term $(-U_0)^{A(d)}$. The two constant
+terms here cancel. The coefficient at each power of $s$ is the
+corresponding weight layer evaluated at $U$. Since $K$ is
+infinite, every layer of weight at least $A(a)$ vanishes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mix:main}, sharpness]
+In positions $h,h-1,h-2$ start with $(b,c,r)$, where $b>0$
+and $r\ge p^2$, and use zero lower exponents. Replace the three
+entries by
+\[
+                      (b-1,\; c+2p,\; r-p^2).
+\]
+Weight and $A$ are unchanged. The new exponent is smaller,
+so Proposition~\ref{mix:obs} gives a counterexample to the sum
+bound. This already suffices for arbitrary lower terms. The
+calculation is valid over every field in the theorem.
+\end{proof}
+
+The obstruction extends inside a longer tuple by adding the same
+exponent to both sides. For instance, any two active positions
+separated by one intermediate slot give this obstruction when the
+lower exponent reaches $p^2$. The basic example is
+\[
+                         Z_h Z_{h-2}^{p^2}-Z_{h-1}^{2p}.
+\]
+Its first degree is $2p^h$, and the second is strictly less than
+$2h p^h$. This explains the need for a restriction when pushing
+the two-slot result to more slots.
+
+\clearpage
+\section{Scope and verification}
+\paragraph{A four-slot check.}
+Dominance is a sufficient condition for the degree bound.
+It is strictly stronger than necessary. Here is a small example
+using Lemma~\ref{mix:witness}. For $p=2$, take the leading
+exponent $a=(2,3,0,1)$, now listed from the lowest slot upward.
+We have $w(a)=16$ and $A(a)=46$. At position $3$ the test gives
+$2+8=10$, which exceeds $2^3$.
+
+Nevertheless the full bound holds. If $e\le a$ and $w(e)$ is
+even and less than $16$, there are two cases. For $e_3=0$
+the capacity is at most $F_3(14)=40$. For $e_3=1$ the next
+exponent is zero, so $A(e)\le32+2\cdot6=44$. At weight $16$
+the value $A=46$ is unique under the order bound. For $e_3=1$
+the two constraints force $e=a$. For $e_3=0$ they would require
+$2e_1+8e_2=30$, incompatible with $2e_1+4e_2\le16$ and
+$e_1,e_2\ge0$. The leading term is therefore visible and any
+witness has weight at least $16$. Thus $n,m\ge16$ and
+$n+m\ge62$. The simple carry test and the exact collision
+obstruction leave a genuine classification problem for longer tuples.
+
+\paragraph{Formal endpoints.}
+The namespace \texttt{ABCHeight.InverseWitt.Mixed} contains the
+following statements. The proof uses nine new Lean modules and
+the nine modules of the companion on the degree region for inverse
+Witt units. The example above is a separate arithmetic check.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Content\\
+\midrule
+\texttt{witness} & Projected coefficient and joint degree bounds\\
+\texttt{dominance\_iff\_cuts} & Exact lower-slot capacity criterion\\
+\texttt{cuts\_iff\_carries} & Equivalent finite carry sum\\
+\texttt{prefix\_bound} & Arbitrary lower-coordinate terms\\
+\texttt{pair}, \texttt{three} & Explicit adjacent-slot bounds\\
+\texttt{collision\_witness} & Opposite degree drops by at least one\\
+\texttt{triple\_universal\_iff} & Sharp threshold at three slots\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are local results about weighted polynomial coordinates.
+They give no new global integer $abc$ height estimate by themselves.
+\paragraph{Acknowledgment.}
+The \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L960-L1053}{simultaneous vanishing argument in OpenAI's proof of $abc$} motivated the underlying
+degree problem. AI systems assisted with proofs, formalization,
+calculations and writing. This draft is for review.
+\end{document}

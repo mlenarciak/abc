@@ -8,7 +8,8 @@ import tempfile
 
 directory = Path(__file__).resolve().parent
 december_fourteen = {"inverse-witt-units", "witt-rounding", "inverse-witt-frontier",
-                     "witt-degree-pairs", "scalar-separation", "three-shifts"}
+                     "witt-degree-pairs", "scalar-separation", "three-shifts",
+                     "mixed-witt-degrees"}
 december_thirteen = {"airy-endpoint", "counting-exceptional-abc", "spectral-packing"}
 
 
