@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Scalar separation in inverse Witt coordinates},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} SCALAR SEPARATION IN WITT COORDINATES}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{Scalar separation in inverse Witt coordinates}
+
+\begin{abstract}
+Let two Witt tails satisfy $Z+T+pZT=0$. We ask when
+$Z_0^{t p^h}$ is the difference of polynomials in the two tails
+with prescribed weighted degrees. A sufficient condition from
+the degree problem for inverse units is exact on each range where
+one specified binomial coefficient survives modulo $p$.
+When the coefficient vanishes, a carry can improve both the
+construction and the sum of the degrees. We compute the exact
+saving at an infinite family of endpoints.
+\end{abstract}
+
+\section{The scalar problem}
+
+Work over an infinite field of prime characteristic $p$. Use
+$p$-typical Witt vectors, with coordinates starting at zero.
+Fix $h\ge1$ and $1\le t\le h+1$. Put $P=p^h$ and $D=tP$.
+For $(q,v)$ nonnegative integers we ask for polynomials of weighted
+degrees at most $q,v$ respectively, using only coordinates
+$0,\dots,h$ of the indicated vector, such that
+\begin{equation}\label{sc:split}
+ A(Z)-B(T)=Z_0^D\qquad\text{whenever}\qquad Z+T+pZT=0 .
+\end{equation}
+All operations in the relation on the vectors are Witt operations.
+Coordinate $i$ has weight $p^i$ on either side. Write $j\preceq_p q$
+if $p\nmid\binom qj$, equivalently if every digit of $j$ in base $p$
+is at most the corresponding digit of $q$. Put
+\[
+ F_s(w)=\sum_{d=0}^{s-1}p^d\lfloor w/p^d\rfloor,\qquad
+ J=\max\{j\preceq_p q:F_{h+1}(j)<D\}.
+\]
+Thus $0\le J<P$, since $F_{h+1}(P)=(h+1)P\ge D$.
+
+\begin{theorem}\label{sc:main}
+The inequality $q+v\ge D+J$ suffices for~\eqref{sc:split}.
+For $0\le q<D$ the same inequality is necessary whenever
+\[
+                 p\nmid\binom{t-1}{\lfloor q/P\rfloor}.
+\]
+In particular the criterion is exact at all $q$ when
+$t=c p^a$ with $1\le c<p$ and $a\ge0$.
+\end{theorem}
+
+For $q\ge D$ take the entire power on the first side.
+The inequality is automatic, because $q-J$ is at least
+$\lfloor q/P\rfloor P$. For $t=c p^a$ the bottom $a$ digits
+of $t-1$ are all $p-1$, so every integer up to $t-1$ satisfies
+the required digit test. This includes every $t\le p$.
+
+\clearpage
+\section{Two facts on inverse units}
+
+We use the accompanying nine-page note
+\emph{The degree region for inverse Witt units}, cited below
+by section. Its scalar separation lemma in Sections~6--7 is
+precisely sufficiency in Theorem~\ref{sc:main}, with $s=h$.
+This direction is also \texttt{ABCHeight.WittArc.Spine.span\_of\_pays}
+in the Lean companion. We recall the other input, the coefficient
+calculation of Sections~2--5, including the particular capacity
+bound that will matter here.
+
+Use $[x]$ for a Teichm\"uller lift, $V$ for Verschiebung, and
+$C(W)=(1-V(W))^{-1}$. On an inverse pair one can put
+\[
+                 Z=[x]C(W),\qquad T=-[x]C(W-[x^p]).
+\]
+For a nonzero polynomial $Q(Z)$ in the first $h+1$ entries write
+\[
+           Q([x]C(W))=\sum_{i,e} b_{ie} x^i W^e.
+\]
+We restrict to $Q$ whose weights are divisible by $p$.
+Choose the largest index
+$E=i+\sum_{j=0}^{h-1}p^{j+1}e_j$ and then the largest tuple
+$\alpha=(e_{h-1},\dots,e_1)$ in lexicographic order among ties.
+Call these terms selected and put $T_*=\sum_{j\ge1}p^j e_j$ for
+their common tuple. For $h=1$ the tuple is empty.
+
+\begin{lemma}\label{sc:cap}
+The selected term of least first degree $i$ satisfies
+\[
+                    w=i-pT_*\ge0,\qquad F_{h+1}(w)\ge E .
+\]
+\end{lemma}
+\begin{proof}
+The boundary coefficient calculation in Section~4 of the companion
+uses only the selected index and tuple for this assertion.
+It gives a nonzero coefficient at
+$u^{pT_*}z^{(h+1)w-E}$ in
+\[
+       Q_i\left(\sum_{j=0}^h p^j[z^{h-j}]+[u]Y\right)
+\]
+where $Q_i$ is the part of weight $i$. The displayed sum before
+$[u]Y$ has entries $z^{(h-j)p^j}$. Expanding $Q_i(U+Y)$ before
+substitution shows that some exponent $a$ of $U$ satisfies
+\[
+            \sum p^j a_j=w,\quad
+            \sum (h-j)p^j a_j=(h+1)w-E.
+\]
+The latter sum is $\sum_{d=1}^h\sum_{j<d}p^j a_j$, at least
+$\sum_{d=1}^h(w\bmod p^d)=(h+1)w-F_{h+1}(w)$. This proves the claim.
+\end{proof}
+
+\clearpage
+\section{Necessity by interpolation}
+
+\begin{proof}[Proof of the necessity assertion in Theorem~\ref{sc:main}]
+Assume $q<D$ and suppose for a contradiction that a separation
+exists with $q+v<D+J$. Since $J\le q$, we have $v<D$.
+Put $Q=A-Z_0^D$ and retain only weights divisible by $p$.
+This does not change the identified scalar term.
+After replacing $W$ by $W+[x^p]$ in the chart, every power of $x$
+arising from index $i$ is still congruent to $i$ modulo $p$.
+Hence the translated polynomial still has degree at most $v$ in $x$,
+by~\eqref{sc:split}. The selected index is at least $D$ because
+of the term $-x^D$.
+
+Suppose first that the scalar term is not selected. Then the first
+degrees in the selected part are all at most $q$. Let $i$ be the
+smallest such degree and put $H=(E-i)/p-T_*$. On the selected
+part the translation acts by $W_0\mapsto W_0+x^p$, since all
+higher entries transform triangularly. Its coefficient in the
+translated polynomial, at $W_0=1$, is
+\[
+       x^i\sum_{s} c_s x^{ps}(1+x^p)^{H-s},\qquad
+       c_0\ne0,\quad 0\le s\le H,\quad i+ps\le q.
+\]
+This polynomial is nonzero and has degree at most $v$. Removing
+the common factor $(1+x^p)^{H-\max s}$ gives
+$q+v\ge 2i+pH=E+w$. By Lemma~\ref{sc:cap},
+$F_{h+1}(w)\ge D$, so $w>J$, a contradiction.
+
+Thus $E=D$ and $\alpha=0$. Put
+$I=\min\{j:F_{h+1}(j)\ge D\}$, so $J<I$. By the lemma the least first
+degree is at least $I$. Every other term besides the scalar has $i\le q$. Setting $x=1$ and
+$W_0=Y^p$ after translation, the degree bound $v$ implies
+\[
+   R(Y)\equiv1\pmod{(Y-1)^{D-v}},\qquad
+   R(Y)=\sum_{I\le i\le q}c_i Y^{D-i}.
+\]
+Indeed the translated expression is $R(Y+1)-1$ and each term
+has $Y$-degree at least $D-v$ by homogeneity.
+
+Now $R(Y)/Y^{D-q}$ has degree at most $q-I$. Its Taylor
+coefficient at order $l=q-J>q-I$ at $1$ must vanish.
+Since $l<D-v$, that coefficient is also $\binom{q-D}{l}$.
+Write $q=bP+c$, $0\le c<P$. As $J\preceq_p c$, we have
+$l=bP+c-J$. Comparing coefficients in
+$(1+X)^c(1+X^P)^{b-t}$ gives
+\[
+       \binom{q-D}{l}=(-1)^b\binom{t-1}{b}\binom cJ\ne0
+\]
+in the field. This is the desired contradiction.
+\end{proof}
+
+\clearpage
+\section{The last carry}
+
+\begin{theorem}\label{sc:save}
+Take $t=h+1$ and $q=P$. The minimum $v$ in~\eqref{sc:split} is
+\[
+             \boxed{\quad hP-\mathbf1_{p\mid h}\,P/p .\quad}
+\]
+\end{theorem}
+
+In this case $J=0$ and the tested binomial coefficient is $h$.
+Thus every $h$ divisible by $p$ yields a strict improvement, even
+in the sum of the bounds. For example $p=h=2$ gives $P=4$ and
+$D=12$. With $X=-T$ in the Witt ring one has
+\[
+                   Z_2-(X_2+X_1 X_0^4)=Z_0^{12}.
+\]
+The degree bounds here are $4$ and $6$, and the criterion in
+Theorem~\ref{sc:main} would have required $4$ and $8$.
+
+\begin{proof}
+Set $X=-T$. Negation preserves weighted degrees. We have
+$Z=X+pZX$ and hence
+\[
+                 Z=\sum_{i=0}^h p^i X^{i+1}
+\]
+through position $h$. In particular the top weighted term of
+$Z_j$ in $X$ is $X_0^{(j+1)p^j}$ of weight $(j+1)p^j$.
+Indeed the summands of index larger than $j$ do not enter, those
+of smaller index have degree at most $jp^j$ in that coordinate
+jointly, and the term of index $j$ has all lower entries zero.
+Taking $A=Z_h$ therefore gives $v\le hP$. If $p\nmid h$,
+Theorem~\ref{sc:main} proves optimality.
+
+Suppose $p\mid h$, so $h\ge2$. Write
+\[
+ R=\sum_{i=0}^{h-2}p^i X^{i+1},\qquad
+ S=p^{h-1}X^h,\qquad H=S_{h-1}=X_0^{hP/p}.
+\]
+For any positive integer $a$,
+$(X^a)_1=aX_0^{(a-1)p}X_1$ by multiplication through slot one.
+Thus $S_h=((X^h)_1)^{p^{h-1}}=0$. Further,
+$R_{h-1}$ has leading term
+\[
+    \left((h-1)X_0^{(h-2)p}X_1\right)^{p^{h-2}}
+\]
+of weight $(h-1)P/p$.
+Indeed the last summand of $R$ has this entry, with all earlier
+summands of strictly lower weight at that position. The carries
+that use both kinds of terms have strictly smaller weight as well.
+
+\clearpage
+The entry at $h$ of $Z$ is exactly
+\[
+   Z_h=X_0^{(h+1)P}+R_h-
+          \sum_{j=1}^{p-1}\frac1p\binom pj H^{p-j}R_{h-1}^{\,j}.
+\]
+Here the binomial quotient is integral before reduction. The formula
+is the addition carry in length two applied starting at position
+$h-1$, since $S$ vanishes below that position. Equivalently,
+decompose $R$ as the Witt sum of its earlier entries and its last
+two entries, and combine only the latter with $S$.
+
+The term of highest weight after the scalar is the leading term
+of $-H^{p-1}R_{h-1}$. Its weight is $hP-P/p$ and it contains $X_1$.
+Indeed the remaining summands of the carry have weights at most
+$hP-jP/p$, and $R_h$ has weight at most $(h-1)P$.
+This gives the upper bound.
+
+For the converse, a polynomial $A$ of weight at most $P$ involves
+$Z_h$ only as a linear term with constant coefficient. This
+coefficient must equal one if $v<D$, as every monomial involving
+only earlier slots has weight at most $hP$ on the opposite side.
+The monomial $Z_{h-1}^p$ is the only one of these that can
+produce weight $hP$, and its contribution there is pure in $X_0$.
+So its coefficient must vanish for $v<hP$.
+
+For any other monomial in earlier slots let $a$ be its exponent
+at $Z_{h-1}$, so $a\le p-1$. Its opposite weight is at most
+\[
+              h aP/p+(h-1)(P-aP/p)
+                   =(h-1)P+aP/p\le hP-P/p.
+\]
+At equality the leading term in $X$ is pure in $X_0$, because
+each individual highest term is pure. Thus these monomials cannot
+cancel the identified term containing $X_1$. This proves optimality.
+\end{proof}
+
+\paragraph{Finite checks and scope.}
+The accompanying elimination uses integral ghost operations and
+reduction modulo primes. It checks $303$ minima across $4\,095$
+columns, including $263$ cases covered by the nonvanishing
+binomial test. The other $40$ tested cases all give a strict
+saving. Theorem~\ref{sc:save} handles one family of these.
+No converse at all vanishing binomial coefficients is asserted.
+Lean 4.34.1 verifies Theorem~\ref{sc:main} through
+\texttt{span\_iff} and \texttt{span\_iff\_of\_power} in
+\texttt{ABCHeight.WittArc.Scalar}. It clears the negative power
+in the Taylor test with a large Frobenius power.
+Theorem~\ref{sc:save} is a separate mathematical argument awaiting
+review. AI systems assisted with proofs, code and writing.
+
+\end{document}

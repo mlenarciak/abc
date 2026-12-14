@@ -1,0 +1,5 @@
+PASS 260167 individual Witt vectors
+p 2 cap 20 columns 1841 minima 45
+p 3 cap 27 columns 2101 minima 30
+p 5 cap 37 columns 2421 minima 13
+PASS 88 degree minima, each tested with both arbitrary and pure top support

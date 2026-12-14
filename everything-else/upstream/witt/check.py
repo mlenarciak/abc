@@ -78,7 +78,8 @@ def audit(report: str, work: Path, entry: str = ENTRY) -> None:
     requested = re.findall(r"^#print axioms (\S+)$",
                            (work / (entry + ".lean")).read_text(), re.MULTILINE)
     found = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", report, re.MULTILINE)
-    if len(requested) != 16 or [name for name, _ in found] != requested:
+    expected = {"AuditWitt": 16, "AuditRounding": 16, "AuditScalar": 64}
+    if len(requested) != expected[entry] or [name for name, _ in found] != requested:
         raise RuntimeError(f"Axiom report mismatch\n{report}")
     for name, line in found:
         if set(line.split(", ")) - STANDARD:

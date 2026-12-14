@@ -1,0 +1,8 @@
+p 2 h 8 U 23 checks [1, 2, 4, 0, 8, 0, 0]
+p 2 h 9 U 39 checks [1, 2, 4, 0, 0, -8, 0, 0]
+p 5 h 4 U 34 checks [1, 5, 15]
+p 7 h 5 U 524 checks [1, 7, 49, 245]
+p 13 h 4 U 565 checks [1, 13, -91]
+PASS 800 guards, 218 pass, 582 fail
+PASS 3947 direct greedy maxima and associated window checks
+PASS 151825 scalar calls including 9773 recursive products

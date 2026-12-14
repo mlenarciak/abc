@@ -1,0 +1,9 @@
+p 2 h 1..16 passed
+p 3 h 1..16 passed
+p 5 h 1..16 passed
+p 7 h 1..16 passed
+p 11 h 1..16 passed
+p 13 h 1..16 passed
+p 17 h 1..16 passed
+p 19 h 1..16 passed
+PASS 8525 Witt vectors 422734 interpolated coordinates

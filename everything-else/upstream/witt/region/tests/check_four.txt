@@ -1,0 +1,7 @@
+p normalized_cap columns tested_minima
+2 23 1378 132
+3 25 1215 100
+5 28 1085 70
+7 28 845 46
+11 33 950 36
+PASS 384 minima, each with both unrestricted and pure top support

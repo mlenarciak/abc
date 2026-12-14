@@ -1,0 +1,20 @@
+PASS binomial comparisons 24603
+endpoint 2 1 q 2 v 2 grid 2
+case 2 1 through 1 columns 3 targets 3 certified 3 improved 0
+endpoint 2 2 q 4 v 6 grid 8
+case 2 2 through 5 columns 34 targets 12 certified 10 improved 2
+endpoint 2 3 q 8 v 24 grid 24
+case 2 3 through 15 columns 730 targets 40 certified 36 improved 4
+endpoint 3 1 q 3 v 3 grid 3
+case 3 1 through 1 columns 3 targets 3 certified 3 improved 0
+endpoint 3 2 q 9 v 18 grid 18
+case 3 2 through 8 columns 72 targets 18 certified 18 improved 0
+endpoint 5 2 q 25 v 50 grid 50
+case 5 2 through 14 columns 190 targets 30 certified 30 improved 0
+endpoint 7 2 q 49 v 98 grid 98
+case 7 2 through 20 columns 364 targets 42 certified 42 improved 0
+endpoint 3 3 q 27 v 72 grid 81
+case 3 3 through 24 columns 1449 targets 77 certified 61 improved 16
+endpoint 2 4 q 16 v 56 grid 64
+case 2 4 through 17 columns 1250 targets 78 certified 60 improved 18
+PASS columns targets certified improved 4095 303 263 40
