@@ -16,5 +16,11 @@
   "InverseWittMixedSharp": "cc6aabb5e84c8a74d90e77f992ba6860f632bc67da18f97b991b2b2b13476b62",
   "InverseWittReversal": "a73cba84cf8c3845f7c163875440e2becfe259e24ca5b75e3efc50db8943b601",
   "InverseWittScalar": "43c1407445d1cbd609577de6ee34be0c30e92589bc3e72d5874eb966a12a04f9",
-  "InverseWittTranslation": "648bf6aa4d4a760a92f0dbcaf90b63be06e3476ab9a2519f1c4d4898d51560bc"
+  "InverseWittTranslation": "648bf6aa4d4a760a92f0dbcaf90b63be06e3476ab9a2519f1c4d4898d51560bc",
+  "WittFineB": "8f5af4f64bc2d58b3800af740e48bcc97915eae5b1793af419c98c789404ccec",
+  "WittFineChart": "5a1a15c0ed751510b398ff05dcfadabfe247028a4bfabbaf525ea2166e5874b1",
+  "WittFineFour": "5afed581e7291ef4a13d0332a55878114435496d9a597b668959066ec5f402d4",
+  "WittFineOpposite": "ba2efc2959e0856cf77ca2cf71681c203d7761d5e7cd4f9de92234dd5638f4e2",
+  "WittFineSharp": "233ac67bfa420e6f2ccdcf76ffdb87cbfcdbdb1e5e4d99bcc4bdd754902de812",
+  "WittFineWitness": "5add87a385b0dbf053a4d0e8dbe604556e14ba9baf14629c7eb5864d51a03525"
 }

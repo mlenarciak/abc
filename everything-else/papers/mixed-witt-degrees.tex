@@ -61,9 +61,10 @@ second expression in the coordinates of its inverse. We give
 simultaneous lower bounds for the two weighted degrees in terms of
 several entries of the leading monomial. The two highest entries
 always contribute their full bounds. For the third entry the
-exact uniform threshold is $p^2$. Longer tuples satisfy a
-sufficient test computed by carrying lower digits. The proofs
-work in characteristic two and are formalized in Lean~4.
+exact uniform threshold is $p^2$. A second residue yields a complete
+classification at length four. Longer tuples admit a sufficient
+carry test. The proofs include characteristic two and are formalized
+in Lean~4.
 \end{abstract}
 
 \section{The leading tuple}
@@ -100,8 +101,8 @@ This holds unconditionally for the top two slots. For the top
 three slots, if $a_h>0$, the bound holds for every pair with the
 prescribed three exponents exactly when $a_{h-2}<p^2$.
 \end{theorem}
-The test for longer tuples is sufficient. Its failure alone need
-not imply failure of~\eqref{mix:price}.
+At length four, Theorem~\ref{fine:four} gives an exact two-inequality
+test even when~\eqref{mix:test} fails.
 
 \clearpage
 \section{A witness from the two charts}
@@ -359,32 +360,178 @@ $2h p^h$. This explains the need for a restriction when pushing
 the two-slot result to more slots.
 
 \clearpage
+\section{A second residue at every length}
+The witness in Lemma~\ref{mix:witness} can be chosen in a more
+restrictive congruence class. This second restriction controls
+weights close to the extremal level.
+
+\begin{theorem}\label{fine:claim}
+In Lemma~\ref{mix:witness} we may require, in addition,
+\[
+                         A(e)\equiv A(z)\pmod{p^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Recall $B(W)=(1-V(W))^{-1}$. Its first two entries are
+$1,W_0$. Every entry in position $j\ge2$ belongs to
+$K[W_0^p,W_1,W_2,\dots]$. Indeed if $U^\flat$ denotes the
+vector obtained by deleting the zeroth entry, then
+\[
+ B(W)=1+V(W\varphi(B(W))),\qquad
+ \varphi(B(W))=B(\varphi W).
+\]
+Since $W=[W_0]+V(W^\flat)$, the vector inside the first
+Verschiebung is
+\[
+ W B(\varphi W)=[W_0]+
+ V\bigl(W^\flat + B(\varphi W)^\flat\,\varphi W\bigr).
+\]
+In each splitting the zeroth entry and the shifted tail have
+disjoint coordinates. This proves the assertion.
+
+Consider the terms $x^i W^d$ in $Q([x]B(W))$ arising from $Z^g$.
+We have $i=w(g)$ and $d_0\equiv g_1\bmod p$. Hence
+\begin{equation}\label{fine:grade}
+         i+p w(d)\equiv w(g)+p g_1\equiv A(g)\pmod{p^2}.
+\end{equation}
+Retain in $Q$ just the terms with $A(g)\equiv A(z)\bmod p^2$.
+This keeps $z$ visible. By~\eqref{fine:grade} it selects exactly
+the corresponding index class in the chart.
+
+The opposite degree cap is preserved. To see this, replace
+$(x,W)$ by $(sx,[s^p]W)$ in $F(x,W+[x^p])$. For each fixed $s$
+and $W$ the degree in $x$ is at most $m$. The operation replaces
+$W+[x^p]$ by $[s^p](W+[x^p])$, so every chart term acquires the factor
+$s^{i+p w(d)}$. Interpolation in $s$ over the infinite field
+keeps the same cap on each coefficient, hence on the selected sum.
+The proof of Lemma~\ref{mix:witness} uses the opposite expression
+only for this cap. Applying it to the retained terms gives $A(e)=D$
+in the required class.
+\end{proof}
+
+\clearpage
+\section{Four slots}
+Use the entire tuple $a=(r,s,c,b)$ in increasing slot order, and
+let $h=3$. Put
+\[
+      x_0=\lfloor r/p^2\rfloor,\qquad
+      J=r+2ps+3p^2 x_0.
+\]
+Call an exponent $f<a$ with $w(f)\le w(a)$ and $A(f)=A(a)$
+a \emph{collision}. This definition allows a strict inequality
+in weight.
+
+\begin{theorem}\label{fine:four}
+The following are equivalent over every infinite field of
+characteristic $p$.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The bounds~\eqref{mix:price} with $z=a$ hold for every pair
+of opposite polynomials with leading exponent $a$.
+\item There is no collision.
+\item The exponents satisfy
+\[
+         \boxed{\quad c=0\ \text{or}\ r<p^2,\qquad
+                      b=0\ \text{or}\ J<2p^3.\quad}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{mix:obs} gives (i) $\Rightarrow$ (ii).
+We first prove (iii) $\Rightarrow$ (i). Suppose $e<a$,
+$w(e)\le w(a)$ and
+\[
+                       A(e)=A(a)+p^2 t,\qquad t\ge0.
+\]
+Subtract the equality for $A$ from twice the inequality for $w$.
+Since $2w(e)-A(e)=e_0-p^2 e_2-2p^3 e_3$, this gives
+\[
+        e_0+p^2(c+2pb+t)\le r+p^2(e_2+2pe_3).
+\]
+Discarding $e_0$ and dividing down by $p^2$ yields
+\begin{equation}\label{fine:round}
+                  c+2pb+t\le x_0+e_2+2pe_3 .
+\end{equation}
+Combining three times~\eqref{fine:round} with the equality for $A$
+gives
+\[
+         e_0+2pe_1+2p^3(b-e_3)+2p^2t\le J.
+\]
+Thus $e_3<b$ is impossible. With $e_3=b$, a drop in $e_2$
+would force $c>0$ and $r\ge p^2$. If both upper entries agree,
+then $e_1\le s$. Combining the weight and $A$ inequalities
+forces $e_1=s$ and $e_0=r$. This contradicts $e<a$ in every case.
+
+Consequently $a$ is visible. Theorem~\ref{fine:claim} supplies
+a witness whose weight must be at least $w(a)$ by the preceding
+exclusion. This gives (i).
+
+\clearpage
+\noindent\textbf{The reverse construction.}
+We prove (ii) $\Rightarrow$ (iii) by constructing collisions.
+If $c>0$ and $r\ge p^2$, the three-slot construction in
+positions $0,1,2$ keeps $b$ fixed and suffices.
+Suppose $b>0$ and $J\ge 2p^3$. Put
+\[
+           x=\min(x_0,p),\qquad
+           \delta=\max(0,p^2-s-2px).
+\]
+When $\delta>0$ we have $x=x_0$ and $J\ge 2p^3$ gives
+$r\ge p^2 x+2p\delta$. This last inequality also holds for
+$\delta=0$ by definition of $x$. The exponent
+\begin{equation}\label{fine:example}
+ f=\bigl(r-p^2x-2p\delta,\;
+         s+2px+\delta-p^2,\;
+         c+2p-x,\;
+         b-1\bigr)
+\end{equation}
+is therefore nonnegative in every position and is smaller than
+$a$. Direct addition gives $w(f)=w(a)-p\delta$ and $A(f)=A(a)$.
+This establishes the claimed equivalence.
+\end{proof}
+
+\paragraph{Three boundary examples.}
+At $p=2$, the tuple $a=(2,3,0,1)$ has $w(a)=16$,
+$A(a)=46$. The carry test fails at the last slot since $2+8>8$.
+Nevertheless $J=14<16$, so the theorem gives $n,m\ge16$ and
+$n+m\ge62$.
+
+At $p=3$, the tuple $a=(6,8,0,1)$ has $J=54=2p^3$.
+Formula~\eqref{fine:example} gives $f=(0,0,6,0)$, so
+\[
+                   Q=Z_0^6Z_1^8Z_3-Z_2^6
+\]
+is a counterexample. Its terms have weights $57$ and $54$,
+yet both have $A=162$. An equal-weight collision would be
+impossible here. Indeed the only possible first decrease is in
+the last position or one of the first two. The latter case is
+excluded by the weight and $A$ constraints. In the former,
+\eqref{fine:round} forces $e_2\ge6$ and the equality for $A$
+forces $e_2=6$, $e_1=e_0=0$.
+
+At $p=7$, take $a=(35,46,0,1)$, so $w(a)=700$ and
+$A(a)=2051$. The exponent $e=(0,0,14,0)$ satisfies the earlier
+witness restrictions with $w(e)=686$, $A(e)=2058$ and
+$w(e)+A(e)=2744<2751$. The second residue excludes it since
+$2058-2051=7$. The exact test gives $J=679<686$, proving the
+full lower bound.
+
+\clearpage
 \section{Scope and verification}
-\paragraph{A four-slot check.}
-Dominance is a sufficient condition for the degree bound.
-It is strictly stronger than necessary. Here is a small example
-using Lemma~\ref{mix:witness}. For $p=2$, take the leading
-exponent $a=(2,3,0,1)$, now listed from the lowest slot upward.
-We have $w(a)=16$ and $A(a)=46$. At position $3$ the test gives
-$2+8=10$, which exceeds $2^3$.
+The four-slot equivalence is stated for positions $0,1,2,3$.
+The theorem for three adjacent top slots and the carry test
+for an arbitrary number of positions do allow additional lower
+coordinates. For longer full tuples the exact relation between
+the degree bound and the absence of collisions remains open here.
 
-Nevertheless the full bound holds. If $e\le a$ and $w(e)$ is
-even and less than $16$, there are two cases. For $e_3=0$
-the capacity is at most $F_3(14)=40$. For $e_3=1$ the next
-exponent is zero, so $A(e)\le32+2\cdot6=44$. At weight $16$
-the value $A=46$ is unique under the order bound. For $e_3=1$
-the two constraints force $e=a$. For $e_3=0$ they would require
-$2e_1+8e_2=30$, incompatible with $2e_1+4e_2\le16$ and
-$e_1,e_2\ge0$. The leading term is therefore visible and any
-witness has weight at least $16$. Thus $n,m\ge16$ and
-$n+m\ge62$. The simple carry test and the exact collision
-obstruction leave a genuine classification problem for longer tuples.
-
-\paragraph{Formal endpoints.}
-The namespace \texttt{ABCHeight.InverseWitt.Mixed} contains the
-following statements. The proof uses nine new Lean modules and
-the nine modules of the companion on the degree region for inverse
-Witt units. The example above is a separate arithmetic check.
+The first group of formal statements lies in
+\texttt{ABCHeight.InverseWitt.Mixed}. The second residue and
+the four-slot classification are in its \texttt{Fine} namespace.
+The verification uses the nine modules for
+the degree region for inverse Witt units, nine for the mixed
+bound and six for the second residue and its application.
+The calculations use ordinary Witt coordinates throughout.
 
 \begin{center}
 \begin{tabular}{@{}ll@{}}
@@ -398,6 +545,15 @@ Statement & Content\\
 \texttt{pair}, \texttt{three} & Explicit adjacent-slot bounds\\
 \texttt{collision\_witness} & Opposite degree drops by at least one\\
 \texttt{triple\_universal\_iff} & Sharp threshold at three slots\\
+\midrule
+\texttt{Fine.tone\_B} & Divisibility in the chart coordinates\\
+\texttt{Fine.chart\_selectA} & Exact projection of degree residues\\
+\texttt{Fine.opposite\_select} & Degree bound after projection\\
+\texttt{Fine.witness\_mod\_sq} & Second residue at arbitrary length\\
+\texttt{Fine.Test4.strict} & Rounded inequality and exclusion\\
+\texttt{Fine.fails\_collide} & Explicit two-term counterexamples\\
+\texttt{Fine.four\_iff} & Exact inequalities in four slots\\
+\texttt{Fine.four\_no\_collision} & Equivalent absence of collisions\\
 \bottomrule
 \end{tabular}
 \end{center}

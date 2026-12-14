@@ -1,0 +1,8 @@
+test      p   cap   instances  collisions  extra positive
+collisions 2    48        6321        4726              45
+collisions 3    99       11325        7210              60
+collisions 5   300       51619       30965             124
+collisions 7   740      258420      169923             372
+ranks      2    28        7981         545              62
+ranks      3    57       29372         709              90
+PASS [327685, 212824, 601] [37353, 1254, 152]

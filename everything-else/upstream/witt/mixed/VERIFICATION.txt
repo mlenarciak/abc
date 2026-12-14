@@ -1,4 +1,4 @@
-Verified the sources of 18 modules, SHA-256 21fffd2c2cb53496ac3d68cb24695ce3dc944cd55a60dc482a28f9f474f2de38
+Verified the sources of 24 modules, SHA-256 bc2862a5d7f00e88d31435cae579a8b7a0010b27d754bc953762a79681832958
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 'ABCHeight.InverseWitt.Leading.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,6 +25,16 @@ Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 'ABCHeight.InverseWitt.Mixed.collision_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ABCHeight.InverseWitt.Mixed.not_universal_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ABCHeight.InverseWitt.Mixed.triple_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Compiled 18 modules with warnings as errors
-leanchecker replayed 18 modules against their imports
-leanchecker --fresh replayed InverseWittMixedSharp and its imports
+'ABCHeight.InverseWitt.Mixed.Fine.extra_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.tone_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.chart_selectA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.opposite_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.witness_mod_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.Test4.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.Test4.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.fails_collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.InverseWitt.Mixed.Fine.four_no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiled 24 modules with warnings as errors
+leanchecker replayed 24 modules against their imports
+leanchecker --fresh replayed WittFineSharp and its imports

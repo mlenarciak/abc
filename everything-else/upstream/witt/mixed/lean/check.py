@@ -1,4 +1,4 @@
-"""Verify the mixed bounds for inverse Witt coordinates with a clean temporary build."""
+"""Verify the second residue and the four-slot theorem with a clean temporary build."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 LEAN = "5045d0056413266e57c625dcd7c365b10e377c52"
 MATHLIB = "d13f23b723b8a846827a245b89c10fc7d3f11612"
-MANIFEST = "21fffd2c2cb53496ac3d68cb24695ce3dc944cd55a60dc482a28f9f474f2de38"
-ENTRY = "InverseWittMixedSharp"
+MANIFEST = "bc2862a5d7f00e88d31435cae579a8b7a0010b27d754bc953762a79681832958"
+ENTRY = "WittFineSharp"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -50,12 +50,12 @@ def libraries(root: Path) -> list[Path]:
 def sources(work: Path) -> list[str]:
     table = json.loads((HERE / "sources.json").read_text())
     digest = hashlib.sha256(json.dumps(table, sort_keys=True).encode()).hexdigest()
-    if len(table) != 18 or digest != MANIFEST:
+    if len(table) != 24 or digest != MANIFEST:
         raise RuntimeError("Source manifest mismatch")
     graph = {}
     for module, expected in table.items():
         name = module + ".lean"
-        base = HERE if module.startswith("InverseWittMixed") else HERE.parents[1] / "frontier/lean"
+        base = HERE if module.startswith(("InverseWittMixed", "WittFine")) else HERE.parents[1] / "frontier/lean"
         data = (base / name).read_bytes()
         if hashlib.sha256(data).hexdigest() != expected:
             raise RuntimeError(f"Source mismatch in {name}")
@@ -70,7 +70,7 @@ def sources(work: Path) -> list[str]:
         if module in closure:
             closure.update(graph[module])
     if closure != set(table):
-        raise RuntimeError("The manifest must be the transitive closure of InverseWittMixedSharp")
+        raise RuntimeError("The manifest must be the transitive closure of WittFineSharp")
     print(f"Verified the sources of {len(table)} modules, SHA-256 {digest}", flush=True)
     return list(TopologicalSorter(graph).static_order())
 
@@ -79,7 +79,7 @@ def audit(report: str, work: Path, entry: str = ENTRY) -> None:
     requested = re.findall(r"^#print axioms (\S+)$",
                            (work / (entry + ".lean")).read_text(), re.MULTILINE)
     found = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", report, re.MULTILINE)
-    if len(requested) != (11 if entry == ENTRY else 13) or [name for name, _ in found] != requested:
+    if len(requested) != {ENTRY:10, "InverseWittMixedSharp":11, "InverseWittFrontier":13}[entry] or [name for name, _ in found] != requested:
         raise RuntimeError(f"Axiom report mismatch\n{report}")
     for name, line in found:
         if set(line.split(", ")) - STANDARD:
@@ -107,7 +107,7 @@ def check(work: Path, modules: list[str], mathlib: Path, fresh: bool,
     for name in modules:
         out = run("lean", "-j1", "-DwarningAsError=true", "-DautoImplicit=false",
                   "-o", name + ".olean", name + ".lean")
-        if name in {ENTRY, entry, "InverseWittFrontier"}:
+        if name in {ENTRY, entry, "InverseWittFrontier", "InverseWittMixedSharp"}:
             audit(out, work, name)
         elif out.strip():
             raise RuntimeError(f"Unexpected output in {name}\n{out}")
