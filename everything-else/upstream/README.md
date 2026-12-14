@@ -24,7 +24,7 @@ For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), cho
 
 Use [`--rigidity`](rigidity/README.md) for the exact integer orbit size and [`--packing`](packing/README.md) for a separate construction of large abc ratios. The packing proof uses the prime number theorem from a pinned compatibility patch. Its arithmetic constant is 6.78891681. [Three later papers](../proofs/00z-large-abc-ratios.md) give written proofs with stronger estimates.
 
-The [degree region for inverse Witt units](witt/frontier/README.md) has a standalone proof in nine modules. The [mixed degree theorem](witt/mixed/README.md) classifies all leading tuples through four slots, with longer lists in characteristics two and three. A [longer derivation](witt/region/README.md) includes scalar separation. [Three shifts](witt/length/README.md) gives a necessary exponential length for the auxiliary polynomial. Earlier notes establish the [sharp sum bound](witt/README.md) and [rounding cutoff](witt/rounding/README.md).
+The [degree region for inverse Witt units](witt/frontier/README.md) has a standalone proof in nine modules. The [mixed degree theorem](witt/mixed/README.md) classifies all leading tuples through four slots, with longer lists in characteristics two and three. A [longer derivation](witt/region/README.md) includes scalar separation. [Three shifts](witt/length/README.md) gives a necessary exponential length for the auxiliary polynomial. [Amplitude descent](witt/descent/README.md) improves the two length estimates. Earlier notes establish the [sharp sum bound](witt/README.md) and [rounding cutoff](witt/rounding/README.md).
 
 ## Reproduction on Linux
 

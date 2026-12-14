@@ -1,0 +1,10 @@
+PASS prescribed  v=  2  p>= 79  N=108  t=107  B_t<=75.835  2A=57232/3125  offset=-.464
+PASS prescribed  v=  2  p>=101  N=108  t=107  B_t<=75.787  2A=57232/3125  offset=-.461
+PASS counting    v=1/2  p>= 43  N= 60  t= 59  B_t<=18.927  2A=149343/25000  offset=-.083
+PASS counting    v=1/2  p>=101  N= 60  t= 59  B_t<=18.844  2A=149343/25000  offset=-.069
+PASS squares     v=  2  p>=  3  N=  4  t=  7  B_t<=37.796  2A=1487261/50000  offset=-.256
+PASS squares     v=1/2  p>=  3  N=  4  t=  7  B_t<=9.945  2A=441531/50000  offset=-.112
+PASS quartics    v=  2  p>=  3  N=  7  t= 13  B_t<=48.204  2A=1194561/50000  offset=-.415
+PASS quartics    v=1/2  p>=  3  N=  7  t= 13  B_t<=13.189  2A=366033/50000  offset=-.199
+PASS cubics      v=  2  p>=  7  N=  7  t= 13  B_t<=42.572  2A=1186633/50000  offset=-.192
+PASS cubics      v=1/2  p>=  7  N=  7  t= 13  B_t<=11.548  2A=362069/50000  offset=.007

@@ -1,0 +1,8 @@
+char 3 scaled sums                      18
+digit index >= p scaled sums            54
+improved input order                    4852
+nontrivial order at 1                   72
+scaled component sums                   2928
+separated groups                        9497
+signed power pairs                      2235
+PASS

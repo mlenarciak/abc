@@ -20,7 +20,7 @@ The [exact rounding theorem](rounding/README.md) characterizes how many base-$p$
 
 The [full classification](frontier/README.md) gives a digit test for every pair of degree bounds, with a direct proof in nine Lean modules. The [extended proof](region/README.md) includes separate results on scalar powers. The [mixed degree theorem](mixed/README.md) gives an exact test through four slots for every prime, through five for $p=3$ and through six for $p=2$.
 
-[Three shifts and exponential Witt length](length/README.md) studies the local vanishing requirements for the auxiliary polynomial in the integer $abc$ proof.
+[Three shifts and exponential Witt length](length/README.md) studies the local vanishing requirements for the auxiliary polynomial in the integer $abc$ proof. [Amplitude descent](descent/README.md) gives stronger estimates, including a proof of the polynomial bounds in Lean.
 
 ## Verify
 

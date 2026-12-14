@@ -1,0 +1,15 @@
+Hankel                           126
+Hankel times invariant           126
+degree >= p                      50
+different transverse degrees     18
+extracted steps                  1932
+finite proposition checks        2016
+invariant powers                 72
+mixed transverse witness         18
+noncap checks                    9016
+polynomials                      504
+positive diagonal order          228
+positive transverse degree       468
+r >= p                           322
+random                           162
+PASS

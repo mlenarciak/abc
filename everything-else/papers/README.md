@@ -122,6 +122,7 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | W3b | [Scalar separation in inverse Witt coordinates](scalar-separation.pdf) | [TeX](scalar-separation.tex) | [Scope of the Lean proof](../upstream/witt/region/README.md#scalar-separation) |
 | W4 | [Three shifts and exponential Witt length](three-shifts.pdf) | [TeX](three-shifts.tex) | [Proof and scope](../upstream/witt/length/README.md) |
 | W5 | [Mixed degree bounds for inverse Witt units](mixed-witt-degrees.pdf) | [TeX](mixed-witt-degrees.tex) | [Lean and checks](../upstream/witt/mixed/README.md) |
+| W6 | [Amplitude descent and exponential Witt length](amplitude-descent.pdf) | [TeX](amplitude-descent.tex) | [Proof and scope](../upstream/witt/descent/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |

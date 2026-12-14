@@ -1,0 +1,965 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Amplitude descent and exponential Witt length},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} AMPLITUDE DESCENT AND WITT LENGTH}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\setlength{\emergencystretch}{1em}
+\heading{Amplitude descent and exponential Witt length}
+\begin{abstract}
+We derive a lower bound for the length of Witt vectors in two
+local vanishing specifications used in work on the \(abc\)
+conjecture. Extracting a highest amplitude and a lowest node
+coefficient removes two variables at each step. A common factor
+on the diagonal reduces the degree bounds at every subsequent step.
+The argument uses consecutive tangent directions and works when
+the length exceeds the characteristic.
+\end{abstract}
+
+\section{The local problem}
+
+Let \(p\) be prime and \(s\ge2\). Over a field of characteristic \(p\)
+let \(f\ne0\) be a polynomial of weighted degree at most \(D>0\) in
+the slots of two length-\(s\) \(p\)-typical Witt vectors \(X_1,X_2\),
+with weight \(p^i\) on slot \(i\) starting at zero. Use the three
+coordinate systems
+\[
+  (X,Y)=(X_1,X_2),\quad (X_2,X_1),\quad (X_1+X_2,X_2).
+\]
+In each system let \(\nu\) be the least \(X\)-weight and \(v_e\)
+the order in \(G_0\) after substituting \(X=G^e\). Bars are
+arithmetic means over the three systems. Assume \(0<\eps<1/100\).
+
+\begin{theorem}\label{ds:main}
+For either row of Table~\ref{ds:parameters} assume \(p\ge p_0\),
+\[
+  2\bar\nu\ge(1-v\eps)D,\qquad
+  2\bar v_e\ge(e-1-ge\eps)D\quad(2\le e\le e_{\max}).
+\]
+Then \(\log(s-1)\ge1/(2A\eps)+\kappa\). For \(p\ge101\)
+one may replace \(\kappa\) by \(\kappa'\).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Specification& \(v\)&\(g\)&\(e_{\max}\)&\(p_0\)&\(2A\)&\(\kappa\)&\(\kappa'\)\\
+\midrule
+Prescribed point & 2&4&37&79&18.31424&\(-.464\)&\(-.461\)\\
+Counting conditions & \(1/2\)&2&21&43&5.97372&\(-.083\)&\(-.069\)\\
+\bottomrule
+\end{tabular}
+\caption{Necessary length bounds. All finite decimals in the note are exact.}
+\label{ds:parameters}
+\end{table}
+
+The input inequalities follow respectively from the conditions in
+OpenAI's
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L981-L1012}{prescribed-point proposition}
+and its
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1039-L1053}{counting lemma}
+when imposed together in these systems. In the first case take the
+constant term in the increment and set the extra factor to one.
+The theorem bounds the length required for these local specifications.
+It gives no independent height estimate for integer triples.
+
+\section{Removing two variables at a time}\label{ds:descent}
+
+Work over any field. Put \(v_r(z)=(z,\ldots,z^r)\), where \(r\ge1\).
+Let \(P(B,Y_1,\ldots,Y_r)\ne0\) be homogeneous of weight \(L\) for
+\(\wt B=1,\ \wt Y_j=j\). Denote its degree in \(Y\) by \(M\).
+We require the extra divisibility
+\begin{equation}\label{ds:strong}
+  B^{2(M-b)}\mid P^{[b]}\qquad(0\le b\le M),
+\end{equation}
+where the superscript selects ordinary \(Y\)-degree \(b\).
+Assume also that the slot \(Y_1\) is unused.
+For \(N\ge4\) use distinct scalars \(c_0=0,c_1,\ldots,c_{N-1}\)
+with bounds
+\begin{equation}\label{ds:charge}
+ \deg_B\big(P(B,Y+c_l v_r(B))\big)^{[b]}\le D_l-2(M-b),\qquad
+              D_0\le D_1\le\cdots\le D_{N-1}.
+\end{equation}
+These \(D_l\) index the ordered list, starting with the origin.
+They need not be integers.
+
+Set \(f_0=1/N\). On \([f_0,\infty)\) take the continuous polygonal
+function \(Z\) interpolating
+\[
+  Z(1/j)=\frac1j\sum_{l=0}^{j-1}D_l\quad (4\le j\le N),
+  \qquad Z(p')=0\quad(p'\ge1).
+\]
+Use straight lines between successive nodes, including from \(1/4\)
+to \(1\), and set \(w(p')=\min(1,4(1-p')_+/3)\).
+For \(f_0\le p'\le1/4\), \(Z(p')\) is the cost of assigning mass
+\(p'\) to successive labels until the remaining mass is at most
+\(p'\), then assigning that remainder to the next label.
+
+\begin{proposition}\label{ds:iter}
+Let \(r\ge2,\ a=\lfloor r/2\rfloor\). For any \(0\le h<r\)
+with \(2+h\ge f_0(r+2)\), set
+\(p_i=\min(1,(2i+h)/(r+2))\) for \(1\le i\le a\). Then
+\begin{equation}\label{ds:mainfinite}
+ L\le hM+\sum_{i=1}^{a}Z(p_i)
+       +D_0\max\left(1,r-h-\sum_{i=2}^{a} w(p_i)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Begin with \(P_1=P\). At step \(i\), \(P_i\) uses only
+\(B\) and slots \(k=2i,\ldots,r\). Write \(M_i=\deg_Y P_i\).
+Take the highest nonzero coefficient in \(\lambda\),
+\[
+ H_i(B,z,X)=[\lambda^{\mu_i}]P_i(B,X+\lambda v_r(z)).
+\]
+Set
+\[
+ n_i=\ord_{z=B}H_i,\quad b_i=\ord_{z=0}H_i,\qquad
+ P_{i+1}(B,X)=[z^{b_i}]\frac{H_i(B,z,X)}{(z-B)^{n_i}}.
+\]
+The factors \(z\) and \(z-B\) are coprime, so the indicated
+coefficient is nonzero. Its weight is that of \(P_i\) minus \(n_i+b_i\).
+
+\paragraph{Tangent invariance and propagation.}
+The polynomial \(H_i\) is invariant under translation of \(X\)
+by any scalar multiple of \(v_r(z)\) or \(v'_r(z)\).
+For the first vector shift \(\lambda\) by a constant.
+For the second replace \(z\) by \(z+t/\lambda\) and compare
+coefficients of \(\lambda^{\mu_i}\) in Laurent polynomials.
+In the expansion by amplitude coefficients the top term is unchanged.
+In the original argument the new vector is
+\(\lambda v_r(z)+t v'_r(z)+O(\lambda^{-1})\).
+Terms of negative degree in the increment cannot contribute to the
+highest coefficient. Both statements are polynomial identities in
+the translation parameter, also over finite fields.
+
+The quotient by \((z-B)^{n_i}\) retains these invariances.
+In the relevant slots the vectors
+\[
+  z^{-k}v_r(z),\qquad z^{-k}(v_r'(z)-kz^{-1}v_r(z))
+\]
+are regular at zero, with respective limits the first and second
+coordinate vectors there. For a single remaining slot use just
+the first one. Taking the least coefficient of \(z\) shows that
+\(P_{i+1}\) is independent of those slots. No integer depending
+on \(k\) is inverted.
+
+Put \(S_i=\sum_{j<i}n_j\). At step \(i\), the bounds \eqref{ds:charge}
+hold with \(D_l\) replaced by \(D_l-S_i\). Indeed translating \(X\) by \(c_l v_r(B)\)
+commutes with amplitude extraction and division by the diagonal
+factor, which has \(B\)-degree \(n_i\). The least \(z\)-coefficient
+cannot increase \(B\)-degree. In degree \(b\) the extracted terms
+come from ordinary degree \(b+\mu_i\) of the shifted \(P_i\),
+whose degree in \(B\) is at most
+\(D_l-S_i-2(M_i-\mu_i-b)\).
+The translated polynomial has the same ordinary degree \(M_i\). Moreover \(M_{i+1}\le M_i-\mu_i\),
+and \eqref{ds:strong} persists. A term of \(X\)-degree \(b\)
+in \(H_i\) comes from degree \(b+\mu_i\) in \(P_i\), and
+\(B\) is coprime to \(z-B\).
+
+\paragraph{The diagonal estimate.}
+For \(f_0\le p'\le1/4\) consider the coefficient of
+\(B^R t^j X^\alpha\) in
+\[
+  P_i(B,X+\lambda v_r(B+t)).
+\]
+For each nonzero coefficient polynomial in \(\lambda\), let
+\(u_l\) be its order at \(c_l\).
+Write \(q=|\alpha|\). At the origin, a term contributing
+to \(\lambda^{u_0}\) uses exactly \(u_0\) entries of \(v_r(B+t)\)
+and comes from degree \(q+u_0\). Thus
+\[
+ R\le D_0-S_i-2(M_i-q)-j+(r+2)u_0.
+\]
+For \(l>0\), put \(\lambda=c_l+u\) and expand around the tested
+translate using the increment
+\[
+     c_l(v_r(B+t)-v_r(B))+u v_r(B+t).
+\]
+The coefficient of \(t^d\) in the difference has \(B\)-degree
+at most \(r-d\le(r-1)d\) for \(d\ge1\). A term at \(u^{u_l}t^j\)
+uses at most \(j\) entries of the difference and comes from
+ordinary degree at most \(q+u_l+j\) in the translated polynomial.
+Consequently
+\[
+ R\le D_l-S_i-2(M_i-q)+(r+1)j+(r+2)u_l.
+\]
+The orders satisfy \(\sum_l u_l\le\mu_i\), by the ordinary
+univariate root bound with multiplicities. Average the inequalities
+using the masses defining \(Z(p')\), with mass \(p'\) at zero.
+Therefore for every nonzero \(t^j\) coefficient in degree \(q\)
+of \(H_i(B,B+t,X)\) we have
+\begin{equation}\label{ds:diagonal}
+ \deg_B [t^j]H_i^{[q]}(B,B+t,X)
+ \le Z(p')-S_i-2(M_i-q)+\big((r+2)(1-p')-1\big)j+(r+2)p'\mu_i .
+\end{equation}
+
+\paragraph{Transverse factors.}
+Substitute \(X=\sum_{l=1}^r T_l v_r(w_l)\), with independent
+nodes and amplitudes. This substitution is injective by the
+ordinary Vandermonde determinant over the rational function field.
+For any coefficient of \(T^\gamma\) with \(q=|\gamma|\), the factors
+\begin{equation}\label{ds:factors}
+       B^{2(M_i-\mu_i-q)}
+             \prod_{l=1}^r (w_l-z)^{2\gamma_l}
+\end{equation}
+divide the coefficient. The first is \eqref{ds:strong}.
+For the others, replace \(v_r(w_l)\) by
+\(v_r(w_l)-v_r(z)-(w_l-z)v'_r(z)\) using the tangent identities.
+All entries are then divisible by \((w_l-z)^2\).
+
+Choose a \(T^\gamma\)-coefficient realizing the common diagonal
+order \(n_i\), possible by injectivity. Divide it by
+\((z-B)^{n_i}\) and the factors in \eqref{ds:factors}.
+The factors in \eqref{ds:factors} are coprime to the diagonal
+and to \(z\) since \(B\) and the \(w_l\) are independent. The resulting polynomial is still
+divisible by \(z^{b_i}\), and is nonzero at \(z=B\). That restriction
+has \(B\)-degree at least \(b_i\). Restoring \eqref{ds:factors}
+raises the degree by exactly \(2(M_i-\mu_i)\).
+The result is the chosen coefficient in \([t^{n_i}]H_i(B,B+t,X)\).
+Applying \eqref{ds:diagonal} proves
+\[
+ b_i+n_i+2(M_i-\mu_i)
+ \le Z(p')-S_i+\big((r+2)p'-2\big)\mu_i+(r+2)(1-p')n_i ,
+\]
+where we used \(M_i-q\ge\mu_i\). The transverse degree chosen here need not maximize \(q\).
+
+Let \(m_i=\sum_{j>i}\mu_j\le M_{i+1}\le M_i-\mu_i\).
+For a second bound choose a nonzero coefficient at transverse
+degree \(M_{i+1}\) in \(H_i\). Such a coefficient exists since
+this degree survives the least \(z\)-coefficient extraction.
+Its \(z\)-degree is at most \(r\mu_i\), and it carries
+\(z^{b_i}(z-B)^{n_i}\) and the factors in \eqref{ds:factors}.
+Therefore
+\[
+                 b_i+n_i+2m_i\le r\mu_i .
+\]
+Both estimates also hold with \(M_{i+1}\) in place of \(m_i\).
+Interpolate this inequality with the one at \(p'=1/4\). For all
+\(f_0\le p'\le1\) this gives
+\begin{equation}\label{ds:key}
+ b_i+n_i+2m_i\le Z(p')-w(p')S_i+\big((r+2)p'-2\big)\mu_i+(r+2)(1-p')n_i .
+\end{equation}
+
+\paragraph{Summation.}
+After \(a\) steps no slots remain. The residual weight
+\(\deg_B P_{a+1}\) is at most \(D_0-\sum_i n_i\).
+In \eqref{ds:key} take \(p'=p_i\) and sum.
+The term \(2\sum_i m_i=2\sum_i(i-1)\mu_i\) leaves at most
+\(h\sum_i\mu_i\le hM\) from the amplitude costs.
+The coefficient of \(n_i\) before including the residual weight is
+\[
+           (r+2)(1-p_i)-\sum_{j>i}w(p_j).
+\]
+Before clipping at \(1\), this expression decreases by at least
+one per step between consecutive unclipped positions. From the
+first clipped position onwards it is zero. Its largest value is
+thus bounded by the maximum of zero and its first value.
+Since \(L=\deg_B P_{a+1}+\sum_i(n_i+b_i)\), this proves
+\eqref{ds:mainfinite}.
+\end{proof}
+
+\begin{proposition}[Equality in the diagonal estimate]\label{ds:example}
+For every \(r\ge2\) there are examples attaining \eqref{ds:mainfinite}
+throughout \(0\le h\le r-2\lfloor r/2\rfloor+2\), subject to
+the conditions in Proposition~\ref{ds:iter}.
+\end{proposition}
+
+\begin{proof}
+Put \(a=\lfloor r/2\rfloor\), \(k=r-2a+2\). For any integer
+\(q\ge1\) set
+\[
+  P=\det(Y_{k+i+j})_{0\le i,j<a}^{\,q},\qquad
+  D_0=0,\qquad D_l=(r+2)q\quad(l\ne0).
+\]
+In each determinant the term on the reverse diagonal is the
+unique one using only the variable \(Y_{k+a-1}\), hence is nonzero
+in every characteristic. The same argument applies to the leading
+principal minor of size \(a-1\), including the empty determinant.
+The weight is \(L=qa(r-a+1)\), and \(M=qa\).
+
+A translation adds the matrix \(c_l B^k v v^{\mathsf T}\), where
+\(v=(1,B,\ldots,B^{a-1})^{\mathsf T}\). Multilinearity in columns
+permits at most one column of this matrix in a nonzero term.
+The coefficient of \(B^r\) is \(c_l\) times the indicated minor.
+Thus a term in the power with \(j\) translated factors has
+ordinary degree \(M-j\) and \(B\)-degree at most \(rj\).
+Consequently \eqref{ds:charge} holds, with equality at \(j=q\)
+for \(l\ne0\). The unshifted polynomial is homogeneous in \(Y\)
+so \eqref{ds:strong} also holds.
+Here \(Z(t)=(1-t)(r+2)q\) on \([1/N,1]\).
+Since \(2a+h\le r+2\), the right side is
+\[
+ hqa+q\sum_{i=1}^{a}(r+2-2i-h)=qa(r-a+1).
+\]
+This proves equality in the interpolation problem. It gives no
+claim that these examples come from a Witt section.
+\end{proof}
+
+\section{A linear bound for every rank}\label{ds:prefix}
+
+From \eqref{ds:strong} and the unshifted case of
+\eqref{ds:charge}, the nonzero ordinary degrees of \(P\)
+have spread at most \(\Omega=D_0/4\). All degree estimates here
+are homogeneous. After the polynomial operations one may divide
+\(L,M,\Omega,D_l\) by the same positive scale. The constants
+\(A\) and \(E\) below use this scale.
+
+In the applications, the labels come in groups of three.
+For \(l\ge1\) set
+\[
+  D_l=D_0+2g+J\lfloor(l-1)/3\rfloor,\qquad
+  K=\lfloor(N-2)/3\rfloor,\quad g,J\ge0 .
+\]
+Write \(f_0=1/N\) and \(x_+=\max(0,x)\). The reduced cost is
+\begin{equation}\label{ds:hinges}
+ Z(t)-D_0 w(t)=
+    2g(1-t)_+ + J\sum_{b=1}^{K}(1-(3b+1)t)_+=:R(t).
+\end{equation}
+For \(f_0\le t\le1/4\), the mass at label \(l\) is
+\((1-lt)_+-(1-(l+1)t)_+\). The mass on the labels at or above
+\(3b+1\) is therefore \((1-(3b+1)t)_+\).
+For \(t\ge1/4\) only the first term survives, as required by
+interpolation with the transverse bound.
+
+Let \(C_r(h)\) denote the right side of \eqref{ds:mainfinite}
+without \(hM\). Choose \(\delta=0\) or \(1\), put \(b_0=(1+\delta)N-2\),
+and define
+\[
+  \mathcal D=(1-f_0)D_0+\frac g2(1-f_0)^2+
+      \frac J4\sum_{b=1}^K\frac{(1-(3b+1)f_0)^2}{3b+1}.
+\]
+Here \(E\) is an allowance for the low ranks. Assume \(A,E\ge0\),
+\(D_0\le A+E\) and
+\begin{align}
+ C_r(0)&\le Ar+E &&(2\le r\le b_0),\label{ds:short}\\
+ (1-G(f_0))A &\ge\mathcal D+f_0\Omega,
+                     \qquad G(t)=t(1-\log t),\label{ds:tailA}\\
+ f_0 b_0(\Omega+A\log(1/f_0))
+             &\ge 2\mathcal D+\delta Z(f_0)+E .\label{ds:tailK}
+\end{align}
+Then
+\begin{equation}\label{ds:linear}
+           L\le Ar+E\,\mathbf{1}_{r\le b_0}
+                          \qquad\text{for all }r\ge1 .
+\end{equation}
+
+\begin{proof}
+At rank one only \(B\) remains, so \(L\le D_0\).
+For \(2\le r\le b_0\) use \(h=0\) in
+Proposition~\ref{ds:iter}. For larger \(r\), take
+\[
+  h=(r-b_0)f_0,\qquad
+  p_i=\min\left(1,f_0+\frac{2i-1-\delta}{r+2}\right).
+\]
+Here \(0<h<r/4\). Since \(\sum_i w(p_i)\le r/2\), either
+branch of the maximum gives
+\[
+ C_r(h)\le (r-h+1)D_0+\sum_{i=1}^{\lfloor r/2\rfloor} R(p_i).
+\]
+These are midpoints for \(\delta=0\) and left endpoints for
+\(\delta=1\), clipped at \(1\), where \(R\) vanishes.
+The elementary inequality
+\(4(x-1)_+\le x_+^2-(x-2)_+^2\) gives a telescoping estimate.
+For \(f_0\le u\le1\) substitute \(x=(r+2)(u-f_0)-2(i-1)\) to get
+\[
+  \sum_i (u-p_i)_+\le \tfrac14(r+2)(u-f_0)^2+\delta(u-f_0).
+\]
+In the left-endpoint case charge the first point in full and
+compare each remaining term with the preceding midpoint.
+Apply this to each term of \eqref{ds:hinges}. Since
+\(r-h+1=(r+2)(1-f_0)+\delta\), this proves
+\begin{equation}\label{ds:mid}
+                 C_r(h)\le (r+2)\mathcal D+\delta Z(f_0).
+\end{equation}
+
+Fix the highest lexicographic exponent tuple \(\alpha\) of \(P\)
+in the order \(Y_r,\ldots,Y_1\), and set
+\(W_i=\sum_{j\le i}j\alpha_j\). For any \(1\le i<r\), extract the
+coefficient of its tail in the slots above \(i\). The tail is lexicographically maximal, so translations of the high
+slots leave this coefficient unchanged. The resulting polynomial
+therefore retains the shift bounds.
+It has weight at least \(W_i\). Equations \eqref{ds:strong} and
+\eqref{ds:charge} persist since we have removed a fixed ordinary
+degree and the new maximum degree drops by at least this amount. Thus induction gives
+\(W_i\le Ai+E\) for \(i<r\), and \(W_r\le L\).
+
+Put \(q=\lfloor h\rfloor\) and let \(\beta\) be the restriction of
+\(\alpha\) to the first \(q\) slots, zero elsewhere. The Hasse
+coefficient \([T^\beta]P(B,Y+T)\) is nonzero by the term at
+\(\alpha\). It has weight \(L-W_q\), retains
+\eqref{ds:strong}--\eqref{ds:charge} by the same degree comparison,
+and has ordinary degree at most \(\Omega+\sum_{j>q}\alpha_j\).
+Applying \eqref{ds:mainfinite} to this coefficient, and putting
+\(u_j=\min(1,h/j)\), gives
+\begin{align*}
+ L&\le C_r(h)+h\Omega+\sum_{j=1}^r u_j(W_j-W_{j-1})\\
+  &\le C_r(h)+h\Omega+A\sum_{j=1}^r u_j+E+u_r(L-Ar).
+\end{align*}
+The second line is partial summation, since \(u_j\) is decreasing
+and the prefix errors contribute at most \(E(u_1-u_r)\le E\).
+Integration and concavity give
+\[
+   \sum_j u_j\le rG(h/r)
+      \le rG(f_0)-f_0 b_0\log(1/f_0).
+\]
+Combining this with \eqref{ds:mid} and
+\eqref{ds:tailA}--\eqref{ds:tailK} yields
+\(L\le Ar+u_r(L-Ar)\). Since \(u_r<1\), this proves
+\eqref{ds:linear}.
+\end{proof}
+
+\paragraph{A version without low-rank calculations.}
+For \(\delta=0\) and \(2\le r\le N-2\), the points \(2i/(r+2)\)
+are at least \(f_0+(2i-1)/(r+2)\), and \(r+1\le(r+2)(1-f_0)\).
+The proof of \eqref{ds:mid} therefore gives \(C_r(0)\le(r+2)\mathcal D\).
+Thus one may take \(E=2\mathcal D\) in \eqref{ds:short} as soon
+as \eqref{ds:tailA} holds. One must still check \eqref{ds:tailK}
+with this value of \(E\).
+
+\section{Passage from the Witt tests}\label{ds:transport}
+
+We use the section reduction, successive coefficients and initial
+two-digit estimates in \emph{Three shifts and exponential Witt
+length} \cite{three}, specifying here all changes for the additional
+powers. Denote the degree of the resulting section by \(d\), its
+level-\(n\) degrees by \(d_n\), and set
+\[
+ V=v\eps d,\qquad U_e=ge\eps d\quad(e\ge2),\qquad U_1=0.
+\]
+We give the details to keep each of these defects separate.
+
+\paragraph{Sections and propagation.}
+The homogeneous reduction in \cite[Section 6]{three} applies to
+every one of our powers. In the substitution \(X=G^e\) give the
+slots of \(G\) weights \(p^i/e\), so distinct homogeneous parts do
+not cancel. The factors \(1-v\eps\) and \(e-1-ge\eps\) are
+positive. Hence replacing \(D\) by the degree of a nonzero
+homogeneous part only weakens the required bounds. Impose all
+original individual orders, obtaining a nonzero linear subspace
+invariant under simultaneous multiplication by principal units.
+Indeed a principal unit has an \(e\)-th root since \(p\nmid e\) and
+the power map is triangular with diagonal \(e\) on positive slots.
+The commuting unipotent actions have a common nonzero invariant,
+by induction on the dimension of this subspace. Evaluating with
+the second vector one gives a section, a pair \(F,F^*\) with
+\(F(u)=u_0^dF^*(u^{-1})\) in the two charts, before the final
+symmetrization.
+
+Permuting the marks \(0,-1,\infty\) replaces a local parameter
+\(U\) by \(Ua(U)\) for a regular Witt unit with base depending
+only on the old base, and multiplies the section by a base unit.
+For \(U=G^e\), solve \(b(G)^e=a(G^e)\) in the \(G_0\)-adic
+completion after extending constants. The base is a unit with an
+\(e\)-th root and the higher slot equations have unit slopes
+\(e b_0^{(e-1)p^i}\). Modulo \(G_0\), \(G\mapsto Gb(G)\) acts
+triangularly with nonzero slopes on the positive slots, preserving
+order. First weight is preserved by the direct and inverse changes.
+Multiplying the six transforms turns every mean into the same
+individual bound, scaling the section degree by six. Use \(d\)
+for this final degree.
+
+For \(n=s-1,\ldots,1\) take the leading coefficient in the last
+slot to obtain the next section of degree
+\(d_{n-1}=d_n-2K_n\), where \(K_n\) is \(p^n\) times the slot degree.
+Here \(d_{s-1}=d\). In the power test the last slot of \(G^e\)
+is affine of slope \(e G_0^{(e-1)p^n}\), so extraction loses
+at most \((e-1)K_n\) in this order. The first weight loses at
+most \(K_n\). Thus at every level and each mark
+\begin{equation}\label{ds:orders}
+        2\nu\ge d_n-V,\qquad
+        2v_e\ge(e-1)d_n-U_e\quad(2\le e\le e_{\max}).
+\end{equation}
+All these arguments use only the condition \(p\nmid e\) for each indicated power.
+
+\paragraph{The leading digit polynomial.}
+For \(3\le n<s\) normalize the positive slots over base \(u\)
+as \(u_i=u^{p^i}x_i^{p^i}\). Give \(x_i\) weight \(i\) and
+write the part of largest weight \(N_n\), over the transcendental
+base \(u\), as \(Q(X)=\sum_H u^H Q_H(X)\). Here
+\(X=\sum_{i=1}^{n} x_i t^i\bmod t^{n+1}\) and polynomial evaluation
+on a series means evaluation on its positive coefficients.
+The leading operations are addition of series and multiplication
+of units \(1+X\), as proved in \cite[Sections 7--9]{three}.
+In particular this is a statement about the largest digit weight,
+without a restriction on \(n\) relative to \(p\). Carries from
+earlier levels have smaller digit weight, by homogeneity in
+the Teichm\"uller digits. Fractional exponents in intermediate
+calculations can be cleared by a common Frobenius power.
+
+The descending leading tuple \((K_n,\ldots,K_1)\) occurs in the
+section, so putting \(S_j=\sum_{i=0}^j d_i\) we have
+\begin{equation}\label{ds:energy}
+      2N_n\ge 2\sum_{i=1}^n iK_i=nd_n-S_{n-1}.
+\end{equation}
+For every surviving \(H\), the two chart bounds imply
+\(\lvert H-d_n/2\rvert\le V/2\) and \(\deg Q_H\le H\).
+Let \(m\) be the ordinary order of \(Q\).
+At the third mark a monomial of ordinary degree \(q\) and
+coefficients \(a_H\) acquires the coefficient
+\(u^q\sum_H a_H(u-1)^{H-q}\).
+It is nonzero and of order at most \(q+V\) at zero since the
+exponents \(H\) lie in an interval of length \(V\).
+By \eqref{ds:orders} this gives \(2m\ge d_n-3V\).
+
+For each component write \(Q_{H,\pm e}^*(X)=
+ Q_H((1+X)^{\pm e}-1)\) and let \(M_{\pm e}\) be its ordinary
+degree. At the two charts the base exponents after taking
+powers are \(eH,e(d_n-H)\). A normalized monomial of degree
+\(a\) subtracts \(a\) from the respective base order in the
+original slots. Using both inequalities of \eqref{ds:orders}
+at the two ends gives
+\[
+  M_e+M_{-e}\le d_n+U_e\quad(1\le e\le e_{\max}),
+\]
+where \(e=1\) uses only regularity.
+The same assertions hold for every changed marked chart,
+component by component. In fact for a fractional linear
+\(\sigma(v')=(a v'+b)/(c v'+d')\) permuting the marks and
+\(v'=\sigma^{-1}(u)\), the new total polynomial is, up to a
+nonzero scalar,
+\[
+ Q^\sigma(X)=Q\left(\frac{\alpha X}{1+\beta X}\right),\qquad
+  \alpha=\frac{v'\sigma'(v')}{\sigma(v')},\qquad
+  \beta=\frac{cv'}{cv'+d'} .
+\]
+This follows by expanding \(\sigma(v'(1+X))/\sigma(v')-1\).
+The order \(m\) is unchanged because \(\alpha\ne0\).
+Thus each changed component has order at least \(m\), by
+independence of the powers of \(v'\).
+
+\paragraph{The reciprocal substitution.}
+Set \(\varphi_B(X)=X/(1-BX)\). In ordinary output degree \(a\),
+a coefficient of \(Q^\sigma_{H,e}{}^*(\varphi_B(X))\) has
+\(B\)-degree at most \(a-m\) and order at zero at least
+\(a-M_e\). Indeed an ordinary input of degree \(d'\) can give
+only \(B^{a-d'}\) there. The identity
+\(\varphi_{1+B}=\varphi_1\circ\varphi_B\) gives order at \(1\)
+at least \(a-M_{-e}\), since
+\((1+\varphi_1(X))^e=(1-X)^{-e}\).
+The two distinct orders force
+\begin{equation}\label{ds:output}
+             a\le M_e+M_{-e}-m\le d_n+U_e-m .
+\end{equation}
+This holds also for input \(c'\varphi_B(X)\) in place of
+\(\varphi_B(X)\), since it equals \(\varphi_{B/c'}(c'X)\)
+over the fraction field. The estimate is made in each base
+component before summing.
+
+Evaluate the ordinary degree-\(d'\) part of \(Q\) on the reciprocal of
+\[
+           F=t^{-1}+y_1+y_2 t+\cdots+y_{n-1}t^{n-2}.
+\]
+Denote the piece of degree \(b\) in \(y_2,\ldots,y_{n-1}\)
+by \(R_{d',b}\), retaining \(y_1\) as a coefficient. Set
+\[
+ h_*=\min_{R_{d',b}\ne0}(d'+2b),\qquad
+ A_*(B,Y)=\sum_{d'+2b=h_*}R_{d',b}(-B,Y_2,\ldots,Y_{n-1}).
+\]
+The substitution sets \(x_1=1\) in a homogeneous piece and
+makes an invertible triangular change on the other variables,
+so some \(R_{d',b}\ne0\). Distinct contributing degrees \(d'\)
+give distinct \(b\), hence \(A_*\ne0\). Write
+\(M=\deg_Y A_*\) and \(d_*=h_*-2M\), so \(d_*\ge m\).
+
+To read off all the shifts, introduce \(\delta\) and set
+\[
+ G=t^{-1}+\delta^2\sum_{i=2}^{n-1}Y_i t^{i-1},\qquad J=G-B.
+\]
+Use \(c'=\delta/(e\alpha)\) and \(X=1/G\) in
+\eqref{ds:output}. Up to the same chart scalar, the argument supplied to \(Q\)
+is \(\delta/F'\), where
+\begin{align*}
+ F'&=\frac{\delta/\alpha}{(1+\delta/(e\alpha J))^e-1}
+                   +\frac{\beta\delta}{\alpha}\\
+   &=J+\left(\beta-\frac{e-1}{2e}\right)\frac{\delta}{\alpha}
+                +\frac{1-e^{-2}}{12\alpha^2}\frac{\delta^2}{J}
+                +O(\delta^3).
+\end{align*}
+The expansion follows from the first three binomial coefficients,
+since \(p>3\) and \(p\nmid e\). The coefficient at \(t^0\)
+is \(-B+O(\delta)\), and those at \(t^{i-1}\) for \(i\ge2\)
+are
+\(\delta^2(Y_i+c_{e,\sigma}B^{i-2})+O(\delta^3)\),
+where \(c_{e,\sigma}=(1-e^{-2})/(12\alpha^2)\).
+By minimality of \(h_*\), the coefficient at \(\delta^{h_*}\)
+is exactly the translate of \(A_*\) by these increments.
+For \(e=1\) there is no shift.
+
+\paragraph{Separation at fixed output degree.}
+We now use the full vanishing below order \(h_*\) to sharpen
+\eqref{ds:output}. Keep the \emph{actual} changed section with
+top components \(\sum_H (v')^H Q_H^\sigma\) over the ground
+field, before dropping its common scalar. For a fixed multi-index
+\(\gamma\), write \(b=|\gamma|\). For each ordinary output
+degree \(a\), set
+\[
+  P_{H,a,\gamma}(B)=\delta^{-2b}[Y^\gamma]
+   \left.\Big((Q_H^\sigma)_e^*(\varphi_B(X))\Big)^{[a]}
+      \right|_{X=1/G}.
+\]
+This polynomial lies in \(K[B]\), where \(K\) is the ground field.
+Indeed each occurrence of \(Y\) in \(1/G\) brings exactly
+\(\delta^2\), and the component polynomials have coefficients in
+the ground field. The power \(B^k\) in this output comes only
+from ordinary input degree \(d'=a-k\).
+
+Reinstate the scalar \(c'=\delta/(e\alpha)\) in front of
+\(\varphi_B(X)\). An input term of degree \(d'\) is multiplied
+by \((c')^{d'}\). Consequently the full coefficient at
+\(\delta^{d'+2b}Y^\gamma B^k\) of the scaled, changed section is
+exactly
+\begin{equation}\label{ds:separate}
+    (e\alpha)^{-d'}\sum_H (v')^H
+                      [B^k]P_{H,d'+k,\gamma}(B).
+\end{equation}
+This expression vanishes whenever \(d'+2b<h_*\), by the
+reciprocal expansion, since the scalar relating the two top
+sections is independent of \(B,Y,\delta\). The prefactor in
+\eqref{ds:separate} is common to all \(H\), even though it depends
+on \(v'\). After removing it, transcendence of \(v'\) forces each
+coefficient to vanish separately. Fixing both \(d'\) and \(k\)
+already fixed \(a\), so there is no cancellation between different
+output degrees in this argument.
+
+For \(b\le M\) put \(d_b=h_*-2b\). We have just shown that
+every nonzero \(P_{H,a,\gamma}\) has \(B\)-degree at most
+\(a-d_b\). It retains orders at zero and one at least
+\(a-M_e\) and \(a-M_{-e}\), since coefficient extraction after
+\(X=1/G\) cannot diminish these common factors. Therefore
+\[
+  2a-M_e-M_{-e}\le a-d_b,\qquad
+                   a\le d_n+U_e-d_b.
+\]
+At order \(\delta^{h_*}\) the input degree is \(d_b\).
+Every surviving \(B^kY^\gamma\) in the corresponding translate
+of \(A_*\) thus satisfies
+\[
+             k\le d_n+U_e-2d_b
+                 =d_n+U_e-2d_*-4(M-b).
+\]
+In particular \(2d_*\le d_n\) by using \(e=1\) and the top
+ordinary degree \(b=M\).
+
+Finally put \(r=n-1\) and define
+\[
+       P(B,Z_1,\ldots,Z_r)=B^{2M}A_*(B,B^{-2}Z_2,\ldots,B^{-2}Z_r).
+\]
+The unused slot \(Z_1\) is harmless. This polynomial satisfies
+\eqref{ds:strong}. Since \(R_{d',b}\) has weight \(N_n-d'\)
+when \(y_j\) has weight \(j\), the weight of \(P\) is \(N_n-d_*\).
+A power \(k\) in degree \(b\) acquires the increment
+\(2(M-b)\) on regrading. Consequently every translate by
+\(c_{e,\sigma}v_r(B)\) satisfies
+\begin{equation}\label{ds:regrade}
+ \deg_B\big(P(B,Z+c_{e,\sigma} v_r(B))\big)^{[b]}
+       \le d_n+U_e-2d_*-2(M-b)\le 3V+U_e-2(M-b),
+\end{equation}
+using \(2d_*\ge2m\ge d_n-3V\). This is the upper degree profile
+in \eqref{ds:charge}, including the unshifted case \(e=1\).
+
+The three maps \(v'\), \(-1-v'\), \(-v'/(1+v')\) give
+\(\alpha^{-2}=1,u^2/(u+1)^2,1/(u+1)^2\) respectively.
+After clearing denominators the three polynomial directions
+\((u+1)^2,u^2,1\) are independent over \(\F_p\).
+For \(2\le e\le e_{\max}\) the coefficients \(1-e^{-2}\)
+are nonzero and distinct modulo \(p\), since \(2e_{\max}<p_0\).
+Thus all \(1+3(e_{\max}-1)\) labels, including zero, are distinct.
+
+\section{Constants and the harmonic recurrence}\label{ds:finite}
+
+Divide the degree bounds by \(\eps d\). From now on the section
+degrees \(d_j\) and their sums \(S_j\) are in these units, so
+\(d_{s-1}=1/\eps\). In list order use
+\[
+  D_0=3v,\qquad
+  D_l=3v+g(2+\lfloor(l-1)/3\rfloor)\quad (1\le l<N),
+  \qquad \Omega=3v/4.
+\]
+Use the first \(N\) labels, keeping at most three for each \(e\),
+in increasing order of \(e\). Take
+\[
+ \begin{array}{lrrr}
+ \toprule
+                &N&A&E\\
+ \midrule
+ \text{Prescribed point}&108&9.15712&2\\
+ \text{Counting conditions}&60&2.98686&2\\
+ \bottomrule
+ \end{array}
+\]
+
+Use \(J=g,\ \delta=0,\ b_0=N-2\). The right-hand side of
+\eqref{ds:linear} for \(r>b_0\) is \(Ar\).
+For \(2\le r\le b_0\) define \(F_r=C_r(0)\), and put \(F_r=Ar\)
+for larger \(r\). Here is a formula with integer arguments for
+the short values. For \(j\ge1\) set
+\[
+ m_j=\min\left(\left\lfloor r/2\right\rfloor,
+           \left\lfloor(r+2)/(2j)\right\rfloor\right),\qquad
+ T_j=m_j(r+2)-j m_j(m_j+1).
+\]
+Since \(T_j\) is the sum of \((r+2-2ij)_+\) for
+\(1\le i\le\lfloor r/2\rfloor\), equation~\eqref{ds:hinges} yields
+\begin{equation}\label{ds:exactshort}
+ F_r=D_0\left(r+\min\left(1,\frac{4r}{3(r+2)}\right)\right)
+       +\frac{2gT_1+J\sum_{b=1}^{\lfloor r/6\rfloor} T_{3b+1}}{r+2}.
+\end{equation}
+Indeed \(r-\sum_{i\ge2}w(p_i)\ge1\) and
+\(\sum_i Z(p_i)=D_0\sum_i w(p_i)+\sum_i R(p_i)\).
+The term \(T_{3b+1}\) is zero for \(6b\ge r\), so the shorter
+of the two sums suffices. The scripts and Lean check
+\eqref{ds:short}--\eqref{ds:tailK} exactly, using the rational upper
+bounds \(8.661451\) and \(2.727001\) on \(\mathcal D\) in the two rows.
+
+Combining \(2d_*\le d_n\) in the original scale with
+\eqref{ds:energy}, we obtain for \(n\ge3\)
+\begin{equation}\label{ds:step}
+       d_n\le \frac{S_{n-1}}{n-1}+\frac{2F_{n-1}}{n-1}.
+\end{equation}
+
+\paragraph{The starting levels.}
+The first order at the three marks of the ordinary form in
+length one gives \(d_0\le3v\).
+The initial and two-digit inequalities in
+\cite[Sections 7--8]{three} use only the first order and
+regularity. They give
+\[
+  (p-1)d_1+(p+1)d_0\le6pv,\qquad
+  (j-1)d_j\le d_{j-1}+j d_{j-2}\quad(j\ge2).
+\]
+With \(T=d_0+d_1\) these imply
+\(T\le(6pv-2d_0)/(p-1)\) and, by induction,
+\(d_{2q}\le d_0+qT,\ d_{2q+1}\le d_1+qT\).
+In particular \(S_2\le d_0+2T\le15v\), and
+\(d_j<100\) through \(j=2\), excluding \(s-1\le2\).
+
+Let \(p_*\) be either \(p_0\) or \(101\) and suppose \(p\ge p_*\).
+Take \(T_*=6p_*v/(p_*-1)\).
+Starting at \(B_2=15v/2\), for \(3\le j\le N-1\) compute
+\[
+ R_j=\min\left(B_{j-1}+2F_{j-1}/(j-1),\
+ \begin{cases}
+  3v+qT_* & j=2q,\\
+  (q+1)T_* & j=2q+1,
+ \end{cases}\right)
+ \qquad B_j=B_{j-1}+\frac{R_j-B_{j-1}}j .
+\]
+These values bound \(d_j\) and \(S_j/j\) by \eqref{ds:step}.
+The checker verifies \(R_j<100\) throughout, excluding \(s-1<N\).
+With \(t=N-1\) it gives the following upper bounds for \(B_t\).
+\[
+ \begin{array}{lrr}
+ \toprule
+                &p_*=p_0&p_*=101\\
+ \midrule
+ \text{Prescribed point}&75.835&75.787\\
+ \text{Counting conditions}&18.927&18.844\\
+ \bottomrule
+ \end{array}
+\]
+
+For \(n>t\), summing \eqref{ds:step} in the recurrence
+\(S_j/j=S_{j-1}/(j-1)+(d_j-S_{j-1}/(j-1))/j\)
+gives
+\[
+ d_n\le 2A\left(1+\sum_{j=t+1}^{n-1}\frac{1}{j}\right)+B_t
+ \le 2A\left(1+\log n-\log(t+1/2)\right)+B_t .
+\]
+For the last inequality, use the first term of
+\(\log((1+x)/(1-x))\ge 2x\) at \(x=1/(2j)\) and telescope.
+For the target offset \(\kappa_*\) from the appropriate column,
+it remains to check
+\begin{equation}\label{ds:offset}
+       B_t\le 2A\big(\log(t+1/2)-1-\kappa_*\big).
+\end{equation}
+This holds in all four cases by the table above, using
+\(\log(107.5)>4.67746\) and \(\log(59.5)>4.08592\).
+At \(n=s-1\), \(d_n=1/\eps\) gives the claimed bound.
+
+\paragraph{Skipping the initial table.}
+Both rows satisfy \eqref{ds:tailK} even with \(E\) twice the
+stated upper bound on \(\mathcal D\).
+Thus \(F_r\) can be replaced at every rank by \(Ar+E\).
+Writing \(S_i/i+2E/i\) instead of \(S_i/i\) absorbs the
+additional term in \eqref{ds:step}, since
+\(1/i-1/(i+1)=1/(i(i+1))\).
+Use \(t=2\) in \eqref{ds:offset} with \(B_2+E\) on the left.
+The resulting offsets are \(-1.849\) and \(-1.625\), respectively.
+The leading coefficients are unchanged.
+
+\section{Square tests in all odd characteristics}\label{ds:odd}
+
+Keep the two pairs \((v,g)\) of Theorem~\ref{ds:main}.
+Use the same first-weight condition and impose the power
+conditions only for the exponents in the following table.
+Then the same conclusion
+\(\log(s-1)\ge1/(2A\eps)+\kappa\) holds with these constants,
+without a restriction on \(s\) relative to \(p\).
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Characteristic & Powers & \(v\)&\(N\)&\(2A\)&\(\kappa\)\\
+\midrule
+All odd & \(2\)&2&4&29.74522&\(-.256\)\\
+All odd & \(2\)&\(1/2\)&4&8.83062&\(-.112\)\\
+\(p=3\) & \(2,4\)&2&7&23.89122&\(-.415\)\\
+\(p=3\) & \(2,4\)&\(1/2\)&7&7.32066&\(-.199\)\\
+\(p\ge7\) & \(2,3\)&2&7&23.73266&\(-.192\)\\
+\(p\ge7\) & \(2,3\)&\(1/2\)&7&7.24138&\(+.007\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify this extension, the unit-root and leading-coefficient
+calculations require only \(p\nmid e\). In the reciprocal
+calculation one must avoid dividing by three in characteristic
+three. For \(e=2,4\) expand the formal series
+\[
+  \frac{z}{(1+z/e)^e-1}
+  =1-\frac{e-1}{2e}z+
+     \left(\frac{(e-1)^2}{4e^2}
+                   -\frac{\binom e3}{e^3}\right)z^2+O(z^3)
+\]
+directly, with \(\binom e3\) evaluated as an integer.
+The quadratic coefficients are \(1/16\) and \(5/64\)
+respectively, giving the distinct values \(1,-1\) modulo three.
+The three marked directions remain independent over every odd
+prime field. This gives exactly the labels required, with charges
+\(3v+ge\) at each of the three marks for the indicated powers.
+For \(p\ge7\), the pair \(2,3\) is already covered by the ordinary
+reciprocal expansion.
+
+Here \(E=0\). Use \(\delta=1\), so that the endpoints in
+Section~\ref{ds:prefix} have moved one half-cell to the left.
+This makes \(b_0=2N-2\). The rank bound now uses the first
+point at full cost. For \(p=3\) and powers \(2,4\) set \(J=2g\).
+For \(p\ge7\) and powers \(2,3\) take \(J=g\).
+For squares alone the sum in \eqref{ds:hinges} is empty, so
+\(J\) is immaterial.
+
+For the first four rows take \(p_*=3\) in the initial inequality.
+Then \(T=d_0+d_1\le9v-d_0\), hence \(S_2\le2T+d_0\le18v\).
+Start with \(B_2=9v\). In the last two rows take \(p_*=7\)
+and \(B_2=15v/2\). In all rows use \(t=b_0+1\).
+The checks in Section~\ref{ds:finite} give \(R_j<100\)
+through \(j=t\), where \(t=7\) for the first two rows and
+\(t=13\) for the other four. The respective upper bounds on
+\(B_t\) are
+\[
+ 37.796,\quad 9.945,\quad 48.204,\quad 13.189,\quad 42.572,\quad 11.548.
+\]
+Substitution into \eqref{ds:offset}, with
+\(\log(7.5)>2.01490\) and \(\log(13.5)>2.60268\),
+proves the table.
+
+\clearpage
+\section{What the formal proof checks}
+
+Lean starts with polynomials over arbitrary fields. The main theorems use
+the namespace \texttt{ABCHeight.Descent} or a nested namespace.
+\begin{itemize}
+\item In the \texttt{Tangent} namespace,
+\texttt{Admissible.iterate} proves the repeated diagonal estimate
+of Section~\ref{ds:descent}. The theorem
+\texttt{Admissible.extraction} constructs the prefix and derivative
+polynomials in Section~\ref{ds:prefix}.
+The variables in the code are indexed from zero, so variable \(i\)
+has weight \(i+2\), and the unused weight-one variable is absent.
+\item In \texttt{ABCHeight.Descent.Check}, \texttt{Attains} means
+there is an actual nonzero polynomial with the prescribed
+homogeneity, divisibility and translation conditions. The
+\texttt{Attains} degree theorems prove the bounds at arbitrary rank.
+The scale, the labels and even the coefficient field may vary.
+\item The ten theorems in \texttt{TenRanges.lean} start from
+\texttt{Sections}. This hypothesis includes the initial one- and
+two-digit inequalities, normalization and, for \(2\le i\le s-2\),
+an attainable weight \(L_i\) satisfying
+\(i d_{i+1}\le S_i+2L_i\). It also includes \(s\ge4\), the range
+remaining after the initial exclusions. The index \(n\) in these
+Lean statements is \(s-2\). They prove all the stated logarithmic
+inequalities under those inputs.
+\end{itemize}
+
+Section~\ref{ds:transport} supplies the passage from the Witt
+hypotheses to these polynomials in writing, drawing on \cite{three}.
+Indeed the weight from \eqref{ds:regrade} is \(N_{i+1}-d_*\)
+before division by \(\eps d\), so the lower bound follows from
+\eqref{ds:energy} and \(2d_*\le d_{i+1}\).
+This passage, the initial digit inequalities and the determinant
+example of Proposition~\ref{ds:example} are written arguments.
+
+The table check in Lean rounds upper bounds upwards in units of
+\(10^{-7}\), verifying each integer comparison by kernel reduction.
+The independent \texttt{check\_descent.py} uses exact rational
+arithmetic without these roundings. For \(0\le x<10\), the first
+sixty terms of the exponential series give a lower bound for
+\(\exp x\), and adding \(x^{60}/(60!(1-x/61))\) gives an upper bound.
+These comparisons suffice for every logarithmic test.
+Separate programs test the descent and reciprocal changes on
+explicit polynomials in small characteristic.
+
+\paragraph{Disclosure.}
+AI systems assisted with mathematical development, checking,
+programming and writing. This note is a draft for review.
+
+\begin{thebibliography}{1}
+\bibitem{three} M. Lenarciak,
+\href{https://github.com/mlenarciak/abc/blob/95240728dd64c60ae6ad38dbe2a6a7e9d52ef98a/everything-else/papers/three-shifts.pdf}{\emph{Three shifts and exponential Witt length}},
+research draft, 14 December 2026, Sections 6--11.
+The cited draft supplies the section reduction and the initial
+inequalities. The additional power transport and recursive
+amplitude estimate are given here.
+\end{thebibliography}
+\end{document}

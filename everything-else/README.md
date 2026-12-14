@@ -9,7 +9,7 @@
 | The optimal multiplier and its ties | [Finite search](proofs/00i-optimal-multiplier.md) · [Records](proofs/00l-quality-and-switches.md) · [Prescribed multipliers](upstream/records/README.md) · [Full proof of uniqueness](upstream/records/complete/README.md) |
 | Determinants, ranks and the tensor argument | [Determinants](proofs/00h-comparison-and-rank.md) · [Sharp width](proofs/00n-sharp-width.md) · [Matrix loss](proofs/00r-matrix-loss.md) |
 | Inverse Witt units | [Exact degree region](papers/inverse-witt-frontier.pdf) · [Lean proof](upstream/witt/frontier/README.md) · [Calculator](upstream/witt/frontier/witt-degrees.html) · [Mixed degrees](upstream/witt/mixed/README.md) · [Further results](upstream/witt/region/README.md) |
-| Auxiliary polynomials | [Exponential Witt length](papers/three-shifts.pdf) · [Lean proof and scope](upstream/witt/length/README.md) |
+| Auxiliary polynomials | [Exponential Witt length](papers/three-shifts.pdf) · [Three shifts in Lean](upstream/witt/length/README.md) · [Sharper length bounds](papers/amplitude-descent.pdf) · [Proof and scope](upstream/witt/descent/README.md) |
 | Large abc ratios | [Packing in Lean](upstream/packing/README.md) · [Larger examples and counts](proofs/00z-large-abc-ratios.md) |
 | Further Lean proofs and earlier approaches | [Lean 4.34.1](upstream/README.md) · [Lean 4.32](VERIFICATION.txt) |
 | Mathlib | [Finite inclusion–exclusion with an exact remainder](mathlib/README.md) |
