@@ -18,6 +18,8 @@ The [simultaneous vanishing argument in OpenAI’s abc paper](https://github.com
 
 The [exact rounding theorem](rounding/README.md) characterizes how many base-$p$ places can be discarded separately from the two degree bounds.
 
+The [full classification](frontier/README.md) gives a digit test for every pair of degree bounds, with a direct proof in nine Lean modules.
+
 ## Verify
 
 From this directory, with Python 3.10 or later and the standard Lean toolchain manager installed, run

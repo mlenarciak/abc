@@ -1,0 +1,583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={The degree region for inverse Witt units},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} THE DEGREE REGION FOR INVERSE WITT UNITS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{The degree region for inverse Witt units}
+
+\begin{abstract}
+A principal Witt unit and its inverse give two coordinate systems.
+We determine the possible weighted degrees of a polynomial in
+these two systems when one term must involve the last coordinate.
+The answer uses a maximum over digits in base $p$. Translation of
+the unit makes the uppermost coefficient constant, which forces
+one boundary term. Recursive scalar identities attain every
+admitted pair. The classification is formalized in Lean~4.
+\end{abstract}
+
+\section{An exact test at every length}
+Let $K$ be an infinite field of prime characteristic $p$. In length
+$h+2$, $h\ge1$, write a principal Witt unit and its inverse as
+$1+V(Z)$ and $1+V(T)$, with $V$ the Verschiebung. Their tails satisfy
+\begin{equation}\label{fg:law}
+                       Z+T+pZT=0
+\end{equation}
+in length $h+1$. Assign weight $p^i$ to $Z_i$ and $T_i$.
+Fix $k\ge1$ and $0\le r<p$. Call $(n,m)$ feasible if $Q(Z)=R(T)$
+on~\eqref{fg:law} for polynomials of weighted degrees at most $n,m$
+where some term of $Q$ has exponent $k$ at $Z_h$ and exponent
+congruent to $r$ modulo $p$ at $Z_0$. For $n,m\ge r$ put
+\[
+ P=p^h,\quad H=p^{h-1},\quad
+ N=\left\lfloor(n-r)/p\right\rfloor,\quad M=\left\lfloor(m-r)/p\right\rfloor.
+\]
+Write $j\preceq_p N$ if each base-$p$ digit of $j$ is at most the
+corresponding digit of $N$. Equivalently $p\nmid\binom Nj$, by
+factoring $(1+X)^N$ digit by digit in characteristic $p$. Define
+\[
+ F_s(v)=\sum_{d=0}^{s-1}p^d\lfloor v/p^d\rfloor,\qquad
+ \phi(N)=\max\{j\preceq_p N:F_h(pj)<P\}.
+\]
+\begin{theorem}\label{ft:frontier}
+No pair with $\min(n,m)<r$ is feasible. Otherwise the exact test is
+\begin{equation}\label{fs:sum}
+ \boxed{\quad n,m\ge r+Pk,\qquad N+M\ge(h+2)Hk+\phi(N).\quad}
+\end{equation}
+Every feasible pair can be realized with $Z_0^rZ_h^k$ as the designated
+term. Allowing $R$ any finite collection of coordinates on full
+Witt tails gives the same answer.
+\end{theorem}
+
+For example, at $p=2,h=9,k=1,r=0,n=592$ we have $N=296$.
+The largest $j$ with $F_h(2j)<512$ is $39$. The low digits available
+in $296$ have values $32$ and $8$, so $\phi(296)=32$. Thus
+$M\ge2552$, and the least $m$ is $5104$.
+
+\clearpage
+\section{Two polynomial coordinates}\label{fg:face}
+Use $[x]$ for the Teichm\"uller lift of $x$.
+Over $K$ the standard Witt identities give
+\[
+ ([x]Z)_j=x^{p^j}Z_j,\qquad
+ pZ=V(\varphi Z),\qquad \varphi(Z)_j=Z_j^p,
+ \qquad V(A) Z=V(A\varphi Z).
+\]
+Put $B(W)=(1-V(W))^{-1}$. Its zeroth coordinate is one
+and $B(W)_{j+1}=W_j$ plus a polynomial in $W_0,\dots,W_{j-1}$.
+Indeed the difference of two values is
+$B(W)B(W')V(W-W')$, giving the asserted change when $W$ and $W'$
+agree below $j$. Write $Q_i$ for the part of weight $i$. The chart
+\[
+ Z=[x]B(W),\qquad T=-[x]B(W-[x^p]),\qquad
+ F(x,W)=\sum_i x^i Q_i(B(W))
+\]
+satisfies~\eqref{fg:law}, as follows by multiplying denominators.
+For fixed $W$, $F(x,W+[x^p])=R([x](-B(W)))$ has degree at most $m$.
+
+\paragraph{Removing one residue.}
+The contribution from index $i$ to $F(x,W+[x^p])$ has all
+exponents of $x$ congruent to $i$ modulo $p$. Retain the indices
+$i\equiv r$. The corresponding part of $Q$ is $Z_0^r C(Z)$,
+since the exponent at $Z_0$ in each of its terms is congruent
+to $r$. The chosen term survives in $C$ with top exponent $k$.
+The factor $Z_0^r$ becomes $x^r$ in both charts. As $B$ is triangular
+and $K$ infinite, $C([x]B(W))$ is nonzero and so is its opposite
+translate. Thus $n,m\ge r$. Both charts now have exponents restricted to
+multiples of $p$. The two degree bounds in $x$ are $pN,pM$.
+
+There is an actual opposite polynomial of
+bound $pM$ in the first $h+1$ entries. Indeed substituting
+\[
+             Z=\sum_{j=0}^h p^j(-T)^{j+1}
+\]
+through position $h$ gives some opposite polynomial. Its
+homogeneous terms of weight greater than $pM$ vanish at $-B(W)$
+by the opposite chart bound. Each therefore vanishes at every
+$-[z]B(W)$. These vectors include every $T$ with $T_0\ne0$,
+since every vector with zeroth entry one is $B(W)$ for some $W$.
+A polynomial over an infinite field vanishing there is zero.
+
+\paragraph{Preserving both degree bounds.}
+Put $Z\circ A=Z+A+pZA$. If $A'$ is inverse to $A$ for
+this law, the replacement
+\[
+                  (Z,T)\longmapsto (Z\circ A,T\circ A')
+\]
+preserves~\eqref{fg:law}. The operation is commutative and
+associative, with identity zero, by direct expansion.
+For fixed $A$ the entry $(Z\circ A)_j$ has weight at most $p^j$
+and equals $Z_j$ plus a polynomial of the lower entries.
+Indeed $pZA$ in position $j$ depends only on the entries below
+$j$, and Witt addition is triangular. The same holds for $T$.
+If $A$ has entries zero below $j$ and $A_j=t$, this map fixes
+each entry of $Z$ below $j$ and sends $Z_j$ to $Z_j+t$.
+
+\clearpage
+\section{Isolating a highest power}
+\paragraph{A constant leading coefficient.}
+Let $k'$ be the greatest power of $Z_h$ occurring in $C$.
+Then $k'\ge k$. Among pairs with the two bounds $pN,pM$
+and this same highest power, we can arrange that its coefficient
+is a nonzero constant. Start with a pair whose coefficient $f$
+depends only on $Z_0,\ldots,Z_j$, initially $j=h-1$.
+If $f$ depends on $Z_j$, choose $t$ so that
+\[
+  f(Z_0,\ldots,Z_{j-1},Z_j+t)-f(Z_0,\ldots,Z_j)\ne0.
+\]
+Such a $t$ exists by infinitude of the field, as is seen by
+setting $Z_j=0$ and varying $t$. Subtract the original pair from
+its translate just described. That difference is its new
+coefficient of $Z_h^{k'}$ by triangularity. It has strictly
+smaller degree in $Z_j$ and introduces no later variables.
+Iterating and descending in $j$ gives the assertion.
+This uses finite differences and works even when all first
+derivatives of $f$ vanish.
+
+Retain only weights divisible by $p$ in the first polynomial,
+which we continue to denote by $C$. Its opposite chart has the
+same degree bound by Section~\ref{fg:face}. The only monomial of
+$C$ with exponent at least $k'$ in $Z_h$ is now $cZ_h^{k'}$,
+where $c\ne0$.
+
+\paragraph{The selected terms.}
+Give $x$ weight one and $W_j$ weight $p^{j+1}$, and write
+$C([x]B(W))=\sum_{i,e} b_{ie} x^i W^e$. Choose maximal index
+$D=i+\sum_j p^{j+1} e_j$, then the lexicographically greatest
+$\alpha=(e_{h-1},\ldots,e_1)$ among ties. Put
+$T_*=\sum_{j>0}p^j e_j$ for this tuple, so $p\mid T_*$.
+Let $i$ now denote the smallest $x$-exponent with this index
+and tuple. Write $H_0=(D-i)/p-T_*$. Because $W\mapsto W+[x^p]$
+is triangular and preserves the grading, the opposite coefficient
+at index $D$ and tuple $\alpha$ evaluated at $W_0=1$ is
+\begin{equation}\label{fg:G}
+ X^i\sum_{s\in S} c_s X^{ps}(1+X^p)^{H_0-s},
+ \qquad 0\in S\subseteq\{0,\dots,H_0\},\quad c_s\ne0 .
+\end{equation}
+It has degree at most $pM$ and order $i$ at zero, even when $p=2$.
+All $i+ps$ are at most $pN$. Both bounds hold as polynomial
+statements because $K$ is infinite.
+
+
+Here only the chosen tuple contributes, because translation fixes the
+coefficient of each successive highest coordinate. A term with a
+strictly smaller tuple cannot produce $\alpha$. Thus if the indices
+with this tuple are $i+ps$, the coefficients are
+$c_s=b_{i+ps,(\,H_0-s,e_1,\ldots,e_{h-1}\,)}$.
+
+To prove necessity it suffices to obtain~\eqref{fs:sum} for $k'$.
+Put $L=Pk'$. The next calculation bounds $D$ from below by
+$(h+1)L$ and forces $i\ge L+pT_*$. It uses the two parameters of a
+single polynomial substitution.
+\clearpage
+\section{A coefficient on the boundary plane}\label{fg:pivot}
+
+For a vector $Y$ of independent variables put
+\[
+  \mathcal L(t,u,Y)=\sum_{j=0}^h p^j[t^{h-j}]+[u]Y .
+\]
+Write $C_a$ for the part of $C$ of weight $a$.
+
+\begin{lemma}\label{fg:piv}
+We have $D\ge(h+1)L$. For every $s\in S$, with $a=i+ps$,
+the polynomial $C_a(\mathcal L(t,u,Y))$ has a nonzero coefficient at
+\[
+ u^{pT_*}\,t^{(h+1)(a-pT_*)-D}.
+\]
+In particular the indicated exponent of $t$ is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Set $Y'=[z]Y$, $L'=\mathcal L(t,t^{h+1}z,Y)$ and $b=1+tY'_0$.
+In length $h+1$ we have $p^{h+1}=0$, so telescoping gives
+\[
+ M'=[t^{h+1}](L')^{-1}
+   =\frac{[t]-p}{1+([t]-p)Y'} .
+\]
+The right hand side is regular at zero and $M'_0=t/b$. The vector
+$A$ defined by $V(A)=[t]-[b]M'$ is regular there, with
+\[
+ A(0)=\varphi(B(\varphi(Y'))).
+\]
+Indeed $V(A(0))=p(1-pY')^{-1}$ and $pY'=V(\varphi(Y'))$.
+Dividing by $[t]$ gives $L'=[t^h b] B([t^{-p}]A)$. Consequently
+\begin{equation}\label{fg:identity}
+  t^D C_a(L')=t^{(h+1)a}b^a
+          \sum_e b_{ae} t^{D-a-\sum_j p^{j+1}e_j} A^e.
+\end{equation}
+All displayed powers on the right have nonnegative exponents.
+
+For the first claim take $a=L$, the weight of the unique top term. At $t=0$, $Y_h=0$, the
+coordinates of $\mathcal L$ are $u^{p^j}Y_j$ for $j<h$ and $1$
+in position $h$. Thus $[u^{a-L}]C_a(\mathcal L(0,u,Y))$ is nonzero
+because distinct surviving monomials remain distinct. This is the
+coefficient of $t^{(h+1)(a-L)}z^{a-L}$ in $C_a(L')$.
+Comparing with~\eqref{fg:identity} gives the claim.
+
+For $a=i+ps$, take the coefficient at $t^{(h+1)a}$ on the right
+of~\eqref{fg:identity}. The surviving terms have index $D$ and use
+$A_0(0)=1$. For $j>0$, $A_j(0)$ has leading term
+$z^{p^{j+1}}Y_{j-1}^{p^2}$ plus terms using earlier coordinates.
+Hence the coefficient of $(Y_{h-2},\ldots,Y_0)^{p^2\alpha}$
+is precisely $c_s z^{pT_*}$. For $h=1$ the tuple is empty.
+Reading the left hand side in $t,z$ gives the asserted coefficient
+in $t,u$.
+\end{proof}
+
+\clearpage
+\section{Why the digit term is necessary}
+Set $k_0=L/p$. By Lemma~\ref{fg:piv} and the divisibilities already
+proved, define nonnegative integers $x,y,a,b$ by
+\[
+  i=L+pT_*+px,\quad D=(h+1)L+py,\quad pN=i+pa,\quad pM=i+pb.
+\]
+Thus $n,m\ge r+L$. Every $s\in S$ satisfies $s\le a$.
+When $a\le H_0$, the sum in~\eqref{fg:G} is nonzero and divisible
+by $(1+X^p)^{H_0-a}$, so $b\ge H_0-a$. The same inequality is automatic
+when $a>H_0$. Set $\Delta=a+b-H_0\ge0$. Substituting $D=i+pH_0+pT_*$
+gives
+\begin{equation}\label{fg:waste}
+ N+M=(h+2)k_0+E,\qquad E=x+y+\Delta .
+\end{equation}
+
+We claim that for every $s\in S$,
+\begin{equation}\label{ft:pivot}
+              F_h(p(x+s))<P\quad\Longrightarrow\quad i+ps=L .
+\end{equation}
+
+Indeed set $w=p(x+s)$, $d=i+ps$.
+By Lemma~\ref{fg:piv}, $C_d(\mathcal L(t,u,Y))$ has a nonzero
+term of $u$-degree $pT_*$ and $t$-degree $(h+1)w-py$.
+The sum of the $p^j[t^{h-j}]$ in $\mathcal L$ has entries
+$t^{(h-j)p^j}$ since its summands occupy disjoint positions.
+
+
+First expand $C_d(A+Y)$ using Witt addition with $A,Y$
+independent vectors. Substituting $A_j=t^{(h-j)p^j}$ and
+$Y\mapsto[u]Y$ and using homogeneity shows that some exponent $e$
+of $A$ in the expansion satisfies
+\[
+           \sum_{j=0}^h p^j e_j=L+w,\qquad
+           \sum_{j=0}^h(h-j)p^j e_j=(h+1)w-py.
+\]
+Put $l_b=\sum_{j<b}p^j e_j$ for $0\le b\le h$.
+Then $l_b\ge w\bmod p^b$. If $e_h<k'$, we also have
+$l_h\ge P+w$. Consequently
+\[
+ (h+1)w-py=\sum_{b=1}^h l_b
+ \ge P+w+\sum_{b=0}^{h-1}(w\bmod p^b)
+ =P+(h+1)w-F_h(w).
+\]
+This contradicts $F_h(w)<P$. Thus $e_h\ge k'$.
+Witt addition cannot increase the degree in the last slot of $A$.
+The only layer of $C$ that can yield such a term is the one
+of weight $L$. This proves~\eqref{ft:pivot}.
+
+\begin{proof}[Necessity in Theorem~\ref{ft:frontier}]
+Suppose $E<j=\phi(N)$. Then $x<j$ and $F_h(px)\le F_h(pj)<P$.
+Using~\eqref{ft:pivot} at $s=0$ gives $i=L$, so $x=T_*=0$.
+Using it again excludes every $s\in S$ with $0<s\le j$.
+By~\eqref{fg:G} the polynomial
+\[
+              \sum_{s\in S} c_s Y^s(1+Y)^{a-s}
+\]
+has degree at most $\Delta$. Indeed one changes the exponents
+$H_0-s$ to $a-s$ by multiplying or dividing by a power of
+$1+Y$ as appropriate. Since $j<H$ and $N=a+Hk'$, we have
+$j\preceq_p a$. Its coefficient of $Y^j$ is
+$c_0\binom aj\ne0$, contradicting $\Delta\le E<j$.
+Thus $N+M\ge(h+2)Hk'+\phi(N)$, which also gives the desired
+bound at $k$. The endpoint inequalities follow from $i\ge L$.
+Solving for $m$ gives~$m\ge r+p\max\{Hk,(h+2)Hk+\phi(N)-N\}$.
+\end{proof}
+
+\clearpage
+\section{Separating a scalar power}
+For sufficiency we first express a power of $Z_0$ as a difference
+of two polynomials with given degrees. Throughout this construction
+write $X=-T$ in the Witt ring, so
+\begin{equation}\label{fm:positive}
+                  Z-X=pZX,\qquad Z_0=X_0 .
+\end{equation}
+In particular the sign is applied to the vector, also in characteristic
+two. Each entry of $X$ is a polynomial in $T$ of the corresponding
+weight. We will use the usual weight rules for Witt operations.
+If the $j$th entries of two vectors have weights at most $c p^j$
+and $c' p^j$, their sum or difference has bound
+$\max(c,c')p^j$, and their product has bound $(c+c')p^j$.
+These follow from homogeneity of addition and separate homogeneity
+of multiplication under common Teichm\"uller scaling of each vector.
+The coordinate formulas are triangular, so the first $j+1$ entries
+of each input suffice.
+
+Fix $0\le d\le h$ and write $D_0=p^d$.
+
+\begin{lemma}\label{fm:scalar}
+If $u,v\ge0$ and $1\le u+v=l\le d+1$, there are polynomials $A(Z),B(T)$
+of weights at most $uD_0,vD_0$, involving only coordinates up to $d$,
+such that
+\[
+                         Z_0^{lD_0}=A(Z)-B(T).
+\]
+\end{lemma}
+\begin{proof}
+In the Witt ring consider $p^dZ^u X^v$.
+Whenever both exponents are positive, use
+\begin{equation}\label{fm:rec}
+ p^dZ^u X^v=p^{d-1}Z^u X^{v-1}-p^{d-1}Z^{u-1}X^v
+\end{equation}
+from~\eqref{fm:positive}. Iterating this identity terminates at pure
+powers of $Z$ or $X$. Each branch takes at most $l-1$ steps, so
+no division by $p$ occurs. We obtain $F(Z)-G(X)$ with degrees in
+those Witt vectors at most $u,v$. Multiplication by a fixed Witt
+integer has weight cost zero in the preceding rules.
+
+Over characteristic $p$, the coordinates below $d$ of $p^dW$
+vanish and the entry at $d$ is $W_0^{p^d}$. In particular the
+first $d$ entries of $F(Z)$ and $G(X)$ agree. Their difference at
+position $d$ is therefore ordinary scalar subtraction at that entry.
+Taking $A=F(Z)_d$ and $B=G(-T)_d$ proves the assertion, since
+\[
+                  (Z_0^u X_0^v)^{p^d}=Z_0^{lD_0} .
+\]
+\end{proof}
+
+The extension below uses differences between adjacent choices of the
+two degrees. Those differences have two representations of controlled
+weight. In a product this allows each summand to make a separate
+choice for the remaining factor.
+
+\begin{lemma}\label{fs:scalar}
+Let $0\le s\le h$, $1\le t\le s+1$, $D=tp^s$. Suppose $q,v\ge0$ and
+\begin{equation}\label{fs:pay}
+ j\preceq_p q,\quad F_{s+1}(j)<D
+          \quad\Longrightarrow\quad D+j\le q+v .
+\end{equation}
+There are polynomials of weights at most $q,v$ respectively in
+the first $s+1$ entries of $Z,T$ with difference $Z_0^D$.
+\end{lemma}
+
+\clearpage
+\section{The recursion over digit places}
+\begin{proof}
+A negative bound on either side will require that polynomial to be
+zero. This convention is useful for some of the intermediate terms.
+We induct on $s$. If $q\ge D$, take $Z_0^D$ and zero. If $v\ge D$,
+use zero and $-(-T_0)^D$.
+
+Suppose first $F_{s+1}(q\bmod p^s)<D$. Write $q=i p^s+j$,
+$0\le j<p^s$. Then $j\preceq_p q$. By~\eqref{fs:pay},
+$(t-i)p^s\le v$. Lemma~\ref{fm:scalar} with exponents $i,t-i$
+gives the required identity. This includes $s=0$.
+
+\paragraph{The first place at which the cutoff matters.}
+We are left with $s\ge1$ and $F_{s+1}(q\bmod p^s)\ge D$.
+Put $B=p^{s-1}$ and write
+\[
+             tp=sc+l,\qquad 1\le l\le s.
+\]
+Then $c\le\lfloor q/B\rfloor\bmod p$. Indeed if $w=q\bmod p^s$,
+then $sw\ge F_{s+1}(w)\ge tpB>scB$. In particular $c<p$.
+For $0\le j<B$ we have
+\begin{equation}\label{fs:capacity}
+ F_{s+1}(cB+j)=scB+F_s(j).
+\end{equation}
+Taking the subindex $cB$ in~\eqref{fs:pay} gives
+\[
+                   q+v\ge(s+1)cB+lB .
+\]
+
+\paragraph{The paired terms.}
+For each $0\le i\le s$ apply Lemma~\ref{fm:scalar} in position
+$s-1$ to obtain $A_i(Z)-B_i(T)=Z_0^{sB}$ with weights $iB,(s-i)B$
+as upper bounds. Choose $A_0=B_s=0$ at the extremes. Thus for
+$0\le i<s$,
+\[
+ L_i=A_{i+1}-A_i,\qquad R_i=B_{i+1}-B_i,\qquad
+ L_i(Z)=R_i(T),\qquad \sum_{i<s} L_i(Z)=Z_0^{sB}.
+\]
+Their two bounds are $(i+1)B,(s-i)B$.
+Expand the $c$th power of the sum, using the empty product for $c=0$.
+Every term has two representations with bounds
+\[
+                      JB,\quad ((s+1)c-J)B,\qquad c\le J\le sc.
+\]
+Call the residual allowances for this term
+$q'=q-JB$ and $v'=v-((s+1)c-J)B$.
+Their sum is at least $lB$. We claim that $Z_0^{lB}$ separates
+within these residual bounds. If either is negative, the other
+already suffices by the pure splits above.
+
+
+Otherwise take $j\preceq_p q'$ with $F_s(j)<lB$.
+As $F_s(B)=sB\ge lB$, necessarily $j<B$.
+The low digits of $q'$ agree with those of $q$ up to place $B$,
+so $cB+j\preceq_p q$. Equations~\eqref{fs:capacity}
+and~\eqref{fs:pay} yield
+\[
+                    lB+j\le q+v-(s+1)cB=q'+v'.
+\]
+Induction at $s-1$ now proves the claim. Multiply each residual
+split by its two equal representations of the corresponding term
+and add. The result has the asserted bounds and the difference
+$Z_0^{scB+lB}=Z_0^D$.
+\end{proof}
+\clearpage
+\section{An identity at adjacent coordinates}
+
+Write $h=a+b+1$, $a,b\ge0$, and let $Y$ be the vector keeping
+entries $0,\ldots,b-1$ of $X$ and setting the others to zero.
+Write
+\[
+ J_i(X)=\sum_{j=0}^{i-1}p^j X^{j+1},\qquad
+ S=Z-pZY,\qquad R_i=X+p J_i(X)(X-Y).
+\]
+We regard $S$ as a function of $Z$ and $R_i$ as a function of $T$.
+Indeed $X=\sum_{j<b}(-p)^j Z^{j+1}+(-p)^b Z^b X$, so taking
+the first $b$ entries of the displayed sum recovers $Y$ from $Z$.
+Consequently
+\begin{equation}\label{fm:cost}
+            \wt S_j\le (b+1)p^j,\qquad
+            \wt (R_i)_j\le(i+1)p^j.
+\end{equation}
+Set $R_{-1}=Y$. In particular $(R_{-1})_b=0$.
+This last equality uses truncation of $X=-T$ itself.
+
+For $i\ge0$ put $D_i=p^iX^i(X-Y)$. Direct subtraction gives
+\[
+             R_i-R_{i-1}=D_i,\qquad S-R_i=p ZD_i.
+\]
+The second equation follows from $Z=J_i(X)+p^iX^iZ$.
+The entries of $D_a$ below $a+b=h-1$ vanish. Hence
+$S_{h-1}=(R_a)_{h-1}$, and, writing $W$ for this common coordinate
+and $C=(R_{a-1})_{h-1}$, we have
+\begin{equation}\label{fm:adjacent}
+             S_h-(R_a)_h=(W-C)^p Z_0^P .
+\end{equation}
+Indeed, for a Witt vector $D$ zero below $j$,
+$(ZD)_j=Z_0^{p^j}D_j$, either by Verschiebung or by multiplication
+modulo the first $j+1$ entries. Apply this at $j=h-1$ and use
+$(pZD)_h=(ZD)_{h-1}^p$. All differences at a first potentially
+nonmatching entry are ordinary subtraction.
+
+Thus every split $A-B=Z_0^P$ gives the two expressions
+\begin{equation}\label{fm:insert}
+     S_h-W^p A
+             \ =\ (R_a)_h-W^p B-C^p X_0^P .
+\end{equation}
+On the left use $W=S_{h-1}$ and on the right use $W=(R_a)_{h-1}$.
+For a split with bounds $q,v$, the two expressions have bounds
+\[
+                 (b+1)P+q,\qquad (a+1)P+v .
+\]
+For the last term the bound follows from $\wt C\le a p^{h-1}$
+when $a\ge1$, and $C=0$ when $a=0$. On setting every entry
+of $Z$ below $h$ to zero, $S_h$ restricts to $Z_h$ and $W$ to zero.
+This proves visibility of the designated term.
+
+\clearpage
+\section{Assembling the prescribed monomial}
+Use first the two extreme scalar splits with $(q,v)=(0,P),(P,0)$.
+Letting $b$ run from $0$ to $h-1$ gives all pairs of degrees
+\[
+                  (Pj,P(h+2-j)),\qquad 1\le j\le h+1.
+\]
+Products of $k$ such factors realize every multiple of $P$
+between $Pk$ and $(h+1)Pk$ on the line of sum $(h+2)Pk$.
+Indeed every integer between $k$ and $(h+1)k$ is a sum of $k$
+integers between $1$ and $h+1$. Restriction to the highest axis
+gives $Z_h^k$. We call these the full grid factors.
+\begin{proof}[Sufficiency in Theorem~\ref{ft:frontier}]
+Put $n'=n-r$, $m'=m-r$. For every $j\preceq_p n'$ with
+$F_h(j)<P$, write $j=pu+w$, $0\le w<p$. We have
+$u\preceq_p N$, $F_h(pu)<P$ and $w\le n'\bmod p$.
+Multiplying~\eqref{fs:sum} by $p$ in its scaled part gives
+\begin{equation}\label{fs:raw}
+                   (h+2)Pk+j\le n'+m'.
+\end{equation}
+Write $n'=PX+q$, $m'=PY+v$ with $0\le q,v<P$, so $X,Y\ge k$.
+If $X+Y\ge(h+2)k$, use the full grid construction.
+Otherwise~\eqref{fs:raw} at $j=0$ gives $X+Y=(h+2)k-1$.
+For $j\preceq_p q$ with $F_{h+1}(j)<P$, we have $j\preceq_p n'$
+and $F_h(j)<P$. Thus~\eqref{fs:raw} gives $P+j\le q+v$.
+Lemma~\ref{fs:scalar} with $s=h,t=1$ splits $Z_0^P$.
+
+Take $b=\min(h-1,X-k)$, $a=h-1-b$. Then $a\le Y-k$.
+Use this split in~\eqref{fm:insert} with the adjacent indices $a,b$.
+The designated term $Z_h$ has bounds $(b+1)P+q,(a+1)P+v$.
+The remaining allowances in units of $P$ are
+\[
+ X-b-1,\qquad Y-a-1.
+\]
+Each is at least $k-1$ and their sum is $(h+2)(k-1)$.
+A product of $k-1$ full grid factors therefore fits, with the
+empty product allowed. Multiplying by this product and then by
+$Z_0^r=(-T_0)^r$ gives the result. The designated monomial survives
+by restricting the product before the last multiplication to
+the highest axis.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The Lean file \texttt{InverseWittFrontier.lean}
+proves \texttt{frontier\_iff} and \texttt{minimum\_iff} in
+\texttt{ABCHeight.InverseWitt}. It applies~\eqref{ft:pivot}
+at the least degree and again at each competing degree, then
+compares the single coefficient at $Y^j$. The nine modules
+use ordinary Witt coordinates throughout.
+The result concerns this local polynomial question and gives no
+integer $abc$ height bound on its own.
+
+\paragraph{Acknowledgment.}
+The \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L960-L1053}{simultaneous vanishing argument in OpenAI's proof of $abc$} motivated the underlying
+degree problem. AI systems assisted with proofs, formalization,
+calculations and writing. This draft is for review.
+\end{document}

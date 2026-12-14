@@ -117,6 +117,7 @@ Paper 53 bounds common divisors of polynomials in rounded powers. For the benchm
 | 00Z.3 | [Airy functions and exceptional abc triples](airy-endpoint.pdf) | [TeX](airy-endpoint.tex) | [Guide](../proofs/00z-large-abc-ratios.md) · [Checks](../scripts/airy-endpoint/README.md) |
 | W1 | [A sharp degree bound for inverse Witt units](inverse-witt-units.pdf) | [TeX](inverse-witt-units.tex) | [Lean and checks](../upstream/witt/README.md) |
 | W2 | [Exact rounding of degrees for inverse Witt units](witt-rounding.pdf) | [TeX](witt-rounding.tex) | [Lean and checks](../upstream/witt/rounding/README.md) |
+| W3 | [The degree region for inverse Witt units](inverse-witt-frontier.pdf) | [TeX](inverse-witt-frontier.tex) | [Lean and checks](../upstream/witt/frontier/README.md) |
 | 01 | [Two norms and one elliptic denominator in the integer abc conjecture](two-norms-one-denominator.pdf) | [TeX](two-norms-one-denominator.tex) | [93](../proofs/93-two-norms-and-one-denominator.md) · [94](../proofs/94-two-prime-denominator-support.md) |
 | 02 | [Prime powers shared by sparse sets of exponential values](prime-powers-in-a-band.pdf) | [TeX](prime-powers-in-a-band.tex) | [95](../proofs/95-prime-powers-in-a-band.md) |
 | 03 | [The prime above 29 and primitive norms in a Pell family](two-coordinates.pdf) | [TeX](two-coordinates.tex) | [97](../proofs/97-two-real-coordinates.md) |
