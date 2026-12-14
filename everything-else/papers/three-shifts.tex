@@ -1,0 +1,1204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Three shifts and exponential Witt length},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} THREE SHIFTS AND EXPONENTIAL WITT LENGTH}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{1pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\setlength{\emergencystretch}{1em}
+\heading{Three shifts and exponential Witt length}
+\begin{abstract}
+How long must two Witt vectors be for one polynomial to vanish
+to nearly maximal order in three directions? In odd characteristic
+the first weight and the substitution of a square already force
+exponential length. We use three independent translations over the
+prime field. Separating the errors in the two tests gives the lower
+bound $4+\exp(1/(40\eps))$ for the three systems and tolerances in
+the prescribed-point construction in OpenAI's proof of $abc$,
+when $p\ge s$. We also give bounds uniform in all odd primes.
+\end{abstract}
+
+\section{Statement and scope}
+Let $s\ge2$ and let $p$ be an odd prime. Over a field of
+characteristic $p$ take a nonzero polynomial $f$ of weighted
+degree at most $D>0$ in two length-$s$ $p$-typical Witt vectors
+$X_1,X_2$, with slot $i$ of weight $p^i$.
+Express $f$ in each of the pairs of Witt coordinates
+\[
+     (X,Y)=(X_1,X_2),\quad (X_2,X_1),\quad (X_1+X_2,X_2).
+\]
+In each system let $\nu$ be the least $X$-weight of a monomial
+and $v_2$ the order of divisibility by $G_0$ after $X=G^2$
+with $G$ a fresh Witt vector. Bars denote arithmetic means
+over the three systems. Put $h_j=\sum_{i=1}^j 1/i$ for $j>0$
+and $h_j=0$ otherwise.
+
+\begin{theorem}\label{tm:main}
+If $2\bar\nu\ge\lambda D$ and $2\bar v_2\ge\lambda D$, then
+\[
+  1-\lambda\ge\frac{1}{a+C h_{s-2}},\qquad a=\frac{6p}{p-1},
+\]
+where
+\[
+  C=\begin{cases}
+  14 & p^3\ge s-3,\\[2pt]
+  14+\dfrac{6}{p^3-1}+\dfrac{2}{p^2(p-1)}&p^3<s-3 .
+  \end{cases}
+\]
+In particular $a\le9$ and $C\le14+40/117$.
+\end{theorem}
+
+For $p=3$ the coefficient $14$ applies through $s=30$.
+Since $h_{s-2}\le1+\log(s-1)$, the bound implies
+\[
+                 s\ge1+\exp\left(\frac{1}{C(1-\lambda)}
+                                             -1-\frac{a}{C}\right).
+\]
+The condition is local to the auxiliary polynomial. It gives no
+height bound on integer triples on its own.
+
+\clearpage
+\section{Two different errors}\label{tm:errors}
+
+In the two tests, the prescribed orders can have different errors.
+Write
+\begin{equation}\label{tm:separate}
+       2\bar\nu\ge(1-v)D,\qquad
+       2\bar v_2\ge(1-u)D .
+\end{equation}
+In terms of $(v,u)$ the harmonic coefficient times the error is
+$12v+2u$ in large characteristic. The distinction matters because
+the square test permits a larger error than the first test.
+
+\begin{theorem}\label{tm:target}
+Suppose $0<\eps<1/100$ and~\eqref{tm:separate} holds for
+one of the pairs below. Each entry is a lower bound for $s$.
+\[
+\begin{array}{@{}lccc@{}}
+ \toprule
+  & (v,u) & p\ge s & \text{every odd }p\\
+ \midrule
+ \text{Prescribed point}
+    &(2\eps,8\eps)
+    &4+\exp\!\left(\frac{1}{40\eps}\right)
+    &4+\frac12\exp\!\left(\frac{117}{4760\eps}\right)\\[4pt]
+ \text{Counting conditions}
+    &(\eps/2,4\eps)
+    &4+\frac53\exp\!\left(\frac{1}{14\eps}\right)
+    &4+\exp\!\left(\frac{117}{1658\eps}\right)\\
+ \bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\paragraph{Which specifications are being tested?}
+OpenAI use precisely these
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1452-L1460}{three coordinate systems}.
+In their proposition
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L981-L1012}{\emph{Auxiliary polynomial at a prescribed point}},
+take $e=2$, the coefficient of degree zero in the increment, and
+set the additional Witt factor equal to one. The two lower orders
+are $(1/2-\eps)D$ and $(1/2-4\eps)D$. Nonvanishing at the
+target ensures that the polynomial is nonzero. Even after
+discarding the target, the derivatives and all the other powers,
+the first row is necessary for such a polynomial to exist.
+The proposition gives a sufficient length of
+$2^{\lceil10^6/\eps\rceil}$ in its stated range of parameters.
+
+In the lemma
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1039-L1053}{\emph{Number of vanishing conditions}},
+the corresponding orders are $(1/2-\eps/4)D$ and
+$(1/2-2\eps)D$. The lemma charges for a single coordinate system
+in a common space. If the proportion of linear conditions
+per system is $\xi<1/3$, all three together have codimension at
+most $3\xi$ times the dimension of that space. A nonzero
+solution exists and the second row applies.
+
+\paragraph{Why separate the errors?}
+Taking the larger error in both tests would give only
+$1+\exp(1/(112\eps)-23/14)$ in the first row for $p\ge s$.
+We track the first error through the leading coefficients and
+the third mark. Only the power test needs the second error.
+Section~\ref{tm:proof} gives the calculation and its exact
+relation to the Lean statements.
+
+\clearpage
+\section{Several additive shifts}\label{new:shift}
+
+Let $v_r(z)=(z,z^2,\ldots,z^r)$ and assign weights $1,i$ to
+$B,Y_i$ for $1\le i\le r$. Write $\omega(P)$ for the difference
+between the greatest and least ordinary degrees in the $Y_i$
+among the terms of a nonzero polynomial $P$, ignoring $B$.
+
+\begin{theorem}\label{new:rank}
+Over a field of characteristic $p>0$, let $P(B,Y)$ be nonzero
+and homogeneous of weight $L$. Let $c_1,\ldots,c_d$ be linearly
+independent over $\F_p$, $d\ge1$. Suppose
+\[
+  \deg_B P(B,Y)\le D_0,\qquad
+  \deg_B P(B,Y+c_l v_r(B))\le D_1
+                 \quad(1\le l\le d).
+\]
+For $k=\lfloor r/p^d\rfloor$, one has
+\begin{equation}\label{new:exact}
+ L\le rD_1+D_0\sum_{b\ge0}\left\lfloor r/p^{bd}\right\rfloor
+          +\frac{kp}{p-1}\,\omega(P).
+\end{equation}
+In particular $r<p^d$ gives $L\le r(D_0+D_1)$ without any
+restriction on ordinary degrees.
+\end{theorem}
+
+A coefficient taken after a power-sum substitution will have a
+degree restriction along each diagonal $z_i=B$. We first explain
+how all these restrictions can be used without repeatedly
+paying the degree in $B$.
+
+\begin{lemma}\label{new:diag}
+Let $S(B,z_1,\ldots,z_e)$ be a nonzero homogeneous polynomial
+of ordinary degree $a$, with $\deg_B S\le D_0$.
+Let $r\ge1$. Suppose that for each $i$, after putting $z_i=B+t$,
+the coefficient of $t^j$ has degree in $B$ at most
+$D_i+(r-1)j$ for every $j\ge0$, with $D_i\ge0$.
+Then
+\[
+                         a\le rD_0+\sum_{i=1}^e D_i.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $e$, the assertion being immediate for $e=0$.
+Let $j$ be the exact order of $S$ along $z_e=B$ and write
+$S=(z_e-B)^j S'$. Then $\deg_B S'\le D_0-j$. At the other
+diagonals the factor removed is independent of $t$, so the same
+bounds there remain valid for $S'$. On putting $z_e=B$ in $S'$
+we get a nonzero polynomial of $B$-degree at most $D_e+(r-1)j$.
+Thus some nonzero coefficient at $z_e^b$ in $S'$ has
+$b\le D_e+(r-1)j$. It inherits every other diagonal condition.
+By induction $a-j-b\le r(D_0-j)+\sum_{i<e}D_i$, as required.
+\end{proof}
+
+\clearpage
+\section{Independent power sums}\label{new:powers}
+
+For $1\le l\le d$ set
+\[
+ q_l=\lfloor r/p^{l-1}\rfloor,\quad
+ q_{d+1}=k,\quad s_l=q_l-q_{l+1}.
+\]
+Thus $s_l$ counts indices prime to $p$ through $q_l$, and
+$\sum_l s_l=r-k$. Introduce that many independent variables
+$z_{lj}$ with $1\le j\le s_l$. Put
+\[
+       W_i=\sum_{l=1}^d c_l\sum_{j=1}^{s_l}z_{lj}^i
+                       \qquad(1\le i\le r).
+\]
+We work in a perfect closure only for expressions with fractional
+powers. Every comparison can be made after a common Frobenius power.
+
+\begin{lemma}\label{new:independent}
+The $W_i$ with $k<i\le r$ are algebraically independent.
+Each $W_i$ with $1\le i\le k$ is a linear combination of terms
+$W_j^{1/p^b}$ with $j>k$ and $b\ge1$.
+\end{lemma}
+\begin{proof}
+Group the indices into chains
+$u,pu,\ldots,p^{a-1}u$ where $p\nmid u$ and
+$p^{a-1}u\le r<p^a u$. In each chain the last $\min(a,d)$
+indices exceed $k$. Take
+\[
+       V_{ub}=W_{p^b u}^{1/p^b}
+              =\sum_l c_l^{1/p^b}\sum_{j=1}^{s_l} z_{lj}^{u}
+                   \quad(0\le b<a).
+\]
+For $a\ge d$ the coefficient matrix of the final $d$ rows is
+invertible. Indeed after a common Frobenius power these are
+consecutive powers $1,p,\ldots,p^{d-1}$ of the $c_l$ in reverse
+row order. A nontrivial row dependence would give a nonzero
+additive polynomial of degree at most $p^{d-1}$ vanishing on
+their $\F_p$-span of size $p^d$. The same argument applies to
+any final $b'$ rows and first $b'$ columns for $b'\le\min(a,d)$.
+This expresses the earlier entries of a chain in the required form.
+
+Pass to the perfect closure of the coefficient field only, keeping
+the $z_{lj}$ independent. Take a relation on the differentials of the
+selected $V_{ub}$ over this rational function field.
+Inspect the first group of variables. The matrix
+$(u z_{1j}^{u-1})_{u,j}$ for $p\nmid u,\ u\le q_1$ is square and
+invertible since its determinant has distinct nonzero monomials.
+Thus each chain separately gives a relation on its first column
+of coefficients. Chains of length one disappear. At group $l$ only
+chains of length at least $l$ remain, indexed by $u\le q_l$ prime
+to $p$. The same argument gives the relation on column $l$.
+The square submatrices above now force all coefficients to vanish.
+A nonsingular Jacobian gives algebraic independence. Indeed, over the enlarged coefficient field a nonzero relation of least degree would have a nonzero partial derivative, since otherwise it is a $p$th power. Differentiating would contradict minimality. Independence persists on taking the indicated powers of the $V_{ub}$.
+\end{proof}
+
+\clearpage
+\section{The cost of the missing coordinates}\label{new:cost}
+
+\begin{proof}[Proof of Theorem~\ref{new:rank}]
+We induct on $r\ge1$, omitting the recursive step when $k=0$.
+
+For a tuple $\beta$ let
+\[
+                  S_\beta=[Y^\beta]P(B,Y+W).
+\]
+If nonzero this polynomial has degree $L-\wt\beta$ in $B,z$,
+where $\wt\beta=\sum_i i\beta_i$. It has $B$-degree at most $D_0$.
+Setting $z_{lj}=B+t$ introduces the shift $c_l v_r(B)$ and the
+error $c_l(v_r(B+t)-v_r(B))$. In this error the coefficient at
+$t^a$, $a\ge1$, has $B$-degree at most $r-a\le(r-1)a$ whenever
+nonzero. All remaining substitutions are independent of $B,t$.
+The $D_1$ bound and Lemma~\ref{new:diag} therefore give
+\begin{equation}\label{new:residue}
+           S_\beta\ne0 \quad\Longrightarrow\quad
+           L-\wt\beta\le rD_0+(r-k)D_1 .
+\end{equation}
+When $k=0$, take $\beta=0$ by Lemma~\ref{new:independent}.
+
+Suppose $k>0$. Choose the lexicographically greatest tuple
+$\alpha$ in the variables $Y_{k+1},\dots,Y_r$ occurring in $P$.
+Its coefficient $P_\alpha$ in the low variables has the same two
+degree bounds, since translation can only lower the high tuple.
+Put $\omega=\omega(P)$ and $\omega'=\omega(P_\alpha)$.
+Choose a term $B^aY^\beta$ in $P_\alpha$ with $|\beta|$ maximal,
+using zero padding on both tuples.
+
+Write $W=(W_{\rm lo},W_{\rm hi})$ with cutoff $k$. Form
+\[
+        S_\beta(z)=[Y^\beta]P\bigl(B,Y+(zW_{\rm lo},W_{\rm hi})\bigr),
+\]
+where $z$ is a new scalar variable. In this expression expand
+each low $W_i$ in the independent high ones by
+Lemma~\ref{new:independent}. The coefficient
+$R(z)$ of $B^a W_{\rm hi}^{\alpha}$ has nonzero constant term.
+Indeed at $z=0$ this coefficient is just the chosen coefficient
+of $P$, since the residual low tuple is exactly $\beta$.
+
+\clearpage
+For a contribution to $[z^j]R(z)$, let $q$ count the factors from
+high variables. Each of the $j$ low factors contributes at most
+$1/p$ to ordinary degree in the high $W_i$. Thus
+\[
+                |\alpha|\le q+j/p.
+\]
+The source term has ordinary degree $|\beta|+q+j$, whereas the
+chosen term has degree $|\beta|+|\alpha|$ and is at least $\omega'$
+above the global minimum. Hence
+\[
+       (1-1/p)j\le q+j-|\alpha|\le\omega-\omega'.
+\]
+It follows that $S_\beta(z)$ has a nonzero coefficient at
+$(z-1)^j$ for some $j\le p(\omega-\omega')/(p-1)$. Expand first
+at $Y+W$ and then add $(z-1)W_{\rm lo}$ in the low coordinates.
+This shows that $S_{\beta+\eta}\ne0$ for some low tuple $\eta$
+with $|\eta|=j$. Equation~\eqref{new:residue} gives
+\[
+ L-\wt\beta\le rD_0+(r-k)D_1+\frac{kp}{p-1}(\omega-\omega').
+\]
+Here the coefficient of $\omega-\omega'$ uses $k$, since the
+extra tuple is supported only in the first $k$ positions.
+
+Apply the induction hypothesis to the polynomial $P_\alpha$, of
+weight $L-\wt\alpha=a+\wt\beta$. It gives
+\[
+ \wt\beta\le kD_1+D_0\sum_{b\ge0}\left\lfloor k/p^{bd}\right\rfloor
+                    +\frac{\lfloor k/p^d\rfloor p}{p-1}\omega'.
+\]
+Add the inequalities, using $\lfloor k/p^d\rfloor\le k$ and
+$\lfloor k/p^{bd}\rfloor=\lfloor r/p^{(b+1)d}\rfloor$.
+This proves~\eqref{new:exact}.
+\end{proof}
+
+\paragraph{Example.}
+Take $p=3$, $d=3$. The theorem gives $L\le r(D_0+D_1)$ through
+$r=26$. At $r=27$ it gives
+\[
+                 L\le 28D_0+27D_1+\tfrac32\omega(P).
+\]
+Here the chain $1,3,9,27$ is the first to need four independent
+directions. The proof uses the last three coordinates of this chain
+and accounts for the first coordinate in the induction. In the
+application below, three shifts arise from the three pairs of
+marked points.
+
+\clearpage
+\section{Two charts and three marks}\label{wv:charts}
+
+We may work over an algebraic closure, since our conditions
+are polynomial identities. We recall the Witt operations used below. Write $[a]=(a,0,\ldots,0)$
+and let $V$ shift coordinates by one. With coordinates numbered
+from zero, the ghost polynomials are
+$\sum_{i=0}^j p^i U_i^{p^{j-i}}$. Addition, negation and multiplication
+are defined by the corresponding operations on these polynomials
+over the integers, followed by reduction modulo $p$.
+Slot $j$ of a sum or negative is homogeneous of weight $p^j$, and
+a product is bihomogeneous of that weight in each vector. We use
+\[
+ U=\sum_i V^i[U_i],\qquad ([a]U)_i=a^{p^i}U_i,\qquad
+ V^i[u]V^j[v]=V^{i+j}[u^{p^j}v^{p^i}],
+\]
+where the last expression is zero beyond the truncation.
+These identities and the integrality of the recursion are verified
+directly from the ghosts in
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L858-L919}{the ring laws and pure-slot formulas}.
+Over a perfect field one can write $U=\sum_i p^i[u_i]$ with
+$u_i^{p^i}=U_i$. Indeed $p=V[1]$ in characteristic $p$, as is
+seen by comparing the ghosts of $p$ and $V[1]$ modulo $p^{j+1}$
+in position $j$. Such congruences imply congruence of the slots
+modulo $p$, successively by the binomial theorem.
+A vector is invertible when its base $U_0$ is nonzero, by a
+finite geometric series.
+
+\paragraph{Sections.}
+A section of degree $d$ is a pair of slot polynomials $F(u),F^*(v)$
+with $F(u)=u_0^d F^*(u^{-1})$ for $u_0\ne0$. At the marks
+$0,\infty,-1$ use respectively the expressions
+$F(U), F^*(U), F(U-1)$. Write $\nu$ for minimum slot weight in $U$,
+and $v_e$ for order in $w_0$ after $U=w^e$, in each expression.
+Throughout the reduction the only required power test is $e=2$,
+which is prime to $p$.
+
+\begin{lemma}\label{wv:reduction}
+It suffices to prove Theorem~\ref{tm:main} for sections of positive
+degree $d$, with $D=d$ and all the inequalities imposed individually
+at the three marks.
+\end{lemma}
+
+\begin{proof}
+Assume $\lambda>0$, as the theorem is immediate otherwise.
+Choose any nonzero homogeneous part of $f$. Its individual orders
+cannot decrease. For the power tests this follows by assigning slot
+$i$ of $G$ weight $p^i/e$ and keeping the weights on $Y$. Substitution
+then preserves total degree, so different homogeneous parts cannot
+cancel. The selected degree $d\le D$ is positive by the first
+order condition.
+
+In the space of homogeneous degree-$d$ polynomials impose all the original
+individual lower bounds, taking each bound to be the corresponding
+order of $f$ itself. This nonzero linear space is stable under
+simultaneous multiplication of both vectors by any principal unit
+$\mu$ (a unit with base one). The coordinate systems commute with
+the action, which preserves the first weight. For the power test,
+write $\mu=\eta^e$ with $\eta$ principal. This is possible since
+the power map is triangular with diagonal $e$ on the positive slots.
+Then substitute $\eta G,\mu Y$ in the power test, preserving $G_0$.
+
+These actions commute and are unipotent. In fact the $p$-th power
+of $1+p^i A$, for $i\ge1$, lies in $1+p^{i+1}W_s(k)$, so each
+action has $p$-power order. If any acts nontrivially, its fixed
+space is nonzero, proper and stable under all the others. Induction
+on dimension gives a nonzero common invariant $f_0$.
+On $Y_0\ne0$ it satisfies
+\[
+ f_0(X,Y)=Y_0^d f_0(X/Y,1)
+\]
+by factoring out the Teichm\"uller scalar and the principal unit.
+Consequently $F(u)=f_0(u,1)$, $F^*(v)=f_0(1,v)$ define a nonzero
+section. Specializing the second variable of each system to one
+can only increase the stated orders.
+
+Finally permute the marks using the six fractional linear maps
+generated by $u\mapsto1/u$ and $u\mapsto-1-u$ over the Witt ring.
+The induced action on sections is ordinary homogenization on the
+base. To check regularity, represent a point by a pair of Witt
+vectors with at least one base nonzero, use the displayed formula
+or the opposite chart, and apply the invertible linear change to
+the pair. On a given chart the resulting rational functions are
+regular everywhere, since one transformed denominator is a unit
+at each point and the two formulas agree on the overlap.
+
+In local coordinates the marked parameter changes by
+$U\mapsto U a(U)$ for a regular Witt unit with base $a_0(U_0)$,
+$a_0(0)\ne0$, and the scalar trivialization changes by a base unit.
+The weight order is unchanged by product homogeneity and the
+inverse change. For power order solve $b(w)^e=a(w^e)$ in the
+$w_0$-adic completion, extending constants if needed. The base
+has a root with nonzero constant term, and each higher equation
+has unit slope $e b_0^{(e-1)p^i}$. The root slot $b_i$ depends
+only on the slots of $w$ through index $i$. In $w'=w b(w)$ the base
+is $w_0$ times a unit. Modulo $w_0$ the higher slots are
+$b_0(0)^{p^i}w_i$ plus lower-slot terms, since the term with
+$b_i$ has a factor $w_0^{p^i}$. This substitution is injective
+on the residue polynomial ring, hence preserves order.
+Now $(w')^e=w^e a(w^e)$, as required.
+The product of all six transforms has degree $6d$ and each
+individual order is six times the former mean, by additivity.
+\end{proof}
+
+\section{Successive leading coefficients}\label{wv:flag}
+
+Start from a section $F_{s-1}$ of degree $d_{s-1}=d$ with the
+individual bounds of Lemma~\ref{wv:reduction}. In length $j+1$
+let $K_j$ be $p^j$ times the degree of $F_j$ in slot $j$.
+Taking the leading coefficient gives a nonzero section $F_{j-1}$
+of length $j$, with
+\begin{equation}\label{wv:shift}
+ d_{j-1}=d_j-2K_j .
+\end{equation}
+Indeed, in slot $j>0$, inversion is affine-linear of slope
+$-u_0^{-2p^j}$. This follows by perturbing that slot, an ideal
+of square zero on which multiplication acts by the $p^j$-th
+power of the base. Absorb the constant sign into the opposite
+coefficient. At $-1$ the translation has leading slope one.
+At length one we have an ordinary binary form, so $d_0\ge0$
+and all degrees in \eqref{wv:shift} are nonnegative.
+
+Put $\Delta=(1-\lambda)d$. At every mark the orders of $F_j$ satisfy
+\begin{equation}\label{wv:propagate}
+ 2\nu\ge d_j-\Delta,\qquad
+ 2v_e\ge(e-1)(d_j-\Delta).
+\end{equation}
+For the first inequality, extracting the leading coefficient loses
+at most $K_j$ in weight. For the second, slot $j$ of $w^e$ has slope
+$e w_0^{(e-1)p^j}$, so the loss is at most $(e-1)K_j$.
+At length one summing the three ordinary orders gives
+$d_0\le 3\Delta$, and hence $\Delta\ge0$.
+
+Normalize the affine coordinate $u$ on $u_0\ne0$ as
+\[
+ u=[u_0]U,\qquad U=1+\sum_{i=1}^j p^i[x_i],
+ \qquad u_i=u_0^{p^i}x_i^{p^i}.
+\]
+Thus $F_j(u)=\sum_H u_0^H Q_H(x)$, separated by total slot weight.
+We call the $x_i$ the normalized digits. We work in a perfect
+closure when taking $p$-power roots in these variables, comparing
+monomials after clearing a common Frobenius power. Degree in the
+normalized digits is ordinary total degree, allowing exponents
+with $p$-power denominators.
+
+\begin{lemma}\label{wv:flaglemma}
+There is a component $Q=Q_H$ whose lexicographically largest tuple
+of exponents, read from the last slot down, is $(K_j,\ldots,K_1)$.
+For \emph{every} nonzero component of this section write $M_e$
+for its degree after replacing $U$ by the $e$-th power of
+a variable principal unit, allowing signed $e$. Then
+\[
+ \left|H-\frac{d_j}{2}\right|\le\frac\Delta2,\quad
+ M_1\le H,\quad M_{-1}\le d_j-H,\quad
+ M_2+M_{-2}\le d_j+\Delta.
+\]
+\end{lemma}
+\begin{proof}
+Successive leading terms have nonzero final coefficient, so the
+tuple occurs. No larger one occurs before separating base weights.
+In the opposite chart the component has base exponent $d_j-H$
+and its argument undergoes inversion. Thus \eqref{wv:propagate}
+at the two marks gives the bound on $H$. Regularity gives the next
+two bounds, because a normalized monomial of degree $a$ with base
+exponent $H$ contributes base order $H-a$ in the original coordinates.
+Terms at distinct base weights cannot cancel. After $u=w^e$ the
+base exponent is $eH$ and in the opposite chart it is $e(d_j-H)$.
+At $e=2$, subtracting the orders from \eqref{wv:propagate}
+gives
+\[
+  M_2\le 2H-(d_j-\Delta)/2,\qquad
+  M_{-2}\le 2(d_j-H)-(d_j-\Delta)/2.
+\]
+Adding gives the claim.
+\end{proof}
+
+\subsection{The initial estimate}\label{wv:start}
+
+\begin{lemma}\label{wv:first}
+One has $(p-1)d_1+(p+1)d_0\le6p\Delta$.
+\end{lemma}
+\begin{proof}
+At length two write $x=u_0$ and $R=u_1/x^p$.
+The two weight conditions give
+$F_1=x^a B(x,R)$ for some integer $a$ with $\deg_x B\le\Delta$.
+Indeed all base exponents lie in an interval of length $\Delta$.
+Also $k_1=\deg_R B=(d_1-d_0)/(2p)$ by \eqref{wv:shift}.
+Put
+\[
+ G(x)=\frac{x^p+1-(x+1)^p}{p x^p},
+\]
+dividing the numerator coefficients by $p$ before reduction.
+In the parameter $u+1$ at the third mark the two slots are
+$x+1$ and $x^p(R+G)$. Let $\gamma$ denote minimum weight with
+weights $1,p$ in $x+1,R+G$, expanding at $x=-1$.
+This computes the desired order since $x$ is a unit there.
+
+On $k[x,R]$ use $\mathcal D=x\partial_x-\partial_R$.
+It preserves the degree bounds in both variables, and lowers
+$\gamma$ by at most one since
+$\mathcal D(R+G)=-((x+1)/x)^{p-1}$.
+Let $A$ be an irreducible factor of $B$ of bidegree $(h,l)$ with
+$l>0$. Then $A$ does not divide $\mathcal D A$.
+Otherwise the ideal $(A)$ is stable under
+$\mathcal D^p-\mathcal D=\partial_R$, and also under $x\partial_x$.
+The identity follows on monomials in characteristic $p$.
+Since $A$ is coprime to $x$, both partial derivatives must vanish by
+their degrees, contradicting irreducibility over a perfect field.
+
+The Sylvester resultant in $R$ of $A,\mathcal D A$, using degree
+bounds $l,l$, is nonzero and of $x$-degree at most $2hl$.
+In fact $A$ is primitive and the two polynomials have no common
+factor over $k(x)$. Padding the second row polynomial to degree
+$l$ multiplies the usual resultant by a power of the nonzero
+leading coefficient of $A$, up to sign. Equivalently, add a
+generic scalar multiple of $A$ to the second polynomial.
+Translation from $R$ to $R+G$ preserves this resultant.
+Every determinant term has order at $x=-1$ at least
+$l(2\gamma(A)-1-pl)$. Indeed each coefficient at index $i$
+costs at least $\gamma(A)-pi$ in the first $l$ rows and
+$\gamma(A)-1-pi$ in the other $l$ rows. The sum of the indices
+in any term is $l^2$, by subtracting the row shifts
+$0,0,\ldots,l-1,l-1$ from the column indices $0,\ldots,2l-1$.
+Consequently $\gamma(A)\le h+(1+pl)/2$ for $l>0$.
+For $l=0$ we have $\gamma(A)\le h$ directly.
+Sum over the factors with multiplicity to get
+\[
+ \frac{d_1-\Delta}{2}\le\gamma(B)
+ \le\Delta+\frac{p+1}{2}k_1=\Delta+\frac{p+1}{4p}(d_1-d_0) ,
+\]
+which proves the lemma.
+\end{proof}
+
+\section{A bound for two consecutive digits}\label{wv:two}
+
+We give the local estimate used to start the iteration. All degrees in the
+next lemma refer to normalized digits.
+
+\begin{lemma}\label{wv:mixed}
+Let $\ell\ge2$ and let
+\[
+ U=1+\sum_{a=1}^{\ell}p^a[C_a],\qquad
+ U^{-1}=1+\sum_{a=1}^{\ell}p^a[C'_a].
+\]
+Write $n,m$ for the degrees of a nonzero polynomial $Q$ expressed
+in $C,C'$ respectively. In the largest exponent tuple of $Q$,
+read lexicographically from the last digit, let $K,J$ be the
+exponents of $C_\ell,C_{\ell-1}$. Then
+\[
+ n+m\ge(\ell+1)K+\ell J .
+\]
+\end{lemma}
+
+\begin{proof}
+Throughout this proof individual digits are Teichm\"uller digits.
+One may clear any fractional exponents throughout a calculation by
+raising it to a sufficiently large common $p$-power. All exponents
+and degree bounds are then divided by the same number.
+
+We use the elementary homogeneity of Witt addition. Its digit of index $b$ depends only on the inputs through index $b$. It is the sum of the two digits at $b$ plus a function of earlier inputs, by reduction modulo $p^{b+1}$. These functions are polynomials with $p$-power denominators in the exponents by the Witt addition polynomials and the relation $U_r=C_r^{p^r}$. Multiplication by $[z]$ scales every digit by $z$ and commutes with addition. Comparing powers of an indeterminate $z$ shows that every carry is homogeneous of total degree one. The same scaling argument gives homogeneity of degree $a$ for all digits of an $a$th power.
+
+A constant principal-unit translation preserves both degree filtrations, since multiplication by that unit sends each digit to itself plus a polynomial of degree at most one in strictly earlier digits. The degree bound follows by varying also the zeroth digit and scaling the entire Witt vector by a Teichmüller scalar. The triangular property follows from the zeroth digit of the multiplying unit being one. The inverse chart transforms by the inverse constant unit. Since the leading coefficient in the last two slots is a nonzero polynomial in the earlier digits, over an infinite perfect extension we may translate so the pure monomial $C_\ell^K C_{\ell-1}^J$ has nonzero coefficient. The two leading exponents are unchanged.
+
+Write $x=C_1$ and introduce the reciprocal variables
+\[
+  U=1+\frac{p[x]}{1-pW},\qquad (1-pW)^{-1}=\sum_{j=0}^{\ell-1}p^j[B_j],
+       \qquad B_0=1 .
+\]
+Then $C_{j+1}=x B_j$. Here $W$ has digits $W_0,\dots,W_{\ell-2}$. The change is invertible on $x\ne0$. Let
+\[
+ F(x,W)=Q(x,xB_1,\dots,xB_{\ell-1})
+       =\sum_i x^i Q_i(1,B_1,\dots,B_{\ell-1}),
+\]
+where $Q_i$ denotes the homogeneous degree-$i$ part of $Q$. Write $d$ for the largest ordinary total degree in $(x,W)$. The geometric series shows that $B_j$ has top form $W_0^j$, since the terms of lower index and all their carries have smaller degree. Indeed the term $p^i W^i$ has digits of degree $i$, and the carries are jointly homogeneous of degree one. Thus in the $x^{K+J}$ coefficient the chosen pure monomial contributes $W_0^{(\ell-1)K+(\ell-2)J}$ up to a nonzero scalar. This is uniquely maximal, since among the $K+J$ factors at most $K$ can use the final slot, and each other factor has index at most $\ell-1$. Consequently
+\begin{equation}
+  d\ge \ell K+(\ell-1)J .\label{wm:eq3}
+\end{equation}
+
+In degree $d$ choose the largest exponent tuple $\alpha$ in $W_{\ell-2},\ldots,W_1$ in this order. Let $a=|\alpha|$ and let $G(x,W_0)$ be its nonzero binary coefficient. Use the empty tuple when $\ell=2$. For every $x^i$ contributing to $G$, we claim
+\begin{equation}
+  (\ell-1)(i-a)\ge d-K .\label{wm:eq4}
+\end{equation}
+
+To prove the claim we use a projective specialization. In length $\ell$ take independent variables $t,R_0,\dots,R_{\ell-2}$ and set
+\[
+ R=\sum_{j=0}^{\ell-2}p^j[R_j],\quad
+ L=\sum_{j=0}^{\ell-1}p^j[t^{\ell-1-j}]+[t^\ell]R,
+\]
+\[
+ M=[t^\ell]L^{-1}=\frac{[t]-p}{1+([t]-p)R}.
+\]
+The last equality follows by telescoping. Write $L_j$ for the Teichmüller digits, so $L_0=t^{\ell-1}(1+tR_0)$. Take $1-pW=[L_0]L^{-1}$ and hence $B_j=L_j/L_0$. The identity in length $\ell-1$
+\[
+         [t]W=-[1+tR_0]\frac{M-[M_0]}p
+\]
+shows that $tW_j$ are regular at $t=0$ in the perfected coordinates and specialize to the digits of $H=(1-pR)^{-1}$. Indeed $M(0)=-pH$ and subtraction of the leading Teichmüller digit followed by division by $p$ drops precisely that digit. We have $H_0=1$, and $H_j=R_{j-1}$ plus an expression in the strictly earlier digits for each $j\ge1$.
+
+It follows that
+\[
+             Q_i(L_0,\ldots,L_{\ell-1})
+                =L_0^i Q_i(1,B_1,\ldots,B_{\ell-1})
+\]
+has a nonzero monomial $t^{\ell i-d}R^\beta$ with $|\beta|=a$. In fact the $t^{\ell i-d}$ coefficient is the degree-$(d-i)$ form in $W$ evaluated at $H$. Dehomogenizing by $W_0=1$ and the triangular substitution preserve the largest tuple $\alpha$ with its coefficient, since its $W_0$ exponent is determined by the total degree.
+
+Every monomial $t^r R^\gamma$ of $L_j$ satisfies
+\[
+             r\ge(\ell-1)|\gamma|+\mathbf{1}_{j<\ell-1}.
+\]
+Indeed the digit addition uses only inputs of index at most $j$ and is homogeneous of total degree one in those inputs. The perturbing inputs $t^\ell R_b$ contribute $\ell|\gamma|$ to $r$. If $j<\ell-1$ all geometric inputs have positive $t$-order, so they also contribute at least $1-|\gamma|$. If $j=\ell-1$ their contribution is nonnegative. This handles every mixed carry.
+
+At most $K$ factors in each monomial of $Q_i$ use $L_{\ell-1}$. On multiplying the monomials and adding the exponent bounds, every monomial $t^rR^\beta$ of $Q_i(L)$ therefore has $r\ge(\ell-1)|\beta|+i-K$. Inserting the nonzero term found above gives \eqref{wm:eq4}.
+
+\paragraph{Two endpoints.}
+
+The inverse unit has the expression
+\[
+             U^{-1}=1-\frac{p[x]}{1-p(W-[x])}.
+\]
+Since $p$ is odd, negation of the tail acts digit by digit. Thus in this description the degree in $x$ is at most $m$. The transformation $W'=W-[x]$ preserves ordinary homogeneous degree in $(x,W)$ and is triangular, with $W'_0=W_0-x$. Hence the coefficient of $\alpha$ in the second chart is $G(x,W'_0+x)$. Each monomial of this binary coefficient has degree $d-a$. Thus the two $x$-degree bounds $n,m$ give orders at least $d-a-n,d-a-m$ at $z=0,1$ for $G(1,z)$. Its degree is at most $d-2a-(d-K)/(\ell-1)$ by \eqref{wm:eq4}. Comparing with the sum of orders yields
+\[
+               n+m\ge d+(d-K)/(\ell-1).
+\]
+Combining this inequality with \eqref{wm:eq3} gives the claim.
+\end{proof}
+
+\begin{corollary}\label{wv:continue}
+For $j\ge2$ the successive degrees satisfy
+\begin{equation}\label{wv:twostep}
+ (j-1)d_j\le d_{j-1}+j d_{j-2}.
+\end{equation}
+In particular $d_j/(2j+1)$ is at most the larger of the preceding
+two ratios, and $d_j\le3(2j+1)\Delta$ at every level.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{wv:mixed} to the component of
+Lemma~\ref{wv:flaglemma}, using $M_1+M_{-1}\le d_j$.
+Thus $d_j\ge(j+1)K_j+j K_{j-1}$, which gives
+\eqref{wv:twostep} by \eqref{wv:shift}. The sequence $2j+1$
+satisfies equality, proving the comparison. The first two bounds
+are $d_0\le3\Delta$, $d_1\le9\Delta$ by Lemma~\ref{wv:first}.
+\end{proof}
+
+\section{The constraint from the third mark}\label{ec:width}
+Use the section $F_n$ of Section~\ref{wv:flag}.
+Write $d=d_n$, $M=d/2$, and write $\Delta$ for the common
+defect of \eqref{wv:propagate}. We consider a section of length $n+1$
+at a level $4\le n<s$.
+Let $r$ be the base and let $x_1,\ldots,x_n$ be the normalized
+positive digits, so that slot $i$ is $r^{p^i}x_i^{p^i}$.
+Give $x_i$ weight $i$, and take the largest weight $N$
+appearing in the section over \emph{all} base powers.
+Write that part as
+\[
+           \sum_H r^H Q_H(x).
+\]
+Here all exponents of $r$ and the $x_i$ are integers, since
+each original slot monomial has normalized $x_i$-exponent a
+multiple of $p^i$.
+By regularity in both charts and the first-weight condition,
+$M-\Delta/2\le H\le M+\Delta/2$ whenever $Q_H\ne0$.
+In particular $\deg Q_H\le H$ in ordinary degree.
+
+\begin{lemma}\label{tm:width}
+Each monomial of each nonzero $Q_H$ has ordinary degree in
+$[M-3\Delta/2,M+\Delta/2]$.
+\end{lemma}
+\begin{proof}
+At the third mark evaluate the section at $u-1$, with the
+base of $u$ equal to $t$. The new base is $t-1$ and the
+normalized digit at index $i$ is $t x_i/(t-1)$ plus terms
+of strictly smaller weight. Indeed the subtraction uses
+addition of a constant Witt vector. The direct term comes
+from the old slot $i$. Carries involve only slots of lesser
+index and are homogeneous of degree one in Teichm\"uller
+digits under common scaling, as in the proof of Lemma~\ref{wv:mixed}. This calculation may be done after clearing common
+Frobenius powers.
+
+Fix a monomial $x^\alpha$ of weight $N$ and degree $q$.
+With $c_H=[x^\alpha]Q_H$, its new coefficient is
+\[
+           t^q \sum_H c_H(t-1)^{H-q}.
+\]
+It is nonzero if any $c_H\ne0$. At zero its order is at most
+$q+\Delta$, by the length of the interval of $H$ and the
+fact that $t-1$ is a unit there. The first-weight condition
+requires order at least $M-\Delta/2$. This gives the lower
+bound, and the upper bound follows from $q\le H$.
+\end{proof}
+
+Fix $Q=Q_H\ne0$ and write $m$ for its ordinary order at
+the origin. Identify $x$ with the series
+$X=\sum_{i=1}^n x_i t^i\bmod t^{n+1}$.
+For $e=1,2$ put
+\[
+       Q_{\pm e}^{*}(X)=Q((1+X)^{\pm e}-1).
+\]
+Here and below the argument of a digit polynomial is the
+list of coefficients of the series. The input from the
+power tests is
+\begin{equation}\label{tm:bideg}
+ \deg Q_e^*+\deg Q_{-e}^*\le 2M+(e-1)\Delta
+                                   \qquad(e=1,2).
+\end{equation}
+Indeed, for multiplication of normalized principal units,
+the part of weight $i$ in output digit $i$ comes from the
+direct products of input digits with indices summing to $i$.
+Carries from a lower level have smaller weight by homogeneity
+of degree one in the terms added at that level. Inversion follows
+by solving the product identity recursively. Thus on the
+part of largest weight, multiplication and inversion are the
+usual truncated series operations on $1+X$. No lower-weight
+term can contribute to it. Each of the four power maps has
+invertible linear part, so the resulting component is nonzero
+and retains order $m$. Applying Lemma~\ref{wv:flaglemma}
+to this component proves \eqref{tm:bideg}.
+
+\section{A degree estimate after a reciprocal substitution}
+We now use only Lemma~\ref{tm:width} and \eqref{tm:bideg} for
+a nonzero polynomial $Q$ of weight $N$.
+Let $B$ be an indeterminate and
+$\varphi_B(X)=X/(1-BX)$. In each ordinary degree $a$, the
+coefficients of $Q_e^*(\varphi_B(X))$ have $B$-degree at most
+$a-m$ and order at $B=0$ at least $a-\deg Q_e^*$.
+Indeed an input monomial of degree $a_0$ contributes only
+to the power $B^{a-a_0}$ in degree $a$.
+Since $\varphi_{1+B}=\varphi_1\circ\varphi_B$ and
+$Q_e^*(\varphi_1(X))=Q_{-e}^*(-X)$, they have order at $B=1$
+at least $a-\deg Q_{-e}^*$. A nonzero coefficient therefore
+requires $a\le\deg Q_e^*+\deg Q_{-e}^*-m$. The same argument
+applies to $Q_e^*(c\varphi_B(X))$ with an extra scalar $c$,
+using $c\varphi_B(X)=\varphi_{B/c}(cX)$ over the fraction field.
+Consequently
+\begin{equation}\label{tm:mob}
+  \deg_B Q_e^*(c\varphi_B(X))
+        \le 2M+(e-1)\Delta-2m\qquad (e=1,2).
+\end{equation}
+
+\section{Three shifts from the same section}\label{new:three}
+
+Keep all the base exponents in the part of largest weight.
+Let $u$ be an indeterminate and put
+\[
+           Q(X)=\sum_H u^H Q_H(X)
+\]
+over $K(u)$, where $K$ is the ground field.
+Let $m$ be its ordinary order at the origin. As $u$ is independent,
+$m$ is the minimum order of the nonzero $Q_H$. Thus
+$2m\ge d_n-3\Delta$. We first explain how the marked coordinates
+can be changed before taking the reciprocal expansion.
+
+For $\sigma(v)=(a v+b)/(c v+d')$ permuting the three marks,
+take $v=\sigma^{-1}(u)$ and put
+\[
+        \alpha=\frac{v\sigma'(v)}{\sigma(v)},\qquad
+        \beta=\frac{cv}{cv+d'}.
+\]
+Use the corresponding Witt-linear change with integral
+coefficients as in Lemma~\ref{wv:reduction}. By that lemma's
+coordinate argument, the section retains all the same order bounds.
+On the part of largest weight, this changes $Q$, up to a nonzero
+scalar in $K(u)$, into
+\begin{equation}\label{new:action}
+ Q^\sigma(X)=Q\left(\frac{\alpha X}{1+\beta X}\right).
+\end{equation}
+Indeed, on passing to the top part, addition of two vectors adds
+the corresponding series, and multiplication multiplies them,
+as in the proof of~\eqref{tm:bideg}. Terms in positive slots of
+any fixed constant have lower weight. In the new series coordinate
+the normalized argument changes to
+$\sigma(v(1+X))/\sigma(v)-1$, giving~\eqref{new:action}.
+The scalar trivialization depends only on the base.
+As $\alpha\ne0$, both $N$ and the ordinary order $m$ are preserved.
+
+The two bounds~\eqref{tm:mob} hold for $Q^\sigma$ with the
+same $m$. In fact they hold separately for each base component
+of the changed section. Since $v$ is transcendental, the order
+of each such component is at least $m$. Summing the resulting
+bounds on the \emph{degree in $B$} gives this claim without
+combining the two ordinary degree bounds from different components.
+
+The three maps we need give the following constants.
+\[
+ \begin{array}{c|c|c|c}
+ \sigma(v)&\alpha&\beta&\alpha^{-2}\\ \hline
+ v&1&0&1\\
+ -1-v&(u+1)/u&0&u^2/(u+1)^2\\
+ -v/(1+v)&u+1&-u&1/(u+1)^2
+ \end{array}
+\]
+
+\clearpage
+\paragraph{The common polynomial.}
+Write $Q=\sum_{d'} Q^{[d']}$ by ordinary degree and form
+$R_{d'}(y)$ by evaluating $Q^{[d']}$ on the reciprocal of
+\[
+             F=t^{-1}+y_1+y_2 t+\cdots+y_{n-1}t^{n-2}.
+\]
+The coefficient of $t^i$ in $1/F$ has weight $i-1$ for
+$\wt y_j=j$. Thus $R_{d'}$ has weight $N-d'$.
+Write $R_{d',b}$ for its component of ordinary degree $b$
+in $y_2,\ldots,y_{n-1}$, leaving $y_1$ as a coefficient.
+Set
+\[
+ h=\min_{R_{d',b}\ne0}(d'+2b),\qquad
+ A(B,Y)=\sum_{d'+2b=h}R_{d',b}(-B,Y_0,\ldots,Y_{n-3}).
+\]
+Here $Y_i$ replaces $y_{i+2}$. The minimum exists and
+$h\le3m$. Indeed $R_m$ comes from setting $x_1=1$ in the
+homogeneous $Q^{[m]}$ followed by an invertible triangular
+change on the other coordinates, with zero constant terms.
+It is nonzero and has ordinary order at most $m$.
+Distinct summands in $A$ have different $Y$-degrees $b$,
+so $A\ne0$. Since $2b=h-d'$ and the $d'$ lie in an
+interval of length at most $2\Delta$ by Lemma~\ref{tm:width},
+the ordinary $Y$-degrees of $A$ have spread at most $\Delta$.
+With $\wt B=1,\ \wt Y_i=i$ the weight of $A$ is $L=N-h$.
+
+\begin{proposition}\label{new:reciprocal}
+Put $r=n-3$, $\widetilde v(B)=(1,B,\ldots,B^r)$ and
+\[
+ c_1=1/16,\qquad c_2=\frac{u^2}{16(u+1)^2},\qquad
+ c_3=\frac{1}{16(u+1)^2}.
+\]
+These scalars are independent over $\F_p$, and
+\[
+ \deg_B A(B,Y)\le d_n-2m,\qquad
+ \deg_B A(B,Y+c_l\widetilde v(B))\le d_n+\Delta-2m
+        \quad(1\le l\le3).
+\]
+\end{proposition}
+\begin{proof}
+Independence follows on clearing denominators since
+$(u+1)^2,u^2,1$ are independent in odd characteristic.
+Introduce $\delta$ and take $c=\delta/(e\alpha)$, $X=1/G$ in
+\eqref{tm:mob} for $Q^\sigma$, where
+\[
+           G=t^{-1}+\delta^2\sum_{i=0}^r Y_i t^{i+1}.
+\]
+Write $J=G-B$. The series supplied to $Q$ after all changes
+has the form $\delta/F'$ with
+\[
+ F'=\frac{\delta/\alpha}{(1+\delta/(e\alpha J))^e-1}
+                           +\frac{\beta\delta}{\alpha}.
+\]
+
+\clearpage
+At $e=1$ this gives $J+\beta\delta/\alpha$.
+At $e=2$ we have the exact identity
+\[
+    F'=\frac{J^2}{J+\delta/(4\alpha)}
+               +\frac{\beta\delta}{\alpha}
+       =J+\frac{(\beta-1/4)\delta}{\alpha}
+                 +\frac{\delta^2}{16\alpha^2(J+\delta/(4\alpha))}.
+\]
+In particular no division by three occurs.
+The coefficient of $t^0$ in $F'$ is $-B+O(\delta)$.
+Those of $t^{i+1}$ are $\delta^2Y_i$ at $e=1$, and at $e=2$
+they are
+\[
+                \delta^2(Y_i+B^i/(16\alpha^2))+O(\delta^3).
+\]
+By definition of $h$, the coefficient of $\delta^h$ in
+$Q(\delta/F')$ is therefore $A(B,Y)$ at $e=1$ and
+$A(B,Y+c_l\widetilde v(B))$ at $e=2$ for the three displayed maps.
+Taking the coefficient preserves the bound~\eqref{tm:mob}.
+\end{proof}
+
+\paragraph{Applying the shift estimate.}
+Take any nonzero coefficient polynomial
+\[
+    P(B,Y_1,\ldots,Y_r)=[Y_0^a]A(B,Y_0,Y_1,\ldots,Y_r).
+\]
+It has weight $L=N-h$ and $\omega(P)\le\Delta$.
+The bounds of Proposition~\ref{new:reciprocal} remain valid
+for $P$ with $v_r$ in place of $\widetilde v$ since one can
+first replace $Y_0$ by $Y_0-c_l$ in the translated identity.
+Taking $d=3$ in Theorem~\ref{new:rank} gives
+\begin{equation}\label{new:bound}
+ N\le3m+r(d_n+\Delta-2m)+
+    (d_n-2m)\sum_{j\ge0}\lfloor r/p^{3j}\rfloor
+          +\frac{p\lfloor r/p^3\rfloor}{p-1}\Delta .
+\end{equation}
+The right side is decreasing in $m$ because $r\ge1$.
+Use $2m\ge d_n-3\Delta$. If $p^3\ge s-3$, then $r<p^3$.
+Otherwise bound the sum of floors by $r/(1-p^{-3})$.
+In both cases we obtain
+\begin{equation}\label{new:N}
+               2N\le3d_n-9\Delta+(n-3)C\Delta
+\end{equation}
+with $C$ as in Theorem~\ref{tm:main}.
+
+\clearpage
+\section{The harmonic estimate}
+\begin{proof}[Proof of Theorem~\ref{tm:main}]
+Apply Lemma~\ref{wv:reduction}. The degrees $d_0,\ldots,d_{s-1}$
+satisfy $d_{s-1}>0$ and $\Delta=(1-\lambda)d_{s-1}\ge0$.
+Put $S_n=\sum_{i=0}^n d_i$.
+For $4\le n<s$ the monomial of Lemma~\ref{wv:flaglemma}
+has weight $\sum_{i=1}^n iK_i$, giving by~\eqref{wv:shift}
+\[
+  2N\ge\sum_{i=1}^n i(d_i-d_{i-1})=n d_n-S_{n-1}.
+\]
+Together with~\eqref{new:N} this implies
+\begin{equation}\label{new:harm}
+   (n-3)(d_n-C\Delta)\le S_{n-1}-9\Delta ,
+   \qquad
+   \frac{S_n-9\Delta}{n-2}
+       \le \frac{S_{n-1}-9\Delta}{n-3}+\frac{C\Delta}{n-2}.
+\end{equation}
+
+Write $T=d_0+d_1$. Lemma~\ref{wv:first} gives $T\le a\Delta$
+because we have retained the $d_0$ term in $2p k_1=d_1-d_0$.
+The recurrence~\eqref{wv:twostep} gives
+\[
+ d_{2i}\le d_0+iT,\qquad d_{2i+1}\le d_1+iT .
+\]
+Indeed the majorants solve the recurrence with equality.
+In particular $S_{2i+1}\le(i+1)^2 T$ whenever these indices exist.
+
+For $1\le n\le9$ this proves
+$d_n\le(a+C h_{n-1})\Delta$, as $a\le9$, $C\ge14$ and
+$9i\le14h_{2i-1}$ for $1\le i\le4$.
+When $10\le n<s$, start with
+\[
+ \frac{S_9-9\Delta}{7}\le\frac{25a-9}{7}\Delta
+                     \le\bigl(a+C(h_7-1)\bigr)\Delta .
+\]
+The second inequality uses $18a-9\le153\le98(h_7-1)$.
+Sum the second inequality of~\eqref{new:harm} from $10$ to $n-1$.
+It follows that
+\[
+ (S_{n-1}-9\Delta)/(n-3)\le\bigl(a+C(h_{n-3}-1)\bigr)\Delta .
+\]
+The first inequality of~\eqref{new:harm} now gives
+$d_n\le(a+C h_{n-3})\Delta$.
+Thus $d_n\le(a+C h_{n-1})\Delta$ for every $1\le n<s$.
+Take $n=s-1$ and cancel $d_{s-1}>0$.
+\end{proof}
+
+\clearpage
+\section{Keeping the errors separate}\label{tm:proof}
+
+\begin{proof}[Proof of Theorem~\ref{tm:target}]
+Write $\ell=s-1$. Divide every degree, weight and order of a
+section by the final section degree $d_\ell$, so $d_\ell=1$.
+We explain precisely how the two errors enter the argument.
+In Lemma~\ref{wv:reduction}, use the two bounds separately.
+Both of their right sides are positive. Restriction to a
+homogeneous piece, passage to a common invariant and averaging
+over permutations work without relating the bounds to each other.
+In~\eqref{wv:propagate} the two inequalities become
+\[
+           2\nu\ge d_j-v,\qquad 2v_2\ge d_j-u .
+\]
+Thus $d_0\le 3v$. Lemma~\ref{wv:first} uses only the first test,
+as does the bound for consecutive digits. With $a=6p/(p-1)$,
+\begin{equation}\label{tm:initial}
+ d_0+d_1\le av,\qquad
+ (j-1)d_j\le d_{j-1}+j d_{j-2}\quad(2\le j\le\ell).
+\end{equation}
+
+Fix $4\le j\le\ell$ and put $r=j-3$. Lemma~\ref{tm:width}
+still uses only the first test. Thus $2m\ge d_j-3v$, and
+the spread in the application of Theorem~\ref{new:rank}
+is at most $v$. In~\eqref{tm:bideg}, the right sides are
+$d_j$ at $e=1$ and $d_j+u$ at $e=2$. In particular $2m\le d_j$.
+This gives $D_0=d_j-2m$ and $D_1=d_j+u-2m$ in the shift
+estimate. All polynomial arguments are made before division
+by the final degree. The resulting inequalities are homogeneous
+in degrees and orders. With $W=\sum_{b\ge0}\lfloor r/p^{3b}\rfloor$,
+the normalized version of~\eqref{new:bound} is
+\begin{align}
+  j d_j &\le S_{j-1}+2N,\notag\\
+  N &\le 3m+r(d_j+u-2m)+W(d_j-2m)
+                     +\frac{p\lfloor r/p^3\rfloor}{p-1}v .
+                     \label{tm:three}
+\end{align}
+Here the lower bound comes from the same monomial as in the
+proof of Theorem~\ref{tm:main}. When $p\ge s$, $W=r$ and
+the last term vanishes. For every odd $p$ we can instead use
+\[
+  W\le\frac{27}{26}r,\qquad
+  \frac{p\lfloor r/p^3\rfloor}{p-1}\le\frac r{18}.
+\]
+Since $0\le d_j-2m\le3v$, replacing $W$ by $r$ in the upper
+bound and dropping the last term requires an allowance of
+at most $r(3/26+1/18)v=20rv/117$. Set $\tau=0$ for the
+large-prime bound and $\tau=20v/117$ for the uniform bound.
+We obtain
+\[
+  2N\le 6m+2r(2d_j+u-4m+\tau)
+      \le 3d_j-9v+r c,\qquad c=12v+2u+2\tau .
+\]
+The second inequality uses $6-8r<0$ and $2m\ge d_j-3v$.
+Consequently
+\begin{equation}\label{tm:step}
+               d_j\le c+\frac{S_{j-1}-9v}{j-3}.
+\end{equation}
+
+\clearpage
+\paragraph{Starting the sum at an even index.}
+Let $4\le 2i\le\ell$. The alternating bounds from
+\eqref{tm:initial} give $S_{2i-1}\le i^2av$.
+Writing $R_j=(S_{j-1}-9v)/(j-3)$, equation~\eqref{tm:step}
+gives $R_{j+1}\le R_j+c/(j-2)$.
+Sum from $j=2i$ through $\ell-1$ and bound the harmonic sum
+by the integral from $2i-3$ to $\ell-3$. Then
+\[
+  1=d_\ell\le c+R_\ell
+     \le c+\frac{(i^2a-9)v}{2i-3}
+                        +c\log\frac{\ell-3}{2i-3}.
+\]
+In particular
+\begin{equation}\label{tm:exp}
+ s\ge4+g\exp(1/c)
+ \quad\text{if}\quad
+ 1+\frac{(i^2a-9)v}{(2i-3)c}\le\log\frac{2i-3}{g},\qquad g>0.
+\end{equation}
+
+The following choices give the four bounds. The column $a_0$
+is an upper bound for $a$, and $x=(2i-3)/g$.
+\[
+\begin{array}{@{}llccccc@{}}
+ \toprule
+ & \text{prime range} & c/\eps&i&a_0&g&x\\
+ \midrule
+ \text{Prescribed point}& p\ge s&40&7&45/7&1&11\\
+                 &p\ge3&4760/117&5&9&1/2&14\\
+ \text{Counting conditions}&p\ge s&14&10&63/10&5/3&51/5\\
+                 &p\ge3&1658/117&7&9&1&11\\
+ \bottomrule
+\end{array}
+\]
+To justify the initial indices, if $\ell\le 2i-1$, then
+$1=d_\ell\le iav$. In the first pair of rows, $\ell\ge10$
+since $5\cdot9\cdot2\eps<1$. If also $p\ge s$ then
+$a=6+6/(p-1)\le 6+6/\ell\le33/5$, hence $\ell\ge14$
+by $7\cdot(33/5)\cdot2\eps<1$. This gives $a\le45/7$.
+In the last pair of rows $10\cdot9\cdot\eps/2<1$ gives
+$\ell\ge20$, hence $a\le63/10$ when $p\ge s$.
+
+Finally, the inequality $\log y\le y-1$ with $y=12/x$ or
+$16/14$ yields
+\[
+  \log x\ge 3.4849-\frac{12}{x},\qquad \log 14\ge 2.6 .
+\]
+For example, the first ten terms of
+$2\sum_{j\ge0}z^{2j+1}/(2j+1)$, $z=(b-1)/(b+1)$, give
+$\log 2>0.693147$ and $\log 3>1.098612$ at $b=2,3$.
+For the four rows in order, the left side in~\eqref{tm:exp}
+is at most $2.391$, $2.517$, $2.305$, $2.386$ respectively.
+The indicated lower bounds for the logarithms suffice in each case.
+\end{proof}
+
+\paragraph{What is checked in Lean?}
+The file \texttt{ChartsToLength.lean} starts with the initial
+inequalities~\eqref{tm:initial}, $d_\ell=1$, $d_0,d_1\ge0$,
+$d_0\le 3v$ and a polynomial at each index $4\le j\le\ell$.
+The input includes the three independent marks, the degree
+bounds, the spread and the comparisons with $m,N$ above.
+The file derives~\eqref{tm:three} by applying the interpolation
+theorem and scaling by $1/d_\ell$ in the original units.
+The four conclusions are \texttt{target\_large},
+\texttt{target\_all}, \texttt{count\_large} and
+\texttt{count\_all} in \texttt{ABCHeight.Length.Charts}.
+They include the initial indices and logarithmic comparisons.
+The reduction from the original Witt polynomial to these inputs
+is a written proof. The file \texttt{AuditLength.lean} lists
+the checked statements.
+
+\clearpage
+\section{Sharpness of the threshold for shifts}
+
+The point $r=p^d$ in Theorem~\ref{new:rank} has an exact meaning.
+For $r<p^d$, the weight $L$ is controlled by $D_0,D_1$ alone.
+For every $r\ge p^d$, even $D_0=D_1=0$ permits arbitrarily
+large weight.
+
+\begin{proposition}\label{tm:additive}
+Let $c_1,\ldots,c_d$ be the independent shifts in
+Theorem~\ref{new:rank} and put $k=\lfloor r/p^d\rfloor\ge1$.
+There exists a polynomial fixed by all the shifts with
+\[
+  D_0=D_1=0,\qquad L=kp^d,\qquad \omega(P)=p^d-1 .
+\]
+\end{proposition}
+\begin{proof}
+For the $\F_p$-span $V$ of the marks put
+\[
+      A(X)=\prod_{c\in V}(X-c)=\sum_{b=0}^d a_b X^{p^b}.
+\]
+To see the last equality start at $A(X)=X$. When adjoining a
+new independent mark $c$, the product becomes
+$A(X)^p-A(c)^{p-1}A(X)$, by the product over the $p$ cosets.
+This proves the assertion by induction and gives $a_0\ne0$
+and $a_d=1$. Take
+\[
+        P(Y)=\sum_{b=0}^d a_b Y_{kp^{d-b}}^{p^b}.
+\]
+Every index is available. The monomials have weight $kp^d$
+and ordinary degrees ranging from $1$ to $p^d$. Translating by
+$c v_r(B)$ adds $A(c)B^{kp^d}$, which vanishes for $c\in V$.
+\end{proof}
+Powers of $P$ keep both degree bounds zero.
+Thus any coefficient of $\omega(P)$ valid in~\eqref{new:exact}
+must be at least $kp^d/(p^d-1)$. For $d=1$ this agrees with
+the upper bound $kp/(p-1)$.
+
+\paragraph{How the bounds change.}
+At $p=3$ the floor sum in~\eqref{new:bound} equals $r$ through
+$r=26$. For $r=27$ it is $28$. The unrounded harmonic coefficient
+for that case is at most
+\[
+ 8+6\cdot\frac{28}{27}+\frac{3}{27}
+       =14+\frac{1}{3}.
+\]
+At larger lengths taking the geometric series gives a coefficient
+at most $14+40/117$. For $p=5$ it gives at most $14+3/62+1/50$.
+Keeping the floors can improve the estimate at any particular length.
+
+\paragraph{Checks and scope.}
+Finite checks cover $103$ Jacobians in cubic extensions
+in characteristics three and five, $504$ diagonal systems,
+$4\,653$ systems for Theorem~\ref{new:rank}, $12\,180$
+reciprocal substitutions and $100\,000$ floor bounds.
+The Lean proof of Theorem~\ref{new:rank} uses a different
+choice of samples for the power sums. Proposition~\ref{tm:additive}
+has a written proof.
+The restrictions on $s$ concern these local specifications.
+They do not give a new bound on the height of integer triples.
+AI systems assisted with proofs, code, calculations and writing.
+This draft is for review.
+\end{document}

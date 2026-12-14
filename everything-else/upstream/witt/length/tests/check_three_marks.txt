@@ -1,0 +1,2 @@
+PASS reciprocal substitutions 12180
+PASS harmonic and floor bounds 100000

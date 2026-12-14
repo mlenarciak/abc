@@ -20,6 +20,8 @@ The [exact rounding theorem](rounding/README.md) characterizes how many base-$p$
 
 The [full classification](frontier/README.md) gives a digit test for every pair of degree bounds, with a direct proof in nine Lean modules. The [extended proof](region/README.md) includes separate results on scalar powers.
 
+[Three shifts and exponential Witt length](length/README.md) studies the local vanishing requirements for the auxiliary polynomial in the integer $abc$ proof.
+
 ## Verify
 
 From this directory, with Python 3.10 or later and the standard Lean toolchain manager installed, run

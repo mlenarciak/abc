@@ -1,0 +1,5 @@
+target large coefficient 40 factor 1 margin 339/110000
+target all coefficient 4760/117 factor 1/2 margin 346/4165
+count large coefficient 14 factor 5/3 margin 4531/1190000
+count all coefficient 1658/117 factor 1 margin 758031/91190000
+PASS 4 logarithmic comparisons and 8558 floor rates
