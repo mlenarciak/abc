@@ -9,6 +9,7 @@
 * [Smaller cutoffs](proofs/00t-smaller-integer-abc-cutoffs.md). Five refinements of the signed bound and the search for all optimal multipliers. Includes a [two-point extremal example](upstream/moments/README.md).
 * [How many Witt coordinates does a mask need?](upstream/rigidity/README.md). Two nodes and central separation determine the orbit size. The [note](papers/filiform-rigidity.pdf) also treats homogeneous quotients.
 * [A sharp degree bound for inverse Witt units](papers/inverse-witt-units.pdf). The two weighted degrees have sum at least $s p^{s-1} k$ for a term of degree $k$ in the last coordinate. [Lean proof and equality cases](upstream/witt/README.md).
+* [Exact rounding of degrees for inverse Witt units](papers/witt-rounding.pdf). At length $h+2$, rounding both bounds by $j$ places works precisely for $j\le p^{h-j}$. [Proof and counterexamples in Lean](upstream/witt/rounding/README.md).
 * [Large ratios of height to radical](proofs/00z-large-abc-ratios.md). A [Lean proof with coefficient 6.78891681](upstream/packing/README.md), a written proof with coefficient 6.85885, and counts with a prescribed divisor.
 * [Clipped counts, moving square divisors and Witt carries](proofs/00o-clipped-count-and-square-divisors.md). Includes a bound uniform in every square divisor of $169\cdot 29^{2b}+1$.
 * [Sharp width](proofs/00n-sharp-width.md). A logarithmic loss for tensor approximation with a matching example at leading order.

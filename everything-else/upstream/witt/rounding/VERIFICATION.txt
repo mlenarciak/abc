@@ -1,0 +1,43 @@
+Exact rounding of degrees for inverse Witt units
+14 December 2026 UTC
+python3 -B verify.py --mathlib /path/to/mathlib4 --fresh
+
+Verified the sources of 28 modules, SHA-256 ab4efa3b9697f03d07c92db94628aeecff690092bd4876c62385ddcbf5bc6577
+Verified the sources of 36 more modules, SHA-256 12810038f0b78af7f6338e53ec6ee68cfc7ab114fd0805361f91a050d1adf106
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+'ABCHeight.WittArc.principal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.curve_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.boundary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.tail_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.leading_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.index_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.index_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.degree_by_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.inverseTerm_presents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.inverseTerm_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.Leading.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.plane_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.Leading.stretch_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.Leading.stretch_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.stretchGap_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.stair_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.reach_binomial_halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.low_congruence_at_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.Flag.cut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_rounding_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_rounding_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_rounding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCHeight.WittArc.sharp_failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiled 64 modules with warnings as errors
+leanchecker replayed 64 modules against their imports
+leanchecker --fresh replayed AuditRounding and its imports

@@ -74,9 +74,9 @@ def sources(work: Path) -> list[str]:
     return list(TopologicalSorter(graph).static_order())
 
 
-def audit(report: str, work: Path) -> None:
+def audit(report: str, work: Path, entry: str = ENTRY) -> None:
     requested = re.findall(r"^#print axioms (\S+)$",
-                           (work / (ENTRY + ".lean")).read_text(), re.MULTILINE)
+                           (work / (entry + ".lean")).read_text(), re.MULTILINE)
     found = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", report, re.MULTILINE)
     if len(requested) != 16 or [name for name, _ in found] != requested:
         raise RuntimeError(f"Axiom report mismatch\n{report}")
@@ -86,7 +86,8 @@ def audit(report: str, work: Path) -> None:
     print(report.rstrip(), flush=True)
 
 
-def check(work: Path, modules: list[str], mathlib: Path, fresh: bool) -> None:
+def check(work: Path, modules: list[str], mathlib: Path, fresh: bool,
+          entry: str = ENTRY) -> None:
     paths = [work, *libraries(mathlib)]
     toolchain = (HERE / "lean-toolchain").read_text().strip()
     if toolchain != (mathlib / "lean-toolchain").read_text().strip():
@@ -105,8 +106,8 @@ def check(work: Path, modules: list[str], mathlib: Path, fresh: bool) -> None:
     for name in modules:
         out = run("lean", "-j1", "-DwarningAsError=true", "-DautoImplicit=false",
                   "-o", name + ".olean", name + ".lean")
-        if name == ENTRY:
-            audit(out, work)
+        if name in {ENTRY, entry}:
+            audit(out, work, name)
         elif out.strip():
             raise RuntimeError(f"Unexpected output in {name}\n{out}")
     print(f"Compiled {len(modules)} modules with warnings as errors", flush=True)
@@ -116,10 +117,10 @@ def check(work: Path, modules: list[str], mathlib: Path, fresh: bool) -> None:
         raise RuntimeError(f"Incomplete kernel replay\n{log}")
     print(f"leanchecker replayed {len(modules)} modules against their imports", flush=True)
     if fresh:
-        log = run("leanchecker", "--verbose", "--fresh", ENTRY)
-        if f"replaying {ENTRY} with --fresh" not in log:
+        log = run("leanchecker", "--verbose", "--fresh", entry)
+        if f"replaying {entry} with --fresh" not in log:
             raise RuntimeError(f"Missing full replay confirmation\n{log}")
-        print(f"leanchecker --fresh replayed {ENTRY} and its imports", flush=True)
+        print(f"leanchecker --fresh replayed {entry} and its imports", flush=True)
 
 
 def main() -> None:

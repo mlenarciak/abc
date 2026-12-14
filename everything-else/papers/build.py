@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 directory = Path(__file__).resolve().parent
-december_fourteen = {"inverse-witt-units"}
+december_fourteen = {"inverse-witt-units", "witt-rounding"}
 december_thirteen = {"airy-endpoint", "counting-exceptional-abc", "spectral-packing"}
 
 

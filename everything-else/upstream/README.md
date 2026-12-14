@@ -24,7 +24,7 @@ For [smaller integer cutoffs](../proofs/00t-smaller-integer-abc-cutoffs.md), cho
 
 Use [`--rigidity`](rigidity/README.md) for the exact integer orbit size and [`--packing`](packing/README.md) for a separate construction of large abc ratios. The packing proof uses the prime number theorem from a pinned compatibility patch. Its arithmetic constant is 6.78891681. [Three later papers](../proofs/00z-large-abc-ratios.md) give written proofs with stronger estimates.
 
-The [inverse Witt unit bound](witt/README.md) has its own checker. It proves sharpness at every length over Mathlib alone.
+The [inverse Witt unit bound](witt/README.md) has its own checker. It proves sharpness at every length over Mathlib alone. A [second note](witt/rounding/README.md) gives the exact cutoff for rounding both bounds.
 
 ## Reproduction on Linux
 

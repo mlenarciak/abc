@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[final]{microtype}
+\usepackage{booktabs,fancyhdr,enumitem,xcolor}
+\definecolor{blue}{HTML}{153D56}
+\definecolor{accent}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=accent,citecolor=blue,pdftitle={Exact rounding of degrees for inverse Witt units},pdfauthor={Max Lenarciak}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue} MAX LENARCIAK}
+\fancyhead[R]{\footnotesize\sffamily\color{blue} INTEGRAL DEGREE BOUNDS}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent} RESEARCH NOTE \enspace / \enspace DRAFT FOR REVIEW}
+\fancyfoot[R]{%
+  \ifnum\value{page}=1\relax
+    {\footnotesize\itshape\color{blue}stay kind, stay humble, stay curious. its a brave new world.}\hspace{1.5em}%
+  \fi{\sffamily\small\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.1em}
+\setlist{itemsep=1.5pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\sfk}{sf}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\heading}[1]{%
+\begin{center}\vspace*{-1.2em}
+{\sffamily\bfseries\color{blue}\LARGE #1\par}\vspace{9pt}
+{\large Max Lenarciak\par}
+{\small \href{https://dltviaggi.it}{dltviaggi.it}\quad\textperiodcentered\quad AI-assisted research draft\par}
+\vspace{2pt}{\small 14 December 2026}\end{center}}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\WW}{\mathrm W}
+\newcommand{\te}[1]{[#1]}
+\newcommand{\poly}[1]{\mathsf{#1}}
+\begin{document}
+
+\linespread{1.035}\selectfont
+\widowpenalty=10000
+\clubpenalty=10000
+
+\heading{Exact rounding of degrees for inverse Witt units}
+
+\begin{abstract}
+Let a polynomial function on principal Witt units admit two degree
+bounds, one in the coordinates of the unit and one in those of
+its inverse. After a common residue is removed, how far can the
+bounds be rounded down separately? In length $h+2$ and characteristic
+$p$, the exact range is $j\le p^{h-j}$ places in base $p$. We use
+multiplication by a constant Witt unit to move a coefficient to the
+required residue class. Outside this range two monomials suffice
+to disprove the estimate. Both directions are formalized in Lean~4.
+\end{abstract}
+
+\section{How many places can be discarded?}\label{fg:start}
+
+Let $K$ be an infinite field of prime characteristic $p$. Write
+$[x]$ for the Teichm\"uller lift of $x$ and $V$ for Verschiebung.
+Fix $h\ge1$. In length $h+2$ write $U=1+V(Z)$ and $U^{-1}=1+V(T)$.
+Then $Z_j=U_{j+1}$ and $T_j=(U^{-1})_{j+1}$, and the relation
+between the tails, in length $h+1$, is
+\begin{equation}\label{fg:law}
+  Z+T+pZT=0.
+\end{equation}
+Use the weights $\wt Z_j=\wt T_j=p^j$, $0\le j\le h$.
+These are the ordinary weights on $U$ divided by $p$.
+Suppose $Q(Z)=R(T)$ on~\eqref{fg:law}, with degree bounds $n,m$
+respectively. Choose any monomial $Z^d$ with nonzero coefficient in
+$Q$. Set $k=d_h$, $r=d_0\bmod p$ in $[0,p-1]$ and $L=p^h k$.
+For $1\le j\le h$ consider
+\begin{equation}\label{fg:round}
+  \left\lfloor\frac{n-r}{p^j}\right\rfloor+
+  \left\lfloor\frac{m-r}{p^j}\right\rfloor
+     \ \ge\ (h+2)p^{h-j} k .
+\end{equation}
+
+\begin{theorem}\label{fg:main}
+We have $n,m\ge r+L$. For $1\le j\le h$, inequality~\eqref{fg:round}
+holds for all such polynomials and monomials if and only if
+\[
+                        \boxed{\quad j\le p^{h-j}.\quad}
+\]
+For each excluded $j$ there is a counterexample with $k=1$ and $r=0$.
+\end{theorem}
+
+For example, at $h=4$, one may discard three places at $p=3$
+but only two at $p=2$. For the latter, $Z_4-Z_1 Z_2 Z_3^2$ has
+$n=22$ and admits $m=79$. With $j=3$, the left side
+of~\eqref{fg:round} is $2+9=11$ while the right side is $12$.
+At equality $n+m=2r+(h+2)L$, each admissible power
+$p^j$ divides both $n-r$ and $m-r$, since the two discarded
+remainders must add to zero.
+
+\begin{center}\small
+\textsf{\textbf{Largest admissible $j$ for each tail index $h$}}\\[4pt]
+\begin{tabular}{@{}c@{\qquad}*{12}{c}@{}}
+\toprule
+$p\,\backslash\,h$&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$2$ & 1 & 1 & 2 & 2 & 3 & 4 & 4 & 5 & 6 & 7 & 8 & 8\\
+$3$ & 1 & 1 & 2 & 3 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 9\\
+$5$ & 1 & 1 & 2 & 3 & 4 & 5 & 5 & 6 & 7 & 8 & 9 & 10\\
+$7$ & 1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 7 & 8 & 9 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Selecting a face after dividing out the residue}\label{fg:face}
+
+Here we give the chart argument used below, following the companion
+note \href{https://github.com/mlenarciak/abc/blob/5c519afba56e18f999694c39f086f74d68788506/everything-else/papers/inverse-witt-units.pdf}{\emph{A sharp degree bound for inverse Witt units}}.
+Over $K$ the standard Witt identities give
+\[
+ ([x]Z)_j=x^{p^j}Z_j,\qquad
+ pZ=V(\varphi Z),\qquad \varphi(Z)_j=Z_j^p,
+ \qquad V(A) Z=V(A\varphi Z).
+\]
+Put $B(W)=(1-V(W))^{-1}$. Its zeroth coordinate is one
+and $B(W)_{j+1}=W_j$ plus a polynomial in $W_0,\dots,W_{j-1}$.
+Indeed the difference of two values is
+$B(W)B(W')V(W-W')$, giving the asserted change when $W$ and $W'$
+agree below $j$. Write $Q_i$ for the part of weight $i$. The chart
+\[
+ Z=[x]B(W),\qquad T=-[x]B(W-[x^p]),\qquad
+ F(x,W)=\sum_i x^i Q_i(B(W))
+\]
+satisfies~\eqref{fg:law}, as follows by multiplying denominators.
+For fixed $W$, $F(x,W+[x^p])=R([x](-B(W)))$ has degree at most $m$.
+
+\paragraph{Residue removal.}
+In the opposite chart the exponents coming from index $i$ are
+all congruent to $i$ modulo $p$. Keep only terms with $i\equiv r$.
+The corresponding part of $Q$ is $Z_0^r P(Z)$ since the exponent
+of $Z_0$ in any of its monomials is congruent to $r$. The chosen
+monomial survives in $P$ with top exponent $k$. The factor $Z_0^r$
+becomes $x^r$ in both charts. As $B$ is triangular and the field is
+infinite, $P([x]B(W))$ is nonzero and so is its opposite translate.
+Thus $n,m\ge r$. Both polynomials now have only exponents of $x$
+divisible by $p$. The two new bounds are $pN,pM$, with
+\[
+ N=\left\lfloor\frac{n-r}{p}\right\rfloor,\qquad
+ M=\left\lfloor\frac{m-r}{p}\right\rfloor .
+\]
+This step needs no polynomial inverse description of $P$ itself.
+
+\paragraph{The selected terms.}
+Give $x$ weight one and $W_j$ weight $p^{j+1}$, and write
+$P([x]B(W))=\sum_{i,e} b_{ie} x^i W^e$. Choose maximal index
+$D=i+\sum_j p^{j+1} e_j$, then the lexicographically greatest
+$\alpha=(e_{h-1},\ldots,e_1)$ among ties. Put
+$T_*=\sum_{j>0}p^j e_j$ for this tuple, so $p\mid T_*$.
+Let $i$ now denote the smallest $x$-exponent with this index
+and tuple. Write $H=(D-i)/p-T_*$. Because $W\mapsto W+[x^p]$
+is triangular and preserves the grading, the opposite coefficient
+at index $D$ and tuple $\alpha$ evaluated at $W_0=1$ is
+\begin{equation}\label{fg:G}
+ X^i\sum_{s\in S} c_s X^{ps}(1+X^p)^{H-s},
+ \qquad 0\in S\subseteq\{0,\dots,H\},\quad c_s\ne0 .
+\end{equation}
+It has degree at most $pM$ and order $i$ at zero, even when $p=2$.
+All $i+ps$ are at most $pN$. Both bounds hold as polynomial
+statements because $K$ is infinite.
+
+\clearpage
+\section{A coefficient on the boundary plane}\label{fg:pivot}
+
+For a vector $Y$ of independent variables put
+\[
+  \mathcal L(t,u,Y)=\sum_{j=0}^h p^j[t^{h-j}]+[u]Y .
+\]
+Write $P_a$ for the part of $P$ of weight $a$.
+
+\begin{lemma}\label{fg:piv}
+We have $D\ge(h+1)L$. For every $s\in S$, with $a=i+ps$,
+the polynomial $P_a(\mathcal L(t,u,Y))$ has a nonzero coefficient at
+\[
+ u^{pT_*}\,t^{(h+1)(a-pT_*)-D}.
+\]
+In particular the indicated exponent of $t$ is nonnegative.
+\end{lemma}
+
+\begin{proof}
+Set $Y'=[z]Y$, $L'=\mathcal L(t,t^{h+1}z,Y)$ and $b=1+tY'_0$.
+Telescoping gives
+\[
+ M'=[t^{h+1}](L')^{-1}
+   =\frac{[t]-p}{1+([t]-p)Y'} .
+\]
+The right hand side is regular at zero and $M'_0=t/b$. The vector
+$A$ defined by $V(A)=[t]-[b]M'$ is regular there, with
+\[
+ A(0)=\varphi(B(\varphi(Y'))).
+\]
+Indeed $V(A(0))=p(1-pY')^{-1}$ and $pY'=V(\varphi(Y'))$.
+Dividing by $[t]$ gives $L'=[t^h b] B([t^{-p}]A)$. Consequently
+\begin{equation}\label{fg:identity}
+  t^D P_a(L')=t^{(h+1)a}b^a
+          \sum_e b_{ae} t^{D-a-\sum_j p^{j+1}e_j} A^e.
+\end{equation}
+All displayed powers on the right have nonnegative exponents.
+
+For the first claim take $a$ to be the weight of the chosen
+monomial after the residue removal. At $t=0$, $Y_h=0$, the
+coordinates of $\mathcal L$ are $u^{p^j}Y_j$ for $j<h$ and $1$
+in position $h$. Thus $[u^{a-L}]P_a(\mathcal L(0,u,Y))$ is nonzero
+because distinct surviving monomials remain distinct. This is the
+coefficient of $t^{(h+1)(a-L)}z^{a-L}$ in $P_a(L')$.
+Comparing with~\eqref{fg:identity} gives the claim.
+
+For $a=i+ps$, take the coefficient at $t^{(h+1)a}$ on the right
+of~\eqref{fg:identity}. The surviving terms have index $D$ and use
+$A_0(0)=1$. For $j>0$, $A_j(0)$ has leading term
+$z^{p^{j+1}}Y_{j-1}^{p^2}$ plus terms using earlier coordinates.
+Hence the coefficient of $(Y_{h-2},\ldots,Y_0)^{p^2\alpha}$
+is precisely $c_s z^{pT_*}$. For $h=1$ the tuple is empty.
+Reading the left hand side in $t,z$ gives the asserted coefficient
+in $t,u$.
+\end{proof}
+
+\clearpage
+\section{The excess in the degree bounds}\label{fg:gap}
+
+Set $k_0=L/p$. By Lemma~\ref{fg:piv} and the divisibilities already
+proved, define nonnegative integers $x,y,a,b$ by
+\[
+  i=L+pT_*+px,\quad D=(h+1)L+py,\quad pN=i+pa,\quad pM=i+pb.
+\]
+Thus $n,m\ge r+L$. Every $s\in S$ satisfies $s\le a$.
+When $a\le H$, the sum in~\eqref{fg:G} is nonzero and divisible
+by $(1+X^p)^{H-a}$, so $b\ge H-a$. The same inequality is automatic
+when $a>H$. Set $\Delta=a+b-H\ge0$. Substituting $D=i+pH+pT_*$
+gives
+\begin{equation}\label{fg:waste}
+ N+M=(h+2)k_0+E,\qquad E=x+y+\Delta .
+\end{equation}
+This proves the assertion at $j=1$ in Theorem~\ref{fg:main}.
+
+\paragraph{When can rounding fail?}
+Fix $1\le j\le h$ and write
+\[
+  \rho=p^{j-1},\qquad q=p^{h-j},\qquad
+  U_*=T_*\bmod \rho,\qquad A=a\bmod \rho .
+\]
+Our goal is $\lfloor N/\rho\rfloor+\lfloor M/\rho\rfloor\ge(h+2)qk$,
+since $\rho qk=k_0$ and successive integer divisions combine.
+If this fails, subtracting $\rho$ times the two floors from
+\eqref{fg:waste} shows that
+\begin{equation}\label{fg:failure}
+  (N\bmod\rho)+(M\bmod\rho)\ge\rho+E.
+\end{equation}
+In particular $E\le\rho-2$ and both remainders exceed $E$.
+We shall use the identities
+\begin{equation}\label{fg:residues}
+  N\equiv x+U_*+a,\qquad M\equiv x+U_*+b\pmod{\rho}.
+\end{equation}
+
+\paragraph{Strategy.}
+At first sight $T_*$ can put either residue anywhere modulo $\rho$.
+We will prove under~\eqref{fg:failure} and $j\le q$ that
+\[
+    x+U_*\le y,\qquad
+    s\in S,\ s\le A\ \Longrightarrow\ s\le y-x-U_* .
+\]
+The two inequalities come from the same boundary coefficient, moved
+by a suitable constant Witt unit. The first uses successive base-$p$
+digits of $U_*$. The second uses $U_*$ at once. The endpoint
+polynomial~\eqref{fg:G}, truncated just beyond $A$, will then
+force one of the remainders in~\eqref{fg:failure} to be at most $E$.
+
+\paragraph{A running example.}
+Take $p=2$, $h=9$, $j=6$, $k=1$ and $r=0$.
+Here $q=8\ge6$ and $\rho=32$. Consider the hypothetical
+degree bounds $n=888$, $m=4796$. The sum of floors is just large enough at five
+places and is one short at six.
+\[
+  \lfloor888/32\rfloor+\lfloor4796/32\rfloor=27+149=176,
+  \qquad
+  \lfloor888/64\rfloor+\lfloor4796/64\rfloor=13+74=87<88.
+\]
+We have $N=444$, $M=2398$, $k_0=256$, $E=26$.
+The remainders of $N,M$ modulo $32$ are $28,30$.
+For illustration, the choices
+\[
+ T_*=182,\quad x=1,\quad y=25,\quad a=5,\quad
+ b=1959,\quad H=1964,\quad\Delta=0 .
+\]
+satisfy all the numerical relations on this page. The polynomial
+constraints will rule them out.
+
+\clearpage
+\section{Preserving the weight while moving the boundary exponent}\label{fg:stretch}
+
+Recall $T_*=\sum_{t>0}p^t\alpha_t$. The displacement below is available
+for each surviving binomial coefficient of this particular integer.
+
+\begin{lemma}\label{fg:stretch-support}
+Let $s\in S$ and $0\le \beta\le T_*$ with
+$p\nmid\binom{T_*}{\beta}$. Put $v=x+s+\beta$.
+There are nonnegative integers $e_0,\ldots,e_h$ such that
+\begin{equation}\label{fg:stretch-eq}
+  \sum_{t=0}^h p^t e_t=L+pv,\qquad
+  \sum_{t=0}^h (h-t)p^t e_t=(h+1)pv-py .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $a'=i+ps$ and $f(W)=P_{a'}(B(W))$.
+Using the weights $\wt W_t=p^t$, this polynomial has degree
+$\ell=(D-a')/p$. Write $f_\ell$ for its homogeneous part of
+weight $\ell$. Among the monomials of $f_\ell$, the greatest tuple
+of exponents in coordinates $h-1,\ldots,1$ is $\alpha$. It occurs
+once with coefficient $c_s$, since the remaining exponent at
+coordinate zero is determined by $\ell$.
+
+\paragraph{Multiplication in the original coordinates.}
+Choose a constant Witt vector $C$ and put $U_C=1-V(C)$.
+Consider
+\[
+  P'(Z)=P_{a'}(ZB(C)).
+\]
+Multiplication by $B(C)$ commutes with Teichm\"uller scaling,
+so $P'$ is still homogeneous of weight $a'$. Moreover
+\begin{equation}\label{fg:stretch-aff}
+ B(W)B(C)=B\bigl(W\varphi(U_C)+C\bigr).
+\end{equation}
+Indeed, taking inverses amounts to expanding $(1-V(W))U_C$
+and using $V(W)U_C=V(W\varphi(U_C))$.
+Thus $P'(B(W))$ has weight at most $\ell$ in $W$ and its part of
+weight $\ell$ equals
+\begin{equation}\label{fg:stretch-top}
+                  f_\ell(W\varphi(U_C)).
+\end{equation}
+To see this, replace $W$ by $[\lambda]W$ in
+$f(W\varphi(U_C)+C)$. For $\lambda\ne0$ multiply by
+$\lambda^{-\ell}$ and write the result as
+\[
+  \sum_{d=0}^{\ell}\lambda^{d-\ell}
+                f_d(W\varphi(U_C)+[\lambda^{-1}]C).
+\]
+This expression is polynomial in $\lambda^{-1}$ and gives
+\eqref{fg:stretch-top} at $\lambda^{-1}=0$. In particular the
+chart index of $P'$ is at most $D$, so the boundary identity
+\eqref{fg:identity} applies with the original $D$ and $a'$.
+
+\clearpage
+\paragraph{A binomial on the boundary.}
+Write $\xi$ for the variable denoted $t$ in~\eqref{fg:identity}.
+Choose an integer $B_0$ sufficiently large. With an auxiliary
+variable $w$, set
+\[
+  Y_t=w^{B_0^{t+1}},\qquad (U_C)_0=1,\qquad
+  (U_C)_t=w^{p B_0^t}\quad(t>0).
+\]
+This determines $C$ in the required coordinates, since a Witt vector
+with zeroth coordinate one is uniquely $1-V(C)$.
+The argument of $f_\ell$ in~\eqref{fg:stretch-top} at the boundary is
+\[
+  A(0)\varphi(U_C)=\varphi(B(\varphi([z]Y)))\varphi(U_C).
+\]
+Its zeroth coordinate is one. For $t>0$ its coordinate $t$ has
+$w$-degree at most $p^2 B_0^t$, with coefficient at that degree
+\[
+               z^{p^{t+1}}+1=(z^p+1)^{p^t}.
+\]
+Indeed, for two vectors with zeroth coordinate one, their product
+in position $t$ is the sum of their entries there plus a polynomial
+in earlier entries. Changing the first vector only from position $t$
+onward changes this coordinate by its own increment, since
+$V^t(D)U=V^t(D\varphi^t U)$ and $U_0=1$. The second vector gives
+the same rule. All earlier entries have $w$-degree $O(B_0^{t-1})$
+for fixed $p,h$. This proves the formula in every characteristic.
+
+Take the coefficient at $\xi^{(h+1)a'}$ in~\eqref{fg:identity}
+for $P'$, and then at $w^{p^2\sum_{t>0} B_0^t\alpha_t}$.
+Only $\alpha$ can contribute to the second extraction, as $B_0$
+separates the finitely many tuples. The result is
+$c_s(z^p+1)^{T_*}$. Its coefficient at $z^\nu$ for
+$\nu=p(T_*-\beta)$ is $c_s\binom{T_*}{\beta}\ne0$.
+Hence for some fixed value of $w$ the plane
+$P'(\mathcal L(\xi,u,Y))$ has a nonzero coefficient at
+\[
+           u^\nu\xi^{(h+1)(a'-\nu)-D}.
+\]
+Here one can specialize $w$ because $K$ is infinite and all
+coordinate formulas are polynomial in $w$.
+
+\paragraph{The support equations.}
+Write $E_t(q)=V^t([q])$, so
+$p^t[\xi^{h-t}]=E_t(\xi^{(h-t)p^t})$.
+For $G(v_0,\ldots,v_h)=P'(\sum_t E_t(v_t)+Y)$, scaling gives
+\[
+ P'(\mathcal L(\xi,u,Y))=
+ u^{a'}G\bigl((\xi^{(h-t)p^t}u^{-p^t})_{0\le t\le h}\bigr)
+ \quad (u\ne0).
+\]
+Some monomial of $G$ therefore has
+$\sum_t p^t e_t=a'-\nu$ and
+$\sum_t(h-t)p^t e_t=(h+1)(a'-\nu)-D$.
+Substitution gives~\eqref{fg:stretch-eq}.
+\end{proof}
+
+\clearpage
+\section{The admissible displacements}\label{fg:cut}
+
+Assume $1\le j\le h$ and $j\le q=p^{h-j}$. We argue by contradiction
+from~\eqref{fg:failure}, with $\rho=p^{j-1}$.
+
+\begin{lemma}\label{fg:cutgap}
+For every $s\in S$ and $\beta$ as in Lemma~\ref{fg:stretch-support},
+\[
+          v=x+s+\beta<\rho \quad\Longrightarrow\quad v\le y .
+\]
+\end{lemma}
+
+\begin{proof}
+For the monomial supplied by~\eqref{fg:stretch-eq} write
+$B_i=\sum_{t<i}p^t e_t$. If $e_h\ge k$, then $B_h\le pv$.
+The second sum in~\eqref{fg:stretch-eq} is at most $h B_h$,
+giving $(h+1)pv-py\le hpv$ and hence $v\le y$.
+
+If $e_h<k$, then $B_h\ge p^h+pv$. In addition
+$B_j\equiv pv\pmod{p^j}$. Since $0\le pv<p^j$, we have
+$B_j\ge pv$. Each term below $h$ occurs at least once
+in the second sum of~\eqref{fg:stretch-eq}, and each term
+below $j$ occurs at least $h-j$ extra times. Thus
+\[
+  (h+1)pv-py\ge B_h+(h-j) B_j
+                   \ge p^h+(h-j+1)pv .
+\]
+This implies $p^h\le jpv< j p^j\le p^h$, a contradiction.
+\end{proof}
+
+\paragraph{Reaching the residue without crossing the cut.}
+Write $T_*=\sum_{i\ge0} t_i p^i$ in base $p$.
+Starting from zero, form $U_*$ by adding $p^i$ exactly $t_i$
+times for $i=j-2,j-3,\ldots,0$, in that order. At every partial
+sum $\beta$, the coefficient $\binom{T_*}{\beta}$ is nonzero
+modulo $p$. This follows by expanding
+$(1+X)^{T_*}=\prod_i(1+X^{p^i})^{t_i}$ in characteristic $p$.
+The coefficient is the product of the digit binomials.
+For each step $\beta'\longrightarrow\beta$, the new sum is a
+multiple of the step size, strictly below $\rho$. Therefore
+\[
+              \beta+(\beta-\beta')\le\rho .
+\]
+
+Take $s=0$. Initially $x\le E<\rho$, so Lemma~\ref{fg:cutgap}
+gives $x\le y$. If $x+\beta'\le y$, then
+\[
+  2(x+\beta)=(x+\beta')+x+(2\beta-\beta')
+                  \le y+x+\rho<2\rho .
+\]
+The lemma applies again, giving $x+\beta\le y$. At the last step
+we obtain $x+U_*\le y$.
+
+\paragraph{The binary example.}
+The residue of $182$ modulo $32$ is $22=16+4+2$.
+The partial sums read $0,16,20,22$. Each step has room for a
+second copy of the same increment. For example $16+16=32$ and
+$20+4<32$. Taking $x=1$ and $y=25$, the successive bounds on
+$x+\beta$ are consistent. The restriction on $s$ becomes
+$s\le 25-1-22=2$ whenever $s\le A=5$.
+
+\clearpage
+\section{Truncating at the endpoint residue}\label{fg:truncate}
+
+Put $\lambda=y-x-U_*\ge0$. If $a>H$, then
+$b<\Delta$ and~\eqref{fg:residues} yields
+$M\bmod\rho\le x+U_*+b\le E$, contradicting~\eqref{fg:failure}.
+Thus $a\le H$. If $x+U_*+A\ge\rho$, then
+$N\bmod\rho\le x+U_*+A-\rho<x+U_*\le E$, the same contradiction.
+Consequently
+\begin{equation}\label{fg:interval}
+       E<x+U_*+A<\rho,\qquad A>\lambda+\Delta.
+\end{equation}
+The second inequality follows by subtracting $x+U_*$ from
+$x+y+\Delta<x+U_*+A$ and using $x\ge0$.
+
+For each $s\in S$ with $s\le A$, take $\beta=U_*$ in
+Lemma~\ref{fg:cutgap}. The digit argument guarantees the required
+nonzero binomial. By~\eqref{fg:interval} we have $x+s+U_*<\rho$,
+so
+\begin{equation}\label{fg:omit}
+                    S\cap(\lambda,A]=\varnothing.
+\end{equation}
+
+\paragraph{Comparing two short polynomials.}
+For a nonnegative integer $c$ set
+\[
+ P_c(X)=\sum_{\substack{s\in S\\s\le c}}
+        c_s X^{ps}(1+X^p)^{c-s}.
+\]
+It has degree at most $pc$ and constant term $c_0\ne0$.
+Every $s\in S$ satisfies $s\le a\le H$, so~\eqref{fg:G}
+is $X^i(1+X^p)^{H-a}P_a$. Comparing degrees gives
+\[
+             \deg P_a\le p(b-H+a)=p\Delta .
+\]
+Truncate just beyond the residue $A$. By~\eqref{fg:omit},
+\[
+ P_a\equiv (1+X^p)^{a-\lambda}P_\lambda
+       \equiv (1+X^p)^{A-\lambda}P_\lambda
+                   \pmod{X^{p(A+1)}}.
+\]
+Indeed $a-A$ is a multiple of $\rho$, and
+$(1+X^p)^\rho=1+X^{p\rho}$ with $\rho\ge A+1$.
+Both outer polynomials have degree at most $pA$, so they coincide.
+Since $P_\lambda\ne0$, we obtain
+\[
+             p(A-\lambda)\le\deg P_a\le p\Delta ,
+\]
+contradicting~\eqref{fg:interval}. This proves sufficiency.
+
+\paragraph{Completing the example.}
+For the hypothetical data of Section~4 we have $a=A=5$,
+$\lambda=2$ and $\Delta=0$. Hence $P_5$ must be a nonzero constant.
+But the gap at $s=3,4,5$ forces
+\[
+             P_5\equiv (1+X^2)^3 P_2\pmod{X^{12}} .
+\]
+The right side has degree between $6$ and $10$. No reduction
+modulo $X^{12}$ can make it constant.
+
+\paragraph{The equality case.}
+If $n+m=2r+(h+2)L$, then the right side of~\eqref{fg:round}
+is exactly $((n-r)+(m-r))/p^j$. Equality is possible only if
+both divisions are exact. This holds for every admissible $j$.
+
+\clearpage
+\section{Two monomials obstruct every larger power}\label{fg:stretch-lower}
+
+Suppose $1\le j\le h$ and $q=p^{h-j}<j$. We construct an inverse
+pair violating~\eqref{fg:round} with $k=1$ and $r=0$.
+
+\paragraph{Leading weight after inversion.}
+By~\eqref{fg:law}, $Z_t$ is coordinate $t$ of
+$\sum_{a=0}^t p^a(-T)^{a+1}$. Indeed all further summands vanish
+through position $t$. Replace $T$ by $[v^{-1}]T$ and multiply this
+vector by $[v^{t+1}]$. The resulting vector
+\[
+                 \sum_{a=0}^t [v^{t-a}]p^a(-T)^{a+1}
+\]
+is regular at zero, with coordinate $t$ there equal to
+$(-T_0)^{(t+1)p^t}$. The inverse polynomial of $Z_t$ therefore
+has leading weighted term $(-T_0)^{(t+1)p^t}$. For a monomial
+$M=Z^e$ define
+\[
+  w(M)=\sum_t p^t e_t,\qquad
+  w^*(M)=\sum_t(t+1)p^t e_t.
+\]
+The inverse polynomial of $M$ has leading term $(-T_0)^{w^*(M)}$.
+In particular matching $w^*$ suffices for exact cancellation.
+
+\paragraph{A short monomial of prescribed opposite weight.}
+Put $A_0=1$ and recursively define
+\[
+           A_{t+1}=A_t Z_t^{p(p-2)} Z_{t+1}.
+\]
+Each $A_t$ uses only coordinates through $t$ and satisfies
+\begin{equation}\label{fg:stretch-rec}
+       w(A_t)=p^{t+1}-p,\qquad w^*(A_t)=t p^{t+1}.
+\end{equation}
+Indeed, the two increments are $(p-1)p^{t+1}$ and
+$((t+1)(p-2)+t+2)p^{t+1}$, respectively. This also covers
+$p=2$, when $A_t=Z_1\cdots Z_t$.
+
+Since $q+1\le j$, we can form
+\[
+  M=Z_{h-1}^p A_q^{\,p^{j-q-1}},\qquad Q=Z_h-M .
+\]
+All coordinates of $M$ lie below $h$.
+By~\eqref{fg:stretch-rec} and $qp^j=p^h$ we have
+\[
+ w(M)=p^h+p^j-p^{j-q},\qquad
+ w^*(M)=h p^h+q p^j=(h+1)p^h.
+\]
+Take $R$ to be the inverse polynomial of $Q$. The leading terms
+cancel, so we may take $n=p^h+p^j-1$ and $m=(h+1)p^h-1$.
+For the monomial $Z_h$, the sum of the two floors in~\eqref{fg:round}
+is $q+(h+1)q-1$, exactly one short.
+
+\clearpage
+\section{Verification}\label{fg:audit}
+
+The \href{https://github.com/mlenarciak/abc/tree/integer-abc/everything-else/upstream/witt/rounding}{source directory} contains Lean files and two independent ways to inspect the result.
+The Lean development uses ordinary Witt coordinates over an
+infinite field. The finite computation uses polynomial identities over
+$\F_p$ and does not rely on agreement of values at finitely many points.
+
+\paragraph{Formal statements.}
+The namespace is \texttt{ABCHeight.WittArc}.
+The two inputs to \texttt{OnInverse} are polynomials in the
+coordinates of $Z$ and $T$ in~\eqref{fg:law}. Lean uses full
+Witt vectors with finite coordinate support for the polynomials.
+The positive direction even permits $R$ to use later coordinates.
+For the negative direction the constructed inverse uses only the
+first $h+1$ tail coordinates. The code checks the relation on the
+original principal units as well.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part of the argument & Lean name\\
+\midrule
+Residue removal and first bounds & \texttt{sharp\_residue}\\
+Coefficient after multiplication & \texttt{Leading.stretch\_pivot}\\
+Two support equations & \texttt{stretchGap\_eventually}\\
+Restriction at the cut & \texttt{stair\_at\_cut}\\
+Successive base-$p$ digits & \texttt{reach\_binomial\_halfway}\\
+Residue comparison & \texttt{low\_congruence\_at\_residue}\\
+Equality and divisibility & \texttt{sharp\_rounding\_eq}\\
+Theorem~\ref{fg:main} and counterexamples &
+\texttt{sharp\_rounding\_iff}, \texttt{sharp\_failure\_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Finite calculation.}
+The accompanying \texttt{check\_rounding.py} computes inversion
+from the integral ghost polynomials. It orders monomials by
+increasing weight, breaking ties lexicographically. For each
+source monomial in order, eliminate the largest monomial of its
+inverse image whenever it is a previous pivot. Record the source
+polynomial under the same operations.
+
+The reduced polynomials simultaneously give a basis for every
+pair of degree bounds within the source cutoff. In any nonzero
+combination the last source monomial persists, and the largest
+output pivot persists because the pivots are distinct. It therefore
+suffices to check each basis polynomial at its two actual degrees.
+Every monomial surviving in a combination occurs in at least
+one contributing polynomial, and enlarging either degree can
+only help~\eqref{fg:round}.
+
+Across nine cases, the program checked $10\,526$ columns and
+$28\,691$ occurrences with positive top exponent, of which
+$13\,227$ had nonzero residue. It also inverted the ten explicit
+counterexamples for the excluded powers in these cases. The
+file \texttt{numerics.txt} gives all primes, lengths and cutoffs.
+
+\paragraph{Acknowledgment.}
+The \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L960-L1053}{simultaneous vanishing argument in OpenAI's proof of $abc$} motivated the underlying
+degree problem. AI systems assisted with proofs, formalization,
+calculations and writing. This draft is for review.
+\end{document}

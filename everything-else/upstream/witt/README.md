@@ -16,6 +16,8 @@ In Lean, the polynomial variable with index $j$ denotes $U_{j+1}$, and $s=h+2$. 
 
 The [simultaneous vanishing argument in OpenAI’s abc paper](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L960-L1053) motivated the question. This proof imports only Mathlib and the local files here. The [integer abc derivation](../../../lean/IntegerABC.lean) is separate.
 
+The [exact rounding theorem](rounding/README.md) characterizes how many base-$p$ places can be discarded separately from the two degree bounds.
+
 ## Verify
 
 From this directory, with Python 3.10 or later and the standard Lean toolchain manager installed, run
