@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which degree pairs occur? · Inverse Witt units</title>
+<style>
+:root{--ink:#152e43;--teal:#08685d;--sub:#4c6271;--paper:#fbfaf7;--line:#cbd6d6;--soft:#eaf3ef;--ochre:#95490c;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,body>header,body>footer{max-width:1094px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+body>header,body>footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.86rem}
+body>header{margin-top:22px;padding-bottom:15px}
+body>footer{margin-top:14px;padding-top:22px;padding-bottom:34px;color:var(--sub)}
+nav,.bar,.examples{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+.brand,.eyebrow{font-size:.72rem;color:var(--teal);letter-spacing:.13em;text-transform:uppercase;font-weight:720}
+h1,h2,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.03em}
+h2{font-size:1.55rem}
+i,sub,sup{font-family:var(--serif)}
+sub,sup{line-height:0}
+.intro{border-top:2px solid var(--ink);padding:22px 0 23px}
+.intro p{max-width:86ch;margin-top:12px;color:var(--sub)}
+.examples{gap:7px;margin-top:17px}
+.examples strong{margin-right:5px;font-size:.88rem}
+button,input{color:inherit;font:inherit;background:white;border-radius:6px;border:1px solid #aebebe;min-width:0}
+button{padding:7px 12px;cursor:pointer;font-size:.88rem;font-weight:560}
+button:hover{background:#e2eee8}
+button.primary{color:white;background:var(--teal);border-color:var(--teal)}
+button.primary:hover{background:#104a4d}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d88c29;outline-offset:3px}
+input{width:100%;margin-top:5px;padding:8px 10px;display:block;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid var(--ochre)}
+label{font-size:.87rem;font-weight:550}
+label i{font-size:1.04rem}
+.grid{display:grid;grid-template-columns:30% 1fr;border:1px solid var(--line);border-radius:11px;background:white}
+.grid>*{min-width:0}
+.controls,.panel{padding:clamp(16px,2.4vw,27px)}
+.controls{background:#f1f5f4;border-right:1px solid var(--line);border-radius:11px 0 0 11px}
+.controls h2{margin-bottom:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.fields>*{min-width:0}
+.wide{grid-column:1/-1}
+.fine{font-size:.84rem;color:var(--sub)}
+.controls .fine{margin-top:18px}
+.ctrl{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+#problem{color:var(--ochre);font-size:.91rem;margin:14px 0 0}
+#problem:empty{margin:0}
+.bar{justify-content:space-between}
+.number{color:var(--teal);font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.1;margin:7px 0 4px;overflow-wrap:anywhere}
+.number.long{font:500 1.15rem/1.45 ui-monospace,monospace}
+#summary{overflow-wrap:anywhere}
+#verdict{font-weight:680;line-height:1.4;margin-top:8px;overflow-wrap:anywhere}
+#verdict.yes{color:var(--teal)}
+#verdict.no{color:var(--ochre)}
+figure{margin:19px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.81rem}
+.key{border-top:3px solid var(--teal);display:inline-block;width:23px;margin-right:6px;vertical-align:middle}
+.key.faint{border-top:2px dashed #7b8293}
+#graph{display:block;width:100%;margin:12px 0 3px;cursor:pointer;touch-action:pan-y}
+figcaption{overflow-wrap:anywhere}
+.step{display:flex;gap:5px}
+.step button{padding:6px 11px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:1.35rem var(--serif)}
+details p,details li{margin-top:9px;max-width:84ch;overflow-wrap:anywhere}
+ol{margin-bottom:13px;padding-left:28px}
+.calc{background:var(--soft);padding:16px 19px;margin-top:12px;border-left:3px solid var(--teal);font-size:.96rem}
+.calc p:first-child{margin-top:0}
+.scroll{overflow:auto;max-height:420px;margin:12px 0}
+table{width:100%;text-align:right;font-size:.89rem;border-collapse:collapse}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line)}
+th{background:#e8eeed;position:sticky;top:0;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+[hidden]{display:none!important}
+noscript{display:block;padding:18px;border:1px solid var(--ochre)}
+@media(max-width:780px){
+.grid{grid-template-columns:1fr}
+.controls{border-right:none;border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
+.fields{grid-template-columns:repeat(4,1fr)}
+.fields .wide{grid-column:span 2}
+.controls .fine{margin-top:10px}
+.ctrl{margin-top:12px;padding-top:12px}
+.controls h2{margin-bottom:13px}
+}
+@media(max-width:480px){
+body{font-size:15px}
+body>header{margin-top:14px}
+h1{font-size:2.08rem}
+label{font-size:.85rem}
+input{font-size:16px}
+th,td{padding:6px 4px;font-size:.81rem}
+.fields{grid-template-columns:1fr 1fr;gap:8px 11px}
+.fields .wide{grid-column:span 1}
+button{min-height:40px}
+}
+@media print{body{background:white}button,.examples,nav{display:none!important}.grid{break-inside:avoid}.scroll{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Integer abc &nbsp;/&nbsp; Inverse Witt units</div>
+  <nav aria-label="Proof references">
+    <a href="https://github.com/mlenarciak/abc/blob/982de85ac82b448e36acde81e7409184a30b1459/everything-else/papers/inverse-witt-frontier.pdf">Paper</a>
+    <a href="https://github.com/mlenarciak/abc/tree/982de85ac82b448e36acde81e7409184a30b1459/everything-else/upstream/witt/frontier">Lean proof</a>
+  </nav>
+</header>
+<main>
+<section class="intro">
+  <h1>Which degree pairs occur?</h1>
+  <p>Write one polynomial in two systems of inverse Witt coordinates. Given a degree limit <i>n</i> in the first system, find the least possible limit <i>m</i> in the second. A base-<i>p</i> digit test gives the exact answer.</p>
+  <div class="examples" aria-label="Examples">
+    <strong>Try an example</strong>
+    <button data-example="0">Binary gap</button>
+    <button data-example="1">Base three</button>
+    <button data-example="2">Base thirteen</button>
+    <button data-example="3">Nonzero residue</button>
+  </div>
+</section>
+<noscript>This offline calculator uses JavaScript with exact integer arithmetic. The theorem and the proof are available through the links above.</noscript>
+<section class="grid" aria-label="Degree calculator">
+  <div class="controls">
+    <h2>Choose the bounds</h2>
+    <div class="fields">
+      <label>Prime <i>p</i><input id="p" inputmode="numeric" value="2" maxlength="7" autocomplete="off"></label>
+      <label>Last slot <i>h</i><input id="h" inputmode="numeric" value="9" maxlength="3" autocomplete="off"></label>
+      <label>Exponent <i>k</i><input id="k" inputmode="numeric" value="1" autocomplete="off"></label>
+      <label>Residue <i>r</i><input id="r" inputmode="numeric" value="0" autocomplete="off"></label>
+      <label class="wide">First bound <i>n</i><input id="n" inputmode="numeric" value="592" autocomplete="off"></label>
+      <label class="wide">Test bound <i>m</i><input id="m" inputmode="numeric" value="5102" autocomplete="off"></label>
+    </div>
+    <div id="problem" role="alert"></div>
+    <div class="ctrl"><button class="primary" id="use">Set <i>m</i> to the minimum</button></div>
+    <p class="fine">Enter whole numbers with <i>h</i>, <i>k</i> ≥ 1 and 0 ≤ <i>r</i> &lt; <i>p</i>. Calculations run locally.</p>
+  </div>
+  <div class="panel">
+    <div role="status" aria-atomic="true">
+      <div class="eyebrow">Least opposite bound &nbsp;·&nbsp; m</div>
+      <div class="number" id="answer"></div>
+      <div id="summary"></div>
+      <p id="verdict"></p>
+    </div>
+    <figure id="plot">
+      <div class="bar">
+        <div class="legend"><span><span class="key"></span>Exact minimum</span><span><span class="key faint"></span>Sum and endpoints</span></div>
+        <div class="step">
+          <button id="prev" aria-label="Decrease first bound by p">− <i>p</i></button>
+          <button id="next" aria-label="Increase first bound by p">+ <i>p</i></button>
+        </div>
+      </div>
+      <svg id="graph" role="img" aria-labelledby="graphTitle graphDescription"></svg>
+      <figcaption class="fine" id="range"></figcaption>
+    </figure>
+  </div>
+</section>
+<details id="proof" open>
+  <summary>Check the digits</summary>
+  <div class="calc" id="trace"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Place</th><th>Power</th><th>Digit N</th><th>Digit J</th><th title="Contribution to J">Added</th></tr></thead>
+    <tbody id="digits"></tbody>
+  </table></div>
+  <button id="save">Save calculation as text</button>
+</details>
+<details id="theorem">
+  <summary>The exact question</summary>
+  <p>Work over an infinite field of prime characteristic <i>p</i>. Let <i>Z</i>, <i>T</i> be Witt vectors of length <i>h</i> + 1 satisfying <i>Z</i> + <i>T</i> + <i>pZT</i> = 0 in the Witt ring. Coordinate <i>i</i> has weight <i>p</i><sup>i</sup>. These are the tails of inverse principal units of length <i>h</i> + 2.</p>
+  <p>Do there exist polynomials <i>Q</i>(<i>Z</i>) = <i>R</i>(<i>T</i>) with weighted degrees at most <i>n</i> and <i>m</i>, such that a monomial of <i>Q</i> has last exponent <i>k</i> and first exponent congruent to <i>r</i> modulo <i>p</i>? When the answer is yes, the construction can include the monomial <i>Z</i><sub>0</sub><sup>r</sup> <i>Z</i><sub>h</sub><sup>k</sup>.</p>
+  <ol>
+    <li>Put <i>P</i> = <i>p</i><sup>h</sup>, <i>H</i> = <i>P</i>/<i>p</i>. Both bounds must reach <i>r</i> + <i>Pk</i>.</li>
+    <li>Put <i>N</i> = ⌊(<i>n</i> − <i>r</i>)/<i>p</i>⌋. Find the largest <i>j</i> satisfying Σ<sub>0 ≤ a &lt; h</sub> <i>p</i><sup>a</sup>⌊<i>pj</i>/<i>p</i><sup>a</sup>⌋ &lt; <i>P</i>. The sum increases with <i>j</i>.</li>
+    <li>Below or at that cutoff, find the largest <i>J</i> whose base-<i>p</i> digits are bounded by the matching digits of <i>N</i>. Starting at the highest place, take the largest allowed digit that still fits. Smaller places together carry less than one unit at this place.</li>
+    <li>The exact minimum is <i>r</i> + <i>p</i> max(<i>Hk</i>, (<i>h</i> + 2)<i>Hk</i> + <i>J</i> − <i>N</i>). The dashed comparison uses only the endpoints and <i>n</i> + <i>m</i> ≥ (<i>h</i> + 2)<i>Pk</i> + 2<i>r</i>.</li>
+  </ol>
+  <p class="fine">This is a local degree theorem. The calculator uses exact integer arithmetic for primes up to 1,000,003 and indices up to 128 with exponents of up to 1,200 digits and bounds of up to 4,096 digits. The theorem covers all primes and lengths.</p>
+</details>
+</main>
+<footer><span>Max Lenarciak · AI-assisted research draft</span><em>stay kind, stay humble, stay curious. its a brave new world.</em></footer>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const fields = ["p", "h", "k", "r", "n", "m"];
+const samples = [
+  [2, 9, 1, 0, 592, 5102],
+  [3, 8, 1, 0, 7614, 58806],
+  [13, 4, 1, 0, 36335, 142298],
+  [2, 3, 2, 1, 23, 61]
+];
+const max = (a,b) => a > b ? a : b;
+const min = (a,b) => a < b ? a : b;
+let current = null, cache = null;
+function prime(x) {
+  if (x<2n) return false;
+  for (let d=2n; d*d<=x; d++) if (x%d===0n) return false;
+  return true;
+}
+function setting(p,h) {
+  if (cache && cache.p===p && cache.h===h) return cache;
+  const P=p**h, H=P/p, places=[];
+  for (let w=H; w; w/=p) places.push(w);
+  function capacity(j) {
+    let v=p*j, sum=0n;
+    for (const w of places) sum+=w*(v/w);
+    return sum;
+  }
+  let lo=0n, hi=H;
+  while (hi-lo>1n) {
+    const mid=(lo+hi)/2n;
+    if (capacity(mid)<P) lo=mid;
+    else hi=mid;
+  }
+  return cache={p,h,P,H,places,capacity,cut:lo};
+}
+function solve(env,k,r,n,trace=false) {
+  const {p,h,P,H,places,cut}=env;
+  const end=r+P*k;
+  if (n<end) return {n,end};
+  const N=(n-r)/p, total=(h+2n)*H*k, rows=[];
+  let J=0n;
+  for (const power of places) {
+    const allowed=(N/power)%p;
+    const take=min(allowed,(cut-J)/power);
+    if (trace) rows.push([power,allowed,take,take*power]);
+    J+=power*take;
+  }
+  const exact=r+p*max(H*k,total+J-N);
+  const simple=max(end,p*total+2n*r-n);
+  return {n,end,N,total,J,simple,exact,rows};
+}
+function parameters() {
+  const values=[];
+  for (const id of fields) {
+    const s=get(id).value.trim();
+    if (!/^[0-9]+$/.test(s)) throw [id,"Enter a nonnegative integer for "+id+"."];
+    if (s.length>(id==="n"||id==="m"?4096:1200)) throw [id,"This value is too long to display."];
+    values.push(BigInt(s));
+  }
+  const [p,h,k,r]=values;
+  if (p>1000003n || !prime(p)) throw ["p","Use a prime from 2 through 1,000,003."];
+  if (!h || h>128n) throw ["h","Choose a last slot from 1 through 128."];
+  if (!k) throw ["k","The last exponent must be positive."];
+  if (r>=p) throw ["r","The first residue must be less than the prime."];
+  return values;
+}
+function steps(env,k,r,v,m) {
+  const {p,h,P,H,capacity,cut}=env;
+  const {n,N,J,total,exact,rows,end}=v;
+  const computed=capacity(cut), after=capacity(cut+1n);
+  const witness=N>=P?" Higher places of J are zero because J is below H.":"";
+  const terms=[
+    "The endpoint is r + Pk = "+end+". With P = "+P+" and H = "+H+", removing r and dividing by p gives N = "+N+".",
+    "The cutoff is "+cut+". The floor sum there is "+computed+", below "+P+". At the next integer it is "+after+".",
+    "Reading the allowed digits from the top gives J = "+J+"."+witness,
+    "The opposite quotient must be at least max("+H*k+", "+total+" + "+J+" − "+N+") = "+(exact-r)/p+". Restoring the residue gives m = "+exact+"."
+  ];
+  get("trace").replaceChildren(...terms.map(t=>{
+    const p=document.createElement("p"); p.textContent=t;return p;
+  }));
+  const proofRows=rows.map((row,i)=>[Number(h)-1-i,...row]);
+  get("digits").replaceChildren(...proofRows.map(row=>{
+    const tr=document.createElement("tr");
+    row.forEach(x=>{const td=document.createElement("td");td.textContent=x;tr.append(td);});
+    return tr;
+  }));
+  return [
+    "Inverse Witt units | Exact degree calculation",
+    "p = "+p+", h = "+h+", k = "+k+", r = "+r+", n = "+n+", m = "+m,
+    ...terms,
+    "Test: "+(m>=exact?"attainable":"infeasible"),
+    "Place\tPower\tDigit of N\tDigit of J\tContribution",
+    ...proofRows.map(line=>line.join("\t")),
+    "Proof: "+document.querySelector("nav a:last-child").href
+  ].join("\n")+"\n";
+}
+const svgNS="http://www.w3.org/2000/svg";
+function element(tag,attrs,content) {
+  const x=document.createElementNS(svgNS,tag);
+  for(const [key,val] of Object.entries(attrs)) x.setAttribute(key,val);
+  if(content!==undefined) x.textContent=content;
+  return x;
+}
+function chart(env,k,r,first) {
+  const {p}=env, {n,end:minimumN,exact}=first;
+  const graph=get("graph"), small=graph.clientWidth<452;
+  const span=small?24:48;
+  const idx=Number(min((n-minimumN)/p,BigInt(span/2)));
+  const start=n-p*BigInt(idx);
+  const pts=Array.from({length:span+1},(_,i)=>solve(env,k,r,start+BigInt(i)*p));
+  const top=pts[0].exact, bottom=pts[span].simple;
+  const delta=max(1n,top-bottom);
+  const w=Math.max(graph.clientWidth,242),height=180;
+  const axis=60, end=w-8, scale=(end-axis)/span;
+  const X=i=>axis+i*scale;
+  const Y=a=>top===bottom?74:16+123*Number((top-a)*100000n/delta)/100000;
+  const line=(x1,y1,x2,y2,stroke)=>element("line",{x1,y1,x2,y2,stroke});
+  const label=(x,y,t,anchor="middle",c="#53646e")=>element("text",{x,y,"font-size":11,fill:c,"text-anchor":anchor},t);
+  const diff=a=>a>0n?"+"+a:String(a);
+  function short(a) {
+    const t=diff(a);
+    return t.length<=8?t:t.slice(0,2)+"."+t[2]+"e"+(t.length-2);
+  }
+  graph.setAttribute("viewBox","0 0 "+w+" "+height);
+  graph.setAttribute("height",height);
+  graph.replaceChildren(element("title",{id:"graphTitle"},"Minimum opposite bound near n = "+n),
+    element("desc",{id:"graphDescription"},"Bounds are relative to the selected pair. Over the window, the minimum goes from "+top+" to "+pts[span].exact+"."));
+  const gridValues=[top];
+  if (bottom!==top) gridValues.push(bottom);
+  if (Y(exact)>30 && Y(exact)<125) gridValues.push(exact);
+  for (const z of gridValues) graph.append(line(axis,Y(z),end,Y(z),"#d7e1df"),label(axis-8,Y(z)+4,short(z-exact),"end"));
+  graph.append(line(X(idx),8,X(idx),146,"#9eaeb7"));
+  for (const which of ["simple","exact"]) {
+    const coords=pts.map((point,i)=>X(i)+","+Y(point[which])).join(" ");
+    graph.append(element("polyline",{points:coords,fill:"none",stroke:which==="simple"?"#717f91":"#08685d",
+      "stroke-width":which==="simple"?1.5:2.4,"stroke-dasharray":which==="simple"?"5 4":"none","stroke-linejoin":"round"}));
+  }
+  for(const [i,z] of pts.entries()) {
+    graph.append(element("circle",{cx:X(i),cy:Y(z.exact),r:i===idx?5:1.75,fill:"#08685d",stroke:i===idx?"white":"none","stroke-width":1.5}));
+  }
+  for(const i of [0,span/2,span]) {
+    const side=i===0?"start":i===span?"end":"middle";
+    const text=i===idx?"n":"n "+(i<idx?"−":"+")+" "+Math.abs(i-idx)+"p";
+    graph.append(label(X(i),166,text,side));
+  }
+  get("range").textContent="Vertical changes are relative to the selected minimum. Adjacent dots are p units apart in n. Select a dot or use the buttons to move.";
+  graph.onclick=event=>{
+    const rect=graph.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*w/rect.width;
+    const pos=Math.max(0,Math.min(span,Math.round((x-axis)/scale)));
+    firstBound(pts[pos].n);
+  };
+}
+function render() {
+  current=null;
+  get("problem").textContent="";
+  for (const id of fields) get(id).removeAttribute("aria-invalid");
+  const answer=get("answer"), verdict=get("verdict"), summary=get("summary");
+  answer.className="number"; verdict.className="";
+  answer.textContent="—"; verdict.textContent="";summary.textContent="";
+  get("use").disabled=true;
+  let input;
+  try { input=parameters(); }
+  catch (error) {
+    if (!Array.isArray(error)) throw error;
+    get("plot").hidden=get("proof").hidden=true;
+    get(error[0]).setAttribute("aria-invalid","true");
+    get("problem").textContent=error[1];
+    summary.textContent="Complete all six entries to calculate the minimum.";
+    return;
+  }
+  const [p,h,k,r,n,m]=input;
+  const env=setting(p,h), v=solve(env,k,r,n,true);
+  const {end,simple,exact}=v;
+  get("plot").hidden=get("proof").hidden=n<end;
+  if (n<end) {
+    answer.textContent="No such pair";
+    answer.classList.add("long");
+    summary.textContent="The first bound n must be at least "+end+" for this exponent and residue.";
+    return;
+  }
+  answer.textContent=exact;
+  if (String(exact).length>9) answer.classList.add("long");
+  summary.textContent="The sum and endpoints give "+simple+". "+(exact===simple?
+    "That bound is attained.":"The exact test raises it by "+(exact-simple)+".");
+  verdict.textContent="m = "+m+(m<exact?" falls short by "+(exact-m)+".":m===exact?" attains the minimum.":" works with "+(m-exact)+" to spare.");
+  verdict.className=m<exact?"no":"yes";
+  get("use").disabled=m===exact;
+  get("prev").disabled=n-p<end;
+  get("next").disabled=String(n+p).length>4096;
+  current={env,k,r,v,log:steps(env,k,r,v,m)};
+  chart(env,k,r,v);
+}
+function firstBound(n) {
+  get("n").value=n;
+  render();
+}
+for (const id of fields) get(id).addEventListener("input",render);
+for (const b of document.querySelectorAll("[data-example]")) b.addEventListener("click",()=>{
+  fields.forEach((id,i)=>get(id).value=samples[Number(b.dataset.example)][i]);
+  render();
+});
+get("prev").onclick=()=>firstBound(current.v.n-current.env.p);
+get("next").onclick=()=>firstBound(current.v.n+current.env.p);
+get("use").onclick=()=>{get("m").value=current.v.exact;render();};
+get("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([current.log],{type:"text/plain;charset=utf-8"}));
+  a.download="witt-digits.txt";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener("resize",()=>{
+  if (current) chart(current.env,current.k,current.r,current.v);
+});
+render();
+</script>
+</body>
+</html>

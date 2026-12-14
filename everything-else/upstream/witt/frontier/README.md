@@ -20,6 +20,12 @@ The main formal statements are in the namespace `ABCHeight.InverseWitt`. The con
 
 At $p=2$, $h=9$, $k=1$, $r=0$, $n=592$ the sum bound alone gives $m\ge 5040$. The digit maximum is $J=32$. It raises the minimum to **5104**, and the construction attains it.
 
+## Try the digit test
+
+[Download the offline calculator](witt-degrees.html) and open the saved HTML file in a browser. Enter the prime, last slot, exponent, residue and bounds. The graph shows the neighboring minima. The table shows how each digit contributes to $J$. You can save the calculation as a text file.
+
+The calculator uses integer arithmetic. Run `node check-calculator.mjs` to compare it with [direct binomial enumeration](check-calculator.mjs) on 13,824 inputs and the three [worked examples](../region/tests/check_top.txt).
+
 ## How to inspect the proof
 
 | Module | Key role |
