@@ -4,6 +4,7 @@
 
 | Topic | Where to start |
 | --- | --- |
+| Integer triangles with a 120° angle | [Lean proofs and computations](https://github.com/mlenarciak/abc/tree/triangles-v1.0.0/triangles) · [Theorem statements](https://github.com/mlenarciak/abc/blob/triangles-v1.0.0/triangles/receipts/statements.txt) |
 | Smaller cutoffs for integer abc | [Compare five estimates](proofs/00t-smaller-integer-abc-cutoffs.md) · [Index 14](papers/filiform-masks.pdf) · [Rigidity](upstream/rigidity/README.md) |
 | The Mordell benchmark | [Effective abc](proofs/00-effective-abc.md) · [Moving square divisors](proofs/00o-clipped-count-and-square-divisors.md) |
 | The optimal multiplier and its ties | [Finite search](proofs/00i-optimal-multiplier.md) · [Records](proofs/00l-quality-and-switches.md) · [Prescribed multipliers](upstream/records/README.md) · [Full proof of uniqueness](upstream/records/complete/README.md) |
