@@ -1,0 +1,597 @@
+Lean (version 4.32.0, x86_64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+mathlib 81a5d257c8e410db227a6665ed08f64fea08e997
+Building Iut.Abc.Classical
+replaying Iut.Abc.Classical
+Building Triangle
+'Triangle.identities' depends on axioms: [propext]
+'Triangle.forward_identity' depends on axioms: [propext, Quot.sound]
+'Triangle.gcd_dvd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.radical_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Triangle
+Building TriangleForward
+'TriangleForward.identity' depends on axioms: [propext, Quot.sound]
+'TriangleForward.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleForward.of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleForward
+Building Reverse
+'Triangle.to_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reverse
+Building Equivalence
+'Triangle.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Equivalence
+Building Pythagorean
+'Pythagorean.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pythagorean.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pythagorean
+Building FreshFactor
+'FreshFactor.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshFactor.kernel_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshFactor.kernel_and_square_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FreshFactor
+Building TriangleKernel
+'TriangleKernel.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleKernel.radical_of_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleKernel.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleKernel.cap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleKernel.triangle_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleKernel.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleKernel
+Building PythagoreanABCTransfer
+'Iut.ProofWork.Pythagorean.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PythagoreanABCTransfer
+Building PythagoreanABC
+'Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PythagoreanABC
+Building PythagoreanABCEndpoint
+'Iut.ProofWork.Pythagorean.linear_bound_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.ProofWork.Pythagorean.no_linear_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PythagoreanABCEndpoint
+Building Carrier
+'Carrier.radical_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.single_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.two_carriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.one_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Carrier
+Building PythSupport
+'PythSupport.classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PythSupport.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PythSupport.odd_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PythSupport
+Building QuadraticWitness
+'QuadraticWitness.reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticWitness.characters' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying QuadraticWitness
+Building PowerWitness
+'PowerWitness.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerWitness.power_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerWitness
+Building TriangleArticle
+'TriangleArticle.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.full_cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.linear_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleArticle
+Building PowerForward
+'EisensteinPower.primitive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerForward
+Building TriangleComparisons
+'TriangleArticle.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleComparisons
+Building TriangleLog
+'TriangleArticle.Endpoint.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Endpoint.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Endpoint.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Endpoint.all_log_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Endpoint.all_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleLog
+Building SharpTriangle
+'SharpTriangle.exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.next_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.five_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharpTriangle
+Building TriangleExceptions
+'SharpTriangle.one_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.unique_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.of_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleExceptions
+Building TriangleCensus
+'SharpTriangle.first_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.census_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleCensus
+Building TriangleSupport
+'TriangleArticle.Family.radical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Family.no_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Family.two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Family.odd_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Family.odd_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleSupport
+Building PowerCoordinates
+'EisensteinPower.norm_power' depends on axioms: [propext, Quot.sound]
+'EisensteinPower.discriminant' depends on axioms: [propext, Quot.sound]
+'EisensteinPower.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.product_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.lucas_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.coprime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.lucas_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerCoordinates
+Building PowerTransfer
+'EisensteinPower.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerTransfer
+Building PowerEquivalence
+'EisensteinPower.abc_iff_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.root_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.uniform_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.abc_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.classicalABC_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerEquivalence
+Building SquareClasses
+'FourMarks.Good.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.local_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquareClasses
+Building SquareDescent
+'FourMarks.split_or_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.Good.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.no_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.no_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquareDescent
+Building FourMarkExclusion
+'FourMarks.one_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.no_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FourMarkExclusion
+Building ThreeCofactors
+'FourMarks.form_identity' depends on axioms: [propext]
+'FourMarks.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.three_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThreeCofactors
+Building LocalSieve
+'FourMarks.Classes.local_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.Classes.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.from_table' depends on axioms: [propext, Quot.sound]
+replaying LocalSieve
+Building MinimumTables
+'FourMarks.odd_table' depends on axioms: [propext]
+'FourMarks.even_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.forced_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.forced_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MinimumTables
+Building CubicClasses
+'FourMarks.xy_coprime' depends on axioms: [propext, Quot.sound]
+'FourMarks.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.nonsquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.sf_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CubicClasses
+Building CubicMinimum
+'FourMarks.odd_at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.even_at_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.odd_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.even_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.global_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.odd_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourMarks.even_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CubicMinimum
+Building PowerEndpoint
+'EisensteinPower.balanced_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.simultaneous_log_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.simultaneous_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EisensteinPower.fixed_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PowerEndpoint
+Building SquareRecurrence
+'TriangleArticle.Recurrence.identities' depends on axioms: [propext, Quot.sound]
+'TriangleArticle.Recurrence.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.sf_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Recurrence.three_sequences' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquareRecurrence
+Building TriangleSums
+'TriangleCount.parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.radicals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleSums
+Building CountingTools
+'TriangleCount.byKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.uniform_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.tau_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.tau_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.divisor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.supported_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.card_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CountingTools
+Building SumCoordinates
+'TriangleCount.Valid.distinct' depends on axioms: [propext, Quot.sound]
+'TriangleCount.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.active_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.rho_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Valid.excess_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Valid.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SumCoordinates
+Building LatticeCount
+'TriangleCount.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.lattice_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.lattice_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.lattice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LatticeCount
+Building ConicGap
+'TriangleCount.mixed_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.conic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.mixed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.local_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.matching_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ConicGap
+Building ConicChord
+replaying ConicChord
+Building ConicCount
+'TriangleCount.conic_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.conic_per_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.conic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ConicCount
+Building TriangleDensity
+'TriangleCount.finite_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.small_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.sum_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.triangle_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.delta_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleDensity
+Building LegPowers
+'TriangleArticle.Prescribed.legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Pair.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Legs.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LegPowers
+Building LegCost
+'TriangleArticle.Prescribed.Legs.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Legs.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LegCost
+Building PrescribedTransfer
+'TriangleArticle.Prescribed.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Restricted.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Aligned.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrescribedTransfer
+Building CyclotomicParts
+'TriangleArticle.Prescribed.quartic_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.extra_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.extra_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CyclotomicParts
+Building PrescribedOrders
+'TriangleArticle.Prescribed.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.order_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrescribedOrders
+Building PrescribedSupport
+'TriangleArticle.Prescribed.Restricted.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.other_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Restricted.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrescribedSupport
+Building PrescribedABC
+'TriangleArticle.Prescribed.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.radical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.logarithmic_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrescribedABC
+Building SmallResidues
+'TriangleArticle.SmallResidues.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.SmallResidues.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.SmallResidues.squarefree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SmallResidues
+Building PrescribedGrowth
+'TriangleArticle.Prescribed.three_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Aligned.extra_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Aligned.first_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Prescribed.Restricted.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrescribedGrowth
+Building TriangleScale
+'TriangleArticle.Scale.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Scale.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleArticle.Scale.logarithmic_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleScale
+Building ComparisonConstants
+'TriangleNote.three_in_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleNote.power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleNote.triangle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleNote.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ComparisonConstants
+Building TriangleExcess
+'SharpTriangle.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpTriangle.second_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleExcess
+Building TriangleSubcritical
+'TriangleCount.Dual.select_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.count_with_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleSubcritical
+Building SquareTripling
+'TriangleArticle.Recurrence.triple_chord' depends on axioms: [propext, Quot.sound]
+'TriangleArticle.Recurrence.triple_coordinates' depends on axioms: [propext, Quot.sound]
+replaying SquareTripling
+Building TriangleLower
+'TriangleCount.one_sum_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.hit_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.count_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TriangleLower
+Building TrianglePowers
+'TriangleCount.shell_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.shell_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.shell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TrianglePowers
+Building LogisticMean
+'TriangleCount.Logistic.mean_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Logistic.many_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LogisticMean
+Building TriangleAudit
+replaying TriangleAudit
+Verified 62 modules. Checking the theorem dependencies.
+axiom propext
+axiom Quot.sound
+axiom Classical.choice
+Replaying 57674 declarations in an empty environment.
+checked Triangle.classicalABC_iff
+checked Pythagorean.classicalABC_iff
+checked TriangleKernel.classicalABC_iff
+checked Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC
+checked Iut.ProofWork.Pythagorean.linear_bound_fails
+checked TriangleArticle.classicalABC_iff
+checked TriangleArticle.full_cubic_iff
+checked TriangleArticle.linear_endpoint
+checked TriangleArticle.Family.primitive
+checked TriangleArticle.Family.product_eq
+checked TriangleArticle.primitive_sum
+checked TriangleArticle.forward
+checked TriangleArticle.reverse
+checked TriangleArticle.Family.radical_exact
+checked TriangleArticle.Family.no_overlap
+checked TriangleArticle.Family.two_exact
+checked TriangleArticle.Family.odd_support
+checked TriangleArticle.Family.odd_lower_bound
+checked SharpTriangle.exact_product
+checked SharpTriangle.sharp
+checked SharpTriangle.equality_iff
+checked SharpTriangle.attained
+checked SharpTriangle.next_attained
+checked SharpTriangle.five_squarefree
+checked SharpTriangle.interior
+checked SharpTriangle.outside_first
+checked SharpTriangle.one_four
+checked SharpTriangle.unique_power
+checked SharpTriangle.of_candidates
+checked SharpTriangle.classification
+checked SharpTriangle.census
+checked SharpTriangle.census_five
+checked Carrier.radical_product
+checked Carrier.single_carrier
+checked Carrier.two_carriers
+checked Carrier.triangle
+checked Carrier.one_triangle
+checked PythSupport.classes
+checked PythSupport.disjoint
+checked PythSupport.odd_primes
+checked QuadraticWitness.reductions
+checked QuadraticWitness.characters
+checked PowerWitness.finite
+checked PowerWitness.power_residues
+checked TriangleArticle.Endpoint.witnesses
+checked TriangleArticle.Endpoint.all_log_powers
+checked TriangleArticle.Endpoint.all_denominators
+checked EisensteinPower.norm_power
+checked EisensteinPower.discriminant
+checked EisensteinPower.recurrence
+checked EisensteinPower.product_power
+checked EisensteinPower.lucas_mod
+checked EisensteinPower.coprime_power
+checked EisensteinPower.nonzero
+checked EisensteinPower.lucas_bound
+checked EisensteinPower.positive_power
+checked EisensteinPower.primitive_sum
+checked EisensteinPower.forward
+checked EisensteinPower.basic
+checked EisensteinPower.seed
+checked EisensteinPower.simultaneous
+checked EisensteinPower.reverse
+checked EisensteinPower.abc_iff_loss
+checked EisensteinPower.root_range
+checked EisensteinPower.uniform_of_abc
+checked EisensteinPower.abc_of_estimate
+checked EisensteinPower.classicalABC_iff
+checked EisensteinPower.classicalABC_iff_uniform
+checked FourMarks.Good.check
+checked FourMarks.local_split
+checked FourMarks.split_or_other
+checked FourMarks.root_le
+checked FourMarks.smaller
+checked FourMarks.Good.small
+checked FourMarks.no_root
+checked FourMarks.no_point
+checked FourMarks.one_three
+checked FourMarks.no_four
+checked FourMarks.no_twice
+checked FourMarks.form_identity
+checked FourMarks.signed_pair
+checked FourMarks.three_cofactors
+checked FourMarks.Classes.local_test
+checked FourMarks.Classes.test
+checked FourMarks.from_table
+checked FourMarks.odd_table
+checked FourMarks.even_table
+checked FourMarks.forced_odd
+checked FourMarks.forced_even
+checked FourMarks.xy_coprime
+checked FourMarks.residues
+checked FourMarks.nonsquares
+checked FourMarks.sf_residue
+checked FourMarks.combined
+checked FourMarks.odd_at_bound
+checked FourMarks.even_at_bound
+checked FourMarks.odd_minimum
+checked FourMarks.even_minimum
+checked FourMarks.global_minimum
+checked FourMarks.odd_attained
+checked FourMarks.even_attained
+checked TriangleArticle.Endpoint.parameters
+checked TriangleArticle.Endpoint.balanced
+checked EisensteinPower.balanced_transfer
+checked EisensteinPower.simultaneous_log_failure
+checked EisensteinPower.simultaneous_endpoint
+checked EisensteinPower.fixed_endpoint
+checked TriangleArticle.Recurrence.identities
+checked TriangleArticle.Recurrence.local_step
+checked TriangleArticle.Recurrence.normalize
+checked TriangleArticle.Recurrence.sf_scale
+checked TriangleArticle.Recurrence.step
+checked TriangleArticle.Recurrence.iterate
+checked TriangleArticle.Recurrence.ceiling
+checked TriangleArticle.Recurrence.three_sequences
+checked TriangleCount.parametrize
+checked TriangleCount.dual
+checked TriangleCount.Dual.swap
+checked TriangleCount.Dual.height
+checked TriangleCount.short
+checked TriangleCount.Dual.sums
+checked TriangleCount.Dual.scale
+checked TriangleCount.split_sum
+checked TriangleCount.Dual.radicals
+checked TriangleCount.Dual.select
+checked TriangleCount.subset
+checked TriangleCount.count
+checked TriangleCount.byKey
+checked TriangleCount.uniform_key
+checked TriangleCount.tau_power
+checked TriangleCount.tau_bound
+checked TriangleCount.divisor_sum
+checked TriangleCount.supported_divisor
+checked TriangleCount.card_supported
+checked TriangleCount.pack
+checked TriangleCount.Valid.distinct
+checked TriangleCount.support_bound
+checked TriangleCount.active_dvd
+checked TriangleCount.rho_root
+checked TriangleCount.Valid.excess_eq
+checked TriangleCount.Valid.dichotomy
+checked TriangleCount.det_dvd
+checked TriangleCount.lattice_gap
+checked TriangleCount.lattice_fiber
+checked TriangleCount.lattice_count
+checked TriangleCount.mixed_sq
+checked TriangleCount.delta_pos
+checked TriangleCount.conic_gap
+checked TriangleCount.mixed_le
+checked TriangleCount.local_defect
+checked TriangleCount.matching_gap
+checked TriangleCount.conic_fiber
+checked TriangleCount.conic_per_kernel
+checked TriangleCount.conic_count
+checked TriangleCount.finite_estimate
+checked TriangleCount.small_thin
+checked TriangleCount.sum_estimate
+checked TriangleCount.triangle_estimate
+checked TriangleCount.endpoint_count
+checked TriangleCount.delta_count
+checked TriangleArticle.Prescribed.legs
+checked TriangleArticle.Prescribed.Pair.image
+checked TriangleArticle.Prescribed.Legs.divides
+checked TriangleArticle.Prescribed.Legs.geom
+checked TriangleArticle.Prescribed.Legs.cost
+checked TriangleArticle.Prescribed.idem
+checked TriangleArticle.Prescribed.prepared
+checked TriangleArticle.Prescribed.Restricted.diagonal
+checked TriangleArticle.Prescribed.transfer
+checked TriangleArticle.Prescribed.quartic_nonsquare
+checked TriangleArticle.Prescribed.extra_product
+checked TriangleArticle.Prescribed.extra_coprime
+checked TriangleArticle.Prescribed.odd_prime
+checked TriangleArticle.Prescribed.orders
+checked TriangleArticle.Prescribed.order_divides
+checked TriangleArticle.Prescribed.Restricted.clean
+checked TriangleArticle.Prescribed.other_two
+checked TriangleArticle.Prescribed.Restricted.support
+checked TriangleArticle.Prescribed.comparison
+checked TriangleArticle.Prescribed.classicalABC_iff
+checked TriangleArticle.Prescribed.radical_iff
+checked TriangleArticle.Prescribed.cubic_iff
+checked TriangleArticle.Prescribed.logarithmic_endpoint
+checked TriangleArticle.Prescribed.Aligned.divides
+checked TriangleArticle.SmallResidues.grid
+checked TriangleArticle.SmallResidues.lower
+checked TriangleArticle.SmallResidues.squarefree_lower
+checked TriangleArticle.Prescribed.three_lower
+checked TriangleArticle.Prescribed.Aligned.extra_lower
+checked TriangleArticle.Prescribed.Aligned.first_lower
+checked TriangleArticle.Prescribed.Restricted.growth
+checked TriangleArticle.Scale.range
+checked TriangleArticle.Scale.squeeze
+checked TriangleArticle.Scale.of_abc
+checked TriangleArticle.Scale.to_abc
+checked TriangleArticle.Scale.classicalABC_iff
+checked TriangleArticle.Scale.restricted_iff
+checked TriangleArticle.Scale.logarithmic_endpoint
+checked TriangleNote.three_in_product
+checked TriangleNote.radical_sum
+checked TriangleNote.power_sum
+checked TriangleNote.triangle_sum
+checked TriangleNote.threshold
+checked SharpTriangle.product_excess
+checked SharpTriangle.excess_eq
+checked SharpTriangle.ratio_eq
+checked SharpTriangle.second_equality_iff
+checked SharpTriangle.first_beyond
+checked TriangleCount.Dual.select_large
+checked TriangleCount.subset_with_cutoff
+checked TriangleCount.count_with_cutoff
+checked TriangleArticle.Recurrence.triple_chord
+checked TriangleArticle.Recurrence.triple_coordinates
+checked TriangleCount.Dual.upper
+checked TriangleCount.sum_height
+checked TriangleCount.one_sum_ratio
+checked TriangleCount.hit_gain
+checked TriangleCount.from_small
+checked TriangleCount.ordered
+checked TriangleCount.lower_subset
+checked TriangleCount.count_lower
+checked TriangleCount.count_hits
+checked TriangleCount.shell_pos
+checked TriangleCount.shell_height
+checked TriangleCount.shell_miss
+checked TriangleCount.shell_growth
+checked TriangleCount.shell_count
+checked TriangleCount.Logistic.symm
+checked TriangleCount.Logistic.mean_distance
+checked TriangleCount.Logistic.many_near
+checked TriangleCount.chord_bounds
+checked TriangleCount.chord_spacing
+checked TriangleCount.chord_class
+checked TriangleCount.conic_chord
+PASS

@@ -4,7 +4,11 @@ A self-contained collection of **Lean 4 kernel-verified** and written equivalenc
 
 The Lean sources use the repository modules and Mathlib at commit `81a5d257c8e410db227a6665ed08f64fea08e997` with Lean 4.32.0. They compile with `-DwarningAsError=true` and replay with `leanchecker`. The catalog contains no proof placeholders or project axioms. [Kernel verification](VERIFICATION.txt)
 
-**Open problems.** The Mordell benchmark and the general integer abc conjecture both remain open. On the benchmark, a pointwise modular-degree upper bound with a fixed exponent below $11/4$ would suffice. The same benchmark would follow from a uniform bound below exponent $7/8$ on the largest coefficient of a specified primitive supersingular vector. For signed integer abc, Lean proves equivalence to finiteness of the pairs in row 21 at every positive exponent loss. That finiteness remains open. A separate signed deduction assumes the LANA Project’s Corollary 3.12 variant. [Benchmark and degree transfer](proofs/09-quartic-twist-and-bennett-skinner-frey.md) · [Integer proof and both open premises](proofs/15-integer-abc-and-finite-exceptions.md)
+**[Triangle supplement](triangles/README.md)** · [Theorem statements](triangles/receipts/statements.txt) · [Verification](triangles/receipts/lean.txt) · [Census](triangles/receipts/census.txt)
+
+The supplement proves pointwise comparisons, counting results and sharp squarefree bounds for primitive triangles with a $120^\circ$ angle. It treats the positive-integer abc conjecture as a proposition and uses no announced proof of it.
+
+**Scope of this branch.** The earlier [benchmark estimates](proofs/09-quartic-twist-and-bennett-skinner-frey.md) give sufficient conditions on a modular degree or a supersingular vector. The [signed reductions](proofs/15-integer-abc-and-finite-exceptions.md) identify their hypotheses explicitly. The [integer-abc branch](https://github.com/mlenarciak/abc/tree/integer-abc) gives a separate derivation using the polynomial and tensor results from the December 2026 OpenAI preprint.
 
 ---
 

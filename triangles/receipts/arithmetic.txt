@@ -1,0 +1,65 @@
+Testing check_triangles.py
+Primitive triangles with 1 <= A <= B <= 2000 349
+Coprime sums c <= 400, unordered (including 1+1) 24339
+All admissible distinct parity choices 32495
+All primitive Pythagorean triples with X <= 6000 957
+Explicit family m = 1,...,99 and 3-adic divisibility j = 0,...,11
+Pigeonhole construction for 25 choices of d and L
+Exact rational exponent conversions for 5200 inputs per conversion
+PASS
+Testing check_sharp.py
+Miss 1 1 5 3 8 30 32/15
+Miss 1 2 16 5 21 210 21/10
+Miss 1 5 85 11 96 5610 1536/935
+Miss 1 10 320 21 341 71610 341/210
+Miss 1 21 1365 43 1408 1291290 90112/58695
+Miss 1 42 5376 85 5461 19495770 5461/3570
+Miss 1 682 1396736 1365 1398101 1301534163930 1398101/930930
+Miss 2 1 7 8 15 210 15/14
+Coprime pairs in the positive box of side 1000 608383
+Five squarefree factors 231754
+Pairs satisfying (S) 327989
+Maximum 32/15 [(1, 1)]
+Maximum for m+n>2 21/10 [(1, 2)]
+PASS
+Testing check_powers.py
+13699 primitive inputs, both constructions, exponents 1 to 20
+PASS
+Testing check_descent.py
+(1, 1) [(1, 1, 1), (1, 2, 2)] no small points
+(2, 1) [(1, 1, 1), (2, 6, 3)] no small points
+(1, 2) [(1, 1, 1), (1, 3, 3)] no small points
+(3, 3) [(1, 1, 1), (3, 2, 6)] no small points
+(3, 1) [(1, 1, 1), (3, 3, 1)] no small points
+(4, 2) [(1, 1, 1), (1, 6, 6)] no small points
+(8, 1) [(1, 1, 1), (2, 2, 1)] no small points
+(3, 4) [(1, 1, 1), (3, 21, 7)] no small points
+Gaps from the 15 choices [((1, 1), 3), ((1, 2), 4), ((1, 3), 2), ((2, 1), 2), ((3, 1), 1), ((3, 3), 3)]
+Signed cofactor identity checked on the box [-25,25]^2
+Odd Y counts [30, 7, 1] survivor (17, 59, 43) minimum 86258
+Even Y counts [21200, 10535, 1711, 383, 303, 212, 84, 37, 31, 8, 3, 1] survivor (313, 241, 457) minimum 68945762
+PASS
+Testing check_recurrence.py
+69216 positive-triple tests, 96 coefficient pairs
+Seed (5, 3, 4) coefficients (1, 1) first image (843365, 646173, 541964) kernel 34
+Seed (5, 3, 4) coefficients (2, 1) first image (10387085, 8845317, 5445356) kernel 59
+Seed (5, 3, 4) coefficients (1, 2) first image (5325965, 3301893, 4178924) kernel 43
+Seed (13, 12, 5) coefficients (1, 1) first image (40030003117, 18434818908, 35532500635) kernel 313
+Seed (13, 12, 5) coefficients (2, 1) first image (22949365933, 9925763292, 20691849115) kernel 482
+Seed (13, 12, 5) coefficients (1, 2) first image (88398589357, 43192600668, 77127879835) kernel 457
+PASS
+Testing check_density.py
+31309 unordered triangles at W <= 250000
+409 exceptions, 110 with two eligible sources, 12397 eligible sources of height <= 1000
+Maximum W squared over radical at (x,y,W,k,rad) (1701, 43424, 45125, 44299, 5414430) ratio 21434375/56994
+Square-root bound on 3862 conic classes
+Coprime sums through 1800 checked 219 conic and 644642 lattice separations
+PASS
+Testing check_prescribed.py
+Example x,y,z 1907348632813 1907348632812 1953125 orders 8,24,72 at 313,390001,73
+Factored examples with exact order and residue conditions 63
+Single changes with exact radical cost 89
+Two-step congruence checks through cutoff 8 228
+Quartic exclusions for 0 < b < a <= 500 124750
+Quadratic grid bound through 250000 cases 25324 record (q,d) (31, 117049)
+PASS
