@@ -12,6 +12,6 @@ This quantitative derivation uses the polynomial and tensor results from [OpenAI
 
 Max Lenarciak · [dltviaggi.it](https://dltviaggi.it) · AI-assisted research draft
 
-[Everything else](everything-else/README.md) · [Triangle proofs and computations](https://github.com/mlenarciak/abc/tree/triangles-v1.0.0/triangles)
+[Everything else](everything-else/README.md) · [Triangle proofs and computations](https://github.com/mlenarciak/abc/tree/triangles-v1.0.1/triangles)
 
 > *stay kind, stay humble, stay curious. its a brave new world.*
