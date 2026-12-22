@@ -210,6 +210,8 @@ Building TriangleSums
 'TriangleCount.Dual.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.Dual.height' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Dual.sums_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.Dual.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.Dual.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -297,6 +299,7 @@ Building PrescribedSupport
 'TriangleArticle.Prescribed.Restricted.support' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying PrescribedSupport
 Building PrescribedABC
+'TriangleArticle.Prescribed.from_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleArticle.Prescribed.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleArticle.Prescribed.classicalABC_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleArticle.Prescribed.radical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -352,6 +355,7 @@ replaying TrianglePowers
 Building LogisticMean
 'TriangleCount.Logistic.mean_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TriangleCount.Logistic.many_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleCount.Logistic.packing_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying LogisticMean
 Building TriangleAudit
 replaying TriangleAudit
@@ -359,7 +363,7 @@ Verified 62 modules. Checking the theorem dependencies.
 axiom propext
 axiom Quot.sound
 axiom Classical.choice
-Replaying 57674 declarations in an empty environment.
+Replaying 57683 declarations in an empty environment.
 checked Triangle.classicalABC_iff
 checked Pythagorean.classicalABC_iff
 checked TriangleKernel.classicalABC_iff
@@ -480,6 +484,8 @@ checked TriangleCount.dual
 checked TriangleCount.Dual.swap
 checked TriangleCount.Dual.height
 checked TriangleCount.short
+checked TriangleCount.Dual.perimeter
+checked TriangleCount.Dual.sums_lower
 checked TriangleCount.Dual.sums
 checked TriangleCount.Dual.scale
 checked TriangleCount.split_sum
@@ -538,6 +544,7 @@ checked TriangleArticle.Prescribed.order_divides
 checked TriangleArticle.Prescribed.Restricted.clean
 checked TriangleArticle.Prescribed.other_two
 checked TriangleArticle.Prescribed.Restricted.support
+checked TriangleArticle.Prescribed.from_sum
 checked TriangleArticle.Prescribed.comparison
 checked TriangleArticle.Prescribed.classicalABC_iff
 checked TriangleArticle.Prescribed.radical_iff
@@ -575,6 +582,7 @@ checked TriangleArticle.Recurrence.triple_chord
 checked TriangleArticle.Recurrence.triple_coordinates
 checked TriangleCount.Dual.upper
 checked TriangleCount.sum_height
+checked TriangleCount.sum_height_bounds
 checked TriangleCount.one_sum_ratio
 checked TriangleCount.hit_gain
 checked TriangleCount.from_small
@@ -590,6 +598,7 @@ checked TriangleCount.shell_count
 checked TriangleCount.Logistic.symm
 checked TriangleCount.Logistic.mean_distance
 checked TriangleCount.Logistic.many_near
+checked TriangleCount.Logistic.packing_weight
 checked TriangleCount.chord_bounds
 checked TriangleCount.chord_spacing
 checked TriangleCount.chord_class

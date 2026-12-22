@@ -2,11 +2,11 @@ import PrescribedABC
 import CubicClasses
 
 /-!
-# Equation (9) and the failure of every logarithmic correction
+# The squarefree scale and the failure of every logarithmic correction
 
-The quantity in the paper is R² sf(F). Its lower bound with exponent
+The lower bound for R² sf(F) with exponent
 10 - η is equivalent to integer abc. The same holds for any fixed
-cutoff and power in the square-classes paper. Even on this restricted
+cutoff and power in the prescribed subfamily. Even on this restricted
 family, every fixed logarithmic relaxation of exponent 10 fails.
 -/
 
@@ -103,7 +103,7 @@ theorem of_abc (abc : Iut.ClassicalABC) : Condition Family := by
   have hs : 0 < Triangle.S (x^2) (y^2) := by unfold Triangle.S; positivity
   have ht : 0 < Triangle.T (x^2) (y^2) :=
     Nat.mul_pos (Nat.sub_pos_of_lt hl) (by positivity)
-  have th := h 2 le_rfl _ _ _ hs ht f.primitive (Triangle.identities _ _ hl.le).1
+  have th := h 2 (by decide) _ _ _ hs ht f.primitive (Triangle.identities _ _ hl.le).1
   unfold TriangleForward.G at th
   rw [f.sum] at th
   norm_num at th
@@ -151,7 +151,7 @@ theorem to_abc (M : ℕ) (hk : 0 < k) (test : Condition (Restricted M k)) :
     _ = (H x y:ℝ)^4 * weight x y z := by rw [← split_four _ hw η]; ring
     _ ≤ _ := (squeeze g.fam).2.trans_eq (mul_comm ..)
 
-/-- Equation (9) in the main paper. -/
+/-- The squarefree estimate in Corollary 3.2. -/
 theorem classicalABC_iff : Iut.ClassicalABC ↔ Condition Family := by
   refine ⟨of_abc,fun h => to_abc 1 (by decide : 0 < 1) ?_⟩
   intro η he

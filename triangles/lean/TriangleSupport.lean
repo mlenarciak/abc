@@ -7,7 +7,7 @@ import PowerWitness
 /-!
 # Radical identity and the three residue classes
 
-The exact six-factor product in SharpTriangle gives equation (8)
+The exact six-factor product in SharpTriangle gives equation (3.7)
 directly. The final result locates three distinct primes in the
 squarefree part and excludes them from the original Pythagorean triple.
 -/
@@ -44,7 +44,7 @@ theorem split_exact (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n) (h3 : 3 ∣ n) 
     if_neg hm3, SharpTriangle.normalized_radical hm hn hc]
   simp
 
-/-- Equation (8) with its factor of two cleared. -/
+/-- Equation (3.7) with its factor of two cleared. -/
 theorem Family.radical_exact (f : Family X Y Z) :
     2 * radical (Triangle.S (X^2) (Y^2) * Triangle.T (X^2) (Y^2) * H X Y) =
       R X Y Z * radical (F (X^2) (Y^2)) := by

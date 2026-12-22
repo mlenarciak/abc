@@ -4,7 +4,7 @@ import PowerTransfer
 # Integer abc on all perfect powers of the Eisenstein norm
 
 Lower n ε A gives the radical bound with exponent 3 - 2/n - ε.
-The same A works for every n ≥ 2 in the forward direction. A single
+The same A works for every n ≥ 1 in the forward direction. A single
 fixed n suffices in the converse. The hypotheses here are positive
 integers with a coprime pair and an actual n-th power, not a 2n-th power.
 -/
@@ -64,7 +64,7 @@ def Lower (n : ℕ) (ε A : ℝ) : Prop :=
 def Estimate (n : ℕ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 0 < A ∧ Lower n ε A
 
 def UniformEstimate : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, 2 ≤ n → Lower n ε A
+  ∀ ε : ℝ, 0 < ε → ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, 0 < n → Lower n ε A
 
 variable {x y k n : ℕ} {ε A K : ℝ}
 
@@ -125,9 +125,25 @@ theorem uniform_of_abc (h : Iut.ClassicalABC) : UniformEstimate := by
   intro ε he
   obtain ⟨C,hC,ht⟩ := abc_iff_loss.mp h (ε/6) (by positivity)
   refine ⟨(4*C)⁻¹,by positivity,fun n hn => ?_⟩
-  apply lower_of_bound (by omega : 0 < n) (by positivity)
+  apply lower_of_bound hn (by positivity)
   intro x y k hx hy cop eq
-  obtain ⟨r,s,hr,hs,hc,heq,h₁,h₂⟩ := forward hn hx hy cop eq
+  by_cases h1 : n = 1
+  · rw [h1,pow_one] at eq
+    let w : ℝ := ((x+y:ℕ):ℝ)
+    let D : ℝ := (radical (G x y):ℕ)
+    have hw : 1 ≤ w := by unfold w; exact_mod_cast (show 1 ≤ x+y by omega)
+    have hD : 0 < D := by unfold D; exact_mod_cast Nat.radical_pos _
+    have hl : w ≤ C*D*w^ε :=
+      (ht x y (x+y) hx hy cop rfl).trans (mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_exponent_le hw (by linarith)) (by positivity))
+    have hb : w^2 ≤ 4*(k:ℝ) := by
+      unfold w
+      exact_mod_cast (show (x+y)^2 ≤ 4*k by rw [← eq]; linarith [(basic x y).1])
+    calc
+      _ = w^2*w := by unfold w; ring
+      _ ≤ (4*k)*(C*D*w^ε) := mul_le_mul hb hl (by linarith) (by positivity)
+      _ = _ := by unfold D w; ring
+  obtain ⟨r,s,hr,hs,hc,heq,h₁,h₂⟩ := forward (by omega : 2 ≤ n) hx hy cop eq
   let T : ℝ := (((k^n)^3:ℕ):ℝ)
   let R : ℝ := (radical (r*s*(k^n)^3):ℕ)
   let w : ℝ := ((x+y:ℕ):ℝ)
@@ -195,7 +211,7 @@ theorem abc_of_estimate (hn : 0 < n) (h : Estimate n) : Iut.ClassicalABC := by
     _ = 2*(n:ℝ)*K*(2:ℝ)^δ*D*(c:ℝ)^ε * (k*R) := by ring
 
 /-- An equivalence for each fixed exponent. -/
-theorem classicalABC_iff (hn : 2 ≤ n) : Iut.ClassicalABC ↔ Estimate n := by
+theorem classicalABC_iff (hn : 0 < n) : Iut.ClassicalABC ↔ Estimate n := by
   refine ⟨fun h ε hε => ?_, abc_of_estimate (by omega)⟩
   obtain ⟨A,hA,hlo⟩ := uniform_of_abc h ε hε
   exact ⟨A,hA,hlo n hn⟩
@@ -206,7 +222,7 @@ theorem classicalABC_iff_uniform : Iut.ClassicalABC ↔ UniformEstimate := by
   apply abc_of_estimate (by decide : 0 < 2)
   intro ε he
   obtain ⟨A,hA,hlo⟩ := h ε he
-  exact ⟨A,hA,hlo 2 le_rfl⟩
+  exact ⟨A,hA,hlo 2 (by decide)⟩
 
 end EisensteinPower
 

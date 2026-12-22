@@ -1,3 +1,7 @@
+/-
+Max Lenarciak. Part of the triangle supplement, released under Apache 2.0.
+The namespace Iut.ProofWork.Pythagorean belongs to this project.
+-/
 import Mathlib.NumberTheory.PythagoreanTriples
 import Mathlib.RingTheory.Radical.NatInt
 import Mathlib.Tactic

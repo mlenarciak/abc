@@ -4,8 +4,8 @@ import PowerForward
 /-!
 # Pointwise comparisons
 
-This file checks the integer inequalities in (6) and (7), with denominators
-cleared. In (6) we order the two adjacent sides so the square root of the
+This file checks the integer inequalities in (3.3) and (3.4), with denominators
+cleared. In (3.3) we order the two adjacent sides so the square root of the
 discriminant is nonnegative. The argument is symmetric in the two sides.
 -/
 
@@ -24,7 +24,7 @@ theorem primitive_sum {a b k : ℕ} (ha : 0 < a) (hab : a ≤ b)
       0 < g ∧ 0 < j ∧ 27*g^2 + j^2 = k^6 ∧ (27*g^2).Coprime (j^2) := by
   simpa only [← pow_mul] using EisensteinPower.primitive_sum (by decide : 2 ≤ 2) ha hab cop e
 
-/-- Equation (6), including the exact primitive sum and both height comparisons. -/
+/-- Equation (3.3), including the exact primitive sum and both height comparisons. -/
 theorem forward {a b k : ℕ} (ha : 0 < a) (hab : a ≤ b)
     (cop : a.Coprime b) (e : Q a b = k^2) :
     ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ m+n = k^6 ∧
@@ -77,7 +77,7 @@ private theorem ordered {r s c : ℕ} (hr : 0 < r) (hs : 0 < s)
     ∃ x y z, Family x y z ∧
       c * R x y z < 2*x^2 * radical (r*s*c) ∧
       2*x^2 * (R x y z * F (x^2) (y^2)) < 4 * (H x y)^2 * R x y z ∧
-      c^8 ≤ H x y ∧ H x y ≤ 48*c^8 := by
+      c^8 ≤ H x y ∧ H x y ≤ 48*c^8 ∧ c^2 ≤ x ∧ x ≤ 2*c^2 := by
   obtain ⟨x,y,z,f,hx,hxyz⟩ := euclid hr hs cop h odd
   have hc : 0 < c := by omega
   have xp := f.pos
@@ -95,7 +95,7 @@ private theorem ordered {r s c : ℕ} (hr : 0 < r) (hs : 0 < s)
     unfold R
     rw [hxyz]
     exact (radmul _ _).trans <| Nat.mul_le_mul hrad (Nat.radical_le_self_iff.mpr (by positivity))
-  refine ⟨x,y,z,f,?_,?_,?_,?_⟩
+  refine ⟨x,y,z,f,?_,?_,?_,?_,hlo,hhi⟩
   · calc
       _ ≤ c * (radical (r*s*c) * (x*(c+r))) := Nat.mul_le_mul_left c hR
       _ < c * (radical (r*s*c) * (x*(2*c))) := by gcongr; omega
@@ -118,13 +118,13 @@ private theorem ordered {r s c : ℕ} (hr : 0 < r) (hs : 0 < s)
       _ ≤ 3*(2*c^2)^4 := by gcongr
       _ = 48*c^8 := by ring
 
-/-- Equation (7) for every coprime sum, including 1 + 1. -/
+/-- Equation (3.4) for every coprime sum, including 1 + 1. -/
 theorem reverse {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (cop : a.Coprime b)
     (h : a+b=c) :
     ∃ x y z, Family x y z ∧
       c * R x y z < 2*x^2 * radical (a*b*c) ∧
       2*x^2 * (R x y z * F (x^2) (y^2)) < 4 * (H x y)^2 * R x y z ∧
-      c^8 ≤ H x y ∧ H x y ≤ 48*c^8 := by
+      c^8 ≤ H x y ∧ H x y ≤ 48*c^8 ∧ c^2 ≤ x ∧ x ≤ 2*c^2 := by
   by_cases odd : b % 2 = 1
   · exact ordered ha hb cop h odd
   · have ha' : a % 2 = 1 := by

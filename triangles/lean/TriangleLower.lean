@@ -34,6 +34,19 @@ theorem sum_height (hn : 0 < n) (hc : m.Coprime n) :
   rw [SharpTriangle.height,c]
   linarith only [sq_pos_of_pos hn]
 
+/-- The strict height bounds in Proposition 2.2, before and after removing d. -/
+theorem sum_height_bounds (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n) :
+    W m n * d m n < c m n ^ 2 ∧
+    3 * c m n ^ 2 < 4 * (W m n * d m n) ∧ c m n ^ 2 < 4 * W m n := by
+  have hd : d m n ≤ 3 := by rw [divisor hc]; split <;> decide
+  have hu : 3 * c m n ^ 2 < 4 * (W m n * d m n) := by
+    rw [SharpTriangle.height,c]
+    linarith only [sq_pos_of_pos hm, Nat.mul_pos hm hn]
+  refine ⟨?_, hu, ?_⟩
+  · rw [SharpTriangle.height,c]
+    linarith only [sq_pos_of_pos hn]
+  · linarith only [hu, Nat.mul_le_mul_left (W m n) hd]
+
 theorem one_sum_ratio (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n) :
     c m n ^ 3 * radical (M m n) < W m n ^ 3 * radical (G m n) := by
   obtain ⟨p,q,h⟩ := dual hm hn hc

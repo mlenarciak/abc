@@ -1,15 +1,24 @@
 import TriangleAudit
 
-/- Display selected definitions and theorem statements without printing proof terms. -/
+/- Print the definitions used in the paper and the types of all replay targets. -/
 
-#eval IO.println "The abc inequality and 120-degree triangles\n===========================================\n"
-#print Iut.ClassicalABC
+#eval IO.println "Radicals and the two parametrizations\n=====================================\n"
 #print Triangle.S
 #print Triangle.T
 #print TriangleForward.Q
 #print TriangleForward.G
 #print Triangle.Criterion
 #print TriangleKernel.F
+#check @Triangle.classicalABC_iff
+#check @TriangleKernel.classicalABC_iff
+#check @TriangleNote.three_in_product
+#check @TriangleNote.radical_sum
+#check @TriangleNote.power_sum
+#check @TriangleNote.triangle_sum
+#check @TriangleNote.threshold
+
+#eval IO.println "\n\nPointwise comparisons and square classes\n========================================\n"
+#print Iut.ClassicalABC
 #print FreshFactor.sf
 #print TriangleArticle.Family
 #print TriangleArticle.H
@@ -17,20 +26,83 @@ import TriangleAudit
 #print TriangleArticle.lower
 #print TriangleArticle.upper
 #print TriangleArticle.Estimate
-
-#check @Triangle.classicalABC_iff
-#check @TriangleArticle.classicalABC_iff
-#check @TriangleArticle.full_cubic_iff
-#check @TriangleArticle.forward
-#check @TriangleArticle.reverse
-#check @TriangleArticle.Family.radical_exact
-#check @TriangleArticle.Endpoint.all_log_powers
-#check @TriangleArticle.Endpoint.all_denominators
-
-#eval IO.println "\n\nA sharp radical bound for 120-degree triangles\n==============================================\n"
 #print Carrier.a
 #print Carrier.b
 #print Carrier.L
+#print TriangleArticle.Scale.weight
+#print TriangleArticle.Scale.Condition
+#check @Pythagorean.classicalABC_iff
+#check @Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC
+#check @Iut.ProofWork.Pythagorean.linear_bound_fails
+#check @TriangleArticle.classicalABC_iff
+#check @TriangleArticle.full_cubic_iff
+#check @TriangleArticle.linear_endpoint
+#check @TriangleArticle.Family.primitive
+#check @TriangleArticle.Family.product_eq
+#check @TriangleArticle.primitive_sum
+#check @TriangleArticle.forward
+#check @TriangleArticle.reverse
+#check @TriangleArticle.Family.radical_exact
+#check @TriangleArticle.Family.no_overlap
+#check @TriangleArticle.Family.two_exact
+#check @TriangleArticle.Family.odd_support
+#check @TriangleArticle.Family.odd_lower_bound
+#check @Carrier.radical_product
+#check @Carrier.single_carrier
+#check @Carrier.two_carriers
+#check @Carrier.triangle
+#check @Carrier.one_triangle
+#check @PythSupport.classes
+#check @PythSupport.disjoint
+#check @PythSupport.odd_primes
+#check @QuadraticWitness.reductions
+#check @QuadraticWitness.characters
+#check @PowerWitness.finite
+#check @PowerWitness.power_residues
+#check @TriangleArticle.Endpoint.witnesses
+#check @TriangleArticle.Endpoint.all_log_powers
+#check @TriangleArticle.Endpoint.all_denominators
+#check @TriangleArticle.Endpoint.parameters
+#check @TriangleArticle.Endpoint.balanced
+#check @TriangleArticle.Scale.range
+#check @TriangleArticle.Scale.squeeze
+#check @TriangleArticle.Scale.of_abc
+#check @TriangleArticle.Scale.to_abc
+#check @TriangleArticle.Scale.classicalABC_iff
+#check @TriangleArticle.Scale.restricted_iff
+#check @TriangleArticle.Scale.logarithmic_endpoint
+
+#eval IO.println "\n\nPowers of the Eisenstein norm\n=============================\n"
+#print EisensteinPower.Lower
+#print EisensteinPower.Estimate
+#print EisensteinPower.UniformEstimate
+#check @EisensteinPower.norm_power
+#check @EisensteinPower.discriminant
+#check @EisensteinPower.recurrence
+#check @EisensteinPower.product_power
+#check @EisensteinPower.lucas_mod
+#check @EisensteinPower.coprime_power
+#check @EisensteinPower.nonzero
+#check @EisensteinPower.lucas_bound
+#check @EisensteinPower.positive_power
+#check @EisensteinPower.primitive_sum
+#check @EisensteinPower.forward
+#check @EisensteinPower.basic
+#check @EisensteinPower.seed
+#check @EisensteinPower.simultaneous
+#check @EisensteinPower.reverse
+#check @EisensteinPower.abc_iff_loss
+#check @EisensteinPower.root_range
+#check @EisensteinPower.uniform_of_abc
+#check @EisensteinPower.abc_of_estimate
+#check @EisensteinPower.classicalABC_iff
+#check @EisensteinPower.classicalABC_iff_uniform
+#check @EisensteinPower.balanced_transfer
+#check @EisensteinPower.simultaneous_log_failure
+#check @EisensteinPower.simultaneous_endpoint
+#check @EisensteinPower.fixed_endpoint
+
+#eval IO.println "\n\nThe sharp inequality\n====================\n"
 #print SharpTriangle.d
 #print SharpTriangle.x
 #print SharpTriangle.y
@@ -42,107 +114,96 @@ import TriangleAudit
 #print SharpTriangle.Miss
 #print SharpTriangle.Candidates
 #print SharpTriangle.Listed
-
+#print SharpTriangle.excess
 #check @SharpTriangle.exact_product
 #check @SharpTriangle.sharp
 #check @SharpTriangle.equality_iff
-#check @SharpTriangle.outside_first
+#check @SharpTriangle.attained
 #check @SharpTriangle.next_attained
-#check @SharpTriangle.classification
+#check @SharpTriangle.five_squarefree
+#check @SharpTriangle.interior
+#check @SharpTriangle.outside_first
+#check @SharpTriangle.one_four
+#check @SharpTriangle.unique_power
 #check @SharpTriangle.of_candidates
+#check @SharpTriangle.classification
 #check @SharpTriangle.census
 #check @SharpTriangle.census_five
-
-#eval IO.println "\n\nCounting all exceptions\n=======================\n"
-#print TriangleCount.Small
-#print TriangleCount.exceptions
-#print TriangleCount.sums
-
-#check @TriangleCount.count
-#check @TriangleCount.sum_estimate
-#check @TriangleCount.triangle_estimate
-#check @TriangleCount.endpoint_count
-#check @TriangleCount.delta_count
-
-#eval IO.println "\n\nSquare classes in a family of 120-degree triangles\n==================================================\n"
-#print FourMarks.mark
-#print TriangleArticle.Recurrence.mark
-
-#check @FourMarks.no_four
-#check @FourMarks.no_twice
-#check @FourMarks.three_cofactors
-#check @FourMarks.odd_minimum
-#check @FourMarks.even_minimum
-#check @FourMarks.odd_at_bound
-#check @FourMarks.even_at_bound
-#check @FourMarks.odd_attained
-#check @FourMarks.even_attained
-#check @TriangleArticle.Family.odd_support
-#check @TriangleArticle.Recurrence.iterate
-#check @TriangleArticle.Recurrence.ceiling
-#check @TriangleArticle.Recurrence.three_sequences
-
-#eval IO.println "\n\nThe prescribed family\n=====================\n"
-#print TriangleArticle.Prescribed.Pair
-#print TriangleArticle.Prescribed.Image
-#print TriangleArticle.Prescribed.period
-#print TriangleArticle.Prescribed.Aligned
-#print TriangleArticle.Prescribed.Restricted
-#print TriangleArticle.Prescribed.Test
-#print TriangleArticle.Prescribed.Witness
-#print TriangleArticle.Prescribed.ratio
-
-#check @TriangleArticle.Prescribed.classicalABC_iff
-#check @TriangleArticle.Prescribed.logarithmic_endpoint
-#check @TriangleArticle.Prescribed.Restricted.clean
-#check @TriangleArticle.Prescribed.Restricted.support
-#check @TriangleArticle.Prescribed.Restricted.growth
-#check @TriangleArticle.SmallResidues.squarefree_lower
-
-#eval IO.println "\n\nThe abc inequality for powers of the Eisenstein norm\n====================================================\n"
-#print EisensteinPower.Lower
-#print EisensteinPower.Estimate
-#print EisensteinPower.UniformEstimate
-
-#check @EisensteinPower.classicalABC_iff
-#check @EisensteinPower.classicalABC_iff_uniform
-#check @EisensteinPower.simultaneous_endpoint
-#check @EisensteinPower.fixed_endpoint
-
-#eval IO.println "\n\nSquare class on both families\n=============================\n"
-#print TriangleArticle.Scale.weight
-#print TriangleArticle.Scale.Condition
-
-#check @TriangleArticle.Scale.squeeze
-#check @TriangleArticle.Scale.classicalABC_iff
-#check @TriangleArticle.Scale.restricted_iff
-#check @TriangleArticle.Scale.logarithmic_endpoint
-
-#eval IO.println "\n\nPointwise bounds, counting, tripling and logistic sampling\n==========================================================\n"
-#print SharpTriangle.excess
-#print TriangleCount.cutoff
-#print TriangleCount.recover
-#print TriangleCount.shell
-#print TriangleCount.Logistic.F
-#print TriangleCount.Logistic.cost
-#print TriangleCount.Logistic.dist
-#check @TriangleNote.three_in_product
-#check @TriangleNote.radical_sum
-#check @TriangleNote.power_sum
-#check @TriangleNote.triangle_sum
-#check @TriangleNote.threshold
 #check @SharpTriangle.product_excess
 #check @SharpTriangle.excess_eq
 #check @SharpTriangle.ratio_eq
 #check @SharpTriangle.second_equality_iff
 #check @SharpTriangle.first_beyond
+
+#eval IO.println "\n\nCounting exceptions and spacing on conics\n=========================================\n"
+#print TriangleCount.Small
+#print TriangleCount.exceptions
+#print TriangleCount.sums
+#print TriangleCount.cutoff
+#print TriangleCount.recover
+#print TriangleCount.shell
+#print TriangleCount.Valid
+#print TriangleCount.key
+#print TriangleCount.triple
+#print TriangleCount.mixed
+#print TriangleCount.defect
+#print TriangleCount.label
+#print TriangleCount.chordX
+#print TriangleCount.chordY
+#print TriangleCount.chord
+#check @TriangleCount.parametrize
+#check @TriangleCount.dual
+#check @TriangleCount.Dual.swap
+#check @TriangleCount.Dual.height
+#check @TriangleCount.short
+#check @TriangleCount.Dual.perimeter
+#check @TriangleCount.Dual.sums_lower
+#check @TriangleCount.Dual.sums
+#check @TriangleCount.Dual.scale
+#check @TriangleCount.split_sum
+#check @TriangleCount.Dual.radicals
+#check @TriangleCount.Dual.select
+#check @TriangleCount.subset
+#check @TriangleCount.count
+#check @TriangleCount.byKey
+#check @TriangleCount.uniform_key
+#check @TriangleCount.tau_power
+#check @TriangleCount.tau_bound
+#check @TriangleCount.divisor_sum
+#check @TriangleCount.supported_divisor
+#check @TriangleCount.card_supported
+#check @TriangleCount.pack
+#check @TriangleCount.Valid.distinct
+#check @TriangleCount.support_bound
+#check @TriangleCount.active_dvd
+#check @TriangleCount.rho_root
+#check @TriangleCount.Valid.excess_eq
+#check @TriangleCount.Valid.dichotomy
+#check @TriangleCount.det_dvd
+#check @TriangleCount.lattice_gap
+#check @TriangleCount.lattice_fiber
+#check @TriangleCount.lattice_count
+#check @TriangleCount.mixed_sq
+#check @TriangleCount.delta_pos
+#check @TriangleCount.conic_gap
+#check @TriangleCount.mixed_le
+#check @TriangleCount.local_defect
+#check @TriangleCount.matching_gap
+#check @TriangleCount.conic_fiber
+#check @TriangleCount.conic_per_kernel
+#check @TriangleCount.conic_count
+#check @TriangleCount.finite_estimate
+#check @TriangleCount.small_thin
+#check @TriangleCount.sum_estimate
+#check @TriangleCount.triangle_estimate
+#check @TriangleCount.endpoint_count
+#check @TriangleCount.delta_count
 #check @TriangleCount.Dual.select_large
 #check @TriangleCount.subset_with_cutoff
 #check @TriangleCount.count_with_cutoff
-#check @TriangleArticle.Recurrence.triple_chord
-#check @TriangleArticle.Recurrence.triple_coordinates
 #check @TriangleCount.Dual.upper
 #check @TriangleCount.sum_height
+#check @TriangleCount.sum_height_bounds
 #check @TriangleCount.one_sum_ratio
 #check @TriangleCount.hit_gain
 #check @TriangleCount.from_small
@@ -155,21 +216,105 @@ import TriangleAudit
 #check @TriangleCount.shell_miss
 #check @TriangleCount.shell_growth
 #check @TriangleCount.shell_count
-#check @TriangleCount.Logistic.symm
-#check @TriangleCount.Logistic.mean_distance
-#check @TriangleCount.Logistic.many_near
-
-#eval IO.println "\n\nSpacing on conics\n=================\n"
-#print TriangleCount.Valid
-#print TriangleCount.key
-#print TriangleCount.triple
-#print TriangleCount.mixed
-#print TriangleCount.defect
-#print TriangleCount.label
-#print TriangleCount.chordX
-#print TriangleCount.chordY
-#print TriangleCount.chord
 #check @TriangleCount.chord_bounds
 #check @TriangleCount.chord_spacing
 #check @TriangleCount.chord_class
 #check @TriangleCount.conic_chord
+
+#eval IO.println "\n\nThe logistic weight\n===================\n"
+#print TriangleCount.Logistic.F
+#print TriangleCount.Logistic.cost
+#print TriangleCount.Logistic.dist
+#check @TriangleCount.Logistic.symm
+#check @TriangleCount.Logistic.mean_distance
+#check @TriangleCount.Logistic.many_near
+#check @TriangleCount.Logistic.packing_weight
+
+#eval IO.println "\n\nFour marked factors and tripling\n================================\n"
+#print FourMarks.mark
+#print TriangleArticle.Recurrence.mark
+#check @FourMarks.Good.check
+#check @FourMarks.local_split
+#check @FourMarks.split_or_other
+#check @FourMarks.root_le
+#check @FourMarks.smaller
+#check @FourMarks.Good.small
+#check @FourMarks.no_root
+#check @FourMarks.no_point
+#check @FourMarks.one_three
+#check @FourMarks.no_four
+#check @FourMarks.no_twice
+#check @FourMarks.form_identity
+#check @FourMarks.signed_pair
+#check @FourMarks.three_cofactors
+#check @FourMarks.Classes.local_test
+#check @FourMarks.Classes.test
+#check @FourMarks.from_table
+#check @FourMarks.odd_table
+#check @FourMarks.even_table
+#check @FourMarks.forced_odd
+#check @FourMarks.forced_even
+#check @FourMarks.xy_coprime
+#check @FourMarks.residues
+#check @FourMarks.nonsquares
+#check @FourMarks.sf_residue
+#check @FourMarks.combined
+#check @FourMarks.odd_at_bound
+#check @FourMarks.even_at_bound
+#check @FourMarks.odd_minimum
+#check @FourMarks.even_minimum
+#check @FourMarks.global_minimum
+#check @FourMarks.odd_attained
+#check @FourMarks.even_attained
+#check @TriangleArticle.Recurrence.identities
+#check @TriangleArticle.Recurrence.local_step
+#check @TriangleArticle.Recurrence.normalize
+#check @TriangleArticle.Recurrence.sf_scale
+#check @TriangleArticle.Recurrence.step
+#check @TriangleArticle.Recurrence.iterate
+#check @TriangleArticle.Recurrence.ceiling
+#check @TriangleArticle.Recurrence.three_sequences
+#check @TriangleArticle.Recurrence.triple_chord
+#check @TriangleArticle.Recurrence.triple_coordinates
+
+#eval IO.println "\n\nPrescribed primes\n=================\n"
+#print TriangleArticle.Prescribed.Pair
+#print TriangleArticle.Prescribed.Image
+#print TriangleArticle.Prescribed.period
+#print TriangleArticle.Prescribed.Aligned
+#print TriangleArticle.Prescribed.Restricted
+#print TriangleArticle.Prescribed.Test
+#print TriangleArticle.Prescribed.Witness
+#print TriangleArticle.Prescribed.ratio
+#check @TriangleArticle.Prescribed.legs
+#check @TriangleArticle.Prescribed.Pair.image
+#check @TriangleArticle.Prescribed.Legs.divides
+#check @TriangleArticle.Prescribed.Legs.geom
+#check @TriangleArticle.Prescribed.Legs.cost
+#check @TriangleArticle.Prescribed.idem
+#check @TriangleArticle.Prescribed.prepared
+#check @TriangleArticle.Prescribed.Restricted.diagonal
+#check @TriangleArticle.Prescribed.transfer
+#check @TriangleArticle.Prescribed.quartic_nonsquare
+#check @TriangleArticle.Prescribed.extra_product
+#check @TriangleArticle.Prescribed.extra_coprime
+#check @TriangleArticle.Prescribed.odd_prime
+#check @TriangleArticle.Prescribed.orders
+#check @TriangleArticle.Prescribed.order_divides
+#check @TriangleArticle.Prescribed.Restricted.clean
+#check @TriangleArticle.Prescribed.other_two
+#check @TriangleArticle.Prescribed.Restricted.support
+#check @TriangleArticle.Prescribed.from_sum
+#check @TriangleArticle.Prescribed.comparison
+#check @TriangleArticle.Prescribed.classicalABC_iff
+#check @TriangleArticle.Prescribed.radical_iff
+#check @TriangleArticle.Prescribed.cubic_iff
+#check @TriangleArticle.Prescribed.logarithmic_endpoint
+#check @TriangleArticle.Prescribed.Aligned.divides
+#check @TriangleArticle.SmallResidues.grid
+#check @TriangleArticle.SmallResidues.lower
+#check @TriangleArticle.SmallResidues.squarefree_lower
+#check @TriangleArticle.Prescribed.three_lower
+#check @TriangleArticle.Prescribed.Aligned.extra_lower
+#check @TriangleArticle.Prescribed.Aligned.first_lower
+#check @TriangleArticle.Prescribed.Restricted.growth

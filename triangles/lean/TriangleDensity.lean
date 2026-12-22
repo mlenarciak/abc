@@ -154,7 +154,7 @@ theorem triangle_estimate (ht : 2 ≤ t) (hε : 0 < ε) :
   have hH : 0 < H := Nat.sqrt_pos.mpr (by positivity)
   have h₀ : (H:ℝ)^2 ≤ 4*(X:ℝ) := by exact_mod_cast Nat.sqrt_le' (4*X)
   calc
-    _ ≤ ((sums t H).card:ℝ) := by exact_mod_cast count ht X
+    _ ≤ ((sums t H).card:ℝ) := by exact_mod_cast count (by linarith : 9/8 ≤ t) X
     _ ≤ C*(H:ℝ)^(t-1+2*ε) := h H hH
     _ = C*((H:ℝ)^2)^e := by
       rw [← Real.rpow_natCast_mul (Nat.cast_nonneg _)]

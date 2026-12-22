@@ -38,6 +38,51 @@ private theorem height_range (f : Family X Y Z) :
       _ ≤ X^2*(3*X^2) := Nat.mul_le_mul_left _ (by omega)
       _ = _ := by ring
 
+/-- The comparison for the prescribed subfamily, starting from the original sum.
+The constant is 64 L k, with L = period M. -/
+theorem from_sum (M : ℕ) {a b c : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (cop : a.Coprime b) (e : a+b=c) (hk : 0 < k) :
+    ∃ x y z, Restricted M k x y z ∧
+      c * (R x y z * F (x^2) (y^2)) <
+        64 * period M * k * (H x y)^2 * radical (a*b*c) ∧
+      c^8 ≤ H x y ∧
+      H x y ≤ 3 * (2 * 4^(2*period M))^(8*k) * c^(32*period M*k) := by
+  obtain ⟨X,Y,Z,f,hr,_,_,_,hl,hu⟩ := TriangleArticle.reverse ha hb cop e
+  obtain ⟨x,y,z,h,hs,hX,_,hx⟩ := transfer M f hk
+  obtain ⟨_,h₁,h₂⟩ := height_range h.fam
+  have hp := h.fam.pos
+  have hr₀ : 0 < R X Y Z := Nat.radical_pos _
+  have hr₁ : 0 < R x y z := Nat.radical_pos _
+  have hr₂ : 0 < radical (a*b*c) := Nat.radical_pos _
+  have hF : 0 < F (x^2) (y^2) := by unfold F; positivity
+  refine ⟨x,y,z,h,?_,?_,?_⟩
+  · apply Nat.lt_of_mul_lt_mul_left (a := R X Y Z)
+    calc
+      _ = (c * R X Y Z) * (R x y z * F (x^2) (y^2)) := by ring
+      _ < 2 * X^2 * radical (a*b*c) * (R x y z * F (x^2) (y^2)) :=
+        Nat.mul_lt_mul_of_pos_right hr (by positivity)
+      _ = (X^2 * R x y z) * (2 * radical (a*b*c) * F (x^2) (y^2)) := by ring
+      _ ≤ (loss M k * x^2 * R X Y Z) * (2 * radical (a*b*c) * F (x^2) (y^2)) :=
+        Nat.mul_le_mul_right _ hs
+      _ = (x^2 * F (x^2) (y^2)) * (2 * loss M k * R X Y Z * radical (a*b*c)) := by ring
+      _ ≤ (2 * (H x y)^2) * (2 * loss M k * R X Y Z * radical (a*b*c)) :=
+        Nat.mul_le_mul_right _ h.fam.cubic.le
+      _ = _ := by unfold loss; ring
+  · calc
+      c^8 = (c^2)^4 := by ring
+      _ ≤ x^4 := Nat.pow_le_pow_left (hl.trans hX) _
+      _ ≤ _ := h₁
+  · have hm : 2*X ≤ 4*c^2 := by omega
+    have hu' : x ≤ (2*(4*c^2)^(2*period M))^(2*k) :=
+      hx.trans (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left hm _)) _)
+    calc
+      _ ≤ 3*x^4 := h₂
+      _ ≤ 3*((2*(4*c^2)^(2*period M))^(2*k))^4 :=
+        Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hu' _)
+      _ = _ := by
+        rw [← pow_mul, mul_pow 4, ← mul_assoc (2:ℕ), mul_pow (2 * 4^_), ← pow_mul, ← pow_mul]
+        ring
+
 private theorem positive (f : Family X Y Z) : (0:ℝ) < H X Y ∧ 0 < upper X Y Z := by
   have hx := f.pos
   have hr : 0 < R X Y Z := Nat.radical_pos _
@@ -61,7 +106,7 @@ theorem comparison (M : ℕ) (f : Family X Y Z) (hk : 0 < k) :
     ∃ x y z, Restricted M k x y z ∧ H X Y ≤ 3*H x y ∧
       H x y ≤ H X Y ^ exponent M k ∧
       (H X Y:ℝ)^2 * upper x y z ≤ factor M k * (H x y:ℝ)^2 * upper X Y Z := by
-  obtain ⟨x,y,z,h,hr,hlo,hhi⟩ := transfer M f hk
+  obtain ⟨x,y,z,h,hr,hlo,hhi,_⟩ := transfer M f hk
   obtain ⟨hx,hh₁,hh₂⟩ := height_range f
   obtain ⟨_,hs₁,hs₂⟩ := height_range h.fam
   have hu : H X Y ^ 2 ≤ X^2 * F (X^2) (Y^2) := by
@@ -111,7 +156,7 @@ private theorem forward (M k : ℕ) (D : ℕ → ℕ → ℕ → ℝ)
   have hs : 0 < Triangle.S (x^2) (y^2) := by unfold Triangle.S; positivity
   have ht : 0 < Triangle.T (x^2) (y^2) :=
     Nat.mul_pos (Nat.sub_pos_of_lt hl) (by positivity)
-  have th := h 2 le_rfl _ _ _ hs ht f.primitive (Triangle.identities _ _ hl.le).1
+  have th := h 2 (by decide) _ _ _ hs ht f.primitive (Triangle.identities _ _ hl.le).1
   unfold TriangleForward.G at th
   rw [f.sum] at th
   norm_num at th
@@ -197,6 +242,7 @@ theorem logarithmic_endpoint (M : ℕ) (hk : 0 < k)
 end
 end TriangleArticle.Prescribed
 
+#print axioms TriangleArticle.Prescribed.from_sum
 #print axioms TriangleArticle.Prescribed.comparison
 #print axioms TriangleArticle.Prescribed.classicalABC_iff
 #print axioms TriangleArticle.Prescribed.radical_iff

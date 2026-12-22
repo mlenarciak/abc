@@ -131,12 +131,39 @@ theorem short (hc : m.Coprime n) : c m n ^ 2 ≤ 4*W m n := by
   unfold c
   linarith only [hh,hl,Nat.zero_le (m^2),Nat.zero_le (m*n)]
 
+private theorem Dual.dual_height (h : Dual m n p q) : c p q*d m n = 2*m+3*n := by
+  unfold c
+  rw [add_mul,mul_assoc,mul_comm p,mul_comm q,h.ep,h.eq,add_comm]
+
+/-- The product of the two sum heights is the perimeter of the triangle. -/
+theorem Dual.perimeter (h : Dual m n p q) (hk : Q (x m n) (y m n) = k^2) :
+    c m n * c p q = W m n + k := by
+  have hd : 0 < d m n := Nat.pos_of_mul_pos_right (show 0<d m n*d p q by rw [h.ed]; decide)
+  have he := h.dual_height
+  have hk' : d m n * k = m^2+3*m*n+3*n^2 := by
+    apply (Nat.pow_left_inj (by decide : 2 ≠ 0)).mp
+    rw [mul_pow,← hk]
+    calc
+      _ = Q (d m n * x m n) (d m n * y m n) := by unfold Q; ring
+      _ = _ := by rw [xpos,ypos]; unfold Q; ring
+  apply Nat.eq_of_mul_eq_mul_right hd
+  rw [add_mul, SharpTriangle.height, mul_comm k, hk', mul_assoc, he, c]
+  ring
+
+/-- A rational lower bound on 1 + k/W, sufficient for exponent 9/8. -/
+theorem Dual.sums_lower (h : Dual m n p q) :
+    13 * W m n ≤ 7 * (c m n * c p q) := by
+  have hd : 0 < d m n := Nat.pos_of_mul_pos_right (show 0<d m n*d p q by rw [h.ed]; decide)
+  have he := h.dual_height
+  apply Nat.le_of_mul_le_mul_right _ hd
+  rw [mul_assoc, SharpTriangle.height, mul_assoc 7, mul_assoc (c m n), he, c]
+  zify
+  nlinarith only [sq_nonneg (2*(m:ℤ)-3*n), sq_nonneg (n:ℤ)]
+
 theorem Dual.sums (h : Dual m n p q) :
     3*W m n ≤ 2*(c m n*c p q) := by
   have hd : 0 < d m n := Nat.pos_of_mul_pos_right (show 0<d m n*d p q by rw [h.ed]; decide)
-  have he : c p q*d m n = 2*m+3*n := by
-    unfold c
-    rw [add_mul,mul_assoc,mul_comm p,mul_comm q,h.ep,h.eq,add_comm]
+  have he := h.dual_height
   apply Nat.le_of_mul_le_mul_right _ hd
   calc
     _ = 3*((m+n)*(m+3*n)) := by rw [mul_assoc,SharpTriangle.height]
@@ -218,7 +245,7 @@ def Small (t : ℝ) (a b : ℕ) : Prop :=
   (radical (a*b*(a+b)):ℕ) < ((a+b:ℕ):ℝ)^t
 
 theorem Dual.select (h : Dual m n p q) (hm : 0 < m) (hn : 0 < n)
-    (hc : m.Coprime n) {t : ℝ} (ht : 2 ≤ t) (hbad : Small t (x m n) (y m n)) :
+    (hc : m.Coprime n) {t : ℝ} (ht : 9/8 ≤ t) (hbad : Small t (x m n) (y m n)) :
     Small t n (m+n) ∨ Small t q (p+q) := by
   have he : n+(m+n)=c m n := by unfold c; omega
   have he' : q+(p+q)=c p q := by unfold c; omega
@@ -226,17 +253,20 @@ theorem Dual.select (h : Dual m n p q) (hm : 0 < m) (hn : 0 < n)
   rw [he,he']
   by_contra! hno
   have hrad : (radical (M m n):ℕ) < (W m n:ℝ)^t := hbad
-  have hs : (3:ℝ)*(W m n:ℝ) ≤ 2*((c m n:ℝ)*c p q) := by exact_mod_cast h.sums
-  have hc' : (2:ℝ) ≤ (3/2:ℝ)^t := by
+  have hs : (13:ℝ)*(W m n:ℝ) ≤ 7*((c m n:ℝ)*c p q) := by exact_mod_cast h.sums_lower
+  have hc' : (2:ℝ) ≤ (13/7:ℝ)^t := by
     calc
-      _ ≤ (3/2:ℝ)^(2:ℝ) := by norm_num
+      _ ≤ (13/7:ℝ)^(9/8:ℝ) := by
+        apply le_of_pow_le_pow_left₀ (n := 8) (by decide) (by positivity)
+        rw [← Real.rpow_mul_natCast (by norm_num : (0:ℝ) ≤ 13/7)]
+        norm_num
       _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (by norm_num) ht
   have ht' : 0 ≤ t := by linarith
   apply lt_irrefl (2*(radical (M m n):ℕ) : ℝ)
   calc
     _ < 2*(W m n:ℝ)^t := mul_lt_mul_of_pos_left hrad (by norm_num)
-    _ ≤ (3/2:ℝ)^t*(W m n:ℝ)^t := mul_le_mul_of_nonneg_right hc' (by positivity)
-    _ = ((3/2:ℝ)*(W m n:ℝ))^t := (Real.mul_rpow (by norm_num) (by positivity)).symm
+    _ ≤ (13/7:ℝ)^t*(W m n:ℝ)^t := mul_le_mul_of_nonneg_right hc' (by positivity)
+    _ = ((13/7:ℝ)*(W m n:ℝ))^t := (Real.mul_rpow (by norm_num) (by positivity)).symm
     _ ≤ ((c m n:ℝ)*c p q)^t := Real.rpow_le_rpow (by positivity) (by linarith only [hs]) ht'
     _ = (c m n:ℝ)^t*(c p q:ℝ)^t := Real.mul_rpow (by positivity) (by positivity)
     _ ≤ (radical (G m n):ℕ) * ((radical (G p q):ℕ):ℝ) :=
@@ -268,7 +298,7 @@ private theorem to_sums (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n)
   exact ⟨⟨by omega,by omega⟩,hn,by omega,(Nat.coprime_add_self_left.mpr hc).symm,hh,h⟩
 
 /-- Count each triangle just once. The statement is a finite-set inclusion. -/
-theorem subset (ht : 2 ≤ t) (X : ℕ) :
+theorem subset (ht : 9/8 ≤ t) (X : ℕ) :
     exceptions t X ⊆ (sums t (Nat.sqrt (4*X))).image output := by
   rintro ⟨A,B⟩ h
   simp only [exceptions,Finset.mem_filter,Finset.mem_product,Finset.mem_range] at h
@@ -285,7 +315,7 @@ theorem subset (ht : 2 ≤ t) (X : ℕ) :
     exact ⟨_,to_sums h.hp h.hq h.cp hh h₂,by
       simp only [output,Nat.add_sub_cancel,h.swap.1,h.swap.2,min_eq_right hAB,max_eq_left hAB]⟩
 
-theorem count (ht : 2 ≤ t) (X : ℕ) :
+theorem count (ht : 9/8 ≤ t) (X : ℕ) :
     (exceptions t X).card ≤ (sums t (Nat.sqrt (4*X))).card :=
   (Finset.card_le_card (subset ht X)).trans Finset.card_image_le
 
@@ -298,6 +328,8 @@ end TriangleCount
 #print axioms TriangleCount.Dual.swap
 #print axioms TriangleCount.Dual.height
 #print axioms TriangleCount.short
+#print axioms TriangleCount.Dual.perimeter
+#print axioms TriangleCount.Dual.sums_lower
 #print axioms TriangleCount.Dual.sums
 #print axioms TriangleCount.Dual.scale
 #print axioms TriangleCount.split_sum

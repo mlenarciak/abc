@@ -115,7 +115,8 @@ private theorem weighted {p : Pair} {s W : ℕ}
 
 private theorem ordered (ha : 0 < a) (hab : a ≤ b) (cop : a.Coprime b)
     (e : a+b=c) :
-    ∃ k, 1 < k ∧ ∀ n : ℕ, 0 < n → ∃ x y, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
+    ∃ k, 1 < k ∧ 3*c^4 ≤ 4*k ∧ k ≤ c^4 ∧
+      ∀ n : ℕ, 0 < n → ∃ x y, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
       c * k * radical (G x y) ≤ 2*n*(x+y)^3 * radical (a*b*c) ∧
       c^n ≤ x+y ∧ x+y ≤ 2*c^(2*n) := by
   have hb := lt_of_lt_of_le ha hab
@@ -134,7 +135,9 @@ private theorem ordered (ha : 0 < a) (hab : a ≤ b) (cop : a.Coprime b)
     have h2 : 0 < v^2 := by positivity
     unfold k Q
     omega
-  refine ⟨k,hk,fun n hn => ?_⟩
+  have interval := basic u v
+  rw [hs, ← pow_mul] at interval
+  refine ⟨k,hk,interval.1,interval.2,fun n hn => ?_⟩
   obtain ⟨x,y,hx,hy,hxy,he,hG⟩ := positive_power hq hk hck hcg hn
   rw [hg] at hG
   have hlo : c^n ≤ x+y := by
@@ -168,7 +171,8 @@ private theorem ordered (ha : 0 < a) (hab : a ≤ b) (cop : a.Coprime b)
 /-- Uniform in the input, with no excluded slopes. -/
 theorem simultaneous (ha : 0 < a) (hb : 0 < b) (cop : a.Coprime b)
     (e : a+b=c) :
-    ∃ k, 1 < k ∧ ∀ n : ℕ, 0 < n → ∃ x y, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
+    ∃ k, 1 < k ∧ 3*c^4 ≤ 4*k ∧ k ≤ c^4 ∧
+      ∀ n : ℕ, 0 < n → ∃ x y, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
       c * k * radical (G x y) ≤ 2*n*(x+y)^3 * radical (a*b*c) ∧
       c^n ≤ x+y ∧ x+y ≤ 2*c^(2*n) := by
   rcases le_total a b with h|h
@@ -180,7 +184,7 @@ theorem reverse (ha : 0 < a) (hb : 0 < b) (cop : a.Coprime b)
     ∃ x y k, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
       c * k * radical (G x y) ≤ 2*n*(x+y)^3 * radical (a*b*c) ∧
       x+y ≤ 2*c^(2*n) := by
-  obtain ⟨k,_,ht⟩ := simultaneous ha hb cop e
+  obtain ⟨k,_,_,_,ht⟩ := simultaneous ha hb cop e
   obtain ⟨x,y,hx,hy,hc,he,h,_,hhi⟩ := ht n hn
   exact ⟨x,y,k,hx,hy,hc,he,h,hhi⟩
 

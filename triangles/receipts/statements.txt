@@ -1,12 +1,6 @@
-The abc inequality and 120-degree triangles
-===========================================
+Radicals and the two parametrizations
+=====================================
 
-def Iut.ClassicalABC : Prop :=
-∀ (ε : ℝ),
-  0 < ε →
-    ∃ C,
-      ∀ (a b c : ℕ),
-        0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ C * ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + ε)
 def Triangle.S : ℕ → ℕ → ℕ :=
 fun u v => (2 * u + v) * v
 def Triangle.T : ℕ → ℕ → ℕ :=
@@ -28,466 +22,8 @@ def Triangle.Criterion : Prop :=
                   ↑(u + v) ^ 2 ≤ K * ↑(UniqueFactorizationMonoid.radical (u * v * (u + v))) ^ (1 + ε)
 def TriangleKernel.F : ℕ → ℕ → ℕ :=
 fun u v => (u + v) * (2 * u + v) * (u + 2 * v)
-def FreshFactor.sf : ℕ → ℕ :=
-fun n => Classical.choose ⋯
-structure TriangleArticle.Family (X Y Z : ℕ) : Prop
-number of parameters: 3
-fields:
-  TriangleArticle.Family.hy : 0 < Y
-  TriangleArticle.Family.hz : 0 < Z
-  TriangleArticle.Family.cop : Y.Coprime Z
-  TriangleArticle.Family.eq : Y ^ 2 + Z ^ 2 = X ^ 2
-  TriangleArticle.Family.three : 3 ∣ Y
-constructor:
-  TriangleArticle.Family.mk {X Y Z : ℕ} (hy : 0 < Y) (hz : 0 < Z) (cop : Y.Coprime Z) (eq : Y ^ 2 + Z ^ 2 = X ^ 2)
-    (three : 3 ∣ Y) : TriangleArticle.Family X Y Z
-def TriangleArticle.H : ℕ → ℕ → ℕ :=
-fun X Y => X ^ 2 * (X ^ 2 + 2 * Y ^ 2)
-def TriangleArticle.R : ℕ → ℕ → ℕ → ℕ :=
-fun X Y Z => UniqueFactorizationMonoid.radical (X * Y * Z)
-def TriangleArticle.lower : ℕ → ℕ → ℕ → ℝ :=
-fun X Y _Z =>
-  ↑(UniqueFactorizationMonoid.radical (Triangle.S (X ^ 2) (Y ^ 2) * Triangle.T (X ^ 2) (Y ^ 2) * TriangleArticle.H X Y))
-def TriangleArticle.upper : ℕ → ℕ → ℕ → ℝ :=
-fun X Y Z => ↑(TriangleArticle.R X Y Z * TriangleKernel.F (X ^ 2) (Y ^ 2))
-def TriangleArticle.Estimate : (ℕ → ℕ → ℕ → ℝ) → Prop :=
-fun D =>
-  ∀ (ε : ℝ),
-    0 < ε →
-      ∃ K, 0 < K ∧ ∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → ↑(TriangleArticle.H X Y) ^ 2 ≤ K * D X Y Z ^ (1 + ε)
 Triangle.classicalABC_iff : Iut.ClassicalABC ↔ Triangle.Criterion
-TriangleArticle.classicalABC_iff : ∀ (D : ℕ → ℕ → ℕ → ℝ),
-  (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → TriangleArticle.lower X Y Z ≤ D X Y Z) →
-    (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → D X Y Z ≤ TriangleArticle.upper X Y Z) →
-      (Iut.ClassicalABC ↔ TriangleArticle.Estimate D)
-TriangleArticle.full_cubic_iff : Iut.ClassicalABC ↔ TriangleArticle.Estimate TriangleArticle.upper
-@TriangleArticle.forward : ∀ {a b k : ℕ},
-  0 < a →
-    a ≤ b →
-      a.Coprime b →
-        TriangleForward.Q a b = k ^ 2 →
-          ∃ m n,
-            0 < m ∧
-              0 < n ∧
-                m.Coprime n ∧
-                  m + n = k ^ 6 ∧
-                    (a + b) ^ 2 * UniqueFactorizationMonoid.radical (m * n * k ^ 6) ≤
-                        4 * k ^ 6 * UniqueFactorizationMonoid.radical (TriangleForward.G a b) ∧
-                      k ^ 6 ≤ ((a + b) ^ 2) ^ 3
-@TriangleArticle.reverse : ∀ {a b c : ℕ},
-  0 < a →
-    0 < b →
-      a.Coprime b →
-        a + b = c →
-          ∃ x y z,
-            TriangleArticle.Family x y z ∧
-              c * TriangleArticle.R x y z < 2 * x ^ 2 * UniqueFactorizationMonoid.radical (a * b * c) ∧
-                2 * x ^ 2 * (TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
-                    4 * TriangleArticle.H x y ^ 2 * TriangleArticle.R x y z ∧
-                  c ^ 8 ≤ TriangleArticle.H x y ∧ TriangleArticle.H x y ≤ 48 * c ^ 8
-@TriangleArticle.Family.radical_exact : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z →
-    2 *
-        UniqueFactorizationMonoid.radical
-          (Triangle.S (X ^ 2) (Y ^ 2) * Triangle.T (X ^ 2) (Y ^ 2) * TriangleArticle.H X Y) =
-      TriangleArticle.R X Y Z * UniqueFactorizationMonoid.radical (TriangleKernel.F (X ^ 2) (Y ^ 2))
-TriangleArticle.Endpoint.all_log_powers : ∀ (α B : ℝ),
-  0 ≤ α →
-    0 < B →
-      ∀ (N : ℕ),
-        ∃ x y z,
-          TriangleArticle.Family x y z ∧
-            N < TriangleArticle.H x y ∧
-              B * Real.log ↑(TriangleArticle.H x y) ^ α *
-                  ↑(TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
-                ↑(TriangleArticle.H x y) ^ 2
-TriangleArticle.Endpoint.all_denominators : ∀ (D : ℕ → ℕ → ℕ → ℝ),
-  (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → D X Y Z ≤ TriangleArticle.upper X Y Z) →
-    ∀ (α B : ℝ),
-      0 ≤ α →
-        0 < B →
-          ∀ (N : ℕ),
-            ∃ x y z,
-              TriangleArticle.Family x y z ∧
-                N < TriangleArticle.H x y ∧
-                  B * Real.log ↑(TriangleArticle.H x y) ^ α * D x y z < ↑(TriangleArticle.H x y) ^ 2
-
-
-A sharp radical bound for 120-degree triangles
-==============================================
-
-def Carrier.a : Fin 6 → ℕ :=
-![0, 1, 1, 1, 2, 1]
-def Carrier.b : Fin 6 → ℕ :=
-![1, 0, 1, 2, 3, 3]
-def Carrier.L : ℕ → ℕ → Fin 6 → ℕ :=
-fun m n i => Carrier.a i * m + Carrier.b i * n
-def SharpTriangle.d : ℕ → ℕ → ℕ :=
-fun m n => (Triangle.S (m + n) n).gcd (Triangle.T (m + n) n)
-def SharpTriangle.x : ℕ → ℕ → ℕ :=
-fun m n => Triangle.S (m + n) n / SharpTriangle.d m n
-def SharpTriangle.y : ℕ → ℕ → ℕ :=
-fun m n => Triangle.T (m + n) n / SharpTriangle.d m n
-def SharpTriangle.W : ℕ → ℕ → ℕ :=
-fun m n => SharpTriangle.x m n + SharpTriangle.y m n
-def SharpTriangle.M : ℕ → ℕ → ℕ :=
-fun m n => SharpTriangle.x m n * SharpTriangle.y m n * SharpTriangle.W m n
-def SharpTriangle.P : ℕ → ℕ → ℕ :=
-fun m n => ∏ i, UniqueFactorizationMonoid.radical (Carrier.L m n i)
-def SharpTriangle.Allowed : ℕ → ℕ → Prop :=
-fun m n => ∃ t j, Carrier.L m n t = min m n ∧ ∀ (i : Fin 6), i ≠ t → i ≠ j → Squarefree (Carrier.L m n i)
-def SharpTriangle.Five : ℕ → ℕ → Prop :=
-fun m n => ∃ j, ∀ (i : Fin 6), i ≠ j → Squarefree (Carrier.L m n i)
-def SharpTriangle.Miss : ℕ → ℕ → Prop :=
-fun m n => UniqueFactorizationMonoid.radical (SharpTriangle.M m n) < SharpTriangle.W m n ^ 2
-def SharpTriangle.Candidates : ℕ → ℕ → Prop :=
-fun m n => m = 2 ∧ n = 1 ∨ m = 1 ∧ ∃ k, 3 * n + 1 = 2 ^ k ∨ 3 * n + 2 = 2 ^ k
-def SharpTriangle.Listed : ℕ → ℕ → Prop :=
-fun m n => m = 2 ∧ n = 1 ∨ m = 1 ∧ (n = 1 ∨ n = 2 ∨ n = 5 ∨ n = 10 ∨ n = 21 ∨ n = 42)
-@SharpTriangle.exact_product : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        SharpTriangle.P m n = 2 * SharpTriangle.d m n ^ 2 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
-@SharpTriangle.sharp : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        SharpTriangle.Allowed m n →
-          15 * SharpTriangle.W m n ^ 2 ≤ 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
-@SharpTriangle.equality_iff : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        SharpTriangle.Allowed m n →
-          (15 * SharpTriangle.W m n ^ 2 = 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n) ↔ m = 1 ∧ n = 1)
-@SharpTriangle.outside_first : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        SharpTriangle.Allowed m n →
-          2 < m + n → 10 * SharpTriangle.W m n ^ 2 ≤ 21 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
-SharpTriangle.next_attained : (∀ (i : Fin 6), i ≠ 4 → Squarefree (Carrier.L 1 2 i)) ∧
-  SharpTriangle.x 1 2 = 16 ∧
-    SharpTriangle.y 1 2 = 5 ∧
-      10 * SharpTriangle.W 1 2 ^ 2 = 21 * UniqueFactorizationMonoid.radical (SharpTriangle.M 1 2)
-@SharpTriangle.classification : ∀ {m n : ℕ},
-  0 < m → 0 < n → m.Coprime n → SharpTriangle.Allowed m n → (SharpTriangle.Miss m n ↔ SharpTriangle.Candidates m n)
-@SharpTriangle.of_candidates : ∀ {m n : ℕ},
-  0 < m → 0 < n → m.Coprime n → SharpTriangle.Candidates m n → SharpTriangle.Miss m n
-@SharpTriangle.census : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        (SharpTriangle.Allowed m n ∧ SharpTriangle.W m n ≤ 1398100 ∧ SharpTriangle.Miss m n ↔ SharpTriangle.Listed m n)
-@SharpTriangle.census_five : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        (SharpTriangle.Five m n ∧ SharpTriangle.W m n ≤ 1398100 ∧ SharpTriangle.Miss m n ↔ SharpTriangle.Listed m n)
-
-
-Counting all exceptions
-=======================
-
-def TriangleCount.Small : ℝ → ℕ → ℕ → Prop :=
-fun t a b => ↑(UniqueFactorizationMonoid.radical (a * b * (a + b))) < ↑(a + b) ^ t
-def TriangleCount.exceptions : ℝ → ℕ → Finset (ℕ × ℕ) :=
-fun t X =>
-  {z ∈ Finset.range (X + 1) ×ˢ Finset.range (X + 1) |
-    0 < z.1 ∧
-      z.1 ≤ z.2 ∧ z.1.Coprime z.2 ∧ z.1 + z.2 ≤ X ∧ TriangleCount.Small t z.1 z.2 ∧ ∃ k, Triangle.Q z.1 z.2 = k ^ 2}
-def TriangleCount.sums : ℝ → ℕ → Finset (ℕ × ℕ) :=
-fun t H =>
-  {z ∈ Finset.range (H + 1) ×ˢ Finset.range (H + 1) |
-    0 < z.1 ∧ z.1 < z.2 ∧ z.1.Coprime z.2 ∧ z.1 + z.2 ≤ H ∧ TriangleCount.Small t z.1 z.2}
-@TriangleCount.count : ∀ {t : ℝ},
-  2 ≤ t → ∀ (X : ℕ), (TriangleCount.exceptions t X).card ≤ (TriangleCount.sums t (4 * X).sqrt).card
-@TriangleCount.sum_estimate : ∀ {t ε : ℝ},
-  2 ≤ t → 0 < ε → ∃ D, 0 < D ∧ ∀ (H : ℕ), 0 < H → ↑(TriangleCount.sums t H).card ≤ D * ↑H ^ (t - 1 + ε)
-@TriangleCount.triangle_estimate : ∀ {t ε : ℝ},
-  2 ≤ t → 0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions t X).card ≤ D * ↑X ^ ((t - 1) / 2 + ε)
-@TriangleCount.endpoint_count : ∀ {ε : ℝ},
-  0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions 2 X).card ≤ D * ↑X ^ (1 / 2 + ε)
-@TriangleCount.delta_count : ∀ {ε δ : ℝ},
-  δ ≤ 1 → 0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions (3 - δ) X).card ≤ D * ↑X ^ (1 - δ / 2 + ε)
-
-
-Square classes in a family of 120-degree triangles
-==================================================
-
-def FourMarks.mark : ℕ → ℕ → Fin 6 → ℕ :=
-fun u v => ![u, v, u + v, u - v, 2 * u + v, u + 2 * v]
-def TriangleArticle.Recurrence.mark : ℕ → ℕ → ℕ → ℕ → ℕ :=
-fun a b x y => a * x ^ 2 + b * y ^ 2
-@FourMarks.no_four : ∀ {u v : ℕ},
-  0 < v → v < u → ∀ (S : Finset (Fin 6)), S.card = 4 → ¬IsSquare (∏ i ∈ S, FourMarks.mark u v i)
-@FourMarks.no_twice : ∀ {u v : ℕ}, 0 < v → v < u → ¬IsSquare (2 * u * v * (u - v) * (2 * u + v))
-@FourMarks.three_cofactors : ∀ {a b c : ℤ},
-  0 < a →
-    0 < b →
-      a + b = c →
-        a ≠ b →
-          have A := c ^ 2 + c * a + a ^ 2;
-          have B := c ^ 2 + c * b + b ^ 2;
-          have C := a ^ 2 - a * b + b ^ 2;
-          ¬IsSquare (A * B) ∧ ¬IsSquare (A * C) ∧ ¬IsSquare (B * C)
-@FourMarks.odd_minimum : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z → Y % 2 = 1 → 86258 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
-@FourMarks.even_minimum : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z → Y % 2 = 0 → 68945762 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
-@FourMarks.odd_at_bound : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z →
-    Y % 2 = 1 →
-      FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ≤ 86258 →
-        FreshFactor.sf ((X ^ 2 + Y ^ 2) / 2) = 17 ∧
-          FreshFactor.sf (2 * X ^ 2 + Y ^ 2) = 59 ∧
-            FreshFactor.sf (X ^ 2 + 2 * Y ^ 2) = 43 ∧ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) = 86258
-@FourMarks.even_at_bound : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z →
-    Y % 2 = 0 →
-      FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ≤ 68945762 →
-        FreshFactor.sf (X ^ 2 + Y ^ 2) = 313 ∧
-          FreshFactor.sf ((2 * X ^ 2 + Y ^ 2) / 2) = 241 ∧
-            FreshFactor.sf (X ^ 2 + 2 * Y ^ 2) = 457 ∧ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) = 68945762
-FourMarks.odd_attained : TriangleArticle.Family 5 3 4 ∧ FreshFactor.sf (TriangleKernel.F (5 ^ 2) (3 ^ 2)) = 86258
-FourMarks.even_attained : TriangleArticle.Family 13 12 5 ∧
-  FreshFactor.sf (TriangleKernel.F (13 ^ 2) (12 ^ 2)) = 68945762
-@TriangleArticle.Family.odd_support : ∀ {X Y Z : ℕ},
-  TriangleArticle.Family X Y Z →
-    Odd Y →
-      ∃ p q r,
-        Nat.Prime p ∧
-          Nat.Prime q ∧
-            Nat.Prime r ∧
-              p % 24 = 17 ∧
-                q % 24 = 11 ∧
-                  r % 24 = 19 ∧
-                    2 * p * q * r ∣ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ∧ (p * q * r).Coprime (X * Y * Z)
-@TriangleArticle.Recurrence.iterate : ∀ {a x y z : ℕ},
-  TriangleArticle.Family x y z →
-    ¬3 ∣ a →
-      ∀ (b n : ℕ),
-        ∃ u v w,
-          TriangleArticle.Family u v w ∧
-            FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) =
-                FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y) ∧
-              ∀ (j : ℕ), 3 ^ (j + n) ∣ v ↔ 3 ^ j ∣ y
-@TriangleArticle.Recurrence.ceiling : ∀ {a x y z : ℕ},
-  TriangleArticle.Family x y z →
-    ¬3 ∣ a →
-      ∀ (b n : ℕ),
-        ∃ u v w,
-          TriangleArticle.Family u v w ∧
-            3 ^ (n + 1) ∣ v ∧
-              FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) =
-                  FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y) ∧
-                n < TriangleArticle.Recurrence.mark a b u v ∧
-                  UniqueFactorizationMonoid.radical (TriangleArticle.Recurrence.mark a b u v) ^ 2 ≤
-                    TriangleArticle.Recurrence.mark a b u v * FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y)
-@TriangleArticle.Recurrence.three_sequences : ∀ {a b d : ℕ},
-  a = 1 ∧ b = 1 ∧ d = 313 ∨ a = 2 ∧ b = 1 ∧ d = 482 ∨ a = 1 ∧ b = 2 ∧ d = 457 →
-    ∀ (n : ℕ),
-      ∃ u v w,
-        TriangleArticle.Family u v w ∧
-          v % 2 = 0 ∧
-            3 ^ (n + 1) ∣ v ∧
-              ¬3 ^ (n + 2) ∣ v ∧
-                FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) = d ∧
-                  UniqueFactorizationMonoid.radical (TriangleArticle.Recurrence.mark a b u v) ^ 2 ≤
-                    TriangleArticle.Recurrence.mark a b u v * d
-
-
-The prescribed family
-=====================
-
-structure TriangleArticle.Prescribed.Pair (r s : ℕ) : Prop
-number of parameters: 2
-fields:
-  TriangleArticle.Prescribed.Pair.pos : 0 < s
-  TriangleArticle.Prescribed.Pair.lt : s < r
-  TriangleArticle.Prescribed.Pair.cop : r.Coprime s
-  TriangleArticle.Prescribed.Pair.rodd : Odd r
-  TriangleArticle.Prescribed.Pair.sodd : Odd s
-  TriangleArticle.Prescribed.Pair.r3 : ¬3 ∣ r
-  TriangleArticle.Prescribed.Pair.s3 : ¬3 ∣ s
-constructor:
-  TriangleArticle.Prescribed.Pair.mk {r s : ℕ} (pos : 0 < s) (lt : s < r) (cop : r.Coprime s) (rodd : Odd r)
-    (sodd : Odd s) (r3 : ¬3 ∣ r) (s3 : ¬3 ∣ s) : TriangleArticle.Prescribed.Pair r s
-structure TriangleArticle.Prescribed.Image (k r s x y z : ℕ) : Prop
-number of parameters: 6
-fields:
-  TriangleArticle.Prescribed.Image.fam : TriangleArticle.Family x y z
-  TriangleArticle.Prescribed.Image.add : x + y = r ^ (2 * k)
-  TriangleArticle.Prescribed.Image.sub : x = y + s ^ (2 * k)
-  TriangleArticle.Prescribed.Image.leg : z = (r * s) ^ k
-  TriangleArticle.Prescribed.Image.even : 2 ∣ y
-constructor:
-  TriangleArticle.Prescribed.Image.mk {k r s x y z : ℕ} (fam : TriangleArticle.Family x y z) (add : x + y = r ^ (2 * k))
-    (sub : x = y + s ^ (2 * k)) (leg : z = (r * s) ^ k) (even : 2 ∣ y) : TriangleArticle.Prescribed.Image k r s x y z
-def TriangleArticle.Prescribed.period : ℕ → ℕ :=
-fun T => (Finset.Icc 1 T).lcm id
-def TriangleArticle.Prescribed.Aligned : ℕ → ℕ → ℕ → Prop :=
-fun M r s => 2 * TriangleArticle.Prescribed.period M ∣ r ^ 2 - s ^ 2
-def TriangleArticle.Prescribed.Restricted : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
-fun M k x y z =>
-  TriangleArticle.Prescribed.period M ∣ y ∧
-    ∃ r s,
-      TriangleArticle.Prescribed.Pair r s ∧
-        TriangleArticle.Prescribed.Image k r s x y z ∧ TriangleArticle.Prescribed.Aligned M r s
-def TriangleArticle.Prescribed.Test : ℕ → ℕ → (ℕ → ℕ → ℕ → ℝ) → Prop :=
-fun M k D =>
-  ∀ (ε : ℝ),
-    0 < ε →
-      ∃ A,
-        0 < A ∧
-          ∀ (x y z : ℕ),
-            TriangleArticle.Prescribed.Restricted M k x y z → A * ↑(TriangleArticle.H x y) ^ (2 - ε) ≤ D x y z
-def TriangleArticle.Prescribed.Witness : ℕ → ℕ → Prop :=
-fun p m => Nat.Prime p ∧ p ∣ m ∧ Odd (m.factorization p)
-def TriangleArticle.Prescribed.ratio : ℕ → ℕ → (p : ℕ) → ZMod p :=
-fun r s p => ↑r * (↑s)⁻¹
-@TriangleArticle.Prescribed.classicalABC_iff : ∀ {k : ℕ} (M : ℕ),
-  0 < k →
-    ∀ (D : ℕ → ℕ → ℕ → ℝ),
-      (∀ (x y z : ℕ), TriangleArticle.Prescribed.Restricted M k x y z → TriangleArticle.lower x y z ≤ D x y z) →
-        (∀ (x y z : ℕ), TriangleArticle.Prescribed.Restricted M k x y z → D x y z ≤ TriangleArticle.upper x y z) →
-          (Iut.ClassicalABC ↔ TriangleArticle.Prescribed.Test M k D)
-@TriangleArticle.Prescribed.logarithmic_endpoint : ∀ {k : ℕ} (M : ℕ),
-  0 < k →
-    ∀ (α B : ℝ),
-      0 ≤ α →
-        0 < B →
-          ∀ (N : ℕ),
-            ∃ x y z,
-              TriangleArticle.Prescribed.Restricted M k x y z ∧
-                N < TriangleArticle.H x y ∧
-                  B * Real.log ↑(TriangleArticle.H x y) ^ α * TriangleArticle.upper x y z < ↑(TriangleArticle.H x y) ^ 2
-@TriangleArticle.Prescribed.Restricted.clean : ∀ {T x y z k p : ℕ},
-  TriangleArticle.Prescribed.Restricted T k x y z → Nat.Prime p → p ≠ 2 → p ∣ TriangleKernel.F (x ^ 2) (y ^ 2) → T < p
-@TriangleArticle.Prescribed.Restricted.support : ∀ {T x y z i j : ℕ},
-  TriangleArticle.Prescribed.Restricted T (2 ^ i * 3 ^ j) x y z →
-    ∃ r s q b P,
-      TriangleArticle.Prescribed.Pair r s ∧
-        TriangleArticle.Prescribed.Image (2 ^ i * 3 ^ j) r s x y z ∧
-          TriangleArticle.Prescribed.Aligned T r s ∧
-            TriangleArticle.Prescribed.Witness q (2 * x ^ 2 + y ^ 2) ∧
-              TriangleArticle.Prescribed.Witness b (x ^ 2 + 2 * y ^ 2) ∧
-                T < q ∧
-                  T < b ∧
-                    (q % 24 = 1 ∨ q % 24 = 11) ∧
-                      (b % 24 = 1 ∨ b % 24 = 19) ∧
-                        q ≠ b ∧
-                          Function.Injective P ∧
-                            (∀ (l : Fin (j + 1)),
-                                TriangleArticle.Prescribed.Witness (P l) (x ^ 2 + y ^ 2) ∧
-                                  T < P l ∧
-                                    P l ≠ q ∧
-                                      P l ≠ b ∧
-                                        orderOf (TriangleArticle.Prescribed.ratio r s (P l)) = 8 * (2 ^ i * 3 ^ ↑l) ∧
-                                          8 * (2 ^ i * 3 ^ ↑l) ∣ P l - 1) ∧
-                              2 * q * b * ∏ l, P l ∣ FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2))
-@TriangleArticle.Prescribed.Restricted.growth : ∀ {B x y z k j : ℕ},
-  TriangleArticle.Prescribed.Restricted B (k * 3 ^ j) x y z →
-    0 < k → 2 * (B + 1) ^ (2 * (j + 3)) < FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2))
-@TriangleArticle.SmallResidues.squarefree_lower : ∀ {B m : ℕ},
-  m % 8 = 1 →
-    ¬IsSquare m → (∀ (q : ℕ), Nat.Prime q → q ≠ 2 → q ≤ B → ¬q ∣ m ∧ IsSquare ↑m) → (B + 1) ^ 2 < FreshFactor.sf m
-
-
-The abc inequality for powers of the Eisenstein norm
-====================================================
-
-def EisensteinPower.Lower : ℕ → ℝ → ℝ → Prop :=
-fun n ε A =>
-  ∀ (x y k : ℕ),
-    0 < x →
-      0 < y →
-        x.Coprime y →
-          TriangleForward.Q x y = k ^ n →
-            A * ↑(x + y) ^ (3 - 2 / ↑n - ε) ≤ ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y))
-def EisensteinPower.Estimate : ℕ → Prop :=
-fun n => ∀ (ε : ℝ), 0 < ε → ∃ A, 0 < A ∧ EisensteinPower.Lower n ε A
-def EisensteinPower.UniformEstimate : Prop :=
-∀ (ε : ℝ), 0 < ε → ∃ A, 0 < A ∧ ∀ (n : ℕ), 2 ≤ n → EisensteinPower.Lower n ε A
-@EisensteinPower.classicalABC_iff : ∀ {n : ℕ}, 2 ≤ n → (Iut.ClassicalABC ↔ EisensteinPower.Estimate n)
-EisensteinPower.classicalABC_iff_uniform : Iut.ClassicalABC ↔ EisensteinPower.UniformEstimate
-EisensteinPower.simultaneous_endpoint : ∀ (α B : ℝ),
-  0 ≤ α →
-    0 < B →
-      ∀ (N : ℕ),
-        ∃ k,
-          N < k ∧
-            ∀ (n : ℕ),
-              0 < n →
-                ∃ x y,
-                  0 < x ∧
-                    0 < y ∧
-                      x.Coprime y ∧
-                        TriangleForward.Q x y = k ^ n ∧
-                          B * Real.log ↑k ^ α * ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y)) <
-                            ↑(x + y) ^ (3 - 2 / ↑n)
-@EisensteinPower.fixed_endpoint : ∀ {n : ℕ},
-  0 < n →
-    ∀ (α B : ℝ),
-      0 ≤ α →
-        0 < B →
-          ∀ (N : ℕ),
-            ∃ x y k,
-              0 < x ∧
-                0 < y ∧
-                  x.Coprime y ∧
-                    TriangleForward.Q x y = k ^ n ∧
-                      N < x + y ∧
-                        B * Real.log ↑(x + y) ^ α * ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y)) <
-                          ↑(x + y) ^ (3 - 2 / ↑n)
-
-
-Square class on both families
-=============================
-
-def TriangleArticle.Scale.weight : ℕ → ℕ → ℕ → ℝ :=
-fun x y z => ↑(TriangleArticle.R x y z ^ 2 * FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2)))
-def TriangleArticle.Scale.Condition : (ℕ → ℕ → ℕ → Prop) → Prop :=
-fun P => ∀ (η : ℝ), 0 < η → ∃ A, 0 < A ∧ ∀ (x y z : ℕ), P x y z → A * ↑x ^ (10 - η) ≤ TriangleArticle.Scale.weight x y z
-@TriangleArticle.Scale.squeeze : ∀ {x y z : ℕ},
-  TriangleArticle.Family x y z →
-    ↑x ^ 10 * TriangleArticle.lower x y z ^ 2 ≤ 18 * ↑(TriangleArticle.H x y) ^ 4 * TriangleArticle.Scale.weight x y z ∧
-      ↑(TriangleArticle.H x y) ^ 4 * TriangleArticle.Scale.weight x y z ≤ 9 * ↑x ^ 10 * TriangleArticle.upper x y z ^ 2
-TriangleArticle.Scale.classicalABC_iff : Iut.ClassicalABC ↔ TriangleArticle.Scale.Condition TriangleArticle.Family
-@TriangleArticle.Scale.restricted_iff : ∀ {k : ℕ} (M : ℕ),
-  0 < k → (Iut.ClassicalABC ↔ TriangleArticle.Scale.Condition (TriangleArticle.Prescribed.Restricted M k))
-@TriangleArticle.Scale.logarithmic_endpoint : ∀ {k : ℕ} (M : ℕ),
-  0 < k →
-    ∀ (α B : ℝ),
-      0 ≤ α →
-        0 < B →
-          ∀ (N : ℕ),
-            ∃ x y z,
-              TriangleArticle.Prescribed.Restricted M k x y z ∧
-                N < x ∧ B * Real.log ↑x ^ α * TriangleArticle.Scale.weight x y z < ↑x ^ 10
-
-
-Pointwise bounds, counting, tripling and logistic sampling
-==========================================================
-
-def SharpTriangle.excess : ℕ → ℕ → ℕ :=
-fun m n => ∏ i, Carrier.L m n i / UniqueFactorizationMonoid.radical (Carrier.L m n i)
-def TriangleCount.cutoff : ℝ → ℝ → ℕ :=
-fun t u => ⌈2 ^ (u - t)⁻¹⌉₊
-def TriangleCount.recover : ℕ × ℕ → ℕ × ℕ :=
-fun z =>
-  have v := (Triangle.Q z.1 z.2).sqrt + z.2;
-  have g := z.1.gcd v;
-  (z.1 / g, v / g)
-def TriangleCount.shell : ℕ → ℕ :=
-fun i => 2 ^ (i + 2) / 3
-def TriangleCount.Logistic.F : ℝ → ℝ :=
-fun u => Real.exp u / (1 + Real.exp u)
-def TriangleCount.Logistic.cost : ℝ → ℝ :=
-fun u => Real.log (1 + Real.exp u) + Real.log (1 + Real.exp (-u))
-def TriangleCount.Logistic.dist.{u_2} : {κ : Type u_2} → Finset κ → (κ → ℝ) → (κ → ℝ) → ℝ :=
-fun {κ} J u v => ∑ k ∈ J, |u k - v k|
+TriangleKernel.classicalABC_iff : Iut.ClassicalABC ↔ TriangleKernel.Criterion
 @TriangleNote.three_in_product : ∀ {a b k n : ℕ},
   2 ≤ n → a.Coprime b → TriangleForward.Q a b = k ^ n → 3 ∣ TriangleForward.G a b
 @TriangleNote.radical_sum : ∀ {a b k n g j : ℕ},
@@ -541,6 +77,607 @@ fun {κ} J u v => ∑ k ∈ J, |u k - v k|
             TriangleForward.Q a b = k ^ 2 →
               ↑(a + b) ^ 2 ≤
                 4 / 3 * max (T ^ (1 / 3)) (↑(UniqueFactorizationMonoid.radical (TriangleForward.G a b)) ^ (1 + ε))
+
+
+Pointwise comparisons and square classes
+========================================
+
+def Iut.ClassicalABC : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ C,
+      ∀ (a b c : ℕ),
+        0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ C * ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + ε)
+def FreshFactor.sf : ℕ → ℕ :=
+fun n => Classical.choose ⋯
+structure TriangleArticle.Family (X Y Z : ℕ) : Prop
+number of parameters: 3
+fields:
+  TriangleArticle.Family.hy : 0 < Y
+  TriangleArticle.Family.hz : 0 < Z
+  TriangleArticle.Family.cop : Y.Coprime Z
+  TriangleArticle.Family.eq : Y ^ 2 + Z ^ 2 = X ^ 2
+  TriangleArticle.Family.three : 3 ∣ Y
+constructor:
+  TriangleArticle.Family.mk {X Y Z : ℕ} (hy : 0 < Y) (hz : 0 < Z) (cop : Y.Coprime Z) (eq : Y ^ 2 + Z ^ 2 = X ^ 2)
+    (three : 3 ∣ Y) : TriangleArticle.Family X Y Z
+def TriangleArticle.H : ℕ → ℕ → ℕ :=
+fun X Y => X ^ 2 * (X ^ 2 + 2 * Y ^ 2)
+def TriangleArticle.R : ℕ → ℕ → ℕ → ℕ :=
+fun X Y Z => UniqueFactorizationMonoid.radical (X * Y * Z)
+def TriangleArticle.lower : ℕ → ℕ → ℕ → ℝ :=
+fun X Y _Z =>
+  ↑(UniqueFactorizationMonoid.radical (Triangle.S (X ^ 2) (Y ^ 2) * Triangle.T (X ^ 2) (Y ^ 2) * TriangleArticle.H X Y))
+def TriangleArticle.upper : ℕ → ℕ → ℕ → ℝ :=
+fun X Y Z => ↑(TriangleArticle.R X Y Z * TriangleKernel.F (X ^ 2) (Y ^ 2))
+def TriangleArticle.Estimate : (ℕ → ℕ → ℕ → ℝ) → Prop :=
+fun D =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ K, 0 < K ∧ ∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → ↑(TriangleArticle.H X Y) ^ 2 ≤ K * D X Y Z ^ (1 + ε)
+def Carrier.a : Fin 6 → ℕ :=
+![0, 1, 1, 1, 2, 1]
+def Carrier.b : Fin 6 → ℕ :=
+![1, 0, 1, 2, 3, 3]
+def Carrier.L : ℕ → ℕ → Fin 6 → ℕ :=
+fun m n i => Carrier.a i * m + Carrier.b i * n
+def TriangleArticle.Scale.weight : ℕ → ℕ → ℕ → ℝ :=
+fun x y z => ↑(TriangleArticle.R x y z ^ 2 * FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2)))
+def TriangleArticle.Scale.Condition : (ℕ → ℕ → ℕ → Prop) → Prop :=
+fun P => ∀ (η : ℝ), 0 < η → ∃ A, 0 < A ∧ ∀ (x y z : ℕ), P x y z → A * ↑x ^ (10 - η) ≤ TriangleArticle.Scale.weight x y z
+Pythagorean.classicalABC_iff : Iut.ClassicalABC ↔ Pythagorean.Criterion
+Iut.ProofWork.Pythagorean.classicalABC_iff_squareTripleABC : Iut.ClassicalABC ↔
+  Iut.ProofWork.Pythagorean.SquareTripleABC
+Iut.ProofWork.Pythagorean.linear_bound_fails : ∀ (B : ℕ),
+  ∃ x y z,
+    0 < x ∧ 0 < y ∧ x.Coprime y ∧ x ^ 2 + y ^ 2 = z ^ 2 ∧ B * UniqueFactorizationMonoid.radical (x * y * z) < z ^ 2
+TriangleArticle.classicalABC_iff : ∀ (D : ℕ → ℕ → ℕ → ℝ),
+  (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → TriangleArticle.lower X Y Z ≤ D X Y Z) →
+    (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → D X Y Z ≤ TriangleArticle.upper X Y Z) →
+      (Iut.ClassicalABC ↔ TriangleArticle.Estimate D)
+TriangleArticle.full_cubic_iff : Iut.ClassicalABC ↔ TriangleArticle.Estimate TriangleArticle.upper
+TriangleArticle.linear_endpoint : ∀ (B : ℕ),
+  ∃ X Y Z,
+    TriangleArticle.Family X Y Z ∧
+      B * (TriangleArticle.R X Y Z * TriangleKernel.F (X ^ 2) (Y ^ 2)) < TriangleArticle.H X Y ^ 2
+@TriangleArticle.Family.primitive : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → (Triangle.S (X ^ 2) (Y ^ 2)).Coprime (Triangle.T (X ^ 2) (Y ^ 2))
+@TriangleArticle.Family.product_eq : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    Triangle.S (X ^ 2) (Y ^ 2) * Triangle.T (X ^ 2) (Y ^ 2) * TriangleArticle.H X Y =
+      (X * Y * Z) ^ 2 * TriangleKernel.F (X ^ 2) (Y ^ 2)
+@TriangleArticle.primitive_sum : ∀ {a b k : ℕ},
+  0 < a →
+    a ≤ b →
+      a.Coprime b →
+        TriangleForward.Q a b = k ^ 2 →
+          ∃ g j,
+            TriangleForward.G a b = 2 * g ∧
+              TriangleForward.Z a b = 2 * j ∧ 0 < g ∧ 0 < j ∧ 27 * g ^ 2 + j ^ 2 = k ^ 6 ∧ (27 * g ^ 2).Coprime (j ^ 2)
+@TriangleArticle.forward : ∀ {a b k : ℕ},
+  0 < a →
+    a ≤ b →
+      a.Coprime b →
+        TriangleForward.Q a b = k ^ 2 →
+          ∃ m n,
+            0 < m ∧
+              0 < n ∧
+                m.Coprime n ∧
+                  m + n = k ^ 6 ∧
+                    (a + b) ^ 2 * UniqueFactorizationMonoid.radical (m * n * k ^ 6) ≤
+                        4 * k ^ 6 * UniqueFactorizationMonoid.radical (TriangleForward.G a b) ∧
+                      k ^ 6 ≤ ((a + b) ^ 2) ^ 3
+@TriangleArticle.reverse : ∀ {a b c : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          ∃ x y z,
+            TriangleArticle.Family x y z ∧
+              c * TriangleArticle.R x y z < 2 * x ^ 2 * UniqueFactorizationMonoid.radical (a * b * c) ∧
+                2 * x ^ 2 * (TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
+                    4 * TriangleArticle.H x y ^ 2 * TriangleArticle.R x y z ∧
+                  c ^ 8 ≤ TriangleArticle.H x y ∧ TriangleArticle.H x y ≤ 48 * c ^ 8 ∧ c ^ 2 ≤ x ∧ x ≤ 2 * c ^ 2
+@TriangleArticle.Family.radical_exact : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    2 *
+        UniqueFactorizationMonoid.radical
+          (Triangle.S (X ^ 2) (Y ^ 2) * Triangle.T (X ^ 2) (Y ^ 2) * TriangleArticle.H X Y) =
+      TriangleArticle.R X Y Z * UniqueFactorizationMonoid.radical (TriangleKernel.F (X ^ 2) (Y ^ 2))
+@TriangleArticle.Family.no_overlap : ∀ {X Y Z p : ℕ},
+  TriangleArticle.Family X Y Z → Nat.Prime p → p ≠ 2 → p ∣ TriangleKernel.F (X ^ 2) (Y ^ 2) → ¬p ∣ X * Y * Z
+@TriangleArticle.Family.two_exact : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → (TriangleKernel.F (X ^ 2) (Y ^ 2)).factorization 2 = 1
+@TriangleArticle.Family.odd_support : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    Odd Y →
+      ∃ p q r,
+        Nat.Prime p ∧
+          Nat.Prime q ∧
+            Nat.Prime r ∧
+              p % 24 = 17 ∧
+                q % 24 = 11 ∧
+                  r % 24 = 19 ∧
+                    2 * p * q * r ∣ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ∧ (p * q * r).Coprime (X * Y * Z)
+@TriangleArticle.Family.odd_lower_bound : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → Odd Y → 7106 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
+@Carrier.radical_product : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        ∏ i, UniqueFactorizationMonoid.radical (Carrier.L m n i) ∣
+          18 * UniqueFactorizationMonoid.radical (Carrier.full m n)
+@Carrier.single_carrier : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        ∀ (j : Fin 6),
+          (∀ (i : Fin 6), i ≠ j → Squarefree (Carrier.L m n i)) →
+            (m + n) ^ 4 ≤ 288 * UniqueFactorizationMonoid.radical (Carrier.full m n)
+@Carrier.two_carriers : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        ∀ (j k : Fin 6),
+          j ≠ k →
+            ∀ (w : ℕ),
+              (∀ (i : Fin 6), i ≠ j → i ≠ k → w ≤ Carrier.L m n i) →
+                (∀ (i : Fin 6), i ≠ j → i ≠ k → Squarefree (Carrier.L m n i)) →
+                  (m + n) ^ 3 * w * UniqueFactorizationMonoid.radical (Carrier.L m n j * Carrier.L m n k) ≤
+                    144 * UniqueFactorizationMonoid.radical (Carrier.full m n)
+@Carrier.triangle : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        have U := m + n;
+        have s := Triangle.S U n;
+        have t := Triangle.T U n;
+        have g := s.gcd t;
+        have x := s / g;
+        have y := t / g;
+        x.Coprime y ∧
+          IsSquare (Triangle.Q x y) ∧
+            x + y ≤ 3 * U ^ 2 ∧
+              UniqueFactorizationMonoid.radical (Carrier.full m n) ≤
+                3 * UniqueFactorizationMonoid.radical (x * y * (x + y))
+@Carrier.one_triangle : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        ∀ (j : Fin 6),
+          (∀ (i : Fin 6), i ≠ j → Squarefree (Carrier.L m n i)) →
+            have s := Triangle.S (m + n) n;
+            have t := Triangle.T (m + n) n;
+            have x := s / s.gcd t;
+            have y := t / s.gcd t;
+            (x + y) ^ 2 ≤ 7776 * UniqueFactorizationMonoid.radical (x * y * (x + y))
+@PythSupport.classes : ∀ {u v p : ℕ},
+  u.Coprime v →
+    v ≤ u →
+      IsSquare u →
+        IsSquare v →
+          IsSquare (u - v) →
+            Nat.Prime p →
+              3 < p →
+                (p ∣ u + v → p % 8 = 1) ∧
+                  (p ∣ 2 * u + v → p % 24 = 1 ∨ p % 24 = 11) ∧ (p ∣ u + 2 * v → p % 24 = 1 ∨ p % 24 = 19)
+@PythSupport.disjoint : ∀ {u v : ℕ},
+  u.Coprime v → 3 ∣ v → (u + v).Coprime (2 * u + v) ∧ (u + v).Coprime (u + 2 * v) ∧ (2 * u + v).Coprime (u + 2 * v)
+@PythSupport.odd_primes : ∀ {u v : ℕ},
+  u.Coprime v →
+    v < u →
+      3 ∣ v →
+        v % 2 = 1 →
+          IsSquare u →
+            IsSquare v →
+              IsSquare (u - v) →
+                (∃ p ∈ (u + v).primeFactors, p % 24 = 17 ∧ Odd ((u + v).factorization p)) ∧
+                  (∃ p ∈ (2 * u + v).primeFactors, p % 24 = 11 ∧ Odd ((2 * u + v).factorization p)) ∧
+                    ∃ p ∈ (u + 2 * v).primeFactors, p % 24 = 19 ∧ Odd ((u + 2 * v).factorization p)
+@QuadraticWitness.reductions : ∀ {q x y : ℕ},
+  q ∣ y →
+    ↑(QuadraticWitness.A x y) = ↑x ^ 2 ∧ ↑(QuadraticWitness.B x y) = 2 * ↑x ^ 2 ∧ ↑(QuadraticWitness.C x y) = ↑x ^ 2
+@QuadraticWitness.characters : ∀ {q x y : ℕ} [inst : Fact (Nat.Prime q)],
+  q ≠ 2 →
+    q ∣ y →
+      ¬q ∣ x →
+        legendreSym q ↑(QuadraticWitness.A x y) = 1 ∧
+          legendreSym q ↑(2 * QuadraticWitness.B x y) = 1 ∧
+            legendreSym q ↑(QuadraticWitness.C x y) = 1 ∧
+              (2 ∣ QuadraticWitness.B x y → legendreSym q (↑(QuadraticWitness.B x y) / 2) = 1)
+@PowerWitness.finite : ∀ {F : Type u_1} [inst : Field F] {a b : F},
+  2 ≠ 0 →
+    3 ≠ 0 →
+      IsSquare 2 →
+        IsSquare 3 →
+          a = 0 ∨ a = 1 →
+            b = 0 ∨ b = 1 →
+              ¬(a = 0 ∧ b = 0) →
+                have x := (a + b) / 2;
+                have y := (a - b) / 2;
+                PowerWitness.Good (x ^ 2 + y ^ 2) ∧
+                  PowerWitness.Good (x ^ 2 + y ^ 2 / 2) ∧ PowerWitness.Good (x ^ 2 + 2 * y ^ 2)
+@PowerWitness.power_residues : ∀ {p n r s : ℕ} [inst : Fact (Nat.Prime p)],
+  p % 24 = 1 →
+    0 < n →
+      p - 1 ∣ n →
+        r.Coprime s →
+          have a := ↑r ^ n;
+          have b := ↑s ^ n;
+          have x := (a + b) / 2;
+          have y := (a - b) / 2;
+          PowerWitness.Good (x ^ 2 + y ^ 2) ∧
+            PowerWitness.Good (x ^ 2 + y ^ 2 / 2) ∧ PowerWitness.Good (x ^ 2 + 2 * y ^ 2)
+@TriangleArticle.Endpoint.witnesses : ∀ {d L : ℕ},
+  0 < d →
+    ∀ {k : ℕ},
+      0 < k →
+        L = 2 ^ k →
+          TriangleArticle.Endpoint.base (d + 2) ≤ L →
+            ∃ x y z,
+              TriangleArticle.Family x y z ∧
+                L ^ d < TriangleArticle.H x y ∧
+                  TriangleArticle.H x y ≤ 48 * (TriangleArticle.Endpoint.base (d + 2) ^ L) ^ 8 ∧
+                    L ^ d * (TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
+                      8 * TriangleArticle.Endpoint.base (d + 2) * TriangleArticle.H x y ^ 2
+TriangleArticle.Endpoint.all_log_powers : ∀ (α B : ℝ),
+  0 ≤ α →
+    0 < B →
+      ∀ (N : ℕ),
+        ∃ x y z,
+          TriangleArticle.Family x y z ∧
+            N < TriangleArticle.H x y ∧
+              B * Real.log ↑(TriangleArticle.H x y) ^ α *
+                  ↑(TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
+                ↑(TriangleArticle.H x y) ^ 2
+TriangleArticle.Endpoint.all_denominators : ∀ (D : ℕ → ℕ → ℕ → ℝ),
+  (∀ (X Y Z : ℕ), TriangleArticle.Family X Y Z → D X Y Z ≤ TriangleArticle.upper X Y Z) →
+    ∀ (α B : ℝ),
+      0 ≤ α →
+        0 < B →
+          ∀ (N : ℕ),
+            ∃ x y z,
+              TriangleArticle.Family x y z ∧
+                N < TriangleArticle.H x y ∧
+                  B * Real.log ↑(TriangleArticle.H x y) ^ α * D x y z < ↑(TriangleArticle.H x y) ^ 2
+TriangleArticle.Endpoint.parameters : ∀ (α B : ℝ),
+  0 ≤ α →
+    0 < B →
+      ∀ (N : ℕ),
+        ∃ d k L,
+          0 < d ∧
+            0 < k ∧
+              L = 2 ^ k ∧
+                TriangleArticle.Endpoint.base (d + 2) ≤ L ∧
+                  N < L ^ d ∧
+                    ∀ (A : ℕ),
+                      0 < A →
+                        A ≤ 48 * (TriangleArticle.Endpoint.base (d + 2) ^ L) ^ 8 →
+                          8 * ↑(TriangleArticle.Endpoint.base (d + 2)) * B * Real.log ↑A ^ α < ↑L ^ d
+@TriangleArticle.Endpoint.balanced : ∀ {d L : ℕ},
+  0 < d →
+    ∀ {k : ℕ},
+      0 < k →
+        L = 2 ^ k →
+          TriangleArticle.Endpoint.base (d + 2) ≤ L →
+            ∃ a b c,
+              0 < a ∧
+                a < b ∧
+                  a.Coprime b ∧
+                    a + b = c ∧
+                      L ^ d < c ∧
+                        c ≤ TriangleArticle.Endpoint.base (d + 2) ^ L ∧
+                          L ^ d * UniqueFactorizationMonoid.radical (a * b * c) ≤
+                            2 * TriangleArticle.Endpoint.base (d + 2) * a
+@TriangleArticle.Scale.range : ∀ {x y z : ℕ},
+  TriangleArticle.Family x y z →
+    0 < x ∧ x ≤ TriangleArticle.H x y ∧ TriangleArticle.H x y ≤ 3 * x ^ 4 ∧ TriangleArticle.H x y ≤ x ^ 5
+@TriangleArticle.Scale.squeeze : ∀ {x y z : ℕ},
+  TriangleArticle.Family x y z →
+    ↑x ^ 10 * TriangleArticle.lower x y z ^ 2 ≤ 18 * ↑(TriangleArticle.H x y) ^ 4 * TriangleArticle.Scale.weight x y z ∧
+      ↑(TriangleArticle.H x y) ^ 4 * TriangleArticle.Scale.weight x y z ≤ 9 * ↑x ^ 10 * TriangleArticle.upper x y z ^ 2
+TriangleArticle.Scale.of_abc : Iut.ClassicalABC → TriangleArticle.Scale.Condition TriangleArticle.Family
+@TriangleArticle.Scale.to_abc : ∀ {k : ℕ} (M : ℕ),
+  0 < k → TriangleArticle.Scale.Condition (TriangleArticle.Prescribed.Restricted M k) → Iut.ClassicalABC
+TriangleArticle.Scale.classicalABC_iff : Iut.ClassicalABC ↔ TriangleArticle.Scale.Condition TriangleArticle.Family
+@TriangleArticle.Scale.restricted_iff : ∀ {k : ℕ} (M : ℕ),
+  0 < k → (Iut.ClassicalABC ↔ TriangleArticle.Scale.Condition (TriangleArticle.Prescribed.Restricted M k))
+@TriangleArticle.Scale.logarithmic_endpoint : ∀ {k : ℕ} (M : ℕ),
+  0 < k →
+    ∀ (α B : ℝ),
+      0 ≤ α →
+        0 < B →
+          ∀ (N : ℕ),
+            ∃ x y z,
+              TriangleArticle.Prescribed.Restricted M k x y z ∧
+                N < x ∧ B * Real.log ↑x ^ α * TriangleArticle.Scale.weight x y z < ↑x ^ 10
+
+
+Powers of the Eisenstein norm
+=============================
+
+def EisensteinPower.Lower : ℕ → ℝ → ℝ → Prop :=
+fun n ε A =>
+  ∀ (x y k : ℕ),
+    0 < x →
+      0 < y →
+        x.Coprime y →
+          TriangleForward.Q x y = k ^ n →
+            A * ↑(x + y) ^ (3 - 2 / ↑n - ε) ≤ ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y))
+def EisensteinPower.Estimate : ℕ → Prop :=
+fun n => ∀ (ε : ℝ), 0 < ε → ∃ A, 0 < A ∧ EisensteinPower.Lower n ε A
+def EisensteinPower.UniformEstimate : Prop :=
+∀ (ε : ℝ), 0 < ε → ∃ A, 0 < A ∧ ∀ (n : ℕ), 0 < n → EisensteinPower.Lower n ε A
+EisensteinPower.norm_power : ∀ (a : EisensteinPower.Pair) (n : ℕ),
+  EisensteinPower.q (EisensteinPower.coord a n) = EisensteinPower.q a ^ n
+EisensteinPower.discriminant : ∀ (a : EisensteinPower.Pair),
+  EisensteinPower.j a ^ 2 + 27 * EisensteinPower.g a ^ 2 = 4 * EisensteinPower.q a ^ 3
+EisensteinPower.recurrence : ∀ (a : EisensteinPower.Pair) (n : ℕ),
+  EisensteinPower.g (EisensteinPower.coord a (n + 2)) =
+    EisensteinPower.j a * EisensteinPower.g (EisensteinPower.coord a (n + 1)) -
+      EisensteinPower.q a ^ 3 * EisensteinPower.g (EisensteinPower.coord a n)
+EisensteinPower.product_power : ∀ (a : EisensteinPower.Pair) (n : ℕ),
+  EisensteinPower.g (EisensteinPower.coord a n) = EisensteinPower.g a * EisensteinPower.lucas a n
+EisensteinPower.lucas_mod : ∀ (a : EisensteinPower.Pair) (n : ℕ),
+  EisensteinPower.lucas a (n + 1) ≡ EisensteinPower.j a ^ n [ZMOD EisensteinPower.q a]
+@EisensteinPower.coprime_power : ∀ {a : EisensteinPower.Pair} {k n : ℕ},
+  EisensteinPower.q a = ↑k →
+    k.Coprime 3 →
+      k.Coprime (EisensteinPower.g a).natAbs → 0 < n → k.Coprime (EisensteinPower.g (EisensteinPower.coord a n)).natAbs
+@EisensteinPower.nonzero : ∀ {a : EisensteinPower.Pair} {k n : ℕ},
+  EisensteinPower.q a = ↑k →
+    1 < k →
+      k.Coprime 3 → k.Coprime (EisensteinPower.g a).natAbs → 0 < n → EisensteinPower.g (EisensteinPower.coord a n) ≠ 0
+@EisensteinPower.lucas_bound : ∀ {a : EisensteinPower.Pair} {k n : ℕ} {B : ℝ},
+  EisensteinPower.q a = ↑k →
+    EisensteinPower.g a ≠ 0 → 0 ≤ B → B ^ 2 = ↑k ^ 3 → 0 < n → ↑(EisensteinPower.lucas a n).natAbs * B ≤ ↑n * B ^ n
+@EisensteinPower.positive_power : ∀ {a : EisensteinPower.Pair} {k n : ℕ},
+  EisensteinPower.q a = ↑k →
+    1 < k →
+      k.Coprime 3 →
+        k.Coprime (EisensteinPower.g a).natAbs →
+          0 < n →
+            ∃ u v,
+              0 < u ∧
+                0 < v ∧
+                  u.Coprime v ∧
+                    TriangleForward.Q u v = k ^ n ∧
+                      TriangleForward.G u v = (EisensteinPower.g a).natAbs * (EisensteinPower.lucas a n).natAbs
+@EisensteinPower.primitive_sum : ∀ {a b k n : ℕ},
+  2 ≤ n →
+    0 < a →
+      a ≤ b →
+        a.Coprime b →
+          TriangleForward.Q a b = k ^ n →
+            ∃ g j,
+              TriangleForward.G a b = 2 * g ∧
+                TriangleForward.Z a b = 2 * j ∧
+                  0 < g ∧ 0 < j ∧ 27 * g ^ 2 + j ^ 2 = (k ^ n) ^ 3 ∧ (27 * g ^ 2).Coprime (j ^ 2)
+@EisensteinPower.forward : ∀ {a b k n : ℕ},
+  2 ≤ n →
+    0 < a →
+      0 < b →
+        a.Coprime b →
+          TriangleForward.Q a b = k ^ n →
+            ∃ r s,
+              0 < r ∧
+                0 < s ∧
+                  r.Coprime s ∧
+                    r + s = (k ^ n) ^ 3 ∧
+                      (a + b) ^ 3 * UniqueFactorizationMonoid.radical (r * s * (k ^ n) ^ 3) ≤
+                          4 * (k ^ n) ^ 3 * k * UniqueFactorizationMonoid.radical (TriangleForward.G a b) ∧
+                        (k ^ n) ^ 3 ≤ (a + b) ^ 6
+EisensteinPower.basic : ∀ (x y : ℕ), 3 * (x + y) ^ 2 ≤ 4 * TriangleForward.Q x y ∧ TriangleForward.Q x y ≤ (x + y) ^ 2
+@EisensteinPower.seed : ∀ {a b c : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          ∃ u v,
+            0 < u ∧
+              0 < v ∧
+                u.Coprime v ∧
+                  3 ∣ TriangleForward.G u v ∧
+                    u + v = c ^ 2 ∧
+                      UniqueFactorizationMonoid.radical (TriangleForward.G u v) ≤
+                          (a + c) * UniqueFactorizationMonoid.radical (a * b * c) ∧
+                        TriangleForward.G u v = a ^ 2 * b * (a + c) * c ^ 2
+@EisensteinPower.simultaneous : ∀ {a b c : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          ∃ k,
+            1 < k ∧
+              3 * c ^ 4 ≤ 4 * k ∧
+                k ≤ c ^ 4 ∧
+                  ∀ (n : ℕ),
+                    0 < n →
+                      ∃ x y,
+                        0 < x ∧
+                          0 < y ∧
+                            x.Coprime y ∧
+                              TriangleForward.Q x y = k ^ n ∧
+                                c * k * UniqueFactorizationMonoid.radical (TriangleForward.G x y) ≤
+                                    2 * n * (x + y) ^ 3 * UniqueFactorizationMonoid.radical (a * b * c) ∧
+                                  c ^ n ≤ x + y ∧ x + y ≤ 2 * c ^ (2 * n)
+@EisensteinPower.reverse : ∀ {a b c n : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          0 < n →
+            ∃ x y k,
+              0 < x ∧
+                0 < y ∧
+                  x.Coprime y ∧
+                    TriangleForward.Q x y = k ^ n ∧
+                      c * k * UniqueFactorizationMonoid.radical (TriangleForward.G x y) ≤
+                          2 * n * (x + y) ^ 3 * UniqueFactorizationMonoid.radical (a * b * c) ∧
+                        x + y ≤ 2 * c ^ (2 * n)
+EisensteinPower.abc_iff_loss : Iut.ClassicalABC ↔ EisensteinPower.Loss
+@EisensteinPower.root_range : ∀ {x y k n : ℕ},
+  0 < n → TriangleForward.Q x y = k ^ n → ↑k ≤ ↑(x + y) ^ (2 / ↑n) ∧ ↑(x + y) ^ (2 / ↑n) ≤ 2 * ↑k
+EisensteinPower.uniform_of_abc : Iut.ClassicalABC → EisensteinPower.UniformEstimate
+@EisensteinPower.abc_of_estimate : ∀ {n : ℕ}, 0 < n → EisensteinPower.Estimate n → Iut.ClassicalABC
+@EisensteinPower.classicalABC_iff : ∀ {n : ℕ}, 0 < n → (Iut.ClassicalABC ↔ EisensteinPower.Estimate n)
+EisensteinPower.classicalABC_iff_uniform : Iut.ClassicalABC ↔ EisensteinPower.UniformEstimate
+@EisensteinPower.balanced_transfer : ∀ {a b c : ℕ},
+  0 < a →
+    a ≤ b →
+      a.Coprime b →
+        a + b = c →
+          ∃ k,
+            c ^ 2 ≤ k ∧
+              3 * c ^ 4 ≤ 4 * k ∧
+                k ≤ c ^ 4 ∧
+                  ∀ (n : ℕ),
+                    0 < n →
+                      ∃ x y,
+                        0 < x ∧
+                          0 < y ∧
+                            x.Coprime y ∧
+                              TriangleForward.Q x y = k ^ n ∧
+                                a * k * UniqueFactorizationMonoid.radical (TriangleForward.G x y) ≤
+                                  (x + y) ^ 3 * UniqueFactorizationMonoid.radical (a * b * c)
+EisensteinPower.simultaneous_log_failure : ∀ (α B : ℝ),
+  0 ≤ α →
+    0 < B →
+      ∀ (N : ℕ),
+        ∃ k,
+          N < k ∧
+            ∀ (n : ℕ),
+              0 < n →
+                ∃ x y,
+                  0 < x ∧
+                    0 < y ∧
+                      x.Coprime y ∧
+                        TriangleForward.Q x y = k ^ n ∧
+                          B * Real.log ↑k ^ α * ↑(k * UniqueFactorizationMonoid.radical (TriangleForward.G x y)) <
+                            ↑(x + y) ^ 3
+EisensteinPower.simultaneous_endpoint : ∀ (α B : ℝ),
+  0 ≤ α →
+    0 < B →
+      ∀ (N : ℕ),
+        ∃ k,
+          N < k ∧
+            ∀ (n : ℕ),
+              0 < n →
+                ∃ x y,
+                  0 < x ∧
+                    0 < y ∧
+                      x.Coprime y ∧
+                        TriangleForward.Q x y = k ^ n ∧
+                          B * Real.log ↑k ^ α * ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y)) <
+                            ↑(x + y) ^ (3 - 2 / ↑n)
+@EisensteinPower.fixed_endpoint : ∀ {n : ℕ},
+  0 < n →
+    ∀ (α B : ℝ),
+      0 ≤ α →
+        0 < B →
+          ∀ (N : ℕ),
+            ∃ x y k,
+              0 < x ∧
+                0 < y ∧
+                  x.Coprime y ∧
+                    TriangleForward.Q x y = k ^ n ∧
+                      N < x + y ∧
+                        B * Real.log ↑(x + y) ^ α * ↑(UniqueFactorizationMonoid.radical (TriangleForward.G x y)) <
+                          ↑(x + y) ^ (3 - 2 / ↑n)
+
+
+The sharp inequality
+====================
+
+def SharpTriangle.d : ℕ → ℕ → ℕ :=
+fun m n => (Triangle.S (m + n) n).gcd (Triangle.T (m + n) n)
+def SharpTriangle.x : ℕ → ℕ → ℕ :=
+fun m n => Triangle.S (m + n) n / SharpTriangle.d m n
+def SharpTriangle.y : ℕ → ℕ → ℕ :=
+fun m n => Triangle.T (m + n) n / SharpTriangle.d m n
+def SharpTriangle.W : ℕ → ℕ → ℕ :=
+fun m n => SharpTriangle.x m n + SharpTriangle.y m n
+def SharpTriangle.M : ℕ → ℕ → ℕ :=
+fun m n => SharpTriangle.x m n * SharpTriangle.y m n * SharpTriangle.W m n
+def SharpTriangle.P : ℕ → ℕ → ℕ :=
+fun m n => ∏ i, UniqueFactorizationMonoid.radical (Carrier.L m n i)
+def SharpTriangle.Allowed : ℕ → ℕ → Prop :=
+fun m n => ∃ t j, Carrier.L m n t = min m n ∧ ∀ (i : Fin 6), i ≠ t → i ≠ j → Squarefree (Carrier.L m n i)
+def SharpTriangle.Five : ℕ → ℕ → Prop :=
+fun m n => ∃ j, ∀ (i : Fin 6), i ≠ j → Squarefree (Carrier.L m n i)
+def SharpTriangle.Miss : ℕ → ℕ → Prop :=
+fun m n => UniqueFactorizationMonoid.radical (SharpTriangle.M m n) < SharpTriangle.W m n ^ 2
+def SharpTriangle.Candidates : ℕ → ℕ → Prop :=
+fun m n => m = 2 ∧ n = 1 ∨ m = 1 ∧ ∃ k, 3 * n + 1 = 2 ^ k ∨ 3 * n + 2 = 2 ^ k
+def SharpTriangle.Listed : ℕ → ℕ → Prop :=
+fun m n => m = 2 ∧ n = 1 ∨ m = 1 ∧ (n = 1 ∨ n = 2 ∨ n = 5 ∨ n = 10 ∨ n = 21 ∨ n = 42)
+def SharpTriangle.excess : ℕ → ℕ → ℕ :=
+fun m n => ∏ i, Carrier.L m n i / UniqueFactorizationMonoid.radical (Carrier.L m n i)
+@SharpTriangle.exact_product : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.P m n = 2 * SharpTriangle.d m n ^ 2 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@SharpTriangle.sharp : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.Allowed m n →
+          15 * SharpTriangle.W m n ^ 2 ≤ 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@SharpTriangle.equality_iff : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.Allowed m n →
+          (15 * SharpTriangle.W m n ^ 2 = 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n) ↔ m = 1 ∧ n = 1)
+SharpTriangle.attained : (∀ (i : Fin 6), i ≠ 5 → Squarefree (Carrier.L 1 1 i)) ∧
+  SharpTriangle.x 1 1 = 5 ∧
+    SharpTriangle.y 1 1 = 3 ∧
+      15 * SharpTriangle.W 1 1 ^ 2 = 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M 1 1)
+SharpTriangle.next_attained : (∀ (i : Fin 6), i ≠ 4 → Squarefree (Carrier.L 1 2 i)) ∧
+  SharpTriangle.x 1 2 = 16 ∧
+    SharpTriangle.y 1 2 = 5 ∧
+      10 * SharpTriangle.W 1 2 ^ 2 = 21 * UniqueFactorizationMonoid.radical (SharpTriangle.M 1 2)
+@SharpTriangle.five_squarefree : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        ∀ (j : Fin 6),
+          (∀ (i : Fin 6), i ≠ j → Squarefree (Carrier.L m n i)) →
+            15 * SharpTriangle.W m n ^ 2 ≤ 32 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@SharpTriangle.interior : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.Allowed m n →
+          2 ≤ min m n → 3 * SharpTriangle.W m n ^ 2 ≤ 4 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@SharpTriangle.outside_first : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.Allowed m n →
+          2 < m + n → 10 * SharpTriangle.W m n ^ 2 ≤ 21 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@SharpTriangle.one_four : ∀ {m n : ℕ}, m.Coprime n → (Carrier.hits 4 m n).card = 1
+@SharpTriangle.unique_power : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.Allowed m n →
+          SharpTriangle.Miss m n → ∃ j, 4 ∣ Carrier.L m n j ∧ UniqueFactorizationMonoid.radical (Carrier.L m n j) = 2
+@SharpTriangle.of_candidates : ∀ {m n : ℕ},
+  0 < m → 0 < n → m.Coprime n → SharpTriangle.Candidates m n → SharpTriangle.Miss m n
+@SharpTriangle.classification : ∀ {m n : ℕ},
+  0 < m → 0 < n → m.Coprime n → SharpTriangle.Allowed m n → (SharpTriangle.Miss m n ↔ SharpTriangle.Candidates m n)
+@SharpTriangle.census : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        (SharpTriangle.Allowed m n ∧ SharpTriangle.W m n ≤ 1398100 ∧ SharpTriangle.Miss m n ↔ SharpTriangle.Listed m n)
+@SharpTriangle.census_five : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        (SharpTriangle.Five m n ∧ SharpTriangle.W m n ≤ 1398100 ∧ SharpTriangle.Miss m n ↔ SharpTriangle.Listed m n)
 SharpTriangle.product_excess : ∀ (m n : ℕ), SharpTriangle.P m n * SharpTriangle.excess m n = Carrier.full m n
 @SharpTriangle.excess_eq : ∀ {m n : ℕ},
   0 < m →
@@ -561,6 +698,237 @@ SharpTriangle.product_excess : ∀ (m n : ℕ), SharpTriangle.P m n * SharpTrian
         SharpTriangle.Allowed m n →
           (10 * SharpTriangle.W m n ^ 2 = 21 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n) ↔ m = 1 ∧ n = 2)
 SharpTriangle.first_beyond : SharpTriangle.Five 1 682 ∧ SharpTriangle.W 1 682 = 1398101 ∧ SharpTriangle.Miss 1 682
+
+
+Counting exceptions and spacing on conics
+=========================================
+
+def TriangleCount.Small : ℝ → ℕ → ℕ → Prop :=
+fun t a b => ↑(UniqueFactorizationMonoid.radical (a * b * (a + b))) < ↑(a + b) ^ t
+def TriangleCount.exceptions : ℝ → ℕ → Finset (ℕ × ℕ) :=
+fun t X =>
+  {z ∈ Finset.range (X + 1) ×ˢ Finset.range (X + 1) |
+    0 < z.1 ∧
+      z.1 ≤ z.2 ∧ z.1.Coprime z.2 ∧ z.1 + z.2 ≤ X ∧ TriangleCount.Small t z.1 z.2 ∧ ∃ k, Triangle.Q z.1 z.2 = k ^ 2}
+def TriangleCount.sums : ℝ → ℕ → Finset (ℕ × ℕ) :=
+fun t H =>
+  {z ∈ Finset.range (H + 1) ×ˢ Finset.range (H + 1) |
+    0 < z.1 ∧ z.1 < z.2 ∧ z.1.Coprime z.2 ∧ z.1 + z.2 ≤ H ∧ TriangleCount.Small t z.1 z.2}
+def TriangleCount.cutoff : ℝ → ℝ → ℕ :=
+fun t u => ⌈2 ^ (u - t)⁻¹⌉₊
+def TriangleCount.recover : ℕ × ℕ → ℕ × ℕ :=
+fun z =>
+  have v := (Triangle.Q z.1 z.2).sqrt + z.2;
+  have g := z.1.gcd v;
+  (z.1 / g, v / g)
+def TriangleCount.shell : ℕ → ℕ :=
+fun i => 2 ^ (i + 2) / 3
+structure TriangleCount.Valid (H : ℕ) (z : TriangleCount.Pair) : Prop
+number of parameters: 2
+fields:
+  TriangleCount.Valid.pos : 0 < TriangleCount.A z
+  TriangleCount.Valid.le : TriangleCount.A z ≤ TriangleCount.B z
+  TriangleCount.Valid.cop : (TriangleCount.A z).Coprime (TriangleCount.B z)
+  TriangleCount.Valid.bound : TriangleCount.C z ≤ H
+constructor:
+  TriangleCount.Valid.mk {H : ℕ} {z : TriangleCount.Pair} (pos : 0 < TriangleCount.A z)
+    (le : TriangleCount.A z ≤ TriangleCount.B z) (cop : (TriangleCount.A z).Coprime (TriangleCount.B z))
+    (bound : TriangleCount.C z ≤ H) : TriangleCount.Valid H z
+def TriangleCount.key : (ℕ → ℕ) → TriangleCount.Pair → ℕ × ℕ × ℕ :=
+fun g z => (g (TriangleCount.A z), g (TriangleCount.B z), g (TriangleCount.C z))
+def TriangleCount.triple : (ℕ → ℕ) → TriangleCount.Pair → ℕ :=
+fun g z => g (TriangleCount.A z) * g (TriangleCount.B z) * g (TriangleCount.C z)
+def TriangleCount.mixed : ℕ → ℕ → ℕ :=
+fun a b => FreshFactor.sf a * TriangleKernel.root a * TriangleKernel.root b
+def TriangleCount.defect : TriangleCount.Pair → TriangleCount.Pair → ℕ :=
+fun u v =>
+  TriangleCount.mixed (TriangleCount.C u) (TriangleCount.C v) -
+    (TriangleCount.mixed (TriangleCount.A u) (TriangleCount.A v) +
+      TriangleCount.mixed (TriangleCount.B u) (TriangleCount.B v))
+def TriangleCount.label : TriangleCount.Pair → TriangleCount.Pair → ℕ :=
+fun u w => (TriangleCount.triple FreshFactor.sf u).gcd (TriangleCount.defect u w)
+def TriangleCount.chordX : TriangleCount.Pair → ℝ :=
+fun u => √(↑(TriangleCount.A u) / ↑(TriangleCount.C u))
+def TriangleCount.chordY : TriangleCount.Pair → ℝ :=
+fun u => √(↑(TriangleCount.B u) / ↑(TriangleCount.C u))
+def TriangleCount.chord : TriangleCount.Pair → ℝ :=
+fun u => 1 + TriangleCount.chordX u - TriangleCount.chordY u
+@TriangleCount.parametrize : ∀ {A B k : ℕ},
+  0 < A →
+    0 < B →
+      A.Coprime B →
+        Triangle.Q A B = k ^ 2 → ∃ m n, 0 < m ∧ 0 < n ∧ m.Coprime n ∧ SharpTriangle.x m n = A ∧ SharpTriangle.y m n = B
+@TriangleCount.dual : ∀ {m n : ℕ}, 0 < m → 0 < n → m.Coprime n → ∃ p q, TriangleCount.Dual m n p q
+@TriangleCount.Dual.swap : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q → SharpTriangle.x p q = SharpTriangle.y m n ∧ SharpTriangle.y p q = SharpTriangle.x m n
+@TriangleCount.Dual.height : ∀ {m n p q : ℕ}, TriangleCount.Dual m n p q → SharpTriangle.W p q = SharpTriangle.W m n
+@TriangleCount.short : ∀ {m n : ℕ}, m.Coprime n → TriangleCount.c m n ^ 2 ≤ 4 * SharpTriangle.W m n
+@TriangleCount.Dual.perimeter : ∀ {m n p q k : ℕ},
+  TriangleCount.Dual m n p q →
+    Triangle.Q (SharpTriangle.x m n) (SharpTriangle.y m n) = k ^ 2 →
+      TriangleCount.c m n * TriangleCount.c p q = SharpTriangle.W m n + k
+@TriangleCount.Dual.sums_lower : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q → 13 * SharpTriangle.W m n ≤ 7 * (TriangleCount.c m n * TriangleCount.c p q)
+@TriangleCount.Dual.sums : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q → 3 * SharpTriangle.W m n ≤ 2 * (TriangleCount.c m n * TriangleCount.c p q)
+@TriangleCount.Dual.scale : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q → 2 * SharpTriangle.W m n ^ 2 ≤ TriangleCount.c m n ^ 2 * TriangleCount.c p q ^ 2
+@TriangleCount.split_sum : ∀ {m n : ℕ},
+  m.Coprime n →
+    UniqueFactorizationMonoid.radical (TriangleCount.G m n) =
+      UniqueFactorizationMonoid.radical n * UniqueFactorizationMonoid.radical (m + n) *
+        UniqueFactorizationMonoid.radical (m + 2 * n)
+@TriangleCount.Dual.radicals : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q →
+    0 < m →
+      0 < n →
+        m.Coprime n →
+          UniqueFactorizationMonoid.radical (TriangleCount.G m n) *
+              UniqueFactorizationMonoid.radical (TriangleCount.G p q) =
+            2 * UniqueFactorizationMonoid.radical (SharpTriangle.M m n)
+@TriangleCount.Dual.select : ∀ {m n p q : ℕ},
+  TriangleCount.Dual m n p q →
+    0 < m →
+      0 < n →
+        m.Coprime n →
+          ∀ {t : ℝ},
+            9 / 8 ≤ t →
+              TriangleCount.Small t (SharpTriangle.x m n) (SharpTriangle.y m n) →
+                TriangleCount.Small t n (m + n) ∨ TriangleCount.Small t q (p + q)
+@TriangleCount.subset : ∀ {t : ℝ},
+  9 / 8 ≤ t →
+    ∀ (X : ℕ), TriangleCount.exceptions t X ⊆ Finset.image TriangleCount.output (TriangleCount.sums t (4 * X).sqrt)
+@TriangleCount.count : ∀ {t : ℝ},
+  9 / 8 ≤ t → ∀ (X : ℕ), (TriangleCount.exceptions t X).card ≤ (TriangleCount.sums t (4 * X).sqrt).card
+@TriangleCount.byKey : ∀ {α β : Type} [DecidableEq β] {s : Finset α} {t : Finset β} (f : α → β) (B : β → ℕ),
+  (∀ a ∈ s, f a ∈ t) → (∀ j ∈ t, ∀ u ⊆ s, (∀ a ∈ u, f a = j) → u.card ≤ B j) → s.card ≤ ∑ j ∈ t, B j
+@TriangleCount.uniform_key : ∀ {α β : Type} [DecidableEq β] {s : Finset α} {t : Finset β} (f : α → β) (N : ℕ),
+  (∀ a ∈ s, f a ∈ t) → (∀ j ∈ t, ∀ u ⊆ s, (∀ a ∈ u, f a = j) → u.card ≤ N) → s.card ≤ t.card * N
+@TriangleCount.tau_power : ∀ {n : ℕ} (k : ℕ), 0 < n → n.divisors.card ^ k ≤ TriangleCount.divisorConstant k * n
+@TriangleCount.tau_bound : ∀ {k L n : ℕ},
+  0 < k → 0 < n → n ≤ L ^ k → n.divisors.card ≤ TriangleCount.divisorConstant k * L
+@TriangleCount.divisor_sum : ∀ {k L H : ℕ},
+  0 < k → H ≤ L ^ k → ∑ i ∈ Finset.Icc 1 H, H / i ≤ H * (TriangleCount.divisorConstant k * L)
+@TriangleCount.supported_divisor : ∀ {k L n r : ℕ},
+  0 < k → 0 < n → n ≤ L ^ k → UniqueFactorizationMonoid.radical n ∣ r → ∃ z ∈ Finset.Icc 1 L, n ∣ (r * z) ^ k
+@TriangleCount.card_supported : ∀ {k L r : ℕ},
+  0 < k → 0 < r → r ≤ L ^ k → (TriangleCount.supported k L r).card ≤ TriangleCount.divisorConstant ((k + 1) * k) * L ^ 2
+@TriangleCount.pack : ∀ {α : Type} {s : Finset α} {H : ℕ} (N D : α → ℕ) {R K : ℕ},
+  0 < R →
+    R ≤ H →
+      0 < K →
+        (∀ a ∈ s, 0 < D a ∧ N a ≤ D a) →
+          (∀ a ∈ s, ∀ b ∈ s, a ≠ b → TriangleCount.Gap N D R (K * H) a b ∨ TriangleCount.Gap N D R (K * H) b a) →
+            s.card ≤ 2 * K * (H / R)
+@TriangleCount.Valid.distinct : ∀ {H : ℕ} {u v : TriangleCount.Pair},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v → u ≠ v → TriangleCount.A u * TriangleCount.C v ≠ TriangleCount.A v * TriangleCount.C u
+@TriangleCount.support_bound : ∀ {m n : ℕ}, Squarefree m → 0 < n → (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ∣ n) → m ∣ n
+@TriangleCount.active_dvd : ∀ {n : ℕ}, 0 < n → TriangleCount.active n ∣ n
+@TriangleCount.rho_root : ∀ {n : ℕ}, 0 < n → TriangleCount.rho n ∣ TriangleKernel.root n
+@TriangleCount.Valid.excess_eq : ∀ {H : ℕ} {u : TriangleCount.Pair},
+  TriangleCount.Valid H u →
+    UniqueFactorizationMonoid.radical (TriangleCount.product u) * TriangleCount.triple TriangleCount.excess u =
+      TriangleCount.product u
+@TriangleCount.Valid.dichotomy : ∀ {H : ℕ} {u : TriangleCount.Pair},
+  TriangleCount.Valid H u → TriangleCount.triple TriangleCount.rho u ≤ H ∨ TriangleCount.triple FreshFactor.sf u ≤ H
+@TriangleCount.det_dvd : ∀ {H : ℕ} {u v : TriangleCount.Pair},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.key TriangleCount.excess u = TriangleCount.key TriangleCount.excess v →
+        TriangleCount.triple TriangleCount.excess u * TriangleCount.triple TriangleCount.rho u ∣
+          TriangleCount.A v * TriangleCount.C u - TriangleCount.A u * TriangleCount.C v
+@TriangleCount.lattice_gap : ∀ {H K : ℕ} {u v : TriangleCount.Pair},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.Thin K u →
+        TriangleCount.Thin K v →
+          TriangleCount.key TriangleCount.excess u = TriangleCount.key TriangleCount.excess v →
+            TriangleCount.A u * TriangleCount.C v < TriangleCount.A v * TriangleCount.C u →
+              TriangleCount.Gap (TriangleCount.numerator H)
+                (TriangleCount.denominator H (K * TriangleCount.triple TriangleCount.excess u))
+                (TriangleCount.triple TriangleCount.rho u) (4 * K * H) u v
+@TriangleCount.lattice_fiber : ∀ {H K R : ℕ} {s : Finset TriangleCount.Pair},
+  0 < K →
+    0 < R →
+      R ≤ H →
+        (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.Thin K u ∧ TriangleCount.triple TriangleCount.rho u = R) →
+          ∀ {t : ℕ × ℕ × ℕ}, (∀ u ∈ s, TriangleCount.key TriangleCount.excess u = t) → s.card ≤ 2 * (4 * K) * (H / R)
+@TriangleCount.lattice_count : ∀ {H K k L : ℕ} {s : Finset TriangleCount.Pair},
+  0 < k →
+    H ≤ L ^ k →
+      0 < K →
+        (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.Thin K u ∧ TriangleCount.triple TriangleCount.rho u ≤ H) →
+          s.card ≤
+            (TriangleCount.divisorConstant ((k + 1) * k) * L ^ 2) ^ 3 * (2 * (4 * K)) *
+              (H * (TriangleCount.divisorConstant k * L))
+@TriangleCount.mixed_sq : ∀ {a b : ℕ}, FreshFactor.sf a = FreshFactor.sf b → TriangleCount.mixed a b ^ 2 = a * b
+@TriangleCount.delta_pos : ∀ {u v : TriangleCount.Pair},
+  TriangleCount.key FreshFactor.sf u = TriangleCount.key FreshFactor.sf v →
+    TriangleCount.A u * TriangleCount.C v < TriangleCount.A v * TriangleCount.C u → 0 < TriangleCount.defect u v
+@TriangleCount.conic_gap : ∀ {u v : TriangleCount.Pair} {H R : ℕ},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.key FreshFactor.sf u = TriangleCount.key FreshFactor.sf v →
+        TriangleCount.A u * TriangleCount.C v < TriangleCount.A v * TriangleCount.C u →
+          R ∣ TriangleCount.defect u v → TriangleCount.Gap TriangleCount.A TriangleCount.C R (1 * H) u v
+@TriangleCount.mixed_le : ∀ {u v : TriangleCount.Pair} {H : ℕ},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.key FreshFactor.sf u = TriangleCount.key FreshFactor.sf v →
+        TriangleCount.mixed (TriangleCount.A u) (TriangleCount.A v) +
+            TriangleCount.mixed (TriangleCount.B u) (TriangleCount.B v) ≤
+          TriangleCount.mixed (TriangleCount.C u) (TriangleCount.C v)
+@TriangleCount.local_defect : ∀ {u v w : TriangleCount.Pair} {H p : ℕ},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.Valid H w →
+        TriangleCount.key FreshFactor.sf u = TriangleCount.key FreshFactor.sf w →
+          TriangleCount.key FreshFactor.sf v = TriangleCount.key FreshFactor.sf w →
+            TriangleCount.label u w = TriangleCount.label v w →
+              Nat.Prime p → p ∣ TriangleCount.triple FreshFactor.sf u → p ∣ TriangleCount.defect u v
+@TriangleCount.matching_gap : ∀ {u v w : TriangleCount.Pair} {H : ℕ},
+  TriangleCount.Valid H u →
+    TriangleCount.Valid H v →
+      TriangleCount.Valid H w →
+        TriangleCount.key FreshFactor.sf u = TriangleCount.key FreshFactor.sf w →
+          TriangleCount.key FreshFactor.sf v = TriangleCount.key FreshFactor.sf w →
+            TriangleCount.label u w = TriangleCount.label v w →
+              TriangleCount.A u * TriangleCount.C v < TriangleCount.A v * TriangleCount.C u →
+                TriangleCount.Gap TriangleCount.A TriangleCount.C (TriangleCount.triple FreshFactor.sf u) (1 * H) u v
+@TriangleCount.conic_fiber : ∀ {s : Finset TriangleCount.Pair} {H D : ℕ},
+  0 < D →
+    D ≤ H →
+      (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.triple FreshFactor.sf u = D) →
+        ∀ {t : ℕ × ℕ × ℕ}, (∀ u ∈ s, TriangleCount.key FreshFactor.sf u = t) → s.card ≤ D.divisors.card * (2 * (H / D))
+@TriangleCount.conic_per_kernel : ∀ {s : Finset TriangleCount.Pair} {H D : ℕ},
+  0 < D →
+    D ≤ H →
+      (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.triple FreshFactor.sf u = D) →
+        s.card ≤ D.divisors.card ^ 4 * (2 * (H / D))
+@TriangleCount.conic_count : ∀ {s : Finset TriangleCount.Pair} {H L k : ℕ},
+  0 < k →
+    H ≤ L ^ k →
+      (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.triple FreshFactor.sf u ≤ H) →
+        s.card ≤ (TriangleCount.divisorConstant k * L) ^ 4 * 2 * (H * (TriangleCount.divisorConstant k * L))
+@TriangleCount.finite_estimate : ∀ {H K L k : ℕ} {s : Finset TriangleCount.Pair},
+  0 < k →
+    0 < K →
+      0 < L →
+        H ≤ L ^ k →
+          (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.Thin K u) → s.card ≤ TriangleCount.factor k * K * H * L ^ 7
+@TriangleCount.small_thin : ∀ {H K : ℕ} {u : TriangleCount.Pair} {t : ℝ},
+  TriangleCount.Valid H u →
+    2 ≤ t →
+      TriangleCount.Small t (TriangleCount.A u) (TriangleCount.B u) → 2 * ↑H ^ (t - 2) ≤ ↑K → TriangleCount.Thin K u
+@TriangleCount.sum_estimate : ∀ {t ε : ℝ},
+  2 ≤ t → 0 < ε → ∃ D, 0 < D ∧ ∀ (H : ℕ), 0 < H → ↑(TriangleCount.sums t H).card ≤ D * ↑H ^ (t - 1 + ε)
+@TriangleCount.triangle_estimate : ∀ {t ε : ℝ},
+  2 ≤ t → 0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions t X).card ≤ D * ↑X ^ ((t - 1) / 2 + ε)
+@TriangleCount.endpoint_count : ∀ {ε : ℝ},
+  0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions 2 X).card ≤ D * ↑X ^ (1 / 2 + ε)
+@TriangleCount.delta_count : ∀ {ε δ : ℝ},
+  δ ≤ 1 → 0 < ε → ∃ D, 0 < D ∧ ∀ (X : ℕ), 0 < X → ↑(TriangleCount.exceptions (3 - δ) X).card ≤ D * ↑X ^ (1 - δ / 2 + ε)
 @TriangleCount.Dual.select_large : ∀ {m n p q : ℕ} {t u : ℝ},
   TriangleCount.Dual m n p q →
     0 < m →
@@ -584,35 +952,16 @@ SharpTriangle.first_beyond : SharpTriangle.Five 1 682 ∧ SharpTriangle.W 1 682 
       ∀ (X : ℕ),
         (TriangleCount.exceptions t X).card ≤
           (TriangleCount.sums u (4 * X).sqrt).card + (TriangleCount.exceptions t (TriangleCount.cutoff t u)).card
-@TriangleArticle.Recurrence.triple_chord : ∀ {K : Type u_1} [inst : CommRing K] (a b u s : K),
-  4 * (u * (u - a) * (u + b)) * s = (u ^ 2 + a * b) ^ 2 →
-    have g := u * (u - a) * (u + b);
-    have d := s - u;
-    have l := 4 * g + (3 * u ^ 2 + 2 * (b - a) * u - a * b) * d;
-    have p := u * s + a * b;
-    have r := u * s - a * (u + s + b);
-    have t := u * s + b * (u + s - a);
-    u * (l ^ 2 - 4 * g * d ^ 2 * (b - a + s + u)) = 4 * g * p ^ 2 ∧
-      l * (u ^ 2 * d ^ 2 - p ^ 2) + 2 * g * u * d ^ 3 = 2 * u * p * r * t
-TriangleArticle.Recurrence.triple_coordinates : ∀ (A B x y : ℤ),
-  have M := TriangleArticle.Recurrence.f A B x y;
-  have D := TriangleArticle.Recurrence.d A B x y;
-  have H := 4 * x ^ 2 * y ^ 2 * (x ^ 2 - y ^ 2);
-  have a := A * M;
-  have b := B * M;
-  have w := a * x ^ 2;
-  have C := w * (w - a * y ^ 2) * (w + b * y ^ 2);
-  C = (A * M ^ 2 * x) ^ 2 * (x ^ 2 - y ^ 2) ∧
-    H * (w ^ 2 + a * b * y ^ 4) ^ 2 = 4 * y ^ 2 * C * D ^ 2 ∧
-      D ^ 2 * y ^ 2 - w * H = y ^ 2 * TriangleArticle.Recurrence.q A B x y ∧
-        w * D ^ 2 + a * b * y ^ 2 * H = w * TriangleArticle.Recurrence.p A B x y ∧
-          w * D ^ 2 - a * (w * H + D ^ 2 * y ^ 2 + b * y ^ 2 * H) =
-              (w - a * y ^ 2) * TriangleArticle.Recurrence.r A B x y ∧
-            w * D ^ 2 + b * (w * H + D ^ 2 * y ^ 2 - a * y ^ 2 * H) =
-              (w + b * y ^ 2) * TriangleArticle.Recurrence.t A B x y
 @TriangleCount.Dual.upper : ∀ {m n p q : ℕ},
   TriangleCount.Dual m n p q → 0 < m → 0 < n → TriangleCount.c m n * TriangleCount.c p q < 2 * SharpTriangle.W m n
 @TriangleCount.sum_height : ∀ {m n : ℕ}, 0 < n → m.Coprime n → SharpTriangle.W m n < TriangleCount.c m n ^ 2
+@TriangleCount.sum_height_bounds : ∀ {m n : ℕ},
+  0 < m →
+    0 < n →
+      m.Coprime n →
+        SharpTriangle.W m n * SharpTriangle.d m n < TriangleCount.c m n ^ 2 ∧
+          3 * TriangleCount.c m n ^ 2 < 4 * (SharpTriangle.W m n * SharpTriangle.d m n) ∧
+            TriangleCount.c m n ^ 2 < 4 * SharpTriangle.W m n
 @TriangleCount.one_sum_ratio : ∀ {m n : ℕ},
   0 < m →
     0 < n →
@@ -656,52 +1005,6 @@ TriangleCount.shell_height : ∀ (i : ℕ),
 TriangleCount.shell_miss : ∀ (i : ℕ), SharpTriangle.Miss 1 (TriangleCount.shell i)
 TriangleCount.shell_growth : StrictMono fun i => SharpTriangle.W 1 (TriangleCount.shell i)
 TriangleCount.shell_count : ∀ (j : ℕ), j ≤ (TriangleCount.exceptions 2 (4 ^ (j + 1))).card
-TriangleCount.Logistic.symm : ∀ (u : ℝ), TriangleCount.Logistic.F (-u) = 1 - TriangleCount.Logistic.F u
-@TriangleCount.Logistic.mean_distance : ∀ {ι : Type u_1} (I : Finset ι) (v : ι → ℝ),
-  ∑ i ∈ I, ∑ j ∈ I, |v i - v j| ≤ 2 * ↑I.card * ∑ i ∈ I, (TriangleCount.Logistic.cost (v i) - 1)
-@TriangleCount.Logistic.many_near : ∀ {ι : Type u_1} {κ : Type u_2} {I : Finset ι} {J : Finset κ},
-  I.Nonempty →
-    J.Nonempty →
-      ∀ {δ : ℝ} (v : ι → κ → ℝ),
-        (∀ i ∈ I, ∑ k ∈ J, TriangleCount.Logistic.cost (v i k) ≤ (2 + δ) * ↑J.card) →
-          ∃ i ∈ I,
-            δ * ↑I.card ≤
-              (1 + 2 * δ) * ↑{j ∈ I | TriangleCount.Logistic.dist J (v i) (v j) ≤ (2 + 4 * δ) * ↑J.card}.card
-
-
-Spacing on conics
-=================
-
-structure TriangleCount.Valid (H : ℕ) (z : TriangleCount.Pair) : Prop
-number of parameters: 2
-fields:
-  TriangleCount.Valid.pos : 0 < TriangleCount.A z
-  TriangleCount.Valid.le : TriangleCount.A z ≤ TriangleCount.B z
-  TriangleCount.Valid.cop : (TriangleCount.A z).Coprime (TriangleCount.B z)
-  TriangleCount.Valid.bound : TriangleCount.C z ≤ H
-constructor:
-  TriangleCount.Valid.mk {H : ℕ} {z : TriangleCount.Pair} (pos : 0 < TriangleCount.A z)
-    (le : TriangleCount.A z ≤ TriangleCount.B z) (cop : (TriangleCount.A z).Coprime (TriangleCount.B z))
-    (bound : TriangleCount.C z ≤ H) : TriangleCount.Valid H z
-def TriangleCount.key : (ℕ → ℕ) → TriangleCount.Pair → ℕ × ℕ × ℕ :=
-fun g z => (g (TriangleCount.A z), g (TriangleCount.B z), g (TriangleCount.C z))
-def TriangleCount.triple : (ℕ → ℕ) → TriangleCount.Pair → ℕ :=
-fun g z => g (TriangleCount.A z) * g (TriangleCount.B z) * g (TriangleCount.C z)
-def TriangleCount.mixed : ℕ → ℕ → ℕ :=
-fun a b => FreshFactor.sf a * TriangleKernel.root a * TriangleKernel.root b
-def TriangleCount.defect : TriangleCount.Pair → TriangleCount.Pair → ℕ :=
-fun u v =>
-  TriangleCount.mixed (TriangleCount.C u) (TriangleCount.C v) -
-    (TriangleCount.mixed (TriangleCount.A u) (TriangleCount.A v) +
-      TriangleCount.mixed (TriangleCount.B u) (TriangleCount.B v))
-def TriangleCount.label : TriangleCount.Pair → TriangleCount.Pair → ℕ :=
-fun u w => (TriangleCount.triple FreshFactor.sf u).gcd (TriangleCount.defect u w)
-def TriangleCount.chordX : TriangleCount.Pair → ℝ :=
-fun u => √(↑(TriangleCount.A u) / ↑(TriangleCount.C u))
-def TriangleCount.chordY : TriangleCount.Pair → ℝ :=
-fun u => √(↑(TriangleCount.B u) / ↑(TriangleCount.C u))
-def TriangleCount.chord : TriangleCount.Pair → ℝ :=
-fun u => 1 + TriangleCount.chordX u - TriangleCount.chordY u
 @TriangleCount.chord_bounds : ∀ {u : TriangleCount.Pair} {H : ℕ},
   TriangleCount.Valid H u → TriangleCount.chord u ∈ Set.Icc 0 1
 @TriangleCount.chord_spacing : ∀ {u v w : TriangleCount.Pair} {D H : ℕ},
@@ -729,3 +1032,452 @@ fun u => 1 + TriangleCount.chordX u - TriangleCount.chordY u
     (∀ u ∈ s, TriangleCount.Valid H u ∧ TriangleCount.triple FreshFactor.sf u = D) →
       ∀ {t : ℕ × ℕ × ℕ},
         (∀ u ∈ s, TriangleCount.key FreshFactor.sf u = t) → s.card ≤ D.divisors.card * (⌊√(↑H / (2 * ↑D))⌋₊ + 1)
+
+
+The logistic weight
+===================
+
+def TriangleCount.Logistic.F : ℝ → ℝ :=
+fun u => Real.exp u / (1 + Real.exp u)
+def TriangleCount.Logistic.cost : ℝ → ℝ :=
+fun u => Real.log (1 + Real.exp u) + Real.log (1 + Real.exp (-u))
+def TriangleCount.Logistic.dist.{u_2} : {κ : Type u_2} → Finset κ → (κ → ℝ) → (κ → ℝ) → ℝ :=
+fun {κ} J u v => ∑ k ∈ J, |u k - v k|
+TriangleCount.Logistic.symm : ∀ (u : ℝ), TriangleCount.Logistic.F (-u) = 1 - TriangleCount.Logistic.F u
+@TriangleCount.Logistic.mean_distance : ∀ {ι : Type u_1} (I : Finset ι) (v : ι → ℝ),
+  ∑ i ∈ I, ∑ j ∈ I, |v i - v j| ≤ 2 * ↑I.card * ∑ i ∈ I, (TriangleCount.Logistic.cost (v i) - 1)
+@TriangleCount.Logistic.many_near : ∀ {ι : Type u_1} {κ : Type u_2} {I : Finset ι} {J : Finset κ},
+  I.Nonempty →
+    J.Nonempty →
+      ∀ {δ : ℝ} (v : ι → κ → ℝ),
+        (∀ i ∈ I, ∑ k ∈ J, TriangleCount.Logistic.cost (v i k) ≤ (2 + δ) * ↑J.card) →
+          ∃ i ∈ I,
+            δ * ↑I.card ≤
+              (1 + 2 * δ) * ↑{j ∈ I | TriangleCount.Logistic.dist J (v i) (v j) ≤ (2 + 4 * δ) * ↑J.card}.card
+@TriangleCount.Logistic.packing_weight : ∀ {ι : Type u_1} {κ : Type u_2} {I : Finset ι} (J : Finset κ) {s : ℝ},
+  0 ≤ s →
+    ∀ (v : ι → κ → ℝ),
+      (∀ i ∈ I, ∀ j ∈ I, i ≠ j → 2 * s ≤ TriangleCount.Logistic.dist J (v i) (v j)) →
+        ∑ i ∈ I, max (↑J.card + s - ∑ k ∈ J, TriangleCount.Logistic.cost (v i k)) 0 ≤ s
+
+
+Four marked factors and tripling
+================================
+
+def FourMarks.mark : ℕ → ℕ → Fin 6 → ℕ :=
+fun u v => ![u, v, u + v, u - v, 2 * u + v, u + 2 * v]
+def TriangleArticle.Recurrence.mark : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun a b x y => a * x ^ 2 + b * y ^ 2
+@FourMarks.Good.check : ∀ {A B : ℕ}, FourMarks.Good A B → FourMarks.Check A B
+@FourMarks.local_split : ∀ {A B x y z d : ℕ},
+  FourMarks.Good A B →
+    FourMarks.Ray A B x y z d →
+      x.Coprime d →
+        IsSquare (x * y * z * d) → FourMarks.Split x y z d ∨ FourMarks.Split (A * z) (A * (A + B) * d) ((A + B) * x) y
+@FourMarks.split_or_other : ∀ {A B x y z d : ℕ},
+  FourMarks.Good A B →
+    FourMarks.Ray A B x y z d →
+      IsSquare (x * y * z * d) → FourMarks.Split x y z d ∨ FourMarks.Split (A * z) (A * (A + B) * d) ((A + B) * x) y
+@FourMarks.root_le : ∀ {A B x y z d : ℕ},
+  FourMarks.Ray A B x y z d →
+    FourMarks.Split x y z d → ∀ {M D : ℕ}, 0 < D → x * D = M * d → ∃ t, FourMarks.Root A B t ∧ t ^ 2 ≤ M
+@FourMarks.smaller : ∀ {A B d u v w : ℕ},
+  FourMarks.Good A B →
+    FourMarks.Ray A B (u ^ 2) (v ^ 2) (w ^ 2) (d ^ 2) → ∃ t, FourMarks.Root A B t ∧ t ^ 2 ≤ A * (u + w)
+@FourMarks.Good.small : ∀ {A B : ℕ}, FourMarks.Good A B → FourMarks.Small A B
+@FourMarks.no_root : ∀ {A B : ℕ}, FourMarks.Good A B → ∀ (u : ℕ), ¬FourMarks.Root A B u
+@FourMarks.no_point : ∀ {A B x y z d : ℕ}, FourMarks.Good A B → FourMarks.Ray A B x y z d → ¬IsSquare (x * y * z * d)
+@FourMarks.one_three : ∀ {x y z d : ℕ}, FourMarks.Ray 1 3 x y z d → x ≠ 3 * d → ¬IsSquare (x * y * z * d)
+@FourMarks.no_four : ∀ {u v : ℕ},
+  0 < v → v < u → ∀ (S : Finset (Fin 6)), S.card = 4 → ¬IsSquare (∏ i ∈ S, FourMarks.mark u v i)
+@FourMarks.no_twice : ∀ {u v : ℕ}, 0 < v → v < u → ¬IsSquare (2 * u * v * (u - v) * (2 * u + v))
+FourMarks.form_identity : ∀ (a b : ℤ),
+  FourMarks.cofactor a b * FourMarks.cofactor b a = (a * b) ^ 2 + 3 * ((a + b) ^ 2) ^ 2
+@FourMarks.signed_pair : ∀ {a b : ℤ}, a + b ≠ 0 → a ≠ b → ¬IsSquare (FourMarks.cofactor a b * FourMarks.cofactor b a)
+@FourMarks.three_cofactors : ∀ {a b c : ℤ},
+  0 < a →
+    0 < b →
+      a + b = c →
+        a ≠ b →
+          have A := c ^ 2 + c * a + a ^ 2;
+          have B := c ^ 2 + c * b + b ^ 2;
+          have C := a ^ 2 - a * b + b ^ 2;
+          ¬IsSquare (A * B) ∧ ¬IsSquare (A * C) ∧ ¬IsSquare (B * C)
+@FourMarks.Classes.local_test : ∀ {p a b c X Y Z : ℕ},
+  FourMarks.Classes X Y a b c →
+    Y ^ 2 + Z ^ 2 = X ^ 2 → X.Coprime Y → Nat.Prime p → 2 < p → FourMarks.compatible p a b c = true
+@FourMarks.Classes.test : ∀ {a b c X Y Z : ℕ},
+  FourMarks.Classes X Y a b c →
+    Y ^ 2 + Z ^ 2 = X ^ 2 →
+      X.Coprime Y → ∀ (ps : List ℕ), (∀ p ∈ ps, Nat.Prime p ∧ 2 < p) → FourMarks.screen ps a b c = true
+@FourMarks.from_table : ∀ {a b c : ℕ} {f : ℕ → ℕ → ℕ → Bool} {a₀ b₀ c₀ bound : ℕ},
+  (FourMarks.terms a₀ (bound / (b₀ * c₀))).all (FourMarks.rows f bound b₀ c₀) = true →
+    0 < a₀ →
+      0 < b₀ →
+        0 < c₀ →
+          a₀ ≤ a →
+            b₀ ≤ b →
+              c₀ ≤ c → a % 24 = a₀ % 24 → b % 24 = b₀ % 24 → c % 24 = c₀ % 24 → a * b * c ≤ bound → f a b c = true
+FourMarks.odd_table : (FourMarks.terms 17 (43129 / (11 * 19))).all (FourMarks.rows FourMarks.oddOK 43129 11 19) = true
+FourMarks.even_table : (FourMarks.terms 73 (34472881 / (73 * 73))).all
+    (FourMarks.rows FourMarks.evenOK 34472881 73 73) =
+  true
+@FourMarks.forced_odd : ∀ {X Y Z a b c : ℕ},
+  FourMarks.Classes X Y (2 * a) b c →
+    Y ^ 2 + Z ^ 2 = X ^ 2 →
+      X.Coprime Y → a % 24 = 17 → b % 24 = 11 → c % 24 = 19 → a * b * c ≤ 43129 → a = 17 ∧ b = 59 ∧ c = 43
+@FourMarks.forced_even : ∀ {X Y Z a b c : ℕ},
+  FourMarks.Classes X Y a (2 * b) c →
+    Y ^ 2 + Z ^ 2 = X ^ 2 →
+      X.Coprime Y →
+        a % 24 = 1 →
+          b % 24 = 1 →
+            c % 24 = 1 →
+              Squarefree a →
+                Squarefree b → Squarefree c → a ≠ 1 → b ≠ 1 → c ≠ 1 → a * b * c ≤ 34472881 → a = 313 ∧ b = 241 ∧ c = 457
+@FourMarks.xy_coprime : ∀ {X Y Z : ℕ}, TriangleArticle.Family X Y Z → X.Coprime Y
+@FourMarks.residues : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    Y % 2 = 1 ∧ (X ^ 2 + Y ^ 2) % 48 = 34 ∧ (2 * X ^ 2 + Y ^ 2) % 24 = 11 ∧ (X ^ 2 + 2 * Y ^ 2) % 24 = 19 ∨
+      Y % 2 = 0 ∧ (X ^ 2 + Y ^ 2) % 24 = 1 ∧ (2 * X ^ 2 + Y ^ 2) % 48 = 2 ∧ (X ^ 2 + 2 * Y ^ 2) % 24 = 1
+@FourMarks.nonsquares : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    ¬IsSquare (X ^ 2 + Y ^ 2) ∧ ¬IsSquare (X ^ 2 + 2 * Y ^ 2) ∧ ∀ (t : ℕ), 2 * X ^ 2 + Y ^ 2 = 2 * t → ¬IsSquare t
+@FourMarks.sf_residue : ∀ {a : ℕ}, a % 2 ≠ 0 → a % 3 ≠ 0 → FreshFactor.sf a % 24 = a % 24
+@FourMarks.combined : ∀ {X Y Z A B C l m : ℕ},
+  TriangleArticle.Family X Y Z →
+    X ^ 2 + Y ^ 2 = l * A →
+      2 * X ^ 2 + Y ^ 2 = m * B →
+        X ^ 2 + 2 * Y ^ 2 = C →
+          l * m = 2 →
+            A % 2 = 1 →
+              B % 2 = 1 →
+                C % 2 = 1 →
+                  FourMarks.Classes X Y (l * FreshFactor.sf A) (m * FreshFactor.sf B) (FreshFactor.sf C) ∧
+                    FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) =
+                      2 * (FreshFactor.sf A * FreshFactor.sf B * FreshFactor.sf C)
+@FourMarks.odd_at_bound : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    Y % 2 = 1 →
+      FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ≤ 86258 →
+        FreshFactor.sf ((X ^ 2 + Y ^ 2) / 2) = 17 ∧
+          FreshFactor.sf (2 * X ^ 2 + Y ^ 2) = 59 ∧
+            FreshFactor.sf (X ^ 2 + 2 * Y ^ 2) = 43 ∧ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) = 86258
+@FourMarks.even_at_bound : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z →
+    Y % 2 = 0 →
+      FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) ≤ 68945762 →
+        FreshFactor.sf (X ^ 2 + Y ^ 2) = 313 ∧
+          FreshFactor.sf ((2 * X ^ 2 + Y ^ 2) / 2) = 241 ∧
+            FreshFactor.sf (X ^ 2 + 2 * Y ^ 2) = 457 ∧ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2)) = 68945762
+@FourMarks.odd_minimum : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → Y % 2 = 1 → 86258 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
+@FourMarks.even_minimum : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → Y % 2 = 0 → 68945762 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
+@FourMarks.global_minimum : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → 86258 ≤ FreshFactor.sf (TriangleKernel.F (X ^ 2) (Y ^ 2))
+FourMarks.odd_attained : TriangleArticle.Family 5 3 4 ∧ FreshFactor.sf (TriangleKernel.F (5 ^ 2) (3 ^ 2)) = 86258
+FourMarks.even_attained : TriangleArticle.Family 13 12 5 ∧
+  FreshFactor.sf (TriangleKernel.F (13 ^ 2) (12 ^ 2)) = 68945762
+TriangleArticle.Recurrence.identities : ∀ (a b x y : ℤ),
+  (x * TriangleArticle.Recurrence.p a b x y) ^ 2 - (y * TriangleArticle.Recurrence.q a b x y) ^ 2 =
+      (x ^ 2 - y ^ 2) * TriangleArticle.Recurrence.r a b x y ^ 2 ∧
+    TriangleArticle.Recurrence.f a b (x * TriangleArticle.Recurrence.p a b x y)
+        (y * TriangleArticle.Recurrence.q a b x y) =
+      TriangleArticle.Recurrence.f a b x y * TriangleArticle.Recurrence.t a b x y ^ 2
+@TriangleArticle.Recurrence.local_step : ∀ {a x y : ℕ},
+  ¬3 ∣ a →
+    ¬3 ∣ x →
+      3 ∣ y →
+        ∀ (b : ℕ),
+          3 ∣ (TriangleArticle.Recurrence.q ↑a ↑b ↑x ↑y).natAbs ∧
+            ¬9 ∣ (TriangleArticle.Recurrence.q ↑a ↑b ↑x ↑y).natAbs ∧
+              ¬3 ∣ (TriangleArticle.Recurrence.r ↑a ↑b ↑x ↑y).natAbs
+@TriangleArticle.Recurrence.normalize : ∀ {x y z : ℕ},
+  0 < y →
+    0 < z →
+      y ^ 2 + z ^ 2 = x ^ 2 →
+        3 ∣ y → ¬3 ∣ z → ∃ u v w l, TriangleArticle.Family u v w ∧ 0 < l ∧ ¬3 ∣ l ∧ l * u = x ∧ l * v = y ∧ l * w = z
+@TriangleArticle.Recurrence.sf_scale : ∀ {m k : ℕ}, 0 < k ^ 2 * m → FreshFactor.sf (k ^ 2 * m) = FreshFactor.sf m
+@TriangleArticle.Recurrence.step : ∀ {a x y z : ℕ},
+  TriangleArticle.Family x y z →
+    ¬3 ∣ a →
+      ∀ (b : ℕ),
+        ∃ u v w,
+          TriangleArticle.Family u v w ∧
+            FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) =
+                FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y) ∧
+              ∀ (j : ℕ), 3 ^ (j + 1) ∣ v ↔ 3 ^ j ∣ y
+@TriangleArticle.Recurrence.iterate : ∀ {a x y z : ℕ},
+  TriangleArticle.Family x y z →
+    ¬3 ∣ a →
+      ∀ (b n : ℕ),
+        ∃ u v w,
+          TriangleArticle.Family u v w ∧
+            FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) =
+                FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y) ∧
+              ∀ (j : ℕ), 3 ^ (j + n) ∣ v ↔ 3 ^ j ∣ y
+@TriangleArticle.Recurrence.ceiling : ∀ {a x y z : ℕ},
+  TriangleArticle.Family x y z →
+    ¬3 ∣ a →
+      ∀ (b n : ℕ),
+        ∃ u v w,
+          TriangleArticle.Family u v w ∧
+            3 ^ (n + 1) ∣ v ∧
+              FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) =
+                  FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y) ∧
+                n < TriangleArticle.Recurrence.mark a b u v ∧
+                  UniqueFactorizationMonoid.radical (TriangleArticle.Recurrence.mark a b u v) ^ 2 ≤
+                    TriangleArticle.Recurrence.mark a b u v * FreshFactor.sf (TriangleArticle.Recurrence.mark a b x y)
+@TriangleArticle.Recurrence.three_sequences : ∀ {a b d : ℕ},
+  a = 1 ∧ b = 1 ∧ d = 313 ∨ a = 2 ∧ b = 1 ∧ d = 482 ∨ a = 1 ∧ b = 2 ∧ d = 457 →
+    ∀ (n : ℕ),
+      ∃ u v w,
+        TriangleArticle.Family u v w ∧
+          v % 2 = 0 ∧
+            3 ^ (n + 1) ∣ v ∧
+              ¬3 ^ (n + 2) ∣ v ∧
+                FreshFactor.sf (TriangleArticle.Recurrence.mark a b u v) = d ∧
+                  UniqueFactorizationMonoid.radical (TriangleArticle.Recurrence.mark a b u v) ^ 2 ≤
+                    TriangleArticle.Recurrence.mark a b u v * d
+@TriangleArticle.Recurrence.triple_chord : ∀ {K : Type u_1} [inst : CommRing K] (a b u s : K),
+  4 * (u * (u - a) * (u + b)) * s = (u ^ 2 + a * b) ^ 2 →
+    have g := u * (u - a) * (u + b);
+    have d := s - u;
+    have l := 4 * g + (3 * u ^ 2 + 2 * (b - a) * u - a * b) * d;
+    have p := u * s + a * b;
+    have r := u * s - a * (u + s + b);
+    have t := u * s + b * (u + s - a);
+    u * (l ^ 2 - 4 * g * d ^ 2 * (b - a + s + u)) = 4 * g * p ^ 2 ∧
+      l * (u ^ 2 * d ^ 2 - p ^ 2) + 2 * g * u * d ^ 3 = 2 * u * p * r * t
+TriangleArticle.Recurrence.triple_coordinates : ∀ (A B x y : ℤ),
+  have M := TriangleArticle.Recurrence.f A B x y;
+  have D := TriangleArticle.Recurrence.d A B x y;
+  have H := 4 * x ^ 2 * y ^ 2 * (x ^ 2 - y ^ 2);
+  have a := A * M;
+  have b := B * M;
+  have w := a * x ^ 2;
+  have C := w * (w - a * y ^ 2) * (w + b * y ^ 2);
+  C = (A * M ^ 2 * x) ^ 2 * (x ^ 2 - y ^ 2) ∧
+    H * (w ^ 2 + a * b * y ^ 4) ^ 2 = 4 * y ^ 2 * C * D ^ 2 ∧
+      D ^ 2 * y ^ 2 - w * H = y ^ 2 * TriangleArticle.Recurrence.q A B x y ∧
+        w * D ^ 2 + a * b * y ^ 2 * H = w * TriangleArticle.Recurrence.p A B x y ∧
+          w * D ^ 2 - a * (w * H + D ^ 2 * y ^ 2 + b * y ^ 2 * H) =
+              (w - a * y ^ 2) * TriangleArticle.Recurrence.r A B x y ∧
+            w * D ^ 2 + b * (w * H + D ^ 2 * y ^ 2 - a * y ^ 2 * H) =
+              (w + b * y ^ 2) * TriangleArticle.Recurrence.t A B x y
+
+
+Prescribed primes
+=================
+
+structure TriangleArticle.Prescribed.Pair (r s : ℕ) : Prop
+number of parameters: 2
+fields:
+  TriangleArticle.Prescribed.Pair.pos : 0 < s
+  TriangleArticle.Prescribed.Pair.lt : s < r
+  TriangleArticle.Prescribed.Pair.cop : r.Coprime s
+  TriangleArticle.Prescribed.Pair.rodd : Odd r
+  TriangleArticle.Prescribed.Pair.sodd : Odd s
+  TriangleArticle.Prescribed.Pair.r3 : ¬3 ∣ r
+  TriangleArticle.Prescribed.Pair.s3 : ¬3 ∣ s
+constructor:
+  TriangleArticle.Prescribed.Pair.mk {r s : ℕ} (pos : 0 < s) (lt : s < r) (cop : r.Coprime s) (rodd : Odd r)
+    (sodd : Odd s) (r3 : ¬3 ∣ r) (s3 : ¬3 ∣ s) : TriangleArticle.Prescribed.Pair r s
+structure TriangleArticle.Prescribed.Image (k r s x y z : ℕ) : Prop
+number of parameters: 6
+fields:
+  TriangleArticle.Prescribed.Image.fam : TriangleArticle.Family x y z
+  TriangleArticle.Prescribed.Image.add : x + y = r ^ (2 * k)
+  TriangleArticle.Prescribed.Image.sub : x = y + s ^ (2 * k)
+  TriangleArticle.Prescribed.Image.leg : z = (r * s) ^ k
+  TriangleArticle.Prescribed.Image.even : 2 ∣ y
+constructor:
+  TriangleArticle.Prescribed.Image.mk {k r s x y z : ℕ} (fam : TriangleArticle.Family x y z) (add : x + y = r ^ (2 * k))
+    (sub : x = y + s ^ (2 * k)) (leg : z = (r * s) ^ k) (even : 2 ∣ y) : TriangleArticle.Prescribed.Image k r s x y z
+def TriangleArticle.Prescribed.period : ℕ → ℕ :=
+fun T => (Finset.Icc 1 T).lcm id
+def TriangleArticle.Prescribed.Aligned : ℕ → ℕ → ℕ → Prop :=
+fun M r s => 2 * TriangleArticle.Prescribed.period M ∣ r ^ 2 - s ^ 2
+def TriangleArticle.Prescribed.Restricted : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun M k x y z =>
+  TriangleArticle.Prescribed.period M ∣ y ∧
+    ∃ r s,
+      TriangleArticle.Prescribed.Pair r s ∧
+        TriangleArticle.Prescribed.Image k r s x y z ∧ TriangleArticle.Prescribed.Aligned M r s
+def TriangleArticle.Prescribed.Test : ℕ → ℕ → (ℕ → ℕ → ℕ → ℝ) → Prop :=
+fun M k D =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ A,
+        0 < A ∧
+          ∀ (x y z : ℕ),
+            TriangleArticle.Prescribed.Restricted M k x y z → A * ↑(TriangleArticle.H x y) ^ (2 - ε) ≤ D x y z
+def TriangleArticle.Prescribed.Witness : ℕ → ℕ → Prop :=
+fun p m => Nat.Prime p ∧ p ∣ m ∧ Odd (m.factorization p)
+def TriangleArticle.Prescribed.ratio : ℕ → ℕ → (p : ℕ) → ZMod p :=
+fun r s p => ↑r * (↑s)⁻¹
+@TriangleArticle.Prescribed.legs : ∀ {X Y Z : ℕ},
+  TriangleArticle.Family X Y Z → ∃ r s, TriangleArticle.Prescribed.Legs X Y Z r s
+@TriangleArticle.Prescribed.Pair.image : ∀ {r s k : ℕ},
+  TriangleArticle.Prescribed.Pair r s → 0 < k → ∃ x y z, TriangleArticle.Prescribed.Image k r s x y z
+@TriangleArticle.Prescribed.Legs.divides : ∀ {X Y Z r s x y z k : ℕ},
+  TriangleArticle.Prescribed.Legs X Y Z r s → TriangleArticle.Prescribed.Image k r s x y z → 2 * Y * Z ∣ y
+@TriangleArticle.Prescribed.Legs.geom : ∀ {X Y Z r s x y z k : ℕ},
+  TriangleArticle.Prescribed.Legs X Y Z r s →
+    TriangleArticle.Prescribed.Image k r s x y z →
+      ∃ C, x * y = 2 * X ^ 2 * Y * Z * C ∧ r ^ 4 * C ≤ k * (r ^ (2 * k)) ^ 2
+@TriangleArticle.Prescribed.Legs.cost : ∀ {X Y Z r s x y z k : ℕ},
+  TriangleArticle.Family X Y Z →
+    TriangleArticle.Prescribed.Legs X Y Z r s →
+      TriangleArticle.Prescribed.Image k r s x y z →
+        0 < k →
+          X ^ 2 * TriangleArticle.R x y z ≤ 4 * k * x ^ 2 * TriangleArticle.R X Y Z ∧ X ≤ x ∧ x ≤ (2 * X) ^ (2 * k)
+@TriangleArticle.Prescribed.idem : ∀ {M T : ℕ},
+  0 < M →
+    M ≤ T →
+      ∀ (u : ZMod M),
+        u ^ TriangleArticle.Prescribed.period T * u ^ TriangleArticle.Prescribed.period T =
+          u ^ TriangleArticle.Prescribed.period T
+@TriangleArticle.Prescribed.prepared : ∀ {r s x y z M T : ℕ},
+  0 < M → M ≤ T → TriangleArticle.Prescribed.Image (TriangleArticle.Prescribed.period T) r s x y z → M ∣ 2 * y * z
+@TriangleArticle.Prescribed.Restricted.diagonal : ∀ {x y z k M : ℕ},
+  TriangleArticle.Prescribed.Restricted M k x y z → 6 ∣ y ∧ ∃ w, Odd w ∧ ¬3 ∣ w ∧ x ^ 2 - y ^ 2 = w ^ (2 * k)
+@TriangleArticle.Prescribed.transfer : ∀ {X Y Z k : ℕ} (M : ℕ),
+  TriangleArticle.Family X Y Z →
+    0 < k →
+      ∃ x y z,
+        TriangleArticle.Prescribed.Restricted M k x y z ∧
+          X ^ 2 * TriangleArticle.R x y z ≤ TriangleArticle.Prescribed.loss M k * x ^ 2 * TriangleArticle.R X Y Z ∧
+            X ≤ x ∧
+              x ≤ (2 * X) ^ TriangleArticle.Prescribed.degree M k ∧
+                x ≤ (2 * (2 * X) ^ (2 * TriangleArticle.Prescribed.period M)) ^ (2 * k)
+@TriangleArticle.Prescribed.quartic_nonsquare : ∀ {a b : ℕ},
+  0 < b → b < a → ¬IsSquare (TriangleArticle.Prescribed.quartic a b)
+@TriangleArticle.Prescribed.extra_product : ∀ {r s k : ℕ},
+  TriangleArticle.Prescribed.Pair r s →
+    0 < k →
+      TriangleArticle.Prescribed.mainPart r s (k * 3) =
+        TriangleArticle.Prescribed.mainPart r s k * TriangleArticle.Prescribed.extra r s k
+@TriangleArticle.Prescribed.extra_coprime : ∀ {r s k : ℕ},
+  TriangleArticle.Prescribed.Pair r s →
+    0 < k → (TriangleArticle.Prescribed.mainPart r s k).Coprime (TriangleArticle.Prescribed.extra r s k)
+@TriangleArticle.Prescribed.odd_prime : ∀ {m : ℕ}, 0 < m → ¬IsSquare m → ∃ p, TriangleArticle.Prescribed.Witness p m
+@TriangleArticle.Prescribed.orders : ∀ {r s : ℕ},
+  TriangleArticle.Prescribed.Pair r s →
+    ∀ (i j ℓ : ℕ),
+      ℓ ≤ j →
+        ∃ p,
+          TriangleArticle.Prescribed.Witness p (TriangleArticle.Prescribed.mainPart r s (2 ^ i * 3 ^ j)) ∧
+            orderOf (TriangleArticle.Prescribed.ratio r s p) = 8 * (2 ^ i * 3 ^ ℓ)
+@TriangleArticle.Prescribed.order_divides : ∀ {r s k p : ℕ},
+  TriangleArticle.Prescribed.Pair r s →
+    0 < k →
+      TriangleArticle.Prescribed.Witness p (TriangleArticle.Prescribed.mainPart r s k) →
+        orderOf (TriangleArticle.Prescribed.ratio r s p) ∣ p - 1
+@TriangleArticle.Prescribed.Restricted.clean : ∀ {T x y z k p : ℕ},
+  TriangleArticle.Prescribed.Restricted T k x y z → Nat.Prime p → p ≠ 2 → p ∣ TriangleKernel.F (x ^ 2) (y ^ 2) → T < p
+@TriangleArticle.Prescribed.other_two : ∀ {x y z : ℕ},
+  TriangleArticle.Family x y z →
+    2 ∣ y →
+      ∃ q b,
+        TriangleArticle.Prescribed.Witness q (2 * x ^ 2 + y ^ 2) ∧
+          TriangleArticle.Prescribed.Witness b (x ^ 2 + 2 * y ^ 2) ∧
+            3 < q ∧ 3 < b ∧ (q % 24 = 1 ∨ q % 24 = 11) ∧ (b % 24 = 1 ∨ b % 24 = 19)
+@TriangleArticle.Prescribed.Restricted.support : ∀ {T x y z i j : ℕ},
+  TriangleArticle.Prescribed.Restricted T (2 ^ i * 3 ^ j) x y z →
+    ∃ r s q b P,
+      TriangleArticle.Prescribed.Pair r s ∧
+        TriangleArticle.Prescribed.Image (2 ^ i * 3 ^ j) r s x y z ∧
+          TriangleArticle.Prescribed.Aligned T r s ∧
+            TriangleArticle.Prescribed.Witness q (2 * x ^ 2 + y ^ 2) ∧
+              TriangleArticle.Prescribed.Witness b (x ^ 2 + 2 * y ^ 2) ∧
+                T < q ∧
+                  T < b ∧
+                    (q % 24 = 1 ∨ q % 24 = 11) ∧
+                      (b % 24 = 1 ∨ b % 24 = 19) ∧
+                        q ≠ b ∧
+                          Function.Injective P ∧
+                            (∀ (l : Fin (j + 1)),
+                                TriangleArticle.Prescribed.Witness (P l) (x ^ 2 + y ^ 2) ∧
+                                  T < P l ∧
+                                    P l ≠ q ∧
+                                      P l ≠ b ∧
+                                        orderOf (TriangleArticle.Prescribed.ratio r s (P l)) = 8 * (2 ^ i * 3 ^ ↑l) ∧
+                                          8 * (2 ^ i * 3 ^ ↑l) ∣ P l - 1) ∧
+                              2 * q * b * ∏ l, P l ∣ FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2))
+@TriangleArticle.Prescribed.from_sum : ∀ {k : ℕ} (M : ℕ) {a b c : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          0 < k →
+            ∃ x y z,
+              TriangleArticle.Prescribed.Restricted M k x y z ∧
+                c * (TriangleArticle.R x y z * TriangleKernel.F (x ^ 2) (y ^ 2)) <
+                    64 * TriangleArticle.Prescribed.period M * k * TriangleArticle.H x y ^ 2 *
+                      UniqueFactorizationMonoid.radical (a * b * c) ∧
+                  c ^ 8 ≤ TriangleArticle.H x y ∧
+                    TriangleArticle.H x y ≤
+                      3 * (2 * 4 ^ (2 * TriangleArticle.Prescribed.period M)) ^ (8 * k) *
+                        c ^ (32 * TriangleArticle.Prescribed.period M * k)
+@TriangleArticle.Prescribed.comparison : ∀ {X Y Z k : ℕ} (M : ℕ),
+  TriangleArticle.Family X Y Z →
+    0 < k →
+      ∃ x y z,
+        TriangleArticle.Prescribed.Restricted M k x y z ∧
+          TriangleArticle.H X Y ≤ 3 * TriangleArticle.H x y ∧
+            TriangleArticle.H x y ≤ TriangleArticle.H X Y ^ TriangleArticle.Prescribed.exponent M k ∧
+              ↑(TriangleArticle.H X Y) ^ 2 * TriangleArticle.upper x y z ≤
+                ↑(TriangleArticle.Prescribed.factor M k) * ↑(TriangleArticle.H x y) ^ 2 * TriangleArticle.upper X Y Z
+@TriangleArticle.Prescribed.classicalABC_iff : ∀ {k : ℕ} (M : ℕ),
+  0 < k →
+    ∀ (D : ℕ → ℕ → ℕ → ℝ),
+      (∀ (x y z : ℕ), TriangleArticle.Prescribed.Restricted M k x y z → TriangleArticle.lower x y z ≤ D x y z) →
+        (∀ (x y z : ℕ), TriangleArticle.Prescribed.Restricted M k x y z → D x y z ≤ TriangleArticle.upper x y z) →
+          (Iut.ClassicalABC ↔ TriangleArticle.Prescribed.Test M k D)
+@TriangleArticle.Prescribed.radical_iff : ∀ {k : ℕ} (M : ℕ),
+  0 < k → (Iut.ClassicalABC ↔ TriangleArticle.Prescribed.Test M k TriangleArticle.lower)
+@TriangleArticle.Prescribed.cubic_iff : ∀ {k : ℕ} (M : ℕ),
+  0 < k → (Iut.ClassicalABC ↔ TriangleArticle.Prescribed.Test M k TriangleArticle.upper)
+@TriangleArticle.Prescribed.logarithmic_endpoint : ∀ {k : ℕ} (M : ℕ),
+  0 < k →
+    ∀ (α B : ℝ),
+      0 ≤ α →
+        0 < B →
+          ∀ (N : ℕ),
+            ∃ x y z,
+              TriangleArticle.Prescribed.Restricted M k x y z ∧
+                N < TriangleArticle.H x y ∧
+                  B * Real.log ↑(TriangleArticle.H x y) ^ α * TriangleArticle.upper x y z < ↑(TriangleArticle.H x y) ^ 2
+@TriangleArticle.Prescribed.Aligned.divides : ∀ {r s x y z k M : ℕ},
+  TriangleArticle.Prescribed.Aligned M r s →
+    TriangleArticle.Prescribed.Pair r s →
+      TriangleArticle.Prescribed.Image k r s x y z → TriangleArticle.Prescribed.period M ∣ y
+@TriangleArticle.SmallResidues.grid : ∀ {B p : ℕ} [Fact (Nat.Prime p)],
+  p % 8 = 1 → B < p → (∀ (q : ℕ), Nat.Prime q → q ≠ 2 → q ≤ B → IsSquare ↑p) → (B + 1) ^ 2 ≤ p
+@TriangleArticle.SmallResidues.lower : ∀ {B d : ℕ},
+  0 < d →
+    d % 8 = 1 →
+      ¬IsSquare d →
+        (∀ (q : ℕ), Nat.Prime q → q ≤ B → ¬q ∣ d) →
+          (∀ (q : ℕ), Nat.Prime q → q ≠ 2 → q ≤ B → IsSquare ↑d) → (B + 1) ^ 2 < d
+@TriangleArticle.SmallResidues.squarefree_lower : ∀ {B m : ℕ},
+  m % 8 = 1 →
+    ¬IsSquare m → (∀ (q : ℕ), Nat.Prime q → q ≠ 2 → q ≤ B → ¬q ∣ m ∧ IsSquare ↑m) → (B + 1) ^ 2 < FreshFactor.sf m
+@TriangleArticle.Prescribed.three_lower : ∀ {B x y z : ℕ},
+  TriangleArticle.Family x y z →
+    2 ∣ y →
+      TriangleArticle.Prescribed.period B ∣ y →
+        (B + 1) ^ 2 < FreshFactor.sf (x ^ 2 + y ^ 2) ∧
+          (B + 1) ^ 2 < FreshFactor.sf ((2 * x ^ 2 + y ^ 2) / 2) ∧ (B + 1) ^ 2 < FreshFactor.sf (x ^ 2 + 2 * y ^ 2)
+@TriangleArticle.Prescribed.Aligned.extra_lower : ∀ {B r s k : ℕ},
+  TriangleArticle.Prescribed.Aligned B r s →
+    TriangleArticle.Prescribed.Pair r s → 0 < k → (B + 1) ^ 2 < FreshFactor.sf (TriangleArticle.Prescribed.extra r s k)
+@TriangleArticle.Prescribed.Aligned.first_lower : ∀ {B r s k : ℕ},
+  TriangleArticle.Prescribed.Aligned B r s →
+    TriangleArticle.Prescribed.Pair r s →
+      0 < k → ∀ (j : ℕ), ((B + 1) ^ 2) ^ (j + 1) < FreshFactor.sf (TriangleArticle.Prescribed.mainPart r s (k * 3 ^ j))
+@TriangleArticle.Prescribed.Restricted.growth : ∀ {B x y z k j : ℕ},
+  TriangleArticle.Prescribed.Restricted B (k * 3 ^ j) x y z →
+    0 < k → 2 * (B + 1) ^ (2 * (j + 3)) < FreshFactor.sf (TriangleKernel.F (x ^ 2) (y ^ 2))

@@ -109,7 +109,8 @@ theorem Restricted.diagonal (h : Restricted M k x y z) :
 
 theorem transfer (M : ℕ) (f : Family X Y Z) (hk : 0 < k) :
     ∃ x y z, Restricted M k x y z ∧
-      X^2 * R x y z ≤ loss M k * x^2 * R X Y Z ∧ X ≤ x ∧ x ≤ (2*X)^(degree M k) := by
+      X^2 * R x y z ≤ loss M k * x^2 * R X Y Z ∧ X ≤ x ∧ x ≤ (2*X)^(degree M k) ∧
+      x ≤ (2*(2*X)^(2*period M))^(2*k) := by
   obtain ⟨r,s,l⟩ := legs f
   obtain ⟨a,b,c,g⟩ := l.toPair.image (period_pos M)
   obtain ⟨t,u,m⟩ := legs g.fam
@@ -125,7 +126,7 @@ theorem transfer (M : ℕ) (f : Family X Y Z) (hk : 0 < k) :
     unfold Aligned
     rw [m.diff,Nat.add_sub_cancel_left,show 4*b*c=2*(2*b*c) by ring]
     exact Nat.mul_dvd_mul_left _ hd
-  refine ⟨x,y,z,⟨hd.trans (m.divides j),t,u,m.toPair,j,hr⟩,?_,h₂.trans h₅,?_⟩
+  refine ⟨x,y,z,⟨hd.trans (m.divides j),t,u,m.toPair,j,hr⟩,?_,h₂.trans h₅,?_,?_⟩
   · have ha := g.fam.pos
     apply Nat.le_of_mul_le_mul_left _ (show 0 < a^2 by positivity)
     calc
@@ -140,6 +141,7 @@ theorem transfer (M : ℕ) (f : Family X Y Z) (hk : 0 < k) :
     apply Nat.pow_le_pow_left
     rw [pow_succ']
     exact Nat.mul_le_mul (by have := f.pos; omega) h₃
+  · exact h₆.trans (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h₃) _)
 
 end TriangleArticle.Prescribed
 

@@ -40,7 +40,7 @@ private theorem rad_transfer {j : ℕ} (hj : G x y = G u v * j) (hx : 0 < x)
 /-- One base k for every exponent, with a bound independent of n. -/
 theorem balanced_transfer (ha : 0 < a) (hab : a ≤ b)
     (cop : a.Coprime b) (e : a+b=c) :
-    ∃ k : ℕ, c^2 ≤ k ∧ k ≤ c^4 ∧
+    ∃ k : ℕ, c^2 ≤ k ∧ 3*c^4 ≤ 4*k ∧ k ≤ c^4 ∧
       ∀ n : ℕ, 0 < n → ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ Q x y = k^n ∧
         a*k*radical (G x y) ≤ (x+y)^3 * radical (a*b*c) := by
   have hb : 0 < b := by omega
@@ -76,7 +76,9 @@ theorem balanced_transfer (ha : 0 < a) (hab : a ≤ b)
   have ht := TriangleForward.coprime huv
   have hck : k.Coprime 3 := Nat.Coprime.of_dvd_right h3 ht
   have hcg : k.Coprime (g p).natAbs := hgp.symm ▸ ht
-  refine ⟨k,hlo,hhi,fun n hn => ?_⟩
+  have hl := (basic u v).1
+  rw [hs, ← pow_mul] at hl
+  refine ⟨k,hlo,hl,hhi,fun n hn => ?_⟩
   obtain ⟨x,y,hx,hy,hxy,he,hG⟩ := positive_power hq hk hck hcg hn
   rw [hgp] at hG
   refine ⟨x,y,hx,hy,hxy,he,?_⟩
@@ -96,7 +98,7 @@ theorem simultaneous_log_failure (α B : ℝ) (hα : 0 ≤ α) (hB : 0 < B) (N :
         B * Real.log (k:ℝ)^α * ((k * radical (G x y) : ℕ) : ℝ) < ((x+y:ℕ):ℝ)^3 := by
   obtain ⟨d,r,L,hd,hr,hL,hP,hN,hs⟩ := parameters α B hα hB N
   obtain ⟨a,b,c,ha,hab,cop,e,hlo,hhi,h⟩ := balanced hd hr hL hP
-  obtain ⟨k,hck,hkc,ht⟩ := balanced_transfer ha hab.le cop e
+  obtain ⟨k,hck,_,hkc,ht⟩ := balanced_transfer ha hab.le cop e
   have hn := lt_of_lt_of_le (lt_trans hN hlo) ((Nat.le_self_pow (by decide) _).trans hck)
   have hk : 0 < k := by omega
   let P := base (d+2)

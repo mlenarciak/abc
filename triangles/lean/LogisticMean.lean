@@ -194,6 +194,20 @@ variable {κ : Type*}
 
 def dist (J : Finset κ) (u v : κ → ℝ) := ∑ k ∈ J, |u k - v k|
 
+private theorem total_distance (I : Finset ι) (J : Finset κ) (v : ι → κ → ℝ) :
+    ∑ i ∈ I, ∑ j ∈ I, dist J (v i) (v j) ≤
+      2*(I.card:ℝ) * ∑ i ∈ I, ∑ k ∈ J, (cost (v i k) - 1) := by
+  let N := (I.card:ℝ)
+  calc
+    _ = ∑ k ∈ J, ∑ i ∈ I, ∑ j ∈ I, |v i k - v j k| := by
+      unfold dist
+      rw [Finset.sum_comm (s := J)]
+      exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+    _ ≤ ∑ k ∈ J, 2*N * ∑ i ∈ I, (cost (v i k) - 1) :=
+      Finset.sum_le_sum (fun k _ => mean_distance I (fun i => v i k))
+    _ = 2*N * ∑ i ∈ I, ∑ k ∈ J, (cost (v i k) - 1) := by
+      rw [← Finset.mul_sum,Finset.sum_comm]
+
 /-- A fixed fraction of the sample is close to a single member.
 The estimate applies again to any nonempty subset. -/
 theorem many_near {I : Finset ι} {J : Finset κ} (hI : I.Nonempty) (hJ : J.Nonempty)
@@ -207,14 +221,7 @@ theorem many_near {I : Finset ι} {J : Finset κ} (hI : I.Nonempty) (hJ : J.None
   have hn : 0 < N := by unfold N; exact_mod_cast Finset.card_pos.mpr hI
   have total : ∑ i ∈ I, ∑ j ∈ I, dist J (v i) (v j) ≤ ∑ _i ∈ I, N*((2+2*δ)*r) := by
     calc
-      _ = ∑ k ∈ J, ∑ i ∈ I, ∑ j ∈ I, |v i k - v j k| := by
-        unfold dist
-        rw [Finset.sum_comm (s := J)]
-        exact Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-      _ ≤ ∑ k ∈ J, 2*N * ∑ i ∈ I, (cost (v i k) - 1) :=
-        Finset.sum_le_sum (fun k _ => mean_distance I (fun i => v i k))
-      _ = 2*N * ∑ i ∈ I, ∑ k ∈ J, (cost (v i k) - 1) := by
-        rw [← Finset.mul_sum,Finset.sum_comm]
+      _ ≤ 2*N * ∑ i ∈ I, ∑ k ∈ J, (cost (v i k) - 1) := total_distance I J v
       _ ≤ 2*N * ∑ _i ∈ I, ((2+δ)*r-r) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         apply Finset.sum_le_sum
@@ -245,8 +252,52 @@ theorem many_near {I : Finset ι} {J : Finset κ} (hI : I.Nonempty) (hJ : J.None
   unfold D at hb
   linarith only [hb]
 
+/-- The finite weight inequality for separated centres in Corollary 7.4. -/
+theorem packing_weight {I : Finset ι} (J : Finset κ) {s : ℝ} (hs : 0 ≤ s)
+    (v : ι → κ → ℝ)
+    (hsep : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → 2*s ≤ dist J (v i) (v j)) :
+    ∑ i ∈ I, max ((J.card:ℝ) + s - ∑ k ∈ J, cost (v i k)) 0 ≤ s := by
+  classical
+  let w (i : ι) := (J.card:ℝ) + s - ∑ k ∈ J, cost (v i k)
+  have raw (T : Finset ι) (hT : T ⊆ I) : ∑ i ∈ T, w i ≤ s := by
+    rcases T.eq_empty_or_nonempty with h | h
+    · simpa only [h, Finset.sum_empty] using hs
+    have hn : 0 < (T.card:ℝ) := by exact_mod_cast Finset.card_pos.mpr h
+    have row (i : ι) (hi : i ∈ T) :
+        (T.card:ℝ) * (2*s) ≤ (∑ j ∈ T, dist J (v i) (v j)) + 2*s := by
+      calc
+        _ = ∑ _j ∈ T, 2*s := by rw [Finset.sum_const, nsmul_eq_mul]
+        _ ≤ ∑ j ∈ T, (dist J (v i) (v j) + if i = j then 2*s else 0) := by
+          apply Finset.sum_le_sum
+          intro j hj
+          split
+          · exact le_add_of_nonneg_left (by unfold dist; positivity)
+          · rw [add_zero]
+            exact hsep i (hT hi) j (hT hj) (by assumption)
+        _ = _ := by simp [Finset.sum_add_distrib, hi]
+    have lo := Finset.sum_le_sum row
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_const,
+      nsmul_eq_mul, nsmul_eq_mul] at lo
+    have up := total_distance T J v
+    have hw : ∑ i ∈ T, w i =
+        (T.card:ℝ)*s - ∑ i ∈ T, ∑ k ∈ J, (cost (v i k) - 1) := by
+      simp only [w, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, mul_one]
+      ring
+    rw [hw]
+    apply le_of_mul_le_mul_left _ hn
+    linarith only [lo, up]
+  change ∑ i ∈ I, max (w i) 0 ≤ s
+  have pos (i : ι) : max (w i) 0 = if 0 < w i then w i else 0 := by
+    split
+    · exact max_eq_left (le_of_lt (by assumption))
+    · exact max_eq_right (le_of_not_gt (by assumption))
+  simp_rw [pos]
+  rw [← Finset.sum_filter]
+  exact raw _ (Finset.filter_subset ..)
+
 end
 end TriangleCount.Logistic
 
 #print axioms TriangleCount.Logistic.mean_distance
 #print axioms TriangleCount.Logistic.many_near
+#print axioms TriangleCount.Logistic.packing_weight

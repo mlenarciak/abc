@@ -6,10 +6,9 @@ import PythagoreanABCEndpoint
 /-!
 # A denominator between the radical and the full cubic
 
-Supplement to *The abc inequality and 120-degree triangles*.
-Use Lean 4.32.0 with the sources at mlenarciak/abc, revision 0567a3c7f9db.
-The three equivalences in the cited repository are inputs. Here we also
-check Theorem 1 for an arbitrary real quantity between the two bounds.
+For a primitive Pythagorean triple with 3 dividing the designated leg,
+any real denominator between the radical and R F gives an estimate
+equivalent to the positive-integer abc conjecture.
 -/
 
 namespace TriangleArticle
@@ -198,7 +197,7 @@ private theorem toSquares (D : ℕ → ℕ → ℕ → ℝ)
   · simpa only [R, mul_comm, mul_assoc, mul_left_comm] using
       localBound (show Family x z y from ⟨hz,hy,hcop.symm,(Nat.add_comm ..).trans e,hz3⟩)
 
-/-- Theorem 1 for every intermediate real denominator. -/
+/-- Theorem 3.1 for every intermediate real denominator. -/
 theorem classicalABC_iff (D : ℕ → ℕ → ℕ → ℝ)
     (lo : ∀ X Y Z, Family X Y Z → lower X Y Z ≤ D X Y Z)
     (hi : ∀ X Y Z, Family X Y Z → D X Y Z ≤ upper X Y Z) :
@@ -206,12 +205,11 @@ theorem classicalABC_iff (D : ℕ → ℕ → ℕ → ℝ)
   ⟨fun h => fromABC h D lo, fun h =>
     Iut.ProofWork.Pythagorean.classicalABC_of_squareTripleABC (toSquares D lo hi h)⟩
 
-/-- The full cubic may be retained, as in Theorem 1(iii). -/
+/-- Theorem 3.1(iii) with the full cubic factor. -/
 theorem full_cubic_iff : Iut.ClassicalABC ↔ Estimate upper :=
   classicalABC_iff _ (fun _ _ _ f => f.lower_le_upper) (fun _ _ _ _ => le_rfl)
 
-/-- No constant works at ε = 0, even with the cubic factor left intact.
-The all-log-powers statement in Proposition 2 is a separate argument. -/
+/-- No constant works at ε = 0, even with the cubic factor left intact. -/
 theorem linear_endpoint (B : ℕ) :
     ∃ X Y Z, Family X Y Z ∧ B * (R X Y Z * F (X^2) (Y^2)) < H X Y ^ 2 := by
   obtain ⟨y,z,x,hy,hz,hcop,e,h⟩ :=

@@ -168,7 +168,7 @@ theorem witnesses (hd : 0 < d) {k : ℕ} (hk : 0 < k) (hL : L = 2^k)
   have hb := lt_trans ha hab
   have h := lt_of_le_of_lt h' (Nat.mul_lt_mul_of_pos_left (show a < c by omega)
     (by have := base_pos (d+2); positivity))
-  obtain ⟨x,y,z,f,h₁,h₂,hlo,hhi⟩ := reverse ha hb cop e
+  obtain ⟨x,y,z,f,h₁,h₂,hlo,hhi,_,_⟩ := reverse ha hb cop e
   have hc8 : c ≤ c^8 := Nat.le_self_pow (by decide) _
   refine ⟨x,y,z,f,lt_of_lt_of_le hl (hc8.trans hlo),hhi.trans ?_,?_⟩
   · exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hc _)
@@ -264,8 +264,7 @@ theorem log_comparison {A D K P d L : ℕ} {α B : ℝ}
     _ < (L:ℝ)^d * (D:ℝ) := mul_lt_mul_of_pos_right hs (by positivity)
     _ ≤ _ := by exact_mod_cast ht
 
-/-- Proposition 2, for every real logarithmic power and every constant.
-The height can exceed any prescribed threshold N. -/
+/-- Every fixed logarithmic loss fails at arbitrarily large heights. -/
 theorem all_log_powers (α B : ℝ) (hα : 0 ≤ α) (hB : 0 < B) (N : ℕ) :
     ∃ x y z, Family x y z ∧ N < H x y ∧
       B * Real.log (H x y : ℝ)^α * ((R x y z * F (x^2) (y^2) : ℕ) : ℝ) < (H x y : ℝ)^2 := by
